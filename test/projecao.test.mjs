@@ -1,0 +1,61 @@
+// O que a Action publica: a projeção, o arquivo de previsões e a série da Evolução têm de
+// estar em dia com os dados e com o motor.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { lerEntradas, impressoes, lerPrevisoes, evolucaoDe } from '../scripts/projecao.mjs';
+import { projetarCompeticao, composicao2028, colunasDe, valorDe, variacao, normalizarRegistro, comNumeros, N_SIMS } from '../engine/projecao.mjs';
+
+const txt = rel => fs.readFileSync(fileURLToPath(new URL('../' + rel, import.meta.url)), 'utf8');
+const E = lerEntradas(), proj = JSON.parse(txt('data/2027/projecao.json')), previsoes = lerPrevisoes(), comps = comNumeros(E.competicoes);
+
+test('projecao.json está em dia: mesmas entradas, mesmo motor', () => {
+  assert.deepEqual(proj.impressoes, impressoes(E), 'rode `node scripts/projetar.mjs --gravar`');
+  assert.equal(proj.nS, N_SIMS);
+  assert.deepEqual(Object.keys(proj.competicoes), comps.map(c => c.id));
+});
+
+test('refazer a simulação dá exatamente o que está publicado (Paulistão A1, 20 mil temporadas)', () => {
+  assert.deepEqual(projetarCompeticao(E, 'A1'), proj.competicoes.A1);
+});
+
+test('arquivo de previsões: começa nas duas linhas do paulistao-2027, só cresce, e a última linha de cada competição é a projeção publicada', () => {
+  assert.deepEqual(previsoes.slice(0, 2).map(x => [x.v, x.competicao, x.quando.slice(0, 10)]), [[1, 'A1', '2026-11-15'], [1, 'A2', '2026-11-15']]);
+  for (let i = 1; i < previsoes.length; i++) assert.ok(previsoes[i].quando >= previsoes[i - 1].quando, 'ordem de data');
+  for (const c of comps) {
+    const u = previsoes.filter(x => x.competicao === c.id).at(-1);
+    assert.equal(u.entradas, proj.impressoes[c.id], c.id);
+    for (const l of proj.competicoes[c.id].linhas) assert.deepEqual(u.times[l.time], { pts: l.pts, zonas: l.zonas, ev: l.ev, posF: l.posF }, `${c.id} ${l.time}`);
+    assert.ok(u.config.premissas.length > 0 && u.config.partida.includes('fechamento'));
+  }
+});
+
+test('evolucao.json está em dia e a linha antiga do Paulistão é lida no formato de hoje', () => {
+  assert.equal(txt('data/2027/evolucao.json'), JSON.stringify(evolucaoDe(previsoes, E)) + '\n');
+  const ev = JSON.parse(txt('data/2027/evolucao.json')).competicoes;
+  assert.equal(ev.A1.length, 2); assert.ok(ev.A1[0].partida.includes('paulistao-2027'));
+  const cols = colunasDe(comps.find(c => c.id === 'A1')), i = 1 + cols.findIndex(c => c.id === 'titulo');
+  assert.equal(ev.A1[0].times.Palmeiras[i], 30.47, 'título do Palmeiras na projeção de 14/11');
+  assert.equal(ev.A1[1].times.Palmeiras[i], proj.competicoes.A1.linhas.find(l => l.time === 'Palmeiras').ev.titulo);
+  assert.equal(ev.A.length, 1);
+});
+
+test('variação desde a previsão anterior: pontos percentuais por coluna', () => {
+  const comp = comps.find(c => c.id === 'A1'), cols = colunasDe(comp), ant = normalizarRegistro(previsoes.filter(x => x.competicao === 'A1').at(-2));
+  const v = variacao(proj.competicoes.A1, ant, cols), pal = proj.competicoes.A1.linhas.find(l => l.time === 'Palmeiras');
+  assert.equal(v.desde, ant.quando);
+  assert.equal(v.porTime.Palmeiras.titulo, +(pal.ev.titulo - 30.47).toFixed(2));
+  assert.equal(v.porTime.Palmeiras.classificado, +(valorDe(pal, cols[0]) - ant.times.Palmeiras.zonas.classificado).toFixed(2));
+  assert.equal(variacao(proj.competicoes.A, null, colunasDe(comps[0])), null);
+});
+
+test('2028: cada clube soma 100% entre as séries, e as séries fecham em 20, 20 e 22 + 6 da Série D', () => {
+  const c = composicao2028(E, proj);
+  for (const [t, x] of Object.entries(c.clubes)) assert.ok(Math.abs(x.A + x.B + x.C + x.D - 100) < 0.05, t);
+  assert.ok(Math.abs(c.esperado.A - 20) < 0.02 && Math.abs(c.esperado.B - 20) < 0.02 && Math.abs(c.esperado.C - 22) < 0.02 && Math.abs(c.esperado.D - 2) < 0.02, JSON.stringify(c.esperado));
+  assert.deepEqual(c.semDono, { C: 6, D: 94 });
+  assert.equal(c.clubes.Botafogo.de, 'B'); assert.ok(c.clubes.Botafogo.A > 40);
+  assert.deepEqual(c.clubes.Flamengo.caminhos.map(x => x[0]), ['permanece na Série A', 'cai para a Série B']);
+  assert.equal(c.series.A[0], 'Flamengo');
+});

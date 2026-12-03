@@ -1,0 +1,809 @@
+{
+ "_obs": "Gerado por `node scripts/compor2027.mjs` a partir de definicoes.json, dos jogos de 2026 e de fontes/; não editar.",
+ "competicoes": [
+  {
+   "id": "A",
+   "nome": "Série A",
+   "grupo": "nacional",
+   "tipo": "liga",
+   "formato": "pontosCorridos",
+   "turnos": 2,
+   "desempate": "cbf",
+   "gols": {
+    "total": 2.46,
+    "pesoCasa": 0.6
+   },
+   "zonas": [
+    {
+     "id": "titulo",
+     "rotulo": "Título",
+     "de": 1,
+     "ate": 1,
+     "tom": "bom"
+    },
+    {
+     "id": "libertadores",
+     "rotulo": "Libertadores",
+     "de": 1,
+     "ate": 4,
+     "tom": "bom"
+    },
+    {
+     "id": "pre",
+     "rotulo": "Pré-Lib.",
+     "de": 5,
+     "ate": 5,
+     "tom": "bom"
+    },
+    {
+     "id": "sula",
+     "rotulo": "Sul-Americana",
+     "de": 6,
+     "ate": 11,
+     "tom": "neutro"
+    },
+    {
+     "id": "rebaixado",
+     "rotulo": "Queda",
+     "de": 17,
+     "ate": 20,
+     "tom": "ruim"
+    }
+   ],
+   "colunas": [
+    "titulo",
+    "libertadores",
+    "pre",
+    "sula",
+    "rebaixado"
+   ],
+   "calendario": {
+    "inicio": "2027-01-27",
+    "fim": "2027-12-01"
+   },
+   "premissas": [
+    "A tabela de 2027 ainda não saiu: os 380 jogos são conhecidos (todo par joga em cada casa), a ordem das rodadas é provisória.",
+    "Vagas continentais pela regra de 2026: 1º a 4º na fase de grupos da Libertadores, 5º na fase preliminar, os seis seguintes na Sul-Americana. A linha muda com os campeões das copas."
+   ],
+   "ano": 2027,
+   "times": [
+    "Flamengo",
+    "Palmeiras",
+    "Cruzeiro",
+    "Fluminense",
+    "Bahia",
+    "Athletico-PR",
+    "Santos",
+    "Red Bull Bragantino",
+    "Vasco",
+    "Atlético-MG",
+    "São Paulo",
+    "Corinthians",
+    "Coritiba",
+    "Vitória",
+    "Grêmio",
+    "Mirassol",
+    "Novorizontino",
+    "Juventude",
+    "Vila Nova",
+    "Fortaleza"
+   ],
+   "tabela": null
+  },
+  {
+   "id": "B",
+   "nome": "Série B",
+   "grupo": "nacional",
+   "tipo": "liga",
+   "formato": "acessoComPlayoff",
+   "turnos": 2,
+   "desempate": "cbf",
+   "gols": {
+    "total": 2.13,
+    "pesoCasa": 0.6
+   },
+   "zonas": [
+    {
+     "id": "direto",
+     "rotulo": "Direto",
+     "de": 1,
+     "ate": 2,
+     "tom": "bom"
+    },
+    {
+     "id": "playoff",
+     "rotulo": "Playoff",
+     "de": 3,
+     "ate": 6,
+     "tom": "neutro"
+    },
+    {
+     "id": "rebaixado",
+     "rotulo": "Queda",
+     "de": 17,
+     "ate": 20,
+     "tom": "ruim"
+    }
+   ],
+   "colunas": [
+    "acesso",
+    "direto",
+    "playoff",
+    "titulo",
+    "rebaixado"
+   ],
+   "calendario": {
+    "inicio": "2027-03-20",
+    "fim": "2027-11-27"
+   },
+   "premissas": [
+    "A tabela de 2027 ainda não saiu: a ordem das rodadas é provisória.",
+    "Formato de 2026: sobem os dois primeiros e os vencedores de 3º × 6º e 4º × 5º, em ida e volta, com a volta na casa do melhor colocado. O calendário de 2027 reserva 23 e 27/11 para o playoff; o regulamento de 2027 não saiu."
+   ],
+   "ano": 2027,
+   "times": [
+    "Botafogo",
+    "Internacional",
+    "Remo",
+    "Chapecoense",
+    "Criciúma",
+    "Atlético-GO",
+    "CRB",
+    "Goiás",
+    "Sport",
+    "Operário-PR",
+    "São Bernardo",
+    "Botafogo-SP",
+    "Athletic",
+    "Cuiabá",
+    "Náutico",
+    "Ceará",
+    "Maringá",
+    "Santa Cruz",
+    "Ferroviária",
+    "Inter de Limeira"
+   ],
+   "tabela": null
+  },
+  {
+   "id": "C",
+   "nome": "Série C",
+   "grupo": "nacional",
+   "tipo": "liga",
+   "formato": "quadrangulares",
+   "turnos": 1,
+   "desempate": "cbf",
+   "gols": {
+    "total": 2.23,
+    "pesoCasa": 0.6
+   },
+   "zonas": [
+    {
+     "id": "classificado",
+     "rotulo": "Entre os 8",
+     "de": 1,
+     "ate": 8,
+     "tom": "bom"
+    },
+    {
+     "id": "rebaixado",
+     "rotulo": "Queda",
+     "de": 23,
+     "ate": 24,
+     "tom": "ruim"
+    }
+   ],
+   "colunas": [
+    "classificado",
+    "acesso",
+    "titulo",
+    "rebaixado"
+   ],
+   "calendario": {
+    "inicio": "2027-04-04",
+    "fim": "2027-10-31"
+   },
+   "premissas": [
+    "24 clubes em turno único de 23 rodadas; a tabela não saiu e o mando é sorteado a cada simulação.",
+    "Segunda fase como em 2026: os oito primeiros em dois quadrangulares (1º, 4º, 5º, 8º e 2º, 3º, 6º, 7º), sobem os dois primeiros de cada grupo, os líderes fazem a final. Caem dois. A CBF disse que o formato se mantém; o regulamento de 2027 não saiu."
+   ],
+   "ano": 2027,
+   "times": [
+    "Avaí",
+    "Londrina",
+    "América-MG",
+    "Ponte Preta",
+    "Botafogo-PB",
+    "Brusque",
+    "Floresta",
+    "Paysandu",
+    "Ypiranga-RS",
+    "Guarani",
+    "Figueirense",
+    "Maranhão",
+    "Amazonas",
+    "Caxias",
+    "Ituano",
+    "Volta Redonda",
+    "Barra-SC",
+    "Anápolis",
+    "Gama",
+    "ASA",
+    "ABC",
+    "Uberlândia",
+    "Goiatuba",
+    "Nacional-AM"
+   ],
+   "tabela": null
+  },
+  {
+   "id": "D",
+   "nome": "Série D",
+   "grupo": "nacional",
+   "calendario": {
+    "inicio": "2027-04-04",
+    "fim": "2027-09-12"
+   },
+   "aguardando": "A lista dos 96 clubes de 2027 ainda não é definitiva e os 16 grupos só saem perto de março. Entra quando a CBF publicar os grupos."
+  },
+  {
+   "id": "CB",
+   "nome": "Copa do Brasil",
+   "grupo": "copas",
+   "calendario": {
+    "inicio": "2027-01-06",
+    "fim": "2027-12-05"
+   },
+   "aguardando": "Os 128 participantes e os confrontos da 1ª fase de 2027 ainda não estão no simulador. A competição começa em 06/01."
+  },
+  {
+   "id": "LIB",
+   "nome": "Libertadores",
+   "grupo": "copas",
+   "calendario": {
+    "inicio": "2027-02-03",
+    "fim": "2027-11-27"
+   },
+   "aguardando": "Participantes e sorteio de 2027 ainda não estão no simulador. A fase preliminar começa em 03/02 e os grupos são sorteados em 17/03."
+  },
+  {
+   "id": "SULA",
+   "nome": "Sul-Americana",
+   "grupo": "copas",
+   "calendario": {
+    "inicio": "2027-04-07",
+    "fim": "2027-11-20"
+   },
+   "aguardando": "Participantes e sorteio de 2027 ainda não estão no simulador. Os grupos começam em 07/04."
+  },
+  {
+   "id": "A1",
+   "nome": "Paulistão A1",
+   "grupo": "estadual",
+   "tipo": "estadual",
+   "formato": "mataMata8",
+   "turnos": 1,
+   "desempate": "sorteio",
+   "gols": {
+    "total": 2.24,
+    "pesoCasa": 0.563,
+    "descontoSerieA": -0.189
+   },
+   "fases": {
+    "quartas": "unico",
+    "semis": "unico",
+    "final": "idaVolta",
+    "premio": "titulo"
+   },
+   "zonas": [
+    {
+     "id": "classificado",
+     "rotulo": "Entre os 8",
+     "de": 1,
+     "ate": 8,
+     "tom": "bom"
+    },
+    {
+     "id": "rebaixado",
+     "rotulo": "Queda",
+     "de": 15,
+     "ate": 16,
+     "tom": "ruim"
+    }
+   ],
+   "colunas": [
+    "classificado",
+    "semi",
+    "final",
+    "titulo",
+    "rebaixado"
+   ],
+   "calendario": {
+    "inicio": "2027-01-10",
+    "fim": "2027-03-07"
+   },
+   "premissas": [
+    "Final em ida e volta: a FPF ainda não confirmou se serão dois jogos.",
+    "Datas-base da 1ª fase, que a FPF pode ajustar.",
+    "Regulamento de 2026 até sair o de 2027: desempate por vitórias, saldo, gols pró e sorteio (cartões não são simulados); quartas e semifinais em jogo único na casa da melhor campanha."
+   ],
+   "ano": 2027,
+   "times": [
+    "Palmeiras",
+    "Corinthians",
+    "São Paulo",
+    "Santos",
+    "Novorizontino",
+    "Red Bull Bragantino",
+    "Portuguesa-SP",
+    "Capivariano",
+    "Guarani",
+    "Botafogo-SP",
+    "Mirassol",
+    "Primavera-SP",
+    "São Bernardo",
+    "Noroeste",
+    "Juventus",
+    "Ferroviária"
+   ],
+   "tabela": [
+    {
+     "casa": "Juventus",
+     "fora": "São Bernardo",
+     "rodada": 1,
+     "data": "2027-01-10"
+    },
+    {
+     "casa": "Capivariano",
+     "fora": "Palmeiras",
+     "rodada": 1,
+     "data": "2027-01-10"
+    },
+    {
+     "casa": "Corinthians",
+     "fora": "Novorizontino",
+     "rodada": 1,
+     "data": "2027-01-10"
+    },
+    {
+     "casa": "Primavera-SP",
+     "fora": "Botafogo-SP",
+     "rodada": 1,
+     "data": "2027-01-10"
+    },
+    {
+     "casa": "Ferroviária",
+     "fora": "Portuguesa-SP",
+     "rodada": 1,
+     "data": "2027-01-10"
+    },
+    {
+     "casa": "Red Bull Bragantino",
+     "fora": "Noroeste",
+     "rodada": 1,
+     "data": "2027-01-10"
+    },
+    {
+     "casa": "Santos",
+     "fora": "Guarani",
+     "rodada": 1,
+     "data": "2027-01-10"
+    },
+    {
+     "casa": "São Paulo",
+     "fora": "Mirassol",
+     "rodada": 1,
+     "data": "2027-01-10"
+    },
+    {
+     "casa": "Botafogo-SP",
+     "fora": "Juventus",
+     "rodada": 2,
+     "data": "2027-01-13"
+    },
+    {
+     "casa": "Noroeste",
+     "fora": "Corinthians",
+     "rodada": 2,
+     "data": "2027-01-13"
+    },
+    {
+     "casa": "Guarani",
+     "fora": "Red Bull Bragantino",
+     "rodada": 2,
+     "data": "2027-01-13"
+    },
+    {
+     "casa": "Mirassol",
+     "fora": "Ferroviária",
+     "rodada": 2,
+     "data": "2027-01-13"
+    },
+    {
+     "casa": "Novorizontino",
+     "fora": "Capivariano",
+     "rodada": 2,
+     "data": "2027-01-13"
+    },
+    {
+     "casa": "Palmeiras",
+     "fora": "Santos",
+     "rodada": 2,
+     "data": "2027-01-13"
+    },
+    {
+     "casa": "Portuguesa-SP",
+     "fora": "São Paulo",
+     "rodada": 2,
+     "data": "2027-01-13"
+    },
+    {
+     "casa": "São Bernardo",
+     "fora": "Primavera-SP",
+     "rodada": 2,
+     "data": "2027-01-13"
+    },
+    {
+     "casa": "Botafogo-SP",
+     "fora": "Guarani",
+     "rodada": 3,
+     "data": "2027-01-17"
+    },
+    {
+     "casa": "Capivariano",
+     "fora": "São Bernardo",
+     "rodada": 3,
+     "data": "2027-01-17"
+    },
+    {
+     "casa": "Primavera-SP",
+     "fora": "Palmeiras",
+     "rodada": 3,
+     "data": "2027-01-17"
+    },
+    {
+     "casa": "Ferroviária",
+     "fora": "Noroeste",
+     "rodada": 3,
+     "data": "2027-01-17"
+    },
+    {
+     "casa": "Novorizontino",
+     "fora": "Red Bull Bragantino",
+     "rodada": 3,
+     "data": "2027-01-17"
+    },
+    {
+     "casa": "Portuguesa-SP",
+     "fora": "Mirassol",
+     "rodada": 3,
+     "data": "2027-01-17"
+    },
+    {
+     "casa": "Santos",
+     "fora": "Juventus",
+     "rodada": 3,
+     "data": "2027-01-17"
+    },
+    {
+     "casa": "São Paulo",
+     "fora": "Corinthians",
+     "rodada": 3,
+     "data": "2027-01-17"
+    },
+    {
+     "casa": "Juventus",
+     "fora": "Ferroviária",
+     "rodada": 4,
+     "data": "2027-01-20"
+    },
+    {
+     "casa": "Corinthians",
+     "fora": "Capivariano",
+     "rodada": 4,
+     "data": "2027-01-20"
+    },
+    {
+     "casa": "Noroeste",
+     "fora": "Primavera-SP",
+     "rodada": 4,
+     "data": "2027-01-20"
+    },
+    {
+     "casa": "Guarani",
+     "fora": "Palmeiras",
+     "rodada": 4,
+     "data": "2027-01-20"
+    },
+    {
+     "casa": "Mirassol",
+     "fora": "Botafogo-SP",
+     "rodada": 4,
+     "data": "2027-01-20"
+    },
+    {
+     "casa": "Red Bull Bragantino",
+     "fora": "Portuguesa-SP",
+     "rodada": 4,
+     "data": "2027-01-20"
+    },
+    {
+     "casa": "Santos",
+     "fora": "São Paulo",
+     "rodada": 4,
+     "data": "2027-01-20"
+    },
+    {
+     "casa": "São Bernardo",
+     "fora": "Novorizontino",
+     "rodada": 4,
+     "data": "2027-01-20"
+    },
+    {
+     "casa": "Botafogo-SP",
+     "fora": "Novorizontino",
+     "rodada": 5,
+     "data": "2027-01-24"
+    },
+    {
+     "casa": "Capivariano",
+     "fora": "Red Bull Bragantino",
+     "rodada": 5,
+     "data": "2027-01-24"
+    },
+    {
+     "casa": "Corinthians",
+     "fora": "Santos",
+     "rodada": 5,
+     "data": "2027-01-24"
+    },
+    {
+     "casa": "Guarani",
+     "fora": "Noroeste",
+     "rodada": 5,
+     "data": "2027-01-24"
+    },
+    {
+     "casa": "Mirassol",
+     "fora": "Primavera-SP",
+     "rodada": 5,
+     "data": "2027-01-24"
+    },
+    {
+     "casa": "Palmeiras",
+     "fora": "Ferroviária",
+     "rodada": 5,
+     "data": "2027-01-24"
+    },
+    {
+     "casa": "Portuguesa-SP",
+     "fora": "Juventus",
+     "rodada": 5,
+     "data": "2027-01-24"
+    },
+    {
+     "casa": "São Bernardo",
+     "fora": "São Paulo",
+     "rodada": 5,
+     "data": "2027-01-24"
+    },
+    {
+     "casa": "Juventus",
+     "fora": "Mirassol",
+     "rodada": 6,
+     "data": "2027-01-31"
+    },
+    {
+     "casa": "Noroeste",
+     "fora": "São Bernardo",
+     "rodada": 6,
+     "data": "2027-01-31"
+    },
+    {
+     "casa": "Primavera-SP",
+     "fora": "Capivariano",
+     "rodada": 6,
+     "data": "2027-01-31"
+    },
+    {
+     "casa": "Ferroviária",
+     "fora": "Guarani",
+     "rodada": 6,
+     "data": "2027-01-31"
+    },
+    {
+     "casa": "Novorizontino",
+     "fora": "Portuguesa-SP",
+     "rodada": 6,
+     "data": "2027-01-31"
+    },
+    {
+     "casa": "Palmeiras",
+     "fora": "Corinthians",
+     "rodada": 6,
+     "data": "2027-01-31"
+    },
+    {
+     "casa": "Red Bull Bragantino",
+     "fora": "Santos",
+     "rodada": 6,
+     "data": "2027-01-31"
+    },
+    {
+     "casa": "São Paulo",
+     "fora": "Botafogo-SP",
+     "rodada": 6,
+     "data": "2027-01-31"
+    },
+    {
+     "casa": "Juventus",
+     "fora": "Novorizontino",
+     "rodada": 7,
+     "data": "2027-02-06"
+    },
+    {
+     "casa": "Capivariano",
+     "fora": "Noroeste",
+     "rodada": 7,
+     "data": "2027-02-06"
+    },
+    {
+     "casa": "Corinthians",
+     "fora": "Primavera-SP",
+     "rodada": 7,
+     "data": "2027-02-06"
+    },
+    {
+     "casa": "Guarani",
+     "fora": "Mirassol",
+     "rodada": 7,
+     "data": "2027-02-06"
+    },
+    {
+     "casa": "Red Bull Bragantino",
+     "fora": "Ferroviária",
+     "rodada": 7,
+     "data": "2027-02-06"
+    },
+    {
+     "casa": "Santos",
+     "fora": "Portuguesa-SP",
+     "rodada": 7,
+     "data": "2027-02-06"
+    },
+    {
+     "casa": "São Bernardo",
+     "fora": "Botafogo-SP",
+     "rodada": 7,
+     "data": "2027-02-06"
+    },
+    {
+     "casa": "São Paulo",
+     "fora": "Palmeiras",
+     "rodada": 7,
+     "data": "2027-02-06"
+    },
+    {
+     "casa": "Botafogo-SP",
+     "fora": "Corinthians",
+     "rodada": 8,
+     "data": "2027-02-14"
+    },
+    {
+     "casa": "Noroeste",
+     "fora": "Juventus",
+     "rodada": 8,
+     "data": "2027-02-14"
+    },
+    {
+     "casa": "Primavera-SP",
+     "fora": "Guarani",
+     "rodada": 8,
+     "data": "2027-02-14"
+    },
+    {
+     "casa": "Ferroviária",
+     "fora": "São Bernardo",
+     "rodada": 8,
+     "data": "2027-02-14"
+    },
+    {
+     "casa": "Mirassol",
+     "fora": "Santos",
+     "rodada": 8,
+     "data": "2027-02-14"
+    },
+    {
+     "casa": "Novorizontino",
+     "fora": "São Paulo",
+     "rodada": 8,
+     "data": "2027-02-14"
+    },
+    {
+     "casa": "Palmeiras",
+     "fora": "Red Bull Bragantino",
+     "rodada": 8,
+     "data": "2027-02-14"
+    },
+    {
+     "casa": "Portuguesa-SP",
+     "fora": "Capivariano",
+     "rodada": 8,
+     "data": "2027-02-14"
+    }
+   ]
+  },
+  {
+   "id": "A2",
+   "nome": "Paulistão A2",
+   "grupo": "estadual",
+   "tipo": "estadual",
+   "formato": "mataMata8",
+   "turnos": 1,
+   "desempate": "sorteio",
+   "gols": {
+    "total": 2.24,
+    "pesoCasa": 0.563,
+    "descontoSerieA": -0.189
+   },
+   "fases": {
+    "quartas": "idaVolta",
+    "semis": "idaVolta",
+    "final": "idaVolta",
+    "premio": "acesso"
+   },
+   "zonas": [
+    {
+     "id": "classificado",
+     "rotulo": "Entre os 8",
+     "de": 1,
+     "ate": 8,
+     "tom": "bom"
+    },
+    {
+     "id": "rebaixado",
+     "rotulo": "Queda",
+     "de": 15,
+     "ate": 16,
+     "tom": "ruim"
+    }
+   ],
+   "colunas": [
+    "classificado",
+    "semi",
+    "acesso",
+    "titulo",
+    "rebaixado"
+   ],
+   "calendario": {
+    "inicio": "2027-01-17",
+    "fim": "2027-05-12"
+   },
+   "premissas": [
+    "Turno único de 15 rodadas; a tabela não saiu e o mando é sorteado a cada simulação.",
+    "Mata-mata em ida e volta com pênaltis, volta na casa da melhor campanha, e sobem os dois finalistas: o formato vem de uma única matéria de imprensa.",
+    "Participantes segundo a imprensa (28/10/2026)."
+   ],
+   "ano": 2027,
+   "times": [
+    "Água Santa",
+    "Inter de Limeira",
+    "Ituano",
+    "Linense",
+    "Marília",
+    "Monte Azul",
+    "Osasco Sporting",
+    "Ponte Preta",
+    "Portuguesa Santista",
+    "Santo André",
+    "São José-SP",
+    "Sertãozinho",
+    "Taubaté",
+    "Velo Clube",
+    "Votuporanguense",
+    "XV de Piracicaba"
+   ],
+   "tabela": null
+  }
+ ]
+}

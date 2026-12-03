@@ -1,0 +1,305 @@
+{
+ "_obs": "Paulistão A1 2027: potes e os 64 confrontos do sorteio de 10/11/2026 (Flashscore e TVT News coincidem), sem mando. Trazido do paulistao-2027. Serve de conferência independente para fontes/a1_tabela.json.",
+ "potes": {
+  "A": [
+   "Palmeiras",
+   "Corinthians",
+   "São Paulo",
+   "Santos"
+  ],
+  "B": [
+   "Novorizontino",
+   "Red Bull Bragantino",
+   "Portuguesa-SP",
+   "Capivariano"
+  ],
+  "C": [
+   "Guarani",
+   "Botafogo-SP",
+   "Mirassol",
+   "Primavera-SP"
+  ],
+  "D": [
+   "São Bernardo",
+   "Noroeste",
+   "Juventus",
+   "Ferroviária"
+  ]
+ },
+ "times": [
+  "Palmeiras",
+  "Corinthians",
+  "São Paulo",
+  "Santos",
+  "Novorizontino",
+  "Red Bull Bragantino",
+  "Portuguesa-SP",
+  "Capivariano",
+  "Guarani",
+  "Botafogo-SP",
+  "Mirassol",
+  "Primavera-SP",
+  "São Bernardo",
+  "Noroeste",
+  "Juventus",
+  "Ferroviária"
+ ],
+ "confrontos": [
+  [
+   "Palmeiras",
+   "Corinthians"
+  ],
+  [
+   "Palmeiras",
+   "São Paulo"
+  ],
+  [
+   "Palmeiras",
+   "Santos"
+  ],
+  [
+   "Palmeiras",
+   "Red Bull Bragantino"
+  ],
+  [
+   "Palmeiras",
+   "Capivariano"
+  ],
+  [
+   "Palmeiras",
+   "Guarani"
+  ],
+  [
+   "Palmeiras",
+   "Primavera-SP"
+  ],
+  [
+   "Palmeiras",
+   "Ferroviária"
+  ],
+  [
+   "Corinthians",
+   "São Paulo"
+  ],
+  [
+   "Corinthians",
+   "Santos"
+  ],
+  [
+   "Corinthians",
+   "Novorizontino"
+  ],
+  [
+   "Corinthians",
+   "Capivariano"
+  ],
+  [
+   "Corinthians",
+   "Botafogo-SP"
+  ],
+  [
+   "Corinthians",
+   "Primavera-SP"
+  ],
+  [
+   "Corinthians",
+   "Noroeste"
+  ],
+  [
+   "São Paulo",
+   "Santos"
+  ],
+  [
+   "São Paulo",
+   "Novorizontino"
+  ],
+  [
+   "São Paulo",
+   "Portuguesa-SP"
+  ],
+  [
+   "São Paulo",
+   "Botafogo-SP"
+  ],
+  [
+   "São Paulo",
+   "Mirassol"
+  ],
+  [
+   "São Paulo",
+   "São Bernardo"
+  ],
+  [
+   "Santos",
+   "Red Bull Bragantino"
+  ],
+  [
+   "Santos",
+   "Portuguesa-SP"
+  ],
+  [
+   "Santos",
+   "Guarani"
+  ],
+  [
+   "Santos",
+   "Mirassol"
+  ],
+  [
+   "Santos",
+   "Juventus"
+  ],
+  [
+   "Novorizontino",
+   "Red Bull Bragantino"
+  ],
+  [
+   "Novorizontino",
+   "Portuguesa-SP"
+  ],
+  [
+   "Novorizontino",
+   "Capivariano"
+  ],
+  [
+   "Novorizontino",
+   "Botafogo-SP"
+  ],
+  [
+   "Novorizontino",
+   "São Bernardo"
+  ],
+  [
+   "Novorizontino",
+   "Juventus"
+  ],
+  [
+   "Red Bull Bragantino",
+   "Portuguesa-SP"
+  ],
+  [
+   "Red Bull Bragantino",
+   "Capivariano"
+  ],
+  [
+   "Red Bull Bragantino",
+   "Guarani"
+  ],
+  [
+   "Red Bull Bragantino",
+   "Noroeste"
+  ],
+  [
+   "Red Bull Bragantino",
+   "Ferroviária"
+  ],
+  [
+   "Portuguesa-SP",
+   "Capivariano"
+  ],
+  [
+   "Portuguesa-SP",
+   "Mirassol"
+  ],
+  [
+   "Portuguesa-SP",
+   "Juventus"
+  ],
+  [
+   "Portuguesa-SP",
+   "Ferroviária"
+  ],
+  [
+   "Capivariano",
+   "Primavera-SP"
+  ],
+  [
+   "Capivariano",
+   "São Bernardo"
+  ],
+  [
+   "Capivariano",
+   "Noroeste"
+  ],
+  [
+   "Guarani",
+   "Botafogo-SP"
+  ],
+  [
+   "Guarani",
+   "Mirassol"
+  ],
+  [
+   "Guarani",
+   "Primavera-SP"
+  ],
+  [
+   "Guarani",
+   "Noroeste"
+  ],
+  [
+   "Guarani",
+   "Ferroviária"
+  ],
+  [
+   "Botafogo-SP",
+   "Mirassol"
+  ],
+  [
+   "Botafogo-SP",
+   "Primavera-SP"
+  ],
+  [
+   "Botafogo-SP",
+   "São Bernardo"
+  ],
+  [
+   "Botafogo-SP",
+   "Juventus"
+  ],
+  [
+   "Mirassol",
+   "Primavera-SP"
+  ],
+  [
+   "Mirassol",
+   "Juventus"
+  ],
+  [
+   "Mirassol",
+   "Ferroviária"
+  ],
+  [
+   "Primavera-SP",
+   "São Bernardo"
+  ],
+  [
+   "Primavera-SP",
+   "Noroeste"
+  ],
+  [
+   "São Bernardo",
+   "Noroeste"
+  ],
+  [
+   "São Bernardo",
+   "Juventus"
+  ],
+  [
+   "São Bernardo",
+   "Ferroviária"
+  ],
+  [
+   "Noroeste",
+   "Juventus"
+  ],
+  [
+   "Noroeste",
+   "Ferroviária"
+  ],
+  [
+   "Juventus",
+   "Ferroviária"
+  ]
+ ]
+}
