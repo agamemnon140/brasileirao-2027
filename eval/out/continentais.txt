@@ -1,0 +1,44 @@
+Copas continentais: 1560 jogos, 312+312+312+312 na escolha e 312 em 2026
+
+Brier P0     {"2022":0.6254,"2023":0.6138,"2024":0.6255,"2025":0.6298,"2026":0.6454}
+Brier P1     {"2022":0.5808,"2023":0.5675,"2024":0.5924,"2025":0.6142,"2026":0.6249}
+Brier P2log  {"2022":0.5767,"2023":0.5643,"2024":0.5954,"2025":0.6111,"2026":0.6207}
+Brier P2lin  {"2022":0.5779,"2023":0.5644,"2024":0.5924,"2025":0.6123,"2026":0.6222}
+
+P1 (país) × P0: 2022–25 −0.0349 [−0.0473; −0.0223] n=1248 · anos 4/4 (−0.0446 −0.0463 −0.0331 −0.0156) · 2026 −0.0205 [−0.0458; +0.0065] n=312 · calib 2.06→1.59 pp · ADOTA (passa em tudo)
+P2log × P1: 2022–25 −0.0019 [−0.0044; +0.0007] n=1248 · anos 3/4 (−0.0041 −0.0032 +0.0030 −0.0031) · 2026 −0.0042 [−0.0088; +0.0005] n=312 · calib 1.59→2.06 pp · não adota (falha a)
+P2lin × P1: 2022–25 −0.0020 [−0.0040; +0.0000] n=1248 · anos 4/4 (−0.0028 −0.0031 −0.0000 −0.0019) · 2026 −0.0027 [−0.0064; +0.0013] n=312 · calib 1.59→1.72 pp · não adota (falha a)
+P2lin × P2log: 2022–25 −0.0001 [−0.0016; +0.0013] n=1248 · anos 1/4 (+0.0012 +0.0001 −0.0030 +0.0012) · 2026 +0.0015 [−0.0007; +0.0037] n=312 · calib 2.06→1.72 pp · não adota (falha a, falha b, falha c)
+H1 (mando por país) × P1: 2022–25 −0.0011 [−0.0037; +0.0017] n=1248 · anos 2/4 (+0.0009 +0.0004 −0.0031 −0.0025) · 2026 −0.0004 [−0.0054; +0.0045] n=312 · calib 1.59→2.03 pp · não adota (falha a, falha b)
+ALTlin (altitude do jogo) × P1: 2022–25 −0.0127 [−0.0200; −0.0053] n=1248 · anos 4/4 (−0.0014 −0.0157 −0.0202 −0.0134) · 2026 −0.0110 [−0.0275; +0.0053] n=312 · calib 1.59→1.69 pp · ADOTA (passa em tudo)
+     só jogos com subida do visitante: 2022–25 −0.0457 [−0.0874; −0.0041] n=180 · anos 3/4 (+0.0409 −0.0457 −0.0987 −0.0697) · 2026 −0.0106 [−0.1004; +0.0746] n=49 · calib 4.69→5.75 pp · não adota (falha d)
+     só brasileiro subindo: 2022–25 −0.0653 [−0.1446; +0.0115] n=51 · anos 3/4 (+0.0073 −0.0629 −0.1516 −0.0563) · 2026 −0.1346 [−0.2947; +0.0393] n=16 · calib 14.82→6.87 pp · não adota (falha a)
+     jogos sem subida (não deveria mudar): 2022–25 −0.0071 [−0.0126; −0.0019] n=1068 · anos 4/4 (−0.0079 −0.0112 −0.0070 −0.0022) · 2026 −0.0111 [−0.0219; −0.0006] n=263 · calib 1.13→1.47 pp · ADOTA (passa em tudo)
+     γ 2022-2025: 0.372 ± 0.041 por km de subida → La Paz para clube do nível do mar (2,14 km): gols do mandante ×2.22, do visitante ×0.45
+     γ 2022-2026: 0.372 ± 0.037 por km de subida → La Paz para clube do nível do mar (2,14 km): gols do mandante ×2.22, do visitante ×0.45
+ALTdeg (altitude do jogo) × P1: 2022–25 −0.0082 [−0.0145; −0.0018] n=1248 · anos 3/4 (+0.0065 −0.0138 −0.0110 −0.0146) · 2026 −0.0041 [−0.0182; +0.0101] n=312 · calib 1.59→1.59 pp · ADOTA (passa em tudo)
+     só jogos com subida do visitante: 2022–25 −0.0196 [−0.0556; +0.0166] n=180 · anos 3/4 (+0.0867 −0.0403 −0.0298 −0.0804) · 2026 +0.0142 [−0.0634; +0.0923] n=49 · calib 4.69→7.23 pp · não adota (falha a, falha c, falha d)
+     só brasileiro subindo: 2022–25 −0.0258 [−0.0917; +0.0417] n=51 · anos 3/4 (+0.0989 −0.0159 −0.0964 −0.0772) · 2026 −0.0790 [−0.2080; +0.0580] n=16 · calib 14.82→12.25 pp · não adota (falha a)
+     jogos sem subida (não deveria mudar): 2022–25 −0.0063 [−0.0107; −0.0020] n=1068 · anos 4/4 (−0.0059 −0.0098 −0.0078 −0.0015) · 2026 −0.0075 [−0.0165; +0.0011] n=263 · calib 1.13→1.50 pp · ADOTA (passa em tudo)
+     γ 2022-2025: 0.510 ± 0.069 por jogo no degrau → gols do mandante ×1.66, do visitante ×0.60
+     γ 2022-2026: 0.497 ± 0.061 por jogo no degrau → gols do mandante ×1.64, do visitante ×0.61
+ALTlin × ALTdeg: 2022–25 −0.0045 [−0.0078; −0.0012] n=1248 · anos 3/4 (−0.0079 −0.0020 −0.0092 +0.0012) · 2026 −0.0069 [−0.0134; −0.0004] n=312 · calib 1.59→1.69 pp · ADOTA (passa em tudo)
+ALT2 (duas inclinações) × P1: 2022–25 −0.0134 [−0.0208; −0.0060] n=1248 · anos 4/4 (−0.0032 −0.0145 −0.0241 −0.0120) · 2026 −0.0149 [−0.0322; +0.0019] n=312 · calib 1.59→1.80 pp · ADOTA (passa em tudo)
+ALT2 × ALTlin: 2022–25 −0.0008 [−0.0030; +0.0015] n=1248 · anos 2/4 (−0.0018 +0.0012 −0.0039 +0.0014) · 2026 −0.0039 [−0.0089; +0.0018] n=312 · calib 1.69→1.80 pp · não adota (falha a, falha b)
+     só jogos com subida do visitante: 2022–25 −0.0504 [−0.0937; −0.0062] n=180 · anos 3/4 (+0.0310 −0.0410 −0.1323 −0.0528) · 2026 −0.0276 [−0.1233; +0.0630] n=49 · calib 4.69→5.27 pp · não adota (falha d)
+     γ 2022-2025: até 2.800 m 0.241 ± 0.062 por km; acima 0.712 ± 0.123 por km → clube do nível do mar em Bogotá (2.640): mandante ×1.32, visitante ×0.76; Quito (2.800): mandante ×1.37, visitante ×0.73; Cusco (3.400): mandante ×2.10, visitante ×0.48; La Paz (3.640): mandante ×2.49, visitante ×0.40; El Alto (4.090): mandante ×3.42, visitante ×0.29
+     γ 2022-2026: até 2.800 m 0.236 ± 0.055 por km; acima 0.726 ± 0.111 por km → clube do nível do mar em Bogotá (2.640): mandante ×1.31, visitante ×0.76; Quito (2.800): mandante ×1.36, visitante ×0.74; Cusco (3.400): mandante ×2.10, visitante ×0.48; La Paz (3.640): mandante ×2.50, visitante ×0.40; El Alto (4.090): mandante ×3.47, visitante ×0.29
+  jogos na serra (sede ≥ 1.500 m): 204 em 2022–25, 50 em 2026; com subida do visitante: 180 e 49
+peso 0 × peso 1: 2022–25 +0.0036 [−0.0005; +0.0078] n=1248 · anos 0/4 (+0.0037 +0.0024 +0.0037 +0.0046) · 2026 −0.0001 [−0.0082; +0.0084] n=312 · calib 1.69→1.87 pp · não adota (falha a, falha b)
+peso 0.5 × peso 1: 2022–25 +0.0007 [−0.0012; +0.0027] n=1248 · anos 0/4 (+0.0005 +0.0003 +0.0009 +0.0012) · 2026 −0.0010 [−0.0049; +0.0031] n=312 · calib 1.69→1.48 pp · não adota (falha a, falha b)
+peso 2 × peso 1: 2022–25 +0.0027 [−0.0008; +0.0060] n=1248 · anos 0/4 (+0.0045 +0.0023 +0.0021 +0.0019) · 2026 +0.0054 [−0.0017; +0.0122] n=312 · calib 1.69→1.42 pp · não adota (falha a, falha b, falha c)
+
+[só jogos Brasil × estrangeiro] P1 × P0: 2022–25 −0.0620 [−0.0854; −0.0383] n=501 · anos 4/4 (−0.0699 −0.0721 −0.0731 −0.0328) · 2026 −0.0518 [−0.0979; −0.0042] n=128 · calib 2.21→2.11 pp · ADOTA (passa em tudo)
+
+Coeficientes 2022-2025 (1245 jogos): total 2.292, pesoCasa 0.567
+  país (ρ, Brasil = 0): ARG -0.09±0.04  BOL -0.86±0.06  CHI -0.41±0.05  COL -0.28±0.06  ECU -0.32±0.05  PAR -0.35±0.05  PER -0.52±0.06  URU -0.36±0.06  VEN -0.75±0.06
+  altitude (lin): 0.372 ± 0.041
+
+Coeficientes 2022-2026 (1557 jogos): total 2.254, pesoCasa 0.563
+  país (ρ, Brasil = 0): ARG -0.10±0.03  BOL -0.85±0.06  CHI -0.38±0.05  COL -0.30±0.05  ECU -0.33±0.05  PAR -0.35±0.05  PER -0.53±0.05  URU -0.33±0.05  VEN -0.68±0.05
+  altitude (lin): 0.372 ± 0.037

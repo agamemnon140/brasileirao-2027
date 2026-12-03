@@ -1,0 +1,11 @@
+{
+  "name": "brasileirao-2027",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "description": "Simulador Monte Carlo da temporada 2027 do futebol brasileiro",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test \"test/**/*.test.mjs\""
+  }
+}

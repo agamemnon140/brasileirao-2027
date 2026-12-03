@@ -1,0 +1,68 @@
+name: Coletar dados
+
+# Lê as fontes pedidas em scripts/coleta/pedido.json e grava em data/, no mesmo ramo.
+# Dispara quando o pedido muda num ramo eval/** (ou à mão). Só faz leitura comum das
+# fontes; fonte que recusa falha o passo e não é contornada.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ['eval/**']
+    paths: ['scripts/coleta/pedido.json']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: coleta-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  coletar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+
+      - name: CBF (API do site)
+        id: cbf
+        continue-on-error: true
+        env:
+          NODE_EXTRA_CA_CERTS: ${{ github.workspace }}/scripts/sonda/cbf-ca.pem
+        run: |
+          node -e '
+            const p = JSON.parse(require("fs").readFileSync("scripts/coleta/pedido.json", "utf8"));
+            for (const x of p.cbf || []) console.log(x.comp + " " + x.anos);
+          ' | while read comp anos; do
+            node scripts/coleta/cbf.mjs --comp "$comp" --anos "$anos" || echo "falhou" >> "$RUNNER_TEMP/falhas"
+          done
+          test ! -s "$RUNNER_TEMP/falhas"
+
+      - name: Copas continentais (Wikipédia em inglês)
+        id: conmebol
+        continue-on-error: true
+        run: |
+          anos=$(node -e 'const p = JSON.parse(require("fs").readFileSync("scripts/coleta/pedido.json", "utf8")); process.stdout.write((p.conmebol && p.conmebol.anos) || "")')
+          if [ -n "$anos" ]; then python3 scripts/coleta/conmebol_wikipedia.py --anos "$anos" --amostra; else echo "Nada pedido."; fi
+
+      # Grava o que foi coletado mesmo quando alguma coleta não fechou: o dado bruto é o
+      # que permite investigar. O job termina vermelho no passo seguinte.
+      - name: Commit se mudou
+        if: always()
+        run: |
+          if [ -n "$(git status --porcelain data)" ]; then
+            git config user.name  "coleta-bot"
+            git config user.email "actions@users.noreply.github.com"
+            git add data
+            git commit -m "dados: coleta de $(date -u +%d/%m/%Y) [skip ci]"
+            git push
+          else
+            echo "Sem mudanças."
+          fi
+
+      - name: Falhar se alguma coleta não fechou
+        if: steps.cbf.outcome == 'failure' || steps.conmebol.outcome == 'failure'
+        run: exit 1

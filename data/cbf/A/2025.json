@@ -1,0 +1,9169 @@
+{
+ "fonte": "https://www.cbf.com.br/api/cbf/jogos/campeonato/12606/rodada/<n>/fase",
+ "comp": "A",
+ "ano": 2025,
+ "id_campeonato": "12606",
+ "lidoEm": "2026-12-03T15:25:21.850Z",
+ "rodadas": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29,
+  30,
+  31,
+  32,
+  33,
+  34,
+  35,
+  36,
+  37,
+  38
+ ],
+ "jogos": [
+  {
+   "id_jogo": "828984",
+   "num_jogo": "4",
+   "rodada": "1",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20005",
+    "nome": "São Paulo",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20010",
+    "nome": "Sport Recife",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Morumbi - Sao Paulo - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 29/03/2025",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "828986",
+   "num_jogo": "6",
+   "rodada": "1",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "59849",
+    "nome": "Cruzeiro",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20385",
+    "nome": "Mirassol",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Mineirão - Belo Horizonte - MG",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 29/03/2025",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "828987",
+   "num_jogo": "7",
+   "rodada": "1",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20013",
+    "nome": "Grêmio",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "62194",
+    "nome": "Atlético Mineiro",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Arena do Grêmio - Porto Alegre - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 29/03/2025",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "828989",
+   "num_jogo": "9",
+   "rodada": "1",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "63238",
+    "nome": "Fortaleza SAF",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20014",
+    "nome": "Fluminense",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Arena Castelão - Fortaleza - CE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 29/03/2025",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "828990",
+   "num_jogo": "10",
+   "rodada": "1",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20027",
+    "nome": "Juventude",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20018",
+    "nome": "Vitória",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Alfredo Jaconi - Caxias do Sul - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 29/03/2025",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "828981",
+   "num_jogo": "1",
+   "rodada": "1",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20016",
+    "nome": "Flamengo",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20011",
+    "nome": "Internacional",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Maracanã - Rio de Janeiro - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 29/03/2025",
+   "hora": "21:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "828983",
+   "num_jogo": "3",
+   "rodada": "1",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20002",
+    "nome": "Palmeiras",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "60175",
+    "nome": "Botafogo",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Nubank Parque  - Sao Paulo - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 30/03/2025",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "828982",
+   "num_jogo": "2",
+   "rodada": "1",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "60646",
+    "nome": "Vasco da Gama Saf",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20008",
+    "nome": "Santos FC",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "São Januário - Rio de Janeiro - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 30/03/2025",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "828988",
+   "num_jogo": "8",
+   "rodada": "1",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "61377",
+    "nome": "Bahia",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20001",
+    "nome": "Corinthians",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Arena Fonte Nova - Salvador - BA",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 30/03/2025",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "828985",
+   "num_jogo": "5",
+   "rodada": "1",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20007",
+    "nome": "Red Bull Bragantino",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20031",
+    "nome": "Ceará",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Nabi Abi Chedid - Braganca Paulista - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 31/03/2025",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "828993",
+   "num_jogo": "13",
+   "rodada": "2",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20001",
+    "nome": "Corinthians",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "60646",
+    "nome": "Vasco da Gama Saf",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Neo Química Arena - Sao Paulo - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 05/04/2025",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "828999",
+   "num_jogo": "19",
+   "rodada": "2",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20031",
+    "nome": "Ceará",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20013",
+    "nome": "Grêmio",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Arena Castelão - Fortaleza - CE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 05/04/2025",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "828992",
+   "num_jogo": "12",
+   "rodada": "2",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "60175",
+    "nome": "Botafogo",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20027",
+    "nome": "Juventude",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Nilton Santos - Rio de Janeiro - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 05/04/2025",
+   "hora": "21:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "828991",
+   "num_jogo": "11",
+   "rodada": "2",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20014",
+    "nome": "Fluminense",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20007",
+    "nome": "Red Bull Bragantino",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Maracanã - Rio de Janeiro - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 06/04/2025",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "828996",
+   "num_jogo": "16",
+   "rodada": "2",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "62194",
+    "nome": "Atlético Mineiro",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20005",
+    "nome": "São Paulo",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Mineirão - Belo Horizonte - MG",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 06/04/2025",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "828997",
+   "num_jogo": "17",
+   "rodada": "2",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20011",
+    "nome": "Internacional",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "59849",
+    "nome": "Cruzeiro",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Beira-Rio - Porto Alegre - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 06/04/2025",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "828998",
+   "num_jogo": "18",
+   "rodada": "2",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20018",
+    "nome": "Vitória",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20016",
+    "nome": "Flamengo",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Manoel Barradas - Salvador - BA",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 06/04/2025",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "829000",
+   "num_jogo": "20",
+   "rodada": "2",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20010",
+    "nome": "Sport Recife",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20002",
+    "nome": "Palmeiras",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Ilha do Retiro - Recife - PE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 06/04/2025",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "828995",
+   "num_jogo": "15",
+   "rodada": "2",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20385",
+    "nome": "Mirassol",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "63238",
+    "nome": "Fortaleza SAF",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "José Maria de Campos Maia - Mirassol - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 06/04/2025",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "828994",
+   "num_jogo": "14",
+   "rodada": "2",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20008",
+    "nome": "Santos FC",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "61377",
+    "nome": "Bahia",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Vila Belmiro - Santos - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 06/04/2025",
+   "hora": "20:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "829005",
+   "num_jogo": "25",
+   "rodada": "3",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20007",
+    "nome": "Red Bull Bragantino",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "60175",
+    "nome": "Botafogo",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Nabi Abi Chedid - Braganca Paulista - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 12/04/2025",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 3
+  },
+  {
+   "id_jogo": "829010",
+   "num_jogo": "30",
+   "rodada": "3",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20027",
+    "nome": "Juventude",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20031",
+    "nome": "Ceará",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Alfredo Jaconi - Caxias do Sul - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 12/04/2025",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 3
+  },
+  {
+   "id_jogo": "829003",
+   "num_jogo": "23",
+   "rodada": "3",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20002",
+    "nome": "Palmeiras",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20001",
+    "nome": "Corinthians",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Arena Barueri - Barueri - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 12/04/2025",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 3
+  },
+  {
+   "id_jogo": "829002",
+   "num_jogo": "22",
+   "rodada": "3",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "60646",
+    "nome": "Vasco da Gama Saf",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20010",
+    "nome": "Sport Recife",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "São Januário - Rio de Janeiro - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 12/04/2025",
+   "hora": "21:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 3
+  },
+  {
+   "id_jogo": "829008",
+   "num_jogo": "28",
+   "rodada": "3",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "61377",
+    "nome": "Bahia",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20385",
+    "nome": "Mirassol",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Arena Fonte Nova - Salvador - BA",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 13/04/2025",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 3
+  },
+  {
+   "id_jogo": "829004",
+   "num_jogo": "24",
+   "rodada": "3",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20005",
+    "nome": "São Paulo",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "59849",
+    "nome": "Cruzeiro",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Morumbi - Sao Paulo - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 13/04/2025",
+   "hora": "17:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 3
+  },
+  {
+   "id_jogo": "829007",
+   "num_jogo": "27",
+   "rodada": "3",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20013",
+    "nome": "Grêmio",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20016",
+    "nome": "Flamengo",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Arena do Grêmio - Porto Alegre - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 13/04/2025",
+   "hora": "17:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 3
+  },
+  {
+   "id_jogo": "829001",
+   "num_jogo": "21",
+   "rodada": "3",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20014",
+    "nome": "Fluminense",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20008",
+    "nome": "Santos FC",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Maracanã - Rio de Janeiro - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 13/04/2025",
+   "hora": "19:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 3
+  },
+  {
+   "id_jogo": "829009",
+   "num_jogo": "29",
+   "rodada": "3",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "63238",
+    "nome": "Fortaleza SAF",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20011",
+    "nome": "Internacional",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Arena Castelão - Fortaleza - CE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 13/04/2025",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 3
+  },
+  {
+   "id_jogo": "829006",
+   "num_jogo": "26",
+   "rodada": "3",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "62194",
+    "nome": "Atlético Mineiro",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20018",
+    "nome": "Vitória",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Mineirão - Belo Horizonte - MG",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 13/04/2025",
+   "hora": "20:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 3
+  },
+  {
+   "id_jogo": "829019",
+   "num_jogo": "39",
+   "rodada": "4",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20031",
+    "nome": "Ceará",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "60646",
+    "nome": "Vasco da Gama Saf",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Arena Castelão - Fortaleza - CE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 15/04/2025",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 4
+  },
+  {
+   "id_jogo": "829012",
+   "num_jogo": "32",
+   "rodada": "4",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "60175",
+    "nome": "Botafogo",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20005",
+    "nome": "São Paulo",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Nilton Santos - Rio de Janeiro - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 16/04/2025",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 4
+  },
+  {
+   "id_jogo": "829015",
+   "num_jogo": "35",
+   "rodada": "4",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20385",
+    "nome": "Mirassol",
+    "gols": "4",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20013",
+    "nome": "Grêmio",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "José Maria de Campos Maia - Mirassol - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 16/04/2025",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 4
+  },
+  {
+   "id_jogo": "829020",
+   "num_jogo": "40",
+   "rodada": "4",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20010",
+    "nome": "Sport Recife",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20007",
+    "nome": "Red Bull Bragantino",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Ilha do Retiro - Recife - PE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 16/04/2025",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 4
+  },
+  {
+   "id_jogo": "829017",
+   "num_jogo": "37",
+   "rodada": "4",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20011",
+    "nome": "Internacional",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20002",
+    "nome": "Palmeiras",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Beira-Rio - Porto Alegre - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 16/04/2025",
+   "hora": "19:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 4
+  },
+  {
+   "id_jogo": "829013",
+   "num_jogo": "33",
+   "rodada": "4",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20001",
+    "nome": "Corinthians",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20014",
+    "nome": "Fluminense",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Neo Química Arena - Sao Paulo - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 16/04/2025",
+   "hora": "19:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 4
+  },
+  {
+   "id_jogo": "829014",
+   "num_jogo": "34",
+   "rodada": "4",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20008",
+    "nome": "Santos FC",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "62194",
+    "nome": "Atlético Mineiro",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Vila Belmiro - Santos - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 16/04/2025",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 4
+  },
+  {
+   "id_jogo": "829018",
+   "num_jogo": "38",
+   "rodada": "4",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20018",
+    "nome": "Vitória",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "63238",
+    "nome": "Fortaleza SAF",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Manoel Barradas - Salvador - BA",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 16/04/2025",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 4
+  },
+  {
+   "id_jogo": "829011",
+   "num_jogo": "31",
+   "rodada": "4",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20016",
+    "nome": "Flamengo",
+    "gols": "6",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20027",
+    "nome": "Juventude",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Maracanã - Rio de Janeiro - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 16/04/2025",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 4
+  },
+  {
+   "id_jogo": "829016",
+   "num_jogo": "36",
+   "rodada": "4",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "59849",
+    "nome": "Cruzeiro",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "61377",
+    "nome": "Bahia",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Mineirão - Belo Horizonte - MG",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 17/04/2025",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 4
+  },
+  {
+   "id_jogo": "829069",
+   "num_jogo": "43",
+   "rodada": "5",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20001",
+    "nome": "Corinthians",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20010",
+    "nome": "Sport Recife",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Neo Química Arena - Sao Paulo - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 19/04/2025",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 5
+  },
+  {
+   "id_jogo": "829068",
+   "num_jogo": "42",
+   "rodada": "5",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "60646",
+    "nome": "Vasco da Gama Saf",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20016",
+    "nome": "Flamengo",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Maracanã - Rio de Janeiro - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 19/04/2025",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 5
+  },
+  {
+   "id_jogo": "829073",
+   "num_jogo": "47",
+   "rodada": "5",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20013",
+    "nome": "Grêmio",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20011",
+    "nome": "Internacional",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Arena do Grêmio - Porto Alegre - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 19/04/2025",
+   "hora": "21:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 5
+  },
+  {
+   "id_jogo": "829076",
+   "num_jogo": "50",
+   "rodada": "5",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20027",
+    "nome": "Juventude",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20385",
+    "nome": "Mirassol",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Alfredo Jaconi - Caxias do Sul - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 20/04/2025",
+   "hora": "11:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 5
+  },
+  {
+   "id_jogo": "829072",
+   "num_jogo": "46",
+   "rodada": "5",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "62194",
+    "nome": "Atlético Mineiro",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "60175",
+    "nome": "Botafogo",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Mineirão - Belo Horizonte - MG",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 20/04/2025",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 5
+  },
+  {
+   "id_jogo": "829070",
+   "num_jogo": "44",
+   "rodada": "5",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20005",
+    "nome": "São Paulo",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20008",
+    "nome": "Santos FC",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Morumbi - Sao Paulo - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 20/04/2025",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 5
+  },
+  {
+   "id_jogo": "829067",
+   "num_jogo": "41",
+   "rodada": "5",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20014",
+    "nome": "Fluminense",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20018",
+    "nome": "Vitória",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Maracanã - Rio de Janeiro - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 20/04/2025",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 5
+  },
+  {
+   "id_jogo": "829075",
+   "num_jogo": "49",
+   "rodada": "5",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "63238",
+    "nome": "Fortaleza SAF",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20002",
+    "nome": "Palmeiras",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Arena Castelão - Fortaleza - CE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 20/04/2025",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 5
+  },
+  {
+   "id_jogo": "829071",
+   "num_jogo": "45",
+   "rodada": "5",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20007",
+    "nome": "Red Bull Bragantino",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "59849",
+    "nome": "Cruzeiro",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Nabi Abi Chedid - Braganca Paulista - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 20/04/2025",
+   "hora": "20:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 5
+  },
+  {
+   "id_jogo": "829074",
+   "num_jogo": "48",
+   "rodada": "5",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "61377",
+    "nome": "Bahia",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20031",
+    "nome": "Ceará",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Arena Fonte Nova - Salvador - BA",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 21/04/2025",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 5
+  },
+  {
+   "id_jogo": "829083",
+   "num_jogo": "57",
+   "rodada": "6",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20011",
+    "nome": "Internacional",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20027",
+    "nome": "Juventude",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Beira-Rio - Porto Alegre - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 26/04/2025",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 6
+  },
+  {
+   "id_jogo": "829085",
+   "num_jogo": "59",
+   "rodada": "6",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20031",
+    "nome": "Ceará",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20005",
+    "nome": "São Paulo",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Arena Castelão - Fortaleza - CE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 26/04/2025",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 6
+  },
+  {
+   "id_jogo": "829081",
+   "num_jogo": "55",
+   "rodada": "6",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20385",
+    "nome": "Mirassol",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "62194",
+    "nome": "Atlético Mineiro",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "José Maria de Campos Maia - Mirassol - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 26/04/2025",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 6
+  },
+  {
+   "id_jogo": "829086",
+   "num_jogo": "60",
+   "rodada": "6",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20010",
+    "nome": "Sport Recife",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "63238",
+    "nome": "Fortaleza SAF",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Ilha do Retiro - Recife - PE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 26/04/2025",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 6
+  },
+  {
+   "id_jogo": "829078",
+   "num_jogo": "52",
+   "rodada": "6",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "60175",
+    "nome": "Botafogo",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20014",
+    "nome": "Fluminense",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Nilton Santos - Rio de Janeiro - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 26/04/2025",
+   "hora": "21:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 6
+  },
+  {
+   "id_jogo": "829077",
+   "num_jogo": "51",
+   "rodada": "6",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20016",
+    "nome": "Flamengo",
+    "gols": "4",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20001",
+    "nome": "Corinthians",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Maracanã - Rio de Janeiro - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 27/04/2025",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 6
+  },
+  {
+   "id_jogo": "829079",
+   "num_jogo": "53",
+   "rodada": "6",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20002",
+    "nome": "Palmeiras",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "61377",
+    "nome": "Bahia",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Nubank Parque  - Sao Paulo - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 27/04/2025",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 6
+  },
+  {
+   "id_jogo": "829082",
+   "num_jogo": "56",
+   "rodada": "6",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "59849",
+    "nome": "Cruzeiro",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "60646",
+    "nome": "Vasco da Gama Saf",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Parque do Sabiá - Uberlandia - MG",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 27/04/2025",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 6
+  },
+  {
+   "id_jogo": "829084",
+   "num_jogo": "58",
+   "rodada": "6",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20018",
+    "nome": "Vitória",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20013",
+    "nome": "Grêmio",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Manoel Barradas - Salvador - BA",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 27/04/2025",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 6
+  },
+  {
+   "id_jogo": "829080",
+   "num_jogo": "54",
+   "rodada": "6",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20008",
+    "nome": "Santos FC",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20007",
+    "nome": "Red Bull Bragantino",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Vila Belmiro - Santos - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 27/04/2025",
+   "hora": "20:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 6
+  },
+  {
+   "id_jogo": "829186",
+   "num_jogo": "64",
+   "rodada": "7",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20005",
+    "nome": "São Paulo",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "63238",
+    "nome": "Fortaleza SAF",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Morumbi - Sao Paulo - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 02/05/2025",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 7
+  },
+  {
+   "id_jogo": "829183",
+   "num_jogo": "61",
+   "rodada": "7",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20014",
+    "nome": "Fluminense",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20010",
+    "nome": "Sport Recife",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Maracanã - Rio de Janeiro - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 03/05/2025",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 7
+  },
+  {
+   "id_jogo": "829185",
+   "num_jogo": "63",
+   "rodada": "7",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20001",
+    "nome": "Corinthians",
+    "gols": "4",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20011",
+    "nome": "Internacional",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Neo Química Arena - Sao Paulo - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 03/05/2025",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 7
+  },
+  {
+   "id_jogo": "829191",
+   "num_jogo": "69",
+   "rodada": "7",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20031",
+    "nome": "Ceará",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20018",
+    "nome": "Vitória",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Presidente Vargas - Fortaleza - CE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 03/05/2025",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 7
+  },
+  {
+   "id_jogo": "829190",
+   "num_jogo": "68",
+   "rodada": "7",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "61377",
+    "nome": "Bahia",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "60175",
+    "nome": "Botafogo",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Arena Fonte Nova - Salvador - BA",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 03/05/2025",
+   "hora": "21:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 7
+  },
+  {
+   "id_jogo": "829189",
+   "num_jogo": "67",
+   "rodada": "7",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20013",
+    "nome": "Grêmio",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20008",
+    "nome": "Santos FC",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Arena do Grêmio - Porto Alegre - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 04/05/2025",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 7
+  },
+  {
+   "id_jogo": "829184",
+   "num_jogo": "62",
+   "rodada": "7",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "60646",
+    "nome": "Vasco da Gama Saf",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20002",
+    "nome": "Palmeiras",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Mané Garrincha - Brasilia - DF",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 04/05/2025",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 7
+  },
+  {
+   "id_jogo": "829188",
+   "num_jogo": "66",
+   "rodada": "7",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "59849",
+    "nome": "Cruzeiro",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20016",
+    "nome": "Flamengo",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Mineirão - Belo Horizonte - MG",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 04/05/2025",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 7
+  },
+  {
+   "id_jogo": "829187",
+   "num_jogo": "65",
+   "rodada": "7",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20007",
+    "nome": "Red Bull Bragantino",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20385",
+    "nome": "Mirassol",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": " Cícero de Souza Marques - Braganca Paulista - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 05/05/2025",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 7
+  },
+  {
+   "id_jogo": "829192",
+   "num_jogo": "70",
+   "rodada": "7",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20027",
+    "nome": "Juventude",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "62194",
+    "nome": "Atlético Mineiro",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Alfredo Jaconi - Caxias do Sul - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 05/05/2025",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 7
+  },
+  {
+   "id_jogo": "829201",
+   "num_jogo": "79",
+   "rodada": "8",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "63238",
+    "nome": "Fortaleza SAF",
+    "gols": "5",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20027",
+    "nome": "Juventude",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Presidente Vargas - Fortaleza - CE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 10/05/2025",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 8
+  },
+  {
+   "id_jogo": "829197",
+   "num_jogo": "75",
+   "rodada": "8",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20385",
+    "nome": "Mirassol",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20001",
+    "nome": "Corinthians",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "José Maria de Campos Maia - Mirassol - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 10/05/2025",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 8
+  },
+  {
+   "id_jogo": "829199",
+   "num_jogo": "77",
+   "rodada": "8",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20013",
+    "nome": "Grêmio",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20007",
+    "nome": "Red Bull Bragantino",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Arena do Grêmio - Porto Alegre - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 10/05/2025",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 8
+  },
+  {
+   "id_jogo": "829200",
+   "num_jogo": "78",
+   "rodada": "8",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20018",
+    "nome": "Vitória",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "60646",
+    "nome": "Vasco da Gama Saf",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Manoel Barradas - Salvador - BA",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 10/05/2025",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 8
+  },
+  {
+   "id_jogo": "829193",
+   "num_jogo": "71",
+   "rodada": "8",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20016",
+    "nome": "Flamengo",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "61377",
+    "nome": "Bahia",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Maracanã - Rio de Janeiro - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 10/05/2025",
+   "hora": "21:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 8
+  },
+  {
+   "id_jogo": "829202",
+   "num_jogo": "80",
+   "rodada": "8",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20010",
+    "nome": "Sport Recife",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "59849",
+    "nome": "Cruzeiro",
+    "gols": "4",
+    "panaltis": "0"
+   },
+   "local": "Ilha do Retiro - Recife - PE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 11/05/2025",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 8
+  },
+  {
+   "id_jogo": "829195",
+   "num_jogo": "73",
+   "rodada": "8",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20002",
+    "nome": "Palmeiras",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20005",
+    "nome": "São Paulo",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Arena Barueri - Barueri - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 11/05/2025",
+   "hora": "17:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 8
+  },
+  {
+   "id_jogo": "829198",
+   "num_jogo": "76",
+   "rodada": "8",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "62194",
+    "nome": "Atlético Mineiro",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20014",
+    "nome": "Fluminense",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "ARENA MRV - Belo Horizonte - MG",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 11/05/2025",
+   "hora": "17:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 8
+  },
+  {
+   "id_jogo": "829194",
+   "num_jogo": "72",
+   "rodada": "8",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "60175",
+    "nome": "Botafogo",
+    "gols": "4",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20011",
+    "nome": "Internacional",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Nilton Santos - Rio de Janeiro - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 11/05/2025",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 8
+  },
+  {
+   "id_jogo": "829196",
+   "num_jogo": "74",
+   "rodada": "8",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20008",
+    "nome": "Santos FC",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20031",
+    "nome": "Ceará",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Nubank Parque  - Sao Paulo - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 12/05/2025",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 8
+  },
+  {
+   "id_jogo": "829211",
+   "num_jogo": "89",
+   "rodada": "9",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20031",
+    "nome": "Ceará",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20010",
+    "nome": "Sport Recife",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Arena Castelão - Fortaleza - CE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 17/05/2025",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 9
+  },
+  {
+   "id_jogo": "829204",
+   "num_jogo": "82",
+   "rodada": "9",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "60646",
+    "nome": "Vasco da Gama Saf",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "63238",
+    "nome": "Fortaleza SAF",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "São Januário - Rio de Janeiro - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 17/05/2025",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 9
+  },
+  {
+   "id_jogo": "829206",
+   "num_jogo": "84",
+   "rodada": "9",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20005",
+    "nome": "São Paulo",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20013",
+    "nome": "Grêmio",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Morumbi - Sao Paulo - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 17/05/2025",
+   "hora": "21:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 9
+  },
+  {
+   "id_jogo": "829205",
+   "num_jogo": "83",
+   "rodada": "9",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20001",
+    "nome": "Corinthians",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20008",
+    "nome": "Santos FC",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Neo Química Arena - Sao Paulo - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 18/05/2025",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 9
+  },
+  {
+   "id_jogo": "829210",
+   "num_jogo": "88",
+   "rodada": "9",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "61377",
+    "nome": "Bahia",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20018",
+    "nome": "Vitória",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Arena Fonte Nova - Salvador - BA",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 18/05/2025",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 9
+  },
+  {
+   "id_jogo": "829212",
+   "num_jogo": "90",
+   "rodada": "9",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20027",
+    "nome": "Juventude",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20014",
+    "nome": "Fluminense",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Alfredo Jaconi - Caxias do Sul - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 18/05/2025",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 9
+  },
+  {
+   "id_jogo": "829203",
+   "num_jogo": "81",
+   "rodada": "9",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20016",
+    "nome": "Flamengo",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "60175",
+    "nome": "Botafogo",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Maracanã - Rio de Janeiro - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 18/05/2025",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 9
+  },
+  {
+   "id_jogo": "829207",
+   "num_jogo": "85",
+   "rodada": "9",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20007",
+    "nome": "Red Bull Bragantino",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20002",
+    "nome": "Palmeiras",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": " Cícero de Souza Marques - Braganca Paulista - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 18/05/2025",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 9
+  },
+  {
+   "id_jogo": "829208",
+   "num_jogo": "86",
+   "rodada": "9",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "59849",
+    "nome": "Cruzeiro",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "62194",
+    "nome": "Atlético Mineiro",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Mineirão - Belo Horizonte - MG",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 18/05/2025",
+   "hora": "20:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 9
+  },
+  {
+   "id_jogo": "829209",
+   "num_jogo": "87",
+   "rodada": "9",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20011",
+    "nome": "Internacional",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20385",
+    "nome": "Mirassol",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Beira-Rio - Porto Alegre - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 18/05/2025",
+   "hora": "20:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 9
+  },
+  {
+   "id_jogo": "829213",
+   "num_jogo": "91",
+   "rodada": "10",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20014",
+    "nome": "Fluminense",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "60646",
+    "nome": "Vasco da Gama Saf",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Maracanã - Rio de Janeiro - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 24/05/2025",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 10
+  },
+  {
+   "id_jogo": "829216",
+   "num_jogo": "94",
+   "rodada": "10",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20005",
+    "nome": "São Paulo",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20385",
+    "nome": "Mirassol",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Morumbi - Sao Paulo - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 24/05/2025",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 10
+  },
+  {
+   "id_jogo": "829218",
+   "num_jogo": "96",
+   "rodada": "10",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "62194",
+    "nome": "Atlético Mineiro",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20001",
+    "nome": "Corinthians",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "ARENA MRV - Belo Horizonte - MG",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 24/05/2025",
+   "hora": "21:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 10
+  },
+  {
+   "id_jogo": "829219",
+   "num_jogo": "97",
+   "rodada": "10",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20013",
+    "nome": "Grêmio",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "61377",
+    "nome": "Bahia",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Arena do Grêmio - Porto Alegre - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 25/05/2025",
+   "hora": "11:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 10
+  },
+  {
+   "id_jogo": "829215",
+   "num_jogo": "93",
+   "rodada": "10",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20002",
+    "nome": "Palmeiras",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20016",
+    "nome": "Flamengo",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Nubank Parque  - Sao Paulo - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 25/05/2025",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 10
+  },
+  {
+   "id_jogo": "829222",
+   "num_jogo": "100",
+   "rodada": "10",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20010",
+    "nome": "Sport Recife",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20011",
+    "nome": "Internacional",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Ilha do Retiro - Recife - PE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 25/05/2025",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 10
+  },
+  {
+   "id_jogo": "829220",
+   "num_jogo": "98",
+   "rodada": "10",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20018",
+    "nome": "Vitória",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20008",
+    "nome": "Santos FC",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Manoel Barradas - Salvador - BA",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 25/05/2025",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 10
+  },
+  {
+   "id_jogo": "829221",
+   "num_jogo": "99",
+   "rodada": "10",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "63238",
+    "nome": "Fortaleza SAF",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "59849",
+    "nome": "Cruzeiro",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Arena Castelão - Fortaleza - CE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 25/05/2025",
+   "hora": "20:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 10
+  },
+  {
+   "id_jogo": "829217",
+   "num_jogo": "95",
+   "rodada": "10",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20007",
+    "nome": "Red Bull Bragantino",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20027",
+    "nome": "Juventude",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": " Cícero de Souza Marques - Braganca Paulista - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 26/05/2025",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 10
+  },
+  {
+   "id_jogo": "829214",
+   "num_jogo": "92",
+   "rodada": "10",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "60175",
+    "nome": "Botafogo",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20031",
+    "nome": "Ceará",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Nilton Santos - Rio de Janeiro - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 04/06/2025",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 10
+  },
+  {
+   "id_jogo": "829230",
+   "num_jogo": "108",
+   "rodada": "11",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "61377",
+    "nome": "Bahia",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20005",
+    "nome": "São Paulo",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Arena Fonte Nova - Salvador - BA",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 31/05/2025",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 11
+  },
+  {
+   "id_jogo": "829224",
+   "num_jogo": "102",
+   "rodada": "11",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "60646",
+    "nome": "Vasco da Gama Saf",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20007",
+    "nome": "Red Bull Bragantino",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "São Januário - Rio de Janeiro - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 31/05/2025",
+   "hora": "21:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 11
+  },
+  {
+   "id_jogo": "829227",
+   "num_jogo": "105",
+   "rodada": "11",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20385",
+    "nome": "Mirassol",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20010",
+    "nome": "Sport Recife",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "José Maria de Campos Maia - Mirassol - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 01/06/2025",
+   "hora": "11:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 11
+  },
+  {
+   "id_jogo": "829226",
+   "num_jogo": "104",
+   "rodada": "11",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20008",
+    "nome": "Santos FC",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "60175",
+    "nome": "Botafogo",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Vila Belmiro - Santos - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 01/06/2025",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 11
+  },
+  {
+   "id_jogo": "829232",
+   "num_jogo": "110",
+   "rodada": "11",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20027",
+    "nome": "Juventude",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20013",
+    "nome": "Grêmio",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Alfredo Jaconi - Caxias do Sul - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 01/06/2025",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 11
+  },
+  {
+   "id_jogo": "829223",
+   "num_jogo": "101",
+   "rodada": "11",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20016",
+    "nome": "Flamengo",
+    "gols": "5",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "63238",
+    "nome": "Fortaleza SAF",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Maracanã - Rio de Janeiro - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 01/06/2025",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 11
+  },
+  {
+   "id_jogo": "829225",
+   "num_jogo": "103",
+   "rodada": "11",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20001",
+    "nome": "Corinthians",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20018",
+    "nome": "Vitória",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Neo Química Arena - Sao Paulo - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 01/06/2025",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 11
+  },
+  {
+   "id_jogo": "829231",
+   "num_jogo": "109",
+   "rodada": "11",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20031",
+    "nome": "Ceará",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "62194",
+    "nome": "Atlético Mineiro",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Arena Castelão - Fortaleza - CE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 01/06/2025",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 11
+  },
+  {
+   "id_jogo": "829228",
+   "num_jogo": "106",
+   "rodada": "11",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "59849",
+    "nome": "Cruzeiro",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20002",
+    "nome": "Palmeiras",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Mineirão - Belo Horizonte - MG",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 01/06/2025",
+   "hora": "19:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 11
+  },
+  {
+   "id_jogo": "829229",
+   "num_jogo": "107",
+   "rodada": "11",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20011",
+    "nome": "Internacional",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20014",
+    "nome": "Fluminense",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Beira-Rio - Porto Alegre - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 01/06/2025",
+   "hora": "20:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 11
+  },
+  {
+   "id_jogo": "829247",
+   "num_jogo": "115",
+   "rodada": "12",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20007",
+    "nome": "Red Bull Bragantino",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "61377",
+    "nome": "Bahia",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "local": " Cícero de Souza Marques - Braganca Paulista - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 12/06/2025",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 12
+  },
+  {
+   "id_jogo": "829250",
+   "num_jogo": "118",
+   "rodada": "12",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20018",
+    "nome": "Vitória",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "59849",
+    "nome": "Cruzeiro",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Manoel Barradas - Salvador - BA",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 12/06/2025",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 12
+  },
+  {
+   "id_jogo": "829251",
+   "num_jogo": "119",
+   "rodada": "12",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "63238",
+    "nome": "Fortaleza SAF",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20008",
+    "nome": "Santos FC",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "local": "Arena Castelão - Fortaleza - CE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 12/06/2025",
+   "hora": "19:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 12
+  },
+  {
+   "id_jogo": "829249",
+   "num_jogo": "117",
+   "rodada": "12",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20013",
+    "nome": "Grêmio",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20001",
+    "nome": "Corinthians",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Arena do Grêmio - Porto Alegre - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 12/06/2025",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 12
+  },
+  {
+   "id_jogo": "829248",
+   "num_jogo": "116",
+   "rodada": "12",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "62194",
+    "nome": "Atlético Mineiro",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20011",
+    "nome": "Internacional",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "ARENA MRV - Belo Horizonte - MG",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 12/06/2025",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 12
+  },
+  {
+   "id_jogo": "829246",
+   "num_jogo": "114",
+   "rodada": "12",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20005",
+    "nome": "São Paulo",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "60646",
+    "nome": "Vasco da Gama Saf",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "local": "Morumbi - Sao Paulo - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 12/06/2025",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 12
+  },
+  {
+   "id_jogo": "829244",
+   "num_jogo": "112",
+   "rodada": "12",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "60175",
+    "nome": "Botafogo",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20385",
+    "nome": "Mirassol",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "local": "Nilton Santos - Rio de Janeiro - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 17/09/2025",
+   "hora": "19:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 12
+  },
+  {
+   "id_jogo": "829245",
+   "num_jogo": "113",
+   "rodada": "12",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20002",
+    "nome": "Palmeiras",
+    "gols": "4",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20027",
+    "nome": "Juventude",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Nubank Parque  - Sao Paulo - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 11/10/2025",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 12
+  },
+  {
+   "id_jogo": "829243",
+   "num_jogo": "111",
+   "rodada": "12",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20014",
+    "nome": "Fluminense",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20031",
+    "nome": "Ceará",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Maracanã - Rio de Janeiro - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 29/10/2025",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 12
+  },
+  {
+   "id_jogo": "829252",
+   "num_jogo": "120",
+   "rodada": "12",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20010",
+    "nome": "Sport Recife",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20016",
+    "nome": "Flamengo",
+    "gols": "5",
+    "panaltis": "0"
+   },
+   "local": "Arena Pernambuco - São Lourenço da Mata - PE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 15/11/2025",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 2,
+   "rodada_pedida": 12
+  },
+  {
+   "id_jogo": "829253",
+   "num_jogo": "121",
+   "rodada": "13",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20016",
+    "nome": "Flamengo",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20005",
+    "nome": "São Paulo",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Maracanã - Rio de Janeiro - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 12/07/2025",
+   "hora": "16:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 13
+  },
+  {
+   "id_jogo": "829259",
+   "num_jogo": "127",
+   "rodada": "13",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20011",
+    "nome": "Internacional",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20018",
+    "nome": "Vitória",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Beira-Rio - Porto Alegre - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 12/07/2025",
+   "hora": "16:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 13
+  },
+  {
+   "id_jogo": "829254",
+   "num_jogo": "122",
+   "rodada": "13",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "60646",
+    "nome": "Vasco da Gama Saf",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "60175",
+    "nome": "Botafogo",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Mané Garrincha - Brasilia - DF",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 12/07/2025",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 13
+  },
+  {
+   "id_jogo": "829260",
+   "num_jogo": "128",
+   "rodada": "13",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "61377",
+    "nome": "Bahia",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "62194",
+    "nome": "Atlético Mineiro",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Arena Fonte Nova - Salvador - BA",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 12/07/2025",
+   "hora": "21:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 13
+  },
+  {
+   "id_jogo": "829255",
+   "num_jogo": "123",
+   "rodada": "13",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20001",
+    "nome": "Corinthians",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20007",
+    "nome": "Red Bull Bragantino",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Neo Química Arena - Sao Paulo - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 13/07/2025",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 13
+  },
+  {
+   "id_jogo": "829261",
+   "num_jogo": "129",
+   "rodada": "13",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "63238",
+    "nome": "Fortaleza SAF",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20031",
+    "nome": "Ceará",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Arena Castelão - Fortaleza - CE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 13/07/2025",
+   "hora": "20:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 13
+  },
+  {
+   "id_jogo": "829258",
+   "num_jogo": "126",
+   "rodada": "13",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "59849",
+    "nome": "Cruzeiro",
+    "gols": "4",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20013",
+    "nome": "Grêmio",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Mineirão - Belo Horizonte - MG",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 13/07/2025",
+   "hora": "20:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 13
+  },
+  {
+   "id_jogo": "829262",
+   "num_jogo": "130",
+   "rodada": "13",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20027",
+    "nome": "Juventude",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20010",
+    "nome": "Sport Recife",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Alfredo Jaconi - Caxias do Sul - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 14/07/2025",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 13
+  },
+  {
+   "id_jogo": "829257",
+   "num_jogo": "125",
+   "rodada": "13",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20385",
+    "nome": "Mirassol",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20014",
+    "nome": "Fluminense",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "José Maria de Campos Maia - Mirassol - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 08/10/2025",
+   "hora": "21:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 13
+  },
+  {
+   "id_jogo": "829256",
+   "num_jogo": "124",
+   "rodada": "13",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20008",
+    "nome": "Santos FC",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20002",
+    "nome": "Palmeiras",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Vila Belmiro - Santos - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 15/11/2025",
+   "hora": "21:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 13
+  },
+  {
+   "id_jogo": "829265",
+   "num_jogo": "133",
+   "rodada": "14",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20002",
+    "nome": "Palmeiras",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20385",
+    "nome": "Mirassol",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Nubank Parque  - Sao Paulo - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 16/07/2025",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 14
+  },
+  {
+   "id_jogo": "829271",
+   "num_jogo": "139",
+   "rodada": "14",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20031",
+    "nome": "Ceará",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20001",
+    "nome": "Corinthians",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Arena Castelão - Fortaleza - CE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 16/07/2025",
+   "hora": "19:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 14
+  },
+  {
+   "id_jogo": "829266",
+   "num_jogo": "134",
+   "rodada": "14",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20008",
+    "nome": "Santos FC",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20016",
+    "nome": "Flamengo",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Vila Belmiro - Santos - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 16/07/2025",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 14
+  },
+  {
+   "id_jogo": "829267",
+   "num_jogo": "135",
+   "rodada": "14",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20007",
+    "nome": "Red Bull Bragantino",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20005",
+    "nome": "São Paulo",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": " Cícero de Souza Marques - Braganca Paulista - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 16/07/2025",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 14
+  },
+  {
+   "id_jogo": "829264",
+   "num_jogo": "132",
+   "rodada": "14",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "60175",
+    "nome": "Botafogo",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20018",
+    "nome": "Vitória",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Nilton Santos - Rio de Janeiro - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 16/07/2025",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 14
+  },
+  {
+   "id_jogo": "829263",
+   "num_jogo": "131",
+   "rodada": "14",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20014",
+    "nome": "Fluminense",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "59849",
+    "nome": "Cruzeiro",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Maracanã - Rio de Janeiro - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 17/07/2025",
+   "hora": "19:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 14
+  },
+  {
+   "id_jogo": "829269",
+   "num_jogo": "137",
+   "rodada": "14",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20013",
+    "nome": "Grêmio",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "63238",
+    "nome": "Fortaleza SAF",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Arena do Grêmio - Porto Alegre - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 29/07/2025",
+   "hora": "20:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 14
+  },
+  {
+   "id_jogo": "829272",
+   "num_jogo": "140",
+   "rodada": "14",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20027",
+    "nome": "Juventude",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "60646",
+    "nome": "Vasco da Gama Saf",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Alfredo Jaconi - Caxias do Sul - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 20/08/2025",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 14
+  },
+  {
+   "id_jogo": "829268",
+   "num_jogo": "136",
+   "rodada": "14",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "62194",
+    "nome": "Atlético Mineiro",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20010",
+    "nome": "Sport Recife",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "ARENA MRV - Belo Horizonte - MG",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 08/10/2025",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 2,
+   "rodada_pedida": 14
+  },
+  {
+   "id_jogo": "829270",
+   "num_jogo": "138",
+   "rodada": "14",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "61377",
+    "nome": "Bahia",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20011",
+    "nome": "Internacional",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Arena Fonte Nova - Salvador - BA",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 22/10/2025",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 14
+  },
+  {
+   "id_jogo": "829281",
+   "num_jogo": "149",
+   "rodada": "15",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "63238",
+    "nome": "Fortaleza SAF",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "61377",
+    "nome": "Bahia",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Arena Castelão - Fortaleza - CE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 19/07/2025",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 15
+  },
+  {
+   "id_jogo": "829274",
+   "num_jogo": "142",
+   "rodada": "15",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "60646",
+    "nome": "Vasco da Gama Saf",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20013",
+    "nome": "Grêmio",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "São Januário - Rio de Janeiro - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 19/07/2025",
+   "hora": "17:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 15
+  },
+  {
+   "id_jogo": "829277",
+   "num_jogo": "145",
+   "rodada": "15",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20385",
+    "nome": "Mirassol",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20008",
+    "nome": "Santos FC",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "José Maria de Campos Maia - Mirassol - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 19/07/2025",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 15
+  },
+  {
+   "id_jogo": "829276",
+   "num_jogo": "144",
+   "rodada": "15",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20005",
+    "nome": "São Paulo",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20001",
+    "nome": "Corinthians",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Morumbi - Sao Paulo - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 19/07/2025",
+   "hora": "21:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 15
+  },
+  {
+   "id_jogo": "829279",
+   "num_jogo": "147",
+   "rodada": "15",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20011",
+    "nome": "Internacional",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20031",
+    "nome": "Ceará",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Beira-Rio - Porto Alegre - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 20/07/2025",
+   "hora": "11:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 15
+  },
+  {
+   "id_jogo": "829280",
+   "num_jogo": "148",
+   "rodada": "15",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20018",
+    "nome": "Vitória",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20007",
+    "nome": "Red Bull Bragantino",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Manoel Barradas - Salvador - BA",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 20/07/2025",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 15
+  },
+  {
+   "id_jogo": "829278",
+   "num_jogo": "146",
+   "rodada": "15",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "59849",
+    "nome": "Cruzeiro",
+    "gols": "4",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20027",
+    "nome": "Juventude",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Mineirão - Belo Horizonte - MG",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 20/07/2025",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 15
+  },
+  {
+   "id_jogo": "829275",
+   "num_jogo": "143",
+   "rodada": "15",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20002",
+    "nome": "Palmeiras",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "62194",
+    "nome": "Atlético Mineiro",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Nubank Parque  - Sao Paulo - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 20/07/2025",
+   "hora": "17:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 15
+  },
+  {
+   "id_jogo": "829282",
+   "num_jogo": "150",
+   "rodada": "15",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20010",
+    "nome": "Sport Recife",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "60175",
+    "nome": "Botafogo",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Ilha do Retiro - Recife - PE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 20/07/2025",
+   "hora": "17:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 15
+  },
+  {
+   "id_jogo": "829273",
+   "num_jogo": "141",
+   "rodada": "15",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20016",
+    "nome": "Flamengo",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20014",
+    "nome": "Fluminense",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Maracanã - Rio de Janeiro - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 20/07/2025",
+   "hora": "19:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 15
+  },
+  {
+   "id_jogo": "829283",
+   "num_jogo": "151",
+   "rodada": "16",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20014",
+    "nome": "Fluminense",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20002",
+    "nome": "Palmeiras",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Maracanã - Rio de Janeiro - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 23/07/2025",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 16
+  },
+  {
+   "id_jogo": "829292",
+   "num_jogo": "159",
+   "rodada": "16",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20031",
+    "nome": "Ceará",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20385",
+    "nome": "Mirassol",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Arena Castelão - Fortaleza - CE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 23/07/2025",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 16
+  },
+  {
+   "id_jogo": "829285",
+   "num_jogo": "153",
+   "rodada": "16",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20001",
+    "nome": "Corinthians",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "59849",
+    "nome": "Cruzeiro",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Neo Química Arena - Sao Paulo - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 23/07/2025",
+   "hora": "19:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 16
+  },
+  {
+   "id_jogo": "829286",
+   "num_jogo": "154",
+   "rodada": "16",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20008",
+    "nome": "Santos FC",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20011",
+    "nome": "Internacional",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Vila Belmiro - Santos - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 23/07/2025",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 16
+  },
+  {
+   "id_jogo": "829287",
+   "num_jogo": "155",
+   "rodada": "16",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20007",
+    "nome": "Red Bull Bragantino",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20016",
+    "nome": "Flamengo",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": " Cícero de Souza Marques - Braganca Paulista - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 23/07/2025",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 16
+  },
+  {
+   "id_jogo": "829291",
+   "num_jogo": "158",
+   "rodada": "16",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20018",
+    "nome": "Vitória",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20010",
+    "nome": "Sport Recife",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Manoel Barradas - Salvador - BA",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 23/07/2025",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 16
+  },
+  {
+   "id_jogo": "829293",
+   "num_jogo": "160",
+   "rodada": "16",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20027",
+    "nome": "Juventude",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20005",
+    "nome": "São Paulo",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Alfredo Jaconi - Caxias do Sul - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 24/07/2025",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 16
+  },
+  {
+   "id_jogo": "829290",
+   "num_jogo": "157",
+   "rodada": "16",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20013",
+    "nome": "Grêmio",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "60175",
+    "nome": "Botafogo",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Arena do Grêmio - Porto Alegre - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 24/09/2025",
+   "hora": "19:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 16
+  },
+  {
+   "id_jogo": "829284",
+   "num_jogo": "152",
+   "rodada": "16",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "60646",
+    "nome": "Vasco da Gama Saf",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "61377",
+    "nome": "Bahia",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "São Januário - Rio de Janeiro - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 24/09/2025",
+   "hora": "19:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 16
+  },
+  {
+   "id_jogo": "829288",
+   "num_jogo": "156",
+   "rodada": "16",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "62194",
+    "nome": "Atlético Mineiro",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "63238",
+    "nome": "Fortaleza SAF",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "local": "ARENA MRV - Belo Horizonte - MG",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 12/11/2025",
+   "hora": "20:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 16
+  },
+  {
+   "id_jogo": "829299",
+   "num_jogo": "165",
+   "rodada": "17",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20385",
+    "nome": "Mirassol",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20018",
+    "nome": "Vitória",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "José Maria de Campos Maia - Mirassol - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 26/07/2025",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 17
+  },
+  {
+   "id_jogo": "829296",
+   "num_jogo": "162",
+   "rodada": "17",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "60175",
+    "nome": "Botafogo",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20001",
+    "nome": "Corinthians",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Nilton Santos - Rio de Janeiro - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 26/07/2025",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 17
+  },
+  {
+   "id_jogo": "829303",
+   "num_jogo": "169",
+   "rodada": "17",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "63238",
+    "nome": "Fortaleza SAF",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20007",
+    "nome": "Red Bull Bragantino",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Arena Castelão - Fortaleza - CE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 26/07/2025",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 17
+  },
+  {
+   "id_jogo": "829304",
+   "num_jogo": "170",
+   "rodada": "17",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20010",
+    "nome": "Sport Recife",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20008",
+    "nome": "Santos FC",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Ilha do Retiro - Recife - PE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 26/07/2025",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 17
+  },
+  {
+   "id_jogo": "829297",
+   "num_jogo": "163",
+   "rodada": "17",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20002",
+    "nome": "Palmeiras",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20013",
+    "nome": "Grêmio",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Nubank Parque  - Sao Paulo - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 26/07/2025",
+   "hora": "21:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 17
+  },
+  {
+   "id_jogo": "829298",
+   "num_jogo": "164",
+   "rodada": "17",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20005",
+    "nome": "São Paulo",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20014",
+    "nome": "Fluminense",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Morumbi - Sao Paulo - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 27/07/2025",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 17
+  },
+  {
+   "id_jogo": "829300",
+   "num_jogo": "166",
+   "rodada": "17",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "59849",
+    "nome": "Cruzeiro",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20031",
+    "nome": "Ceará",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Mineirão - Belo Horizonte - MG",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 27/07/2025",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 17
+  },
+  {
+   "id_jogo": "829301",
+   "num_jogo": "167",
+   "rodada": "17",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20011",
+    "nome": "Internacional",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "60646",
+    "nome": "Vasco da Gama Saf",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Beira-Rio - Porto Alegre - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 27/07/2025",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 17
+  },
+  {
+   "id_jogo": "829302",
+   "num_jogo": "168",
+   "rodada": "17",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "61377",
+    "nome": "Bahia",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20027",
+    "nome": "Juventude",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Arena Fonte Nova - Salvador - BA",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 27/07/2025",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 17
+  },
+  {
+   "id_jogo": "829294",
+   "num_jogo": "161",
+   "rodada": "17",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20016",
+    "nome": "Flamengo",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "62194",
+    "nome": "Atlético Mineiro",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Maracanã - Rio de Janeiro - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 27/07/2025",
+   "hora": "20:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 17
+  },
+  {
+   "id_jogo": "829314",
+   "num_jogo": "180",
+   "rodada": "18",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20010",
+    "nome": "Sport Recife",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "61377",
+    "nome": "Bahia",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Ilha do Retiro - Recife - PE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 02/08/2025",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 18
+  },
+  {
+   "id_jogo": "829309",
+   "num_jogo": "175",
+   "rodada": "18",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20385",
+    "nome": "Mirassol",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "60646",
+    "nome": "Vasco da Gama Saf",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "José Maria de Campos Maia - Mirassol - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 02/08/2025",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 18
+  },
+  {
+   "id_jogo": "829305",
+   "num_jogo": "171",
+   "rodada": "18",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20014",
+    "nome": "Fluminense",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20013",
+    "nome": "Grêmio",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Maracanã - Rio de Janeiro - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 02/08/2025",
+   "hora": "21:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 18
+  },
+  {
+   "id_jogo": "829306",
+   "num_jogo": "172",
+   "rodada": "18",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "60175",
+    "nome": "Botafogo",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "59849",
+    "nome": "Cruzeiro",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Nilton Santos - Rio de Janeiro - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 03/08/2025",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 18
+  },
+  {
+   "id_jogo": "829307",
+   "num_jogo": "173",
+   "rodada": "18",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20001",
+    "nome": "Corinthians",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "63238",
+    "nome": "Fortaleza SAF",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Neo Química Arena - Sao Paulo - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 03/08/2025",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 18
+  },
+  {
+   "id_jogo": "829310",
+   "num_jogo": "176",
+   "rodada": "18",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "62194",
+    "nome": "Atlético Mineiro",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20007",
+    "nome": "Red Bull Bragantino",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "ARENA MRV - Belo Horizonte - MG",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 03/08/2025",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 18
+  },
+  {
+   "id_jogo": "829313",
+   "num_jogo": "179",
+   "rodada": "18",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20031",
+    "nome": "Ceará",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20016",
+    "nome": "Flamengo",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Arena Castelão - Fortaleza - CE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 03/08/2025",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 18
+  },
+  {
+   "id_jogo": "829312",
+   "num_jogo": "178",
+   "rodada": "18",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20018",
+    "nome": "Vitória",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20002",
+    "nome": "Palmeiras",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Manoel Barradas - Salvador - BA",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 03/08/2025",
+   "hora": "19:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 18
+  },
+  {
+   "id_jogo": "829311",
+   "num_jogo": "177",
+   "rodada": "18",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20011",
+    "nome": "Internacional",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20005",
+    "nome": "São Paulo",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Beira-Rio - Porto Alegre - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 03/08/2025",
+   "hora": "20:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 18
+  },
+  {
+   "id_jogo": "829308",
+   "num_jogo": "174",
+   "rodada": "18",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20008",
+    "nome": "Santos FC",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20027",
+    "nome": "Juventude",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Morumbi - Sao Paulo - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 04/08/2025",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 18
+  },
+  {
+   "id_jogo": "829318",
+   "num_jogo": "184",
+   "rodada": "19",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20005",
+    "nome": "São Paulo",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20018",
+    "nome": "Vitória",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Morumbi - Sao Paulo - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 09/08/2025",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 19
+  },
+  {
+   "id_jogo": "829319",
+   "num_jogo": "185",
+   "rodada": "19",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20007",
+    "nome": "Red Bull Bragantino",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20011",
+    "nome": "Internacional",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "local": " Cícero de Souza Marques - Braganca Paulista - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 09/08/2025",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 19
+  },
+  {
+   "id_jogo": "829315",
+   "num_jogo": "181",
+   "rodada": "19",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20016",
+    "nome": "Flamengo",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20385",
+    "nome": "Mirassol",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Maracanã - Rio de Janeiro - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 09/08/2025",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 19
+  },
+  {
+   "id_jogo": "829323",
+   "num_jogo": "189",
+   "rodada": "19",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "63238",
+    "nome": "Fortaleza SAF",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "60175",
+    "nome": "Botafogo",
+    "gols": "5",
+    "panaltis": "0"
+   },
+   "local": "Arena Castelão - Fortaleza - CE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 09/08/2025",
+   "hora": "20:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 19
+  },
+  {
+   "id_jogo": "829322",
+   "num_jogo": "188",
+   "rodada": "19",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "61377",
+    "nome": "Bahia",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20014",
+    "nome": "Fluminense",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "local": "Arena Fonte Nova - Salvador - BA",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 09/08/2025",
+   "hora": "21:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 19
+  },
+  {
+   "id_jogo": "829316",
+   "num_jogo": "182",
+   "rodada": "19",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "60646",
+    "nome": "Vasco da Gama Saf",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "62194",
+    "nome": "Atlético Mineiro",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "São Januário - Rio de Janeiro - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 10/08/2025",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 19
+  },
+  {
+   "id_jogo": "829317",
+   "num_jogo": "183",
+   "rodada": "19",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20002",
+    "nome": "Palmeiras",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20031",
+    "nome": "Ceará",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Nubank Parque  - Sao Paulo - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 10/08/2025",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 19
+  },
+  {
+   "id_jogo": "829320",
+   "num_jogo": "186",
+   "rodada": "19",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "59849",
+    "nome": "Cruzeiro",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20008",
+    "nome": "Santos FC",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Mineirão - Belo Horizonte - MG",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 10/08/2025",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 19
+  },
+  {
+   "id_jogo": "829321",
+   "num_jogo": "187",
+   "rodada": "19",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20013",
+    "nome": "Grêmio",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20010",
+    "nome": "Sport Recife",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Arena do Grêmio - Porto Alegre - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 10/08/2025",
+   "hora": "20:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 19
+  },
+  {
+   "id_jogo": "829324",
+   "num_jogo": "190",
+   "rodada": "19",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20027",
+    "nome": "Juventude",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20001",
+    "nome": "Corinthians",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Alfredo Jaconi - Caxias do Sul - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 11/08/2025",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 19
+  },
+  {
+   "id_jogo": "829617",
+   "num_jogo": "191",
+   "rodada": "20",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20014",
+    "nome": "Fluminense",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "63238",
+    "nome": "Fortaleza SAF",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Maracanã - Rio de Janeiro - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 16/08/2025",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 20
+  },
+  {
+   "id_jogo": "829625",
+   "num_jogo": "199",
+   "rodada": "20",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20031",
+    "nome": "Ceará",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20007",
+    "nome": "Red Bull Bragantino",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Arena Castelão - Fortaleza - CE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 16/08/2025",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 20
+  },
+  {
+   "id_jogo": "829626",
+   "num_jogo": "200",
+   "rodada": "20",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20010",
+    "nome": "Sport Recife",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20005",
+    "nome": "São Paulo",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Ilha do Retiro - Recife - PE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 16/08/2025",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 20
+  },
+  {
+   "id_jogo": "829624",
+   "num_jogo": "198",
+   "rodada": "20",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20018",
+    "nome": "Vitória",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20027",
+    "nome": "Juventude",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Manoel Barradas - Salvador - BA",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 16/08/2025",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 20
+  },
+  {
+   "id_jogo": "829619",
+   "num_jogo": "193",
+   "rodada": "20",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20001",
+    "nome": "Corinthians",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "61377",
+    "nome": "Bahia",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Neo Química Arena - Sao Paulo - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 16/08/2025",
+   "hora": "21:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 20
+  },
+  {
+   "id_jogo": "829620",
+   "num_jogo": "194",
+   "rodada": "20",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20008",
+    "nome": "Santos FC",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "60646",
+    "nome": "Vasco da Gama Saf",
+    "gols": "6",
+    "panaltis": "0"
+   },
+   "local": "Morumbi - Sao Paulo - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 17/08/2025",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 20
+  },
+  {
+   "id_jogo": "829622",
+   "num_jogo": "196",
+   "rodada": "20",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "62194",
+    "nome": "Atlético Mineiro",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20013",
+    "nome": "Grêmio",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "local": "ARENA MRV - Belo Horizonte - MG",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 17/08/2025",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 20
+  },
+  {
+   "id_jogo": "829623",
+   "num_jogo": "197",
+   "rodada": "20",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20011",
+    "nome": "Internacional",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20016",
+    "nome": "Flamengo",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "local": "Beira-Rio - Porto Alegre - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 17/08/2025",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 20
+  },
+  {
+   "id_jogo": "829618",
+   "num_jogo": "192",
+   "rodada": "20",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "60175",
+    "nome": "Botafogo",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20002",
+    "nome": "Palmeiras",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Nilton Santos - Rio de Janeiro - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 17/08/2025",
+   "hora": "20:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 20
+  },
+  {
+   "id_jogo": "829621",
+   "num_jogo": "195",
+   "rodada": "20",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20385",
+    "nome": "Mirassol",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "59849",
+    "nome": "Cruzeiro",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "José Maria de Campos Maia - Mirassol - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 18/08/2025",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 20
+  },
+  {
+   "id_jogo": "829631",
+   "num_jogo": "205",
+   "rodada": "21",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20007",
+    "nome": "Red Bull Bragantino",
+    "gols": "4",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20014",
+    "nome": "Fluminense",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": " Cícero de Souza Marques - Braganca Paulista - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 23/08/2025",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 21
+  },
+  {
+   "id_jogo": "829632",
+   "num_jogo": "206",
+   "rodada": "21",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "59849",
+    "nome": "Cruzeiro",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20011",
+    "nome": "Internacional",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Mineirão - Belo Horizonte - MG",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 23/08/2025",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 21
+  },
+  {
+   "id_jogo": "829633",
+   "num_jogo": "207",
+   "rodada": "21",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20013",
+    "nome": "Grêmio",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20031",
+    "nome": "Ceará",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Arena do Grêmio - Porto Alegre - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 23/08/2025",
+   "hora": "21:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 21
+  },
+  {
+   "id_jogo": "829634",
+   "num_jogo": "208",
+   "rodada": "21",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "61377",
+    "nome": "Bahia",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20008",
+    "nome": "Santos FC",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Arena Fonte Nova - Salvador - BA",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 24/08/2025",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 21
+  },
+  {
+   "id_jogo": "829628",
+   "num_jogo": "202",
+   "rodada": "21",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "60646",
+    "nome": "Vasco da Gama Saf",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20001",
+    "nome": "Corinthians",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "local": "São Januário - Rio de Janeiro - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 24/08/2025",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 21
+  },
+  {
+   "id_jogo": "829635",
+   "num_jogo": "209",
+   "rodada": "21",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "63238",
+    "nome": "Fortaleza SAF",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20385",
+    "nome": "Mirassol",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Arena Castelão - Fortaleza - CE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 24/08/2025",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 21
+  },
+  {
+   "id_jogo": "829636",
+   "num_jogo": "210",
+   "rodada": "21",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20027",
+    "nome": "Juventude",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "60175",
+    "nome": "Botafogo",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "local": "Alfredo Jaconi - Caxias do Sul - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 24/08/2025",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 21
+  },
+  {
+   "id_jogo": "829630",
+   "num_jogo": "204",
+   "rodada": "21",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20005",
+    "nome": "São Paulo",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "62194",
+    "nome": "Atlético Mineiro",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Morumbi - Sao Paulo - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 24/08/2025",
+   "hora": "20:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 21
+  },
+  {
+   "id_jogo": "829629",
+   "num_jogo": "203",
+   "rodada": "21",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20002",
+    "nome": "Palmeiras",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20010",
+    "nome": "Sport Recife",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Nubank Parque  - Sao Paulo - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 25/08/2025",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 21
+  },
+  {
+   "id_jogo": "829627",
+   "num_jogo": "201",
+   "rodada": "21",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20016",
+    "nome": "Flamengo",
+    "gols": "8",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20018",
+    "nome": "Vitória",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Maracanã - Rio de Janeiro - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 25/08/2025",
+   "hora": "21:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 21
+  },
+  {
+   "id_jogo": "829652",
+   "num_jogo": "219",
+   "rodada": "22",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20031",
+    "nome": "Ceará",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20027",
+    "nome": "Juventude",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Arena Castelão - Fortaleza - CE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 30/08/2025",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 22
+  },
+  {
+   "id_jogo": "829638",
+   "num_jogo": "212",
+   "rodada": "22",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "60175",
+    "nome": "Botafogo",
+    "gols": "4",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20007",
+    "nome": "Red Bull Bragantino",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Nilton Santos - Rio de Janeiro - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 30/08/2025",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 22
+  },
+  {
+   "id_jogo": "829649",
+   "num_jogo": "216",
+   "rodada": "22",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "59849",
+    "nome": "Cruzeiro",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20005",
+    "nome": "São Paulo",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Mineirão - Belo Horizonte - MG",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 30/08/2025",
+   "hora": "21:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 22
+  },
+  {
+   "id_jogo": "829637",
+   "num_jogo": "211",
+   "rodada": "22",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20016",
+    "nome": "Flamengo",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20013",
+    "nome": "Grêmio",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Maracanã - Rio de Janeiro - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 31/08/2025",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 22
+  },
+  {
+   "id_jogo": "829640",
+   "num_jogo": "214",
+   "rodada": "22",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20008",
+    "nome": "Santos FC",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20014",
+    "nome": "Fluminense",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Vila Belmiro - Santos - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 31/08/2025",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 22
+  },
+  {
+   "id_jogo": "829641",
+   "num_jogo": "215",
+   "rodada": "22",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20385",
+    "nome": "Mirassol",
+    "gols": "5",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "61377",
+    "nome": "Bahia",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "José Maria de Campos Maia - Mirassol - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 31/08/2025",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 22
+  },
+  {
+   "id_jogo": "829639",
+   "num_jogo": "213",
+   "rodada": "22",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20001",
+    "nome": "Corinthians",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20002",
+    "nome": "Palmeiras",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Neo Química Arena - Sao Paulo - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 31/08/2025",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 22
+  },
+  {
+   "id_jogo": "829651",
+   "num_jogo": "218",
+   "rodada": "22",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20018",
+    "nome": "Vitória",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "62194",
+    "nome": "Atlético Mineiro",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Manoel Barradas - Salvador - BA",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 31/08/2025",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 22
+  },
+  {
+   "id_jogo": "829650",
+   "num_jogo": "217",
+   "rodada": "22",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20011",
+    "nome": "Internacional",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "63238",
+    "nome": "Fortaleza SAF",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Beira-Rio - Porto Alegre - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 31/08/2025",
+   "hora": "20:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 22
+  },
+  {
+   "id_jogo": "829653",
+   "num_jogo": "220",
+   "rodada": "22",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20010",
+    "nome": "Sport Recife",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "60646",
+    "nome": "Vasco da Gama Saf",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "local": "Ilha do Retiro - Recife - PE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 31/08/2025",
+   "hora": "20:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 22
+  },
+  {
+   "id_jogo": "829660",
+   "num_jogo": "227",
+   "rodada": "23",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20013",
+    "nome": "Grêmio",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20385",
+    "nome": "Mirassol",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Arena do Grêmio - Porto Alegre - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 13/09/2025",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 23
+  },
+  {
+   "id_jogo": "829662",
+   "num_jogo": "229",
+   "rodada": "23",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "63238",
+    "nome": "Fortaleza SAF",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20018",
+    "nome": "Vitória",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Arena Castelão - Fortaleza - CE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 13/09/2025",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 23
+  },
+  {
+   "id_jogo": "829656",
+   "num_jogo": "223",
+   "rodada": "23",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20002",
+    "nome": "Palmeiras",
+    "gols": "4",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20011",
+    "nome": "Internacional",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Nubank Parque  - Sao Paulo - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 13/09/2025",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 23
+  },
+  {
+   "id_jogo": "829654",
+   "num_jogo": "221",
+   "rodada": "23",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20014",
+    "nome": "Fluminense",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20001",
+    "nome": "Corinthians",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Maracanã - Rio de Janeiro - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 13/09/2025",
+   "hora": "21:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 23
+  },
+  {
+   "id_jogo": "829658",
+   "num_jogo": "225",
+   "rodada": "23",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20007",
+    "nome": "Red Bull Bragantino",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20010",
+    "nome": "Sport Recife",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": " Cícero de Souza Marques - Braganca Paulista - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 14/09/2025",
+   "hora": "11:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 23
+  },
+  {
+   "id_jogo": "829659",
+   "num_jogo": "226",
+   "rodada": "23",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "62194",
+    "nome": "Atlético Mineiro",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20008",
+    "nome": "Santos FC",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "ARENA MRV - Belo Horizonte - MG",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 14/09/2025",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 23
+  },
+  {
+   "id_jogo": "829663",
+   "num_jogo": "230",
+   "rodada": "23",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20027",
+    "nome": "Juventude",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20016",
+    "nome": "Flamengo",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Alfredo Jaconi - Caxias do Sul - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 14/09/2025",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 23
+  },
+  {
+   "id_jogo": "829657",
+   "num_jogo": "224",
+   "rodada": "23",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20005",
+    "nome": "São Paulo",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "60175",
+    "nome": "Botafogo",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Morumbi - Sao Paulo - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 14/09/2025",
+   "hora": "17:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 23
+  },
+  {
+   "id_jogo": "829655",
+   "num_jogo": "222",
+   "rodada": "23",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "60646",
+    "nome": "Vasco da Gama Saf",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20031",
+    "nome": "Ceará",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "São Januário - Rio de Janeiro - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 14/09/2025",
+   "hora": "20:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 23
+  },
+  {
+   "id_jogo": "829661",
+   "num_jogo": "228",
+   "rodada": "23",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "61377",
+    "nome": "Bahia",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "59849",
+    "nome": "Cruzeiro",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Arena Fonte Nova - Salvador - BA",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 15/09/2025",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 23
+  },
+  {
+   "id_jogo": "829674",
+   "num_jogo": "238",
+   "rodada": "24",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20018",
+    "nome": "Vitória",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20014",
+    "nome": "Fluminense",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Manoel Barradas - Salvador - BA",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 20/09/2025",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 24
+  },
+  {
+   "id_jogo": "829675",
+   "num_jogo": "239",
+   "rodada": "24",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20031",
+    "nome": "Ceará",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "61377",
+    "nome": "Bahia",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Arena Castelão - Fortaleza - CE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 20/09/2025",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 24
+  },
+  {
+   "id_jogo": "829665",
+   "num_jogo": "232",
+   "rodada": "24",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "60175",
+    "nome": "Botafogo",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "62194",
+    "nome": "Atlético Mineiro",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Nilton Santos - Rio de Janeiro - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 20/09/2025",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 24
+  },
+  {
+   "id_jogo": "829666",
+   "num_jogo": "233",
+   "rodada": "24",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20002",
+    "nome": "Palmeiras",
+    "gols": "4",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "63238",
+    "nome": "Fortaleza SAF",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Nubank Parque  - Sao Paulo - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 20/09/2025",
+   "hora": "21:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 24
+  },
+  {
+   "id_jogo": "829670",
+   "num_jogo": "235",
+   "rodada": "24",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20385",
+    "nome": "Mirassol",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20027",
+    "nome": "Juventude",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "José Maria de Campos Maia - Mirassol - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 21/09/2025",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 24
+  },
+  {
+   "id_jogo": "829676",
+   "num_jogo": "240",
+   "rodada": "24",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20010",
+    "nome": "Sport Recife",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20001",
+    "nome": "Corinthians",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Ilha do Retiro - Recife - PE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 21/09/2025",
+   "hora": "17:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 24
+  },
+  {
+   "id_jogo": "829664",
+   "num_jogo": "231",
+   "rodada": "24",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20016",
+    "nome": "Flamengo",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "60646",
+    "nome": "Vasco da Gama Saf",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Maracanã - Rio de Janeiro - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 21/09/2025",
+   "hora": "17:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 24
+  },
+  {
+   "id_jogo": "829673",
+   "num_jogo": "237",
+   "rodada": "24",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20011",
+    "nome": "Internacional",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20013",
+    "nome": "Grêmio",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "local": "Beira-Rio - Porto Alegre - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 21/09/2025",
+   "hora": "17:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 24
+  },
+  {
+   "id_jogo": "829671",
+   "num_jogo": "236",
+   "rodada": "24",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "59849",
+    "nome": "Cruzeiro",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20007",
+    "nome": "Red Bull Bragantino",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Mineirão - Belo Horizonte - MG",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 21/09/2025",
+   "hora": "20:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 24
+  },
+  {
+   "id_jogo": "829668",
+   "num_jogo": "234",
+   "rodada": "24",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20008",
+    "nome": "Santos FC",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20005",
+    "nome": "São Paulo",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Vila Belmiro - Santos - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 21/09/2025",
+   "hora": "20:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 24
+  },
+  {
+   "id_jogo": "829686",
+   "num_jogo": "249",
+   "rodada": "25",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "63238",
+    "nome": "Fortaleza SAF",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20010",
+    "nome": "Sport Recife",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Arena Castelão - Fortaleza - CE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 27/09/2025",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 25
+  },
+  {
+   "id_jogo": "829687",
+   "num_jogo": "250",
+   "rodada": "25",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20027",
+    "nome": "Juventude",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20011",
+    "nome": "Internacional",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Alfredo Jaconi - Caxias do Sul - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 27/09/2025",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 25
+  },
+  {
+   "id_jogo": "829678",
+   "num_jogo": "242",
+   "rodada": "25",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "60646",
+    "nome": "Vasco da Gama Saf",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "59849",
+    "nome": "Cruzeiro",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "São Januário - Rio de Janeiro - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 27/09/2025",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 25
+  },
+  {
+   "id_jogo": "829683",
+   "num_jogo": "246",
+   "rodada": "25",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "62194",
+    "nome": "Atlético Mineiro",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20385",
+    "nome": "Mirassol",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "ARENA MRV - Belo Horizonte - MG",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 27/09/2025",
+   "hora": "21:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 25
+  },
+  {
+   "id_jogo": "829684",
+   "num_jogo": "247",
+   "rodada": "25",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20013",
+    "nome": "Grêmio",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20018",
+    "nome": "Vitória",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Arena do Grêmio - Porto Alegre - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 28/09/2025",
+   "hora": "11:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 25
+  },
+  {
+   "id_jogo": "829685",
+   "num_jogo": "248",
+   "rodada": "25",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "61377",
+    "nome": "Bahia",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20002",
+    "nome": "Palmeiras",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Arena Fonte Nova - Salvador - BA",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 28/09/2025",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 25
+  },
+  {
+   "id_jogo": "829677",
+   "num_jogo": "241",
+   "rodada": "25",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20014",
+    "nome": "Fluminense",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "60175",
+    "nome": "Botafogo",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Maracanã - Rio de Janeiro - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 28/09/2025",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 25
+  },
+  {
+   "id_jogo": "829682",
+   "num_jogo": "245",
+   "rodada": "25",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20007",
+    "nome": "Red Bull Bragantino",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20008",
+    "nome": "Santos FC",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": " Cícero de Souza Marques - Braganca Paulista - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 28/09/2025",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 25
+  },
+  {
+   "id_jogo": "829680",
+   "num_jogo": "243",
+   "rodada": "25",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20001",
+    "nome": "Corinthians",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20016",
+    "nome": "Flamengo",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Neo Química Arena - Sao Paulo - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 28/09/2025",
+   "hora": "20:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 25
+  },
+  {
+   "id_jogo": "829681",
+   "num_jogo": "244",
+   "rodada": "25",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20005",
+    "nome": "São Paulo",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20031",
+    "nome": "Ceará",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Morumbi - Sao Paulo - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 29/09/2025",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 25
+  },
+  {
+   "id_jogo": "829707",
+   "num_jogo": "256",
+   "rodada": "26",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "62194",
+    "nome": "Atlético Mineiro",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20027",
+    "nome": "Juventude",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "ARENA MRV - Belo Horizonte - MG",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 30/09/2025",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 26
+  },
+  {
+   "id_jogo": "829704",
+   "num_jogo": "253",
+   "rodada": "26",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20002",
+    "nome": "Palmeiras",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "60646",
+    "nome": "Vasco da Gama Saf",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Nubank Parque  - Sao Paulo - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 01/10/2025",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 26
+  },
+  {
+   "id_jogo": "829706",
+   "num_jogo": "255",
+   "rodada": "26",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20385",
+    "nome": "Mirassol",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20007",
+    "nome": "Red Bull Bragantino",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "José Maria de Campos Maia - Mirassol - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 01/10/2025",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 26
+  },
+  {
+   "id_jogo": "829712",
+   "num_jogo": "260",
+   "rodada": "26",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20010",
+    "nome": "Sport Recife",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20014",
+    "nome": "Fluminense",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Ilha do Retiro - Recife - PE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 01/10/2025",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 26
+  },
+  {
+   "id_jogo": "829708",
+   "num_jogo": "257",
+   "rodada": "26",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20011",
+    "nome": "Internacional",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20001",
+    "nome": "Corinthians",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Beira-Rio - Porto Alegre - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 01/10/2025",
+   "hora": "19:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 26
+  },
+  {
+   "id_jogo": "829705",
+   "num_jogo": "254",
+   "rodada": "26",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20008",
+    "nome": "Santos FC",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20013",
+    "nome": "Grêmio",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Vila Belmiro - Santos - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 01/10/2025",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 26
+  },
+  {
+   "id_jogo": "829703",
+   "num_jogo": "252",
+   "rodada": "26",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "60175",
+    "nome": "Botafogo",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "61377",
+    "nome": "Bahia",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Nilton Santos - Rio de Janeiro - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 01/10/2025",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 26
+  },
+  {
+   "id_jogo": "829710",
+   "num_jogo": "258",
+   "rodada": "26",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20018",
+    "nome": "Vitória",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20031",
+    "nome": "Ceará",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Manoel Barradas - Salvador - BA",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 02/10/2025",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 26
+  },
+  {
+   "id_jogo": "829711",
+   "num_jogo": "259",
+   "rodada": "26",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "63238",
+    "nome": "Fortaleza SAF",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20005",
+    "nome": "São Paulo",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Arena Castelão - Fortaleza - CE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 02/10/2025",
+   "hora": "19:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 26
+  },
+  {
+   "id_jogo": "829702",
+   "num_jogo": "251",
+   "rodada": "26",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20016",
+    "nome": "Flamengo",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "59849",
+    "nome": "Cruzeiro",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Maracanã - Rio de Janeiro - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 02/10/2025",
+   "hora": "20:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 26
+  },
+  {
+   "id_jogo": "829713",
+   "num_jogo": "261",
+   "rodada": "27",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20014",
+    "nome": "Fluminense",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "62194",
+    "nome": "Atlético Mineiro",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Maracanã - Rio de Janeiro - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 04/10/2025",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 27
+  },
+  {
+   "id_jogo": "829720",
+   "num_jogo": "265",
+   "rodada": "27",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20007",
+    "nome": "Red Bull Bragantino",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20013",
+    "nome": "Grêmio",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": " Cícero de Souza Marques - Braganca Paulista - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 04/10/2025",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 27
+  },
+  {
+   "id_jogo": "829723",
+   "num_jogo": "267",
+   "rodada": "27",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20011",
+    "nome": "Internacional",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "60175",
+    "nome": "Botafogo",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Beira-Rio - Porto Alegre - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 04/10/2025",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 27
+  },
+  {
+   "id_jogo": "829716",
+   "num_jogo": "263",
+   "rodada": "27",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20001",
+    "nome": "Corinthians",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20385",
+    "nome": "Mirassol",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Neo Química Arena - Sao Paulo - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 04/10/2025",
+   "hora": "21:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 27
+  },
+  {
+   "id_jogo": "829719",
+   "num_jogo": "264",
+   "rodada": "27",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20005",
+    "nome": "São Paulo",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20002",
+    "nome": "Palmeiras",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "local": "Morumbi - Sao Paulo - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 05/10/2025",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 27
+  },
+  {
+   "id_jogo": "829715",
+   "num_jogo": "262",
+   "rodada": "27",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "60646",
+    "nome": "Vasco da Gama Saf",
+    "gols": "4",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20018",
+    "nome": "Vitória",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "local": "São Januário - Rio de Janeiro - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 05/10/2025",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 27
+  },
+  {
+   "id_jogo": "829724",
+   "num_jogo": "268",
+   "rodada": "27",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "61377",
+    "nome": "Bahia",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20016",
+    "nome": "Flamengo",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Arena Fonte Nova - Salvador - BA",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 05/10/2025",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 27
+  },
+  {
+   "id_jogo": "829726",
+   "num_jogo": "270",
+   "rodada": "27",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20027",
+    "nome": "Juventude",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "63238",
+    "nome": "Fortaleza SAF",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Alfredo Jaconi - Caxias do Sul - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 05/10/2025",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 27
+  },
+  {
+   "id_jogo": "829725",
+   "num_jogo": "269",
+   "rodada": "27",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20031",
+    "nome": "Ceará",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20008",
+    "nome": "Santos FC",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Arena Castelão - Fortaleza - CE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 05/10/2025",
+   "hora": "20:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 27
+  },
+  {
+   "id_jogo": "829722",
+   "num_jogo": "266",
+   "rodada": "27",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "59849",
+    "nome": "Cruzeiro",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20010",
+    "nome": "Sport Recife",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Mineirão - Belo Horizonte - MG",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 05/10/2025",
+   "hora": "20:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 27
+  },
+  {
+   "id_jogo": "829733",
+   "num_jogo": "273",
+   "rodada": "28",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20002",
+    "nome": "Palmeiras",
+    "gols": "5",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20007",
+    "nome": "Red Bull Bragantino",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Nubank Parque  - Sao Paulo - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 15/10/2025",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 28
+  },
+  {
+   "id_jogo": "829732",
+   "num_jogo": "272",
+   "rodada": "28",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "60175",
+    "nome": "Botafogo",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20016",
+    "nome": "Flamengo",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "local": "Nilton Santos - Rio de Janeiro - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 15/10/2025",
+   "hora": "19:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 28
+  },
+  {
+   "id_jogo": "829735",
+   "num_jogo": "275",
+   "rodada": "28",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20385",
+    "nome": "Mirassol",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20011",
+    "nome": "Internacional",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "José Maria de Campos Maia - Mirassol - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 15/10/2025",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 28
+  },
+  {
+   "id_jogo": "829741",
+   "num_jogo": "280",
+   "rodada": "28",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20010",
+    "nome": "Sport Recife",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20031",
+    "nome": "Ceará",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Ilha do Retiro - Recife - PE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 15/10/2025",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 28
+  },
+  {
+   "id_jogo": "829740",
+   "num_jogo": "279",
+   "rodada": "28",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "63238",
+    "nome": "Fortaleza SAF",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "60646",
+    "nome": "Vasco da Gama Saf",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Arena Castelão - Fortaleza - CE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 15/10/2025",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 28
+  },
+  {
+   "id_jogo": "829737",
+   "num_jogo": "276",
+   "rodada": "28",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "62194",
+    "nome": "Atlético Mineiro",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "59849",
+    "nome": "Cruzeiro",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "ARENA MRV - Belo Horizonte - MG",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 15/10/2025",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 28
+  },
+  {
+   "id_jogo": "829734",
+   "num_jogo": "274",
+   "rodada": "28",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20008",
+    "nome": "Santos FC",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20001",
+    "nome": "Corinthians",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Vila Belmiro - Santos - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 15/10/2025",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 28
+  },
+  {
+   "id_jogo": "829738",
+   "num_jogo": "277",
+   "rodada": "28",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20013",
+    "nome": "Grêmio",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20005",
+    "nome": "São Paulo",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Arena do Grêmio - Porto Alegre - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 16/10/2025",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 28
+  },
+  {
+   "id_jogo": "829739",
+   "num_jogo": "278",
+   "rodada": "28",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20018",
+    "nome": "Vitória",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "61377",
+    "nome": "Bahia",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Manoel Barradas - Salvador - BA",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 16/10/2025",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 28
+  },
+  {
+   "id_jogo": "829731",
+   "num_jogo": "271",
+   "rodada": "28",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20014",
+    "nome": "Fluminense",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20027",
+    "nome": "Juventude",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Maracanã - Rio de Janeiro - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 16/10/2025",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 28
+  },
+  {
+   "id_jogo": "829745",
+   "num_jogo": "283",
+   "rodada": "29",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20001",
+    "nome": "Corinthians",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "62194",
+    "nome": "Atlético Mineiro",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Neo Química Arena - Sao Paulo - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 18/10/2025",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 29
+  },
+  {
+   "id_jogo": "829748",
+   "num_jogo": "286",
+   "rodada": "29",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "59849",
+    "nome": "Cruzeiro",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "63238",
+    "nome": "Fortaleza SAF",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Mineirão - Belo Horizonte - MG",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 18/10/2025",
+   "hora": "21:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 29
+  },
+  {
+   "id_jogo": "829743",
+   "num_jogo": "281",
+   "rodada": "29",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20016",
+    "nome": "Flamengo",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20002",
+    "nome": "Palmeiras",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Maracanã - Rio de Janeiro - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 19/10/2025",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 29
+  },
+  {
+   "id_jogo": "829749",
+   "num_jogo": "287",
+   "rodada": "29",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20011",
+    "nome": "Internacional",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20010",
+    "nome": "Sport Recife",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Beira-Rio - Porto Alegre - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 19/10/2025",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 29
+  },
+  {
+   "id_jogo": "829751",
+   "num_jogo": "289",
+   "rodada": "29",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20031",
+    "nome": "Ceará",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "60175",
+    "nome": "Botafogo",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Arena Castelão - Fortaleza - CE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 19/10/2025",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 29
+  },
+  {
+   "id_jogo": "829747",
+   "num_jogo": "285",
+   "rodada": "29",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20385",
+    "nome": "Mirassol",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20005",
+    "nome": "São Paulo",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "José Maria de Campos Maia - Mirassol - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 19/10/2025",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 29
+  },
+  {
+   "id_jogo": "829750",
+   "num_jogo": "288",
+   "rodada": "29",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "61377",
+    "nome": "Bahia",
+    "gols": "4",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20013",
+    "nome": "Grêmio",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Arena Fonte Nova - Salvador - BA",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 19/10/2025",
+   "hora": "20:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 29
+  },
+  {
+   "id_jogo": "829752",
+   "num_jogo": "290",
+   "rodada": "29",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20027",
+    "nome": "Juventude",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20007",
+    "nome": "Red Bull Bragantino",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Alfredo Jaconi - Caxias do Sul - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 20/10/2025",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 29
+  },
+  {
+   "id_jogo": "829744",
+   "num_jogo": "282",
+   "rodada": "29",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "60646",
+    "nome": "Vasco da Gama Saf",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20014",
+    "nome": "Fluminense",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Maracanã - Rio de Janeiro - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 20/10/2025",
+   "hora": "19:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 29
+  },
+  {
+   "id_jogo": "829746",
+   "num_jogo": "284",
+   "rodada": "29",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20008",
+    "nome": "Santos FC",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20018",
+    "nome": "Vitória",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Vila Belmiro - Santos - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 20/10/2025",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 29
+  },
+  {
+   "id_jogo": "829760",
+   "num_jogo": "296",
+   "rodada": "30",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "62194",
+    "nome": "Atlético Mineiro",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20031",
+    "nome": "Ceará",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "ARENA MRV - Belo Horizonte - MG",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 25/10/2025",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 30
+  },
+  {
+   "id_jogo": "829762",
+   "num_jogo": "298",
+   "rodada": "30",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20018",
+    "nome": "Vitória",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20001",
+    "nome": "Corinthians",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Manoel Barradas - Salvador - BA",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 25/10/2025",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 30
+  },
+  {
+   "id_jogo": "829755",
+   "num_jogo": "291",
+   "rodada": "30",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20014",
+    "nome": "Fluminense",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20011",
+    "nome": "Internacional",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Maracanã - Rio de Janeiro - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 25/10/2025",
+   "hora": "17:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 30
+  },
+  {
+   "id_jogo": "829764",
+   "num_jogo": "300",
+   "rodada": "30",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20010",
+    "nome": "Sport Recife",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20385",
+    "nome": "Mirassol",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Ilha do Retiro - Recife - PE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 25/10/2025",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 30
+  },
+  {
+   "id_jogo": "829763",
+   "num_jogo": "299",
+   "rodada": "30",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "63238",
+    "nome": "Fortaleza SAF",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20016",
+    "nome": "Flamengo",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Arena Castelão - Fortaleza - CE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 25/10/2025",
+   "hora": "19:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 30
+  },
+  {
+   "id_jogo": "829758",
+   "num_jogo": "294",
+   "rodada": "30",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20005",
+    "nome": "São Paulo",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "61377",
+    "nome": "Bahia",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Morumbi - Sao Paulo - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 25/10/2025",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 30
+  },
+  {
+   "id_jogo": "829756",
+   "num_jogo": "292",
+   "rodada": "30",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "60175",
+    "nome": "Botafogo",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20008",
+    "nome": "Santos FC",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Nilton Santos - Rio de Janeiro - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 26/10/2025",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 30
+  },
+  {
+   "id_jogo": "829761",
+   "num_jogo": "297",
+   "rodada": "30",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20013",
+    "nome": "Grêmio",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20027",
+    "nome": "Juventude",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Arena do Grêmio - Porto Alegre - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 26/10/2025",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 30
+  },
+  {
+   "id_jogo": "829759",
+   "num_jogo": "295",
+   "rodada": "30",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20007",
+    "nome": "Red Bull Bragantino",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "60646",
+    "nome": "Vasco da Gama Saf",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "local": " Cícero de Souza Marques - Braganca Paulista - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 26/10/2025",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 30
+  },
+  {
+   "id_jogo": "829757",
+   "num_jogo": "293",
+   "rodada": "30",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20002",
+    "nome": "Palmeiras",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "59849",
+    "nome": "Cruzeiro",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Nubank Parque  - Sao Paulo - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 26/10/2025",
+   "hora": "20:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 30
+  },
+  {
+   "id_jogo": "829772",
+   "num_jogo": "304",
+   "rodada": "31",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20008",
+    "nome": "Santos FC",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "63238",
+    "nome": "Fortaleza SAF",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Vila Belmiro - Santos - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 01/11/2025",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 31
+  },
+  {
+   "id_jogo": "829775",
+   "num_jogo": "306",
+   "rodada": "31",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "59849",
+    "nome": "Cruzeiro",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20018",
+    "nome": "Vitória",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Mineirão - Belo Horizonte - MG",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 01/11/2025",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 31
+  },
+  {
+   "id_jogo": "829774",
+   "num_jogo": "305",
+   "rodada": "31",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20385",
+    "nome": "Mirassol",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "60175",
+    "nome": "Botafogo",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "José Maria de Campos Maia - Mirassol - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 01/11/2025",
+   "hora": "18:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 31
+  },
+  {
+   "id_jogo": "829767",
+   "num_jogo": "301",
+   "rodada": "31",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20016",
+    "nome": "Flamengo",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20010",
+    "nome": "Sport Recife",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Maracanã - Rio de Janeiro - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 01/11/2025",
+   "hora": "21:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 31
+  },
+  {
+   "id_jogo": "829780",
+   "num_jogo": "308",
+   "rodada": "31",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "61377",
+    "nome": "Bahia",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20007",
+    "nome": "Red Bull Bragantino",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Arena Fonte Nova - Salvador - BA",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 02/11/2025",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 31
+  },
+  {
+   "id_jogo": "829781",
+   "num_jogo": "309",
+   "rodada": "31",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20031",
+    "nome": "Ceará",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20014",
+    "nome": "Fluminense",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Arena Castelão - Fortaleza - CE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 02/11/2025",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 31
+  },
+  {
+   "id_jogo": "829770",
+   "num_jogo": "303",
+   "rodada": "31",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20001",
+    "nome": "Corinthians",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20013",
+    "nome": "Grêmio",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Neo Química Arena - Sao Paulo - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 02/11/2025",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 31
+  },
+  {
+   "id_jogo": "829782",
+   "num_jogo": "310",
+   "rodada": "31",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20027",
+    "nome": "Juventude",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20002",
+    "nome": "Palmeiras",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Alfredo Jaconi - Caxias do Sul - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 02/11/2025",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 31
+  },
+  {
+   "id_jogo": "829777",
+   "num_jogo": "307",
+   "rodada": "31",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20011",
+    "nome": "Internacional",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "62194",
+    "nome": "Atlético Mineiro",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Beira-Rio - Porto Alegre - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 02/11/2025",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 31
+  },
+  {
+   "id_jogo": "829769",
+   "num_jogo": "302",
+   "rodada": "31",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "60646",
+    "nome": "Vasco da Gama Saf",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20005",
+    "nome": "São Paulo",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "São Januário - Rio de Janeiro - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 02/11/2025",
+   "hora": "20:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 31
+  },
+  {
+   "id_jogo": "829792",
+   "num_jogo": "315",
+   "rodada": "32",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20007",
+    "nome": "Red Bull Bragantino",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20001",
+    "nome": "Corinthians",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": " Cícero de Souza Marques - Braganca Paulista - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 05/11/2025",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 32
+  },
+  {
+   "id_jogo": "829796",
+   "num_jogo": "318",
+   "rodada": "32",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20018",
+    "nome": "Vitória",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20011",
+    "nome": "Internacional",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Manoel Barradas - Salvador - BA",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 05/11/2025",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 32
+  },
+  {
+   "id_jogo": "829798",
+   "num_jogo": "320",
+   "rodada": "32",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20010",
+    "nome": "Sport Recife",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20027",
+    "nome": "Juventude",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Ilha do Retiro - Recife - PE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 05/11/2025",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 32
+  },
+  {
+   "id_jogo": "829789",
+   "num_jogo": "312",
+   "rodada": "32",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "60175",
+    "nome": "Botafogo",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "60646",
+    "nome": "Vasco da Gama Saf",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Nilton Santos - Rio de Janeiro - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 05/11/2025",
+   "hora": "19:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 32
+  },
+  {
+   "id_jogo": "829793",
+   "num_jogo": "316",
+   "rodada": "32",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "62194",
+    "nome": "Atlético Mineiro",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "61377",
+    "nome": "Bahia",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "ARENA MRV - Belo Horizonte - MG",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 05/11/2025",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 32
+  },
+  {
+   "id_jogo": "829795",
+   "num_jogo": "317",
+   "rodada": "32",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20013",
+    "nome": "Grêmio",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "59849",
+    "nome": "Cruzeiro",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Arena do Grêmio - Porto Alegre - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 05/11/2025",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 32
+  },
+  {
+   "id_jogo": "829791",
+   "num_jogo": "314",
+   "rodada": "32",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20005",
+    "nome": "São Paulo",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20016",
+    "nome": "Flamengo",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Vila Belmiro - Santos - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 05/11/2025",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 32
+  },
+  {
+   "id_jogo": "829785",
+   "num_jogo": "311",
+   "rodada": "32",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20014",
+    "nome": "Fluminense",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20385",
+    "nome": "Mirassol",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Maracanã - Rio de Janeiro - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 06/11/2025",
+   "hora": "19:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 32
+  },
+  {
+   "id_jogo": "829797",
+   "num_jogo": "319",
+   "rodada": "32",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20031",
+    "nome": "Ceará",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "63238",
+    "nome": "Fortaleza SAF",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Arena Castelão - Fortaleza - CE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 06/11/2025",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 32
+  },
+  {
+   "id_jogo": "829790",
+   "num_jogo": "313",
+   "rodada": "32",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20002",
+    "nome": "Palmeiras",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20008",
+    "nome": "Santos FC",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Nubank Parque  - Sao Paulo - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 06/11/2025",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 32
+  },
+  {
+   "id_jogo": "829831",
+   "num_jogo": "330",
+   "rodada": "33",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20010",
+    "nome": "Sport Recife",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "62194",
+    "nome": "Atlético Mineiro",
+    "gols": "4",
+    "panaltis": "0"
+   },
+   "local": "Ilha do Retiro - Recife - PE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 08/11/2025",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 33
+  },
+  {
+   "id_jogo": "829823",
+   "num_jogo": "322",
+   "rodada": "33",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "60646",
+    "nome": "Vasco da Gama Saf",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20027",
+    "nome": "Juventude",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "local": "São Januário - Rio de Janeiro - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 08/11/2025",
+   "hora": "18:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 33
+  },
+  {
+   "id_jogo": "829828",
+   "num_jogo": "327",
+   "rodada": "33",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20011",
+    "nome": "Internacional",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "61377",
+    "nome": "Bahia",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Beira-Rio - Porto Alegre - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 08/11/2025",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 33
+  },
+  {
+   "id_jogo": "829825",
+   "num_jogo": "324",
+   "rodada": "33",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20005",
+    "nome": "São Paulo",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20007",
+    "nome": "Red Bull Bragantino",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Vila Belmiro - Santos - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 08/11/2025",
+   "hora": "21:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 33
+  },
+  {
+   "id_jogo": "829824",
+   "num_jogo": "323",
+   "rodada": "33",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20001",
+    "nome": "Corinthians",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20031",
+    "nome": "Ceará",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Neo Química Arena - Sao Paulo - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 09/11/2025",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 33
+  },
+  {
+   "id_jogo": "829829",
+   "num_jogo": "328",
+   "rodada": "33",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20018",
+    "nome": "Vitória",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "60175",
+    "nome": "Botafogo",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Manoel Barradas - Salvador - BA",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 09/11/2025",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 33
+  },
+  {
+   "id_jogo": "829827",
+   "num_jogo": "326",
+   "rodada": "33",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "59849",
+    "nome": "Cruzeiro",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20014",
+    "nome": "Fluminense",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Mineirão - Belo Horizonte - MG",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 09/11/2025",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 33
+  },
+  {
+   "id_jogo": "829822",
+   "num_jogo": "321",
+   "rodada": "33",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20016",
+    "nome": "Flamengo",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20008",
+    "nome": "Santos FC",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Maracanã - Rio de Janeiro - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 09/11/2025",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 33
+  },
+  {
+   "id_jogo": "829830",
+   "num_jogo": "329",
+   "rodada": "33",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "63238",
+    "nome": "Fortaleza SAF",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20013",
+    "nome": "Grêmio",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Arena Castelão - Fortaleza - CE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 09/11/2025",
+   "hora": "20:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 33
+  },
+  {
+   "id_jogo": "829826",
+   "num_jogo": "325",
+   "rodada": "33",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20385",
+    "nome": "Mirassol",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20002",
+    "nome": "Palmeiras",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "José Maria de Campos Maia - Mirassol - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 09/11/2025",
+   "hora": "20:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 33
+  },
+  {
+   "id_jogo": "829833",
+   "num_jogo": "332",
+   "rodada": "34",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "60175",
+    "nome": "Botafogo",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20010",
+    "nome": "Sport Recife",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Nilton Santos - Rio de Janeiro - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 18/11/2025",
+   "hora": "20:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 34
+  },
+  {
+   "id_jogo": "829835",
+   "num_jogo": "334",
+   "rodada": "34",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20008",
+    "nome": "Santos FC",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20385",
+    "nome": "Mirassol",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Vila Belmiro - Santos - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 19/11/2025",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 34
+  },
+  {
+   "id_jogo": "829838",
+   "num_jogo": "337",
+   "rodada": "34",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20013",
+    "nome": "Grêmio",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "60646",
+    "nome": "Vasco da Gama Saf",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Arena do Grêmio - Porto Alegre - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 19/11/2025",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 34
+  },
+  {
+   "id_jogo": "829832",
+   "num_jogo": "331",
+   "rodada": "34",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20014",
+    "nome": "Fluminense",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20016",
+    "nome": "Flamengo",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Maracanã - Rio de Janeiro - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 19/11/2025",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 34
+  },
+  {
+   "id_jogo": "829841",
+   "num_jogo": "340",
+   "rodada": "34",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20027",
+    "nome": "Juventude",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "59849",
+    "nome": "Cruzeiro",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "local": "Alfredo Jaconi - Caxias do Sul - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 20/11/2025",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 34
+  },
+  {
+   "id_jogo": "829839",
+   "num_jogo": "338",
+   "rodada": "34",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "61377",
+    "nome": "Bahia",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "63238",
+    "nome": "Fortaleza SAF",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "local": "Arena Fonte Nova - Salvador - BA",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 20/11/2025",
+   "hora": "18:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 34
+  },
+  {
+   "id_jogo": "829834",
+   "num_jogo": "333",
+   "rodada": "34",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20001",
+    "nome": "Corinthians",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20005",
+    "nome": "São Paulo",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Neo Química Arena - Sao Paulo - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 20/11/2025",
+   "hora": "19:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 34
+  },
+  {
+   "id_jogo": "829840",
+   "num_jogo": "339",
+   "rodada": "34",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20031",
+    "nome": "Ceará",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20011",
+    "nome": "Internacional",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Arena Castelão - Fortaleza - CE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 20/11/2025",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 34
+  },
+  {
+   "id_jogo": "829836",
+   "num_jogo": "335",
+   "rodada": "34",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20007",
+    "nome": "Red Bull Bragantino",
+    "gols": "4",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20018",
+    "nome": "Vitória",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": " Cícero de Souza Marques - Braganca Paulista - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 03/12/2025",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 34
+  },
+  {
+   "id_jogo": "829837",
+   "num_jogo": "336",
+   "rodada": "34",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "62194",
+    "nome": "Atlético Mineiro",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20002",
+    "nome": "Palmeiras",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "local": "ARENA MRV - Belo Horizonte - MG",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 03/12/2025",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 34
+  },
+  {
+   "id_jogo": "829843",
+   "num_jogo": "342",
+   "rodada": "35",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "60175",
+    "nome": "Botafogo",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20013",
+    "nome": "Grêmio",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Nilton Santos - Rio de Janeiro - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 22/11/2025",
+   "hora": "19:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 35
+  },
+  {
+   "id_jogo": "829844",
+   "num_jogo": "343",
+   "rodada": "35",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20002",
+    "nome": "Palmeiras",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20014",
+    "nome": "Fluminense",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Nubank Parque  - Sao Paulo - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 22/11/2025",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 35
+  },
+  {
+   "id_jogo": "829842",
+   "num_jogo": "341",
+   "rodada": "35",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20016",
+    "nome": "Flamengo",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20007",
+    "nome": "Red Bull Bragantino",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Maracanã - Rio de Janeiro - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 22/11/2025",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 35
+  },
+  {
+   "id_jogo": "829845",
+   "num_jogo": "344",
+   "rodada": "35",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20005",
+    "nome": "São Paulo",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20027",
+    "nome": "Juventude",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Vila Belmiro - Santos - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 23/11/2025",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 35
+  },
+  {
+   "id_jogo": "829849",
+   "num_jogo": "348",
+   "rodada": "35",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "61377",
+    "nome": "Bahia",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "60646",
+    "nome": "Vasco da Gama Saf",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Arena Fonte Nova - Salvador - BA",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 23/11/2025",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 35
+  },
+  {
+   "id_jogo": "829851",
+   "num_jogo": "350",
+   "rodada": "35",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20010",
+    "nome": "Sport Recife",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20018",
+    "nome": "Vitória",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "local": "Ilha do Retiro - Recife - PE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 23/11/2025",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 35
+  },
+  {
+   "id_jogo": "829847",
+   "num_jogo": "346",
+   "rodada": "35",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "59849",
+    "nome": "Cruzeiro",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20001",
+    "nome": "Corinthians",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Mineirão - Belo Horizonte - MG",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 23/11/2025",
+   "hora": "20:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 35
+  },
+  {
+   "id_jogo": "829846",
+   "num_jogo": "345",
+   "rodada": "35",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20385",
+    "nome": "Mirassol",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20031",
+    "nome": "Ceará",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "José Maria de Campos Maia - Mirassol - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 24/11/2025",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 35
+  },
+  {
+   "id_jogo": "829848",
+   "num_jogo": "347",
+   "rodada": "35",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20011",
+    "nome": "Internacional",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20008",
+    "nome": "Santos FC",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Beira-Rio - Porto Alegre - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 24/11/2025",
+   "hora": "21:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 35
+  },
+  {
+   "id_jogo": "829850",
+   "num_jogo": "349",
+   "rodada": "35",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "63238",
+    "nome": "Fortaleza SAF",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "62194",
+    "nome": "Atlético Mineiro",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Arena Castelão - Fortaleza - CE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 30/11/2025",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 35
+  },
+  {
+   "id_jogo": "829857",
+   "num_jogo": "356",
+   "rodada": "36",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "62194",
+    "nome": "Atlético Mineiro",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20016",
+    "nome": "Flamengo",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "ARENA MRV - Belo Horizonte - MG",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 25/11/2025",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 36
+  },
+  {
+   "id_jogo": "829858",
+   "num_jogo": "357",
+   "rodada": "36",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20013",
+    "nome": "Grêmio",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20002",
+    "nome": "Palmeiras",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Arena do Grêmio - Porto Alegre - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 25/11/2025",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 36
+  },
+  {
+   "id_jogo": "829856",
+   "num_jogo": "355",
+   "rodada": "36",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20007",
+    "nome": "Red Bull Bragantino",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "63238",
+    "nome": "Fortaleza SAF",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": " Cícero de Souza Marques - Braganca Paulista - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 26/11/2025",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 36
+  },
+  {
+   "id_jogo": "829852",
+   "num_jogo": "351",
+   "rodada": "36",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20014",
+    "nome": "Fluminense",
+    "gols": "6",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20005",
+    "nome": "São Paulo",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Maracanã - Rio de Janeiro - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 27/11/2025",
+   "hora": "20:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 36
+  },
+  {
+   "id_jogo": "829861",
+   "num_jogo": "360",
+   "rodada": "36",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20027",
+    "nome": "Juventude",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "61377",
+    "nome": "Bahia",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Alfredo Jaconi - Caxias do Sul - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 28/11/2025",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 36
+  },
+  {
+   "id_jogo": "829853",
+   "num_jogo": "352",
+   "rodada": "36",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "60646",
+    "nome": "Vasco da Gama Saf",
+    "gols": "5",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20011",
+    "nome": "Internacional",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "São Januário - Rio de Janeiro - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 28/11/2025",
+   "hora": "19:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 36
+  },
+  {
+   "id_jogo": "829855",
+   "num_jogo": "354",
+   "rodada": "36",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20008",
+    "nome": "Santos FC",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20010",
+    "nome": "Sport Recife",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Vila Belmiro - Santos - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 28/11/2025",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 36
+  },
+  {
+   "id_jogo": "829859",
+   "num_jogo": "358",
+   "rodada": "36",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20018",
+    "nome": "Vitória",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20385",
+    "nome": "Mirassol",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Manoel Barradas - Salvador - BA",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 29/11/2025",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 36
+  },
+  {
+   "id_jogo": "829860",
+   "num_jogo": "359",
+   "rodada": "36",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20031",
+    "nome": "Ceará",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "59849",
+    "nome": "Cruzeiro",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Arena Castelão - Fortaleza - CE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 29/11/2025",
+   "hora": "21:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 36
+  },
+  {
+   "id_jogo": "829854",
+   "num_jogo": "353",
+   "rodada": "36",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20001",
+    "nome": "Corinthians",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "60175",
+    "nome": "Botafogo",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Neo Química Arena - Sao Paulo - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 30/11/2025",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 36
+  },
+  {
+   "id_jogo": "829866",
+   "num_jogo": "365",
+   "rodada": "37",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20007",
+    "nome": "Red Bull Bragantino",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "62194",
+    "nome": "Atlético Mineiro",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": " Cícero de Souza Marques - Braganca Paulista - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 16/11/2025",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 37
+  },
+  {
+   "id_jogo": "829864",
+   "num_jogo": "363",
+   "rodada": "37",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20002",
+    "nome": "Palmeiras",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20018",
+    "nome": "Vitória",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Nubank Parque  - Sao Paulo - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 19/11/2025",
+   "hora": "19:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 37
+  },
+  {
+   "id_jogo": "829863",
+   "num_jogo": "362",
+   "rodada": "37",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "60646",
+    "nome": "Vasco da Gama Saf",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20385",
+    "nome": "Mirassol",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "São Januário - Rio de Janeiro - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 02/12/2025",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 37
+  },
+  {
+   "id_jogo": "829868",
+   "num_jogo": "367",
+   "rodada": "37",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20013",
+    "nome": "Grêmio",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20014",
+    "nome": "Fluminense",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Arena do Grêmio - Porto Alegre - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 02/12/2025",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 37
+  },
+  {
+   "id_jogo": "829870",
+   "num_jogo": "369",
+   "rodada": "37",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "63238",
+    "nome": "Fortaleza SAF",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20001",
+    "nome": "Corinthians",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Arena Castelão - Fortaleza - CE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 03/12/2025",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 37
+  },
+  {
+   "id_jogo": "829871",
+   "num_jogo": "370",
+   "rodada": "37",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20027",
+    "nome": "Juventude",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20008",
+    "nome": "Santos FC",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "local": "Alfredo Jaconi - Caxias do Sul - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 03/12/2025",
+   "hora": "19:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 37
+  },
+  {
+   "id_jogo": "829869",
+   "num_jogo": "368",
+   "rodada": "37",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "61377",
+    "nome": "Bahia",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20010",
+    "nome": "Sport Recife",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Arena Fonte Nova - Salvador - BA",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 03/12/2025",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 37
+  },
+  {
+   "id_jogo": "829865",
+   "num_jogo": "364",
+   "rodada": "37",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20005",
+    "nome": "São Paulo",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20011",
+    "nome": "Internacional",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Vila Belmiro - Santos - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 03/12/2025",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 2,
+   "rodada_pedida": 37
+  },
+  {
+   "id_jogo": "829862",
+   "num_jogo": "361",
+   "rodada": "37",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20016",
+    "nome": "Flamengo",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20031",
+    "nome": "Ceará",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Maracanã - Rio de Janeiro - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 03/12/2025",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 37
+  },
+  {
+   "id_jogo": "829867",
+   "num_jogo": "366",
+   "rodada": "37",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "59849",
+    "nome": "Cruzeiro",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "60175",
+    "nome": "Botafogo",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Mineirão - Belo Horizonte - MG",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 04/12/2025",
+   "hora": "19:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 37
+  },
+  {
+   "id_jogo": "829876",
+   "num_jogo": "375",
+   "rodada": "38",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20385",
+    "nome": "Mirassol",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20016",
+    "nome": "Flamengo",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "local": "José Maria de Campos Maia - Mirassol - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 06/12/2025",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 38
+  },
+  {
+   "id_jogo": "829877",
+   "num_jogo": "376",
+   "rodada": "38",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "62194",
+    "nome": "Atlético Mineiro",
+    "gols": "5",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "60646",
+    "nome": "Vasco da Gama Saf",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "ARENA MRV - Belo Horizonte - MG",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 07/12/2025",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 38
+  },
+  {
+   "id_jogo": "829878",
+   "num_jogo": "377",
+   "rodada": "38",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20011",
+    "nome": "Internacional",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20007",
+    "nome": "Red Bull Bragantino",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Beira-Rio - Porto Alegre - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 07/12/2025",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 38
+  },
+  {
+   "id_jogo": "829879",
+   "num_jogo": "378",
+   "rodada": "38",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20018",
+    "nome": "Vitória",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20005",
+    "nome": "São Paulo",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Manoel Barradas - Salvador - BA",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 07/12/2025",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 38
+  },
+  {
+   "id_jogo": "829880",
+   "num_jogo": "379",
+   "rodada": "38",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20031",
+    "nome": "Ceará",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20002",
+    "nome": "Palmeiras",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "local": "Arena Castelão - Fortaleza - CE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 07/12/2025",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 38
+  },
+  {
+   "id_jogo": "829881",
+   "num_jogo": "380",
+   "rodada": "38",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20010",
+    "nome": "Sport Recife",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20013",
+    "nome": "Grêmio",
+    "gols": "4",
+    "panaltis": "0"
+   },
+   "local": "Ilha do Retiro - Recife - PE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 07/12/2025",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 38
+  },
+  {
+   "id_jogo": "829872",
+   "num_jogo": "371",
+   "rodada": "38",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20014",
+    "nome": "Fluminense",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "61377",
+    "nome": "Bahia",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Maracanã - Rio de Janeiro - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 07/12/2025",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 38
+  },
+  {
+   "id_jogo": "829873",
+   "num_jogo": "372",
+   "rodada": "38",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "60175",
+    "nome": "Botafogo",
+    "gols": "4",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "63238",
+    "nome": "Fortaleza SAF",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Nilton Santos - Rio de Janeiro - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 07/12/2025",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 38
+  },
+  {
+   "id_jogo": "829874",
+   "num_jogo": "373",
+   "rodada": "38",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20001",
+    "nome": "Corinthians",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20027",
+    "nome": "Juventude",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Neo Química Arena - Sao Paulo - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 07/12/2025",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 38
+  },
+  {
+   "id_jogo": "829875",
+   "num_jogo": "374",
+   "rodada": "38",
+   "grupo": "GRUPO ÚNICO",
+   "mandante": {
+    "id": "20008",
+    "nome": "Santos FC",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "59849",
+    "nome": "Cruzeiro",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Vila Belmiro - Santos - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 07/12/2025",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 38
+  }
+ ]
+}
