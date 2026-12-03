@@ -496,8 +496,8 @@ competições carrega na tela, em todas as seções, o aviso "Projeção sobre p
 |---|---|---|
 | Série D (96 clubes, 16 grupos) | App de 2026: alocação das vagas pelo regulamento e grupos montados por geografia, com os jogos até 02/12 | A lista e o sorteio da CBF, perto de março. Uma vaga de SC em aberto |
 | Copa do Brasil (128) | App de 2026: 20 da Série A, seis campeões (Sport pelo Nordeste, Paysandu, Anápolis, Avaí, Maringá, Uberlândia) e 102 vagas de estado; a fase de entrada pelo ranking da CBF projetado | Lista e sorteio da CBF. Seis vagas de estado dependem de copas estaduais sem campeão nos dados (CE, MS, MT, PB, PR, SC) |
-| Libertadores (47) | Imprensa até 03/12: Palmeiras, Flamengo, Cruzeiro, Fluminense, Bahia e Grêmio nos grupos; Athletico-PR e Santos na Fase 2 | 13 vagas de outros países entram como "vaga do país"; a fase de entrada de oito clubes é premissa |
-| Sul-Americana (44) | Imprensa até 03/12: Bragantino, Vasco, Atlético-MG, São Paulo, Corinthians e Coritiba | Quase todos os clubes dos outros oito países entram como vaga |
+| Libertadores (47) | Imprensa até 03/12: Palmeiras, Flamengo, Cruzeiro, Fluminense, Bahia e Grêmio nos grupos; Athletico-PR e Santos na Fase 2 | 11 vagas de outros países entram como "vaga do país"; a fase de entrada de oito clubes é premissa |
+| Sul-Americana (44) | Imprensa até 03/12: Bragantino, Vasco, Atlético-MG, São Paulo, Corinthians e Coritiba | 28 das 38 vagas de fora do Brasil ainda entram como vaga do país |
 
 O `results.json` do app de 2026 parou na rodada 37 da Série A. O extrator acrescenta, em
 memória, os dez jogos da rodada 38 dos dados da CBF deste repositório; com isso a Série A de
