@@ -145,8 +145,66 @@ async function conmebolJogos() {
   }
 }
 
+// Fontes NÃO oficiais, para o que a fonte oficial não entrega à Action (o Paulistão, cuja
+// federação recusa a leitura). Mesma regra: um pedido comum por endereço, e a recusa é o
+// resultado. Só roda quando pedida (SO=terceiros).
+async function terceiros() {
+  console.log('\n===== Fontes de terceiros =====');
+  const espn = 'https://site.api.espn.com/apis/site/v2';
+  const resumoEspn = t => {
+    const j = comoJson(t); if (!j) return '    não é JSON: ' + amostra(t, 160);
+    const ev = j.events || [];
+    const linha = e => {
+      const c = (e.competitions && e.competitions[0]) || {};
+      const lados = (c.competitors || []).map(x => `${x.homeAway === 'home' ? 'casa' : 'fora'} ${x.team && x.team.displayName} ${x.score}${x.shootoutScore != null ? ` (pên ${x.shootoutScore})` : ''}`).join(' | ');
+      return `      ${String(e.date).slice(0, 10)} ${lados} [${e.status && e.status.type && e.status.type.name}]`;
+    };
+    return `    ${ev.length} jogos${j.leagues && j.leagues[0] ? ` | liga: ${j.leagues[0].name} (${j.leagues[0].slug})` : ''}\n` + [...ev.slice(0, 3), ...ev.slice(-2)].map(linha).join('\n');
+  };
+  const ligas = await ler('ESPN lista de ligas', `${espn}/leagues/dropdown?sport=soccer&limit=1000&lang=pt&region=br`, DE_NAVEGADOR);
+  const jl = comoJson(ligas.texto);
+  if (jl) {
+    const todas = comChave(jl, 'slug', 2000).map(escalares);
+    const alvo = todas.filter(l => /paulist|carioca|mineir|ga[uú]ch|libertadores|sudamericana|sul-americana|brasil|brazil/i.test(JSON.stringify(l)));
+    console.log(`    ${todas.length} ligas; de interesse: ${alvo.length}`);
+    alvo.slice(0, 40).forEach(l => console.log('      ' + amostra(JSON.stringify(l), 220)));
+  } else if (ligas.texto) console.log('    ' + amostra(ligas.texto, 200));
+  const janelas = [
+    ['ESPN Paulistão A1 2026', 'bra.camp.paulista', '20260110-20260310'],
+    ['ESPN Libertadores 2026, grupos', 'conmebol.libertadores', '20260401-20260531'],
+    ['ESPN Sul-Americana 2026, grupos', 'conmebol.sudamericana', '20260401-20260531'],
+  ];
+  for (const [rot, slug, datas] of janelas) {
+    const r = await ler(rot, `${espn}/sports/soccer/${slug}/scoreboard?dates=${datas}&limit=500`, DE_NAVEGADOR);
+    if (r.texto) console.log(resumoEspn(r.texto));
+  }
+
+  for (const [rot, pag] of [['ge Paulistão A1', 'https://ge.globo.com/sp/futebol/campeonato-paulista/'], ['ge Paulistão A2', 'https://ge.globo.com/sp/futebol/campeonato-paulista-serie-a2/']]) {
+    const r = await ler(rot, pag, DE_NAVEGADOR);
+    if (!r.texto) continue;
+    const titulo = (r.texto.match(/<title[^>]*>([^<]*)/i) || [])[1];
+    const apis = [...new Set(r.texto.match(/https?:\/\/api\.globoesporte\.globo\.com\/[^"'\s<>\\]+/g) || [])];
+    const uuids = [...new Set(r.texto.match(/"uuid":"[0-9a-f-]{36}"/g) || [])].slice(0, 6);
+    console.log(`    título: ${titulo ? titulo.trim() : '-'} | endereços da API na página: ${apis.length} | ${uuids.join(' ')}`);
+    apis.slice(0, 8).forEach(a => console.log('      ' + a.slice(0, 200)));
+    const temJogos = /"placar_oficial_mandante"|"lista_jogos"|"jogos":\[/.test(r.texto);
+    console.log(`    a própria página traz jogos em JSON: ${temJogos}`);
+  }
+
+  const wiki = 'https://pt.wikipedia.org/w/api.php?action=parse&prop=wikitext&format=json&redirects=1&page=';
+  for (const pag of ['Campeonato_Paulista_de_Futebol_de_2026', 'Campeonato_Paulista_de_Futebol_de_2026_-_Série_A2']) {
+    const r = await ler('Wikipédia ' + pag, wiki + encodeURIComponent(pag), { 'User-Agent': 'brasileirao-2027-sonda/1.0 (https://github.com/agamemnon140/brasileirao-2027)' });
+    const j = comoJson(r.texto);
+    const w = j && j.parse && j.parse.wikitext && j.parse.wikitext['*'];
+    if (!w) { console.log('    sem wikitexto: ' + amostra(r.texto, 200)); continue; }
+    const placares = (w.match(/\b\d\s*[–x-]\s*\d\b/g) || []).length;
+    console.log(`    ${w.length} caracteres de wikitexto | ${placares} trechos com cara de placar | seções: ${(w.match(/^==+[^=]+==+/gm) || []).slice(0, 14).join(' ')}`);
+  }
+}
+
 const SO = (process.env.SO || 'tudo').toLowerCase();
 if (SO === 'tudo' || SO === 'cbf') await cbf();
 if (SO === 'tudo' || SO === 'fpf') await fpf();
 if (SO === 'tudo' || SO === 'conmebol') { await conmebol(); await conmebolJogos(); }
+if (SO === 'terceiros') await terceiros();
 console.log('\nfim da leitura direta');
