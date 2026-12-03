@@ -117,9 +117,27 @@ rebaixado, de estreante e de estado?). Só os jogos da Série D:
 Pela letra da régua, nenhum entra: em 2022–2025 o intervalo não fecha. Mas 2026 é o único
 ano com a Série D de 96 clubes, o formato de 2027, e nele os ajustes somados melhoram a D
 com intervalo fechado e baixam o erro de calibração da D de 1,9 para 1,1 a 1,2 ponto. A régua
-foi escrita sem prever a troca de formato; a decisão é do dono. Na Série B o desenho é
-parecido e mais fraco (−0,0008 em 2022–2025, 4 de 4 anos; −0,0028 em 2026); na C não há
-sinal (pior nos 4 anos).
+foi escrita sem prever a troca de formato; a decisão é do dono.
+
+**Dentro das Séries B e C**, do mesmo jeito (só os jogos de cada série, contra KA):
+
+| Peça | Série B, 2022–2025 | Anos | 2026 | Série C, 2022–2025 | Anos | 2026 |
+|---|---|---|---|---|---|---|
+| Rebaixado e promovido | −0,0010 [−0,0025; +0,0005] | 4/4 | −0,0020 | +0,0009 [−0,0007; +0,0025] | 2/4 | +0,0009 |
+| Memória | +0,0003 [−0,0004; +0,0009] | 2/4 | −0,0008 | −0,0001 [−0,0018; +0,0017] | 3/4 | −0,0004 |
+| Estado de origem | +0,0008 [−0,0004; +0,0019] | 0/4 | −0,0016 | −0,0014 [−0,0046; +0,0020] | 4/4 | −0,0021 |
+
+- **Série B: há efeito de quem trocou de divisão.** O rebaixado da A parte +0,10 ± 0,03 acima
+  e o promovido da C, −0,07 ± 0,03 abaixo; a previsão melhora nos 4 anos e em 2026. É
+  pequeno: sozinho, o intervalo não fecha. Memória não acrescenta; estado piora nos 4 anos.
+- **Série C: não há.** Rebaixado da B 0,00 ± 0,04, promovido da D −0,03 ± 0,04, e o ajuste
+  piora a previsão. O estado melhora nos 4 anos sem fechar o intervalo, mas com um clube por
+  estado em média ele é quase um degrau de clube.
+
+Juntando a troca de divisão onde ela aparece (A, B e D), em todos os jogos: sobre KA, −0,0006
+[−0,0014; +0,0002], 4 de 4 anos, 2026 −0,0014 [−0,0030; +0,0002] — de novo por um fio. Sobre
+"todos iguais", o mesmo desenho passa em tudo (−0,0017 [−0,0028; −0,0005], 4 de 4 anos, 2026
+−0,0030 [−0,0053; −0,0007]). Reproduz com `node eval/partida_por_serie.mjs`.
 
 No primeiro quarto das ligas o efeito de K2 é o dobro (−0,0026 [−0,0063; +0,0011]) e em 2026
 chega a −0,0103: a partida importa no começo e o motor a esquece depois, como esperado.
@@ -318,13 +336,21 @@ dela: 68% em S0, 59% em S1, 54% em S2; aconteceu 57%.
 |---|---|---|---|
 | 0 | +0,0005 [−0,0004; +0,0015] | 1/4 | +0,0021 [+0,0004; +0,0038] |
 | 0,5 | −0,0001 [−0,0006; +0,0003] | 2/4 | +0,0007 [−0,0001; +0,0015] |
+| 0,6 | −0,0002 [−0,0005; +0,0002] | 2/4 | +0,0005 [−0,0001; +0,0011] |
+| 0,7 | −0,0002 [−0,0004; +0,0001] | 2/4 | +0,0004 [−0,0001; +0,0008] |
+| 0,8 | −0,0001 [−0,0003; +0,0000] | 3/4 | +0,0002 [−0,0001; +0,0005] |
+| 0,9 | −0,0001 [−0,0002; +0,0000] | 4/4 | +0,0001 [−0,0001; +0,0002] |
 | 1,5 | +0,0006 [+0,0002; +0,0010] | 0/4 | −0,0002 [−0,0009; +0,0005] |
 | 2 | +0,0015 [+0,0008; +0,0023] | 0/4 | −0,0001 [−0,0014; +0,0012] |
 | 0 só para clubes da Série A | +0,0000 [−0,0004; +0,0004] | 2/4 | +0,0000 |
 | 0,5 só para clubes da Série A | −0,0001 [−0,0002; +0,0001] | 2/4 | −0,0000 |
 
 Fica 1 para todos. Desligar o estadual piora (em 2026 com intervalo fechado); dar mais peso
-piora; tratar o clube de Série A com peso menor não muda nada. A hipótese "time de
+piora; tratar o clube de Série A com peso menor não muda nada. Na grade fina pedida pelo
+dono, entre 0,5 e 1 a curva é chata em 2022–2025 (no máximo −0,0002, sem fechar o intervalo)
+e em 2026 todo peso abaixo de 1 foi pior, tanto mais quanto menor: nos jogos nacionais dos
+clubes do Paulistão, 0,5 dá +0,0023 [+0,0003; +0,0042] e 0,7 dá +0,0012 [+0,0001; +0,0023].
+2026 foi o primeiro ano com a Série A começando em janeiro, junto do estadual, como em 2027. A hipótese "time de
 pré-temporada" aparece no nível (o desconto de S2), não no peso.
 
 Paulistão entre iguais: 2,22 gols, fatia do mandante 0,563. Tudo vale só para São Paulo: não

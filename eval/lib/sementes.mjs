@@ -40,7 +40,9 @@ export function xClube(sit, v) {
   if (sit.div !== 'A') x.push([COL.nivel[sit.div], 1]);
   if (sit.tipo === 'ficou' && sit.dev && vale(v.memoria, sit.div)) x.push([COL.memoria[sit.div], sit.dev]);
   if (COL.troca[kt] !== undefined && vale(v.troca, kt)) x.push([COL.troca[kt], 1]);
-  if (v.uf && (sit.div === 'D' || sit.div === 'N') && sit.uf && COL.uf[sit.uf] !== undefined) x.push([COL.uf[sit.uf], 1]);
+  // estado: true = só Série D e sem série; ou a lista das divisões em que o degrau do estado vale
+  const ufDivs = v.uf === true ? ['D', 'N'] : Array.isArray(v.uf) ? v.uf : null;
+  if (ufDivs && ufDivs.includes(sit.div) && sit.uf && COL.uf[sit.uf] !== undefined) x.push([COL.uf[sit.uf], 1]);
   if (v.sp && sit.uf === 'SP' && COL.sp[sit.div] !== undefined) x.push([COL.sp[sit.div], 1]);
   return x;
 }

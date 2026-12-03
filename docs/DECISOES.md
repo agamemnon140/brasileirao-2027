@@ -194,7 +194,7 @@ O que a régua decidiu:
 | Peso do jogo continental na força do brasileiro | Nenhum peso bate o 1 | 1 |
 | Um motor só para Brasil e continente | Não piora; ganho de −0,0026 não fecha o intervalo | — |
 | Paulistão: partida do clube paulista | Degrau paulista por divisão **passa** (−0,0017 em todos os jogos; −0,0103 nos do Paulistão; calibração do Paulistão de 4,5 para 2,1 pontos) | ρ acima do degrau nacional da divisão: Série B −0,03, C +0,10, D +0,19, sem série +0,44. Paulistão entre iguais: 2,22 gols, fatia do mandante 0,563 |
-| Peso do estadual na força | Nenhum peso bate o 1 (0, 1,5 e 2 pioram; 0,5 empata). Peso menor só para clubes da Série A: sem diferença | 1 para todos |
+| Peso do estadual na força | Nenhum peso bate o 1 (0, 1,5 e 2 pioram). Grade fina de 0,5 a 0,9: curva chata em 2022–2025 (no máximo −0,0002) e todos piores em 2026, ano em que a Série A começou junto do estadual. Peso menor só para clubes da Série A: sem diferença | 1 para todos |
 
 Seis pontos ficaram na divisa e esperam a palavra do dono:
 
@@ -222,6 +222,15 @@ Seis pontos ficaram na divisa e esperam a palavra do dono:
    da D: −0,0015 [−0,0053; +0,0028], 3 de 4 anos). Em 2026, único ano com a D de 96 clubes,
    que é o formato de 2027, dão −0,0092 [−0,0184; +0,0002] e baixam o erro de calibração da D
    de 1,9 para 1,1 ponto. A régua não previa a troca de formato.
+   **Séries B e C, peça por peça:** na B há efeito de quem trocou de divisão (rebaixado da A
+   +0,10 ± 0,03, promovido da C −0,07 ± 0,03; melhora nos 4 anos e em 2026, −0,0010 nos jogos
+   da B, sem fechar o intervalo); memória e estado não acrescentam. Na C não há efeito de
+   troca (0,00 ± 0,04 e −0,03 ± 0,04) nem de memória; o estado melhora nos 4 anos sem fechar,
+   e com um clube por estado é quase um degrau de clube. Juntando a troca em A, B e D: sobre
+   a variante só-Série-A, −0,0006 [−0,0014; +0,0002]; sobre "todos iguais", passa em tudo
+   (−0,0017 [−0,0028; −0,0005]). Desenho que os cortes sugerem, se o dono abrir a exceção:
+   A com memória e promovido; B com rebaixado e promovido; C sem ajuste; D com rebaixado,
+   estreante, memória e estado.
 6. **Desconto do clube de Série A dentro do Paulistão**: mede 0,20 ± 0,07 de ρ nos gols e
    não passa sozinho na régua (−0,0003). Sem ele, ajustar estadual e nacional juntos encolhe
    os degraus nacionais (Série D de −0,82 para −0,68) e a Copa do Brasil piora nos 4 anos

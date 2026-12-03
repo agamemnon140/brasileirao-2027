@@ -14,7 +14,8 @@
 //      Candidata S2 (escrita depois de ver que o ajuste conjunto encolhia os degraus
 //      nacionais): S1 mais um desconto do clube de Série A dentro do Paulistão, que vale só
 //      nos jogos do estadual — a hipótese do elenco de pré-temporada.
-//   2. Peso do jogo de estadual na força, um valor para todos: 0, 0,5, 1,5 e 2 contra 1.
+//   2. Peso do jogo de estadual na força, um valor para todos: 0, 0,5, 1,5 e 2 contra 1; e, a
+//      pedido do dono, a grade fina entre 0,5 e 1 (0,6 a 0,9).
 //   3. Peso menor só para os clubes da Série A (os outros em 1): 0 e 0,5 contra 1.
 // "Peso diferente de 1 só entra se bater o 1 com um ano de fora."
 //
@@ -90,7 +91,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(RAIZ, 'eva
     const v = r2.adota && r1.adota ? { ...vK, sp: true, spA: true } : r1.adota ? { ...vK, sp: true } : vK, base = r2.adota && r1.adota ? S2 : r1.adota ? S1 : S0;
     console.log(`  → base dos pesos: ${r2.adota && r1.adota ? 'S2, degrau paulista e desconto da Série A' : r1.adota ? 'S1, com degrau paulista' : 'S0, sem degrau paulista'}`);
     // 2. peso único
-    for (const w of [0, 0.5, 1.5, 2]) { const r = rodar(v, { w }); cmp(`peso do estadual ${w} × 1 [todos os jogos]`, r, base);
+    for (const w of [0, 0.5, 0.6, 0.7, 0.8, 0.9, 1.5, 2]) { const r = rodar(v, { w }); cmp(`peso do estadual ${w} × 1 [todos os jogos]`, r, base);
       console.log('     ' + linhaR1('só Paulistão', (s.comparacoes[`w${w} [Paulistão]`] = regraR1(r, base, ehSP))));
       console.log('     ' + linhaR1('só jogos nacionais de clube do Paulistão', (s.comparacoes[`w${w} [nacional de paulista]`] = regraR1(r, base, nacDePaulista))));
       console.log('     ' + linhaR1('idem, 1º quarto das ligas', (s.comparacoes[`w${w} [nacional de paulista, 1º quarto]`] = regraR1(r, base, x => nacDePaulista(x) && q1(x))))); }
