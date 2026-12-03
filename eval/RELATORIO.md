@@ -156,8 +156,9 @@ coeficiente, contra KA, em todos os jogos (melhora de 2022–2025 e veredito da 
 
 Com metade da intensidade o conjunto (troca em B e D e estado na D) passa nos quatro
 critérios e ganha mais do que inteiro: −0,0012 [−0,0019; −0,0004], 4 de 4 anos, 2026 −0,0032
-[−0,0053; −0,0011]. A meia intensidade tira o ano ruim (2022) sem perder os bons. Na Série A a
-intensidade inteira está no ponto: de 100% a 150% o ganho é o mesmo (−0,0011).
+[−0,0053; −0,0011]. A meia intensidade tira o ano ruim (2022 vai de +0,0021 para −0,0005) e
+perde pouco nos bons (2025 vai de −0,0023 para −0,0014). Na Série A a intensidade inteira
+está no ponto: de 100% a 150% o ganho é o mesmo (−0,0011).
 
 Duas cautelas. A grade são quatro tentativas por peça, e escolher depois de ver favorece
 quem escolhe. No teste às cegas — a intensidade de cada ano escolhida só com os outros anos —
