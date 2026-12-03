@@ -194,7 +194,7 @@ O que a régua decidiu:
 | Peso do jogo continental na força do brasileiro | Nenhum peso bate o 1 | 1 |
 | Um motor só para Brasil e continente | Não piora; ganho de −0,0026 não fecha o intervalo | — |
 | Paulistão: partida do clube paulista | Degrau paulista por divisão **passa** (−0,0017 em todos os jogos; −0,0103 nos do Paulistão; calibração do Paulistão de 4,5 para 2,1 pontos) | ρ acima do degrau nacional da divisão: Série B −0,03, C +0,10, D +0,19, sem série +0,44. Paulistão entre iguais: 2,22 gols, fatia do mandante 0,563 |
-| Peso do estadual na força | Nenhum peso bate o 1 (0, 1,5 e 2 pioram). Grade fina de 0,5 a 0,9: curva chata em 2022–2025 (no máximo −0,0002) e todos piores em 2026, ano em que a Série A começou junto do estadual. Peso menor só para clubes da Série A: sem diferença | 1 para todos |
+| Peso do estadual na força | Nenhum peso bate o 1 (0, 1,5 e 2 pioram). Grade fina de 0,5 a 0,9: curva chata em 2022–2025 (no máximo −0,0002) e todos piores em 2026. Só nos jogos nacionais dos clubes paulistas o tamanho é quatro vezes maior e o veredito é o mesmo: 2022–2025 inclina para menos de 1 sem fechar o intervalo (0,7: −0,0005), 2026 inclina contra (0,7: +0,0012 [+0,0001; +0,0023]). Peso menor só para clubes da Série A: sem diferença | 1 para todos |
 
 Seis pontos ficaram na divisa e esperam a palavra do dono:
 
@@ -232,6 +232,14 @@ Seis pontos ficaram na divisa e esperam a palavra do dono:
    A com memória e promovido; B com rebaixado e promovido; C sem ajuste; D com rebaixado,
    estreante e estado. A memória na D fica de fora: sozinha, só ajudou em 2026 (+0,0007 em
    2022–2025, 2 de 4 anos; −0,0041 em 2026).
+   **Intensidade** (pergunta do dono): com METADE do coeficiente, a troca em B e D mais o
+   estado na D passam nos quatro critérios e ganham mais do que inteiros (−0,0012
+   [−0,0019; −0,0004], 4 de 4 anos; 2026 −0,0032 [−0,0053; −0,0011]); com 25% também passam;
+   com 75% e 100%, não. Cautela: são quatro tentativas por peça, e com a intensidade escolhida
+   às cegas dentro do treino o conjunto fica por um fio (−0,0007 [−0,0018; +0,0004]). O
+   desenho repete novembro (semente tímida melhor). Valores a 50%: na B, rebaixado +0,05 e
+   promovido −0,035; na D, rebaixado +0,08, estreante −0,035 e metade do degrau do estado. Na
+   Série A a intensidade inteira está no ponto.
 6. **Desconto do clube de Série A dentro do Paulistão**: mede 0,20 ± 0,07 de ρ nos gols e
    não passa sozinho na régua (−0,0003). Sem ele, ajustar estadual e nacional juntos encolhe
    os degraus nacionais (Série D de −0,82 para −0,68) e a Copa do Brasil piora nos 4 anos

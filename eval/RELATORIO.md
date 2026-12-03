@@ -139,6 +139,34 @@ Juntando a troca de divisão onde ela aparece (A, B e D), em todos os jogos: sob
 "todos iguais", o mesmo desenho passa em tudo (−0,0017 [−0,0028; −0,0005], 4 de 4 anos, 2026
 −0,0030 [−0,0053; −0,0007]). Reproduz com `node eval/partida_por_serie.mjs`.
 
+**Intensidade dos ajustes** (pergunta do dono: com efeito menor eles passam?). Os
+coeficientes são ajustados para explicar a temporada inteira; como ponto de partida de um
+motor que aprende, o efeito ideal pode ser menor. Cada peça com 25%, 50%, 75% e 100% do
+coeficiente, contra KA, em todos os jogos (melhora de 2022–2025 e veredito da R1):
+
+| Peça | 25% | 50% | 75% | 100% |
+|---|---|---|---|---|
+| Rebaixado e promovido na B | −0,0001 · não | −0,0002 · não | −0,0002 · não | −0,0002 · não |
+| Rebaixado e promovido na C | piora | piora | piora | piora |
+| Rebaixado e estreante na D | −0,0003 · **passa** | −0,0004 · **passa** | −0,0004 · não | −0,0004 · não |
+| Estado na D | −0,0006 · **passa** | −0,0008 · **passa** | −0,0007 · não | −0,0005 · não |
+| Troca em B e D | −0,0004 · **passa** | −0,0006 · **passa** | −0,0006 · **passa** | −0,0006 · não |
+| Troca em B e D e estado na D | −0,0009 · **passa** | −0,0012 · **passa** | −0,0011 · não | −0,0007 · não |
+| Memória na B, memória na D | não | não | não | não |
+
+Com metade da intensidade o conjunto (troca em B e D e estado na D) passa nos quatro
+critérios e ganha mais do que inteiro: −0,0012 [−0,0019; −0,0004], 4 de 4 anos, 2026 −0,0032
+[−0,0053; −0,0011]. A meia intensidade tira o ano ruim (2022) sem perder os bons. Na Série A a
+intensidade inteira está no ponto: de 100% a 150% o ganho é o mesmo (−0,0011).
+
+Duas cautelas. A grade são quatro tentativas por peça, e escolher depois de ver favorece
+quem escolhe. No teste às cegas — a intensidade de cada ano escolhida só com os outros anos —
+a escolha cai entre 50% e 100% e o conjunto fica outra vez por um fio (−0,0007
+[−0,0018; +0,0004], 3 de 4 anos; 2026 −0,0033 [−0,0063; −0,0004]). A favor da meia
+intensidade: o desenho é o mesmo em todas as peças que têm coeficiente de verdade, e repete
+o estudo de novembro, em que a semente tímida (um quarto da amplitude) foi a melhor nos
+eventos de zona. Reproduz com `node eval/intensidade.mjs`.
+
 No primeiro quarto das ligas o efeito de K2 é o dobro (−0,0026 [−0,0063; +0,0011]) e em 2026
 chega a −0,0103: a partida importa no começo e o motor a esquece depois, como esperado.
 
@@ -348,9 +376,27 @@ dela: 68% em S0, 59% em S1, 54% em S2; aconteceu 57%.
 Fica 1 para todos. Desligar o estadual piora (em 2026 com intervalo fechado); dar mais peso
 piora; tratar o clube de Série A com peso menor não muda nada. Na grade fina pedida pelo
 dono, entre 0,5 e 1 a curva é chata em 2022–2025 (no máximo −0,0002, sem fechar o intervalo)
-e em 2026 todo peso abaixo de 1 foi pior, tanto mais quanto menor: nos jogos nacionais dos
-clubes do Paulistão, 0,5 dá +0,0023 [+0,0003; +0,0042] e 0,7 dá +0,0012 [+0,0001; +0,0023].
-2026 foi o primeiro ano com a Série A começando em janeiro, junto do estadual, como em 2027. A hipótese "time de
+e em 2026 todo peso abaixo de 1 foi pior, tanto mais quanto menor.
+
+**Só os clubes paulistas** (pergunta do dono: o peso só mexe neles, então a medida deve
+olhar só para eles). Jogos nacionais de clube que disputou o Paulistão, 1.930 em 2022–2025
+e 516 em 2026, contra o peso 1:
+
+| Peso | 2022–2025 | 2026 |
+|---|---|---|
+| 0 | +0,0000 [−0,0024; +0,0024] | +0,0061 [+0,0017; +0,0104] |
+| 0,5 | −0,0006 [−0,0017; +0,0005] | +0,0023 [+0,0003; +0,0042] |
+| 0,7 | −0,0005 [−0,0011; +0,0002] | +0,0012 [+0,0001; +0,0023] |
+| 0,9 | −0,0002 [−0,0004; +0,0000] | +0,0004 [−0,0000; +0,0007] |
+| 1,5 | +0,0012 [+0,0003; +0,0022] | −0,0013 [−0,0029; +0,0004] |
+| 2 | +0,0028 [+0,0010; +0,0047] | −0,0018 [−0,0048; +0,0012] |
+
+O tamanho fica umas quatro vezes maior que em "todos os jogos", e o veredito é o mesmo: os
+jogos de quem não é paulista entram com diferença zero, o que dilui o tamanho e não a
+certeza. Os dois períodos puxam para lados opostos: 2022–2025 inclina para um pouco menos de
+1, sem fechar o intervalo; 2026 inclina para 1 ou mais, com o intervalo fechado contra os
+pesos menores. O 1 é o meio. Por série não há desenho que explique a diferença (em 2026 a
+piora dos pesos menores está sobretudo nos paulistas da Série B, não nos da A). A hipótese "time de
 pré-temporada" aparece no nível (o desconto de S2), não no peso.
 
 Paulistão entre iguais: 2,22 gols, fatia do mandante 0,563. Tudo vale só para São Paulo: não
@@ -388,6 +434,8 @@ node eval/continentais.mjs    # seção 3
 node eval/copa_do_brasil.mjs  # seções 1 e 2
 node eval/integrado.mjs       # seção 4
 node eval/estadual.mjs        # seção 5
+node eval/partida_por_serie.mjs   # seção 1, série por série
+node eval/intensidade.mjs         # seção 1, intensidade dos ajustes
 ```
 
 Saídas em `eval/out/`. Coleta: mudar `scripts/coleta/pedido.json` num ramo `eval/**` dispara o

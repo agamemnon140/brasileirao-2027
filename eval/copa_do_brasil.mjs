@@ -27,11 +27,12 @@ const TODOS = [...ANOS_ESCOLHA, ANO_CONFIRMA], treino = ano => ANOS_ESCOLHA.filt
 const memoFit = {};
 const fitDe = (anos, v) => (memoFit[anos.join() + JSON.stringify(v)] ||= ajustarSementes(anos, v));
 
-// opt: { pesoCasaCB: número ou 'ajustado', wCB }
+// opt: { pesoCasaCB: número ou 'ajustado', wCB, intensidade: { peça: multiplicador } (ver
+//        eval/lib/sementes.mjs), treino: anos de ajuste (padrão: os outros anos de 2022–2025) }
 export function prever(ano, v, opt = {}) {
-  const fit = fitDe(treino(ano), v), doAno = B.jogos.filter(g => g.ano === ano);
+  const fit = fitDe(opt.treino ?? treino(ano), v), doAno = B.jogos.filter(g => g.ano === ano);
   const clubes = [...new Set(doAno.flatMap(g => [g.casa, g.fora]))];
-  const forca = forcaSimetrica(Object.fromEntries(clubes.map(c => [c, rhoDe(B.situacao(c, ano), v, fit.b)])));
+  const forca = forcaSimetrica(Object.fromEntries(clubes.map(c => [c, rhoDe(B.situacao(c, ano), v, fit.b, opt.intensidade)])));
   const K = Object.fromEntries(SERIES.map(s => [s, normalizadores(clubes.filter(c => B.divisao(c, ano) === s), forca)]));
   const cb = contextoDe(fit.b, 'CB'), pCB = opt.pesoCasaCB === undefined || opt.pesoCasaCB === 'ajustado' ? cb.pesoCasa : opt.pesoCasaCB, wCB = opt.wCB ?? 1;
   return replay(doAno, forca, g => (g.comp === 'CB' ? { total: cb.total, pesoCasa: pCB, w: wCB } : { ...LIGA[g.comp], ...K[g.comp], w: 1 }));

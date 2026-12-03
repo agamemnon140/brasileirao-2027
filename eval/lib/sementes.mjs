@@ -78,7 +78,17 @@ export function ajustarSementes(anos, v, opt = {}) {
   return { b: f.b, ep: errosPadrao(L, f.b, ridge), ridgeUf: lam, jogos: L.length / 2 };
 }
 
-export const rhoDe = (sit, v, b) => xClube(sit, v).reduce((s, [j, u]) => s + b[j] * u, 0);
+// A que peça da partida cada coluna pertence: 'nivel', 'memoria|A', 'troca|D', 'uf', 'sp'.
+const GRUPO = {};
+for (const j of Object.values(COL.nivel)) GRUPO[j] = 'nivel';
+for (const [k, j] of Object.entries(COL.memoria)) GRUPO[j] = `memoria|${k}`;
+for (const [k, j] of Object.entries(COL.troca)) GRUPO[j] = `troca|${k.split('|')[1]}`;
+for (const j of Object.values(COL.uf)) GRUPO[j] = 'uf';
+for (const j of Object.values(COL.sp)) GRUPO[j] = 'sp';
+export const grupoDe = j => GRUPO[j];
+// intensidade: { peça: multiplicador } aplicado ao coeficiente ajustado na hora de montar a
+// força de partida (1 = como ajustado; 0,5 = metade do efeito). O ajuste em si não muda.
+export const rhoDe = (sit, v, b, intensidade = null) => xClube(sit, v).reduce((s, [j, u]) => s + b[j] * u * (intensidade ? intensidade[GRUPO[j]] ?? 1 : 1), 0);
 // Contexto de copa tirado do ajuste: gols de um jogo entre iguais e a fatia do mandante.
 export const contextoDe = (b, comp) => { const e = Math.exp(b[COL.mando[comp]]); return { total: Math.exp(b[COL.mu[comp]]) * (1 + e), pesoCasa: e / (1 + e) }; };
 export { UFS, TROCAS, COMPS };
