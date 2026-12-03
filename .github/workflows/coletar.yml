@@ -41,6 +41,13 @@ jobs:
           done
           test ! -s "$RUNNER_TEMP/falhas"
 
+      - name: Copas continentais (Wikipédia em inglês)
+        id: conmebol
+        continue-on-error: true
+        run: |
+          anos=$(node -e 'const p = JSON.parse(require("fs").readFileSync("scripts/coleta/pedido.json", "utf8")); process.stdout.write((p.conmebol && p.conmebol.anos) || "")')
+          if [ -n "$anos" ]; then python3 scripts/coleta/conmebol_wikipedia.py --anos "$anos" --amostra; else echo "Nada pedido."; fi
+
       # Grava o que foi coletado mesmo quando alguma coleta não fechou: o dado bruto é o
       # que permite investigar. O job termina vermelho no passo seguinte.
       - name: Commit se mudou
@@ -56,5 +63,5 @@ jobs:
           fi
 
       - name: Falhar se alguma coleta não fechou
-        if: steps.cbf.outcome == 'failure'
+        if: steps.cbf.outcome == 'failure' || steps.conmebol.outcome == 'failure'
         run: exit 1

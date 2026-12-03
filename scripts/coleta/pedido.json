@@ -1,7 +1,7 @@
 {
-  "_obs": "Pedido de coleta. Mudar este arquivo num ramo eval/** dispara o workflow \"Coletar dados\", que lê as fontes e grava os dados no mesmo ramo.",
-  "cbf": [
-    { "comp": "CB", "anos": "2022-2026" },
-    { "comp": "A,B,C,D", "anos": "2026" }
-  ]
+  "_obs": "Pedido de coleta. Mudar este arquivo num ramo eval/** dispara o workflow \"Coletar dados\", que lê as fontes e grava os dados no mesmo ramo. Feito em 03/12/2026: CBF (Copa do Brasil 2022-2026; Séries A a D de 2026).",
+  "cbf": [],
+  "conmebol": {
+    "anos": "2022-2026"
+  }
 }
