@@ -12,4 +12,5 @@ export const COMPETICOES = ENTRADAS.competicoes;
 export const PUBLICADA = publicada;
 export const EVOLUCAO = evolucao.competicoes;
 export const GRUPOS = [['nacional', 'Nacional'], ['copas', 'Copas'], ['estadual', 'Estadual']];
-export const CLUBES = Object.keys(ENTRADAS.clubes).sort((a, b) => a.localeCompare(b, 'pt-BR'));
+// Clubes que a pessoa pode escolher: os brasileiros com nome (fora as vagas em aberto e os estrangeiros).
+export const CLUBES = Object.keys(ENTRADAS.clubes).filter(t => !ENTRADAS.clubes[t].vaga && !ENTRADAS.clubes[t].pais).sort((a, b) => a.localeCompare(b, 'pt-BR'));

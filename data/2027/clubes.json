@@ -897,6 +897,911 @@
    "dev": 0,
    "g12": false
   },
+  "Manaus": {
+   "cbf": "52844",
+   "uf": "AM",
+   "serie": "D",
+   "em2026": {
+    "serie": "D",
+    "pos": 5,
+    "de": 6,
+    "ppj": 1
+   },
+   "tipo": "ficou",
+   "dev": -0.3333,
+   "g12": false
+  },
+  "Manauara": {
+   "cbf": "59102",
+   "uf": "AM",
+   "serie": "D",
+   "em2026": {
+    "serie": "D",
+    "pos": 1,
+    "de": 6,
+    "ppj": 2.2
+   },
+   "tipo": "ficou",
+   "dev": 0.8667,
+   "g12": false
+  },
+  "Santos-AP": {
+   "cbf": null,
+   "uf": "AP",
+   "serie": "D",
+   "em2026": null,
+   "tipo": "novo",
+   "dev": 0,
+   "g12": false
+  },
+  "GAS": {
+   "cbf": null,
+   "uf": "RR",
+   "serie": "D",
+   "em2026": null,
+   "tipo": "ficou",
+   "dev": 0,
+   "g12": false
+  },
+  "Baré": {
+   "cbf": "20261",
+   "uf": "RR",
+   "serie": "D",
+   "em2026": null,
+   "tipo": "novo",
+   "dev": 0,
+   "g12": false
+  },
+  "São Raimundo-RR": {
+   "cbf": "21638",
+   "uf": "RR",
+   "serie": "D",
+   "em2026": {
+    "serie": "D",
+    "pos": 3,
+    "de": 6,
+    "ppj": 1.3
+   },
+   "tipo": "ficou",
+   "dev": -0.0333,
+   "g12": false
+  },
+  "Santa Cruz-AC": {
+   "cbf": null,
+   "uf": "AC",
+   "serie": "D",
+   "em2026": null,
+   "tipo": "novo",
+   "dev": 0,
+   "g12": false
+  },
+  "Rio Branco-AC": {
+   "cbf": "20258",
+   "uf": "AC",
+   "serie": "D",
+   "em2026": null,
+   "tipo": "novo",
+   "dev": 0,
+   "g12": false
+  },
+  "Humaitá": {
+   "cbf": "54133",
+   "uf": "AC",
+   "serie": "D",
+   "em2026": {
+    "serie": "D",
+    "pos": 6,
+    "de": 6,
+    "ppj": 0
+   },
+   "tipo": "ficou",
+   "dev": -1.3833,
+   "g12": false
+  },
+  "Guaporé": {
+   "cbf": "53757",
+   "uf": "RO",
+   "serie": "D",
+   "em2026": {
+    "serie": "D",
+    "pos": 1,
+    "de": 6,
+    "ppj": 2.2
+   },
+   "tipo": "ficou",
+   "dev": 0.8167,
+   "g12": false
+  },
+  "Rondoniense": {
+   "cbf": null,
+   "uf": "RO",
+   "serie": "D",
+   "em2026": null,
+   "tipo": "novo",
+   "dev": 0,
+   "g12": false
+  },
+  "Porto Velho": {
+   "cbf": "56220",
+   "uf": "RO",
+   "serie": "D",
+   "em2026": {
+    "serie": "D",
+    "pos": 2,
+    "de": 6,
+    "ppj": 1.8
+   },
+   "tipo": "ficou",
+   "dev": 0.4167,
+   "g12": false
+  },
+  "Sobradinho": {
+   "cbf": null,
+   "uf": "DF",
+   "serie": "D",
+   "em2026": null,
+   "tipo": "novo",
+   "dev": 0,
+   "g12": false
+  },
+  "Ceilândia": {
+   "cbf": "20418",
+   "uf": "DF",
+   "serie": "D",
+   "em2026": {
+    "serie": "D",
+    "pos": 4,
+    "de": 6,
+    "ppj": 1.2
+   },
+   "tipo": "ficou",
+   "dev": -0.1333,
+   "g12": false
+  },
+  "Capital": {
+   "cbf": "37743",
+   "uf": "DF",
+   "serie": "D",
+   "em2026": {
+    "serie": "D",
+    "pos": 1,
+    "de": 6,
+    "ppj": 2.3
+   },
+   "tipo": "ficou",
+   "dev": 0.9667,
+   "g12": false
+  },
+  "Anapolina": {
+   "cbf": null,
+   "uf": "GO",
+   "serie": "D",
+   "em2026": null,
+   "tipo": "novo",
+   "dev": 0,
+   "g12": false
+  },
+  "ABECAT": {
+   "cbf": null,
+   "uf": "GO",
+   "serie": "D",
+   "em2026": null,
+   "tipo": "ficou",
+   "dev": 0,
+   "g12": false
+  },
+  "Jataiense": {
+   "cbf": null,
+   "uf": "GO",
+   "serie": "D",
+   "em2026": null,
+   "tipo": "novo",
+   "dev": 0,
+   "g12": false
+  },
+  "Operário-MS": {
+   "cbf": "20041",
+   "uf": "MS",
+   "serie": "D",
+   "em2026": {
+    "serie": "D",
+    "pos": 6,
+    "de": 6,
+    "ppj": 0.9
+   },
+   "tipo": "ficou",
+   "dev": -0.4333,
+   "g12": false
+  },
+  "Bataguassu": {
+   "cbf": null,
+   "uf": "MS",
+   "serie": "D",
+   "em2026": null,
+   "tipo": "novo",
+   "dev": 0,
+   "g12": false
+  },
+  "Ivinhema": {
+   "cbf": "21817",
+   "uf": "MS",
+   "serie": "D",
+   "em2026": {
+    "serie": "D",
+    "pos": 4,
+    "de": 6,
+    "ppj": 1.3
+   },
+   "tipo": "ficou",
+   "dev": -0.0333,
+   "g12": false
+  },
+  "Mixto": {
+   "cbf": "20064",
+   "uf": "MT",
+   "serie": "D",
+   "em2026": {
+    "serie": "D",
+    "pos": 3,
+    "de": 6,
+    "ppj": 1.2
+   },
+   "tipo": "ficou",
+   "dev": -0.1333,
+   "g12": false
+  },
+  "Luverdense": {
+   "cbf": "21725",
+   "uf": "MT",
+   "serie": "D",
+   "em2026": {
+    "serie": "D",
+    "pos": 2,
+    "de": 6,
+    "ppj": 1.5
+   },
+   "tipo": "ficou",
+   "dev": 0.15,
+   "g12": false
+  },
+  "Tocantinópolis": {
+   "cbf": "20288",
+   "uf": "TO",
+   "serie": "D",
+   "em2026": {
+    "serie": "D",
+    "pos": 5,
+    "de": 6,
+    "ppj": 1.2
+   },
+   "tipo": "ficou",
+   "dev": -0.1667,
+   "g12": false
+  },
+  "São José-AP": {
+   "cbf": null,
+   "uf": "AP",
+   "serie": "D",
+   "em2026": null,
+   "tipo": "novo",
+   "dev": 0,
+   "g12": false
+  },
+  "Trem": {
+   "cbf": "20810",
+   "uf": "AP",
+   "serie": "D",
+   "em2026": {
+    "serie": "D",
+    "pos": 1,
+    "de": 6,
+    "ppj": 2
+   },
+   "tipo": "ficou",
+   "dev": 0.6333,
+   "g12": false
+  },
+  "Cametá": {
+   "cbf": "21856",
+   "uf": "PA",
+   "serie": "D",
+   "em2026": null,
+   "tipo": "novo",
+   "dev": 0,
+   "g12": false
+  },
+  "Castanhal": {
+   "cbf": "35949",
+   "uf": "PA",
+   "serie": "D",
+   "em2026": null,
+   "tipo": "novo",
+   "dev": 0,
+   "g12": false
+  },
+  "Águia de Marabá": {
+   "cbf": "20782",
+   "uf": "PA",
+   "serie": "D",
+   "em2026": {
+    "serie": "D",
+    "pos": 2,
+    "de": 6,
+    "ppj": 1.8
+   },
+   "tipo": "ficou",
+   "dev": 0.4333,
+   "g12": false
+  },
+  "União Araguainense": {
+   "cbf": null,
+   "uf": "TO",
+   "serie": "D",
+   "em2026": null,
+   "tipo": "novo",
+   "dev": 0,
+   "g12": false
+  },
+  "Ferroviário": {
+   "cbf": "20091",
+   "uf": "CE",
+   "serie": "D",
+   "em2026": {
+    "serie": "D",
+    "pos": 1,
+    "de": 6,
+    "ppj": 2.1
+   },
+   "tipo": "ficou",
+   "dev": 0.7667,
+   "g12": false
+  },
+  "IAPE": {
+   "cbf": "21894",
+   "uf": "MA",
+   "serie": "D",
+   "em2026": {
+    "serie": "D",
+    "pos": 6,
+    "de": 6,
+    "ppj": 0.4
+   },
+   "tipo": "ficou",
+   "dev": -0.9167,
+   "g12": false
+  },
+  "Sampaio Corrêa": {
+   "cbf": "20056",
+   "uf": "MA",
+   "serie": "D",
+   "em2026": {
+    "serie": "D",
+    "pos": 4,
+    "de": 6,
+    "ppj": 1.3
+   },
+   "tipo": "ficou",
+   "dev": -0.0167,
+   "g12": false
+  },
+  "Imperatriz": {
+   "cbf": "20372",
+   "uf": "MA",
+   "serie": "D",
+   "em2026": {
+    "serie": "D",
+    "pos": 3,
+    "de": 6,
+    "ppj": 1.5
+   },
+   "tipo": "ficou",
+   "dev": 0.1333,
+   "g12": false
+  },
+  "Tuna Luso": {
+   "cbf": "20100",
+   "uf": "PA",
+   "serie": "D",
+   "em2026": {
+    "serie": "D",
+    "pos": 4,
+    "de": 6,
+    "ppj": 1.3
+   },
+   "tipo": "ficou",
+   "dev": -0.0667,
+   "g12": false
+  },
+  "Piauí": {
+   "cbf": "20111",
+   "uf": "PI",
+   "serie": "D",
+   "em2026": {
+    "serie": "D",
+    "pos": 2,
+    "de": 6,
+    "ppj": 1.7
+   },
+   "tipo": "ficou",
+   "dev": 0.3667,
+   "g12": false
+  },
+  "Iguatu": {
+   "cbf": "35361",
+   "uf": "CE",
+   "serie": "D",
+   "em2026": {
+    "serie": "D",
+    "pos": 1,
+    "de": 6,
+    "ppj": 2
+   },
+   "tipo": "ficou",
+   "dev": 0.6833,
+   "g12": false
+  },
+  "Horizonte": {
+   "cbf": "21768",
+   "uf": "CE",
+   "serie": "D",
+   "em2026": null,
+   "tipo": "novo",
+   "dev": 0,
+   "g12": false
+  },
+  "Maracanã": {
+   "cbf": "35330",
+   "uf": "CE",
+   "serie": "D",
+   "em2026": {
+    "serie": "D",
+    "pos": 2,
+    "de": 6,
+    "ppj": 1.9
+   },
+   "tipo": "ficou",
+   "dev": 0.5833,
+   "g12": false
+  },
+  "Atlético Piauiense": {
+   "cbf": null,
+   "uf": "PI",
+   "serie": "D",
+   "em2026": null,
+   "tipo": "novo",
+   "dev": 0,
+   "g12": false
+  },
+  "Altos": {
+   "cbf": "53914",
+   "uf": "PI",
+   "serie": "D",
+   "em2026": {
+    "serie": "D",
+    "pos": 4,
+    "de": 6,
+    "ppj": 1.1
+   },
+   "tipo": "ficou",
+   "dev": -0.2333,
+   "g12": false
+  },
+  "Fluminense-PI": {
+   "cbf": "35775",
+   "uf": "PI",
+   "serie": "D",
+   "em2026": {
+    "serie": "D",
+    "pos": 3,
+    "de": 6,
+    "ppj": 1.4
+   },
+   "tipo": "ficou",
+   "dev": 0.0667,
+   "g12": false
+  },
+  "Campinense": {
+   "cbf": "20060",
+   "uf": "PB",
+   "serie": "D",
+   "em2026": null,
+   "tipo": "novo",
+   "dev": 0,
+   "g12": false
+  },
+  "Sousa": {
+   "cbf": "20390",
+   "uf": "PB",
+   "serie": "D",
+   "em2026": {
+    "serie": "D",
+    "pos": 5,
+    "de": 6,
+    "ppj": 1
+   },
+   "tipo": "ficou",
+   "dev": -0.3667,
+   "g12": false
+  },
+  "Serra Branca": {
+   "cbf": "37846",
+   "uf": "PB",
+   "serie": "D",
+   "em2026": {
+    "serie": "D",
+    "pos": 2,
+    "de": 6,
+    "ppj": 1.5
+   },
+   "tipo": "ficou",
+   "dev": 0.1667,
+   "g12": false
+  },
+  "Retrô": {
+   "cbf": "55531",
+   "uf": "PE",
+   "serie": "D",
+   "em2026": {
+    "serie": "D",
+    "pos": 5,
+    "de": 6,
+    "ppj": 1.2
+   },
+   "tipo": "ficou",
+   "dev": -0.1333,
+   "g12": false
+  },
+  "América-RN": {
+   "cbf": "20030",
+   "uf": "RN",
+   "serie": "D",
+   "em2026": {
+    "serie": "D",
+    "pos": 2,
+    "de": 6,
+    "ppj": 2.1
+   },
+   "tipo": "ficou",
+   "dev": 0.7333,
+   "g12": false
+  },
+  "Potiguar de Mossoró": {
+   "cbf": "21836",
+   "uf": "RN",
+   "serie": "D",
+   "em2026": null,
+   "tipo": "novo",
+   "dev": 0,
+   "g12": false
+  },
+  "CSA": {
+   "cbf": "20045",
+   "uf": "AL",
+   "serie": "D",
+   "em2026": {
+    "serie": "D",
+    "pos": 1,
+    "de": 6,
+    "ppj": 2.1
+   },
+   "tipo": "ficou",
+   "dev": 0.75,
+   "g12": false
+  },
+  "Murici": {
+   "cbf": "21850",
+   "uf": "AL",
+   "serie": "D",
+   "em2026": null,
+   "tipo": "novo",
+   "dev": 0,
+   "g12": false
+  },
+  "Treze": {
+   "cbf": "20071",
+   "uf": "PB",
+   "serie": "D",
+   "em2026": {
+    "serie": "D",
+    "pos": 1,
+    "de": 6,
+    "ppj": 1.7
+   },
+   "tipo": "ficou",
+   "dev": 0.3667,
+   "g12": false
+  },
+  "Decisão": {
+   "cbf": "35768",
+   "uf": "PE",
+   "serie": "D",
+   "em2026": {
+    "serie": "D",
+    "pos": 6,
+    "de": 6,
+    "ppj": 0.8
+   },
+   "tipo": "ficou",
+   "dev": -0.5333,
+   "g12": false
+  },
+  "Maguary": {
+   "cbf": "59116",
+   "uf": "PE",
+   "serie": "D",
+   "em2026": {
+    "serie": "D",
+    "pos": 3,
+    "de": 6,
+    "ppj": 1.3
+   },
+   "tipo": "ficou",
+   "dev": -0.0667,
+   "g12": false
+  },
+  "Itabaiana": {
+   "cbf": "20057",
+   "uf": "SE",
+   "serie": "D",
+   "em2026": {
+    "serie": "C",
+    "pos": 19,
+    "de": 20,
+    "ppj": 0.8947
+   },
+   "tipo": "caiu",
+   "dev": 0,
+   "g12": false
+  },
+  "Jacuipense": {
+   "cbf": "35152",
+   "uf": "BA",
+   "serie": "D",
+   "em2026": {
+    "serie": "D",
+    "pos": 4,
+    "de": 6,
+    "ppj": 1.3
+   },
+   "tipo": "ficou",
+   "dev": -0.05,
+   "g12": false
+  },
+  "Juazeirense": {
+   "cbf": "35212",
+   "uf": "BA",
+   "serie": "D",
+   "em2026": {
+    "serie": "D",
+    "pos": 2,
+    "de": 6,
+    "ppj": 1.7
+   },
+   "tipo": "ficou",
+   "dev": 0.35,
+   "g12": false
+  },
+  "Jequié": {
+   "cbf": "35129",
+   "uf": "BA",
+   "serie": "D",
+   "em2026": null,
+   "tipo": "novo",
+   "dev": 0,
+   "g12": false
+  },
+  "Confiança": {
+   "cbf": "20067",
+   "uf": "SE",
+   "serie": "D",
+   "em2026": {
+    "serie": "C",
+    "pos": 20,
+    "de": 20,
+    "ppj": 0.6842
+   },
+   "tipo": "caiu",
+   "dev": 0,
+   "g12": false
+  },
+  "Sergipe": {
+   "cbf": "20034",
+   "uf": "SE",
+   "serie": "D",
+   "em2026": {
+    "serie": "D",
+    "pos": 3,
+    "de": 6,
+    "ppj": 1.5
+   },
+   "tipo": "ficou",
+   "dev": 0.1667,
+   "g12": false
+  },
+  "Desportiva Aracaju": {
+   "cbf": null,
+   "uf": "SE",
+   "serie": "D",
+   "em2026": null,
+   "tipo": "novo",
+   "dev": 0,
+   "g12": false
+  },
+  "Brasiliense": {
+   "cbf": "20446",
+   "uf": "DF",
+   "serie": "D",
+   "em2026": {
+    "serie": "D",
+    "pos": 3,
+    "de": 6,
+    "ppj": 1.4
+   },
+   "tipo": "ficou",
+   "dev": 0.05,
+   "g12": false
+  },
+  "CRAC": {
+   "cbf": "20811",
+   "uf": "GO",
+   "serie": "D",
+   "em2026": {
+    "serie": "D",
+    "pos": 3,
+    "de": 6,
+    "ppj": 1.3
+   },
+   "tipo": "ficou",
+   "dev": -0.0333,
+   "g12": false
+  },
+  "Aparecidense": {
+   "cbf": "21889",
+   "uf": "GO",
+   "serie": "D",
+   "em2026": {
+    "serie": "D",
+    "pos": 4,
+    "de": 6,
+    "ppj": 1.3
+   },
+   "tipo": "ficou",
+   "dev": -0.05,
+   "g12": false
+  },
+  "São Joseense": {
+   "cbf": null,
+   "uf": "PR",
+   "serie": "D",
+   "em2026": null,
+   "tipo": "ficou",
+   "dev": 0,
+   "g12": false
+  },
+  "Azuriz": {
+   "cbf": "56804",
+   "uf": "PR",
+   "serie": "D",
+   "em2026": {
+    "serie": "D",
+    "pos": 6,
+    "de": 6,
+    "ppj": 0.9
+   },
+   "tipo": "ficou",
+   "dev": -0.4333,
+   "g12": false
+  },
+  "Foz do Iguaçu": {
+   "cbf": null,
+   "uf": "PR",
+   "serie": "D",
+   "em2026": null,
+   "tipo": "novo",
+   "dev": 0,
+   "g12": false
+  },
+  "Porto Vitória": {
+   "cbf": "53162",
+   "uf": "ES",
+   "serie": "D",
+   "em2026": null,
+   "tipo": "novo",
+   "dev": 0,
+   "g12": false
+  },
+  "Rio Branco de Venda Nova": {
+   "cbf": "35461",
+   "uf": "ES",
+   "serie": "D",
+   "em2026": null,
+   "tipo": "novo",
+   "dev": 0,
+   "g12": false
+  },
+  "Pouso Alegre": {
+   "cbf": "34519",
+   "uf": "MG",
+   "serie": "D",
+   "em2026": {
+    "serie": "D",
+    "pos": 6,
+    "de": 6,
+    "ppj": 0.7
+   },
+   "tipo": "ficou",
+   "dev": -0.6667,
+   "g12": false
+  },
+  "North": {
+   "cbf": null,
+   "uf": "MG",
+   "serie": "D",
+   "em2026": null,
+   "tipo": "novo",
+   "dev": 0,
+   "g12": false
+  },
+  "URT": {
+   "cbf": "20359",
+   "uf": "MG",
+   "serie": "D",
+   "em2026": null,
+   "tipo": "novo",
+   "dev": 0,
+   "g12": false
+  },
+  "Madureira": {
+   "cbf": "20249",
+   "uf": "RJ",
+   "serie": "D",
+   "em2026": {
+    "serie": "D",
+    "pos": 5,
+    "de": 6,
+    "ppj": 1.1
+   },
+   "tipo": "ficou",
+   "dev": -0.2667,
+   "g12": false
+  },
+  "Betim": {
+   "cbf": "34709",
+   "uf": "MG",
+   "serie": "D",
+   "em2026": {
+    "serie": "D",
+    "pos": 2,
+    "de": 6,
+    "ppj": 1.5
+   },
+   "tipo": "ficou",
+   "dev": 0.1667,
+   "g12": false
+  },
+  "Tombense": {
+   "cbf": "34027",
+   "uf": "MG",
+   "serie": "D",
+   "em2026": {
+    "serie": "D",
+    "pos": 1,
+    "de": 6,
+    "ppj": 1.7
+   },
+   "tipo": "ficou",
+   "dev": 0.3667,
+   "g12": false
+  },
+  "Bangu": {
+   "cbf": "20026",
+   "uf": "RJ",
+   "serie": "D",
+   "em2026": null,
+   "tipo": "novo",
+   "dev": 0,
+   "g12": false
+  },
   "Portuguesa-SP": {
    "cbf": "20009",
    "uf": "SP",
@@ -909,8 +1814,7 @@
    },
    "tipo": "ficou",
    "dev": 0.7333,
-   "g12": false,
-   "premissa": "Série D de 2027 pela lista da imprensa de 30/07/2026, que não é definitiva."
+   "g12": false
   },
   "Capivariano": {
    "cbf": null,
@@ -919,8 +1823,7 @@
    "em2026": null,
    "tipo": "novo",
    "dev": 0,
-   "g12": false,
-   "premissa": "Série D de 2027 pela lista da imprensa de 30/07/2026, que não é definitiva."
+   "g12": false
   },
   "Primavera-SP": {
    "cbf": "61926",
@@ -929,8 +1832,231 @@
    "em2026": null,
    "tipo": "novo",
    "dev": 0,
+   "g12": false
+  },
+  "Boavista": {
+   "cbf": "21752",
+   "uf": "RJ",
+   "serie": "D",
+   "em2026": null,
+   "tipo": "novo",
+   "dev": 0,
+   "g12": false
+  },
+  "Portuguesa-RJ": {
+   "cbf": "20805",
+   "uf": "RJ",
+   "serie": "D",
+   "em2026": {
+    "serie": "D",
+    "pos": 3,
+    "de": 6,
+    "ppj": 1.4
+   },
+   "tipo": "ficou",
+   "dev": 0.0333,
+   "g12": false
+  },
+  "Nova Iguaçu": {
+   "cbf": "21751",
+   "uf": "RJ",
+   "serie": "D",
+   "em2026": {
+    "serie": "D",
+    "pos": 5,
+    "de": 6,
+    "ppj": 1.2
+   },
+   "tipo": "ficou",
+   "dev": -0.1333,
+   "g12": false
+  },
+  "São José-SP": {
+   "cbf": "61505",
+   "uf": "SP",
+   "serie": "D",
+   "em2026": null,
+   "tipo": "novo",
+   "dev": 0,
+   "g12": false
+  },
+  "XV de Piracicaba": {
+   "cbf": "20072",
+   "uf": "SP",
+   "serie": "D",
+   "em2026": {
+    "serie": "D",
+    "pos": 1,
+    "de": 6,
+    "ppj": 1.7
+   },
+   "tipo": "ficou",
+   "dev": 0.3667,
+   "g12": false
+  },
+  "Velo Clube": {
+   "cbf": "31535",
+   "uf": "SP",
+   "serie": "D",
+   "em2026": {
+    "serie": "D",
+    "pos": 3,
+    "de": 6,
+    "ppj": 1.3
+   },
+   "tipo": "ficou",
+   "dev": -0.0333,
+   "g12": false
+  },
+  "São Luiz-RS": {
+   "cbf": "33061",
+   "uf": "RS",
+   "serie": "D",
+   "em2026": {
+    "serie": "D",
+    "pos": 4,
+    "de": 6,
+    "ppj": 1.5
+   },
+   "tipo": "ficou",
+   "dev": 0.1,
+   "g12": false
+  },
+  "Novo Hamburgo": {
+   "cbf": "20104",
+   "uf": "RS",
+   "serie": "D",
+   "em2026": null,
+   "tipo": "novo",
+   "dev": 0,
+   "g12": false
+  },
+  "Gramadense": {
+   "cbf": null,
+   "uf": "RS",
+   "serie": "D",
+   "em2026": null,
+   "tipo": "novo",
+   "dev": 0,
+   "g12": false
+  },
+  "Camboriú": {
+   "cbf": "37936",
+   "uf": "SC",
+   "serie": "D",
+   "em2026": null,
+   "tipo": "novo",
+   "dev": 0,
+   "g12": false
+  },
+  "Santa Catarina": {
+   "cbf": "39727",
+   "uf": "SC",
+   "serie": "D",
+   "em2026": {
+    "serie": "D",
+    "pos": 1,
+    "de": 6,
+    "ppj": 1.9
+   },
+   "tipo": "ficou",
+   "dev": 0.5,
+   "g12": false
+  },
+  "Marcílio Dias": {
+   "cbf": "20207",
+   "uf": "SC",
+   "serie": "D",
+   "em2026": {
+    "serie": "D",
+    "pos": 2,
+    "de": 6,
+    "ppj": 1.6
+   },
+   "tipo": "ficou",
+   "dev": 0.2667,
+   "g12": false
+  },
+  "Cianorte": {
+   "cbf": "20816",
+   "uf": "PR",
+   "serie": "D",
+   "em2026": {
+    "serie": "D",
+    "pos": 2,
+    "de": 6,
+    "ppj": 1.6
+   },
+   "tipo": "ficou",
+   "dev": 0.2,
+   "g12": false
+  },
+  "FC Cascavel": {
+   "cbf": "21922",
+   "uf": "PR",
+   "serie": "D",
+   "em2026": {
+    "serie": "D",
+    "pos": 3,
+    "de": 6,
+    "ppj": 1.5
+   },
+   "tipo": "ficou",
+   "dev": 0.1,
+   "g12": false
+  },
+  "São José-RS": {
+   "cbf": "20319",
+   "uf": "RS",
+   "serie": "D",
+   "em2026": {
+    "serie": "D",
+    "pos": 4,
+    "de": 6,
+    "ppj": 1.3
+   },
+   "tipo": "ficou",
+   "dev": -0.0333,
+   "g12": false
+  },
+  "Brasil-RS": {
+   "cbf": "20090",
+   "uf": "RS",
+   "serie": "D",
+   "em2026": {
+    "serie": "D",
+    "pos": 5,
+    "de": 6,
+    "ppj": 1
+   },
+   "tipo": "ficou",
+   "dev": -0.3333,
+   "g12": false
+  },
+  "Guarany de Bagé": {
+   "cbf": "20225",
+   "uf": "RS",
+   "serie": "D",
+   "em2026": {
+    "serie": "D",
+    "pos": 6,
+    "de": 6,
+    "ppj": 0.4
+   },
+   "tipo": "ficou",
+   "dev": -1,
+   "g12": false
+  },
+  "Vaga em aberto (SC)": {
+   "cbf": null,
+   "uf": "SC",
+   "serie": "D",
+   "em2026": null,
+   "tipo": "novo",
+   "dev": 0,
    "g12": false,
-   "premissa": "Série D de 2027 pela lista da imprensa de 30/07/2026, que não é definitiva."
+   "vaga": true,
+   "premissa": "Vaga da Série D de 2027 ainda sem dono nos dados; entra como estreante do estado."
   },
   "Noroeste": {
    "cbf": "20082",
@@ -1023,15 +2149,6 @@
    "dev": 0,
    "g12": false
   },
-  "São José-SP": {
-   "cbf": "61505",
-   "uf": "SP",
-   "serie": null,
-   "em2026": null,
-   "tipo": null,
-   "dev": 0,
-   "g12": false
-  },
   "Sertãozinho": {
    "cbf": null,
    "uf": "SP",
@@ -1050,21 +2167,6 @@
    "dev": 0,
    "g12": false
   },
-  "Velo Clube": {
-   "cbf": "31535",
-   "uf": "SP",
-   "serie": "D",
-   "em2026": {
-    "serie": "D",
-    "pos": 3,
-    "de": 6,
-    "ppj": 1.3
-   },
-   "tipo": "ficou",
-   "dev": -0.0333,
-   "g12": false,
-   "premissa": "Série D de 2027 pela lista da imprensa de 30/07/2026, que não é definitiva."
-  },
   "Votuporanguense": {
    "cbf": "31683",
    "uf": "SP",
@@ -1074,20 +2176,1050 @@
    "dev": 0,
    "g12": false
   },
-  "XV de Piracicaba": {
-   "cbf": "20072",
-   "uf": "SP",
-   "serie": "D",
+  "Capitão Poço": {
+   "cbf": null,
+   "uf": "PA",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false
+  },
+  "CSE": {
+   "cbf": "35522",
+   "uf": "AL",
+   "serie": null,
    "em2026": {
     "serie": "D",
-    "pos": 1,
+    "pos": 5,
     "de": 6,
-    "ppj": 1.7
+    "ppj": 0.9
    },
-   "tipo": "ficou",
-   "dev": 0.3667,
+   "tipo": null,
+   "dev": 0,
+   "g12": false
+  },
+  "Galvez": {
+   "cbf": "32816",
+   "uf": "AC",
+   "serie": null,
+   "em2026": {
+    "serie": "D",
+    "pos": 5,
+    "de": 6,
+    "ppj": 1
+   },
+   "tipo": null,
+   "dev": 0,
+   "g12": false
+  },
+  "Gurupi": {
+   "cbf": null,
+   "uf": "TO",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false
+  },
+  "Ji-Paraná": {
+   "cbf": "20293",
+   "uf": "RO",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false
+  },
+  "Oratório": {
+   "cbf": "21829",
+   "uf": "AP",
+   "serie": null,
+   "em2026": {
+    "serie": "D",
+    "pos": 6,
+    "de": 6,
+    "ppj": 0.4
+   },
+   "tipo": null,
+   "dev": 0,
+   "g12": false
+  },
+  "Porto-BA": {
+   "cbf": "62328",
+   "uf": "BA",
+   "serie": null,
+   "em2026": {
+    "serie": "D",
+    "pos": 5,
+    "de": 6,
+    "ppj": 1
+   },
+   "tipo": null,
+   "dev": 0,
+   "g12": false
+  },
+  "Serra": {
+   "cbf": "20298",
+   "uf": "ES",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false
+  },
+  "Sport Sinop": {
+   "cbf": null,
+   "uf": "MT",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false
+  },
+  "União São João": {
+   "cbf": null,
+   "uf": "SP",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false
+  },
+  "Vitória-ES": {
+   "cbf": "20081",
+   "uf": "ES",
+   "serie": null,
+   "em2026": {
+    "serie": "D",
+    "pos": 3,
+    "de": 6,
+    "ppj": 1.5
+   },
+   "tipo": null,
+   "dev": 0,
+   "g12": false
+  },
+  "Vaga em aberto (CE, Taça Fares Lopes)": {
+   "cbf": null,
+   "uf": "CE",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
    "g12": false,
-   "premissa": "Série D de 2027 pela lista da imprensa de 30/07/2026, que não é definitiva."
+   "vaga": true,
+   "premissa": "Vaga da Copa do Brasil de 2027 que depende de uma copa estadual sem campeão nos dados; entra como clube sem série do estado."
+  },
+  "Vaga em aberto (MS, Copa MS)": {
+   "cbf": null,
+   "uf": "MS",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false,
+   "vaga": true,
+   "premissa": "Vaga da Copa do Brasil de 2027 que depende de uma copa estadual sem campeão nos dados; entra como clube sem série do estado."
+  },
+  "Vaga em aberto (MT, Copa FMF)": {
+   "cbf": null,
+   "uf": "MT",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false,
+   "vaga": true,
+   "premissa": "Vaga da Copa do Brasil de 2027 que depende de uma copa estadual sem campeão nos dados; entra como clube sem série do estado."
+  },
+  "Vaga em aberto (PB, Copa Paraíba)": {
+   "cbf": null,
+   "uf": "PB",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false,
+   "vaga": true,
+   "premissa": "Vaga da Copa do Brasil de 2027 que depende de uma copa estadual sem campeão nos dados; entra como clube sem série do estado."
+  },
+  "Vaga em aberto (PR, Copa Paraná)": {
+   "cbf": null,
+   "uf": "PR",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false,
+   "vaga": true,
+   "premissa": "Vaga da Copa do Brasil de 2027 que depende de uma copa estadual sem campeão nos dados; entra como clube sem série do estado."
+  },
+  "Vaga em aberto (SC, Copa Santa Catarina)": {
+   "cbf": null,
+   "uf": "SC",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false,
+   "vaga": true,
+   "premissa": "Vaga da Copa do Brasil de 2027 que depende de uma copa estadual sem campeão nos dados; entra como clube sem série do estado."
+  },
+  "Bolívia, 4ª vaga": {
+   "cbf": null,
+   "uf": null,
+   "pais": "BOL",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false,
+   "vaga": true
+  },
+  "Equador, 4ª vaga": {
+   "cbf": null,
+   "uf": null,
+   "pais": "ECU",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false,
+   "vaga": true
+  },
+  "Paraguai, 4ª vaga": {
+   "cbf": null,
+   "uf": null,
+   "pais": "PAR",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false,
+   "vaga": true
+  },
+  "Sport Huancayo": {
+   "cbf": null,
+   "uf": null,
+   "pais": "PER",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false,
+   "alt": 3260,
+   "premissa": "A fase em que entra na copa continental ainda não foi definida; a usada aqui é premissa."
+  },
+  "Uruguai, 4ª vaga": {
+   "cbf": null,
+   "uf": null,
+   "pais": "URU",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false,
+   "vaga": true
+  },
+  "Deportivo Táchira": {
+   "cbf": null,
+   "uf": null,
+   "pais": "VEN",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false,
+   "alt": 830,
+   "premissa": "A fase em que entra na copa continental ainda não foi definida; a usada aqui é premissa."
+  },
+  "Independiente Rivadavia": {
+   "cbf": null,
+   "uf": null,
+   "pais": "ARG",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false,
+   "alt": 750,
+   "premissa": "A fase em que entra na copa continental ainda não foi definida; a usada aqui é premissa."
+  },
+  "Bolívia, 3ª vaga": {
+   "cbf": null,
+   "uf": null,
+   "pais": "BOL",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false,
+   "vaga": true
+  },
+  "Coquimbo Unido": {
+   "cbf": null,
+   "uf": null,
+   "pais": "CHI",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false,
+   "alt": 30
+  },
+  "Chile, 4ª vaga": {
+   "cbf": null,
+   "uf": null,
+   "pais": "CHI",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false,
+   "vaga": true
+  },
+  "Colômbia, 3ª vaga": {
+   "cbf": null,
+   "uf": null,
+   "pais": "COL",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false,
+   "vaga": true
+  },
+  "Colômbia, 4ª vaga": {
+   "cbf": null,
+   "uf": null,
+   "pais": "COL",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false,
+   "vaga": true
+  },
+  "Universidad Católica-ECU": {
+   "cbf": null,
+   "uf": null,
+   "pais": "ECU",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false,
+   "alt": 2800
+  },
+  "Recoleta": {
+   "cbf": null,
+   "uf": null,
+   "pais": "PAR",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false,
+   "alt": 110
+  },
+  "Melgar": {
+   "cbf": null,
+   "uf": null,
+   "pais": "PER",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false,
+   "alt": 2335
+  },
+  "Montevideo City Torque": {
+   "cbf": null,
+   "uf": null,
+   "pais": "URU",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false,
+   "alt": 40
+  },
+  "Deportivo La Guaira": {
+   "cbf": null,
+   "uf": null,
+   "pais": "VEN",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false,
+   "alt": 900
+  },
+  "Boca Juniors": {
+   "cbf": null,
+   "uf": null,
+   "pais": "ARG",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false,
+   "alt": 25
+  },
+  "Belgrano": {
+   "cbf": null,
+   "uf": null,
+   "pais": "ARG",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false,
+   "alt": 390
+  },
+  "Rosario Central": {
+   "cbf": null,
+   "uf": null,
+   "pais": "ARG",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false,
+   "alt": 25
+  },
+  "Argentinos Juniors": {
+   "cbf": null,
+   "uf": null,
+   "pais": "ARG",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false,
+   "alt": 25
+  },
+  "Platense": {
+   "cbf": null,
+   "uf": null,
+   "pais": "ARG",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false,
+   "alt": 20
+  },
+  "Argentina, campeão do Clausura": {
+   "cbf": null,
+   "uf": null,
+   "pais": "ARG",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false,
+   "vaga": true
+  },
+  "Bolívar": {
+   "cbf": null,
+   "uf": null,
+   "pais": "BOL",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false,
+   "alt": 3640,
+   "premissa": "A fase em que entra na copa continental ainda não foi definida; a usada aqui é premissa."
+  },
+  "Always Ready": {
+   "cbf": null,
+   "uf": null,
+   "pais": "BOL",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false,
+   "alt": 4090,
+   "premissa": "A fase em que entra na copa continental ainda não foi definida; a usada aqui é premissa."
+  },
+  "Colo-Colo": {
+   "cbf": null,
+   "uf": null,
+   "pais": "CHI",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false,
+   "alt": 550
+  },
+  "Chile, 2ª vaga": {
+   "cbf": null,
+   "uf": null,
+   "pais": "CHI",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false,
+   "vaga": true
+  },
+  "Junior": {
+   "cbf": null,
+   "uf": null,
+   "pais": "COL",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false,
+   "alt": 18
+  },
+  "Atlético Nacional": {
+   "cbf": null,
+   "uf": null,
+   "pais": "COL",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false,
+   "alt": 1495,
+   "premissa": "A fase em que entra na copa continental ainda não foi definida; a usada aqui é premissa."
+  },
+  "Independiente del Valle": {
+   "cbf": null,
+   "uf": null,
+   "pais": "ECU",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false,
+   "alt": 2800
+  },
+  "Macará": {
+   "cbf": null,
+   "uf": null,
+   "pais": "ECU",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false,
+   "alt": 2580
+  },
+  "Olimpia": {
+   "cbf": null,
+   "uf": null,
+   "pais": "PAR",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false,
+   "alt": 110
+  },
+  "Nacional-PAR": {
+   "cbf": null,
+   "uf": null,
+   "pais": "PAR",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false,
+   "alt": 110
+  },
+  "Alianza Lima": {
+   "cbf": null,
+   "uf": null,
+   "pais": "PER",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false,
+   "alt": 150
+  },
+  "Universitario": {
+   "cbf": null,
+   "uf": null,
+   "pais": "PER",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false,
+   "alt": 150,
+   "premissa": "A fase em que entra na copa continental ainda não foi definida; a usada aqui é premissa."
+  },
+  "Peñarol": {
+   "cbf": null,
+   "uf": null,
+   "pais": "URU",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false,
+   "alt": 40
+  },
+  "Uruguai, 2ª vaga": {
+   "cbf": null,
+   "uf": null,
+   "pais": "URU",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false,
+   "vaga": true
+  },
+  "Metropolitanos": {
+   "cbf": null,
+   "uf": null,
+   "pais": "VEN",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false,
+   "alt": 900
+  },
+  "Carabobo": {
+   "cbf": null,
+   "uf": null,
+   "pais": "VEN",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false,
+   "alt": 480,
+   "premissa": "A fase em que entra na copa continental ainda não foi definida; a usada aqui é premissa."
+  },
+  "Bolívia, 1ª vaga da Sul-Americana": {
+   "cbf": null,
+   "uf": null,
+   "pais": "BOL",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false,
+   "vaga": true
+  },
+  "Bolívia, 2ª vaga da Sul-Americana": {
+   "cbf": null,
+   "uf": null,
+   "pais": "BOL",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false,
+   "vaga": true
+  },
+  "Bolívia, 3ª vaga da Sul-Americana": {
+   "cbf": null,
+   "uf": null,
+   "pais": "BOL",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false,
+   "vaga": true
+  },
+  "Bolívia, 4ª vaga da Sul-Americana": {
+   "cbf": null,
+   "uf": null,
+   "pais": "BOL",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false,
+   "vaga": true
+  },
+  "Chile, 1ª vaga da Sul-Americana": {
+   "cbf": null,
+   "uf": null,
+   "pais": "CHI",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false,
+   "vaga": true
+  },
+  "Chile, 2ª vaga da Sul-Americana": {
+   "cbf": null,
+   "uf": null,
+   "pais": "CHI",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false,
+   "vaga": true
+  },
+  "Chile, 3ª vaga da Sul-Americana": {
+   "cbf": null,
+   "uf": null,
+   "pais": "CHI",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false,
+   "vaga": true
+  },
+  "Chile, 4ª vaga da Sul-Americana": {
+   "cbf": null,
+   "uf": null,
+   "pais": "CHI",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false,
+   "vaga": true
+  },
+  "Colômbia, 1ª vaga da Sul-Americana": {
+   "cbf": null,
+   "uf": null,
+   "pais": "COL",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false,
+   "vaga": true
+  },
+  "Colômbia, 2ª vaga da Sul-Americana": {
+   "cbf": null,
+   "uf": null,
+   "pais": "COL",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false,
+   "vaga": true
+  },
+  "Colômbia, 3ª vaga da Sul-Americana": {
+   "cbf": null,
+   "uf": null,
+   "pais": "COL",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false,
+   "vaga": true
+  },
+  "Colômbia, 4ª vaga da Sul-Americana": {
+   "cbf": null,
+   "uf": null,
+   "pais": "COL",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false,
+   "vaga": true
+  },
+  "Libertad-ECU": {
+   "cbf": null,
+   "uf": null,
+   "pais": "ECU",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false,
+   "alt": 2060
+  },
+  "Guayaquil City": {
+   "cbf": null,
+   "uf": null,
+   "pais": "ECU",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false,
+   "alt": 5
+  },
+  "Barcelona-ECU": {
+   "cbf": null,
+   "uf": null,
+   "pais": "ECU",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false,
+   "alt": 5
+  },
+  "Equador, 4ª vaga da Sul-Americana": {
+   "cbf": null,
+   "uf": null,
+   "pais": "ECU",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false,
+   "vaga": true
+  },
+  "Cerro Porteño": {
+   "cbf": null,
+   "uf": null,
+   "pais": "PAR",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false,
+   "alt": 110
+  },
+  "Guaraní-PAR": {
+   "cbf": null,
+   "uf": null,
+   "pais": "PAR",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false,
+   "alt": 110
+  },
+  "Sportivo Trinidense": {
+   "cbf": null,
+   "uf": null,
+   "pais": "PAR",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false,
+   "alt": 110
+  },
+  "Paraguai, 4ª vaga da Sul-Americana": {
+   "cbf": null,
+   "uf": null,
+   "pais": "PAR",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false,
+   "vaga": true
+  },
+  "Peru, 1ª vaga da Sul-Americana": {
+   "cbf": null,
+   "uf": null,
+   "pais": "PER",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false,
+   "vaga": true
+  },
+  "Peru, 2ª vaga da Sul-Americana": {
+   "cbf": null,
+   "uf": null,
+   "pais": "PER",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false,
+   "vaga": true
+  },
+  "Peru, 3ª vaga da Sul-Americana": {
+   "cbf": null,
+   "uf": null,
+   "pais": "PER",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false,
+   "vaga": true
+  },
+  "Peru, 4ª vaga da Sul-Americana": {
+   "cbf": null,
+   "uf": null,
+   "pais": "PER",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false,
+   "vaga": true
+  },
+  "Uruguai, 1ª vaga da Sul-Americana": {
+   "cbf": null,
+   "uf": null,
+   "pais": "URU",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false,
+   "vaga": true
+  },
+  "Uruguai, 2ª vaga da Sul-Americana": {
+   "cbf": null,
+   "uf": null,
+   "pais": "URU",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false,
+   "vaga": true
+  },
+  "Uruguai, 3ª vaga da Sul-Americana": {
+   "cbf": null,
+   "uf": null,
+   "pais": "URU",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false,
+   "vaga": true
+  },
+  "Uruguai, 4ª vaga da Sul-Americana": {
+   "cbf": null,
+   "uf": null,
+   "pais": "URU",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false,
+   "vaga": true
+  },
+  "Venezuela, 1ª vaga da Sul-Americana": {
+   "cbf": null,
+   "uf": null,
+   "pais": "VEN",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false,
+   "vaga": true
+  },
+  "Venezuela, 2ª vaga da Sul-Americana": {
+   "cbf": null,
+   "uf": null,
+   "pais": "VEN",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false,
+   "vaga": true
+  },
+  "Venezuela, 3ª vaga da Sul-Americana": {
+   "cbf": null,
+   "uf": null,
+   "pais": "VEN",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false,
+   "vaga": true
+  },
+  "Venezuela, 4ª vaga da Sul-Americana": {
+   "cbf": null,
+   "uf": null,
+   "pais": "VEN",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false,
+   "vaga": true
+  },
+  "Vélez Sarsfield": {
+   "cbf": null,
+   "uf": null,
+   "pais": "ARG",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false,
+   "alt": 25
+  },
+  "Instituto": {
+   "cbf": null,
+   "uf": null,
+   "pais": "ARG",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false,
+   "alt": 390
+  },
+  "Lanús": {
+   "cbf": null,
+   "uf": null,
+   "pais": "ARG",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false,
+   "alt": 15
+  },
+  "Estudiantes": {
+   "cbf": null,
+   "uf": null,
+   "pais": "ARG",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false,
+   "alt": 26
+  },
+  "Argentina, 5ª vaga da Sul-Americana": {
+   "cbf": null,
+   "uf": null,
+   "pais": "ARG",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false,
+   "vaga": true
+  },
+  "Argentina, 6ª vaga da Sul-Americana": {
+   "cbf": null,
+   "uf": null,
+   "pais": "ARG",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false,
+   "vaga": true
   }
  }
 }

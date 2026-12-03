@@ -15,9 +15,11 @@ const perto = (v, alvo, rotulo) => assert.ok(Math.abs(v - alvo) < 1e-6, `${rotul
 test('Monte Carlo: as chances somam o número de vagas de cada zona e de cada evento', () => {
   const R = Object.fromEntries(comps.map(c => [c.id, simMC(c, estado, { nS: 600, seed: 3 })]));
   for (const c of comps) {
-    for (const z of c.zonas) perto(soma(R[c.id], 'zonas', z.id), 100 * (z.ate - z.de + 1), `${c.id} ${z.id}`);
+    // com grupos, a zona vale em cada grupo: 16 na Série D, oito nas copas continentais
+    const tabelas = c.grupos ? c.grupos.length : c.tipo === 'copa' ? 8 : 1;
+    for (const z of c.zonas) perto(soma(R[c.id], 'zonas', z.id), 100 * (z.ate - z.de + 1) * tabelas, `${c.id} ${z.id}`);
     perto(soma(R[c.id], 'ev', 'titulo'), 100, `${c.id} título`);
-    for (const l of R[c.id].linhas) perto(l.posF.reduce((a, b) => a + b, 0), 100, `${c.id} ${l.time} posições`);
+    if (c.tipo !== 'copa') for (const l of R[c.id].linhas) perto(l.posF.reduce((a, b) => a + b, 0), 100, `${c.id} ${l.time} posições`);
     assert.equal(R[c.id].linhas.length, c.times.length);
   }
   perto(soma(R.B, 'ev', 'acesso'), 400, 'Série B: quatro sobem');

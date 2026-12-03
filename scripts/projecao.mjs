@@ -25,7 +25,7 @@ export function impressoes(entradas, { nS = N_SIMS, seed = SEMENTE_RNG, ajustes 
   const estado = estadoDe(entradas, { ajustes }), codigo = codigoDoMotor(), out = {};
   for (const comp of comNumeros(entradas.competicoes)) {
     const h = crypto.createHash('sha256');
-    h.update(JSON.stringify({ comp, K: estado.K[comp.id], forca: comp.times.map(t => [estado.forca.atk[t], estado.forca.def[t]]), serie: comp.times.map(t => estado.serie[t]),
+    h.update(JSON.stringify({ comp, de: comp.depende ? entradas.competicoes.find(c => c.id === comp.depende) : null, K: estado.K[comp.id], forca: comp.times.map(t => [estado.forca.atk[t], estado.forca.def[t]]), serie: comp.times.map(t => estado.serie[t]),
       placares: entradas.resultados.filter(g => g.comp === comp.id), cfg: cfgDe(ajustes), nS, seed }));
     h.update(codigo);
     out[comp.id] = h.digest('hex').slice(0, 16);
@@ -56,8 +56,10 @@ export function rodar({ quando, nS = N_SIMS, seed = SEMENTE_RNG } = {}) {
   const entradas = lerEntradas(), imp = impressoes(entradas, { nS, seed }), proj = projetar(entradas, { nS, seed });
   const anteriores = lerPrevisoes(), novos = [];
   for (const comp of comNumeros(entradas.competicoes)) {
-    const ultimo = anteriores.filter(x => x.competicao === comp.id).at(-1);
-    if (!ultimo || ultimo.entradas !== imp[comp.id]) novos.push(registroDe(comp, proj.competicoes[comp.id], { quando, impressao: imp[comp.id] }));
+    // arquiva quando as entradas mudaram E os números saíram diferentes: mexer no código do
+    // motor sem mudar a previsão de uma competição não cria uma linha repetida para ela
+    const ultimo = anteriores.filter(x => x.competicao === comp.id).at(-1), novo = registroDe(comp, proj.competicoes[comp.id], { quando, impressao: imp[comp.id] });
+    if (!ultimo || (ultimo.entradas !== imp[comp.id] && JSON.stringify(normalizarRegistro(ultimo).times) !== JSON.stringify(novo.times))) novos.push(novo);
   }
   const projecao = { _obs: 'Gerado por `node scripts/projetar.mjs --gravar` (a Action faz isso); não editar. É o que o app mostra ao abrir; o navegador só simula no "e se".', geradoEm: quando, impressoes: imp, ...proj };
   return { entradas, projecao, novos, evolucao: evolucaoDe([...anteriores, ...novos], entradas) };

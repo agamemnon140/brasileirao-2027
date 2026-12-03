@@ -7,6 +7,8 @@
 //   { id, nome, grupo, tipo: 'liga'|'estadual', formato, times, turnos: 1|2,
 //     tabela: null | [{casa, fora, rodada, data}], gols: {total, pesoCasa, descontoSerieA},
 //     desempate: 'cbf'|'sorteio', zonas: [{id, rotulo, de, ate, tom}], fases, premissas }
+// Tipo 'copa' (Copa do Brasil, Libertadores, Sul-Americana) e a Série D, com grupos e
+// mata-mata longo, têm os formatos em engine/copas.mjs; aqui ficam o estado e o Monte Carlo.
 // Sem tabela oficial: com turno e returno o conjunto de jogos é conhecido (todo par joga em
 // cada casa) e só a ordem é provisória; com turno único o mando é sorteado a cada simulação.
 import { CFG_MODELO } from './config.mjs';
@@ -14,6 +16,7 @@ import { mulberry32 } from './rng.mjs';
 import { rhoDePartida, forcaSimetrica, normalizadores, replay } from './forca.mjs';
 import { novaCampanha, faseDeLiga, ordenar, chaves, confronto, probsDoJogo } from './simulacao.mjs';
 import { turnoEReturno, turnoUnico, sortearMandos } from './sorteio.mjs';
+import { COPAS, prepararCopa, serieD } from './copas.mjs';
 
 // ------------------------------------------------------------------------ contexto
 
@@ -21,9 +24,18 @@ import { turnoEReturno, turnoUnico, sortearMandos } from './sorteio.mjs';
 // backtests mediram): liga nacional com os normalizadores da liga; estadual sem
 // normalizador e com o desconto do clube de Série A, que vale só dentro do estadual e não é
 // força do clube (docs/DECISOES.md, fechamento).
-export function contextoDoJogo(comp, estado, casa, fora) {
+export function contextoDoJogo(comp, estado, casa, fora, jogo = null) {
   const { total, pesoCasa, descontoSerieA = 0 } = comp.gols;
   if (comp.tipo === 'liga') return { total, pesoCasa, Ka: estado.K[comp.id].Ka, Kd: estado.K[comp.id].Kd, w: 1 };
+  if (comp.tipo === 'copa') {
+    // copa: sem normalizador; final em campo neutro divide os gols ao meio; nas continentais
+    // entra a altitude do jogo (a subida do visitante acima do piso)
+    if (jogo?.neutro) return { total, pesoCasa: 0.5, w: 1 };
+    const A = comp.altitude, C = estado.clubes, s = A ? (Math.max(C[casa].alt || 0, A.piso) - Math.max(C[fora].alt || 0, A.piso)) / 1000 : 0;
+    if (!(s > 0)) return { total, pesoCasa, w: 1 };
+    const mc = total * pesoCasa * Math.exp(A.porKm * s), mf = total * (1 - pesoCasa) / Math.exp(A.porKm * s);
+    return { total: mc + mf, pesoCasa: mc / (mc + mf), w: 1 };
+  }
   const a = descontoSerieA * ((estado.serie[casa] === 'A' ? 1 : 0) - (estado.serie[fora] === 'A' ? 1 : 0));
   const mc = total * pesoCasa * Math.exp(a), mf = total * (1 - pesoCasa) * Math.exp(-a);
   return { total: mc + mf, pesoCasa: mc / (mc + mf), w: 1 };
@@ -48,9 +60,9 @@ export function montarEstado({ clubes, P, comps, resultados = [], extras = [], c
     for (const t of comp.times) if (rho[t] === undefined) throw new Error(`${comp.id}: ${t} não está em clubes.json`);
     K[comp.id] = normalizadores(comp.times, forca); porId[comp.id] = comp;
   }
-  const estado = { partida, serie, forca, K };
   const jogos = [...resultados.filter(g => g.gc !== null && g.gf !== null && porId[g.comp]).sort((a, b) => ordemDe(a).localeCompare(ordemDe(b))), ...extras];
-  estado.previsoes = replay(jogos, forca, g => contextoDoJogo(porId[g.comp], estado, g.casa, g.fora), { alpha: cfg.alphas[cfg.defaultAlpha] });
+  const estado = { partida, serie, forca, K, clubes, comps: porId };
+  estado.previsoes = replay(jogos, forca, g => contextoDoJogo(porId[g.comp], estado, g.casa, g.fora, g), { alpha: cfg.alphas[cfg.defaultAlpha] });
   return estado;
 }
 
@@ -60,6 +72,10 @@ export function montarEstado({ clubes, P, comps, resultados = [], extras = [], c
 // pelos K da competição (média 1 entre os participantes na partida), que é a escala em que
 // o drift do motor de 2026 foi desenhado; os gols esperados compensam a normalização.
 export function preparar(comp, estado, cfg = CFG_MODELO, reais = []) {
+  if (comp.tipo === 'copa') {
+    if (reais.some(g => g.gc !== null && g.gf !== null)) throw new Error(`${comp.id}: placar real em copa ainda não entra na simulação; falta a chave oficial`);
+    return prepararCopa(comp, estado, cfg);
+  }
   const { times } = comp, n = times.length, idx = Object.fromEntries(times.map((t, i) => [t, i])), K = estado.K[comp.id];
   const at0 = Float64Array.from(times, t => estado.forca.atk[t] / K.Ka), df0 = Float64Array.from(times, t => estado.forca.def[t] / K.Kd);
   const { total, pesoCasa, descontoSerieA = 0 } = comp.gols;
@@ -72,6 +88,8 @@ export function preparar(comp, estado, cfg = CFG_MODELO, reais = []) {
   }
   let jogos = null, pares = null;
   if (comp.tabela) jogos = comp.tabela.map(j => ({ c: idx[j.casa], f: idx[j.fora], r: j.rodada, data: j.data || null }));
+  // grupos (Série D): turno e returno dentro de cada grupo, todas as rodadas juntas
+  else if (comp.grupos) jogos = comp.grupos.flatMap(g => turnoEReturno(g.times).map(j => ({ c: idx[j.casa], f: idx[j.fora], r: j.rodada, data: null }))).sort((a, b) => a.r - b.r);
   else if (comp.turnos === 2) jogos = turnoEReturno(times).map(j => ({ c: idx[j.casa], f: idx[j.fora], r: j.rodada, data: null }));
   else pares = turnoUnico(times).map(j => ({ a: idx[j.a], b: idx[j.b], r: j.rodada }));
   // placares reais da fase de liga, alinhados à tabela (só existe placar com tabela oficial)
@@ -88,7 +106,8 @@ export function preparar(comp, estado, cfg = CFG_MODELO, reais = []) {
   const porTime = new Int16Array(n);
   for (const j of jogos || pares) { porTime[j.c ?? j.a]++; porTime[j.f ?? j.b]++; }
   const rodadas = Math.max(...(jogos || pares).map(j => j.r));
-  return { comp, times, n, idx, todos: times.map((_, i) => i), at0, df0, gols, jogos, pares, fixos, rodadaReal, rodadas, maxJogos: Math.max(...porTime), sigma: cfg.drift };
+  const grupos = comp.grupos ? comp.grupos.map(g => g.times.map(t => idx[t])) : null;
+  return { comp, times, n, idx, todos: times.map((_, i) => i), at0, df0, gols, jogos, pares, fixos, rodadaReal, rodadas, maxJogos: Math.max(...porTime), sigma: cfg.drift, grupos, nPos: grupos ? grupos[0].length : n };
 }
 
 // ------------------------------------------------------------------------- formatos
@@ -128,6 +147,9 @@ const FORMATOS = {
     return { ev: { titulo: [fin.vencedor], final: [x, y], acesso: [final2[0][0], final2[0][1], final2[1][0], final2[1][1]] }, cruz };
   },
 
+  // Série D: 16 grupos de seis e mata-mata em ida e volta até a final (engine/copas.mjs).
+  serieD,
+
   // Paulistão: quartas 1º × 8º ... 4º × 5º; semifinais 1ª × 4ª e 2ª × 3ª campanhas
   // ACUMULADAS; final. Na A2 o prêmio é o acesso, que vai para os dois finalistas.
   mataMata8(S) {
@@ -151,7 +173,11 @@ export const EVENTOS = {
   pontosCorridos: [['titulo', 'Título', 'bom']],
   acessoComPlayoff: [['titulo', 'Título', 'bom'], ['acesso', 'Acesso', 'bom']],
   quadrangulares: [['acesso', 'Acesso', 'bom'], ['final', 'Final', 'bom'], ['titulo', 'Título', 'bom']],
-  mataMata8: [['semi', 'Semi', 'bom'], ['final', 'Final', 'bom'], ['titulo', 'Título', 'bom'], ['vice', 'Vice', 'neutro'], ['acesso', 'Acesso', 'bom']]
+  mataMata8: [['semi', 'Semi', 'bom'], ['final', 'Final', 'bom'], ['titulo', 'Título', 'bom'], ['vice', 'Vice', 'neutro'], ['acesso', 'Acesso', 'bom']],
+  serieD: [['fase3', '3ª fase', 'bom'], ['oitavas', 'Oitavas', 'bom'], ['quartas', 'Quartas', 'bom'], ['acesso', 'Acesso', 'bom'], ['semi', 'Semi', 'bom'], ['final', 'Final', 'bom'], ['titulo', 'Título', 'bom']],
+  copaDoBrasil: [['fase2', '2ª fase', 'bom'], ['fase3', '3ª fase', 'bom'], ['fase4', '4ª fase', 'bom'], ['fase5', '5ª fase', 'bom'], ['oitavas', 'Oitavas', 'bom'], ['quartas', 'Quartas', 'bom'], ['semi', 'Semi', 'bom'], ['final', 'Final', 'bom'], ['titulo', 'Título', 'bom']],
+  libertadores: [['fase2', 'Fase 2', 'bom'], ['fase3', 'Fase 3', 'bom'], ['grupos', 'Grupos', 'bom'], ['oitavas', 'Oitavas', 'bom'], ['quartas', 'Quartas', 'bom'], ['semi', 'Semi', 'bom'], ['final', 'Final', 'bom'], ['titulo', 'Título', 'bom'], ['sula', 'Desce à Sul-Americana', 'neutro']],
+  sulAmericana: [['grupos', 'Grupos', 'bom'], ['playoff', 'Playoff', 'neutro'], ['oitavas', 'Oitavas', 'bom'], ['quartas', 'Quartas', 'bom'], ['semi', 'Semi', 'bom'], ['final', 'Final', 'bom'], ['titulo', 'Título', 'bom']]
 };
 
 // --------------------------------------------------------------------- uma temporada
@@ -159,6 +185,7 @@ export const EVENTOS = {
 // Uma temporada inteira da competição. `registrar` guarda jogo a jogo (para a tela "Uma
 // temporada"); o Monte Carlo roda sem isso.
 export function temporada(prep, rnd, rndD, registrar = false) {
+  if (prep.comp.tipo === 'copa') return COPAS[prep.comp.formato](prep, rnd, rndD, registrar);
   const { comp, n } = prep, at = Float64Array.from(prep.at0), df = Float64Array.from(prep.df0);
   const T = novaCampanha(n), chave = chaves(n, rndD), det = registrar ? { liga: [], fases: [] } : null;
   let jogos = prep.jogos;
@@ -169,8 +196,8 @@ export function temporada(prep, rnd, rndD, registrar = false) {
   faseDeLiga({ n, jogos, fixos: prep.fixos, at, df, gols: prep.gols, sigma: prep.sigma, rodadaReal: prep.rodadaReal, rnd, T, registro: det?.liga });
   const ord = ordenar(T, prep.todos, comp.desempate, chave), ptsLiga = Int16Array.from(T.P);
   const liga = det ? ord.map(i => ({ i, P: T.P[i], J: T.J[i], V: T.V[i], SG: T.SG[i], GP: T.GP[i] })) : null;
-  const r = FORMATOS[comp.formato]({ comp, n, at, df, T, ord, chave, rnd, rndD, det, gols: prep.gols, sigma: prep.sigma, rodadaReal: prep.rodadaReal, rodadas: prep.rodadas });
-  return { ord, ptsLiga, ev: r.ev, cruz: r.cruz, geral: r.geral || null, detalhe: det && { ...det, classificacao: liga } };
+  const r = FORMATOS[comp.formato]({ comp, prep, n, at, df, T, ord, chave, rnd, rndD, det, gols: prep.gols, sigma: prep.sigma, rodadaReal: prep.rodadaReal, rodadas: prep.rodadas });
+  return { ord, pos: r.pos || null, ptsLiga, ev: r.ev, cruz: r.cruz, geral: r.geral || null, detalhe: det && { ...det, classificacao: prep.grupos ? [] : liga } };
 }
 
 // ---------------------------------------------------------------------- Monte Carlo
@@ -181,40 +208,47 @@ const pctl = (h, base, tam, total, q) => { const alvo = Math.floor(total * q); l
 // cada zona da tabela e de cada evento do formato, pontos (média e percentis) e adversários
 // prováveis em cada fase. `cortes`: os pontos de quem ficou na borda de cada zona.
 export function simMC(comp, estado, { nS, seed = 2027, reais = [], cfg = CFG_MODELO } = {}) {
-  const prep = preparar(comp, estado, cfg, reais), { n, times } = prep, tam = 3 * prep.maxJogos + 1;
+  const prep = preparar(comp, estado, cfg, reais), { n, times } = prep, nPos = prep.nPos, tam = 3 * prep.maxJogos + 1;
   const rnd = mulberry32(seed), rndD = mulberry32((seed ^ 0x5bd1e995) >>> 0);
-  const posF = new Int32Array(n * n), hist = new Int32Array(n * tam), histPos = new Int32Array(n * tam), soma = new Float64Array(n), ev = {}, adv = {};
+  const posF = new Int32Array(n * nPos), hist = new Int32Array(n * tam), histPos = new Int32Array(nPos * tam), soma = new Float64Array(n), vezes = new Int32Array(n), ev = {}, adv = {};
   for (let s = 0; s < nS; s++) {
     const R = temporada(prep, rnd, rndD);
-    for (let pos = 0; pos < n; pos++) { const i = R.ord[pos], p = R.ptsLiga[i]; posF[i * n + pos]++; hist[i * tam + p]++; histPos[pos * tam + p]++; soma[i] += p; }
+    // posição na tabela: a da liga, ou a do grupo (Série D, copas continentais; −1 = não jogou a fase)
+    if (R.pos) { for (let i = 0; i < n; i++) { const q = R.pos[i]; if (q < 0) continue; const p = R.ptsLiga[i]; posF[i * nPos + q]++; hist[i * tam + p]++; histPos[q * tam + p]++; soma[i] += p; vezes[i]++; } }
+    else if (R.ord) { for (let pos = 0; pos < n; pos++) { const i = R.ord[pos], p = R.ptsLiga[i]; posF[i * n + pos]++; hist[i * tam + p]++; histPos[pos * tam + p]++; soma[i] += p; vezes[i]++; } }
     for (const k in R.ev) { const c = (ev[k] ||= new Int32Array(n)); for (const i of R.ev[k]) c[i]++; }
     for (const x of R.cruz) { const m = (adv[x.fase] ||= new Int32Array(n * n)); m[x.melhor * n + x.pior]++; m[x.pior * n + x.melhor]++; }
   }
-  const pc = v => v / nS * 100;
+  const pc = v => v / nS * 100, total = (h, b) => { let t = 0; for (let p = 0; p < tam; p++) t += h[b + p]; return t; };
   const linhas = times.map((t, i) => {
-    const pf = Array.from({ length: n }, (_, p) => pc(posF[i * n + p]));
+    const pf = Array.from({ length: nPos }, (_, p) => pc(posF[i * nPos + p])), v = vezes[i];
     return {
-      time: t, pts: soma[i] / nS, p10: pctl(hist, i * tam, tam, nS, 0.1), p50: pctl(hist, i * tam, tam, nS, 0.5), p90: pctl(hist, i * tam, tam, nS, 0.9), posF: pf,
+      time: t, pts: v ? soma[i] / v : 0, p10: v ? pctl(hist, i * tam, tam, v, 0.1) : 0, p50: v ? pctl(hist, i * tam, tam, v, 0.5) : 0, p90: v ? pctl(hist, i * tam, tam, v, 0.9) : 0, posF: pf,
       zonas: Object.fromEntries(comp.zonas.map(z => [z.id, pf.slice(z.de - 1, z.ate).reduce((a, b) => a + b, 0)])),
       ev: Object.fromEntries(Object.entries(ev).map(([k, c]) => [k, pc(c[i])])),
       adv: Object.fromEntries(Object.entries(adv).map(([fase, m]) => [fase, times.map((o, j) => [o, pc(m[i * n + j])]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1])]))
     };
-  }).sort((a, b) => b.pts - a.pts);
-  const cortes = comp.zonas.map(z => { const pos = z.tom === 'ruim' ? z.de : z.ate, b = (pos - 1) * tam; return { zona: z.id, pos, p10: pctl(histPos, b, tam, nS, 0.1), p50: pctl(histPos, b, tam, nS, 0.5), p90: pctl(histPos, b, tam, nS, 0.9) }; });
+  });
+  // ordem da lista: pontos esperados na fase de liga; nas copas, quem vai mais longe
+  if (comp.tipo === 'copa') { const escada = EVENTOS[comp.formato].map(e => e[0]).filter(k => k !== 'sula').reverse(); linhas.sort((a, b) => { for (const k of escada) { const d = (b.ev[k] || 0) - (a.ev[k] || 0); if (d) return d; } return 0; }); }
+  else linhas.sort((a, b) => b.pts - a.pts);
+  const cortes = comp.zonas.map(z => { const pos = z.tom === 'ruim' ? z.de : z.ate, b = (pos - 1) * tam, tt = total(histPos, b); return { zona: z.id, pos, p10: pctl(histPos, b, tam, tt, 0.1), p50: pctl(histPos, b, tam, tt, 0.5), p90: pctl(histPos, b, tam, tt, 0.9) }; });
   return { id: comp.id, nS, seed, mandoSorteado: !prep.jogos, tabelaOficial: !!comp.tabela, jogosRealizados: prep.fixos ? prep.fixos.filter(Boolean).length : 0, linhas, cortes };
 }
 
 // Uma temporada só, com a semente dada, em nomes (para a tela).
 export function umaTemporada(comp, estado, seed, { reais = [], cfg = CFG_MODELO } = {}) {
-  const prep = preparar(comp, estado, cfg, reais), R = temporada(prep, mulberry32(seed), mulberry32((seed ^ 0x5bd1e995) >>> 0), true), t = prep.times;
+  const prep = preparar(comp, estado, cfg, reais), R = temporada(prep, mulberry32(seed), mulberry32((seed ^ 0x5bd1e995) >>> 0), true), t = prep.times, d = R.detalhe;
   const jogo = j => ({ casa: t[j.c], fora: t[j.f], rodada: j.r, gc: j.gc, gf: j.gf, real: j.real });
   const conf = c => ({ fase: c.fase, melhor: t[c.melhor], pior: t[c.pior], jogos: c.jogos.map(jogo), penaltis: c.penaltis, vencedor: t[c.vencedor] });
-  const fases = R.detalhe.fases.map(f => (f.fase === 'quadrangulares'
+  const linha = l => ({ time: t[l.i], P: l.P, J: l.J, V: l.V, SG: l.SG, GP: l.GP });
+  const fases = d.fases.map(f => (f.fase === 'quadrangulares'
     ? { fase: f.fase, grupos: f.grupos.map(g => ({ linhas: g.ordem.map((i, k) => ({ time: t[i], P: g.pts[k], SG: g.sg[k] })), jogos: g.jogos.map(jogo) })) }
     : conf(f)));
   return {
-    classificacao: R.detalhe.classificacao.map(l => ({ time: t[l.i], P: l.P, J: l.J, V: l.V, SG: l.SG, GP: l.GP })),
-    jogos: R.detalhe.liga.map(jogo), fases,
+    classificacao: (d.classificacao || []).map(linha),
+    grupos: d.grupos ? d.grupos.map(g => ({ nome: g.nome, linhas: g.linhas.map(linha) })) : null,
+    jogos: d.liga.map(jogo), fases,
     eventos: Object.fromEntries(Object.entries(R.ev).map(([k, v]) => [k, v.map(i => t[i])])),
     mandoSorteado: !prep.jogos
   };
@@ -234,4 +268,10 @@ export function jogosComChances(comp, estado, { reais = [], cfg = CFG_MODELO } =
 export function chanceDoJogo(comp, estado, casa, fora, cfg = CFG_MODELO) {
   const prep = preparar(comp, estado, cfg);
   return probsDoJogo(prep.at0, prep.df0, prep.idx[casa], prep.idx[fora], prep.gols);
+}
+
+// Chances de um clube contra cada adversário, em casa e fora, com uma preparação só.
+export function chancesDoClube(comp, estado, clube, adversarios, cfg = CFG_MODELO) {
+  const prep = preparar(comp, estado, cfg), i = prep.idx[clube];
+  return adversarios.map(t => { const j = prep.idx[t], c = probsDoJogo(prep.at0, prep.df0, i, j, prep.gols), f = probsDoJogo(prep.at0, prep.df0, j, i, prep.gols); return { t, casa: [c.pH * 100, c.pD * 100, c.pA * 100], fora: [f.pA * 100, f.pD * 100, f.pH * 100] }; });
 }

@@ -3,23 +3,23 @@
 import { useMemo, useState } from 'react';
 import { ENTRADAS, PUBLICADA, EVOLUCAO, COMPETICOES } from './dados.js';
 import { colunasDe, valorDe, comNumeros } from '../engine/projecao.mjs';
-import { umaTemporada, chanceDoJogo } from '../engine/competicoes.mjs';
-import { pct, num1, comSinal, dataBR, diaBR, hojeISO, curto, seloDoClube, Chance, Delta, Troca, EscolherClube, Barras } from './pecas.jsx';
+import { umaTemporada, chancesDoClube } from '../engine/competicoes.mjs';
+import { pct, num1, comSinal, dataBR, diaBR, hojeISO, curto, seloDoClube, paisDoClube, Chance, Delta, Troca, EscolherClube, Barras } from './pecas.jsx';
 
 const ord = n => `${n}º`;
 const noComp = (comp, t) => (t && comp.times.includes(t) ? t : null);
 
 // ------------------------------------------------------------------ Projeção
 
-function Matriz({ comp, proj, favorito }) {
-  const n = comp.times.length, tomDaPos = p => comp.zonas.find(z => z.id !== 'titulo' && p >= z.de && p <= z.ate)?.tom || 'neutro';
+function Matriz({ comp, linhas, favorito }) {
+  const n = linhas[0].posF.length, tomDaPos = p => comp.zonas.find(z => z.id !== 'titulo' && p >= z.de && p <= z.ate)?.tom || 'neutro';
   const fimDeZona = new Set(comp.zonas.filter(z => z.tom !== 'ruim').map(z => z.ate)), inicioDeQueda = new Set(comp.zonas.filter(z => z.tom === 'ruim').map(z => z.de - 1));
   return (
     <div className="rolagem">
       <table className="matriz">
         <thead><tr><th className="clube">Clube</th>{Array.from({ length: n }, (_, i) => <th key={i}>{i + 1}</th>)}</tr></thead>
         <tbody>
-          {proj.linhas.map(l => {
+          {linhas.map(l => {
             const max = Math.max(...l.posF);
             return (
               <tr key={l.time} className={l.time === favorito ? 'favorito' : ''}>
@@ -37,64 +37,91 @@ function Matriz({ comp, proj, favorito }) {
 }
 
 function Projecao({ comp, proj, favorito }) {
-  const cols = colunasDe(comp), [ver, setVer] = useState('chances');
+  const cols = colunasDe(comp), [ver, setVer] = useState('chances'), [grupo, setGrupo] = useState('todos'), [quem, setQuem] = useState('todos'), [tudo, setTudo] = useState(false);
   const pontos = EVOLUCAO[comp.id] || [], anterior = pontos.length > 1 ? pontos.at(-2) : null;
+  const copa = comp.tipo === 'copa', continental = !!comp.altitude, comSelo = comp.tipo !== 'liga', nPos = proj.linhas[0].posF.length;
+  // Série D: todos os clubes pela chance de acesso, ou um grupo pela tabela dele. Copas
+  // continentais: todos ou só os brasileiros.
+  const linhas = useMemo(() => {
+    let L = proj.linhas;
+    if (comp.grupos && grupo !== 'todos') { const g = new Set(comp.grupos.find(x => x.id === grupo).times); L = L.filter(l => g.has(l.time)); }
+    else if (comp.grupos) { const alvo = cols.find(c => c.id === 'acesso'); L = [...L].sort((a, b) => valorDe(b, alvo) - valorDe(a, alvo)); }
+    if (continental && quem === 'br') L = L.filter(l => !paisDoClube(l.time));
+    return L;
+  }, [proj, comp, grupo, quem]);
+  const LIMITE = 40, cortar = !tudo && linhas.length > LIMITE + 8, visiveis = cortar ? linhas.slice(0, LIMITE) : linhas;
   // A cor compara os clubes dentro da coluna, com um piso para a escala: numa coluna em que
   // todos têm chance parecida (Sul-Americana, playoff) ninguém fica com a cor cheia.
   const maximos = cols.map(c => Math.max(c.tom === 'neutro' ? 60 : 25, ...proj.linhas.map(l => valorDe(l, c))));
-  const estadual = comp.tipo === 'estadual';
+  const ordem = copa ? 'Ordem por quem vai mais longe.' : comp.grupos ? (grupo === 'todos' ? 'Ordem pela chance de acesso; escolha um grupo para ver a tabela dele.' : 'Ordem pelos pontos esperados no grupo.') : 'Ordem pelos pontos esperados na fase de liga.';
   return (
     <>
       <div className="ferramentas">
         {anterior && <Troca rotulo="O que mostrar" valor={ver} onChange={setVer} opcoes={[['chances', 'Chances'], ['variacao', `Variação desde ${dataBR(anterior.quando).slice(0, 5)}`]]} />}
+        {comp.grupos && (
+          <select aria-label="Grupo" value={grupo} onChange={e => setGrupo(e.target.value)}>
+            <option value="todos">Todos os grupos</option>
+            {comp.grupos.map(g => <option key={g.id} value={g.id}>Grupo {g.id}: {g.regiao}</option>)}
+          </select>
+        )}
+        {continental && <Troca rotulo="Quais clubes" valor={quem} onChange={setQuem} opcoes={[['todos', 'Todos'], ['br', 'Brasileiros']]} />}
       </div>
       {ver === 'variacao' && anterior && <p className="estado">Pontos percentuais a mais ou a menos do que em {dataBR(anterior.quando)}. {anterior.partida.includes('paulistao-2027') ? 'A previsão anterior é a do paulistao-2027, com a semente antiga: a diferença é sobretudo a troca do modelo.' : ''}</p>}
       <div className="rolagem">
         <table className="projecao">
           <thead>
-            <tr><th className="pos" /><th className="clube">Clube</th><th className="col-pts" title="Pontos esperados na fase de liga">Pts</th>{cols.map(c => <th key={c.id} className="col-chance" title={c.rotulo}>{curto(c)}</th>)}</tr>
+            <tr><th className="pos" /><th className="clube">Clube</th>{!copa && <th className="col-pts" title={comp.grupos ? 'Pontos esperados na fase de grupos' : 'Pontos esperados na fase de liga'}>Pts</th>}{cols.map(c => <th key={c.id} className="col-chance" title={c.rotulo}>{curto(c)}</th>)}</tr>
           </thead>
           <tbody>
-            {proj.linhas.map((l, i) => {
+            {visiveis.map((l, i) => {
               const a = anterior?.times[l.time];
               return (
                 <tr key={l.time} className={l.time === favorito ? 'favorito' : ''}>
                   <td className="pos">{i + 1}</td>
-                  <th scope="row" className="clube">{l.time}{estadual && <span className="selo">{seloDoClube(l.time)}</span>}</th>
+                  <th scope="row" className="clube">{l.time}{comSelo && <span className="selo">{seloDoClube(l.time)}</span>}</th>
                   {ver === 'chances' || !a
-                    ? <><td className="pts" title={`${l.p10} a ${l.p90} pontos em 8 de cada 10 temporadas`}>{num1(l.pts)}</td>{cols.map((c, k) => <Chance key={c.id} v={valorDe(l, c)} max={maximos[k]} tom={c.tom} />)}</>
-                    : <><td className="pts">{comSinal(l.pts - a[0])}</td>{cols.map((c, k) => <Delta key={c.id} v={a[k + 1] === null ? null : valorDe(l, c) - a[k + 1]} bomSubir={c.tom !== 'ruim'} />)}</>}
+                    ? <>{!copa && <td className="pts" title={`${l.p10} a ${l.p90} pontos em 8 de cada 10 temporadas`}>{num1(l.pts)}</td>}{cols.map((c, k) => <Chance key={c.id} v={valorDe(l, c)} max={maximos[k]} tom={c.tom} />)}</>
+                    : <>{!copa && <td className="pts">{comSinal(l.pts - a[0])}</td>}{cols.map((c, k) => <Delta key={c.id} v={a[k + 1] === null ? null : valorDe(l, c) - a[k + 1]} bomSubir={c.tom !== 'ruim'} />)}</>}
                 </tr>
               );
             })}
           </tbody>
         </table>
       </div>
-      <p className="estado">Chances em %. A cor compara os clubes dentro de cada coluna. Ordem pelos pontos esperados na fase de liga.</p>
+      {cortar && <p><button type="button" className="botao" onClick={() => setTudo(true)}>Mostrar os outros {linhas.length - LIMITE} clubes</button></p>}
+      <p className="estado">Chances em %. A cor compara os clubes dentro de cada coluna. {ordem}</p>
 
-      <details>
-        <summary>Em que posição cada um termina</summary>
-        <div className="dentro"><Matriz comp={comp} proj={proj} favorito={favorito} /></div>
-      </details>
-      <details>
-        <summary>Quantos pontos bastam</summary>
-        <div className="dentro">
-          <ul className="premissas">
-            {proj.cortes.filter(c => c.zona !== 'titulo' || comp.formato === 'pontosCorridos').map(c => { const z = comp.zonas.find(x => x.id === c.zona); return (
-              <li key={c.zona}>{z.tom === 'ruim' ? `Queda: o ${ord(c.pos)}, primeiro a cair, faz` : `${z.rotulo}: o ${ord(c.pos)} faz`} <strong>{c.p50} pontos</strong> na temporada do meio, e entre {c.p10} e {c.p90} em 8 de cada 10.</li>
-            ); })}
-          </ul>
-          {comp.tipo === 'liga' && !proj.jogosRealizados && <p className="pequeno apagado">Antes da 1ª rodada o modelo espalha os pontos mais do que os campeonatos reais: conferida com 2022 a 2026, o primeiro rebaixado sai de 2 a 6 pontos abaixo do que aconteceu, e o campeão, de 4 a 9 acima. As chances de cada zona não têm esse desvio.</p>}
-        </div>
-      </details>
+      {nPos > 0 && (
+        <details>
+          <summary>{nPos < comp.times.length ? 'Em que posição do grupo cada um termina' : 'Em que posição cada um termina'}</summary>
+          <div className="dentro">
+            <Matriz comp={comp} linhas={copa ? visiveis.filter(l => l.posF.some(v => v > 0)) : visiveis} favorito={favorito} />
+            {copa && <p className="pequeno apagado">Os grupos são sorteados a cada temporada. A linha de quem vem das fases preliminares soma menos de 100%: o resto são as temporadas em que o clube não chega aos grupos.</p>}
+          </div>
+        </details>
+      )}
+      {proj.cortes.length > 0 && (
+        <details>
+          <summary>Quantos pontos bastam</summary>
+          <div className="dentro">
+            <ul className="premissas">
+              {proj.cortes.filter(c => c.zona !== 'titulo' || comp.formato === 'pontosCorridos').map(c => { const z = comp.zonas.find(x => x.id === c.zona); return (
+                <li key={c.zona}>{z.tom === 'ruim' ? `Queda: o ${ord(c.pos)}, primeiro a cair, faz` : `${z.rotulo}: o ${ord(c.pos)} faz`} <strong>{c.p50} pontos</strong> na temporada do meio, e entre {c.p10} e {c.p90} em 8 de cada 10.</li>
+              ); })}
+            </ul>
+            {comp.tipo === 'liga' && !comp.grupos && !proj.jogosRealizados && <p className="pequeno apagado">Antes da 1ª rodada o modelo espalha os pontos mais do que os campeonatos reais: conferida com 2022 a 2026, o primeiro rebaixado sai de 2 a 6 pontos abaixo do que aconteceu, e o campeão, de 4 a 9 acima. As chances de cada zona não têm esse desvio.</p>}
+          </div>
+        </details>
+      )}
       <details>
         <summary>Premissas e como foi calculado</summary>
         <div className="dentro">
           <ul className="premissas">
             {comp.premissas.map(p => <li key={p}>{p}</li>)}
             <li>Força de cada clube: uma só para todas as competições. Parte de uma regra sobre a série e a campanha de 2026 e muda a cada jogo de 2027, de qualquer competição.</li>
-            <li>{num1(comp.gols.total).replace(',0', '')} gols por jogo entre iguais, {Math.round(comp.gols.pesoCasa * 1000) / 10}% deles do mandante{comp.gols.descontoSerieA ? '; o clube de Série A rende menos dentro do estadual, e isso vale só aqui' : ''}.</li>
-            <li>{proj.nS.toLocaleString('pt-BR')} temporadas sorteadas{proj.mandoSorteado ? ', com o mando sorteado em cada uma' : ''}.</li>
+            <li>{num1(comp.gols.total).replace(',0', '')} gols por jogo entre iguais, {Math.round(comp.gols.pesoCasa * 1000) / 10}% deles do mandante{comp.gols.descontoSerieA ? '; o clube de Série A rende menos dentro do estadual, e isso vale só aqui' : ''}{continental ? `; a cada quilômetro que o visitante sobe acima de ${comp.altitude.piso.toLocaleString('pt-BR')} m, os gols do mandante crescem ${Math.round((Math.exp(comp.altitude.porKm) - 1) * 100)}% e os dele caem na mesma proporção` : ''}.</li>
+            {copa && <li>A incerteza sobre a força de cada clube cresce a cada data de jogo da copa, do mesmo tamanho que cresce a cada rodada das ligas: a final é sorteada com mais dúvida sobre cada clube do que a primeira fase.</li>}
+            <li>{proj.nS.toLocaleString('pt-BR')} temporadas sorteadas{proj.mandoSorteado ? ', com o mando sorteado em cada uma' : ''}{copa ? ', com os confrontos sorteados de novo em cada uma' : ''}.</li>
           </ul>
         </div>
       </details>
@@ -132,18 +159,19 @@ function Jogo({ j, comp, eSe, rotuloComp }) {
   );
 }
 
-// Sem tabela oficial: quem enfrenta quem já se sabe; mostra as chances de um clube contra cada adversário.
-function SemTabela({ comp, estado, favorito }) {
-  const [clube, setClube] = useState(noComp(comp, favorito) || comp.times[0]);
-  const linhas = useMemo(() => comp.times.filter(t => t !== clube).map(t => {
-    const c = chanceDoJogo(comp, estado, clube, t), f = chanceDoJogo(comp, estado, t, clube);
-    return { t, casa: [c.pH * 100, c.pD * 100, c.pA * 100], fora: [f.pA * 100, f.pD * 100, f.pH * 100] };
-  }).sort((a, b) => a.casa[0] - b.casa[0]), [comp, estado, clube]);
+// Sem tabela oficial: mostra as chances de um clube contra cada adversário (os do grupo, na
+// Série D; qualquer participante, nas copas, onde os confrontos saem de sorteio).
+function SemTabela({ comp, proj, estado, favorito }) {
+  const [clube, setClube] = useState(noComp(comp, favorito) || proj.linhas[0].time), copa = comp.tipo === 'copa';
+  const adversarios = useMemo(() => (comp.grupos ? comp.grupos.find(g => g.times.includes(clube)).times : comp.times).filter(t => t !== clube), [comp, clube]);
+  const linhas = useMemo(() => chancesDoClube(comp, estado, clube, adversarios).sort((a, b) => a.casa[0] - b.casa[0]), [comp, estado, clube, adversarios]);
   return (
     <>
       <div className="vazio">
-        <h2>A tabela ainda não saiu</h2>
-        <p>{comp.turnos === 2 ? 'Os jogos já são conhecidos, porque todo par se enfrenta uma vez em cada casa; falta a ordem das rodadas.' : 'Cada par se enfrenta uma vez; falta saber quem manda cada jogo e a ordem das rodadas.'} Enquanto isso, veja a chance de um clube contra cada adversário.</p>
+        <h2>{copa ? 'Os confrontos ainda não foram sorteados' : 'A tabela ainda não saiu'}</h2>
+        <p>{copa ? `Cada temporada simulada sorteia a chave de novo. Enquanto o sorteio oficial não sai, veja a chance de um clube contra cada adversário possível.${comp.altitude ? ' A altitude do estádio do mandante entra na conta.' : ''}`
+          : comp.grupos ? 'Dentro do grupo todo par se enfrenta uma vez em cada casa; falta a ordem das rodadas, e os grupos são projetados. Veja a chance de um clube contra os adversários do grupo.'
+          : `${comp.turnos === 2 ? 'Os jogos já são conhecidos, porque todo par se enfrenta uma vez em cada casa; falta a ordem das rodadas.' : 'Cada par se enfrenta uma vez; falta saber quem manda cada jogo e a ordem das rodadas.'} Enquanto isso, veja a chance de um clube contra cada adversário.`}</p>
       </div>
       <div className="ferramentas"><EscolherClube valor={clube} onChange={setClube} clubes={[...comp.times].sort((a, b) => a.localeCompare(b, 'pt-BR'))} /></div>
       <div className="rolagem">
@@ -171,7 +199,7 @@ function Jogos({ comp, proj, estado, eSe, favorito }) {
   const rodadas = useMemo(() => [...new Set(proj.jogos.map(j => j.rodada))].sort((a, b) => a - b), [proj]);
   const atual = useMemo(() => { const h = hojeISO(), r = proj.jogos.find(j => !j.placar && (!j.data || j.data >= h)); return r ? r.rodada : rodadas.at(-1); }, [proj, rodadas]);
   const [modo, setModo] = useState('rodada'), [rodada, setRodada] = useState(atual);
-  if (!comp.tabela) return <SemTabela comp={comp} estado={estado} favorito={favorito} />;
+  if (!comp.tabela) return <SemTabela comp={comp} proj={proj} estado={estado} favorito={favorito} />;
   const i = rodadas.indexOf(rodada);
   const agenda = modo === 'data' ? agendaGeral() : null;
   return (
@@ -202,17 +230,28 @@ function Jogos({ comp, proj, estado, eSe, favorito }) {
 
 // ------------------------------------------------------------------ Mata-mata
 
+const CONTINENTAL = [['ev', 'grupos', 'Grupos'], ['ev', 'oitavas', 'Oitavas'], ['ev', 'quartas', 'Quartas'], ['ev', 'semi', 'Semifinal'], ['ev', 'final', 'Final'], ['ev', 'titulo', 'Título']];
 const FASES = {
   mataMata8: comp => [['zonas', 'classificado', 'Quartas'], ['ev', 'semi', 'Semifinal'], ['ev', 'final', comp.fases.premio === 'acesso' ? 'Final e acesso' : 'Final'], ['ev', 'titulo', 'Título']],
   acessoComPlayoff: () => [['zonas', 'direto', 'Sobe direto'], ['zonas', 'playoff', 'Vai ao playoff'], ['ev', 'acesso', 'Sobe']],
-  quadrangulares: () => [['zonas', 'classificado', 'Quadrangulares'], ['ev', 'acesso', 'Sobe'], ['ev', 'final', 'Final'], ['ev', 'titulo', 'Título']]
+  quadrangulares: () => [['zonas', 'classificado', 'Quadrangulares'], ['ev', 'acesso', 'Sobe'], ['ev', 'final', 'Final'], ['ev', 'titulo', 'Título']],
+  serieD: () => [['zonas', 'avanca', '2ª fase'], ['ev', 'fase3', '3ª fase'], ['ev', 'oitavas', 'Oitavas'], ['ev', 'quartas', 'Quartas'], ['ev', 'acesso', 'Sobe'], ['ev', 'semi', 'Semifinal'], ['ev', 'final', 'Final'], ['ev', 'titulo', 'Título']],
+  copaDoBrasil: () => [['ev', 'fase3', '3ª fase'], ['ev', 'fase4', '4ª fase'], ['ev', 'fase5', '5ª fase'], ['ev', 'oitavas', 'Oitavas'], ['ev', 'quartas', 'Quartas'], ['ev', 'semi', 'Semifinal'], ['ev', 'final', 'Final'], ['ev', 'titulo', 'Título']],
+  libertadores: () => CONTINENTAL,
+  sulAmericana: () => CONTINENTAL
 };
 const COMO = {
   mataMata8: comp => `Os oito primeiros vão às quartas: 1º × 8º, 2º × 7º, 3º × 6º e 4º × 5º. As semifinais são remontadas pela campanha somada, então não há chave fixa. ${comp.fases.quartas === 'unico' ? 'Quartas e semifinais em jogo único, na casa da melhor campanha.' : 'Tudo em ida e volta, com a volta na casa da melhor campanha.'} Empate vai direto aos pênaltis.`,
   acessoComPlayoff: () => 'Os dois primeiros sobem direto. O 3º enfrenta o 6º e o 4º enfrenta o 5º, em ida e volta, com a volta na casa do melhor colocado; os dois vencedores também sobem.',
-  quadrangulares: () => 'Os oito primeiros formam dois quadrangulares (1º, 4º, 5º e 8º; 2º, 3º, 6º e 7º), em turno e returno. Sobem os dois primeiros de cada grupo e os líderes fazem a final.'
+  quadrangulares: () => 'Os oito primeiros formam dois quadrangulares (1º, 4º, 5º e 8º; 2º, 3º, 6º e 7º), em turno e returno. Sobem os dois primeiros de cada grupo e os líderes fazem a final.',
+  serieD: () => 'Passam os quatro primeiros de cada grupo. Na 2ª fase os grupos vizinhos se cruzam: o 1º de um enfrenta o 4º do outro, e o 2º enfrenta o 3º. A 3ª fase e as oitavas seguem chave fixa; nas quartas os oito são reordenados pela campanha (1º × 8º, 4º × 5º, 2º × 7º e 3º × 6º). Sobem os quatro semifinalistas e os dois vencedores do playoff entre os eliminados das quartas. Tudo em ida e volta: decide em casa a melhor campanha e empate vai aos pênaltis.',
+  copaDoBrasil: () => 'São 36 clubes na 1ª fase; os 18 vencedores encontram outros 66 na 2ª, os seis campeões entram na 3ª e os 20 da Série A, na 5ª. Jogo único até a 4ª fase, ida e volta da 5ª à semifinal e final em jogo único. Cada temporada sorteada sorteia os confrontos de novo: os adversários abaixo são os prováveis, não os certos.',
+  libertadores: () => 'Três fases preliminares em ida e volta levam quatro clubes aos grupos, onde 28 já estão. Passam os dois primeiros de cada grupo; nas oitavas o líder de um grupo enfrenta o vice de outro, por sorteio, e decide em casa. Final em jogo único. Os terceiros de grupo e os eliminados da Fase 3 descem para a Sul-Americana.',
+  sulAmericana: () => 'Oito países fazem a Fase 1 em confrontos nacionais de jogo único; Brasil e Argentina entram nos grupos. Só o líder de cada grupo vai direto às oitavas: o vice enfrenta, no playoff, um terceiro de grupo da Libertadores. Final em jogo único.'
 };
-const NOME_FASE = { quartas: 'Quartas', semis: 'Semifinal', final: 'Final', playoff: 'Playoff de acesso', quadrangular: 'Quadrangular' };
+const NOME_FASE = { quartas: 'Quartas', semis: 'Semifinal', semi: 'Semifinal', final: 'Final', playoff: 'Playoff de acesso', acesso: 'Playoff de acesso', quadrangular: 'Quadrangular', fase2: '2ª fase', fase3: '3ª fase', oitavas: 'Oitavas', grupos: 'Fase de grupos' };
+// O nome da fase: o que a competição dá (copas) ou o geral.
+const nomeDaFase = (comp, fase) => (Array.isArray(comp.fases) && comp.fases.find(f => f.id === fase)?.nome) || NOME_FASE[fase] || fase;
 
 function MataMata({ comp, proj, favorito }) {
   const fases = FASES[comp.formato](comp), [clube, setClube] = useState(noComp(comp, favorito) || proj.linhas[0].time);
@@ -226,7 +265,8 @@ function MataMata({ comp, proj, favorito }) {
           <div className="fase" key={id}>
             <h3>{nome}</h3>
             <div className="vaga">
-              {[...proj.linhas].sort((a, b) => b[de][id] - a[de][id]).slice(0, 8).map(x => <div className="cand" key={x.time} style={x.time === favorito ? { fontWeight: 750 } : undefined}><span>{x.time}</span><span>{pct(x[de][id])}%</span></div>)}
+              {/* quem já entra direto na fase (100%) fica fora da lista: ela mostra quem disputa a vaga */}
+              {[...proj.linhas].filter(x => (x[de][id] || 0) < 99.95).sort((a, b) => (b[de][id] || 0) - (a[de][id] || 0)).slice(0, 8).map(x => <div className="cand" key={x.time} style={x.time === favorito ? { fontWeight: 750 } : undefined}><span>{x.time}</span><span>{pct(x[de][id] || 0)}%</span></div>)}
             </div>
           </div>
         ))}
@@ -236,23 +276,23 @@ function MataMata({ comp, proj, favorito }) {
       <div className="cartoes">
         {Object.entries(l.adv).map(([fase, lista]) => (
           <div className="cartao" key={fase}>
-            <h3>{NOME_FASE[fase] || fase}</h3>
+            <h3>{nomeDaFase(comp, fase)}</h3>
             {lista.length ? <Barras linhas={lista.slice(0, 6).map(([t, v]) => [t, v, 'neutro'])} max={Math.max(lista[0][1], 1)} /> : <p className="apagado pequeno">Não chegou a esta fase em nenhuma temporada sorteada.</p>}
           </div>
         ))}
       </div>
-      <p className="estado">Em quantas das temporadas sorteadas o {clube} enfrenta cada adversário naquela fase.</p>
+      <p className="estado">Em quantas das temporadas sorteadas o {clube} enfrenta cada adversário naquela fase{comp.tipo === 'copa' ? '. Com a chave sorteada de novo a cada temporada, a lista é longa e cada chance é pequena' : ''}.</p>
     </>
   );
 }
 
 // ------------------------------------------------------------------ Uma temporada
 
-function Confronto({ c }) {
+function Confronto({ c, nome }) {
   const gm = c.jogos.reduce((s, j) => s + (j.casa === c.melhor ? j.gc : j.gf), 0), gp = c.jogos.reduce((s, j) => s + (j.casa === c.pior ? j.gc : j.gf), 0);
   return (
     <div className="confronto">
-      <div className="obs">{NOME_FASE[c.fase] || c.fase}</div>
+      {nome && <div className="obs">{nome}</div>}
       <div className="linha"><span className={c.vencedor === c.melhor ? 'vence' : ''}>{c.melhor}</span><span className="num">{gm}</span></div>
       <div className="linha"><span className={c.vencedor === c.pior ? 'vence' : ''}>{c.pior}</span><span className="num">{gp}</span></div>
       <div className="obs">{c.jogos.map(j => `${j.casa} ${j.gc} × ${j.gf} ${j.fora}`).join('; ')}{c.penaltis ? `. ${c.vencedor} nos pênaltis` : ''}</div>
@@ -265,13 +305,22 @@ function Temporada({ comp, estado, eSe, favorito, inicial }) {
   const T = useMemo(() => umaTemporada(comp, estado, seed, { reais: eSe.todosOsPlacares.filter(g => g.comp === comp.id) }), [comp, estado, seed, eSe.todosOsPlacares]);
   const rodadas = [...new Set(T.jogos.map(j => j.rodada))];
   const fimBom = new Set(comp.zonas.filter(z => z.tom !== 'ruim').map(z => z.ate)), antesDaQueda = new Set(comp.zonas.filter(z => z.tom === 'ruim').map(z => z.de - 1));
+  // Mata-mata longo (Série D, copas): uma caixa por fase, da final para trás.
+  const longo = T.fases.length > 8, blocos = [];
+  if (longo) for (const f of T.fases) { const u = blocos.at(-1); if (u && u.fase === f.fase) u.itens.push(f); else blocos.push({ fase: f.fase, itens: [f] }); }
+  const passam = comp.grupos ? comp.zonas[0].ate : 2;
   return (
     <>
-      <p>Uma temporada sorteada, do primeiro jogo ao último. É um dos futuros possíveis, não o mais provável: as chances saem de {PUBLICADA.nS.toLocaleString('pt-BR')} destas.</p>
+      <p>Uma temporada sorteada, do primeiro jogo ao último. É um dos futuros possíveis, não o mais provável: as chances saem de {PUBLICADA.nS.toLocaleString('pt-BR')} destas.{comp.tipo === 'copa' ? ' Os confrontos desta temporada também foram sorteados.' : ''}</p>
       <div className="ferramentas"><button type="button" className="botao cheio" onClick={() => setSeed(Math.floor(Math.random() * 1e9))}>Sortear outra temporada</button></div>
       {T.eventos.titulo && <p><strong>Campeão: {T.eventos.titulo[0]}.</strong>{T.eventos.acesso ? ` Sobem: ${T.eventos.acesso.join(', ')}.` : ''}</p>}
-      {T.fases.length > 0 && <h2>Fase final</h2>}
-      {T.fases.map((f, i) => (f.fase === 'quadrangulares' ? (
+      {T.fases.length > 0 && <h2>{longo ? 'Mata-mata' : 'Fase final'}</h2>}
+      {longo ? [...blocos].reverse().map(b => (
+        <details key={b.fase} open={b.itens.length <= 2}>
+          <summary>{nomeDaFase(comp, b.fase)}: {b.itens.length === 1 ? b.itens[0].vencedor : `${b.itens.length} confrontos`}</summary>
+          <div className="dentro">{b.itens.map((f, i) => <Confronto key={i} c={f} />)}</div>
+        </details>
+      )) : T.fases.map((f, i) => (f.fase === 'quadrangulares' ? (
         <div className="cartoes" key={i}>
           {f.grupos.map((g, k) => (
             <div className="cartao" key={k}><h3>Grupo {k === 0 ? 'B' : 'C'}</h3>
@@ -279,21 +328,39 @@ function Temporada({ comp, estado, eSe, favorito, inicial }) {
             </div>
           ))}
         </div>
-      ) : <Confronto key={i} c={f} />))}
-      <h2>Classificação da fase de liga</h2>
-      <div className="rolagem">
-        <table>
-          <thead><tr><th className="pos" /><th className="clube">Clube</th><th>P</th><th>J</th><th>V</th><th>SG</th><th>GP</th></tr></thead>
-          <tbody>{T.classificacao.map((x, i) => <tr key={x.time} className={`${x.time === favorito ? 'favorito' : ''}${fimBom.has(i + 1) || antesDaQueda.has(i + 1) ? ' corte' : ''}`}><td className="pos">{i + 1}</td><th scope="row" className="clube">{x.time}</th><td><strong>{x.P}</strong></td><td>{x.J}</td><td>{x.V}</td><td>{x.SG > 0 ? '+' : ''}{x.SG}</td><td>{x.GP}</td></tr>)}</tbody>
-        </table>
-      </div>
-      <details>
-        <summary>Os {T.jogos.length} jogos, rodada a rodada</summary>
-        <div className="dentro">
-          {rodadas.map(r => <p key={r} className="pequeno"><strong>Rodada {r}.</strong> {T.jogos.filter(j => j.rodada === r).map(j => `${j.casa} ${j.gc} × ${j.gf} ${j.fora}`).join('; ')}.</p>)}
-          {T.mandoSorteado && <p className="pequeno apagado">O mando de cada jogo foi sorteado: a tabela oficial ainda não saiu.</p>}
-        </div>
-      </details>
+      ) : <Confronto key={i} c={f} nome={nomeDaFase(comp, f.fase)} />))}
+      {T.grupos && (
+        <>
+          <h2>{comp.grupos ? 'Grupos' : 'Fase de grupos, como saiu no sorteio'}</h2>
+          <div className="cartoes">
+            {T.grupos.map(g => (
+              <div className="cartao" key={g.nome}><h3>{g.nome}</h3>
+                <table><tbody>{g.linhas.map((x, p) => <tr key={x.time} className={`${x.time === favorito ? 'favorito' : ''}${p === passam - 1 ? ' corte' : ''}`}><td className="pos">{p + 1}</td><th scope="row" className="clube">{x.time}</th><td><strong>{x.P}</strong></td><td className="apagado">{x.SG > 0 ? '+' : ''}{x.SG}</td></tr>)}</tbody></table>
+              </div>
+            ))}
+          </div>
+        </>
+      )}
+      {T.classificacao.length > 0 && (
+        <>
+          <h2>Classificação da fase de liga</h2>
+          <div className="rolagem">
+            <table>
+              <thead><tr><th className="pos" /><th className="clube">Clube</th><th>P</th><th>J</th><th>V</th><th>SG</th><th>GP</th></tr></thead>
+              <tbody>{T.classificacao.map((x, i) => <tr key={x.time} className={`${x.time === favorito ? 'favorito' : ''}${fimBom.has(i + 1) || antesDaQueda.has(i + 1) ? ' corte' : ''}`}><td className="pos">{i + 1}</td><th scope="row" className="clube">{x.time}</th><td><strong>{x.P}</strong></td><td>{x.J}</td><td>{x.V}</td><td>{x.SG > 0 ? '+' : ''}{x.SG}</td><td>{x.GP}</td></tr>)}</tbody>
+            </table>
+          </div>
+        </>
+      )}
+      {T.jogos.length > 0 && (
+        <details>
+          <summary>Os {T.jogos.length} jogos {T.grupos ? 'dos grupos' : 'da fase de liga'}, rodada a rodada</summary>
+          <div className="dentro">
+            {rodadas.map(r => <p key={r} className="pequeno"><strong>Rodada {r}.</strong> {T.jogos.filter(j => j.rodada === r).map(j => `${j.casa} ${j.gc} × ${j.gf} ${j.fora}`).join('; ')}.</p>)}
+            {T.mandoSorteado && <p className="pequeno apagado">O mando de cada jogo foi sorteado: a tabela oficial ainda não saiu.</p>}
+          </div>
+        </details>
+      )}
     </>
   );
 }
@@ -329,7 +396,7 @@ function Evolucao({ comp, proj, favorito }) {
       <div className="ferramentas">
         <EscolherClube valor={clube} onChange={setClube} clubes={[...comp.times].sort((a, b) => a.localeCompare(b, 'pt-BR'))} />
         <select aria-label="O que acompanhar" value={metrica} onChange={e => setMetrica(e.target.value)}>
-          <option value="pts">Pontos esperados</option>
+          {comp.tipo !== 'copa' && <option value="pts">Pontos esperados</option>}
           {cols.map(c => <option key={c.id} value={c.id}>{c.rotulo}</option>)}
         </select>
       </div>

@@ -4,14 +4,14 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="description" content="Chances de cada clube na temporada 2027 do futebol brasileiro: Séries A a D, copas e Paulistão, por simulação." />
-    <meta name="theme-color" content="#0b0c0e" />
+    <meta name="theme-color" content="#0e4a33" />
     <!-- Tema e direção de cor entram antes de a página ser desenhada, para não piscar. -->
     <script>
       try {
         var t = localStorage.getItem('br27-tema'), d = localStorage.getItem('br27-direcao');
         if (t !== 'claro' && t !== 'escuro') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro';
         document.documentElement.dataset.tema = t;
-        if (d === 'gramado' || d === 'canarinho') document.documentElement.dataset.direcao = d;
+        document.documentElement.dataset.direcao = d === 'sumula' || d === 'canarinho' ? d : 'gramado';
       } catch (e) {}
     </script>
     <link rel="manifest" href="./manifest.webmanifest" />

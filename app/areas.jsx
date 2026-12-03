@@ -17,7 +17,11 @@ export function Clube({ favorito, setFavorito, abrir }) {
       <EscolherClube valor={null} onChange={setFavorito} clubes={CLUBES} vazio="Escolher clube…" />
     </>
   );
-  const c = ENTRADAS.clubes[favorito], f = PUBLICADA.forca[favorito], comps = comNumeros(COMPETICOES).filter(x => x.times.includes(favorito));
+  // Competições do clube. Na Sul-Americana a lista inclui quem pode descer da Libertadores:
+  // o cartão só aparece para quem entra direto ou desce em pelo menos 1% das temporadas.
+  const linhaDe = x => PUBLICADA.competicoes[x.id].linhas.find(y => y.time === favorito);
+  const entraDireto = x => Object.values(x.entradas).some(v => (Array.isArray(v) ? v : Object.values(v).flat()).includes(favorito));
+  const c = ENTRADAS.clubes[favorito], f = PUBLICADA.forca[favorito], comps = comNumeros(COMPETICOES).filter(x => x.times.includes(favorito) && (!x.depende || entraDireto(x) || (linhaDe(x).ev.grupos || 0) + (linhaDe(x).ev.playoff || 0) >= 1));
   const proximos = comps.flatMap(x => (PUBLICADA.competicoes[x.id].jogos || []).filter(j => !j.placar && (j.casa === favorito || j.fora === favorito)).map(j => ({ ...j, comp: x })))
     .sort((a, b) => (a.data || '9').localeCompare(b.data || '9') || a.rodada - b.rodada).slice(0, 5);
   const c28 = C2028.clubes[favorito], partidaAtk = Math.exp(f.rho), partidaDef = Math.exp(-f.rho), var_ = (agora, antes) => Math.round((agora / antes - 1) * 100);
@@ -40,20 +44,21 @@ export function Clube({ favorito, setFavorito, abrir }) {
             <tr><th scope="row" className="clube">força de partida</th><td><strong>{f.rho > 0 ? '+' : f.rho < 0 ? '−' : ''}{num2(Math.abs(f.rho))}</strong></td></tr>
           </tbody></table>
         </div>
-        {comps.map(x => { const l = PUBLICADA.competicoes[x.id].linhas.find(y => y.time === favorito), cols = colunasDe(x); return (
+        {comps.map(x => { const l = linhaDe(x), cols = colunasDe(x); return (
           <div className="cartao" key={x.id}>
             <h3>{x.nome}</h3>
             <div className="metricas">
-              <div className="metrica"><b>{num1(l.pts)}</b><span>pontos</span></div>
+              {x.tipo !== 'copa' && <div className="metrica"><b>{num1(l.pts)}</b><span>{x.grupos ? 'pontos no grupo' : 'pontos'}</span></div>}
               {cols.map(col => <div className="metrica" key={col.id}><b>{pct(valorDe(l, col))}%</b><span>{curto(col)}</span></div>)}
             </div>
+            {x.depende && !entraDireto(x) && <p className="pequeno apagado">Só nas temporadas em que o {favorito} cai da Libertadores: eliminado na Fase 3 ou terceiro do grupo.</p>}
             <p style={{ marginBottom: 0 }}><button type="button" className="texto" onClick={() => abrir(x.id)}>Abrir {x.nome}</button></p>
           </div>
         ); })}
         {c28 && (
           <div className="cartao">
             <h3>Onde joga em 2028</h3>
-            <Barras linhas={c28.caminhos.map(([r, v]) => [r, v, r.startsWith('cai') ? 'ruim' : r.startsWith('permanece') ? 'neutro' : ''])} />
+            <Barras linhas={c28.caminhos.map(([r, v]) => [r, v, r.startsWith('cai') ? 'ruim' : r.startsWith('permanece') || r.startsWith('não sobe') ? 'neutro' : ''])} />
           </div>
         )}
       </div>
@@ -76,14 +81,15 @@ export function Clube({ favorito, setFavorito, abrir }) {
 const TOM_CAMINHO = (de, serie) => (de === serie ? 'fica' : de < serie ? 'cai' : 'sobe'); // 'A' < 'B': cair é ir para a letra seguinte
 const ABAS_2028 = [['series', 'Séries'], ['estados', 'Estados'], ['copas', 'Copas'], ['ranking', 'Ranking']];
 const AINDA_NAO = {
-  estados: 'Quantos clubes cada estado terá em cada série de 2028. Precisa da Série D e dos estaduais simulados juntos; entra quando a Série D tiver grupos.',
-  copas: 'Quem vai à Libertadores, à Sul-Americana e à Copa do Brasil de 2028. A linha das vagas depende dos campeões das copas de 2027, que ainda não estão no simulador.',
-  ranking: 'O Ranking Nacional de Clubes de 2028, que decide vagas e potes. Entra junto com a Copa do Brasil.'
+  estados: 'Quantos clubes cada estado terá em cada série de 2028. Precisa dos estaduais dos 27 estados simulados junto com a Série D; hoje só o Paulistão está no simulador.',
+  copas: 'Quem vai à Libertadores, à Sul-Americana e à Copa do Brasil de 2028. A linha das vagas depende dos campeões das copas de 2027, e para isso a Série A e as copas precisam ser sorteadas na mesma temporada; hoje cada competição é simulada em separado.',
+  ranking: 'O Ranking Nacional de Clubes de 2028, que decide vagas e potes. Ainda não foi construído.'
 };
 
 export function Ano2028({ favorito }) {
   const [aba, setAba] = useState('series'), [serie, setSerie] = useState('A');
-  const lista = C2028.series[serie], esperados = C2028.esperado[serie];
+  // quem tem menos de 1% de chance na série fica fora da lista (são dezenas de clubes da Série D na lista da C)
+  const todos = C2028.series[serie], lista = todos.filter(t => C2028.clubes[t][serie] >= 1), esperados = C2028.esperado[serie];
   return (
     <>
       <div className="ferramentas"><Troca rotulo="Visão de 2028" valor={aba} onChange={setAba} opcoes={ABAS_2028} /></div>
@@ -92,8 +98,8 @@ export function Ano2028({ favorito }) {
           <div className="ferramentas"><Troca rotulo="Série de 2028" valor={serie} onChange={setSerie} opcoes={[...'ABCD'].map(s => [s, `Série ${s}`])} /></div>
           <h2>Série {serie} de 2028: {C2028.tamanho[serie]} vagas</h2>
           <p>Nenhuma vaga está garantida por pontos antes de a bola rolar. A lista mostra a chance de cada clube estar na Série {serie} em 2028 e por qual caminho.
-            {serie === 'C' && ' Seis das 28 vagas são de quem subir da Série D de 2027, que ainda não tem números.'}
-            {serie === 'D' && ' Só aparecem os dois que caem da Série C; as outras 94 vagas vêm dos estaduais, da própria Série D e do ranking, e entram quando a Série D for simulada.'}</p>
+            {serie === 'C' && (C2028.temD ? ' Seis das 28 vagas são de quem subir da Série D de 2027, cuja lista de clubes ainda é projetada.' : ' Seis das 28 vagas são de quem subir da Série D de 2027, que ainda não tem números.')}
+            {serie === 'D' && ' Só aparecem os dois que caem da Série C: as outras 94 vagas vêm dos estaduais, das copas e do ranking de 2027, que o simulador ainda não cobre.'}</p>
           <div>
             {lista.map(t => { const c = C2028.clubes[t], tom = TOM_CAMINHO(c.de, serie); return (
               <div className="serie28" key={t} style={t === favorito ? { boxShadow: 'inset 4px 0 0 var(--marca)', paddingLeft: 10 } : undefined}>
@@ -103,6 +109,7 @@ export function Ano2028({ favorito }) {
               </div>
             ); })}
           </div>
+          {todos.length > lista.length && <p className="pequeno apagado">Mais {todos.length - lista.length} clubes têm menos de 1% de chance e não aparecem.</p>}
           <p className="estado">Soma das chances: {num1(esperados)} clubes{C2028.semDono[serie] && serie !== 'A' && serie !== 'B' ? `, mais ${C2028.semDono[serie]} vagas sem dono por enquanto` : ''}. Premissa: valem para 2028 as regras de acesso e descenso de 2027; o regulamento de 2028 não existe ainda.</p>
         </>
       )}
@@ -113,8 +120,8 @@ export function Ano2028({ favorito }) {
 // ------------------------------------------------------------------ Ajustes
 
 const DIRECOES = [
-  ['sumula', 'Súmula', 'preto e branco', ['#0b0c0e', '#ffffff', '#00704a', '#c8102e']],
   ['gramado', 'Gramado', 'verde de campo', ['#0e4a33', '#fbfcf8', '#177245', '#bf2f1f']],
+  ['sumula', 'Súmula', 'preto e branco', ['#0b0c0e', '#ffffff', '#00704a', '#c8102e']],
   ['canarinho', 'Canarinho', 'azul e amarelo', ['#0f2260', '#f5c400', '#00704a', '#c5112f']]
 ];
 
@@ -134,7 +141,7 @@ export function Ajustes({ tema, setTema, direcao, setDirecao, favorito, setFavor
             </button>
           ))}
         </div>
-        <p className="pequeno apagado">Protótipo: as três estão aqui para escolher olhando, no claro e no escuro. A escolhida fica e as outras saem.</p>
+        <p className="pequeno apagado">Gramado é o padrão. Cada direção tem versão clara e escura.</p>
       </div>
 
       <h2>Clube favorito</h2>

@@ -14,9 +14,16 @@ import { CFG_MODELO } from './config.mjs';
 // Força de partida de um clube. sit: { serie: 'A'|'B'|'C'|'D'|null, tipo: 'ficou'|'caiu'|
 // 'subiu'|'novo'|null, dev: pontos por jogo acima da média da liga no ano anterior, uf, g12 }.
 // Devolve o ρ e as peças que o compõem, para a tela mostrar de onde o número vem.
+// Clube estrangeiro (sit.pais diferente de BRA): só o degrau do país (decisão 10); a
+// altitude da casa não é força do clube, entra no jogo (engine/copas.mjs).
 export function rhoDePartida(sit, P) {
   const div = sit.serie || 'N', pecas = [];
   const soma = (rotulo, v) => { if (v) pecas.push([rotulo, v]); };
+  if (sit.pais && sit.pais !== 'BRA') {
+    if (P.continentais.pais[sit.pais] === undefined) throw new Error(`força de partida: país sem degrau: ${sit.pais}`);
+    soma(`clube estrangeiro (${sit.pais})`, P.continentais.pais[sit.pais]);
+    return { rho: pecas.reduce((s, p) => s + p[1], 0), pecas };
+  }
   if (div !== 'A') soma(div === 'N' ? 'sem série nacional' : `degrau da Série ${div}`, P.degrau[div]);
   if (div === 'A' && sit.tipo === 'ficou') soma('campanha na Série A do ano anterior', P.serieA.memoria * (sit.dev || 0));
   if (div === 'A' && sit.tipo === 'subiu') soma('subiu da Série B', P.serieA.promovido);

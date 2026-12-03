@@ -17,6 +17,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { carregarBrasil, normNome } from '../eval/lib/dados.mjs';
+import { carregarContinentais } from '../eval/lib/continentais.mjs';
 
 export const RAIZ = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ler = rel => JSON.parse(fs.readFileSync(path.join(RAIZ, rel), 'utf8'));
@@ -40,10 +41,9 @@ export const MANUAL = {
   // O agregado empata e a API não traz os pênaltis; a CBF lista o Goiatuba entre os seis que
   // subiram. https://www.cbf.com.br/futebol-brasileiro/noticias/campeonato-brasileiro-serie-c/a/titulo-do-maringa-encerra-ultima-serie-c-com-20-clubes
   'D|GRUPO F03': '20101',
-  // Clubes paulistas na Série D de 2027, pela lista da imprensa de 30/07/2026, que NÃO é
-  // definitiva (a CBF fecha os 96 perto de março). Só os que jogam o Paulistão importam aqui.
-  // https://diariodonordeste.verdesmares.com.br/jogada/serie-d-de-2027-saiba-quais-clubes-ja-estao-classificados-para-a-competicao-1.3780558
-  serieD_SP: ['XV de Piracicaba', 'Velo Clube', 'Capivariano', 'Portuguesa-SP', 'Primavera-SP']
+  // O app de 2026 chama o mesmo clube de dois jeitos em telas diferentes. Nome na projeção da
+  // Copa do Brasil | UF → nome usado aqui (o das séries nacionais e da Série D projetada).
+  apelidos: { 'Barra|SC': 'Barra-SC', 'Ypiranga|RS': 'Ypiranga-RS', 'Rio Branco|AC': 'Rio Branco-AC', 'Potiguar|RN': 'Potiguar de Mossoró', 'União|TO': 'União Araguainense' }
 };
 
 // Tabela de uma fase de liga: pontos, vitórias, saldo, gols pró. Devolve os ids em ordem.
@@ -104,37 +104,96 @@ export function gerar() {
   const { B, series } = composicao(), clubes = {};
   const sorteio = ler('data/2027/fontes/a1_sorteio.json'), a2 = ler('data/2027/fontes/a2_participantes.json'), tabA1 = ler('data/2027/fontes/a1_tabela.json'), P = ler('data/2027/parametros.json');
   const registrar = (nome, id, serie, extra = {}) => {
-    const ant = id ? B.divisao(id, 2026) : 'N', c = id ? B.campanha[2026]?.[id] : null, tipo = tipoDe(ant, serie || 'N');
+    const ant = id ? B.divisao(id, 2026) : 'N', c = id ? B.campanha[2026]?.[id] : null, tipo = extra.tipo || tipoDe(ant, serie || 'N');
     clubes[nome] = { cbf: id || null, uf: (id && B.uf[id]) || extra.uf || null, serie, em2026: ant === 'N' ? null : { serie: ant, ...(c ? { pos: c.pos, de: c.n, ppj: +c.ppj.toFixed(4) } : {}) },
-      tipo, dev: tipo === 'ficou' && c ? +c.dev.toFixed(4) : 0, g12: !!(id && B.grandes.has(id)), ...(extra.premissa ? { premissa: extra.premissa } : {}) };
+      tipo, dev: tipo === 'ficou' && c ? +c.dev.toFixed(4) : 0, g12: !!(id && B.grandes.has(id)), ...(extra.vaga ? { vaga: true } : {}), ...(extra.premissa ? { premissa: extra.premissa } : {}) };
   };
   for (const s of ['A', 'B', 'C']) for (const id of series[s]) {
     if (!NOMES[id]) throw new Error(`compor: clube ${id} (${B.nomes[id]}) da Série ${s} sem nome em NOMES`);
     registrar(NOMES[id], id, s);
   }
-  // Paulistão: liga cada clube ao id da CBF pelo nome dentro de São Paulo (como nos backtests)
-  const cbfSP = [...new Set(B.jogos.flatMap(g => [g.casa, g.fora]))].filter(c => B.uf[c] === 'SP').map(c => ({ id: c, norm: normNome(B.nomes[c]) }));
-  const idPaulista = nome => {
-    const nn = normNome(nome.replace(/-SP$/, ''));
-    let c = cbfSP.filter(x => x.norm === nn);
-    if (!c.length) c = cbfSP.filter(x => nn.split(' ').every(w => x.norm.split(' ').includes(w)) || x.norm.split(' ').every(w => nn.split(' ').includes(w)));
-    if (c.length > 1) throw new Error(`compor: ${nome} casa com ${c.length} clubes paulistas da CBF`);
+  // Liga um clube ao id da CBF pelo nome dentro do estado (como nos backtests). Sem id o clube
+  // entra do mesmo jeito: o id só serve para achar a campanha de 2026.
+  const todosCbf = [...new Set(B.jogos.flatMap(g => [g.casa, g.fora]))].map(c => ({ id: c, uf: B.uf[c], norm: normNome(B.nomes[c]) })), usados = new Set(Object.keys(NOMES));
+  const idDe = (nome, uf, estrito = false) => {
+    const nn = normNome(nome.replace(/-[A-Z]{2}$/, '')), doEstado = todosCbf.filter(x => x.uf === uf && !usados.has(x.id));
+    let c = doEstado.filter(x => x.norm === nn);
+    if (!c.length) c = doEstado.filter(x => nn.split(' ').every(w => x.norm.split(' ').includes(w)) || x.norm.split(' ').every(w => nn.split(' ').includes(w)));
+    if (c.length > 1) { if (estrito) throw new Error(`compor: ${nome} casa com ${c.length} clubes da CBF em ${uf}`); return null; }
     return c.length ? c[0].id : null;
   };
+  // Série D: a lista e os grupos projetados pelo app de 2026 (fontes/serie_d_projetada.json).
+  // Caiu da Série C: pelos jogos da CBF. Ficou ou estreia: pela lista da Série D de 2026 do app.
+  const projD = ler('data/2027/fontes/serie_d_projetada.json'), caiuDaC = new Set(composicao().caiu.C), achados = new Set();
+  const gruposD = projD.grupos.map(g => ({ id: g.id, regiao: g.regiao.trim(), times: g.times.map(t => {
+    const nome = t.nome || `Vaga em aberto (${t.uf})`;
+    if (clubes[nome]) throw new Error(`compor: ${nome} está na Série D projetada e na Série ${clubes[nome].serie}`);
+    const id = t.nome ? idDe(nome, t.uf) : null, caiu = !!id && caiuDaC.has(id);
+    if (caiu) achados.add(id);
+    if (id) usados.add(id);
+    registrar(nome, id, 'D', { uf: t.uf, tipo: caiu ? 'caiu' : t.jogouD2026 ? 'ficou' : 'novo', vaga: !t.nome,
+      ...(t.nome ? {} : { premissa: 'Vaga da Série D de 2027 ainda sem dono nos dados; entra como estreante do estado.' }) });
+    return nome;
+  }) }));
+  if (achados.size !== caiuDaC.size) throw new Error('compor: clube rebaixado da Série C de 2026 não está na Série D projetada');
+  // Paulistão
   for (const nome of [...sorteio.times, ...a2.times]) {
-    const id = idPaulista(nome);
+    if (clubes[nome]) continue; // já entrou pela Série D projetada
+    const id = idDe(nome, 'SP', true);
     if (id && NOMES[id]) { if (NOMES[id] !== nome) throw new Error(`compor: ${nome} no Paulistão é ${NOMES[id]} nas séries nacionais; os nomes têm de ser iguais`); continue; }
-    const naD = MANUAL.serieD_SP.includes(nome);
-    registrar(nome, id, naD ? 'D' : null, { uf: 'SP', ...(naD ? { premissa: 'Série D de 2027 pela lista da imprensa de 30/07/2026, que não é definitiva.' } : {}) });
+    if (id) usados.add(id);
+    registrar(nome, id, null, { uf: 'SP' });
   }
+  // Copa do Brasil: participantes e fase de entrada projetados pelo app de 2026.
+  const projCB = ler('data/2027/fontes/copa_do_brasil_projetada.json'), entradasCB = { fase1: [], fase2: [], fase3: [], fase5: [] };
+  for (const c of projCB.clubes) {
+    const nome = MANUAL.apelidos[`${c.nome}|${c.uf}`] || c.nome;
+    if (!clubes[nome]) { const id = idDe(nome, c.uf); if (id) usados.add(id); registrar(nome, id, null, { uf: c.uf }); }
+    const fase = c.pSerieA >= 99.95 ? 'fase5' : c.pCriterio2 >= 99.95 ? 'fase3' : c.p2aFase >= 99.95 ? 'fase2' : 'fase1';
+    if ((fase === 'fase5') !== (clubes[nome].serie === 'A')) throw new Error(`compor: ${nome} — a Série A de 2027 do app de 2026 não bate com a deste repositório`);
+    entradasCB[fase].push(nome);
+  }
+  for (const v of projCB.vagasAbertas) {
+    const nome = `Vaga em aberto (${v.uf}${v.copa ? `, ${v.copa.replace(/ 2026$/, '')}` : ''})`;
+    registrar(nome, null, null, { uf: v.uf, vaga: true, premissa: 'Vaga da Copa do Brasil de 2027 que depende de uma copa estadual sem campeão nos dados; entra como clube sem série do estado.' });
+    entradasCB.fase1.push(nome);
+  }
+  const tamCB = Object.values(entradasCB).map(v => v.length).join(',');
+  if (tamCB !== '36,66,6,20') throw new Error(`compor: Copa do Brasil com ${tamCB} clubes por fase de entrada; o esperado é 36,66,6,20`);
+  // Libertadores e Sul-Americana: participantes de fontes/continentais_participantes.json.
+  // Casa de quem ainda é vaga: as casas dos clubes do país nas copas de 2022 a 2026.
+  const cont = ler('data/2027/fontes/continentais_participantes.json'), casas = {};
+  { const H = carregarContinentais(), m = {};
+    for (const g of H.jogos) if (!g.neutro && g.altSede !== undefined && g.casaPais !== 'BRA') { const k = `${g.ano}|${g.casa}`; ((m[k] ||= { pais: g.casaPais, alt: {} }).alt[g.altSede] ||= 0); m[k].alt[g.altSede]++; }
+    for (const x of Object.values(m)) (casas[x.pais] ||= []).push(Number(Object.entries(x.alt).sort((a, b) => b[1] - a[1])[0][0]));
+    for (const p of Object.keys(casas)) casas[p].sort((a, b) => a - b); }
+  const continental = x => {
+    if (x.pais === 'BRA') { if (clubes[x.nome]?.serie !== 'A') throw new Error(`compor: ${x.nome} está numa copa continental e não na Série A de 2027`); return x.nome; }
+    if (clubes[x.nome]) throw new Error(`compor: nome repetido entre clubes: ${x.nome}`);
+    if (!x.vaga && typeof x.alt !== 'number') throw new Error(`compor: ${x.nome} sem altitude`);
+    clubes[x.nome] = { cbf: null, uf: null, pais: x.pais, serie: null, em2026: null, tipo: null, dev: 0, g12: false, ...(x.vaga ? { vaga: true } : { alt: x.alt }),
+      ...(x.premissa ? { premissa: 'A fase em que entra na copa continental ainda não foi definida; a usada aqui é premissa.' } : {}) };
+    return x.nome;
+  };
+  const L = cont.libertadores, S = cont.sulAmericana, porPais = {};
+  const entradasLIB = { fase1: L.fase1.map(continental), fase2: L.fase2.map(continental), grupos: L.grupos.map(continental) };
+  for (const x of S.fase1) (porPais[x.pais] ||= []).push(continental(x));
+  const entradasSULA = { fase1: porPais, grupos: S.grupos.map(continental) };
+  const tam = (e, k) => (Array.isArray(e[k]) ? e[k] : Object.values(e[k]).flat()).length;
+  for (const [nome, e, v] of [['libertadores', entradasLIB, cont.vagasPorPais.libertadores], ['sulAmericana', entradasSULA, cont.vagasPorPais.sulAmericana]])
+    for (const k of Object.keys(v)) if (tam(e, k) !== v[k]) throw new Error(`compor: ${nome}.${k} com ${tam(e, k)} clubes; o esperado é ${v[k]}`);
+  if (Object.values(porPais).some(v => v.length !== 4)) throw new Error('compor: a Fase 1 da Sul-Americana precisa de quatro clubes por país');
+  const golsCont = { total: P.continentais.total, pesoCasa: P.continentais.pesoCasa }, altitude = { porKm: P.continentais.altitudePorKm, piso: P.continentais.pisoDaAltitude, casas };
+  const timesLIB = Object.values(entradasLIB).flat(), timesSULA = [...entradasSULA.grupos, ...Object.values(porPais).flat()];
   // competições: definição (à mão) + participantes e tabela (daqui)
   const defs = ler('data/2027/definicoes.json').competicoes, nomesDe = s => series[s].map(id => NOMES[id]);
-  const times = { A: nomesDe('A'), B: nomesDe('B'), C: nomesDe('C'), A1: sorteio.times, A2: a2.times };
+  const times = { A: nomesDe('A'), B: nomesDe('B'), C: nomesDe('C'), D: gruposD.flatMap(g => g.times), CB: Object.values(entradasCB).flat(), LIB: timesLIB, SULA: [...timesSULA, ...timesLIB], A1: sorteio.times, A2: a2.times };
+  const extras = { D: { grupos: gruposD }, CB: { entradas: entradasCB }, LIB: { gols: golsCont, altitude, entradas: entradasLIB }, SULA: { gols: golsCont, altitude, entradas: entradasSULA } };
   const tabelas = { A1: tabA1.rodadas.flatMap(r => r.jogos.map(([casa, fora]) => ({ casa, fora, rodada: r.rodada, data: r.data }))) };
   const competicoes = defs.map(d => {
     if (d.aguardando) return d;
-    const gols = d.tipo === 'estadual' ? { ...d.gols, descontoSerieA: P.descontoSerieANoPaulistao } : d.gols;
-    return { ...d, ano: 2027, gols, times: times[d.id], tabela: tabelas[d.id] || null };
+    const gols = d.tipo === 'estadual' ? { ...d.gols, descontoSerieA: P.descontoSerieANoPaulistao } : d.gols || extras[d.id].gols;
+    return { ...d, ano: 2027, gols, ...(extras[d.id] || {}), times: times[d.id], tabela: tabelas[d.id] || null };
   });
   return {
     clubes: { _obs: 'Gerado por `node scripts/compor2027.mjs`; não editar. A situação de cada clube ao começar 2027, tirada dos jogos de 2026 da CBF: é o que a regra da força de partida lê (engine/forca.mjs). `dev` = pontos por jogo acima da média da liga em 2026, só para quem ficou na mesma série.', clubes },

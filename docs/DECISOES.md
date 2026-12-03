@@ -38,7 +38,7 @@ foi construído, o que ficou de fora e o que foi decidido no caminho está em "C
 | 14 | Fontes de resultados | CBF pela API do site, sem PDF. Conmebol pelo site institucional. Paulistão por duas fontes de terceiros que precisam concordar; a reserva é a leitura sob demanda pelo Chrome do dono, do JSON oficial da FPF | Medido pela sonda (abaixo). A FPF recusa a Action |
 | 15 | Navegação | Dois níveis. Em cima, o seletor de competição em três grupos (Nacional, Copas, Estadual); dentro de cada uma, as mesmas seções (Projeção, Jogos, Mata-mata, Uma temporada, Evolução). Clube, 2028 e Ajustes numa barra fixa embaixo. A escolha de modelo vai para Ajustes | Seriam cerca de 15 abas numa faixa só |
 | 16 | UX: o que entra | Variação desde a última atualização, chave visual do mata-mata, agenda por data. Por padrão: passador de rodadas com atalho para a rodada atual, clube favorito, tema claro e escuro, aviso de "e se", "<1%" e ">99%" no lugar de 0% e 100% | Pedido do dono, mais as sugestões aceitas |
-| 17 | Cores | Protótipo clicável com três direções, claro e escuro, antes de construir a interface. **Em 03/12 as três (Súmula, Gramado, Canarinho) foram para dentro do próprio app, trocáveis em Ajustes; falta o dono escolher** | O visual se decide olhando. As telas foram construídas com as cores em variáveis, então a escolha é apagar dois blocos de CSS |
+| 17 | Cores | Protótipo clicável com três direções, claro e escuro, antes de construir a interface. **Em 03/12 as três (Súmula, Gramado, Canarinho) foram para dentro do próprio app, trocáveis em Ajustes. Escolha do dono no mesmo dia: Gramado é o padrão e as outras duas ficam como opção** | O visual se decide olhando. As telas foram construídas com as cores em variáveis, então a escolha é apagar dois blocos de CSS |
 | 18 | Evolução | A aba continua e passa a ler o arquivo de previsões | O arquivo já existe pela auditoria e pela "variação"; reconstituir no celular custaria minutos |
 | 19 | O que sai | Extração de PDF com chave Anthropic no navegador; aba de calibração dentro do app, que vira relatório do eval | A API da CBF traz Copa do Brasil e mata-mata com pênaltis |
 | 20 | Visão 2028 | Uma área só. A primeira tela é a composição de cada série de 2028: quem está garantido, quem disputa vaga e por qual caminho. Estados, copas e ranking em abas ao lado | Em 2026 as previsões do ano seguinte ficavam em cinco lugares; o foco é a distribuição entre séries |
@@ -321,7 +321,8 @@ Pedido do dono: "criar a aplicação com o desenho discutido; análise de xG fic
 |---|---|---|
 | Força única e partida pela regra (decisões 8 e 9) | `engine/forca.mjs`, `data/2027/parametros.json` | Os parâmetros são cópia de `eval/out/consolidado.json`; o teste exige igualdade. O replay é o mesmo dos backtests |
 | Simulação (liga, desempate, mata-mata) | `engine/simulacao.mjs` | Paridade com o laço de 2026: mesma tabela em cada simulação, antes da 1ª rodada e com 7 e 18 rodadas jogadas |
-| Formatos | `engine/competicoes.mjs` | Série A (pontos corridos), Série B (playoff de acesso), Série C (quadrangulares e final), Paulistão (quartas, semis, final) |
+| Formatos | `engine/competicoes.mjs`, `engine/copas.mjs` | Série A (pontos corridos), Série B (playoff de acesso), Série C (quadrangulares e final), Paulistão (quartas, semis, final); Série D (16 grupos e mata-mata), Copa do Brasil, Libertadores e Sul-Americana, com os confrontos sorteados a cada simulação |
+| Série D e copas projetadas | `data/2027/fontes/serie_d_projetada.json`, `copa_do_brasil_projetada.json`, `continentais_participantes.json` | As duas primeiras saem do app de 2026 (`scripts/fontes/extrair_app2026.cjs`); a terceira é digitada, com as fontes. Nenhuma é lista oficial: a tela avisa em todas as seções |
 | Composição de 2027 | `scripts/compor2027.mjs` → `data/2027/clubes.json`, `competicoes.json` | Séries A, B e C saem dos jogos de 2026 da CBF, sem lista digitada; confere com o que a CBF e a imprensa publicaram |
 | Tabela do Paulistão A1 | `data/2027/fontes/a1_tabela.json` | Os 64 jogos com mando e data-base (FPF, via Gazeta Esportiva, 25/11); batem com os 64 confrontos do sorteio |
 | Projeção fora do navegador (decisão 12) | `scripts/projetar.mjs`, workflow "Publicar" | 20.000 temporadas por competição; `data/2027/projecao.json`, `predictions.jsonl` e `data/2027/evolucao.json` |
@@ -329,10 +330,9 @@ Pedido do dono: "criar a aplicação com o desenho discutido; análise de xG fic
 | Porteiro (decisão 13) | `scripts/porteiro.mjs` | A regra está pronta e testada; o gatilho diário entra com a ingestão |
 | Porteira de calibração (decisão 7) | `eval/porteira.mjs`, `eval/out/porteira.txt` | Fecha; números abaixo |
 
-**O que tem estrutura e não tem números**, com o motivo na própria tela: Série D (a lista dos
-96 não é definitiva e os grupos saem perto de março), Copa do Brasil, Libertadores e
-Sul-Americana (participantes e sorteios de 2027 ainda não publicados ou não incorporados).
-Na área 2028: Estados, Copas e Ranking.
+**O que tem estrutura e não tem números**, com o motivo na própria tela: na área 2028,
+Estados, Copas e Ranking. Série D, Copa do Brasil, Libertadores e Sul-Americana ganharam
+números em 03/12, sobre listas e sorteios projetados (seção "Série D, copas e drift").
 
 **Decidido durante a construção, sem pergunta ao dono. Cada um é uma linha para inverter.**
 
@@ -354,9 +354,9 @@ Na área 2028: Estados, Copas e Ranking.
    dos participantes na partida, e os gols esperados compensam; o λ de cada jogo é o do replay
    medido. Motivo: o drift do motor de 2026 soma um valor fixo ao ataque e à defesa, e foi
    desenhado para forças de média 1.
-5. **Série D dos paulistas pela imprensa.** XV de Piracicaba, Velo Clube, Capivariano,
-   Portuguesa e Primavera entram como Série D de 2027 pela lista de 30/07/2026, que não é
-   definitiva. Aparece como premissa na tela do clube.
+5. **Série D dos paulistas.** Era a lista da imprensa de 30/07/2026 (cinco clubes). Desde
+   que a Série D inteira entrou, vale a lista projetada pelo app de 2026, que tem os mesmos
+   cinco e o São José-SP.
 6. **Formatos de 2027 como premissa**, rotulados na tela: vagas continentais da Série A pela
    regra de 2026; playoff da Série B como em 2026; Série C com 24 clubes em turno único e
    segunda fase mantida; final da Série C decidida na casa de quem somou mais pontos.
@@ -387,17 +387,17 @@ O jogo a jogo já estava conferido no fechamento (régua R1, critério d). Três
   17º fez 37, 43, 42, 43 e 43 pontos; a simulação dava de 32 a 41 em 8 de cada 10
   temporadas, e o real caiu dentro da faixa em 1 de 5 anos. O campeão fez 78 em média e a
   simulação dava 83. As CHANCES de zona não têm o desvio; a tela "Quantos pontos bastam" tem,
-  e avisa. É o drift de 15 somado a uma partida que agora separa os clubes: entra como dado
-  no estudo do drift alternativo, que continua pendente.
+  e avisa. É o drift de 15 somado a uma partida que agora separa os clubes: entrou como dado
+  no estudo do drift alternativo, feito em 03/12 (seção "Série D, copas e drift").
 
 **Do app de 2026 que ainda não foi portado:** ajuste "sem objetivo" (m 1,23) com marca nos
 jogos, linha dinâmica das vagas continentais, "garantido" por pontos, pontos × posição,
 Ranking Nacional, Estados, Copa do Brasil do ano seguinte, confronto entre dois clubes
 (H2H) e o painel "Simular tudo". Nenhum faz falta antes de a bola rolar.
 
-**Pendente de resposta do dono:** a direção de cor (as três estão no app, em Ajustes); o
-desconto de 0,19 do clube de Série A dentro do Paulistão, que entrou por recomendação e
-continua marcado "confirmar".
+**Pendente de resposta do dono:** o desconto de 0,19 do clube de Série A dentro do
+Paulistão, que entrou por recomendação e continua marcado "confirmar"; e as três perguntas
+do fim da seção "Série D, copas e drift".
 
 ## Sonda de fontes (03/12/2026)
 
@@ -442,6 +442,138 @@ Ela não tenta passar por proteção contra robôs: fonte que recusa é um resul
 - Reescrever a seção de lições do `eval/REPORT.md`, com o rótulo novo "confirmada
   multi-temporada jogo a jogo, sem efeito na tabela".
 
+## Série D, copas e drift (03/12/2026, depois da primeira versão do app)
+
+Quatro pedidos do dono ao ver o app: manter as cores com Gramado na frente; a chance de
+título de Palmeiras e Flamengo parece baixa; simular já os cruzamentos da Série D e das
+copas; e como o drift entra no Brasileiro.
+
+### Título e drift
+
+**Como o drift entra.** Antes de cada rodada futura, o ataque e a defesa de todo clube
+recebem um ruído N(0; 0,12) (15 × 0,008), somado, com piso 0,3 e teto 3. Jogo já disputado não
+tem drift: a força dele vem do replay. Em 38 rodadas o ruído acumulado tem desvio 0,74; a
+vantagem de partida do Flamengo sobre o clube médio da Série A é 0,24.
+
+**Por que o título sai baixo.** Duas causas, medidas:
+
+- O drift de 15. Título do Flamengo em 2027: 15,8% com drift 15, 21,3% com 10, 31,3% com 5 e
+  41,2% sem drift. Palmeiras: 10,9%, 13,7%, 18,1% e 21,5%.
+- A regra de partida só olha um ano (0,31 de força por ponto por jogo acima da média).
+
+**O que a história diz** (2006–2026, 21 temporadas): o campeão repetiu o título em 6 (29%)
+e o vice anterior foi campeão em 2 (10%). O modelo dá 16% e 11%. No backtest, o favorito do
+modelo antes da 1ª rodada recebeu 16%, 21%, 12%, 13% e 13% (2022 a 2026) e foi campeão em
+três dos cinco anos. As duas leituras apontam para o mesmo lado: o favorito está
+subestimado.
+
+**Estudo do drift alternativo (`node eval/drift.mjs`, régua D1–D4 escrita no cabeçalho antes
+de rodar).** 12.512 previsões de zona em 2022–2025 e 3.540 em 2026.
+
+| Forma | 70–80% em 2022–25: anunciado → ocorrido | Calibração 2022–25 | Calibração 2026 | Leitura |
+|---|---|---|---|---|
+| drift 15 (no ar) | 75,1 → 76,0 | 0,89 pp | 2,30 pp | — |
+| drift 10 | 74,9 → 69,4 | 0,89 pp | 1,17 pp | falha D1 |
+| drift 5 | 74,8 → 65,9 | 2,13 pp | 1,16 pp | falha D1 e D3 |
+| sem drift | 74,8 → 65,9 | 2,89 pp | 1,69 pp | falha D1, D2 e D3 |
+| 15 que cai até zero | 74,7 → 67,5 | 1,40 pp | 1,14 pp | falha D1 e D3 |
+
+**Pela régua, nenhuma passa e o drift 15 fica.** O que os cortes ao lado mostram, sem entrar
+na leitura: por série, o drift 10 calibra melhor a A (0,71 contra 1,17 pp) e a B (1,62 contra
+1,99) e pior a C (2,68 contra 2,21); 2022–2025 e 2026 puxam para lados opostos na faixa de
+70–80%; e nos pontos por posição antes da 1ª rodada o drift 5 é o que acerta (17º da Série
+A dentro da faixa em 5 de 5 anos, contra 1 de 5 com drift 15). Sugestão levada ao dono, sem
+mexer no que está no ar: drift 10 nas Séries A e B, 15 na C e na D.
+
+### Série D e copas com lista e sorteio projetados
+
+O pedido foi ter números antes das listas e dos sorteios oficiais. Cada uma dessas quatro
+competições carrega na tela, em todas as seções, o aviso "Projeção sobre projeção".
+
+**De onde vêm os participantes.**
+
+| Competição | Fonte | O que falta |
+|---|---|---|
+| Série D (96 clubes, 16 grupos) | App de 2026: alocação das vagas pelo regulamento e grupos montados por geografia, com os jogos até 02/12 | A lista e o sorteio da CBF, perto de março. Uma vaga de SC em aberto |
+| Copa do Brasil (128) | App de 2026: 20 da Série A, seis campeões (Sport pelo Nordeste, Paysandu, Anápolis, Avaí, Maringá, Uberlândia) e 102 vagas de estado; a fase de entrada pelo ranking da CBF projetado | Lista e sorteio da CBF. Seis vagas de estado dependem de copas estaduais sem campeão nos dados (CE, MS, MT, PB, PR, SC) |
+| Libertadores (47) | Imprensa até 03/12: Palmeiras, Flamengo, Cruzeiro, Fluminense, Bahia e Grêmio nos grupos; Athletico-PR e Santos na Fase 2 | 13 vagas de outros países entram como "vaga do país"; a fase de entrada de oito clubes é premissa |
+| Sul-Americana (44) | Imprensa até 03/12: Bragantino, Vasco, Atlético-MG, São Paulo, Corinthians e Coritiba | Quase todos os clubes dos outros oito países entram como vaga |
+
+O `results.json` do app de 2026 parou na rodada 37 da Série A. O extrator acrescenta, em
+memória, os dez jogos da rodada 38 dos dados da CBF deste repositório; com isso a Série A de
+2027 do app é a mesma daqui (o gerador confere) e a Copa do Brasil fica sem dúvida de
+rebaixamento.
+
+**Formatos, conferidos com os jogos de 2026 da CBF onde havia jogo** (`test/copas.test.mjs`
+refaz a conferência):
+
+- Série D: 2ª fase cruzada entre grupos vizinhos (1º × 4º e 2º × 3º); 3ª fase e oitavas em
+  chave fixa (os 24 confrontos de 2026 batem); quartas reordenadas pela campanha somada
+  (1 × 8, 4 × 5, 2 × 7, 3 × 6: bate com 2026); semifinais e playoff de acesso com os
+  vencedores e os perdedores dos mesmos pares; a volta na casa do mais bem colocado no grupo
+  na 2ª fase e da melhor campanha somada dali em diante (os 65 confrontos de 2026 batem).
+- Copa do Brasil: fases de 2027 deduzidas do tamanho (36 na 1ª, 66 entram na 2ª, seis na 3ª,
+  Série A na 5ª: 127 confrontos e 157 jogos, o número que a CBF anunciou). Em 2026 a 5ª fase
+  teve cinco confrontos entre clubes da Série A, o que um sorteio sem potes daria (6 em
+  média).
+- Libertadores e Sul-Americana: distribuição de vagas e formato de sempre da Conmebol.
+
+**Decidido sem pergunta ao dono. Cada um é uma linha para inverter.**
+
+1. **Sorteio simulado sem potes.** Copa do Brasil: todo confronto ao acaso, mando sorteado
+   no jogo único. Continentais: sem potes (o ranking da Conmebol de dezembro não saiu), só a
+   regra de não repetir país na Fase 2 e nos grupos. Com potes, os brasileiros mais bem
+   ranqueados pegariam grupos um pouco mais fáceis.
+2. **Drift nas copas: a regra das ligas, por data de jogo da própria copa.** Um passo antes
+   de cada data, para todos os clubes; a ida e a volta de uma fase entram juntas. Como a
+   chave junta clubes de Série A e de Série D, a força entra sem normalizar e o drift
+   multiplica em vez de somar (para o clube médio é o mesmo número). Testado e não adotado:
+   contar pelo calendário, uma rodada da Série A a cada oito dias, que deixa as copas mais
+   abertas (Flamengo campeão da Libertadores 10,3% contra 12,6%; brasileiros 49% contra 55%).
+3. **Clube estrangeiro sem nome próprio.** Vale pelo país e pela altitude da casa, como o
+   backtest adotou. Bolívar e Always Ready entram como clube boliviano médio, em La Paz e em
+   El Alto. Vaga sem dono sorteia a casa, a cada simulação, entre as casas dos clubes do
+   país nas copas de 2022 a 2026.
+4. **Quem desce da Libertadores para a Sul-Americana** é sorteado junto, mas chega com a
+   força da simulação da Sul-Americana, não com a que tinha na da Libertadores.
+5. **Empate em mata-mata: pênaltis, 50% para cada lado**, em todas as copas e fases.
+6. **Série D de quem não sobe.** Na área 2028 o clube da Série D aparece só com a chance de
+   subir; a vaga na Série D de 2028 depende do estadual e não é simulada.
+7. **Arquivo de previsões.** Uma competição só ganha linha nova quando os números mudam.
+   Antes bastava mudar o código do motor, e cada mexida arquivaria linhas repetidas.
+8. **Datas das fases intermediárias das copas** são aproximadas; não entram em nenhuma conta.
+
+**O que sai** (20.000 temporadas, drift 15):
+
+| Competição | Favoritos |
+|---|---|
+| Copa do Brasil | Flamengo 12,8%, Palmeiras 10,1%, Cruzeiro 9,0%. Clubes da Série A somam 95% |
+| Libertadores | Flamengo 12,6%, Palmeiras 10,2%, Cruzeiro 9,4%. Brasileiros somam 55% |
+| Sul-Americana | Bragantino 5,6%, Atlético-MG 5,5%. Brasileiros somam 42% |
+| Série D | Acesso: Capital 14,7%, Portuguesa-SP 12,7%; o menor, 0,8% |
+
+**Sensibilidade ao drift, e um teste de fora.** Título do Flamengo na Libertadores: 12,6%
+com drift 15, 16,0% com 10, 19,3% com 5, 21,1% sem drift. Brasileiros campeões: 55%, 63%,
+70% e 74%. O Brasil ganhou as oito últimas Libertadores; com 55% por ano isso acontece uma
+vez em 120, com 70% uma vez em 17 (leitura sugestiva, não régua: a sequência foi escolhida
+depois de acontecer). Na Copa do Brasil a Série A soma 95%, 97%, 98% e 98%, e
+nenhum clube de fora dela foi campeão nos últimos vinte anos. É o mesmo sinal do título do
+Brasileiro: as copas pedem menos drift, ou uma partida que separe mais os clubes. Não há
+régua para as copas ainda; a que cabe é uma porteira de mata-mata (chance de passar de cada
+fase em 2022–2026, com as chaves reais), que não foi feita.
+
+**Ainda não entra:** chave oficial e placar real de copa (a simulação recusa placar de copa
+em vez de ignorar). A Copa do Brasil começa em 06/01: quando a CBF sortear, a chave real
+substitui o sorteio simulado, fase a fase.
+
+**Perguntas ao dono.**
+
+1. Drift: fica 15 em tudo (o que a régua manda), ou 10 nas Séries A e B, ou outro valor nas
+   copas? Hoje a tela deixa testar 0, 15 e 30 em Ajustes.
+2. Testar memória de dois ou três anos na partida da Série A, com a régua R1? É a outra
+   causa do título baixo.
+3. Fazer a porteira de mata-mata antes de a Copa do Brasil começar?
+
 ## Ordem do trabalho
 
 1. Feito em 03/12: este registro e a sonda de fontes.
@@ -452,15 +584,18 @@ Ela não tenta passar por proteção contra robôs: fonte que recusa é um resul
 4. Backtests, cada um com a régua fixada antes. Feitos em 03/12: força de partida, Copa do
    Brasil (mando e peso), força dos estrangeiros, altitude, motor único, Paulistão
    (`eval/RELATORIO.md`) e a porteira de calibração do simulador de tabela
-   (`eval/porteira.mjs`). Faltam: drift alternativo, "poupar jogadores", ataque e defesa
-   herdados em separado na Série A, xG (adiado pelo dono em 03/12; depende de fonte).
-5. Feito em 03/12, à espera da escolha: navegação nova e as três direções de cor, no app.
+   (`eval/porteira.mjs`) e o drift alternativo (`eval/drift.mjs`: nenhuma forma passa).
+   Faltam: porteira de mata-mata para as copas, "poupar jogadores", ataque e defesa herdados
+   em separado na Série A, memória de mais de um ano, xG (adiado pelo dono em 03/12).
+5. Feito em 03/12: navegação nova e as três direções de cor, no app; Gramado é o padrão.
 6. Ingestão: API da CBF, Conmebol, Paulistão por duas fontes; ligar o porteiro ao gatilho
    diário. A projeção e o arquivo de previsões pela Action já existem (workflow "Publicar").
    **É o que tem prazo: a Copa do Brasil começa em 06/01 e o Paulistão em 10/01.**
 7. Competições, na ordem do calendário. Com números desde 03/12: Paulistão A1 e A2, Séries
-   A, B e C. Faltam Copa do Brasil (06/01), Libertadores (03/02), Sul-Americana e Série D
-   (04/04). Área 2028: a composição das séries existe; faltam Estados, Copas e Ranking.
+   A, B e C, e, sobre lista e sorteio projetados, Série D, Copa do Brasil, Libertadores e
+   Sul-Americana. Falta trocar cada projeção pela lista e pela chave oficiais quando saírem
+   (Copa do Brasil primeiro: começa em 06/01). Área 2028: a composição das séries existe,
+   com os seis que sobem da Série D; faltam Estados, Copas e Ranking.
 
 ## Fontes
 
@@ -473,4 +608,9 @@ Ela não tenta passar por proteção contra robôs: fonte que recusa é um resul
 - Acessos e descensos de 2026 (Séries B, C e D): https://www.cbf.com.br/futebol-brasileiro/noticias/campeonato-brasileiro-serie-c/a/titulo-do-maringa-encerra-ultima-serie-c-com-20-clubes
 - Formato da Série C de 2027 (24 clubes, turno único): https://www.band.com.br/esportes/guarani-mais-concorrentes-c
 - Clubes já classificados à Série D de 2027 (30/07/2026): https://diariodonordeste.verdesmares.com.br/jogada/serie-d-de-2027-saiba-quais-clubes-ja-estao-classificados-para-a-competicao-1.3780558
+- Copa do Brasil com 128 clubes e 157 jogos a partir de 2027: https://www.band.com.br/esportes/conheca-o-novo-formato-da-copa-do-brasil-a-partir-de-2026-202510011208 e https://www.bemparana.com.br/esportes/copa-do-brasil-chega-a-r-4-bilhoes-em-direitos-com-espn-globo-e-amazon/amp/
+- Brasileiros na Libertadores de 2027 (03/12/2026): https://tribunademinas.com.br/noticias/esportes/03-12-2026/brasileirao-2026-veja-os-times-rebaixados-e-os-classificados-a-libertadores-e-sul-americana-de-2027.html e https://www.itatiaia.com.br/esportes/futebol/futebol-internacional/copa-libertadores/libertadores-de-2027-veja-todos-os-times-classificados-para-a-proxima-edicao-do-torneio/
+- Classificados à Libertadores de 2027 por país (26/11/2026): https://www.tnh1.com.br/noticia/nid/veja-todos-os-times-ja-classificados-para-a-libertadores-2027/
+- Brasileiros e estrangeiros na Sul-Americana de 2027 (03/12/2026): https://www.band.com.br/esportes/futebol/copa-sul-americana/copa-sul-americana-2027-veja-os-seis-brasileiros-classificados e https://www.faroldabahia.com.br/noticia/seis-clubes-brasileiros-garantem-vaga-na-sul-americana-de-2027
+- Série D e Copa do Brasil de 2027 projetadas: app de 2026, https://github.com/agamemnon140/brasileiro-2026 (`build2027Alloc`, `sorteio2027`, `buildCB2027`)
 - Registros anteriores no Projeto: `claude/avaliacao_2026_decisoes.md`, `claude/avaliacao_2026_resultados.md`, `claude/paulistao_2027_decisoes.md`

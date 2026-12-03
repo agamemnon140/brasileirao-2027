@@ -56,13 +56,14 @@ export const probsDoJogo = (at, df, c, f, gols) => {
 //   at, df  força normalizada; o drift altera os vetores no lugar
 //   sigma   drift por rodada FUTURA: entra uma vez antes dos jogos de cada rodada posterior
 //           à última rodada com placar real (`rodadaReal`), como no motor de 2026
+//           (um número, ou uma função da rodada para um drift que muda ao longo do campeonato)
 //   T       campanha onde somar (para fases que acumulam)
 //   registro  opcional: recebe {c, f, r, gc, gf, real} de cada jogo
 export function faseDeLiga({ n, jogos, fixos, at, df, gols, sigma, rodadaReal = 0, rnd, T, registro }) {
   let ultimaComDrift = 0;
   for (let k = 0; k < jogos.length; k++) {
     const { c, f, r } = jogos[k];
-    if (r > ultimaComDrift && r > rodadaReal && sigma > 0) { ultimaComDrift = r; drift(n, at, df, sigma, rnd); }
+    if (r > ultimaComDrift && r > rodadaReal) { const sg = typeof sigma === 'function' ? sigma(r) : sigma; if (sg > 0) { ultimaComDrift = r; drift(n, at, df, sg, rnd); } }
     let gc, gf;
     const fx = fixos && fixos[k];
     if (fx) { gc = fx[0]; gf = fx[1]; }

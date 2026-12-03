@@ -5,10 +5,10 @@
    marca o que é premissa ou "e se". Nenhuma informação depende só da cor: toda célula tem o
    número e toda coluna, o nome.
 
-   Três direções de cor, cada uma em claro e escuro (docs/DECISOES.md, 17). Estão as três
-   aqui para o dono escolher olhando; a escolhida fica e as outras duas saem.
-     sumula     preto e branco, a continuação do Paulistão
-     gramado    verde de campo na estrutura, linhas de cal
+   Três direções de cor, cada uma em claro e escuro (docs/DECISOES.md, 17). O dono ficou com
+   Gramado como padrão e manteve as outras duas como opção em Ajustes.
+     gramado    verde de campo na estrutura, linhas de cal (padrão)
+     sumula     preto e branco, a continuação do Paulistão (os valores de :root)
      canarinho  azul-marinho com amarelo */
 
 :root {

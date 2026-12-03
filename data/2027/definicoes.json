@@ -48,24 +48,95 @@
       ]
     },
     {
-      "id": "D", "nome": "Série D", "grupo": "nacional",
+      "id": "D", "nome": "Série D", "grupo": "nacional", "tipo": "liga", "formato": "serieD", "turnos": 2, "desempate": "cbf",
+      "gols": { "total": 2.31, "pesoCasa": 0.6 },
+      "zonas": [
+        { "id": "avanca", "rotulo": "Passa do grupo", "de": 1, "ate": 4, "tom": "bom" }
+      ],
+      "colunas": ["avanca", "oitavas", "quartas", "acesso", "titulo"],
       "calendario": { "inicio": "2027-04-04", "fim": "2027-09-12" },
-      "aguardando": "A lista dos 96 clubes de 2027 ainda não é definitiva e os 16 grupos só saem perto de março. Entra quando a CBF publicar os grupos."
+      "projetada": "Os 96 clubes e os 16 grupos são a projeção do app de 2026, não a lista nem o sorteio da CBF, que saem perto de março.",
+      "premissas": [
+        "Os 96 clubes são os que o app de 2026 projeta pelo regulamento de vagas (estaduais, copas e ranking), com os jogos até 02/12/2026; uma vaga de Santa Catarina está em aberto e entra como clube sem nome. A CBF fecha a lista perto de março.",
+        "Os 16 grupos são os que o app de 2026 monta por geografia. O sorteio da CBF pode agrupar diferente; quando sair, troca.",
+        "Formato de 2026: grupos de seis em turno e returno, passam quatro; 2ª fase cruzada entre grupos vizinhos; 3ª fase e oitavas em chave fixa; quartas reordenadas pela campanha; sobem os quatro semifinalistas e os dois vencedores do playoff entre os eliminados das quartas. Tudo em ida e volta, com pênaltis no empate. O regulamento de 2027 não saiu.",
+        "A tabela não saiu: dentro de cada grupo todo par joga em cada casa e a ordem das rodadas é provisória."
+      ]
     },
     {
-      "id": "CB", "nome": "Copa do Brasil", "grupo": "copas",
+      "id": "CB", "nome": "Copa do Brasil", "grupo": "copas", "tipo": "copa", "formato": "copaDoBrasil",
+      "gols": { "total": 2.1, "pesoCasa": 0.6 },
+      "zonas": [],
+      "colunas": ["oitavas", "quartas", "semi", "final", "titulo"],
       "calendario": { "inicio": "2027-01-06", "fim": "2027-12-05" },
-      "aguardando": "Os 128 participantes e os confrontos da 1ª fase de 2027 ainda não estão no simulador. A competição começa em 06/01."
+      "fases": [
+        { "id": "fase1", "nome": "1ª fase", "jogos": "unico", "datas": ["2027-01-06"] },
+        { "id": "fase2", "nome": "2ª fase", "jogos": "unico", "datas": ["2027-01-20"] },
+        { "id": "fase3", "nome": "3ª fase", "jogos": "unico", "datas": ["2027-02-10"] },
+        { "id": "fase4", "nome": "4ª fase", "jogos": "unico", "datas": ["2027-03-03"] },
+        { "id": "fase5", "nome": "5ª fase", "jogos": "idaVolta", "datas": ["2027-04-21", "2027-05-12"] },
+        { "id": "oitavas", "nome": "Oitavas", "jogos": "idaVolta", "datas": ["2027-07-28", "2027-08-04"] },
+        { "id": "quartas", "nome": "Quartas", "jogos": "idaVolta", "datas": ["2027-08-28", "2027-09-04"] },
+        { "id": "semi", "nome": "Semifinal", "jogos": "idaVolta", "datas": ["2027-10-30", "2027-11-06"] },
+        { "id": "final", "nome": "Final", "jogos": "neutro", "datas": ["2027-12-05"] }
+      ],
+      "projetada": "Participantes projetados pelo app de 2026 e confrontos sorteados a cada simulação; a lista e o sorteio da CBF ainda não saíram.",
+      "premissas": [
+        "Os 128 participantes são os que o app de 2026 projeta: os 20 da Série A, os seis campeões (Copa do Nordeste, Copa Norte, Copa Centro-Oeste, Copa Sul-Sudeste, Série C e Série D, com a vaga passando ao seguinte quando o campeão está na Série A) e 102 vagas dos estados. Seis vagas de estado dependem de copas estaduais sem campeão nos dados e entram como clube sem nome.",
+        "Fases de 2027 deduzidas do tamanho da copa: 36 clubes na 1ª fase, 66 entram na 2ª, os seis campeões na 3ª e a Série A na 5ª. Quem joga a 1ª ou a 2ª fase sai do ranking da CBF projetado pelo app de 2026; o ranking oficial sai em dezembro.",
+        "Todo confronto sai de sorteio a cada simulação, sem potes e sem restrição. Jogo único com mando sorteado nas quatro primeiras fases, ida e volta da 5ª fase à semifinal, final em jogo único e campo neutro; empate vai aos pênaltis, 50% para cada lado.",
+        "As datas de cada fase entre a primeira e a final são aproximadas e não entram na conta: a incerteza cresce por data de jogo, não pelo calendário."
+      ]
     },
     {
-      "id": "LIB", "nome": "Libertadores", "grupo": "copas",
+      "id": "LIB", "nome": "Libertadores", "grupo": "copas", "tipo": "copa", "formato": "libertadores",
+      "zonas": [
+        { "id": "passa", "rotulo": "Passa do grupo", "de": 1, "ate": 2, "tom": "bom" }
+      ],
+      "colunas": ["oitavas", "quartas", "semi", "final", "titulo"],
       "calendario": { "inicio": "2027-02-03", "fim": "2027-11-27" },
-      "aguardando": "Participantes e sorteio de 2027 ainda não estão no simulador. A fase preliminar começa em 03/02 e os grupos são sorteados em 17/03."
+      "fases": [
+        { "id": "fase1", "nome": "Fase 1", "jogos": "idaVolta", "datas": ["2027-02-03", "2027-02-10"] },
+        { "id": "fase2", "nome": "Fase 2", "jogos": "idaVolta", "datas": ["2027-02-17", "2027-02-24"] },
+        { "id": "fase3", "nome": "Fase 3", "jogos": "idaVolta", "datas": ["2027-03-03", "2027-03-10"] },
+        { "id": "grupos", "nome": "Grupos", "jogos": "grupos", "datas": ["2027-04-07", "2027-04-14", "2027-04-28", "2027-05-05", "2027-05-19", "2027-05-26"] },
+        { "id": "oitavas", "nome": "Oitavas", "jogos": "idaVolta", "datas": ["2027-08-11", "2027-08-18"] },
+        { "id": "quartas", "nome": "Quartas", "jogos": "idaVolta", "datas": ["2027-09-15", "2027-09-22"] },
+        { "id": "semi", "nome": "Semifinal", "jogos": "idaVolta", "datas": ["2027-10-20", "2027-10-27"] },
+        { "id": "final", "nome": "Final", "jogos": "neutro", "datas": ["2027-11-27"] }
+      ],
+      "projetada": "Participantes pelo que a imprensa publicou até 03/12/2026 e sorteios simulados; as listas e os sorteios da Conmebol ainda não saíram.",
+      "premissas": [
+        "Brasileiros: Palmeiras, Flamengo, Cruzeiro, Fluminense, Bahia e Grêmio nos grupos; Athletico-PR e Santos na Fase 2. Estrangeiros: os já classificados segundo a imprensa até 03/12; quem falta entra como vaga do país, e a fase de entrada de quem ainda está \"a definir\" é premissa.",
+        "Clube estrangeiro vale pelo país e pela altitude da casa, não pela campanha: é o que passou no backtest. Todos os clubes de um país têm a mesma força.",
+        "Sorteios a cada simulação, sem potes: o ranking da Conmebol de dezembro ainda não saiu. Vale a regra de não repetir país na Fase 2 e nos grupos (quem vem das fases preliminares é isento). Nas oitavas, líder de grupo contra vice, com a volta na casa do líder; depois decide em casa a melhor campanha de grupos.",
+        "Final em jogo único e campo neutro, sem altitude. Empate em mata-mata vai aos pênaltis, 50% para cada lado.",
+        "Datas das quartas e das semifinais aproximadas."
+      ]
     },
     {
-      "id": "SULA", "nome": "Sul-Americana", "grupo": "copas",
-      "calendario": { "inicio": "2027-04-07", "fim": "2027-11-20" },
-      "aguardando": "Participantes e sorteio de 2027 ainda não estão no simulador. Os grupos começam em 07/04."
+      "id": "SULA", "nome": "Sul-Americana", "grupo": "copas", "tipo": "copa", "formato": "sulAmericana", "depende": "LIB",
+      "zonas": [
+        { "id": "lider", "rotulo": "Líder do grupo", "de": 1, "ate": 1, "tom": "bom" }
+      ],
+      "colunas": ["oitavas", "quartas", "semi", "final", "titulo"],
+      "calendario": { "inicio": "2027-03-02", "fim": "2027-11-20" },
+      "fases": [
+        { "id": "fase1", "nome": "Fase 1", "jogos": "unico", "datas": ["2027-03-03"] },
+        { "id": "grupos", "nome": "Grupos", "jogos": "grupos", "datas": ["2027-04-07", "2027-04-14", "2027-04-28", "2027-05-05", "2027-05-19", "2027-05-26"] },
+        { "id": "playoff", "nome": "Playoff", "jogos": "idaVolta", "datas": ["2027-07-21", "2027-07-28"] },
+        { "id": "oitavas", "nome": "Oitavas", "jogos": "idaVolta", "datas": ["2027-08-11", "2027-08-18"] },
+        { "id": "quartas", "nome": "Quartas", "jogos": "idaVolta", "datas": ["2027-09-15", "2027-09-22"] },
+        { "id": "semi", "nome": "Semifinal", "jogos": "idaVolta", "datas": ["2027-10-20", "2027-10-27"] },
+        { "id": "final", "nome": "Final", "jogos": "neutro", "datas": ["2027-11-20"] }
+      ],
+      "projetada": "Participantes pelo que a imprensa publicou até 03/12/2026 e sorteios simulados; as listas e os sorteios da Conmebol ainda não saíram.",
+      "premissas": [
+        "Brasileiros nos grupos: Red Bull Bragantino, Vasco, Atlético-MG, São Paulo, Corinthians e Coritiba. Os outros oito países jogam a Fase 1 entre si, em jogo único; quase todos ainda entram como vaga do país.",
+        "Quem cai da Libertadores entra aqui: os quatro eliminados da Fase 3 vão aos grupos e os oito terceiros de grupo enfrentam os vices no playoff. A Libertadores é simulada junto para dizer quem desce; por isso todo clube dela aparece na lista.",
+        "Clube estrangeiro vale pelo país e pela altitude da casa. Sorteios a cada simulação, sem potes, sem repetir país nos grupos (quem vem da Libertadores é isento). No playoff, quem decide em casa sai de sorteio.",
+        "Final em jogo único e campo neutro. Datas das quartas e das semifinais aproximadas."
+      ]
     },
     {
       "id": "A1", "nome": "Paulistão A1", "grupo": "estadual", "tipo": "estadual", "formato": "mataMata8", "turnos": 1, "desempate": "sorteio",

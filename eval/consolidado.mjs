@@ -28,6 +28,10 @@ const P = { degrau: Object.fromEntries(Object.entries(COL.nivel).map(([k, j]) =>
   serieB: { g12: +f.b[COL.g12B].toFixed(3), rebaixado: +(f.b[COL.troca['caiu|B']] * 0.5).toFixed(3) }, serieD: { rebaixado: +(f.b[COL.troca['caiu|D']] * 0.5).toFixed(3), estreante: +(f.b[COL.troca['novo|D']] * 0.5).toFixed(3) },
   estado: Object.fromEntries(Object.entries(COL.uf).map(([k, j]) => [k, +(f.b[j] * 0.5).toFixed(3)])), paulista: Object.fromEntries(Object.entries(COL.sp).map(([k, j]) => [k, +f.b[j].toFixed(3)])), descontoSerieANoPaulistao: +f.b[COL.spA].toFixed(3),
   copaDoBrasil: { total: +cb.total.toFixed(2), pesoCasaPelosGols: +cb.pesoCasa.toFixed(3), pesoCasaAdotado: 0.60 }, paulistao: { total: +sp.total.toFixed(2), pesoCasa: +sp.pesoCasa.toFixed(3) }, ridgeUf: f.ridgeUf, jogos: f.jogos };
+// Clubes estrangeiros e jogo continental: os números adotados saem do estudo integrado
+// (eval/integrado.mjs, partida KA, ajuste com 2022–2026), que não é refeito aqui.
+const cont = JSON.parse(fs.readFileSync(path.join(RAIZ, 'eval', 'out', 'integrado.json'), 'utf8')).KA['paises 2022-2026'];
+P.continentais = { total: +cont.total.toFixed(2), pesoCasa: cont.pesoCasa, pais: Object.fromEntries(Object.entries(cont.rho).map(([k, v]) => [k, v.v])), altitudePorKm: +cont.altitude.gamaPorKm.toFixed(2), pisoDaAltitude: 1500 };
 saida.parametros2027 = P;
 console.log(`\nParâmetros para 2027 (ρ; um ajuste só com ${f.jogos} jogos de 2022–2026; já na intensidade adotada):`);
 console.log(`  degrau da divisão (A = 0): ${Object.entries(P.degrau).map(([k, v]) => `${k === 'N' ? 'sem série' : k} ${v}`).join('  ')}`);
@@ -36,5 +40,6 @@ console.log(`  Série B: G12 ${P.serieB.g12} (inteiro); rebaixado ${P.serieB.reb
 console.log(`  Série D: rebaixado ${P.serieD.rebaixado}; estreante ${P.serieD.estreante} (metades)`);
 console.log(`  estado, Série D e sem série (metade): ${Object.entries(P.estado).map(([k, v]) => `${k} ${v}`).join(' ')}`);
 console.log(`  degrau paulista: ${Object.entries(P.paulista).map(([k, v]) => `${k === 'N' ? 'sem série' : k} ${v}`).join('  ')} | desconto do clube de Série A dentro do Paulistão: ${P.descontoSerieANoPaulistao}`);
+console.log(`  estrangeiros (média da Série A = 0): ${Object.entries(P.continentais.pais).map(([k, v]) => `${k} ${v}`).join(' ')} | altitude ${P.continentais.altitudePorKm} por km acima de ${P.continentais.pisoDaAltitude} m | jogo continental entre iguais: ${P.continentais.total} gols, mandante ${P.continentais.pesoCasa}`);
 console.log(`  Copa do Brasil entre iguais: ${P.copaDoBrasil.total} gols (mando pelos gols ${P.copaDoBrasil.pesoCasaPelosGols}; adotado 0,60) | Paulistão entre iguais: ${P.paulistao.total} gols, mandante ${P.paulistao.pesoCasa}`);
 fs.writeFileSync(path.join(RAIZ, 'eval', 'out', 'consolidado.json'), JSON.stringify(saida, null, 1) + '\n');

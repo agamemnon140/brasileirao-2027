@@ -19,11 +19,13 @@ export const diaBR = iso => { const [a, m, d] = iso.split('-').map(Number); retu
 export const hojeISO = () => new Date().toLocaleDateString('sv-SE', { timeZone: FUSO });
 
 // Rótulos curtos das colunas, para caber no celular.
-const CURTO = { titulo: 'Título', libertadores: 'Lib.', pre: 'Pré', sula: 'Sula', rebaixado: 'Queda', acesso: 'Acesso', direto: 'Direto', playoff: 'Playoff', classificado: 'Top 8', semi: 'Semi', final: 'Final', vice: 'Vice' };
+const CURTO = { titulo: 'Título', libertadores: 'Lib.', pre: 'Pré', sula: 'Sula', rebaixado: 'Queda', acesso: 'Acesso', direto: 'Direto', playoff: 'Playoff', classificado: 'Top 8', avanca: 'Top 4', semi: 'Semi', final: 'Final', vice: 'Vice', oitavas: 'Oit.', quartas: 'Quar.', grupos: 'Grupos' };
 export const curto = col => CURTO[col.id] || col.rotulo;
 
 export const serieDoClube = t => ENTRADAS.clubes[t]?.serie || null;
-export const seloDoClube = t => { const s = serieDoClube(t); return s ? `Série ${s}` : 'sem série'; };
+const PAIS = { ARG: 'Argentina', BOL: 'Bolívia', CHI: 'Chile', COL: 'Colômbia', ECU: 'Equador', PAR: 'Paraguai', PER: 'Peru', URU: 'Uruguai', VEN: 'Venezuela' };
+export const paisDoClube = t => ENTRADAS.clubes[t]?.pais || null;
+export const seloDoClube = t => { const p = paisDoClube(t); if (p) return PAIS[p] || p; const s = serieDoClube(t); return s ? `Série ${s}` : 'sem série'; };
 
 // Célula sombreada: a cor diz o tamanho da chance dentro da coluna; o número diz o valor.
 export function Chance({ v, max = 100, tom = 'bom', como = 'td' }) {

@@ -85,7 +85,55 @@ test('Paulistão A1: a tabela publicada é o sorteio, com 4 mandos para cada um 
   assert.equal(comps.A1.gols.descontoSerieA, P.descontoSerieANoPaulistao);
 });
 
-test('o que ainda não tem números está marcado, com o motivo', () => {
-  for (const id of ['D', 'CB', 'LIB', 'SULA']) { assert.ok(comps[id].aguardando.length > 20, id); assert.equal(comps[id].times, undefined); }
+test('todas as nove competições têm participantes; o que é projeção de lista ou de sorteio está marcado', () => {
   assert.deepEqual(G.competicoes.competicoes.map(c => c.grupo), ['nacional', 'nacional', 'nacional', 'nacional', 'copas', 'copas', 'copas', 'estadual', 'estadual']);
+  for (const c of G.competicoes.competicoes) { assert.equal(c.aguardando, undefined, c.id); assert.equal(new Set(c.times).size, c.times.length, `${c.id}: clube repetido`); for (const t of c.times) assert.ok(clubes[t], `${c.id}: ${t} fora de clubes.json`); }
+  for (const id of ['D', 'CB', 'LIB', 'SULA']) assert.ok(comps[id].projetada.length > 40 && comps[id].premissas.length >= 4, id);
+  for (const id of ['A', 'B', 'C', 'A1', 'A2']) assert.equal(comps[id].projetada, undefined, id);
+});
+
+test('Série D projetada: 16 grupos de seis, 96 clubes, os dois que caíram da Série C e a vaga em aberto', () => {
+  const D = comps.D;
+  assert.equal(D.grupos.length, 16); for (const g of D.grupos) assert.equal(g.times.length, 6, g.id);
+  conjunto(D.grupos.flatMap(g => g.times), D.times, 'os grupos são os 96');
+  for (const t of D.times) assert.equal(clubes[t].serie, 'D', t);
+  conjunto(D.times.filter(t => clubes[t].tipo === 'caiu'), composicao().caiu.C.map(id => Object.keys(clubes).find(t => clubes[t].cbf === id)), 'caíram da Série C');
+  assert.deepEqual(D.times.filter(t => clubes[t].vaga), ['Vaga em aberto (SC)']);
+  // nenhum clube das Séries A, B e C, nem quem subiu da Série D de 2026
+  for (const t of [...comps.A.times, ...comps.B.times, ...comps.C.times]) assert.ok(!D.times.includes(t), t);
+  // os paulistas da Série D são os mesmos clubes do Paulistão
+  conjunto(D.times.filter(t => clubes[t].uf === 'SP'), [...comps.A1.times, ...comps.A2.times].filter(t => clubes[t].serie === 'D'), 'paulistas da Série D');
+  const r = rhoDePartida(clubes['Itabaiana'], P); assert.ok(Math.abs(r.rho - (P.degrau.D + P.serieD.rebaixado + P.estado.SE)) < 1e-9, 'rebaixado da C: degrau + ajuste + estado');
+});
+
+test('Copa do Brasil projetada: 128 clubes, 36 na 1ª fase, 66 na 2ª, seis campeões na 3ª e a Série A na 5ª', () => {
+  const e = comps.CB.entradas;
+  assert.deepEqual([e.fase1.length, e.fase2.length, e.fase3.length, e.fase5.length], [36, 66, 6, 20]);
+  conjunto(e.fase5, comps.A.times, 'a Série A inteira entra na 5ª fase');
+  conjunto(e.fase3, ['Sport', 'Paysandu', 'Anápolis', 'Avaí', 'Maringá', 'Uberlândia'], 'campeões regionais e das Séries C e D (ou o seguinte, quando o campeão está na Série A)');
+  conjunto(Object.values(e).flat(), comps.CB.times, 'entradas = participantes');
+  assert.equal(comps.CB.times.filter(t => clubes[t].vaga).length, 6);
+  assert.deepEqual(comps.CB.fases.map(f => f.jogos), ['unico', 'unico', 'unico', 'unico', 'idaVolta', 'idaVolta', 'idaVolta', 'idaVolta', 'neutro']);
+});
+
+test('copas continentais: 47 e 44 clubes, os brasileiros publicados, país e altitude de cada estrangeiro', () => {
+  const L = comps.LIB.entradas, S = comps.SULA.entradas, br = l => l.filter(t => !clubes[t].pais);
+  assert.deepEqual([L.fase1.length, L.fase2.length, L.grupos.length], [6, 13, 28]);
+  conjunto(br(L.grupos), ['Palmeiras', 'Flamengo', 'Cruzeiro', 'Fluminense', 'Bahia', 'Grêmio'], 'Libertadores, grupos');
+  conjunto(br(L.fase2), ['Athletico-PR', 'Santos'], 'Libertadores, Fase 2');
+  conjunto(br(S.grupos), ['Red Bull Bragantino', 'Vasco', 'Atlético-MG', 'São Paulo', 'Corinthians', 'Coritiba'], 'Sul-Americana');
+  assert.equal(S.grupos.length, 12); assert.deepEqual(Object.keys(S.fase1).sort(), ['BOL', 'CHI', 'COL', 'ECU', 'PAR', 'PER', 'URU', 'VEN']);
+  for (const [p, l] of Object.entries(S.fase1)) { assert.equal(l.length, 4, p); for (const t of l) assert.equal(clubes[t].pais, p, t); }
+  assert.equal(comps.LIB.times.length, 47); assert.equal(comps.SULA.times.length, 44 + 47, 'a Sul-Americana lista também quem pode descer da Libertadores');
+  // a liga de cada país nos grupos da Libertadores: 6 da Argentina, 6 do Brasil, 2 de cada um dos outros
+  const porPais = {}; for (const t of L.grupos) porPais[clubes[t].pais || 'BRA'] = (porPais[clubes[t].pais || 'BRA'] || 0) + 1;
+  assert.deepEqual(porPais, { BRA: 6, ARG: 6, BOL: 2, CHI: 2, COL: 2, ECU: 2, PAR: 2, PER: 2, URU: 2, VEN: 2 });
+  for (const t of [...comps.LIB.times, ...comps.SULA.times]) { const c = clubes[t]; if (!c.pais) continue;
+    assert.ok(c.vaga ? c.alt === undefined : typeof c.alt === 'number', `${t}: altitude ou vaga`);
+    assert.deepEqual(rhoDePartida(c, P), { rho: P.continentais.pais[c.pais], pecas: [[`clube estrangeiro (${c.pais})`, P.continentais.pais[c.pais]]] }, t); }
+  assert.equal(clubes['Bolívar'].alt, 3640); assert.equal(clubes['Always Ready'].alt, 4090);
+  assert.deepEqual(comps.LIB.gols, { total: P.continentais.total, pesoCasa: P.continentais.pesoCasa });
+  assert.deepEqual([comps.LIB.altitude.porKm, comps.LIB.altitude.piso], [0.37, 1500]);
+  // casas possíveis de uma vaga: as dos clubes do país em 2022–2026; na Bolívia, quase todas na altitude
+  const bo = comps.LIB.altitude.casas.BOL; assert.ok(bo.length >= 20 && bo.filter(a => a > 2500).length > bo.length / 2 && bo.includes(416));
 });

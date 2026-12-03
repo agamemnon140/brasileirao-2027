@@ -1,0 +1,42 @@
+Drift alternativo: 12512 previsões de zona em 2022–2025 (escolha) e 3540 em 2026 (confirmação).
+
+2022–2025                70–80%: anunc → ocorr (erro)   ≥95%: anunc → ocorr (erro)   0,5–5%: anunc → ocorr   calibração   Brier
+  drift 15 (no ar)   75.12 → 76.03 (0.91; n=363)    99.00 → 97.71 (1.29; n=524)    2.33 → 1.73      0.89 pp     0.1022
+  drift 10           74.86 → 69.38 (5.48; n=369)    98.94 → 97.23 (1.70; n=578)    2.24 → 2.69      0.89 pp     0.1022
+  drift 5            74.81 → 65.90 (8.92; n=390)    98.88 → 97.09 (1.79; n=653)    2.13 → 3.68      2.13 pp     0.1033
+  sem drift          74.80 → 65.90 (8.91; n=390)    98.84 → 96.22 (2.63; n=714)    2.12 → 4.70      2.89 pp     0.1044
+  15 que cai         74.72 → 67.49 (7.24; n=366)    98.90 → 97.14 (1.76; n=630)    2.20 → 2.98      1.40 pp     0.1027
+
+2026
+  drift 15 (no ar)   74.60 → 83.47 (8.88; n=121)    99.02 → 97.85 (1.17; n=186)    2.26 → 0.83      2.30 pp     0.0909
+  drift 10           74.78 → 81.82 (7.04; n=110)    98.97 → 98.08 (0.89; n=208)    2.24 → 2.09      1.17 pp     0.0895
+  drift 5            75.21 → 79.84 (4.63; n=124)    98.97 → 97.85 (1.12; n=233)    2.27 → 3.54      1.16 pp     0.0883
+  sem drift          74.95 → 80.47 (5.51; n=128)    99.00 → 97.97 (1.03; n=246)    2.28 → 3.89      1.69 pp     0.0884
+  15 que cai         74.89 → 80.18 (5.29; n=111)    98.99 → 98.20 (0.79; n=222)    2.25 → 1.90      1.14 pp     0.0892
+
+Leitura (contra o drift 15):
+  drift 10     D1 NÃO · D2 sim · D3 sim · D4 sim → não passa   Brier de zona 2022–25 +0.0000 [−0.0010; +0.0011], 2026 −0.0014 [−0.0029; +0.0002]
+  drift 5      D1 NÃO · D2 sim · D3 NÃO · D4 sim → não passa   Brier de zona 2022–25 +0.0011 [−0.0011; +0.0034], 2026 −0.0026 [−0.0059; +0.0008]
+  sem drift    D1 NÃO · D2 NÃO · D3 NÃO · D4 sim → não passa   Brier de zona 2022–25 +0.0022 [−0.0007; +0.0053], 2026 −0.0025 [−0.0067; +0.0021]
+  15 que cai   D1 NÃO · D2 sim · D3 NÃO · D4 sim → não passa   Brier de zona 2022–25 +0.0005 [−0.0008; +0.0019], 2026 −0.0017 [−0.0036; +0.0003]
+  Passam: nenhuma.
+
+Ao lado. Por série, erro de calibração em 2022–2026 (pp): A: drift 15 1.17, drift 10 0.71, drift 5 2.19, sem drift 3.00, 15 que cai 1.06 | B: drift 15 1.99, drift 10 1.62, drift 5 1.80, sem drift 2.66, 15 que cai 1.86 | C: drift 15 2.21, drift 10 2.68, drift 5 3.13, sem drift 3.74, 15 que cai 2.77 | D: drift 15 1.66, drift 10 1.72, drift 5 1.56, sem drift 2.20, 15 que cai 1.54
+
+Ao lado. Pontos antes da 1ª rodada (p10–p50–p90 médios) contra os reais, 2022–2026:
+  Série A,  1º: real 78.2 · drift 15 75–83–92 (4/5) · drift 10 73–80–89 (4/5) · drift 5 69–76–84 (5/5) · sem drift 68–73–80 (3/5) · 15 que cai 75–82–92 (4/5)
+  Série A,  4º: real 65.8 · drift 15 63–68–73 (5/5) · drift 10 62–66–71 (5/5) · drift 5 60–64–68 (4/5) · sem drift 59–62–66 (3/5) · 15 que cai 63–68–73 (5/5)
+  Série A, 16º: real 43.4 · drift 15 35–39–43 (1/5) · drift 10 36–40–44 (5/5) · drift 5 39–43–46 (5/5) · sem drift 41–44–46 (5/5) · 15 que cai 35–39–43 (1/5)
+  Série A, 17º: real 41.6 · drift 15 32–36–41 (1/5) · drift 10 34–38–42 (2/5) · drift 5 37–41–44 (5/5) · sem drift 39–42–45 (4/5) · 15 que cai 32–36–41 (1/5)
+  Série B,  1º: real 71.8 · drift 15 73–80–89 (2/5) · drift 10 71–77–86 (3/5) · drift 5 67–73–81 (5/5) · sem drift 65–71–78 (5/5) · 15 que cai 72–79–88 (3/5)
+  Série B, 17º: real 40.4 · drift 15 33–37–41 (3/5) · drift 10 34–39–42 (3/5) · drift 5 38–41–44 (5/5) · sem drift 40–43–45 (2/5) · 15 que cai 33–37–41 (3/5)
+  Série C,  1º: real 36.0 · drift 15 36–40–45 (3/5) · drift 10 35–39–43 (3/5) · drift 5 34–37–41 (3/5) · sem drift 33–36–41 (4/5) · 15 que cai 36–40–45 (3/5)
+  Série C, 17º: real 20.2 · drift 15 16–18–20 (3/5) · drift 10 17–19–21 (4/5) · drift 5 18–20–22 (5/5) · sem drift 19–21–22 (5/5) · 15 que cai 16–19–21 (4/5)
+
+Ao lado. Título da Série A antes da 1ª rodada: a chance dada a quem foi campeão e ao favorito do modelo:
+  2022: drift 15 campeão 16.35%, favorito 16.35%* · drift 10 campeão 21.80%, favorito 22.40% · drift 5 campeão 35.05%, favorito 35.05%* · sem drift campeão 48.65%, favorito 48.65%* · 15 que cai campeão 18.15%, favorito 21.00%
+  2023: drift 15 campeão 20.80%, favorito 20.80%* · drift 10 campeão 27.50%, favorito 27.50%* · drift 5 campeão 44.15%, favorito 44.15%* · sem drift campeão 58.90%, favorito 58.90%* · 15 que cai campeão 22.70%, favorito 22.70%*
+  2024: drift 15 campeão 7.30%, favorito 12.50% · drift 10 campeão 6.95%, favorito 18.25% · drift 5 campeão 7.55%, favorito 29.70% · sem drift campeão 7.50%, favorito 37.10% · 15 que cai campeão 7.55%, favorito 14.05%
+  2025: drift 15 campeão 10.05%, favorito 13.00% · drift 10 campeão 10.50%, favorito 16.15% · drift 5 campeão 10.20%, favorito 24.50% · sem drift campeão 12.65%, favorito 30.55% · 15 que cai campeão 9.15%, favorito 15.55%
+  2026: drift 15 campeão 13.40%, favorito 13.40%* · drift 10 campeão 19.45%, favorito 19.45%* · drift 5 campeão 25.50%, favorito 25.50%* · sem drift campeão 34.50%, favorito 34.50%* · 15 que cai campeão 17.65%, favorito 17.65%*
+  (* o favorito do modelo foi o campeão)

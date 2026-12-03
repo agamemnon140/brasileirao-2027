@@ -26,7 +26,7 @@ export default function App({ inicial = {} }) {
   const [favorito, setFav] = useState(inicial.favorito || null);
   const [ajustes, setAj] = useState(inicial.ajustes || AJUSTES_PADRAO);
   const [placares, setPlacares] = useState(inicial.placares || {});
-  const [tema, setTemaEstado] = useState('auto'), [direcao, setDirecaoEstado] = useState('sumula');
+  const [tema, setTemaEstado] = useState('auto'), [direcao, setDirecaoEstado] = useState('gramado');
   const [calculadas, setCalculadas] = useState({}), [erro, setErro] = useState(null);
   const worker = useRef(null), pedidos = useRef(new Set());
 
@@ -35,18 +35,18 @@ export default function App({ inicial = {} }) {
     const f = lerGuardado('br27-favorito', null); if (f && ENTRADAS.clubes[f]) setFav(f);
     const a = lerGuardado('br27-ajustes', null); if (a && ['conservador', 'base', 'agressivo'].includes(a.preset) && [0, 15, 30].includes(a.drift)) setAj(a);
     const p = lerGuardado('br27-placares', null); if (p && typeof p === 'object') setPlacares(p);
-    try { const t = localStorage.getItem('br27-tema'); if (t === 'claro' || t === 'escuro') setTemaEstado(t); const d = localStorage.getItem('br27-direcao'); if (d === 'gramado' || d === 'canarinho') setDirecaoEstado(d); } catch { /* idem */ }
+    try { const t = localStorage.getItem('br27-tema'); if (t === 'claro' || t === 'escuro') setTemaEstado(t); const d = localStorage.getItem('br27-direcao'); if (d === 'sumula' || d === 'canarinho') setDirecaoEstado(d); } catch { /* idem */ }
   }, []);
   const setFavorito = t => { setFav(t); guardar('br27-favorito', t ? JSON.stringify(t) : null); };
   const setAjustes = a => { setAj(a); guardar('br27-ajustes', a); };
 
-  // Tema: o do aparelho até a pessoa escolher. Direção de cor: protótipo, três à escolha.
+  // Tema: o do aparelho até a pessoa escolher. Direção de cor: Gramado, com duas alternativas.
   useEffect(() => {
     const mq = window.matchMedia('(prefers-color-scheme: dark)');
     const aplicar = () => {
       const h = document.documentElement;
       h.dataset.tema = tema === 'auto' ? (mq.matches ? 'escuro' : 'claro') : tema;
-      if (direcao === 'sumula') delete h.dataset.direcao; else h.dataset.direcao = direcao;
+      h.dataset.direcao = direcao;
       document.querySelector('meta[name="theme-color"]')?.setAttribute('content', getComputedStyle(h).getPropertyValue('--estrutura').trim());
     };
     aplicar();
@@ -54,7 +54,7 @@ export default function App({ inicial = {} }) {
     return () => mq.removeEventListener('change', aplicar);
   }, [tema, direcao]);
   const setTema = t => { setTemaEstado(t); guardar('br27-tema', t === 'auto' ? null : t); };
-  const setDirecao = d => { setDirecaoEstado(d); guardar('br27-direcao', d === 'sumula' ? null : d); };
+  const setDirecao = d => { setDirecaoEstado(d); guardar('br27-direcao', d === 'gramado' ? null : d); };
 
   // "E se": placares digitados e ajustes do modelo. Com qualquer um dos dois, as chances da
   // competição aberta são refeitas no aparelho; sem nenhum, vale a projeção publicada.
@@ -132,7 +132,8 @@ export default function App({ inicial = {} }) {
           <p className="estado" role="status">Simulando {N_SIMS_NAVEGADOR.toLocaleString('pt-BR')} temporadas da {comp.nome} com as suas mudanças…</p>
         ) : (
           <>
-            <p className="estado">{comp.nome} {comp.ano}. {proj.tabelaOficial ? (proj.jogosRealizados ? `${proj.jogosRealizados} ${proj.jogosRealizados === 1 ? 'jogo' : 'jogos'} com placar.` : 'Tabela oficial, nenhum jogo disputado.') : 'Antes da tabela oficial.'}{cal ? ` De ${dataBR(cal.inicio).slice(0, 5)} a ${dataBR(cal.fim).slice(0, 5)}.` : ''} {chave ? 'Simulado no seu aparelho.' : `Projeção de ${dataHoraBR(PUBLICADA.geradoEm)}.`}</p>
+            <p className="estado">{comp.nome} {comp.ano}. {proj.tabelaOficial ? (proj.jogosRealizados ? `${proj.jogosRealizados} ${proj.jogosRealizados === 1 ? 'jogo' : 'jogos'} com placar.` : 'Tabela oficial, nenhum jogo disputado.') : comp.tipo === 'copa' ? 'Antes do sorteio oficial.' : 'Antes da tabela oficial.'}{cal ? ` De ${dataBR(cal.inicio).slice(0, 5)} a ${dataBR(cal.fim).slice(0, 5)}.` : ''} {chave ? 'Simulado no seu aparelho.' : `Projeção de ${dataHoraBR(PUBLICADA.geradoEm)}.`}</p>
+            {comp.projetada && <div className="aviso"><p><strong>Projeção sobre projeção.</strong> {comp.projetada}</p></div>}
             <Conteudo key={comp.id} comp={comp} proj={proj} estado={estado} eSe={eSe} favorito={favorito} inicial={inicial.seed} />
           </>
         ))}

@@ -61,8 +61,10 @@ export const valorDe = (linha, col) => linha[col.de][col.id] ?? 0;
 // ----------------------------------------------------------------------- 2028
 
 // Em que série cada clube joga em 2028, pelas chances de 2027 (decisão 20). Premissa: as
-// regras de acesso e descenso de 2027 valem para 2028. A Série C de 2028 tem 28 clubes: os
-// seis que sobem da Série D ainda não têm dono enquanto a D não é simulada.
+// regras de acesso e descenso de 2027 valem para 2028. A Série C de 2028 tem 28 clubes, seis
+// deles vindos da Série D. Quem joga a Série D de 2027 e não sobe não tem vaga garantida na
+// de 2028 (ela vem do estadual, das copas e do ranking), então a lista da Série D de 2028 só
+// tem os dois que caem da Série C.
 //   devolve { clubes: { nome: { de: série de 2027, A, B, C, D, caminhos: [[rótulo, %]] } }, series: { A: [...nomes por chance], ... }, vagasSemDono: { C: 6, D: ... } }
 export function composicao2028(entradas, projecao) {
   const P = id => Object.fromEntries((projecao.competicoes[id]?.linhas || []).map(l => [l.time, l])), out = {};
@@ -72,10 +74,14 @@ export function composicao2028(entradas, projecao) {
     out[t] = { de: 'B', A: sobe, B: 100 - sobe - cai, C: cai, D: 0, caminhos: [['sobe direto (1º ou 2º)', direto], ['sobe pelo playoff', sobe - direto], ['permanece na Série B', 100 - sobe - cai], ['cai para a Série C', cai]] }; }
   for (const [t, l] of Object.entries(pC)) { const sobe = l.ev.acesso, cai = l.zonas.rebaixado;
     out[t] = { de: 'C', A: 0, B: sobe, C: 100 - sobe - cai, D: cai, caminhos: [['sobe pelo quadrangular', sobe], ['permanece na Série C', 100 - sobe - cai], ['cai para a Série D', cai]] }; }
+  for (const [t, l] of Object.entries(P('D'))) { const sobe = l.ev.acesso; if (entradas.clubes[t]?.vaga) continue;
+    out[t] = { de: 'D', A: 0, B: 0, C: sobe, D: 0, caminhos: [['sobe da Série D', sobe], ['não sobe: a vaga na Série D de 2028 depende do estadual', 100 - sobe]] }; }
   for (const c of Object.values(out)) { for (const k of 'ABCD') c[k] = c2(Math.max(0, c[k])); c.caminhos = c.caminhos.map(([r, v]) => [r, c2(Math.max(0, v))]).filter(x => x[1] > 0); }
   const series = Object.fromEntries([...'ABCD'].map(s => [s, Object.keys(out).filter(t => out[t][s] > 0).sort((a, b) => out[b][s] - out[a][s])]));
   const tamanho = { A: 20, B: 20, C: 28, D: 96 }, esperado = Object.fromEntries([...'ABCD'].map(s => [s, c2(Object.values(out).reduce((a, c) => a + c[s], 0) / 100)]));
-  return { clubes: out, series, tamanho, esperado, semDono: { C: 6, D: tamanho.D - 2 } };
+  // vagas que a soma das chances não cobre: na C, as seis da Série D enquanto ela não tiver números
+  const temD = !!projecao.competicoes.D;
+  return { clubes: out, series, tamanho, esperado, semDono: { C: temD ? 0 : 6, D: tamanho.D - 2 }, temD };
 }
 
 // ----------------------------------------------------------------------- arquivo

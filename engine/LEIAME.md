@@ -17,3 +17,7 @@ O motor de 2027 fica por cima, em arquivos próprios:
   `test/simulacao.test.mjs` exige que, com uma liga só, ele dê a mesma tabela que `liga.mjs`
   em cada simulação.
 - `competicoes.mjs` e `projecao.mjs`: formatos, Monte Carlo e o que a tela mostra.
+- `copas.mjs`: o que tem sorteio e mata-mata longo (Série D, Copa do Brasil, Libertadores,
+  Sul-Americana). Sorteia os confrontos a cada temporada com um gerador à parte, aplica o
+  drift por data de jogo e, nas continentais, a altitude. `test/copas.test.mjs` confere a
+  chave da Série D com os jogos de 2026 da CBF.

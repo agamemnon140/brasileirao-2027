@@ -64,5 +64,22 @@
   "pesoCasa": 0.563
  },
  "ridgeUf": 10,
- "jogos": 9360
+ "jogos": 9360,
+ "continentais": {
+  "total": 2.25,
+  "pesoCasa": 0.563,
+  "pais": {
+   "ARG": -0.048,
+   "BOL": -0.803,
+   "CHI": -0.335,
+   "COL": -0.251,
+   "ECU": -0.273,
+   "PAR": -0.304,
+   "PER": -0.484,
+   "URU": -0.286,
+   "VEN": -0.636
+  },
+  "altitudePorKm": 0.37,
+  "pisoDaAltitude": 1500
+ }
 }

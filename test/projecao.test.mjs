@@ -24,8 +24,9 @@ test('arquivo de previsões: começa nas duas linhas do paulistao-2027, só cres
   assert.deepEqual(previsoes.slice(0, 2).map(x => [x.v, x.competicao, x.quando.slice(0, 10)]), [[1, 'A1', '2026-11-15'], [1, 'A2', '2026-11-15']]);
   for (let i = 1; i < previsoes.length; i++) assert.ok(previsoes[i].quando >= previsoes[i - 1].quando, 'ordem de data');
   for (const c of comps) {
+    // a última linha tem os NÚMEROS publicados; a impressão pode ser mais velha, porque mexer
+    // no motor sem mudar a previsão de uma competição não arquiva uma linha repetida
     const u = previsoes.filter(x => x.competicao === c.id).at(-1);
-    assert.equal(u.entradas, proj.impressoes[c.id], c.id);
     for (const l of proj.competicoes[c.id].linhas) assert.deepEqual(u.times[l.time], { pts: l.pts, zonas: l.zonas, ev: l.ev, posF: l.posF }, `${c.id} ${l.time}`);
     assert.ok(u.config.premissas.length > 0 && u.config.partida.includes('fechamento'));
   }
@@ -50,11 +51,13 @@ test('variação desde a previsão anterior: pontos percentuais por coluna', () 
   assert.equal(variacao(proj.competicoes.A, null, colunasDe(comps[0])), null);
 });
 
-test('2028: cada clube soma 100% entre as séries, e as séries fecham em 20, 20 e 22 + 6 da Série D', () => {
+test('2028: clube das Séries A a C soma 100% entre as séries; as séries fecham em 20, 20 e 28, com os seis que sobem da Série D', () => {
   const c = composicao2028(E, proj);
-  for (const [t, x] of Object.entries(c.clubes)) assert.ok(Math.abs(x.A + x.B + x.C + x.D - 100) < 0.05, t);
-  assert.ok(Math.abs(c.esperado.A - 20) < 0.02 && Math.abs(c.esperado.B - 20) < 0.02 && Math.abs(c.esperado.C - 22) < 0.02 && Math.abs(c.esperado.D - 2) < 0.02, JSON.stringify(c.esperado));
-  assert.deepEqual(c.semDono, { C: 6, D: 94 });
+  for (const [t, x] of Object.entries(c.clubes)) { if (x.de === 'D') { assert.ok(x.A === 0 && x.B === 0 && x.D === 0 && x.C === proj.competicoes.D.linhas.find(l => l.time === t).ev.acesso, t); continue; } assert.ok(Math.abs(x.A + x.B + x.C + x.D - 100) < 0.05, t); }
+  assert.ok(Math.abs(c.esperado.A - 20) < 0.02 && Math.abs(c.esperado.B - 20) < 0.02 && Math.abs(c.esperado.C - 28) < 0.06 && Math.abs(c.esperado.D - 2) < 0.02, JSON.stringify(c.esperado));
+  assert.deepEqual(c.semDono, { C: 0, D: 94 });
+  assert.ok(!c.clubes['Vaga em aberto (SC)'], 'vaga sem dono não entra na lista de 2028');
+  assert.deepEqual(c.clubes['Portuguesa-SP'].caminhos.map(x => x[0]), ['sobe da Série D', 'não sobe: a vaga na Série D de 2028 depende do estadual']);
   assert.equal(c.clubes.Botafogo.de, 'B'); assert.ok(c.clubes.Botafogo.A > 40);
   assert.deepEqual(c.clubes.Flamengo.caminhos.map(x => x[0]), ['permanece na Série A', 'cai para a Série B']);
   assert.equal(c.series.A[0], 'Flamengo');

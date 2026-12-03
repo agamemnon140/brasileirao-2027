@@ -45,7 +45,7 @@ import { novaCampanha, faseDeLiga, ordenar, chaves } from '../engine/simulacao.m
 import { mulberry32 } from '../engine/rng.mjs';
 import { CFG_MODELO } from '../engine/config.mjs';
 
-const N_SIMS = 2000, PASSO = 2, FINAL = { ...DESENHO, sp: true, spA: true }, TODOS = [...ANOS_ESCOLHA, ANO_CONFIRMA];
+export const N_SIMS = 2000, PASSO = 2, FINAL = { ...DESENHO, sp: true, spA: true }, TODOS = [...ANOS_ESCOLHA, ANO_CONFIRMA];
 const APP_2026 = { A: { total: 2.50, pesoCasa: 0.652 }, B: { total: 2.20, pesoCasa: 0.583 }, C: { total: 2.20, pesoCasa: 0.583 }, D: { total: 2.65, pesoCasa: 0.604 } };
 const B = carregarBrasil(), P = carregarPaulistao(), treino = ano => ANOS_ESCOLHA.filter(a => a !== ano);
 
@@ -61,18 +61,20 @@ const mlDe = l => ({ mc: l.total * l.pesoCasa, mf: l.total * (1 - l.pesoCasa) })
 
 // Simula o resto de uma fase de liga nS vezes e devolve a contagem de posição de cada time e,
 // se pedido, os pontos de quem ficou em cada posição.
-function simular({ n, jogos, fixos, at0, df0, gols, rodadaReal, criterio, seed, guardarPontos }) {
+export function simular({ n, jogos, fixos, at0, df0, gols, rodadaReal, criterio, seed, guardarPontos, sigma = CFG_MODELO.drift }) {
   const rnd = mulberry32(seed), rndD = mulberry32((seed ^ 0x5bd1e995) >>> 0), todos = Array.from({ length: n }, (_, i) => i);
   const posF = new Int32Array(n * n), pts = guardarPontos ? Array.from({ length: n }, () => []) : null;
   for (let s = 0; s < N_SIMS; s++) {
-    const T = faseDeLiga({ n, jogos, fixos, at: Float64Array.from(at0), df: Float64Array.from(df0), gols, sigma: CFG_MODELO.drift, rodadaReal, rnd, T: novaCampanha(n) });
+    const T = faseDeLiga({ n, jogos, fixos, at: Float64Array.from(at0), df: Float64Array.from(df0), gols, sigma, rodadaReal, rnd, T: novaCampanha(n) });
     const ord = ordenar(T, todos, criterio, chaves(n, rndD));
     for (let p = 0; p < n; p++) { posF[ord[p] * n + p]++; if (pts) pts[p].push(T.P[ord[p]]); }
   }
   return { posF, pts };
 }
 
-function rodarAno(ano) {
+// `variantes`: outras formas de drift para o motor NOVO, { nome: (totalDeRodadas) => sigma },
+// onde sigma é um número ou uma função da rodada. Cada previsão ganha um campo por variante.
+export function rodarAno(ano, variantes = {}) {
   const fit = fitDe(treino(ano), FINAL);
   const jogos = [...B.jogos.filter(g => g.ano === ano).map(g => ({ ...g, ord: 1 })), ...P.jogos.filter(g => g.ano === ano).map(g => ({ ...g, ord: 0 }))].sort((a, b) => a.data.localeCompare(b.data) || a.ord - b.ord);
   const clubes = [...new Set(jogos.flatMap(g => [g.casa, g.fora]))];
@@ -107,16 +109,18 @@ function rodarAno(ano) {
     const fixos = tab.map(g => (g.data < ev.data ? [g.gc, g.gf] : null)), seed = (ano * 1000 + r) ^ (chave => { let h = 0; for (const ch of chave) h = (h * 31 + ch.charCodeAt(0)) | 0; return h; })(ev.chave);
     const novo = simular({ n, jogos: jg, fixos, at0: times.map(t => forca.atk[t] / K[serie].Ka), df0: times.map(t => forca.def[t] / K[serie].Kd), gols: mlDe(LIGA[serie]), rodadaReal: r, criterio: 'cbf', seed, guardarPontos: r === 0 });
     const velho = simular({ n, jogos: jg, fixos, at0: times.map(t => v.forca.atk[t]), df0: times.map(t => v.forca.def[t]), gols: mlDe(APP_2026[serie]), rodadaReal: r, criterio: 'sorteio', seed, guardarPontos: r === 0 });
+    const outras = Object.fromEntries(Object.entries(variantes).map(([nome, f]) => [nome, simular({ n, jogos: jg, fixos, at0: times.map(t => forca.atk[t] / K[serie].Ka), df0: times.map(t => forca.def[t] / K[serie].Kd), gols: mlDe(LIGA[serie]), rodadaReal: r, criterio: 'cbf', seed, guardarPontos: r === 0, sigma: f(maxR) })]));
     // o que aconteceu: a tabela final da fase de liga
     const T = novaCampanha(n); for (const g of tab) { const c = idx[g.casa], f = idx[g.fora]; T.J[c]++; T.J[f]++; T.GP[c] += g.gc; T.GP[f] += g.gf; T.SG[c] += g.gc - g.gf; T.SG[f] += g.gf - g.gc; if (g.gc > g.gf) { T.P[c] += 3; T.V[c]++; } else if (g.gc < g.gf) { T.P[f] += 3; T.V[f]++; } else { T.P[c]++; T.P[f]++; } }
     const real = ordenar(T, times.map((_, i) => i), 'sorteio', times.map((_, i) => i)), posReal = new Array(n); real.forEach((i, p) => { posReal[i] = p + 1; });
     for (const [zona, de, ate2] of zonasDe(serie, ano, n)) for (let i = 0; i < n; i++) {
       const soma = pf => { let s = 0; for (let p = de - 1; p < ate2; p++) s += pf[i * n + p]; return s / N_SIMS; };
-      out.push({ ano, serie, r, quarto: Math.min(3, Math.floor(4 * r / maxR)), zona, clube: `${ano}|${serie}|${times[i]}`, novo: soma(novo.posF), velho: soma(velho.posF), y: posReal[i] >= de && posReal[i] <= ate2 ? 1 : 0 });
+      out.push({ ano, serie, r, quarto: Math.min(3, Math.floor(4 * r / maxR)), zona, clube: `${ano}|${serie}|${times[i]}`, time: times[i], novo: soma(novo.posF), velho: soma(velho.posF), ...Object.fromEntries(Object.entries(outras).map(([nome, o]) => [nome, soma(o.posF)])), y: posReal[i] >= de && posReal[i] <= ate2 ? 1 : 0 });
     }
     if (r === 0 && serie !== 'D') for (const p of serie === 'C' ? [1, 8, 17] : [1, 4, 16, 17]) {
       const q = (arr, x) => [...arr].sort((a, b) => a - b)[Math.floor(arr.length * x)];
-      pontos.push({ ano, serie, pos: p, real: T.P[real[p - 1]], novo: [q(novo.pts[p - 1], 0.1), q(novo.pts[p - 1], 0.5), q(novo.pts[p - 1], 0.9)], velho: [q(velho.pts[p - 1], 0.1), q(velho.pts[p - 1], 0.5), q(velho.pts[p - 1], 0.9)] });
+      const tres = arr => [q(arr, 0.1), q(arr, 0.5), q(arr, 0.9)];
+      pontos.push({ ano, serie, pos: p, real: T.P[real[p - 1]], novo: tres(novo.pts[p - 1]), velho: tres(velho.pts[p - 1]), ...Object.fromEntries(Object.entries(outras).map(([nome, o]) => [nome, tres(o.pts[p - 1])])) });
     }
   }
   return { out, pontos };
@@ -124,13 +128,13 @@ function rodarAno(ano) {
 
 // ---------------------------------------------------------------------- métricas
 const FAIXAS_10 = Array.from({ length: 10 }, (_, i) => [i / 10, (i + 1) / 10]);
-const FAIXAS_FINAS = [[0, 0.005], [0.005, 0.02], [0.02, 0.05], [0.05, 0.1], [0.1, 0.2], [0.2, 0.3], [0.3, 0.4], [0.4, 0.5], [0.5, 0.6], [0.6, 0.7], [0.7, 0.8], [0.8, 0.9], [0.9, 0.95], [0.95, 0.98], [0.98, 0.995], [0.995, 1.0001]];
-function faixas(prevs, campo, lista) {
+export const FAIXAS_FINAS = [[0, 0.005], [0.005, 0.02], [0.02, 0.05], [0.05, 0.1], [0.1, 0.2], [0.2, 0.3], [0.3, 0.4], [0.4, 0.5], [0.5, 0.6], [0.6, 0.7], [0.7, 0.8], [0.8, 0.9], [0.9, 0.95], [0.95, 0.98], [0.98, 0.995], [0.995, 1.0001]];
+export function faixas(prevs, campo, lista) {
   return lista.map(([a, b]) => { const f = prevs.filter(x => x[campo] >= a && x[campo] < b), n = f.length;
     return { de: a, ate: Math.min(b, 1), n, anunciado: n ? f.reduce((s, x) => s + x[campo], 0) / n : null, ocorrido: n ? f.reduce((s, x) => s + x.y, 0) / n : null }; });
 }
-const ece = (prevs, campo) => { const f = faixas(prevs.map(x => ({ ...x, [campo]: Math.min(x[campo], 0.999999) })), campo, FAIXAS_10), N = prevs.length; return f.reduce((s, x) => s + (x.n ? x.n * Math.abs(x.anunciado - x.ocorrido) : 0), 0) / N; };
-const brier = (prevs, campo) => prevs.reduce((s, x) => s + (x[campo] - x.y) ** 2, 0) / prevs.length;
+export const ece = (prevs, campo) => { const f = faixas(prevs.map(x => ({ ...x, [campo]: Math.min(x[campo], 0.999999) })), campo, FAIXAS_10), N = prevs.length; return f.reduce((s, x) => s + (x.n ? x.n * Math.abs(x.anunciado - x.ocorrido) : 0), 0) / N; };
+export const brier = (prevs, campo) => prevs.reduce((s, x) => s + (x[campo] - x.y) ** 2, 0) / prevs.length;
 // diferença de Brier (novo − velho) com intervalo por reamostragem de clube-temporada
 function difBrier(prevs, nB = 2000) {
   const porClube = {}; for (const x of prevs) { const c = (porClube[x.clube] ||= { s: 0, n: 0 }); c.s += (x.novo - x.y) ** 2 - (x.velho - x.y) ** 2; c.n++; }
