@@ -90,6 +90,8 @@ class Caixas(HTMLParser):
             self.cur['placar'] = t
         elif c['tipo'] == 'fora' and self.cur is not None:
             self.cur.update({'fora': t, 'foraArtigo': c['link'], 'foraPais': c['pais']})
+        elif c['tipo'] == 'local' and self.cur is not None and self.cur.get('fora') and not self.cur.get('local'):
+            self.cur['local'] = t          # "Estádio, Cidade", como está na caixa
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
@@ -99,6 +101,8 @@ class Caixas(HTMLParser):
                 self.cab = {'tag': tag, 'texto': ''}
                 return
             tipo = 'casa' if 'fhome' in cls else 'fora' if 'faway' in cls else 'placar' if 'fscore' in cls else 'data' if 'fdate' in cls else None
+            if tipo is None and 'location' in (a.get('itemprop') or '').split():
+                tipo = 'local'
             if tipo and tag not in VAZIAS:
                 self._abre(tipo, tag)
             return
@@ -289,7 +293,7 @@ def jogos_da(html, papel):
         out.append({'papel': papel, 'secao': ' / '.join(x for x in r['secao'] if x), 'data': r.get('data'), 'data_texto': r.get('data_texto'),
                     'casa': r['casa'], 'casaArtigo': r.get('casaArtigo'), 'casaPais': r.get('casaPais'),
                     'fora': r['fora'], 'foraArtigo': r.get('foraArtigo'), 'foraPais': r.get('foraPais'),
-                    'gc': int(m.group(1)) if m else None, 'gf': int(m.group(2)) if m else None, 'placar': r.get('placar')})
+                    'gc': int(m.group(1)) if m else None, 'gf': int(m.group(2)) if m else None, 'placar': r.get('placar'), 'local': r.get('local')})
     return out
 
 
