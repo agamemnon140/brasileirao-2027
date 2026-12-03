@@ -1,6 +1,6 @@
 // Rede primeiro, cópia guardada quando não há rede. Com rede, o app está sempre na versão
 // publicada; sem rede, abre a última que foi vista.
-const CACHE = 'paulistao-2027-v1';
+const CACHE = 'brasileirao-2027-v1';
 // A cópia vale seja qual for o cabeçalho Vary do servidor: o pedido que a guardou e o que
 // a procura (um <script type="module">, um worker) não têm os mesmos cabeçalhos.
 const ACHAR = { ignoreSearch: true, ignoreVary: true };

@@ -1,0 +1,15 @@
+// O que o app carrega: as entradas da temporada (as mesmas que a Action usa), a projeção
+// publicada e a série da Evolução. Tudo entra no pacote; sem rede o app abre igual.
+import clubes from '../data/2027/clubes.json';
+import parametros from '../data/2027/parametros.json';
+import competicoes from '../data/2027/competicoes.json';
+import resultados from '../data/2027/resultados.json';
+import publicada from '../data/2027/projecao.json';
+import evolucao from '../data/2027/evolucao.json';
+
+export const ENTRADAS = { clubes: clubes.clubes, parametros, competicoes: competicoes.competicoes, resultados: resultados.jogos };
+export const COMPETICOES = ENTRADAS.competicoes;
+export const PUBLICADA = publicada;
+export const EVOLUCAO = evolucao.competicoes;
+export const GRUPOS = [['nacional', 'Nacional'], ['copas', 'Copas'], ['estadual', 'Estadual']];
+export const CLUBES = Object.keys(ENTRADAS.clubes).sort((a, b) => a.localeCompare(b, 'pt-BR'));
