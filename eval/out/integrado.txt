@@ -1,0 +1,38 @@
+Clubes brasileiros nas copas continentais ligados ao id da CBF: 2022: 15, 2023: 14, 2024: 14, 2025: 14, 2026: 14
+
+=== Partida KA ===
+continental, motor único × copas isoladas [todos os jogos continentais]: 2022–25 −0.0028 [−0.0060; +0.0004] n=1248 · anos 3/4 (−0.0040 +0.0008 −0.0002 −0.0081) · 2026 −0.0010 [−0.0076; +0.0058] n=312 · calib 1.59→1.34 pp · não adota (falha a)
+continental, motor único × copas isoladas [jogos com brasileiro]: 2022–25 −0.0067 [−0.0143; +0.0008] n=546 · anos 3/4 (−0.0084 +0.0005 −0.0012 −0.0185) · 2026 −0.0026 [−0.0177; +0.0127] n=136 · calib 2.26→1.81 pp · não adota (falha a)
+peso continental 0 × 1 [jogos do Brasil]: 2022–25 +0.0002 [−0.0004; +0.0009] n=6432 · anos 1/4 (+0.0002 +0.0010 +0.0000 −0.0003) · 2026 +0.0003 [−0.0006; +0.0013] n=1744 · calib 0.96→0.97 pp · não adota (falha a, falha b, falha c)
+peso continental 0 × 1 [jogos continentais com brasileiro]: 2022–25 −0.0007 [−0.0038; +0.0024] n=546 · anos 3/4 (+0.0051 −0.0032 −0.0031 −0.0017) · 2026 −0.0029 [−0.0082; +0.0022] n=136 · calib 1.81→2.07 pp · não adota (falha a)
+peso continental 0 × 1 [Série A]: 2022–25 +0.0013 [−0.0013; +0.0039] n=1520 · anos 1/4 (+0.0010 +0.0034 +0.0011 −0.0001) · 2026 +0.0011 [−0.0029; +0.0050] n=380 · calib 1.49→1.76 pp · não adota (falha a, falha b, falha c)
+peso continental 0.5 × 1 [jogos do Brasil]: 2022–25 −0.0000 [−0.0004; +0.0003] n=6432 · anos 3/4 (−0.0001 +0.0004 −0.0001 −0.0003) · 2026 +0.0001 [−0.0004; +0.0005] n=1744 · calib 0.96→0.98 pp · não adota (falha a, falha c)
+peso continental 0.5 × 1 [jogos continentais com brasileiro]: 2022–25 −0.0006 [−0.0021; +0.0009] n=546 · anos 3/4 (+0.0022 −0.0017 −0.0017 −0.0011) · 2026 −0.0016 [−0.0042; +0.0009] n=136 · calib 1.81→1.60 pp · não adota (falha a)
+peso continental 0.5 × 1 [Série A]: 2022–25 +0.0001 [−0.0012; +0.0013] n=1520 · anos 3/4 (−0.0005 +0.0012 −0.0000 −0.0005) · 2026 +0.0003 [−0.0017; +0.0022] n=380 · calib 1.49→1.52 pp · não adota (falha a, falha c)
+  países 2022-2025 (ρ na escala do motor, média da Série A = 0): ARG -0.04±0.04  BOL -0.51±0.06  CHI -0.36±0.05  COL -0.19±0.05  ECU -0.10±0.05  PAR -0.30±0.05  PER -0.40±0.06  URU -0.31±0.06  VEN -0.70±0.06  | total 2.349, pesoCasa 0.602
+  países 2022-2026 (ρ na escala do motor, média da Série A = 0): ARG -0.04±0.03  BOL -0.52±0.05  CHI -0.33±0.05  COL -0.20±0.05  ECU -0.10±0.05  PAR -0.29±0.05  PER -0.39±0.05  URU -0.29±0.05  VEN -0.64±0.05  | total 2.311, pesoCasa 0.6
+
+=== Partida K2 ===
+continental, motor único × copas isoladas [todos os jogos continentais]: 2022–25 −0.0029 [−0.0060; +0.0004] n=1248 · anos 3/4 (−0.0039 +0.0009 −0.0003 −0.0081) · 2026 −0.0010 [−0.0075; +0.0058] n=312 · calib 1.59→1.33 pp · não adota (falha a)
+continental, motor único × copas isoladas [jogos com brasileiro]: 2022–25 −0.0067 [−0.0143; +0.0008] n=546 · anos 3/4 (−0.0083 +0.0006 −0.0015 −0.0185) · 2026 −0.0026 [−0.0177; +0.0127] n=136 · calib 2.26→1.90 pp · não adota (falha a)
+peso continental 0 × 1 [jogos do Brasil]: 2022–25 +0.0002 [−0.0004; +0.0009] n=6432 · anos 1/4 (+0.0002 +0.0010 +0.0000 −0.0003) · 2026 +0.0003 [−0.0006; +0.0013] n=1744 · calib 0.74→0.72 pp · não adota (falha a, falha b, falha c)
+peso continental 0 × 1 [jogos continentais com brasileiro]: 2022–25 −0.0007 [−0.0038; +0.0024] n=546 · anos 3/4 (+0.0052 −0.0031 −0.0032 −0.0017) · 2026 −0.0029 [−0.0082; +0.0022] n=136 · calib 1.90→1.97 pp · não adota (falha a)
+peso continental 0 × 1 [Série A]: 2022–25 +0.0013 [−0.0013; +0.0039] n=1520 · anos 1/4 (+0.0009 +0.0034 +0.0011 −0.0002) · 2026 +0.0011 [−0.0029; +0.0050] n=380 · calib 1.50→1.70 pp · não adota (falha a, falha b, falha c)
+peso continental 0.5 × 1 [jogos do Brasil]: 2022–25 −0.0000 [−0.0004; +0.0003] n=6432 · anos 3/4 (−0.0001 +0.0004 −0.0001 −0.0003) · 2026 +0.0001 [−0.0004; +0.0005] n=1744 · calib 0.74→0.72 pp · não adota (falha a, falha c)
+peso continental 0.5 × 1 [jogos continentais com brasileiro]: 2022–25 −0.0006 [−0.0021; +0.0009] n=546 · anos 3/4 (+0.0022 −0.0017 −0.0018 −0.0011) · 2026 −0.0016 [−0.0042; +0.0009] n=136 · calib 1.90→1.76 pp · não adota (falha a)
+peso continental 0.5 × 1 [Série A]: 2022–25 +0.0000 [−0.0012; +0.0013] n=1520 · anos 3/4 (−0.0005 +0.0012 −0.0000 −0.0005) · 2026 +0.0003 [−0.0017; +0.0022] n=380 · calib 1.50→1.57 pp · não adota (falha a, falha c)
+  países 2022-2025 (ρ na escala do motor, média da Série A = 0): ARG -0.04±0.04  BOL -0.51±0.06  CHI -0.36±0.05  COL -0.19±0.05  ECU -0.10±0.05  PAR -0.30±0.05  PER -0.40±0.06  URU -0.31±0.06  VEN -0.70±0.06  | total 2.349, pesoCasa 0.602
+  países 2022-2026 (ρ na escala do motor, média da Série A = 0): ARG -0.04±0.03  BOL -0.52±0.05  CHI -0.33±0.05  COL -0.20±0.05  ECU -0.10±0.05  PAR -0.29±0.05  PER -0.39±0.05  URU -0.29±0.05  VEN -0.64±0.05  | total 2.311, pesoCasa 0.6
+
+=== Partida K0 ===
+continental, motor único × copas isoladas [todos os jogos continentais]: 2022–25 −0.0018 [−0.0045; +0.0009] n=1248 · anos 3/4 (−0.0020 +0.0014 −0.0015 −0.0051) · 2026 −0.0008 [−0.0065; +0.0050] n=312 · calib 1.59→1.46 pp · não adota (falha a)
+continental, motor único × copas isoladas [jogos com brasileiro]: 2022–25 −0.0041 [−0.0103; +0.0023] n=546 · anos 3/4 (−0.0040 +0.0026 −0.0034 −0.0120) · 2026 −0.0020 [−0.0152; +0.0116] n=136 · calib 2.26→2.02 pp · não adota (falha a)
+peso continental 0 × 1 [jogos do Brasil]: 2022–25 +0.0003 [−0.0004; +0.0009] n=6432 · anos 1/4 (+0.0005 +0.0010 +0.0000 −0.0005) · 2026 +0.0003 [−0.0007; +0.0013] n=1744 · calib 1.04→0.95 pp · não adota (falha a, falha b, falha c)
+peso continental 0 × 1 [jogos continentais com brasileiro]: 2022–25 −0.0003 [−0.0035; +0.0029] n=546 · anos 3/4 (+0.0067 −0.0033 −0.0037 −0.0008) · 2026 −0.0031 [−0.0081; +0.0017] n=136 · calib 2.02→2.20 pp · não adota (falha a)
+peso continental 0 × 1 [Série A]: 2022–25 +0.0015 [−0.0012; +0.0042] n=1520 · anos 1/4 (+0.0019 +0.0038 +0.0012 −0.0008) · 2026 +0.0013 [−0.0028; +0.0054] n=380 · calib 1.45→1.34 pp · não adota (falha a, falha b, falha c)
+peso continental 0.5 × 1 [jogos do Brasil]: 2022–25 −0.0000 [−0.0004; +0.0003] n=6432 · anos 3/4 (−0.0000 +0.0004 −0.0001 −0.0004) · 2026 +0.0001 [−0.0004; +0.0005] n=1744 · calib 1.04→0.98 pp · não adota (falha a, falha c)
+peso continental 0.5 × 1 [jogos continentais com brasileiro]: 2022–25 −0.0004 [−0.0019; +0.0012] n=546 · anos 3/4 (+0.0029 −0.0018 −0.0020 −0.0007) · 2026 −0.0017 [−0.0041; +0.0006] n=136 · calib 2.02→2.11 pp · não adota (falha a)
+peso continental 0.5 × 1 [Série A]: 2022–25 +0.0001 [−0.0012; +0.0014] n=1520 · anos 2/4 (−0.0001 +0.0014 +0.0001 −0.0008) · 2026 +0.0004 [−0.0016; +0.0024] n=380 · calib 1.45→1.34 pp · não adota (falha a, falha b, falha c)
+  países 2022-2025 (ρ na escala do motor, média da Série A = 0): ARG -0.09±0.04  BOL -0.56±0.06  CHI -0.41±0.05  COL -0.24±0.05  ECU -0.15±0.05  PAR -0.35±0.05  PER -0.45±0.06  URU -0.36±0.06  VEN -0.75±0.06  | total 2.353, pesoCasa 0.602
+  países 2022-2026 (ρ na escala do motor, média da Série A = 0): ARG -0.09±0.03  BOL -0.57±0.05  CHI -0.37±0.05  COL -0.25±0.05  ECU -0.16±0.05  PAR -0.34±0.05  PER -0.44±0.05  URU -0.34±0.05  VEN -0.68±0.05  | total 2.314, pesoCasa 0.6
+

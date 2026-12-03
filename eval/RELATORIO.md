@@ -1,0 +1,213 @@
+# Backtests de dezembro de 2026: Copa do Brasil, copas continentais e xG
+
+Feito em 03/12/2026, no ramo `eval/backtests-dez-2026`. Régua fixada pelo dono antes de
+qualquer número (R1, abaixo). O estudo de xG **não rodou**: a regra R2 pede xG de verdade e
+a coleta não tem fonte de xG por jogo; o substituto por finalizações não foi usado.
+
+## Em uma tela
+
+| Pergunta | Resultado pela R1 | Tamanho |
+|---|---|---|
+| Degrau do país para clube estrangeiro | **Passa** | Brier −0,035 nos jogos continentais; −0,050 em Brasil × estrangeiro |
+| Ordem do clube dentro do país, por cima do degrau | Não passa, por um fio | −0,0020, IC [−0,0040; +0,0000]; melhora nos 4 anos e em 2026 |
+| Mando diferente por país (altitude) | Não passa | −0,0011, 2 de 4 anos |
+| Memória do ano anterior e ajuste de quem subiu, **só na Série A** | **Passa** (variante definida depois de ver os cortes) | −0,0011 em todos os jogos; −0,0039 nos da Série A |
+| Memória e troca de divisão em todas as séries | Não passa, por 0,0001 | −0,0013, IC [−0,0027; +0,0001]; 2026 confirma (−0,0045) |
+| Degrau do estado (Série D e clubes sem série) | Não passa | −0,0002 sobre a anterior |
+| Mando da Copa do Brasil: 0,60 contra 0,652 | Empate | pelos gols 0,605 [0,579; 0,631]; pelo Brier não se distingue |
+| Peso da Copa do Brasil na força: 0 · 0,5 · 1,5 · 2 contra 1 | Nenhum bate o 1 | 1,5 e 2 pioram; 0 e 0,5 empatam |
+| Peso do jogo continental na força do brasileiro: 0 · 0,5 contra 1 | Nenhum bate o 1 | diferenças abaixo de 0,0005 |
+| Um motor só (brasileiro entra na copa continental com a força do motor) | Não piora; ganho não fecha o intervalo | −0,0028 [−0,0060; +0,0004] |
+
+Brier por jogo: soma dos três desfechos, menor é melhor. Intervalos de 95%.
+
+## A régua (R1)
+
+Uma candidata é adotada, contra a base, se:
+
+- (a) a melhora agregada do Brier por jogo em 2022–2025 tem intervalo de 95% que exclui o
+  zero, cada ano previsto com parâmetros ajustados nos outros três;
+- (b) melhora em pelo menos 3 dos 4 anos;
+- (c) não piora em 2026, que só confirma (previsto com parâmetros de 2022–2025);
+- (d) passa na porteira de calibração;
+- empate → fica a mais simples.
+
+Duas leituras que a regra não fixava e que foram fixadas no código antes de rodar
+(`eval/lib/metricas.mjs`): em (c) vale a leitura estrita, média da diferença em 2026 menor
+ou igual a zero; em (d), o erro de calibração (três desfechos por jogo, faixas de 10 pontos)
+no agregado 2022–2026 não pode subir mais de 0,5 ponto percentual. O intervalo é por
+reamostragem de jogos, 4 mil réplicas, semente fixa.
+
+## Dados
+
+| Base | Fonte | Jogos |
+|---|---|---|
+| Séries A a D, 2021–2026 | API do site da CBF | 1.484 em 2021, 1.486 por ano em 2022–2025, 1.590 em 2026 |
+| Copa do Brasil, 2022–2026 | API do site da CBF | 122 por ano; 154 em 2026 |
+| Libertadores e Sul-Americana, 2022–2026 | Wikipédia em inglês | 155 + 157 por ano |
+
+Tudo coletado pelo workflow "Coletar dados", sem trabalho manual. 2021 só serve para saber
+de onde cada clube veio em 2022.
+
+**Identidade dos clubes.** A CBF dá id novo ao clube que vira SAF, e às vezes os dois ids
+convivem no mesmo ano. Ligar pelo nome erra (dois Américas, Vasco do Rio e do Acre, Portuguesa
+e Portuguesa Santista). A regra usada: mesmo nome, mesma cidade e UF do estádio, e nunca na
+mesma competição do mesmo ano. Liga 27 clubes; um à mão (Brasil de Pelotas). O teste
+`test/dados.test.mjs` exige o que os regulamentos exigem: 20/20/20/64 clubes por série (96 na
+D em 2026), 4 sobem e 4 caem em cada divisa, ninguém estreia fora da Série D.
+
+## Como foi medido
+
+1. **Degraus** (divisão, memória, país): Poisson log-linear nos anos de treino,
+   `gols = exp(mu + mando + força própria − força adversária)`. Dentro de uma liga o degrau
+   da divisão se cancela; quem o identifica são os jogos entre divisões da Copa do Brasil.
+2. **Previsão do ano de fora**: o motor de 2026 (`calcL`, `updR`, `calcProbs`, sem tocar)
+   prevê cada jogo em ordem de data com a força da véspera e atualiza com o placar. Ligas e
+   copas no mesmo replay; a força do clube é uma só.
+3. **Paridade**: reduzido a uma liga, o replay reproduz os λ do walk-forward do
+   `brasileiro-2026` nos 370 jogos da Série A de 2026 (`test/replay.test.mjs`).
+
+Fixos em todas as variantes: preset Conservador, `pesoCasa` 0,60 nas ligas e totais A 2,46,
+B 2,13, C 2,23, D 2,31 (decisão 5). A força ρ é o logaritmo: ataque = e^ρ, defesa = e^−ρ; a
+razão de gols entre dois clubes é e^(2·diferença de ρ).
+
+## 1. Força de partida dos clubes brasileiros
+
+Base K0: todos iguais dentro da divisão. Em todos os jogos (6.432 em 2022–2025, 1.744 em 2026):
+
+| Candidata | 2022–2025 | Anos | 2026 | R1 |
+|---|---|---|---|---|
+| K1: + memória por série | −0,0008 [−0,0018; +0,0003] | 3/4 | −0,0030 [−0,0051; −0,0009] | não |
+| K2: + troca de divisão | −0,0013 [−0,0027; +0,0001] | 3/4 | −0,0045 [−0,0072; −0,0018] | não |
+| K3: + degrau do estado | −0,0015 [−0,0032; +0,0003] | 3/4 | −0,0051 [−0,0092; −0,0009] | não |
+| KA: memória e "subiu" só na Série A | −0,0011 [−0,0018; −0,0003] | 4/4 | −0,0016 [−0,0032; −0,0000] | **adota** |
+| K2 sobre KA (B, C e D também) | −0,0002 [−0,0013; +0,0009] | 3/4 | −0,0028 [−0,0050; −0,0007] | não |
+
+K2 contra K0, série por série (leitura, não regra):
+
+| Série | 2022–2025 | Anos | 2026 |
+|---|---|---|---|
+| A | −0,0039 [−0,0070; −0,0006] | 4/4 | −0,0078 [−0,0148; −0,0010] |
+| B | −0,0008 [−0,0024; +0,0009] | 4/4 | −0,0028 [−0,0058; +0,0000] |
+| C | +0,0010 [−0,0013; +0,0033] | 1/4 | +0,0006 [−0,0024; +0,0037] |
+| D | −0,0004 [−0,0034; +0,0026] | 2/4 | −0,0071 [−0,0126; −0,0019] |
+
+O ganho do ano anterior está na Série A. Em B, C e D não aparece em 2022–2025; aparece em
+2026 na B e na D. É o mesmo desenho do estudo de novembro, feito com eventos de zona: lá a
+semente do ano anterior ajudou em 3 de 4 temporadas na Série A e em 1 ou 2 de 4 na C e na D,
+sem passar na regra de então. **KA foi definida depois de ver esses cortes**: passa na regra,
+mas não foi escolhida às cegas.
+
+No primeiro quarto das ligas o efeito de K2 é o dobro (−0,0026 [−0,0063; +0,0011]) e em 2026
+chega a −0,0103: a partida importa no começo e o motor a esquece depois, como esperado.
+
+Números para 2027 (ajuste com 2022–2026, 8.176 jogos):
+
+| Degrau da divisão (ρ, Série A = 0) | B | C | D | sem série |
+|---|---|---|---|---|
+| | −0,36 ± 0,06 | −0,44 ± 0,07 | −0,82 ± 0,06 | −1,04 ± 0,09 |
+| razão de gols contra um clube médio da A | 2,1 | 2,4 | 5,2 | 8,0 |
+
+- Memória na Série A: 0,30 ± 0,04 de ρ por ponto por jogo acima da média. Quem fez 0,5 ponto
+  por jogo acima da média parte com ρ +0,15: 16% mais gols marcados, 14% menos sofridos.
+- Quem subiu para a A: −0,12 ± 0,02.
+- Medidos e não adotados: memória B 0,18 ± 0,08, C 0,11 ± 0,08, D 0,17 ± 0,03; caiu para a B
+  +0,10 ± 0,03, para a C 0,00 ± 0,04, para a D +0,16 ± 0,04; subiu para a B −0,07 ± 0,03,
+  para a C −0,03 ± 0,04; estreia na D −0,07 ± 0,02.
+- Degrau do estado (não adotado): AC −0,72, RR −0,53, AP −0,43, TO −0,20 para baixo; DF
+  +0,38, SC +0,25, SP +0,22, GO e PR +0,21 para cima; os demais entre −0,2 e +0,2, com erro
+  de 0,08.
+
+B e C têm o mesmo nível nos jogos entre divisões (−0,36 e −0,44, erros de 0,06 e 0,07). A
+medida de 03/12 com o Paulistão dava A × D de 2,2 em gols; aqui dá 5,2. As duas se conciliam
+pelo estado: o clube paulista de divisão baixa está acima da média nacional da sua divisão.
+Os placares brutos da Copa do Brasil confirmam o tamanho: A em casa contra D, 2,89 a 0,56
+(27 jogos); D em casa contra A, 0,70 a 2,05 (56 jogos).
+
+## 2. Copa do Brasil
+
+**Mando.** Pelos gols de 2022–2026, a fatia do mandante num jogo entre iguais é 0,605
+[0,579; 0,631], e o jogo entre iguais tem 2,12 gols. O 0,652 do app de 2026 fica fora do
+intervalo. Pelo Brier dos jogos da copa as duas não se distinguem: 0,60 contra 0,652 dá
++0,0036 [−0,0045; +0,0118] em 2022–2025 (488 jogos) e −0,0027 [−0,0162; +0,0105] em 2026.
+Empate pela régua.
+
+**Peso na força.** Contra o peso 1, em todos os jogos: peso 0, +0,0001 [−0,0008; +0,0010];
+0,5, −0,0002 [−0,0006; +0,0002]; 1,5, +0,0006 [+0,0002; +0,0010]; 2, +0,0016
+[+0,0008; +0,0024]. Mais peso piora; menos peso não melhora. Fica 1. O outro lado da moeda:
+desligar a copa (peso 0) também não piora de forma mensurável — são poucos jogos por clube.
+
+## 3. Clubes estrangeiros
+
+Base P0: todos iguais. 1.248 jogos em 2022–2025, 312 em 2026.
+
+| Candidata | 2022–2025 | Anos | 2026 | R1 |
+|---|---|---|---|---|
+| P1: degrau do país | −0,0349 [−0,0473; −0,0223] | 4/4 | −0,0205 [−0,0458; +0,0065] | **adota** |
+| P2: + ordem dentro do país (linear) | −0,0020 [−0,0040; +0,0000] | 4/4 | −0,0027 [−0,0064; +0,0013] | não |
+| P2: + ordem (logaritmo) | −0,0019 [−0,0044; +0,0007] | 3/4 | −0,0042 [−0,0088; +0,0005] | não |
+| H1: mando por país do mandante | −0,0011 [−0,0037; +0,0017] | 2/4 | −0,0004 [−0,0054; +0,0045] | não |
+| Aprender dentro da copa: peso 0 contra 1 | +0,0043 [+0,0000; +0,0087] | 0/4 | +0,0005 | fica 1 |
+
+O Brier vai de 0,624 para 0,589 com o degrau do país; a calibração melhora (erro de 2,06
+para 1,59 pontos). A ordem dentro do país falha no critério (a) por 0,00002 a 0,00009,
+estável em quatro sementes de reamostragem: não é ruído do sorteio, é um efeito pequeno.
+
+"Ordem" aqui é a numeração das vagas da Conmebol (Argentina 1, 2...; primeiro as da
+Libertadores, depois as da Sul-Americana), que segue a campanha doméstica do ano anterior.
+É uma aproximação de "classificação no último torneio nacional", não a tabela em si.
+
+Degraus para 2027, na escala do motor (média da Série A = 0; ajuste com 2022–2026):
+
+| ARG | ECU | COL | URU | PAR | CHI | PER | BOL | VEN |
+|---|---|---|---|---|---|---|---|---|
+| −0,04 | −0,10 | −0,20 | −0,29 | −0,29 | −0,33 | −0,39 | −0,52 | −0,64 |
+
+Erro de 0,03 a 0,05. Para comparar: Série B −0,36. O participante argentino médio vale um
+clube médio da Série A; o chileno e o peruano, um da Série B; o boliviano e o venezuelano
+ficam entre a B e a D. Jogo continental entre iguais: 2,31 gols, fatia do mandante 0,60.
+
+## 4. Um motor só
+
+Libertadores e Sul-Americana no mesmo replay das competições brasileiras: o brasileiro joga a
+copa com a força que tem no motor naquele dia; o estrangeiro, com o degrau do país.
+
+- Contra as copas previstas isoladas: −0,0028 [−0,0060; +0,0004] nos jogos continentais, 3
+  de 4 anos; −0,0067 [−0,0143; +0,0008] nos jogos com brasileiro; 2026 −0,0010. Não piora, e
+  o ganho não fecha o intervalo.
+- Peso do jogo continental na força do brasileiro, 0 contra 1: +0,0002 [−0,0004; +0,0009] nos
+  jogos do Brasil; +0,0013 [−0,0013; +0,0039] na Série A. 0,5 contra 1: zero. Fica 1.
+
+A conclusão é a mesma com as três forças de partida (KA, K2 e K0).
+
+## 5. xG
+
+Não rodou. A regra R2 é "só com xG de verdade", e a coleta não tem hoje uma fonte de xG por
+jogo das Séries A a D. O que há em mãos são finalizações de 2017 a 2023, que a regra exclui.
+
+## Ressalvas
+
+- O intervalo reamostra jogos, não clubes. Erros do mesmo clube andam juntos, então os
+  intervalos são um pouco estreitos demais; quem passou por pouco (KA) merece essa cautela.
+- A régua é o Brier por jogo na temporada inteira. A força de partida mexe sobretudo no
+  começo e nas projeções de pré-temporada, que este estudo não mediu (não há ainda o
+  simulador de tabela no repo novo).
+- Copa do Brasil: 122 jogos por ano. Só diferença grande aparece.
+- 2026 mudou o formato da Série D (96 clubes) e da Copa do Brasil (126). Os degraus para
+  2027 usam os cinco anos.
+- A final continental em jogo único conta como campo neutro; prorrogação conta como empate
+  em 90 minutos (três jogos em cinco anos).
+- Não medidos aqui: peso do estadual, poupar jogadores, drift alternativo, ataque e defesa
+  herdados em separado.
+
+## Como reproduzir
+
+```
+npm test                      # 17 testes: paridade do motor, replay, base de dados, régua
+node eval/continentais.mjs    # seção 3
+node eval/copa_do_brasil.mjs  # seções 1 e 2
+node eval/integrado.mjs       # seção 4
+```
+
+Saídas em `eval/out/`. Coleta: mudar `scripts/coleta/pedido.json` num ramo `eval/**` dispara o
+workflow, que grava em `data/`.

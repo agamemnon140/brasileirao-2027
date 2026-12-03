@@ -58,3 +58,14 @@ test('peso por lado: só o lado com peso muda, e muda igual ao jogo de peso inte
   assert.equal(meio.atk.b, ini.atk.b); assert.equal(meio.def.b, ini.def.b);
   assert.notEqual(cheio.atk.b, ini.atk.b);
 });
+
+test('régua R1: candidata igual à base não é adotada; candidata melhor em tudo é', async () => {
+  const { regraR1 } = await import('../eval/lib/metricas.mjs');
+  const rnd = mulberry32(3), anos = [2022, 2023, 2024, 2025, 2026];
+  const base = Object.fromEntries(anos.map(a => [a, Array.from({ length: 300 }, () => { const r = rnd(); return { pH: 0.4, pD: 0.3, pA: 0.3, gc: r < 0.5 ? 1 : 0, gf: r < 0.5 ? 0 : r < 0.75 ? 0 : 1 }; })]));
+  const melhor = Object.fromEntries(anos.map(a => [a, base[a].map(x => ({ ...x, pH: 0.5, pD: 0.25, pA: 0.25 }))]));
+  assert.equal(regraR1(base, base).adota, false);
+  const r = regraR1(melhor, base);
+  assert.ok(r.adota && r.agregado.hi < 0 && r.melhoram === 4, JSON.stringify(r.agregado));
+  assert.equal(regraR1(base, melhor).adota, false);
+});

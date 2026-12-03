@@ -1,0 +1,100 @@
+// ESTUDO: força de clube estrangeiro nas copas continentais (decisão 10).
+//
+//   node eval/continentais.mjs
+//
+// Pergunta: o que prevê melhor um jogo de Libertadores ou Sul-Americana — todos iguais, o
+// degrau do país, ou o degrau do país mais a ordem do clube dentro do país?
+//
+// Como: para cada ano de 2022 a 2025, os degraus são ajustados nos outros três anos (Poisson
+// log-linear: gols = exp(mu + mando + força própria − força adversária)) e o ano de fora é
+// previsto pelo motor, em ordem de data, com a força aprendendo jogo a jogo. 2026 é previsto
+// com os degraus de 2022–2025 e só confirma. A régua é a R1 (eval/lib/metricas.mjs).
+//
+// Candidatas, cada uma contra a anterior adotada:
+//   P0  todos iguais (só gols médios e mando)
+//   P1  + degrau do país (Brasil = 0)
+//   P2  + inclinação na ordem do clube dentro do país: log(ordem) [P2log] ou ordem [P2lin]
+//   H1  + mando por país do mandante (altitude), encolhido para o mando comum
+//   W   peso do jogo continental na atualização da força: 0, 0,5 e 2 contra 1
+import fs from 'node:fs';
+import path from 'node:path';
+import { RAIZ } from './lib/dados.mjs';
+import { carregarContinentais, SIGLAS } from './lib/continentais.mjs';
+import { ajustar, errosPadrao } from './lib/poisson.mjs';
+import { replay, forcaSimetrica } from './lib/replay.mjs';
+import { regraR1, linhaR1, ANOS_ESCOLHA, ANO_CONFIRMA, brier, media } from './lib/metricas.mjs';
+
+const D = carregarContinentais();
+const PAIS_LIVRES = SIGLAS.filter(s => s !== 'BRA');
+const RIDGE_MANDO = 40; // desvio a priori de 0,16 no log do mando de cada país, fixado antes de rodar
+// colunas: 0 mu, 1 mando, 2..10 países, 11 inclinação da ordem, 12..21 mando por país
+const COL = { mu: 0, mando: 1, pais: Object.fromEntries(PAIS_LIVRES.map((s, i) => [s, 2 + i])), ordem: 11, mandoPais: Object.fromEntries(SIGLAS.map((s, i) => [s, 12 + i])) }, P = 22;
+const fOrd = { log: o => Math.log(o), lin: o => o - 1 };
+
+// variante: { pais, ordem: null|'log'|'lin', mandoPais }
+function xClube(c, v) { const x = []; if (v.pais && c.pais !== 'BRA') x.push([COL.pais[c.pais], 1]); if (v.ordem) x.push([COL.ordem, fOrd[v.ordem](c.ord)]); return x; }
+function ajustarNivel(anos, v) {
+  const linhas = [];
+  for (const g of D.jogos) {
+    if (!anos.includes(g.ano) || g.prorrogacao) continue;
+    const xc = xClube(D.clubes[g.ano][g.casa], v), xf = xClube(D.clubes[g.ano][g.fora], v);
+    const dif = [...xc, ...xf.map(([j, u]) => [j, -u])];
+    const mando = g.neutro ? [] : [[COL.mando, 1], ...(v.mandoPais ? [[COL.mandoPais[g.casaPais], 1]] : [])];
+    linhas.push({ y: g.gc, x: [[COL.mu, 1], ...mando, ...dif] });
+    linhas.push({ y: g.gf, x: [[COL.mu, 1], ...dif.map(([j, u]) => [j, -u])] });
+  }
+  const ridge = new Array(P).fill(0); for (const s of SIGLAS) ridge[COL.mandoPais[s]] = RIDGE_MANDO;
+  const fit = ajustar(linhas, P, { ridge });
+  return { b: fit.b, ep: errosPadrao(linhas, fit.b, ridge), n: linhas.length / 2 };
+}
+const rhoDe = (c, v, b) => xClube(c, v).reduce((s, [j, u]) => s + b[j] * u, 0);
+
+export function prever(ano, anosTreino, v, w = 1) {
+  const { b } = ajustarNivel(anosTreino, v);
+  const forca = forcaSimetrica(Object.fromEntries(Object.entries(D.clubes[ano]).map(([k, c]) => [k, rhoDe(c, v, b)])));
+  const jogos = D.jogos.filter(g => g.ano === ano).map(g => (g.prorrogacao ? { ...g, gc: Math.min(g.gc, g.gf), gf: Math.min(g.gc, g.gf) } : g));
+  const ctx = g => { const h = g.neutro ? 0 : b[COL.mando] + (v.mandoPais ? b[COL.mandoPais[g.casaPais]] : 0), e = Math.exp(h); return { total: Math.exp(b[COL.mu]) * (1 + e), pesoCasa: e / (1 + e), w: g.prorrogacao ? 0 : w }; };
+  return replay(jogos, forca, ctx);
+}
+export const treino = ano => ANOS_ESCOLHA.filter(a => a !== ano);
+const rodar = (v, w = 1) => Object.fromEntries([...ANOS_ESCOLHA, ANO_CONFIRMA].map(a => [a, prever(a, treino(a), v, w)]));
+
+if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(RAIZ, 'eval', 'continentais.mjs')) {
+  const V = { P0: {}, P1: { pais: true }, P2log: { pais: true, ordem: 'log' }, P2lin: { pais: true, ordem: 'lin' } };
+  const R = {}; for (const [k, v] of Object.entries(V)) R[k] = rodar(v);
+  const saida = { regua: 'R1', brier: {}, comparacoes: {}, coeficientes: {} };
+  const bri = r => Object.fromEntries([...ANOS_ESCOLHA, ANO_CONFIRMA].map(a => [a, +media(r[a].map(x => brier(x, x.gc, x.gf))).toFixed(4)]));
+  const cmp = (nome, cand, base) => { const r = regraR1(cand, base); saida.comparacoes[nome] = r; console.log(linhaR1(nome, r)); return r; };
+
+  console.log(`Copas continentais: ${D.jogos.length} jogos, ${ANOS_ESCOLHA.map(a => D.jogos.filter(g => g.ano === a).length).join('+')} na escolha e ${D.jogos.filter(g => g.ano === ANO_CONFIRMA).length} em 2026\n`);
+  for (const k of Object.keys(V)) { saida.brier[k] = bri(R[k]); console.log(`Brier ${k.padEnd(6)} ${JSON.stringify(saida.brier[k])}`); }
+  console.log('');
+  let adotada = 'P0';
+  if (cmp('P1 (país) × P0', R.P1, R.P0).adota) adotada = 'P1';
+  const rLog = cmp(`P2log × ${adotada}`, R.P2log, R[adotada]), rLin = cmp(`P2lin × ${adotada}`, R.P2lin, R[adotada]);
+  cmp('P2lin × P2log', R.P2lin, R.P2log);
+  // entre log e linear, mesma complexidade: fica a que passa; se as duas passam, a de melhor agregado
+  if (rLog.adota || rLin.adota) adotada = rLog.adota && (!rLin.adota || rLog.agregado.media <= rLin.agregado.media) ? 'P2log' : 'P2lin';
+  const vH = { ...V[adotada], mandoPais: true }; R.H1 = rodar(vH); saida.brier.H1 = bri(R.H1);
+  const adotaH = cmp(`H1 (mando por país) × ${adotada}`, R.H1, R[adotada]).adota;
+  const vFinal = adotaH ? vH : V[adotada], base = adotaH ? R.H1 : R[adotada];
+  for (const w of [0, 0.5, 2]) { const r = rodar(vFinal, w); saida.brier['w' + w] = bri(r); cmp(`peso ${w} × peso 1`, r, base); }
+  // só brasileiros contra estrangeiros, para ver onde o degrau do país pesa
+  const misto = x => (x.jogo.casaPais === 'BRA') !== (x.jogo.foraPais === 'BRA');
+  console.log(linhaR1(`\n[só jogos Brasil × estrangeiro] ${adotaH ? 'H1' : adotada} × P0`, regraR1(base, R.P0, misto)));
+
+  // Coeficientes para o app: ajuste com 2022–2025 (o que previu 2026) e com 2022–2026 (o que vale para 2027).
+  for (const [rot, anos] of [['2022-2025', ANOS_ESCOLHA], ['2022-2026', [...ANOS_ESCOLHA, ANO_CONFIRMA]]]) {
+    const f = ajustarNivel(anos, vFinal), e = Math.exp(f.b[COL.mando]);
+    saida.coeficientes[rot] = { variante: vFinal, jogos: f.n, total: +(Math.exp(f.b[COL.mu]) * (1 + e)).toFixed(3), pesoCasa: +(e / (1 + e)).toFixed(3),
+      pais: Object.fromEntries(PAIS_LIVRES.map(s => [s, { rho: +f.b[COL.pais[s]].toFixed(3), ep: +f.ep[COL.pais[s]].toFixed(3) }])),
+      ordem: vFinal.ordem ? { forma: vFinal.ordem, kappa: +f.b[COL.ordem].toFixed(4), ep: +f.ep[COL.ordem].toFixed(4) } : null,
+      mandoPais: vFinal.mandoPais ? Object.fromEntries(SIGLAS.map(s => [s, +f.b[COL.mandoPais[s]].toFixed(3)])) : null };
+    console.log(`\nCoeficientes ${rot} (${f.n} jogos): total ${saida.coeficientes[rot].total}, pesoCasa ${saida.coeficientes[rot].pesoCasa}`);
+    console.log('  país (ρ, Brasil = 0): ' + PAIS_LIVRES.map(s => `${s} ${f.b[COL.pais[s]].toFixed(2)}±${f.ep[COL.pais[s]].toFixed(2)}`).join('  '));
+    if (vFinal.ordem) console.log(`  ordem (${vFinal.ordem}): ${f.b[COL.ordem].toFixed(4)} ± ${f.ep[COL.ordem].toFixed(4)}`);
+    if (vFinal.mandoPais) console.log('  mando por país (desvio no log): ' + SIGLAS.map(s => `${s} ${f.b[COL.mandoPais[s]].toFixed(2)}`).join('  '));
+  }
+  saida.adotada = { nivel: adotada, mandoPorPais: adotaH };
+  fs.writeFileSync(path.join(RAIZ, 'eval', 'out', 'continentais.json'), JSON.stringify(saida, null, 1) + '\n');
+}

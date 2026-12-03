@@ -1,0 +1,73 @@
+// Força de partida dos clubes brasileiros (decisão 8), ajustada por Poisson log-linear nos
+// jogos das Séries A a D e da Copa do Brasil dos anos de treino:
+//
+//   gols do mandante  = exp(mu[comp] + mando[comp] + ρ[mandante] − ρ[visitante])
+//   gols do visitante = exp(mu[comp] − ρ[mandante] + ρ[visitante])
+//   ρ[clube, ano] = degrau da divisão                                   (nível; A = 0)
+//                 + memória[divisão] × desvio do clube no ano anterior   (só quem ficou na divisão)
+//                 + ajuste de quem trocou de divisão                     (caiu, subiu, estreia na D)
+//                 + degrau do estado                                     (só Série D e sem série)
+//
+// Dentro de uma liga o degrau da divisão se cancela: quem o identifica são os jogos entre
+// divisões, e esses só existem na Copa do Brasil. O "desvio" é pontos por jogo na fase de
+// liga menos a média da liga. O degrau do estado é encolhido por ridge, com a força do
+// encolhimento escolhida por verossimilhança num ano de fora DENTRO do treino.
+import { carregarBrasil, SERIES } from './dados.mjs';
+import { ajustar, errosPadrao, logVer } from './poisson.mjs';
+
+const COMPS = ['A', 'B', 'C', 'D', 'CB'];
+const UFS = ['AC', 'AL', 'AM', 'AP', 'BA', 'CE', 'DF', 'ES', 'GO', 'MA', 'MG', 'MS', 'MT', 'PA', 'PB', 'PE', 'PI', 'PR', 'RJ', 'RN', 'RO', 'RR', 'RS', 'SC', 'SE', 'SP', 'TO'];
+const TROCAS = ['caiu|B', 'caiu|C', 'caiu|D', 'subiu|A', 'subiu|B', 'subiu|C', 'novo|D'];
+let n = 0;
+export const COL = {
+  mu: Object.fromEntries(COMPS.map(c => [c, n++])), mando: Object.fromEntries(COMPS.map(c => [c, n++])),
+  nivel: Object.fromEntries(['B', 'C', 'D', 'N'].map(c => [c, n++])), memoria: Object.fromEntries(SERIES.map(c => [c, n++])),
+  troca: Object.fromEntries(TROCAS.map(c => [c, n++])), uf: Object.fromEntries(UFS.map(c => [c, n++])),
+};
+export const P = n;
+export const RIDGES_UF = [10, 30, 100, 300];
+
+// variante: { memoria, troca, uf }  (o degrau da divisão entra sempre). memoria e troca
+// aceitam true (todas as séries) ou a lista das que valem: ['A'], ['subiu|A'].
+const vale = (opt, chave) => opt === true || (Array.isArray(opt) && opt.includes(chave));
+export function xClube(sit, v) {
+  const x = [], kt = `${sit.tipo}|${sit.div}`;
+  if (sit.div !== 'A') x.push([COL.nivel[sit.div], 1]);
+  if (sit.tipo === 'ficou' && sit.dev && vale(v.memoria, sit.div)) x.push([COL.memoria[sit.div], sit.dev]);
+  if (COL.troca[kt] !== undefined && vale(v.troca, kt)) x.push([COL.troca[kt], 1]);
+  if (v.uf && (sit.div === 'D' || sit.div === 'N') && sit.uf && COL.uf[sit.uf] !== undefined) x.push([COL.uf[sit.uf], 1]);
+  return x;
+}
+
+function linhas(anos, v) {
+  const B = carregarBrasil(), out = [];
+  for (const g of B.jogos) {
+    if (!anos.includes(g.ano) || g.gc === null || g.gf === null) continue;
+    const xc = xClube(B.situacao(g.casa, g.ano), v), xf = xClube(B.situacao(g.fora, g.ano), v);
+    const dif = [...xc, ...xf.map(([j, u]) => [j, -u])];
+    out.push({ y: g.gc, x: [[COL.mu[g.comp], 1], [COL.mando[g.comp], 1], ...dif] });
+    out.push({ y: g.gf, x: [[COL.mu[g.comp], 1], ...dif.map(([j, u]) => [j, -u])] });
+  }
+  return out;
+}
+const ridgeDe = lam => { const r = new Array(P).fill(0); for (const u of UFS) r[COL.uf[u]] = lam; return r; };
+
+export function ajustarSementes(anos, v) {
+  let lam = 0;
+  if (v.uf) {
+    // escolhe o encolhimento do estado deixando um ano de fora dentro do próprio treino
+    let melhor = -Infinity;
+    for (const cand of RIDGES_UF) {
+      let ll = 0;
+      for (const fora of anos) { const f = ajustar(linhas(anos.filter(a => a !== fora), v), P, { ridge: ridgeDe(cand) }); ll += logVer(linhas([fora], v), f.b); }
+      if (ll > melhor) { melhor = ll; lam = cand; }
+    }
+  }
+  const L = linhas(anos, v), ridge = ridgeDe(lam), f = ajustar(L, P, { ridge });
+  return { b: f.b, ep: errosPadrao(L, f.b, ridge), ridgeUf: lam, jogos: L.length / 2 };
+}
+
+export const rhoDe = (sit, v, b) => xClube(sit, v).reduce((s, [j, u]) => s + b[j] * u, 0);
+// Contexto de copa tirado do ajuste: gols de um jogo entre iguais e a fatia do mandante.
+export const contextoDe = (b, comp) => { const e = Math.exp(b[COL.mando[comp]]); return { total: Math.exp(b[COL.mu[comp]]) * (1 + e), pesoCasa: e / (1 + e) }; };
+export { UFS, TROCAS, COMPS };
