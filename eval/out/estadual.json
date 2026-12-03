@@ -280,6 +280,37 @@
     "brierBase": 0.6040378577420288,
     "brierBase2026": 0.6129008773280887
    },
+   "integrar vale? Paulistão com a força nacional × Paulistão isolado, todos iguais [jogos do Paulistão]": {
+    "adota": false,
+    "a": true,
+    "b": true,
+    "c": true,
+    "cFrouxa": true,
+    "d": false,
+    "agregado": {
+     "n": 962,
+     "media": -0.013591680605225384,
+     "lo": -0.022933147756411493,
+     "hi": -0.0036639457196206097
+    },
+    "anos": {
+     "2022": -0.007039255543975773,
+     "2023": -0.01998858593868331,
+     "2024": -0.013973822017952118,
+     "2025": -0.013368326141462418
+    },
+    "melhoram": 4,
+    "confirma": {
+     "n": 222,
+     "media": -0.012828592587583313,
+     "lo": -0.03611372379383892,
+     "hi": 0.011735765349537781
+    },
+    "eceCand": 0.020460581585682362,
+    "eceBase": 0.015004658664402681,
+    "brierBase": 0.6446052856347161,
+    "brierBase2026": 0.6554481936877852
+   },
    "peso do estadual 0 × 1 [todos os jogos]": {
     "adota": false,
     "a": false,
@@ -1980,6 +2011,37 @@
     "eceBase": 0.02311582625059667,
     "brierBase": 0.6037535217118649,
     "brierBase2026": 0.6129530412094903
+   },
+   "integrar vale? Paulistão com a força nacional × Paulistão isolado, todos iguais [jogos do Paulistão]": {
+    "adota": false,
+    "a": true,
+    "b": true,
+    "c": true,
+    "cFrouxa": true,
+    "d": false,
+    "agregado": {
+     "n": 962,
+     "media": -0.014690413187635063,
+     "lo": -0.024138989344053934,
+     "hi": -0.0047557142327119325
+    },
+    "anos": {
+     "2022": -0.013123318889930735,
+     "2023": -0.018201061031821623,
+     "2024": -0.01479186086903311,
+     "2025": -0.012604581002895862
+    },
+    "melhoram": 4,
+    "confirma": {
+     "n": 222,
+     "media": -0.01642200861629284,
+     "lo": -0.040134491429016754,
+     "hi": 0.008659583953661237
+    },
+    "eceCand": 0.021737985458141824,
+    "eceBase": 0.014789667317365656,
+    "brierBase": 0.6445966833987723,
+    "brierBase2026": 0.6554208739597698
    },
    "peso do estadual 0 × 1 [todos os jogos]": {
     "adota": false,

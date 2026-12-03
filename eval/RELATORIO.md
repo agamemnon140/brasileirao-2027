@@ -168,6 +168,70 @@ intensidade: o desenho é o mesmo em todas as peças que têm coeficiente de ver
 o estudo de novembro, em que a semente tímida (um quarto da amplitude) foi a melhor nos
 eventos de zona. Reproduz com `node eval/intensidade.mjs`.
 
+**Série B: G12, posição do rebaixado, promovido** (perguntas do dono). O que aconteceu na
+Série B de 2022 a 2026, em pontos por jogo acima da média da liga:
+
+| Quem | Casos | Desvio médio | Posição média |
+|---|---|---|---|
+| Clube do G12 na B (Vasco, Grêmio e Cruzeiro em 2022; Santos em 2024) | 4 | +0,45 | 2,0 |
+| Rebaixado que foi 17º ou 18º na A | 10 | +0,24 | 5,4 |
+| Rebaixado que foi 19º ou 20º na A | 10 | +0,10 | 8,7 |
+| Promovido da C | 20 | −0,12 | 12,7 |
+| Ficou na B | 60 | −0,02 | 10,9 |
+
+Na previsão dos jogos da Série B, contra KA:
+
+| Variação | Inteira | Pela metade |
+|---|---|---|
+| Rebaixado e promovido (o que havia) | −0,0010 [−0,0025; +0,0005] | −0,0007 [−0,0014; +0,0001] |
+| Só rebaixado | −0,0012 [−0,0026; +0,0003] | −0,0007 [−0,0015; −0,0000] |
+| Só promovido | +0,0001 [−0,0005; +0,0008] | +0,0000 |
+| Rebaixado por posição (17º–18º, 19º–20º), sem promovido | −0,0012 [−0,0031; +0,0007] | −0,0009 [−0,0018; +0,0001] |
+| G12, sem rebaixado nem promovido | −0,0017 [−0,0037; +0,0003] | −0,0012 [−0,0022; −0,0002] |
+| **G12 e rebaixado, sem promovido** | −0,0024 [−0,0046; −0,0002] | **−0,0016 [−0,0027; −0,0005]** |
+
+- **G12 ajuda, e muito para o tamanho da amostra**: o coeficiente é +0,27 ± 0,06 por cima do
+  de rebaixado, e o ganho na Série B mais que dobra. São quatro campanhas; o teste, na
+  prática, é 2022 previsto com o que o Santos fez em 2024 e o contrário, e ajudou nos dois.
+- **Separar 17º–18º de 19º–20º não melhora a previsão**, embora a diferença exista nos
+  números brutos e nos coeficientes (+0,15 ± 0,03 contra +0,06 ± 0,04). Com dez casos de
+  cada lado, um fator só prevê tão bem quanto dois.
+- **O promovido não acrescenta em 2022–2025** (só ele: +0,0001, 2 de 4 anos); ajudou em 2026
+  (−0,0015 [−0,0028; −0,0002]). Sem ele o desenho fica mais simples e não perde nos quatro
+  anos de escolha.
+
+Pela tabela de 2026 que está na base, caíram Botafogo (17º), Internacional (18º), Remo e
+Chapecoense: a Série B de 2027 tem dois clubes do G12, e este fator decide a partida deles.
+
+**O desenho que passa.** Juntando o que as perguntas mostraram (`node eval/desenho.mjs`):
+
+| Série | Partida | Valor (ρ) |
+|---|---|---|
+| A | memória e promovido, coeficiente inteiro | 0,31 por ponto por jogo; promovido −0,11 |
+| B | rebaixado e G12, metade do coeficiente; nada para o promovido | rebaixado +0,05; G12 +0,13 |
+| C | nenhum ajuste | — |
+| D | rebaixado, estreante e estado, metade do coeficiente | rebaixado +0,06; estreante −0,04; estado de −0,37 (AC) a +0,19 (DF) |
+
+| Contra | 2022–2025 | Anos | 2026 | R1 |
+|---|---|---|---|---|
+| Só Série A (KA), todos os jogos | −0,0014 [−0,0022; −0,0006] | 4/4 | −0,0029 [−0,0051; −0,0008] | **passa** |
+| Todos iguais (K0), todos os jogos | −0,0025 [−0,0035; −0,0013] | 4/4 | −0,0045 [−0,0072; −0,0020] | **passa** |
+| K0, só Série A | −0,0038 [−0,0070; −0,0005] | 4/4 | −0,0080 | passa |
+| K0, só Série B | −0,0015 [−0,0026; −0,0004] | 4/4 | −0,0008 | passa |
+| K0, só Série C | +0,0000 | 1/4 | +0,0001 | sem efeito |
+| K0, só Série D | −0,0027 [−0,0048; −0,0006] | 4/4 | −0,0073 [−0,0124; −0,0021] | passa |
+| K0, só Copa do Brasil | −0,0044 [−0,0099; +0,0012] | 3/4 | −0,0010 | não fecha |
+
+Degraus da divisão nesse ajuste: B −0,42, C −0,46, D −0,86, sem série −1,09 (a Série D sai um
+pouco mais baixa que antes porque parte do nível passa para o degrau do estado).
+
+O que não foi escolhido às cegas, e que o leitor deve descontar: a meia intensidade saiu de
+uma grade de quatro valores; o G12 e a saída do promovido saíram de variações da Série B
+olhadas nos mesmos anos; o G12 são quatro campanhas. O que sustenta o conjunto: melhora nos
+quatro anos em todos os jogos e em A, B e D separadamente, 2026 confirma com intervalo
+fechado, e o mesmo desenho com os coeficientes inteiros também passa contra "todos iguais"
+(−0,0021 [−0,0038; −0,0003]), só que em 3 de 4 anos.
+
 No primeiro quarto das ligas o efeito de K2 é o dobro (−0,0026 [−0,0063; +0,0011]) e em 2026
 chega a −0,0103: a partida importa no começo e o motor a esquece depois, como esperado.
 
@@ -400,6 +464,19 @@ pesos menores. O 1 é o meio. Por série não há desenho que explique a diferen
 piora dos pesos menores está sobretudo nos paulistas da Série B, não nos da A). A hipótese "time de
 pré-temporada" aparece no nível (o desconto de S2), não no peso.
 
+**Vale integrar?** (pergunta do dono: se os pesos dão diferenças perto de zero, faz sentido
+uma força só para as duas competições?) As diferenças perto de zero são entre um peso e
+outro. O valor de integrar aparece em dois sentidos, medidos à parte:
+
+- **Brasil → Paulistão.** O estadual previsto com a força nacional do clube (degrau da
+  divisão mais degrau paulista), contra um Paulistão isolado em que todos partem iguais:
+  −0,0136 [−0,0229; −0,0037], 4 de 4 anos; 2026 −0,0128 [−0,0361; +0,0117]. É do tamanho do
+  efeito da altitude. (O erro de calibração nesses jogos vai de 1,5 para 2,05 pontos, um fio
+  acima da folga de 0,5.)
+- **Paulistão → Brasil.** Desligar o estadual (peso 0), nos jogos nacionais dos clubes
+  paulistas: 0,0000 [−0,0024; +0,0024] em 2022–2025 e +0,0061 [+0,0017; +0,0104] em 2026.
+  Não ajudou em quatro anos, ajudou no quinto, e não atrapalhou em nenhum.
+
 Paulistão entre iguais: 2,22 gols, fatia do mandante 0,563. Tudo vale só para São Paulo: não
 há outro estadual na base.
 
@@ -430,13 +507,15 @@ jogo das Séries A a D. O que há em mãos são finalizações de 2017 a 2023, q
 ## Como reproduzir
 
 ```
-npm test                      # 19 testes: paridade do motor, replay, base de dados, régua
+npm test                      # 20 testes: paridade do motor, replay, base de dados, régua
 node eval/continentais.mjs    # seção 3
 node eval/copa_do_brasil.mjs  # seções 1 e 2
 node eval/integrado.mjs       # seção 4
 node eval/estadual.mjs        # seção 5
 node eval/partida_por_serie.mjs   # seção 1, série por série
 node eval/intensidade.mjs         # seção 1, intensidade dos ajustes
+node eval/serie_b.mjs             # seção 1, variações da Série B
+node eval/desenho.mjs             # seção 1, o desenho que passa e os valores para 2027
 ```
 
 Saídas em `eval/out/`. Coleta: mudar `scripts/coleta/pedido.json` num ramo `eval/**` dispara o

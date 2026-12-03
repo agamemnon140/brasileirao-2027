@@ -194,6 +194,7 @@ O que a régua decidiu:
 | Peso do jogo continental na força do brasileiro | Nenhum peso bate o 1 | 1 |
 | Um motor só para Brasil e continente | Não piora; ganho de −0,0026 não fecha o intervalo | — |
 | Paulistão: partida do clube paulista | Degrau paulista por divisão **passa** (−0,0017 em todos os jogos; −0,0103 nos do Paulistão; calibração do Paulistão de 4,5 para 2,1 pontos) | ρ acima do degrau nacional da divisão: Série B −0,03, C +0,10, D +0,19, sem série +0,44. Paulistão entre iguais: 2,22 gols, fatia do mandante 0,563 |
+| Vale integrar o Paulistão? | Brasil → Paulistão: prever o estadual com a força nacional do clube, contra um Paulistão isolado com todos iguais, dá −0,0136 [−0,0229; −0,0037], 4 de 4 anos. Paulistão → Brasil: desligar o estadual não muda os jogos nacionais dos paulistas em 2022–2025 (0,0000) e piora em 2026 (+0,0061 [+0,0017; +0,0104]) | Uma força só |
 | Peso do estadual na força | Nenhum peso bate o 1 (0, 1,5 e 2 pioram). Grade fina de 0,5 a 0,9: curva chata em 2022–2025 (no máximo −0,0002) e todos piores em 2026. Só nos jogos nacionais dos clubes paulistas o tamanho é quatro vezes maior e o veredito é o mesmo: 2022–2025 inclina para menos de 1 sem fechar o intervalo (0,7: −0,0005), 2026 inclina contra (0,7: +0,0012 [+0,0001; +0,0023]). Peso menor só para clubes da Série A: sem diferença | 1 para todos |
 
 Seis pontos ficaram na divisa e esperam a palavra do dono:
@@ -240,6 +241,22 @@ Seis pontos ficaram na divisa e esperam a palavra do dono:
    desenho repete novembro (semente tímida melhor). Valores a 50%: na B, rebaixado +0,05 e
    promovido −0,035; na D, rebaixado +0,08, estreante −0,035 e metade do degrau do estado. Na
    Série A a intensidade inteira está no ponto.
+   **Série B, variações pedidas pelo dono:** o clube do G12 na B rende muito acima (4
+   campanhas, posições 1, 1, 2 e 4; coeficiente +0,27 ± 0,06 por cima do de rebaixado) e mais
+   que dobra o ganho na Série B; separar o rebaixado em 17º–18º e 19º–20º não melhora a
+   previsão; o ajuste do promovido não acrescenta em 2022–2025 (ajudou em 2026).
+   **O desenho que passa na régua** (`eval/desenho.mjs`), contra a variante só-Série-A:
+   −0,0014 [−0,0022; −0,0006], 4 de 4 anos, 2026 −0,0029 [−0,0051; −0,0008]; contra "todos
+   iguais": −0,0025 [−0,0035; −0,0013]; e passa em A, B e D separadamente.
+   - Série A: memória 0,31 por ponto por jogo e promovido −0,11, inteiros.
+   - Série B: rebaixado +0,05 e G12 +0,13 (metade do coeficiente); nada para o promovido.
+   - Série C: nenhum ajuste.
+   - Série D: rebaixado +0,06, estreante −0,04 e degrau do estado pela metade (de −0,37 no AC
+     a +0,19 no DF).
+   - Degraus da divisão nesse ajuste: B −0,42, C −0,46, D −0,86, sem série −1,09.
+   Não foi escolhido às cegas: a meia intensidade saiu de uma grade de quatro valores, e o G12
+   e a saída do promovido saíram de variações olhadas nos mesmos anos. Pela tabela de 2026 da
+   base caíram Botafogo e Internacional: a Série B de 2027 tem dois clubes do G12.
 6. **Desconto do clube de Série A dentro do Paulistão**: mede 0,20 ± 0,07 de ρ nos gols e
    não passa sozinho na régua (−0,0003). Sem ele, ajustar estadual e nacional juntos encolhe
    os degraus nacionais (Série D de −0,82 para −0,68) e a Copa do Brasil piora nos 4 anos

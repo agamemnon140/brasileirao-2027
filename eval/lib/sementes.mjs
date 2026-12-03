@@ -28,6 +28,9 @@ export const COL = {
   // desconto do clube de Série A DENTRO do Paulistão (elenco de pré-temporada): vale só nos
   // jogos do estadual, não é força do clube
   spA: n++,
+  // Série B, testes de 03/12: rebaixado separado pela posição na Série A do ano anterior
+  // (17º–18º e 19º–20º), inclinação no desvio que o rebaixado teve na A, e clube do G12 na B
+  caiuB: { '17-18': n++, '19-20': n++ }, caiuBdev: n++, g12B: n++,
 };
 export const P = n;
 export const RIDGES_UF = [10, 30, 100, 300];
@@ -39,7 +42,10 @@ export function xClube(sit, v) {
   const x = [], kt = `${sit.tipo}|${sit.div}`;
   if (sit.div !== 'A') x.push([COL.nivel[sit.div], 1]);
   if (sit.tipo === 'ficou' && sit.dev && vale(v.memoria, sit.div)) x.push([COL.memoria[sit.div], sit.dev]);
-  if (COL.troca[kt] !== undefined && vale(v.troca, kt)) x.push([COL.troca[kt], 1]);
+  if (kt === 'caiu|B' && v.caiuB === 'posicao' && sit.posAnt) x.push([COL.caiuB[sit.posAnt <= 18 ? '17-18' : '19-20'], 1]);
+  else if (COL.troca[kt] !== undefined && vale(v.troca, kt)) x.push([COL.troca[kt], 1]);
+  if (kt === 'caiu|B' && v.caiuB === 'desvio' && sit.devAnt !== null) x.push([COL.caiuBdev, sit.devAnt]);
+  if (v.g12B && sit.div === 'B' && sit.g12) x.push([COL.g12B, 1]);
   // estado: true = só Série D e sem série; ou a lista das divisões em que o degrau do estado vale
   const ufDivs = v.uf === true ? ['D', 'N'] : Array.isArray(v.uf) ? v.uf : null;
   if (ufDivs && ufDivs.includes(sit.div) && sit.uf && COL.uf[sit.uf] !== undefined) x.push([COL.uf[sit.uf], 1]);
@@ -85,6 +91,8 @@ for (const [k, j] of Object.entries(COL.memoria)) GRUPO[j] = `memoria|${k}`;
 for (const [k, j] of Object.entries(COL.troca)) GRUPO[j] = `troca|${k.split('|')[1]}`;
 for (const j of Object.values(COL.uf)) GRUPO[j] = 'uf';
 for (const j of Object.values(COL.sp)) GRUPO[j] = 'sp';
+for (const j of [...Object.values(COL.caiuB), COL.caiuBdev]) GRUPO[j] = 'troca|B';
+GRUPO[COL.g12B] = 'g12|B';
 export const grupoDe = j => GRUPO[j];
 // intensidade: { peça: multiplicador } aplicado ao coeficiente ajustado na hora de montar a
 // força de partida (1 = como ajustado; 0,5 = metade do efeito). O ajuste em si não muda.

@@ -88,6 +88,14 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(RAIZ, 'eva
     console.log('     ' + linhaR1('só Paulistão, clube da Série A contra clube de fora dela', (s.comparacoes['S2 [A × não A]'] = regraR1(S2, S1, jogoDeA))));
     console.log('     ' + linhaR1('só jogos nacionais', (s.comparacoes['S2 [nacional]'] = regraR1(S2, S1, nacional))));
     console.log('     ' + linhaR1('só Série A de clube paulista', (s.comparacoes['S2 [Série A de paulista]'] = regraR1(S2, S1, serieADePaulista))));
+    // quanto vale integrar, nos dois sentidos. (1) Brasil → Paulistão: o estadual previsto com a
+    // força nacional do clube, contra um Paulistão isolado em que todos partem iguais.
+    { const iso = Object.fromEntries(TODOS.map(a => { const f = fitDe(treino(a), { ...vK, sp: true }), jogos = P.jogos.filter(g => g.ano === a).sort((x, y) => x.data.localeCompare(y.data));
+        return [a, replay(jogos, forcaSimetrica(Object.fromEntries([...new Set(jogos.flatMap(g => [g.casa, g.fora]))].map(c => [c, 0]))), () => ({ ...contextoDe(f.b, 'SP'), w: 1 }))]; }));
+      const int = Object.fromEntries(TODOS.map(a => [a, S1[a].filter(ehSP)]));
+      for (const a of TODOS) if (int[a].length !== iso[a].length || int[a].some((x, i) => x.jogo.casa !== iso[a][i].jogo.casa || x.jogo.fora !== iso[a][i].jogo.fora)) throw new Error('estadual: Paulistão fora de par em ' + a);
+      cmp('integrar vale? Paulistão com a força nacional × Paulistão isolado, todos iguais [jogos do Paulistão]', int, iso); }
+    // (2) Paulistão → Brasil é a linha "peso do estadual 0 × 1", no corte dos jogos nacionais de clube do Paulistão.
     const v = r2.adota && r1.adota ? { ...vK, sp: true, spA: true } : r1.adota ? { ...vK, sp: true } : vK, base = r2.adota && r1.adota ? S2 : r1.adota ? S1 : S0;
     console.log(`  → base dos pesos: ${r2.adota && r1.adota ? 'S2, degrau paulista e desconto da Série A' : r1.adota ? 'S1, com degrau paulista' : 'S0, sem degrau paulista'}`);
     // 2. peso único

@@ -66,6 +66,11 @@ test('Paulistão: 1.184 jogos, clubes ligados ao id da CBF sem confundir homôni
   assert.equal(P.ids['Red Bull Bragantino II'], 'sp:Red Bull Bragantino II'); // time B não é o clube
   assert.equal(B.uf[P.ids['Botafogo-SP']], 'SP');
   assert.equal(P.situacao(P.ids.Palmeiras, 2025).div, 'A');
-  assert.deepEqual(P.situacao('sp:Juventus', 2025), { div: 'N', ant: 'N', tipo: 'N', dev: 0, uf: 'SP' });
+  assert.deepEqual(P.situacao('sp:Juventus', 2025), { div: 'N', ant: 'N', tipo: 'N', dev: 0, uf: 'SP', posAnt: null, devAnt: null, g12: false });
   assert.ok(P.jogos.every(g => /^\d{4}-\d{2}-\d{2}$/.test(g.data) && g.data.slice(0, 4) === String(g.ano)));
+});
+
+test('G12: doze clubes, e o rebaixado traz a posição do ano anterior', () => {
+  assert.equal(B.grandes.size, 12);
+  for (let a = 2022; a <= 2026; a++) for (const c of Object.keys(B.serieDe[a])) { const s = B.situacao(c, a); if (s.div === 'B' && s.tipo === 'caiu') assert.ok(s.posAnt >= 17 && s.posAnt <= 20, `${B.nomes[c]} ${a}: ${s.posAnt}`); }
 });

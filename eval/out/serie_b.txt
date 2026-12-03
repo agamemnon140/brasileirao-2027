@@ -1,0 +1,27 @@
+Série B, só os jogos dela, contra KA
+rebaixado e promovido 100%                                   −0.0010 [-0.0025; 0.0005] · anos 4/4 (−0.0010 −0.0008 −0.0011 −0.0013) · 2026 −0.0020 [-0.0047; 0.0005] | todos os jogos: não passa (a)
+rebaixado e promovido 50%                                    −0.0007 [-0.0014; 0.0001] · anos 4/4 (−0.0007 −0.0006 −0.0006 −0.0008) · 2026 −0.0012 [-0.0026; 0.0001] | todos os jogos: não passa (a)
+só rebaixado 100%                                            −0.0012 [-0.0026; 0.0003] · anos 4/4 (−0.0015 −0.0009 −0.0011 −0.0012) · 2026 −0.0014 [-0.0040; 0.0010] | todos os jogos: não passa (a)
+só rebaixado 50%                                             −0.0007 [-0.0015; -0.0000] · anos 4/4 (−0.0009 −0.0007 −0.0006 −0.0008) · 2026 −0.0009 [-0.0022; 0.0004] | todos os jogos: PASSA
+só promovido 100%                                            +0.0001 [-0.0005; 0.0008] · anos 2/4 (+0.0004 +0.0005 −0.0001 −0.0003) · 2026 −0.0015 [-0.0028; -0.0002] | todos os jogos: não passa (a,b)
+só promovido 50%                                             +0.0000 [-0.0003; 0.0003] · anos 2/4 (+0.0001 +0.0002 −0.0001 −0.0002) · 2026 −0.0008 [-0.0014; -0.0001] | todos os jogos: não passa (a,b)
+rebaixado por posição (17º–18º, 19º–20º) e promovido 100%    −0.0011 [-0.0030; 0.0009] · anos 4/4 (−0.0020 −0.0005 −0.0014 −0.0005) · 2026 −0.0016 [-0.0050; 0.0018] | todos os jogos: não passa (a)
+rebaixado por posição (17º–18º, 19º–20º) e promovido 50%     −0.0008 [-0.0017; 0.0002] · anos 4/4 (−0.0013 −0.0006 −0.0008 −0.0005) · 2026 −0.0011 [-0.0028; 0.0006] | todos os jogos: PASSA
+rebaixado por posição, sem promovido 100%                    −0.0012 [-0.0031; 0.0007] · anos 4/4 (−0.0025 −0.0006 −0.0014 −0.0004) · 2026 −0.0010 [-0.0044; 0.0024] | todos os jogos: não passa (a)
+rebaixado por posição, sem promovido 50%                     −0.0009 [-0.0018; 0.0001] · anos 4/4 (−0.0015 −0.0007 −0.0008 −0.0004) · 2026 −0.0008 [-0.0025; 0.0009] | todos os jogos: PASSA
+rebaixado com o desvio que teve na A, e promovido 100%       −0.0012 [-0.0028; 0.0005] · anos 4/4 (−0.0022 −0.0002 −0.0012 −0.0011) · 2026 −0.0015 [-0.0050; 0.0018] | todos os jogos: não passa (a)
+rebaixado com o desvio que teve na A, e promovido 50%        −0.0008 [-0.0016; 0.0001] · anos 4/4 (−0.0014 −0.0003 −0.0007 −0.0007) · 2026 −0.0010 [-0.0028; 0.0006] | todos os jogos: não passa (a)
+G12 na B (sem rebaixado nem promovido) 100%                  −0.0017 [-0.0037; 0.0003] · anos 3/4 (−0.0059 +0.0000 −0.0011 −0.0000) · 2026 −0.0000 [-0.0001; 0.0000] | todos os jogos: não passa (a,c)
+G12 na B (sem rebaixado nem promovido) 50%                   −0.0012 [-0.0022; -0.0002] · anos 3/4 (−0.0039 +0.0000 −0.0009 −0.0000) · 2026 −0.0000 [-0.0001; 0.0000] | todos os jogos: não passa (c)
+G12, rebaixado e promovido 100%                              −0.0022 [-0.0045; 0.0000] · anos 4/4 (−0.0056 −0.0009 −0.0016 −0.0010) · 2026 −0.0015 [-0.0036; 0.0004] | todos os jogos: não passa (a)
+G12, rebaixado e promovido 50%                               −0.0015 [-0.0026; -0.0004] · anos 4/4 (−0.0037 −0.0005 −0.0012 −0.0006) · 2026 −0.0009 [-0.0020; 0.0001] | todos os jogos: PASSA
+G12 e rebaixado, sem promovido 100%                          −0.0024 [-0.0046; -0.0002] · anos 4/4 (−0.0062 −0.0009 −0.0016 −0.0010) · 2026 −0.0012 [-0.0033; 0.0007] | todos os jogos: não passa (a)
+G12 e rebaixado, sem promovido 50%                           −0.0016 [-0.0027; -0.0005] · anos 4/4 (−0.0039 −0.0005 −0.0012 −0.0006) · 2026 −0.0007 [-0.0018; 0.0003] | todos os jogos: PASSA
+G12 e rebaixado por posição, sem promovido 100%              −0.0022 [-0.0044; 0.0001] · anos 4/4 (−0.0057 −0.0008 −0.0015 −0.0007) · 2026 −0.0011 [-0.0036; 0.0014] | todos os jogos: não passa (a)
+G12 e rebaixado por posição, sem promovido 50%               −0.0015 [-0.0026; -0.0003] · anos 4/4 (−0.0036 −0.0006 −0.0013 −0.0005) · 2026 −0.0007 [-0.0020; 0.0005] | todos os jogos: PASSA
+
+Coeficientes (ρ, 2022–2026):
+  rebaixado +0.09±0.03, promovido -0.07±0.03
+  por posição: 17º–18º +0.15±0.03, 19º–20º +0.06±0.04
+  com G12 no modelo: G12 na B +0.24±0.06, rebaixado 17º–18º +0.10±0.04, 19º–20º +0.06±0.04, promovido -0.06±0.03
+  rebaixado +0.17±0.05 mais +0.16±0.10 por ponto por jogo de desvio na A

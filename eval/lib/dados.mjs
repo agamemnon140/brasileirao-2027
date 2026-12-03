@@ -53,6 +53,10 @@ export const LIGA_MANUAL = {
 const UF_MANUAL = { 63954: 'MS' /* Pantanal SAF */, 61926: 'SP' /* Primavera, de Indaiatuba */, 35938: 'PA' /* Bragantino do Pará */ };
 export const SEPARA_MANUAL = new Set([]);
 
+// Os doze clubes do "G12", por padrão no nome e UF (o id da CBF muda quando o clube vira SAF).
+const G12 = [[/flamengo/, 'RJ'], [/fluminense/, 'RJ'], [/vasco/, 'RJ'], [/^botafogo/, 'RJ'], [/^sao paulo/, 'SP'], [/corinthians/, 'SP'], [/palmeiras/, 'SP'], [/^santos/, 'SP'],
+  [/^gremio$/, 'RS'], [/internacional/, 'RS'], [/^atletico/, 'MG'], [/cruzeiro/, 'MG']];
+
 const moda = v => { const e = Object.entries(v || {}).sort((a, b) => b[1] - a[1]); return e.length ? e[0][0] : null; };
 
 // Devolve { mapa: id → id raiz, pendentes: pares parecidos que NÃO foram ligados, perfil }.
@@ -142,13 +146,17 @@ export function carregarBrasil() {
     ids.forEach(i => { (campanha[ano] ||= {})[i] = { serie: comp, grupo: js[0].grupo, j: t[i].j, ppj: t[i].p / t[i].j, dev: t[i].p / t[i].j - mP, pos: ord.indexOf(i) + 1, n: ids.length }; });
   }
   const divisao = (clube, ano) => (serieDe[ano] && serieDe[ano][clube]) || 'N';
+  // G12: entre os clubes que já jogaram Série A ou B no período, um por padrão
+  const grandes = new Set(), elite = [...new Set(Object.values(serieDe).flatMap(o => Object.keys(o).filter(c => o[c] === 'A' || o[c] === 'B')))];
+  for (const [re, u] of G12) { const c = elite.filter(id => uf[id] === u && re.test(normNome(nomes[id]))); if (c.length !== 1) throw new Error(`dados: G12 ${re} ${u} casou com ${c.length} clubes`); grandes.add(c[0]); }
   // Situação do clube ao começar o ano: de onde veio e o que fez no ano anterior.
   const situacao = (clube, ano) => {
     const div = divisao(clube, ano), ant = divisao(clube, ano - 1), ca = campanha[ano - 1] && campanha[ano - 1][clube];
     const tipo = div === 'N' ? 'N' : ant === 'N' ? 'novo' : NIVEL[ant] < NIVEL[div] ? 'caiu' : NIVEL[ant] > NIVEL[div] ? 'subiu' : 'ficou';
-    return { div, ant, tipo, dev: tipo === 'ficou' && ca ? ca.dev : 0, uf: uf[clube] || null };
+    // posAnt e devAnt: posição e desvio na fase de liga do ano anterior, em qualquer série
+    return { div, ant, tipo, dev: tipo === 'ficou' && ca ? ca.dev : 0, uf: uf[clube] || null, posAnt: ca ? ca.pos : null, devAnt: ca ? ca.dev : null, g12: grandes.has(clube) };
   };
   const jogos = brutos.filter(g => g.data).sort((a, b) => a.data.localeCompare(b.data) || Number(a.idJogo) - Number(b.idJogo));
-  memo = { jogos, semData: brutos.filter(g => !g.data), nomes, uf, serieDe, campanha, divisao, situacao, aliases: al, raiz };
+  memo = { jogos, semData: brutos.filter(g => !g.data), nomes, uf, serieDe, campanha, divisao, situacao, aliases: al, raiz, grandes };
   return memo;
 }
