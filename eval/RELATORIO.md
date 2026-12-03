@@ -200,6 +200,23 @@ Na previsão dos jogos da Série B, contra KA:
   (−0,0015 [−0,0028; −0,0002]). Sem ele o desenho fica mais simples e não perde nos quatro
   anos de escolha.
 
+**A intensidade do G12, à parte** (pergunta do dono: por que pela metade?). A metade foi
+aplicada por igual a tudo em B e D; olhando só o G12, com o rebaixado fixo na metade:
+
+| Intensidade do G12 | Ganho nos jogos da B | Pontos por jogo do G12: previsto (fez 1,80) | Nas 10 primeiras rodadas (fez 1,80) | R1, todos os jogos |
+|---|---|---|---|---|
+| 0% | −0,0006 | 1,60 | 1,45 | não |
+| 50% | −0,0016 | 1,69 | 1,59 | passa |
+| 75% | −0,0019 | 1,73 | 1,66 | passa |
+| 100% | −0,0021 | 1,77 | 1,73 | não, por pouco |
+| 125% | −0,0022 | 1,82 | 1,79 | não |
+
+Os dados do próprio G12 pedem o coeficiente inteiro: o ganho cresce até 100%–125% e é ali que
+a previsão bate com o que os clubes fizeram. A metade os subestima. A régua barra o inteiro
+porque, com 146 jogos, a margem de erro alarga junto com o efeito. A favor de encolher: são
+quatro campanhas, todas de acesso, e a próxima pode não repetir. 75% é a maior intensidade
+que ainda passa nos quatro critérios.
+
 Pela tabela de 2026 que está na base, caíram Botafogo (17º), Internacional (18º), Remo e
 Chapecoense: a Série B de 2027 tem dois clubes do G12, e este fator decide a partida deles.
 

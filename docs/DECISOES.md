@@ -254,6 +254,9 @@ Seis pontos ficaram na divisa e esperam a palavra do dono:
    - Série D: rebaixado +0,06, estreante −0,04 e degrau do estado pela metade (de −0,37 no AC
      a +0,19 no DF).
    - Degraus da divisão nesse ajuste: B −0,42, C −0,46, D −0,86, sem série −1,09.
+   A intensidade do G12 é decisão à parte: a metade foi aplicada por igual a B e D, mas os
+   dados do próprio G12 pedem o coeficiente inteiro (clubes do G12 fizeram 1,80 ponto por
+   jogo; previsto com 50%, 1,69; com 100%, 1,77). 75% é a maior que ainda passa na régua.
    Não foi escolhido às cegas: a meia intensidade saiu de uma grade de quatro valores, e o G12
    e a saída do promovido saíram de variações olhadas nos mesmos anos. Pela tabela de 2026 da
    base caíram Botafogo e Internacional: a Série B de 2027 tem dois clubes do G12.
