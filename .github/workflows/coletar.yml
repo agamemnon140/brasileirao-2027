@@ -20,7 +20,7 @@ concurrency:
 jobs:
   coletar:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -51,6 +51,7 @@ jobs:
       # Grava o que foi coletado mesmo quando alguma coleta não fechou: o dado bruto é o
       # que permite investigar. O job termina vermelho no passo seguinte.
       - name: Commit se mudou
+        if: always()
         run: |
           if [ -n "$(git status --porcelain data)" ]; then
             git config user.name  "coleta-bot"

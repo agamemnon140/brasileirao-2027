@@ -1,7 +1,12 @@
 {
-  "_obs": "Pedido de coleta. Mudar este arquivo num ramo eval/** dispara o workflow \"Coletar dados\", que lê as fontes e grava os dados no mesmo ramo. Feito em 03/12/2026: CBF (Copa do Brasil 2022-2026; Séries A a D de 2026).",
-  "cbf": [],
+  "_obs": "Pedido de coleta. Mudar este arquivo num ramo eval/** dispara o workflow \"Coletar dados\", que lê as fontes e grava os dados no mesmo ramo. Feito em 03/12/2026: CBF (Copa do Brasil 2022-2026; Séries A a D de 2026) e copas continentais 2022-2026. Este pedido: Séries A a D de 2021 a 2025 no mesmo formato das de 2026, com o estádio de cada jogo, para resolver a UF e a identidade dos clubes sem depender do nome.",
+  "cbf": [
+    {
+      "comp": "A,B,C,D",
+      "anos": "2021-2025"
+    }
+  ],
   "conmebol": {
-    "anos": "2022-2026"
+    "anos": ""
   }
 }
