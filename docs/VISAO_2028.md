@@ -72,8 +72,9 @@ junto com a projeção (mais cerca de 35 segundos na Action).
    lugar por ir bem ou mal no estadual de 2027. A incerteza que aparece vem das séries
    nacionais (a vaga desce na fila quando o dono sobe para a Série C ou já está nas Séries A
    a C), das copas e, em São Paulo, do Paulistão.
-2. Seis vagas da Copa do Brasil e 1,3 da Série D ficam sem dono: são de copas estaduais de
-   2026 sem campeão nos dados do app (CE, MS, MT, PB, PR e SC).
+2. Ficam sem dono seis vagas da Copa do Brasil (copas estaduais de CE, MS, MT, PB, PR e SC
+   sem campeão nos dados do app) e 1,3 da Série D (a da Copa Santa Catarina, e filas de
+   estado que acabam antes de preencher a cota).
 3. A Série D e as copas de 2027 que alimentam a conta ainda são lista e sorteio projetados.
 4. O ranking tem a aproximação dos pontos de 2021 e, para clube fora do RNC 2026, não tem os
    pontos de Copa do Brasil de quem caiu antes da 5ª fase em 2026. O exato pede reconstruir
