@@ -12,8 +12,9 @@ Paulistão A1 e A2. O pedido de origem tinha quatro frentes: (A) incorporar os a
 de calibração, (B) integrar campeonato nacional, Copa do Brasil, copas internacionais e
 Paulistão, (C) melhorar a UX e (D) facilitar a visão do ano seguinte, 2028.
 
-Nada foi construído nesta sessão além da sonda de fontes. A construção começa quando o
-dono pedir.
+Construído até 03/12/2026: a sonda de fontes, a coleta de dados e os backtests de dezembro
+(núcleo do motor com teste de paridade, base de jogos e `eval/`). O app ainda não existe; a
+construção dele começa quando o dono pedir.
 
 ## Decisões
 
@@ -254,7 +255,8 @@ Ela não tenta passar por proteção contra robôs: fonte que recusa é um resul
 
 1. Feito em 03/12: este registro e a sonda de fontes.
 2. Esqueleto: `brasileirao-2027` como cópia do `paulistao-2027`; porte do motor de 2026 com
-   teste de paridade; `eval/` portado para o motor novo.
+   teste de paridade; `eval/` portado para o motor novo. Já no repo desde 03/12: o núcleo do
+   motor (`engine/`) com paridade e o `eval/` dos backtests; falta o resto do esqueleto.
 3. Feito em 03/12: coletas para os backtests — Séries A a D de 2021–2026 e Copa do Brasil
    de 2022–2026 pela API da CBF; copas continentais de 2022–2026 pela Wikipédia em inglês.
 4. Backtests, cada um com a régua fixada antes. Feitos em 03/12: força de partida, Copa do
