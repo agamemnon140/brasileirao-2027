@@ -230,7 +230,8 @@ Seis pontos ficaram na divisa e esperam a palavra do dono:
    a variante só-Série-A, −0,0006 [−0,0014; +0,0002]; sobre "todos iguais", passa em tudo
    (−0,0017 [−0,0028; −0,0005]). Desenho que os cortes sugerem, se o dono abrir a exceção:
    A com memória e promovido; B com rebaixado e promovido; C sem ajuste; D com rebaixado,
-   estreante, memória e estado.
+   estreante e estado. A memória na D fica de fora: sozinha, só ajudou em 2026 (+0,0007 em
+   2022–2025, 2 de 4 anos; −0,0041 em 2026).
 6. **Desconto do clube de Série A dentro do Paulistão**: mede 0,20 ± 0,07 de ρ nos gols e
    não passa sozinho na régua (−0,0003). Sem ele, ajustar estadual e nacional juntos encolhe
    os degraus nacionais (Série D de −0,82 para −0,68) e a Copa do Brasil piora nos 4 anos
