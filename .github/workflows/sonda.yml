@@ -1,0 +1,60 @@
+name: Sonda de fontes
+
+# Disparo manual. Só lê e imprime: mede, a partir do runner do GitHub, quais fontes
+# OFICIAIS de resultados respondem e como. Não grava nem publica nada.
+#
+#   CBF       API do site (a mesma da Action do brasileiro-2026)
+#   FPF       JSON oficial, por leitura direta e por navegador automatizado
+#   Conmebol  portal oficial de jogos, por leitura direta e por navegador automatizado
+#
+# O resultado é o log de cada passo. Os dois passos de navegador não derrubam o job: uma
+# fonte que recusa o runner é uma resposta, não um defeito da sonda.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sonda-fontes
+  cancel-in-progress: true
+
+jobs:
+  sonda:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: scripts/sonda
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+
+      - name: Instalar dependências (versão travada)
+        run: npm ci
+
+      - name: Conferir assinaturas do registro
+        run: npm audit signatures
+
+      - name: Leitura direta (fetch do Node)
+        env:
+          NODE_EXTRA_CA_CERTS: ${{ github.workspace }}/scripts/sonda/cbf-ca.pem
+        run: node fontes.mjs
+
+      - name: Baixar o Chromium do Playwright
+        run: npx playwright install --with-deps chromium
+
+      - name: Leitura pelo navegador (Chromium do Playwright)
+        continue-on-error: true
+        timeout-minutes: 6
+        run: node navegador.mjs
+
+      - name: Leitura pelo navegador (Google Chrome do runner)
+        continue-on-error: true
+        timeout-minutes: 6
+        env:
+          CANAL: chrome
+        run: node navegador.mjs

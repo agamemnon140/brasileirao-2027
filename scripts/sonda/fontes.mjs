@@ -1,0 +1,128 @@
+// Sonda de fontes oficiais, parte 1: leitura direta com o fetch do Node, do jeito que a
+// Action do brasileiro-2026 lê a CBF. Só lê e imprime; não grava nada.
+//
+//   NODE_EXTRA_CA_CERTS=scripts/sonda/cbf-ca.pem node scripts/sonda/fontes.mjs
+//
+// Perguntas que responde, a partir de onde for executada (o que interessa é o runner do
+// GitHub):
+//   CBF      a API do site já lista as edições de 2027? Ela traz Copa do Brasil e mata-mata
+//            com pênaltis, a ponto de dispensar o PDF?
+//   FPF      o JSON oficial responde a quem não é navegador? (em 14/11/2026: HTTP 403)
+//   Conmebol o portal oficial de jogos responde, e com o quê?
+
+const UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36';
+const DE_NAVEGADOR = {
+  'User-Agent': UA,
+  'Accept': 'application/json, text/html;q=0.9, */*;q=0.8',
+  'Accept-Language': 'pt-BR,pt;q=0.9',
+};
+const DE_AJAX_FPF = {
+  ...DE_NAVEGADOR,
+  'X-Requested-With': 'XMLHttpRequest',
+  'Referer': 'https://www.futebolpaulista.com.br/Competicoes/Tabela.aspx',
+};
+
+const amostra = (t, n = 260) => String(t).slice(0, n).replace(/\s+/g, ' ');
+const comoJson = t => { try { return JSON.parse(t); } catch { return null; } };
+
+async function ler(rotulo, url, headers = {}) {
+  const t0 = Date.now();
+  try {
+    const r = await fetch(url, { headers, redirect: 'follow', signal: AbortSignal.timeout(30000) });
+    const texto = await r.text();
+    console.log(`[${rotulo}] HTTP ${r.status} | ${r.headers.get('content-type') || '?'} | ${texto.length} bytes | ${Date.now() - t0} ms | ${r.url}`);
+    return { status: r.status, texto };
+  } catch (e) {
+    const causa = e.cause ? ` | causa: ${e.cause.code || e.cause.message}` : '';
+    console.log(`[${rotulo}] FALHOU ${e.name}: ${e.message}${causa} | ${url}`);
+    return { status: 0, texto: '' };
+  }
+}
+
+// Percorre um JSON qualquer e devolve os objetos que têm a chave pedida.
+function comChave(raiz, chave, limite = 400) {
+  const achados = [], pilha = [raiz];
+  while (pilha.length && achados.length < limite) {
+    const x = pilha.pop();
+    if (!x || typeof x !== 'object') continue;
+    if (!Array.isArray(x) && chave in x) achados.push(x);
+    for (const v of Object.values(x)) if (v && typeof v === 'object') pilha.push(v);
+  }
+  return achados;
+}
+const escalares = o => Object.fromEntries(Object.entries(o).filter(([, v]) => v === null || typeof v !== 'object'));
+
+async function cbf() {
+  console.log('\n===== CBF: API do site =====');
+  const anos = await ler('CBF anos', 'https://www.cbf.com.br/api/cbf/campeonatos/anos', DE_NAVEGADOR);
+  const j = comoJson(anos.texto);
+  if (!j) { console.log('  não é JSON: ' + amostra(anos.texto)); }
+  else {
+    const eds = comChave(j, 'id_campeonato').map(escalares);
+    console.log(`  ${eds.length} objetos com id_campeonato. Chaves do primeiro: ${eds[0] ? Object.keys(eds[0]).join(', ') : '-'}`);
+    const de2027 = eds.filter(e => JSON.stringify(e).includes('2027'));
+    console.log(`  com "2027" em algum campo: ${de2027.length}`);
+    de2027.slice(0, 60).forEach(e => console.log('   2027 > ' + JSON.stringify(e)));
+    if (!de2027.length) eds.slice(-12).forEach(e => console.log('   último > ' + JSON.stringify(e)));
+    console.log(`  topo do JSON: ${amostra(anos.texto, 400)}`);
+  }
+
+  // Edições de 2026 já conhecidas: o que a API traz além da fase de liga?
+  const rodadas = [
+    ['Copa do Brasil 2026', '1260615', [1, 2, 5, 6, 7, 8, 9]],
+    ['Série D 2026', '1260635', [1, 11, 12, 13]],
+    ['Série A 2026', '1260611', [38]],
+  ];
+  for (const [nome, ed, rs] of rodadas) {
+    for (const r of rs) {
+      const x = await ler(`${nome} r${r}`, `https://www.cbf.com.br/api/cbf/jogos/campeonato/${ed}/rodada/${r}/fase`, DE_NAVEGADOR);
+      const d = comoJson(x.texto);
+      if (!d || !Array.isArray(d.jogos)) { console.log('    sem lista de jogos: ' + amostra(x.texto, 160)); continue; }
+      const grupos = d.jogos.map(g => `${g.grupo} (${(g.jogo || []).length})`);
+      console.log(`    grupos/fases: ${grupos.slice(0, 14).join(' | ')}${grupos.length > 14 ? ` … +${grupos.length - 14}` : ''}`);
+      const jogos = d.jogos.flatMap(g => (g.jogo || []).map(q => ({ ...q, __grupo: g.grupo })));
+      const comPen = jogos.find(q => JSON.stringify(q).match(/"p[ae]naltis":\s*"?\d/));
+      const um = comPen || jogos[0];
+      if (um) console.log(`    exemplo${comPen ? ' com pênaltis' : ''}: ${amostra(JSON.stringify(um), 700)}`);
+    }
+  }
+}
+
+async function fpf() {
+  console.log('\n===== FPF: JSON oficial, leitura direta =====');
+  const base = 'https://www.futebolpaulista.com.br/Handlers/Competicoes/';
+  for (const ano of [2026, 2027]) {
+    const u = `${base}ListarRodadas.ashx?IdCampeonato=73&Ano=${ano}&IdCategoria=39`;
+    const a = await ler(`FPF rodadas ${ano}, sem cabeçalhos`, u);
+    if (a.texto) console.log('    ' + amostra(a.texto, 200));
+    const b = await ler(`FPF rodadas ${ano}, cabeçalhos de navegador`, u, DE_AJAX_FPF);
+    if (b.texto) console.log('    ' + amostra(b.texto, 200));
+  }
+  const t = await ler('FPF página da tabela', 'https://www.futebolpaulista.com.br/Competicoes/Tabela.aspx', DE_NAVEGADOR);
+  if (t.texto) console.log('    ' + amostra(t.texto, 200));
+}
+
+async function conmebol() {
+  console.log('\n===== Conmebol: portal oficial, leitura direta =====');
+  const urls = [
+    'https://gol.conmebol.com/',
+    'https://gol.conmebol.com/libertadores/',
+    'https://gol.conmebol.com/libertadores/fixture',
+    'https://gol.conmebol.com/sudamericana/',
+    'https://www.conmebol.com/',
+    'https://www.conmebol.com/pt-br/libertadores/',
+  ];
+  for (const u of urls) {
+    const r = await ler('Conmebol', u, DE_NAVEGADOR);
+    if (!r.texto) continue;
+    const titulo = (r.texto.match(/<title[^>]*>([^<]*)/i) || [])[1];
+    console.log(`    título: ${titulo ? titulo.trim() : '-'} | início: ${amostra(r.texto, 160)}`);
+    const apis = [...new Set((r.texto.match(/https?:\/\/[^"'\s<>\\]+/g) || []).filter(x => /api|json|graphql|fixture|matches|partidos/i.test(x)))];
+    apis.slice(0, 25).forEach(x => console.log('      endereço citado na página: ' + x.slice(0, 200)));
+  }
+}
+
+await cbf();
+await fpf();
+await conmebol();
+console.log('\nfim da leitura direta');
