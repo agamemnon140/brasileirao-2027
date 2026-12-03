@@ -1,0 +1,2941 @@
+{
+ "fonte": "https://www.cbf.com.br/api/cbf/jogos/campeonato/12514/rodada/<n>/fase",
+ "comp": "CB",
+ "ano": 2022,
+ "id_campeonato": "12514",
+ "lidoEm": "2026-12-03T15:01:51.678Z",
+ "rodadas": [
+  1,
+  2
+ ],
+ "jogos": [
+  {
+   "id_jogo": "820629",
+   "num_jogo": "1",
+   "rodada": "1",
+   "grupo": "GRUPO 01",
+   "mandante": {
+    "id": "20029",
+    "nome": "Moto Club",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20086",
+    "nome": "Chapecoense",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Castelão - Sao Luis - MA",
+   "campeonato": "Copa do Brasil",
+   "data": " 01/03/2022",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "820630",
+   "num_jogo": "2",
+   "rodada": "1",
+   "grupo": "GRUPO 02",
+   "mandante": {
+    "id": "20253",
+    "nome": "Icasa",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "34027",
+    "nome": "Tombense",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Inaldão - Barbalha - CE",
+   "campeonato": "Copa do Brasil",
+   "data": " 01/03/2022",
+   "hora": "15:30",
+   "qtd_alteracoes_jogo": 2,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "820631",
+   "num_jogo": "3",
+   "rodada": "1",
+   "grupo": "GRUPO 03",
+   "mandante": {
+    "id": "21878",
+    "nome": "Bahia de Feira",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20025",
+    "nome": "Coritiba",
+    "gols": "5",
+    "panaltis": "0"
+   },
+   "local": "Arena Cajueiro - Feira de Santana - BA",
+   "campeonato": "Copa do Brasil",
+   "data": " 24/02/2022",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "820632",
+   "num_jogo": "4",
+   "rodada": "1",
+   "grupo": "GRUPO 04",
+   "mandante": {
+    "id": "34519",
+    "nome": "Pouso Alegre",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20015",
+    "nome": "Parana",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Manduzão - Pouso Alegre - MG",
+   "campeonato": "Copa do Brasil",
+   "data": " 01/03/2022",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "820633",
+   "num_jogo": "5",
+   "rodada": "1",
+   "grupo": "GRUPO 05",
+   "mandante": {
+    "id": "20385",
+    "nome": "Mirassol",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20013",
+    "nome": "Grêmio",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "José Maria de Campos Maia - Mirassol - SP",
+   "campeonato": "Copa do Brasil",
+   "data": " 01/03/2022",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "820634",
+   "num_jogo": "6",
+   "rodada": "1",
+   "grupo": "GRUPO 06",
+   "mandante": {
+    "id": "56804",
+    "nome": "Azuriz",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "56654",
+    "nome": "Botafogo",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Os Pioneiros - Pato Branco - PR",
+   "campeonato": "Copa do Brasil",
+   "data": " 23/02/2022",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "820635",
+   "num_jogo": "7",
+   "rodada": "1",
+   "grupo": "GRUPO 07",
+   "mandante": {
+    "id": "20359",
+    "nome": "Urt",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20058",
+    "nome": "Avaí",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Zama Maciel - Patos de Minas - MG",
+   "campeonato": "Copa do Brasil",
+   "data": " 22/02/2022",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "820636",
+   "num_jogo": "8",
+   "rodada": "1",
+   "grupo": "GRUPO 08",
+   "mandante": {
+    "id": "20418",
+    "nome": "Ceilândia",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20069",
+    "nome": "Londrina",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Abadião - Ceilândia - DF",
+   "campeonato": "Copa do Brasil",
+   "data": " 02/03/2022",
+   "hora": "15:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "820637",
+   "num_jogo": "9",
+   "rodada": "1",
+   "grupo": "GRUPO 09",
+   "mandante": {
+    "id": "20287",
+    "nome": "União",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20093",
+    "nome": "Atlético",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "local": "Luthero Lopes - Rondonopolis - MT",
+   "campeonato": "Copa do Brasil",
+   "data": " 03/03/2022",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "820638",
+   "num_jogo": "10",
+   "rodada": "1",
+   "grupo": "GRUPO 10",
+   "mandante": {
+    "id": "59135",
+    "nome": "A. D. Richarlison de Andrade",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20091",
+    "nome": "Ferroviário",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Zenor Rocha - Nova Venecia - ES",
+   "campeonato": "Copa do Brasil",
+   "data": " 03/03/2022",
+   "hora": "15:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "820639",
+   "num_jogo": "11",
+   "rodada": "1",
+   "grupo": "GRUPO 11",
+   "mandante": {
+    "id": "56220",
+    "nome": "Gazin Porto Velho",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20027",
+    "nome": "Juventude",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Aluizio Ferreira - Porto Velho - RO",
+   "campeonato": "Copa do Brasil",
+   "data": " 02/03/2022",
+   "hora": "16:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "820640",
+   "num_jogo": "12",
+   "rodada": "1",
+   "grupo": "GRUPO 12",
+   "mandante": {
+    "id": "21942",
+    "nome": "Real Noroeste Capixaba F. C.",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20106",
+    "nome": "Operário",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "José Olimpio da Rocha - Aguia Branca - ES",
+   "campeonato": "Copa do Brasil",
+   "data": " 02/03/2022",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "820641",
+   "num_jogo": "13",
+   "rodada": "1",
+   "grupo": "GRUPO 13",
+   "mandante": {
+    "id": "20038",
+    "nome": "Ferroviária",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20012",
+    "nome": "Vasco da Gama",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Fonte Luminosa - Araraquara - SP",
+   "campeonato": "Copa do Brasil",
+   "data": " 02/03/2022",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "820642",
+   "num_jogo": "14",
+   "rodada": "1",
+   "grupo": "GRUPO 14",
+   "mandante": {
+    "id": "20790",
+    "nome": "Gremio Anapolis Saf",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "35212",
+    "nome": "Juazeirense",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Jonas Duarte - Anapolis - GO",
+   "campeonato": "Copa do Brasil",
+   "data": " 02/03/2022",
+   "hora": "20:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "820643",
+   "num_jogo": "15",
+   "rodada": "1",
+   "grupo": "GRUPO 15",
+   "mandante": {
+    "id": "20236",
+    "nome": "Atlético de Alagoinhas",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20045",
+    "nome": "Csa",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Antônio Carneiro - Alagoinhas - BA",
+   "campeonato": "Copa do Brasil",
+   "data": " 23/02/2022",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "820644",
+   "num_jogo": "16",
+   "rodada": "1",
+   "grupo": "GRUPO 16",
+   "mandante": {
+    "id": "20810",
+    "nome": "Trem",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20017",
+    "nome": "Paysandu",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "local": "Zerão - Macapa - AP",
+   "campeonato": "Copa do Brasil",
+   "data": " 02/03/2022",
+   "hora": "20:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "820645",
+   "num_jogo": "17",
+   "rodada": "1",
+   "grupo": "GRUPO 17",
+   "mandante": {
+    "id": "21638",
+    "nome": "São Raimundo",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20031",
+    "nome": "Ceará",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "local": "Canarinho - Boa Vista - RR",
+   "campeonato": "Copa do Brasil",
+   "data": " 02/03/2022",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "820646",
+   "num_jogo": "18",
+   "rodada": "1",
+   "grupo": "GRUPO 18",
+   "mandante": {
+    "id": "20100",
+    "nome": "Tuna Luso",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "31514",
+    "nome": "Gremio Novorizontino - Saf",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Baenão - Belem - PA",
+   "campeonato": "Copa do Brasil",
+   "data": " 02/03/2022",
+   "hora": "15:30",
+   "qtd_alteracoes_jogo": 2,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "820647",
+   "num_jogo": "19",
+   "rodada": "1",
+   "grupo": "GRUPO 19",
+   "mandante": {
+    "id": "20108",
+    "nome": "Asa",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20800",
+    "nome": "Cuiabá",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Coaracy Fonseca - Arapiraca - AL",
+   "campeonato": "Copa do Brasil",
+   "data": " 23/02/2022",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "820648",
+   "num_jogo": "20",
+   "rodada": "1",
+   "grupo": "GRUPO 20",
+   "mandante": {
+    "id": "35680",
+    "nome": "Lagarto F.C.",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "59879",
+    "nome": "Figueirense",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Barretão - Lagarto - SE",
+   "campeonato": "Copa do Brasil",
+   "data": " 22/02/2022",
+   "hora": "16:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "820649",
+   "num_jogo": "21",
+   "rodada": "1",
+   "grupo": "GRUPO 21",
+   "mandante": {
+    "id": "53914",
+    "nome": "Altos",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20010",
+    "nome": "Sport Recife",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Lindolfo Monteiro - Teresina - PI",
+   "campeonato": "Copa do Brasil",
+   "data": " 02/03/2022",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 2,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "820650",
+   "num_jogo": "22",
+   "rodada": "1",
+   "grupo": "GRUPO 22",
+   "mandante": {
+    "id": "35021",
+    "nome": "CREC",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20042",
+    "nome": "Abc F. C.",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "local": "Laertão - Costa Rica - MS",
+   "campeonato": "Copa do Brasil",
+   "data": " 02/03/2022",
+   "hora": "21:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "820651",
+   "num_jogo": "23",
+   "rodada": "1",
+   "grupo": "GRUPO 23",
+   "mandante": {
+    "id": "20390",
+    "nome": "Sousa",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20028",
+    "nome": "Goiás",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Marizão - Sousa - PB",
+   "campeonato": "Copa do Brasil",
+   "data": " 01/03/2022",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "820652",
+   "num_jogo": "24",
+   "rodada": "1",
+   "grupo": "GRUPO 24",
+   "mandante": {
+    "id": "21751",
+    "nome": "Nova Iguaçu",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20019",
+    "nome": "Criciúma",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Jânio Moraes - Nova Iguacu - RJ",
+   "campeonato": "Copa do Brasil",
+   "data": " 24/02/2022",
+   "hora": "15:30",
+   "qtd_alteracoes_jogo": 3,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "820653",
+   "num_jogo": "25",
+   "rodada": "1",
+   "grupo": "GRUPO 25",
+   "mandante": {
+    "id": "40377",
+    "nome": "Globo",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20011",
+    "nome": "Internacional",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Manoel Barretto - Ceara-Mirim - RN",
+   "campeonato": "Copa do Brasil",
+   "data": " 03/03/2022",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "820654",
+   "num_jogo": "26",
+   "rodada": "1",
+   "grupo": "GRUPO 26",
+   "mandante": {
+    "id": "54133",
+    "nome": "Humaitá",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20446",
+    "nome": "Brasiliense",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Florestão - Rio Branco - AC",
+   "campeonato": "Copa do Brasil",
+   "data": " 23/02/2022",
+   "hora": "22:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "820655",
+   "num_jogo": "27",
+   "rodada": "1",
+   "grupo": "GRUPO 27",
+   "mandante": {
+    "id": "20258",
+    "nome": "Rio Branco",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20079",
+    "nome": "Vila Nova",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Florestão - Rio Branco - AC",
+   "campeonato": "Copa do Brasil",
+   "data": " 02/03/2022",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "820656",
+   "num_jogo": "28",
+   "rodada": "1",
+   "grupo": "GRUPO 28",
+   "mandante": {
+    "id": "32036",
+    "nome": "Maricá",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20024",
+    "nome": "Guarani",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Elcyr Resende - Saquarema - RJ",
+   "campeonato": "Copa do Brasil",
+   "data": " 01/03/2022",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "820657",
+   "num_jogo": "29",
+   "rodada": "1",
+   "grupo": "GRUPO 29",
+   "mandante": {
+    "id": "20034",
+    "nome": "Sergipe",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "59849",
+    "nome": "Cruzeiro",
+    "gols": "5",
+    "panaltis": "0"
+   },
+   "local": "Batistão - Aracaju - SE",
+   "campeonato": "Copa do Brasil",
+   "data": " 23/02/2022",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "820658",
+   "num_jogo": "30",
+   "rodada": "1",
+   "grupo": "GRUPO 30",
+   "mandante": {
+    "id": "32758",
+    "nome": "Tuntum",
+    "gols": "4",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20065",
+    "nome": "Voltaço",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Rafael Seabra - Tuntum - MA",
+   "campeonato": "Copa do Brasil",
+   "data": " 23/02/2022",
+   "hora": "15:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "820659",
+   "num_jogo": "31",
+   "rodada": "1",
+   "grupo": "GRUPO 31",
+   "mandante": {
+    "id": "20805",
+    "nome": "Portuguesa",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20032",
+    "nome": "CRB",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Luso Brasileiro - Rio de Janeiro - RJ",
+   "campeonato": "Copa do Brasil",
+   "data": " 02/03/2022",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 2,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "820660",
+   "num_jogo": "32",
+   "rodada": "1",
+   "grupo": "GRUPO 32",
+   "mandante": {
+    "id": "35079",
+    "nome": "Operário",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20056",
+    "nome": "Sampaio Corrêa",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Dito Souza - Varzea Grande - MT",
+   "campeonato": "Copa do Brasil",
+   "data": " 02/03/2022",
+   "hora": "16:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "820661",
+   "num_jogo": "33",
+   "rodada": "1",
+   "grupo": "GRUPO 33",
+   "mandante": {
+    "id": "20060",
+    "nome": "Campinense",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20005",
+    "nome": "São Paulo",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Amigão - Campina Grande - PB",
+   "campeonato": "Copa do Brasil",
+   "data": " 24/02/2022",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "820662",
+   "num_jogo": "34",
+   "rodada": "1",
+   "grupo": "GRUPO 34",
+   "mandante": {
+    "id": "20290",
+    "nome": "São Raimundo",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "52844",
+    "nome": "Manaus",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Ismael Benigno - Manaus - AM",
+   "campeonato": "Copa do Brasil",
+   "data": " 24/02/2022",
+   "hora": "16:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "820663",
+   "num_jogo": "35",
+   "rodada": "1",
+   "grupo": "GRUPO 35",
+   "mandante": {
+    "id": "21922",
+    "nome": "Cascavel",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20037",
+    "nome": "Ponte Preta",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Olímpico Regional - Cascavel - PR",
+   "campeonato": "Copa do Brasil",
+   "data": " 22/02/2022",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "820664",
+   "num_jogo": "36",
+   "rodada": "1",
+   "grupo": "GRUPO 36",
+   "mandante": {
+    "id": "20288",
+    "nome": "Tocantinopolis",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20023",
+    "nome": "Náutico",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "João Ribeiro - Tocantinopolis - TO",
+   "campeonato": "Copa do Brasil",
+   "data": " 23/02/2022",
+   "hora": "20:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "820665",
+   "num_jogo": "37",
+   "rodada": "1",
+   "grupo": "GRUPO 37",
+   "mandante": {
+    "id": "21788",
+    "nome": "Salgueiro",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20008",
+    "nome": "Santos FC",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "local": "Cornélio de Barros - Salgueiro - PE",
+   "campeonato": "Copa do Brasil",
+   "data": " 23/02/2022",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "820666",
+   "num_jogo": "38",
+   "rodada": "1",
+   "grupo": "GRUPO 38",
+   "mandante": {
+    "id": "35775",
+    "nome": "Fluminense",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "21853",
+    "nome": "Osasco Sporting",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Albertão - Teresina - PI",
+   "campeonato": "Copa do Brasil",
+   "data": " 24/02/2022",
+   "hora": "15:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "820667",
+   "num_jogo": "39",
+   "rodada": "1",
+   "grupo": "GRUPO 39",
+   "mandante": {
+    "id": "35949",
+    "nome": "Castanhal",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20018",
+    "nome": "Vitória",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Curuzu - Belem - PA",
+   "campeonato": "Copa do Brasil",
+   "data": " 03/03/2022",
+   "hora": "20:30",
+   "qtd_alteracoes_jogo": 2,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "820668",
+   "num_jogo": "40",
+   "rodada": "1",
+   "grupo": "GRUPO 40",
+   "mandante": {
+    "id": "20423",
+    "nome": "Gloria",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20090",
+    "nome": "Brasil",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Altos da Glória - Vacaria - RS",
+   "campeonato": "Copa do Brasil",
+   "data": " 23/02/2022",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "822558",
+   "num_jogo": "58",
+   "rodada": "1",
+   "grupo": "GRUPO 41",
+   "mandante": {
+    "id": "20029",
+    "nome": "Moto Club",
+    "gols": "1",
+    "panaltis": "2"
+   },
+   "visitante": {
+    "id": "34027",
+    "nome": "Tombense",
+    "gols": "1",
+    "panaltis": "4"
+   },
+   "local": "Nhozinho Santos - Sao Luis - MA",
+   "campeonato": "Copa do Brasil",
+   "data": " 16/03/2022",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "822576",
+   "num_jogo": "46",
+   "rodada": "1",
+   "grupo": "GRUPO 42",
+   "mandante": {
+    "id": "34519",
+    "nome": "Pouso Alegre",
+    "gols": "1",
+    "panaltis": "2"
+   },
+   "visitante": {
+    "id": "20025",
+    "nome": "Coritiba",
+    "gols": "1",
+    "panaltis": "3"
+   },
+   "local": "Manduzão - Pouso Alegre - MG",
+   "campeonato": "Copa do Brasil",
+   "data": " 10/03/2022",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "822573",
+   "num_jogo": "43",
+   "rodada": "1",
+   "grupo": "GRUPO 43",
+   "mandante": {
+    "id": "56804",
+    "nome": "Azuriz",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20385",
+    "nome": "Mirassol",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Os Pioneiros - Pato Branco - PR",
+   "campeonato": "Copa do Brasil",
+   "data": " 09/03/2022",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "822557",
+   "num_jogo": "47",
+   "rodada": "1",
+   "grupo": "GRUPO 44",
+   "mandante": {
+    "id": "20058",
+    "nome": "Avaí",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20418",
+    "nome": "Ceilândia",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Ressacada - Florianopolis - SC",
+   "campeonato": "Copa do Brasil",
+   "data": " 10/03/2022",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "822559",
+   "num_jogo": "49",
+   "rodada": "1",
+   "grupo": "GRUPO 45",
+   "mandante": {
+    "id": "20093",
+    "nome": "Atlético",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "59135",
+    "nome": "A. D. Richarlison de Andrade",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Antônio Accioly - Goiania - GO",
+   "campeonato": "Copa do Brasil",
+   "data": " 15/03/2022",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "822560",
+   "num_jogo": "59",
+   "rodada": "1",
+   "grupo": "GRUPO 46",
+   "mandante": {
+    "id": "21942",
+    "nome": "Real Noroeste Capixaba F. C.",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20027",
+    "nome": "Juventude",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "José Olimpio da Rocha - Aguia Branca - ES",
+   "campeonato": "Copa do Brasil",
+   "data": " 17/03/2022",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "822575",
+   "num_jogo": "45",
+   "rodada": "1",
+   "grupo": "GRUPO 47",
+   "mandante": {
+    "id": "35212",
+    "nome": "Juazeirense",
+    "gols": "1",
+    "panaltis": "4"
+   },
+   "visitante": {
+    "id": "20012",
+    "nome": "Vasco da Gama",
+    "gols": "1",
+    "panaltis": "2"
+   },
+   "local": "Adauto Moraes - Juazeiro - BA",
+   "campeonato": "Copa do Brasil",
+   "data": " 09/03/2022",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "822561",
+   "num_jogo": "56",
+   "rodada": "1",
+   "grupo": "GRUPO 48",
+   "mandante": {
+    "id": "20045",
+    "nome": "Csa",
+    "gols": "4",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20017",
+    "nome": "Paysandu",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Rei Pelé - Maceio - AL",
+   "campeonato": "Copa do Brasil",
+   "data": " 16/03/2022",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "822562",
+   "num_jogo": "50",
+   "rodada": "1",
+   "grupo": "GRUPO 49",
+   "mandante": {
+    "id": "20031",
+    "nome": "Ceará",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20100",
+    "nome": "Tuna Luso",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Manoel Barretto - Ceara-Mirim - RN",
+   "campeonato": "Copa do Brasil",
+   "data": " 15/03/2022",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "822571",
+   "num_jogo": "41",
+   "rodada": "1",
+   "grupo": "GRUPO 50",
+   "mandante": {
+    "id": "59879",
+    "nome": "Figueirense",
+    "gols": "2",
+    "panaltis": "2"
+   },
+   "visitante": {
+    "id": "20800",
+    "nome": "Cuiabá",
+    "gols": "2",
+    "panaltis": "4"
+   },
+   "local": "Orlando Scarpelli - Florianopolis - SC",
+   "campeonato": "Copa do Brasil",
+   "data": " 08/03/2022",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "822563",
+   "num_jogo": "52",
+   "rodada": "1",
+   "grupo": "GRUPO 51",
+   "mandante": {
+    "id": "20042",
+    "nome": "Abc F. C.",
+    "gols": "1",
+    "panaltis": "2"
+   },
+   "visitante": {
+    "id": "53914",
+    "nome": "Altos",
+    "gols": "1",
+    "panaltis": "4"
+   },
+   "local": "Frasqueirão - Natal - RN",
+   "campeonato": "Copa do Brasil",
+   "data": " 16/03/2022",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "822564",
+   "num_jogo": "60",
+   "rodada": "1",
+   "grupo": "GRUPO 52",
+   "mandante": {
+    "id": "20028",
+    "nome": "Goiás",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20019",
+    "nome": "Criciúma",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Hailé Pinheiro - Goiania - GO",
+   "campeonato": "Copa do Brasil",
+   "data": " 17/03/2022",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "822565",
+   "num_jogo": "53",
+   "rodada": "1",
+   "grupo": "GRUPO 53",
+   "mandante": {
+    "id": "40377",
+    "nome": "Globo",
+    "gols": "1",
+    "panaltis": "1"
+   },
+   "visitante": {
+    "id": "20446",
+    "nome": "Brasiliense",
+    "gols": "1",
+    "panaltis": "4"
+   },
+   "local": "Manoel Barretto - Ceara-Mirim - RN",
+   "campeonato": "Copa do Brasil",
+   "data": " 16/03/2022",
+   "hora": "20:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "822566",
+   "num_jogo": "51",
+   "rodada": "1",
+   "grupo": "GRUPO 54",
+   "mandante": {
+    "id": "20024",
+    "nome": "Guarani",
+    "gols": "2",
+    "panaltis": "4"
+   },
+   "visitante": {
+    "id": "20079",
+    "nome": "Vila Nova",
+    "gols": "2",
+    "panaltis": "5"
+   },
+   "local": "Brinco de Ouro - Campinas - SP",
+   "campeonato": "Copa do Brasil",
+   "data": " 15/03/2022",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "822567",
+   "num_jogo": "54",
+   "rodada": "1",
+   "grupo": "GRUPO 55",
+   "mandante": {
+    "id": "32758",
+    "nome": "Tuntum",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "59849",
+    "nome": "Cruzeiro",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "local": "Rafael Seabra - Tuntum - MA",
+   "campeonato": "Copa do Brasil",
+   "data": " 16/03/2022",
+   "hora": "20:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "822568",
+   "num_jogo": "48",
+   "rodada": "1",
+   "grupo": "GRUPO 56",
+   "mandante": {
+    "id": "20805",
+    "nome": "Portuguesa",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20056",
+    "nome": "Sampaio Corrêa",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Luso Brasileiro - Rio de Janeiro - RJ",
+   "campeonato": "Copa do Brasil",
+   "data": " 15/03/2022",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "822569",
+   "num_jogo": "57",
+   "rodada": "1",
+   "grupo": "GRUPO 57",
+   "mandante": {
+    "id": "20005",
+    "nome": "São Paulo",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "52844",
+    "nome": "Manaus",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Morumbi - Sao Paulo - SP",
+   "campeonato": "Copa do Brasil",
+   "data": " 16/03/2022",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "822570",
+   "num_jogo": "55",
+   "rodada": "1",
+   "grupo": "GRUPO 58",
+   "mandante": {
+    "id": "20288",
+    "nome": "Tocantinopolis",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "21922",
+    "nome": "Cascavel",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "João Ribeiro - Tocantinopolis - TO",
+   "campeonato": "Copa do Brasil",
+   "data": " 16/03/2022",
+   "hora": "20:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "822572",
+   "num_jogo": "42",
+   "rodada": "1",
+   "grupo": "GRUPO 59",
+   "mandante": {
+    "id": "35775",
+    "nome": "Fluminense",
+    "gols": "1",
+    "panaltis": "4"
+   },
+   "visitante": {
+    "id": "20008",
+    "nome": "Santos FC",
+    "gols": "1",
+    "panaltis": "5"
+   },
+   "local": "Albertão - Teresina - PI",
+   "campeonato": "Copa do Brasil",
+   "data": " 08/03/2022",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "822574",
+   "num_jogo": "44",
+   "rodada": "1",
+   "grupo": "GRUPO 60",
+   "mandante": {
+    "id": "20018",
+    "nome": "Vitória",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20423",
+    "nome": "Gloria",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Manoel Barradas - Salvador - BA",
+   "campeonato": "Copa do Brasil",
+   "data": " 23/03/2022",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "822655",
+   "num_jogo": "65",
+   "rodada": "1",
+   "grupo": "GRUPO 61",
+   "mandante": {
+    "id": "20028",
+    "nome": "Goiás",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20007",
+    "nome": "Red Bull Bragantino",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Hailé Pinheiro - Goiania - GO",
+   "campeonato": "Copa do Brasil",
+   "data": " 20/04/2022",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "822664",
+   "num_jogo": "74",
+   "rodada": "1",
+   "grupo": "GRUPO 62",
+   "mandante": {
+    "id": "20093",
+    "nome": "Atlético",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20800",
+    "nome": "Cuiabá",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Antônio Accioly - Goiania - GO",
+   "campeonato": "Copa do Brasil",
+   "data": " 21/04/2022",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "822661",
+   "num_jogo": "71",
+   "rodada": "1",
+   "grupo": "GRUPO 63",
+   "mandante": {
+    "id": "34027",
+    "nome": "Tombense",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20031",
+    "nome": "Ceará",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Soares de Azevedo - Muriae - MG",
+   "campeonato": "Copa do Brasil",
+   "data": " 20/04/2022",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "822653",
+   "num_jogo": "63",
+   "rodada": "1",
+   "grupo": "GRUPO 64",
+   "mandante": {
+    "id": "20014",
+    "nome": "Fluminense",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20079",
+    "nome": "Vila Nova",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Maracanã - Rio de Janeiro - RJ",
+   "campeonato": "Copa do Brasil",
+   "data": " 19/04/2022",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "822651",
+   "num_jogo": "61",
+   "rodada": "1",
+   "grupo": "GRUPO 65",
+   "mandante": {
+    "id": "20006",
+    "nome": "Esporte Clube Bahia",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "56804",
+    "nome": "Azuriz",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Arena Fonte Nova - Salvador - BA",
+   "campeonato": "Copa do Brasil",
+   "data": " 19/04/2022",
+   "hora": "19:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "822659",
+   "num_jogo": "69",
+   "rodada": "1",
+   "grupo": "GRUPO 66",
+   "mandante": {
+    "id": "20027",
+    "nome": "Juventude",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20005",
+    "nome": "São Paulo",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Alfredo Jaconi - Caxias do Sul - RS",
+   "campeonato": "Copa do Brasil",
+   "data": " 20/04/2022",
+   "hora": "19:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "822662",
+   "num_jogo": "72",
+   "rodada": "1",
+   "grupo": "GRUPO 67",
+   "mandante": {
+    "id": "20805",
+    "nome": "Portuguesa",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20001",
+    "nome": "Corinthians",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Do Café - Londrina - PR",
+   "campeonato": "Copa do Brasil",
+   "data": " 20/04/2022",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "822663",
+   "num_jogo": "73",
+   "rodada": "1",
+   "grupo": "GRUPO 68",
+   "mandante": {
+    "id": "20418",
+    "nome": "Ceilândia",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "60175",
+    "nome": "Botafogo",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "local": "Mané Garrincha - Brasilia - DF",
+   "campeonato": "Copa do Brasil",
+   "data": " 20/04/2022",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "822656",
+   "num_jogo": "66",
+   "rodada": "1",
+   "grupo": "GRUPO 69",
+   "mandante": {
+    "id": "20003",
+    "nome": "Atlético Mineiro",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20446",
+    "nome": "Brasiliense",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Mineirão - Belo Horizonte - MG",
+   "campeonato": "Copa do Brasil",
+   "data": " 20/04/2022",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "822657",
+   "num_jogo": "67",
+   "rodada": "1",
+   "grupo": "GRUPO 70",
+   "mandante": {
+    "id": "20048",
+    "nome": "Fortaleza Esporte Clube",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20018",
+    "nome": "Vitória",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Arena Castelão - Fortaleza - CE",
+   "campeonato": "Copa do Brasil",
+   "data": " 20/04/2022",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "822658",
+   "num_jogo": "68",
+   "rodada": "1",
+   "grupo": "GRUPO 71",
+   "mandante": {
+    "id": "20288",
+    "nome": "Tocantinopolis",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20052",
+    "nome": "Athletico Paranaense",
+    "gols": "5",
+    "panaltis": "0"
+   },
+   "local": "João Ribeiro - Tocantinopolis - TO",
+   "campeonato": "Copa do Brasil",
+   "data": " 20/04/2022",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "822665",
+   "num_jogo": "75",
+   "rodada": "1",
+   "grupo": "GRUPO 72",
+   "mandante": {
+    "id": "20002",
+    "nome": "Palmeiras",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "35212",
+    "nome": "Juazeirense",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Arena Barueri - Barueri - SP",
+   "campeonato": "Copa do Brasil",
+   "data": " 30/04/2022",
+   "hora": "21:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "822652",
+   "num_jogo": "62",
+   "rodada": "1",
+   "grupo": "GRUPO 73",
+   "mandante": {
+    "id": "20045",
+    "nome": "Csa",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "59897",
+    "nome": "América",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "local": "Rei Pelé - Maceio - AL",
+   "campeonato": "Copa do Brasil",
+   "data": " 19/04/2022",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "822654",
+   "num_jogo": "64",
+   "rodada": "1",
+   "grupo": "GRUPO 74",
+   "mandante": {
+    "id": "20022",
+    "nome": "Remo",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "59849",
+    "nome": "Cruzeiro",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Baenão - Belem - PA",
+   "campeonato": "Copa do Brasil",
+   "data": " 19/04/2022",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "822666",
+   "num_jogo": "76",
+   "rodada": "1",
+   "grupo": "GRUPO 75",
+   "mandante": {
+    "id": "53914",
+    "nome": "Altos",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20016",
+    "nome": "Flamengo",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Albertão - Teresina - PI",
+   "campeonato": "Copa do Brasil",
+   "data": " 01/05/2022",
+   "hora": "18:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "822660",
+   "num_jogo": "70",
+   "rodada": "1",
+   "grupo": "GRUPO 76",
+   "mandante": {
+    "id": "20025",
+    "nome": "Coritiba",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20008",
+    "nome": "Santos FC",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Couto Pereira - Curitiba - PR",
+   "campeonato": "Copa do Brasil",
+   "data": " 20/04/2022",
+   "hora": "19:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "823015",
+   "num_jogo": "93",
+   "rodada": "1",
+   "grupo": "GRUPO 77",
+   "mandante": {
+    "id": "20001",
+    "nome": "Corinthians",
+    "gols": "4",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20008",
+    "nome": "Santos FC",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Neo Química Arena - Sao Paulo - SP",
+   "campeonato": "Copa do Brasil",
+   "data": " 22/06/2022",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "823016",
+   "num_jogo": "94",
+   "rodada": "1",
+   "grupo": "GRUPO 78",
+   "mandante": {
+    "id": "20005",
+    "nome": "São Paulo",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20002",
+    "nome": "Palmeiras",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Morumbi - Sao Paulo - SP",
+   "campeonato": "Copa do Brasil",
+   "data": " 23/06/2022",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "823017",
+   "num_jogo": "95",
+   "rodada": "1",
+   "grupo": "GRUPO 79",
+   "mandante": {
+    "id": "20006",
+    "nome": "Esporte Clube Bahia",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20052",
+    "nome": "Athletico Paranaense",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Arena Fonte Nova - Salvador - BA",
+   "campeonato": "Copa do Brasil",
+   "data": " 22/06/2022",
+   "hora": "19:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "823018",
+   "num_jogo": "96",
+   "rodada": "1",
+   "grupo": "GRUPO 80",
+   "mandante": {
+    "id": "20093",
+    "nome": "Atlético",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20028",
+    "nome": "Goiás",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Antônio Accioly - Goiania - GO",
+   "campeonato": "Copa do Brasil",
+   "data": " 22/06/2022",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "823019",
+   "num_jogo": "97",
+   "rodada": "1",
+   "grupo": "GRUPO 81",
+   "mandante": {
+    "id": "20048",
+    "nome": "Fortaleza Esporte Clube",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20031",
+    "nome": "Ceará",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Arena Castelão - Fortaleza - CE",
+   "campeonato": "Copa do Brasil",
+   "data": " 22/06/2022",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "823020",
+   "num_jogo": "98",
+   "rodada": "1",
+   "grupo": "GRUPO 82",
+   "mandante": {
+    "id": "20014",
+    "nome": "Fluminense",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "59849",
+    "nome": "Cruzeiro",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Maracanã - Rio de Janeiro - RJ",
+   "campeonato": "Copa do Brasil",
+   "data": " 23/06/2022",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "823021",
+   "num_jogo": "99",
+   "rodada": "1",
+   "grupo": "GRUPO 83",
+   "mandante": {
+    "id": "59897",
+    "nome": "América",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "60175",
+    "nome": "Botafogo",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Independência - Belo Horizonte - MG",
+   "campeonato": "Copa do Brasil",
+   "data": " 30/06/2022",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "823022",
+   "num_jogo": "100",
+   "rodada": "1",
+   "grupo": "GRUPO 84",
+   "mandante": {
+    "id": "20003",
+    "nome": "Atlético Mineiro",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20016",
+    "nome": "Flamengo",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Mineirão - Belo Horizonte - MG",
+   "campeonato": "Copa do Brasil",
+   "data": " 22/06/2022",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "823140",
+   "num_jogo": "109",
+   "rodada": "1",
+   "grupo": "GRUPO 85",
+   "mandante": {
+    "id": "20093",
+    "nome": "Atlético",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20001",
+    "nome": "Corinthians",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Antônio Accioly - Goiania - GO",
+   "campeonato": "Copa do Brasil",
+   "data": " 27/07/2022",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "823143",
+   "num_jogo": "112",
+   "rodada": "1",
+   "grupo": "GRUPO 86",
+   "mandante": {
+    "id": "20048",
+    "nome": "Fortaleza Esporte Clube",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20014",
+    "nome": "Fluminense",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Arena Castelão - Fortaleza - CE",
+   "campeonato": "Copa do Brasil",
+   "data": " 28/07/2022",
+   "hora": "20:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "823142",
+   "num_jogo": "111",
+   "rodada": "1",
+   "grupo": "GRUPO 87",
+   "mandante": {
+    "id": "20005",
+    "nome": "São Paulo",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "59897",
+    "nome": "América",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Morumbi - Sao Paulo - SP",
+   "campeonato": "Copa do Brasil",
+   "data": " 28/07/2022",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "823141",
+   "num_jogo": "110",
+   "rodada": "1",
+   "grupo": "GRUPO 88",
+   "mandante": {
+    "id": "20016",
+    "nome": "Flamengo",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20052",
+    "nome": "Athletico Paranaense",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Maracanã - Rio de Janeiro - RJ",
+   "campeonato": "Copa do Brasil",
+   "data": " 27/07/2022",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "823338",
+   "num_jogo": "117",
+   "rodada": "1",
+   "grupo": "GRUPO 89",
+   "mandante": {
+    "id": "20014",
+    "nome": "Fluminense",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20001",
+    "nome": "Corinthians",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Maracanã - Rio de Janeiro - RJ",
+   "campeonato": "Copa do Brasil",
+   "data": " 24/08/2022",
+   "hora": "19:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "823339",
+   "num_jogo": "118",
+   "rodada": "1",
+   "grupo": "GRUPO 90",
+   "mandante": {
+    "id": "20005",
+    "nome": "São Paulo",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20016",
+    "nome": "Flamengo",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "local": "Morumbi - Sao Paulo - SP",
+   "campeonato": "Copa do Brasil",
+   "data": " 24/08/2022",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "823443",
+   "num_jogo": "121",
+   "rodada": "1",
+   "grupo": "GRUPO 91",
+   "mandante": {
+    "id": "20001",
+    "nome": "Corinthians",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20016",
+    "nome": "Flamengo",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Neo Química Arena - Sao Paulo - SP",
+   "campeonato": "Copa do Brasil",
+   "data": " 12/10/2022",
+   "hora": "21:45",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "822718",
+   "num_jogo": "90",
+   "rodada": "2",
+   "grupo": "GRUPO 61",
+   "mandante": {
+    "id": "20007",
+    "nome": "Red Bull Bragantino",
+    "gols": "0",
+    "panaltis": "8"
+   },
+   "visitante": {
+    "id": "20028",
+    "nome": "Goiás",
+    "gols": "1",
+    "panaltis": "9"
+   },
+   "local": "Nabi Abi Chedid - Braganca Paulista - SP",
+   "campeonato": "Copa do Brasil",
+   "data": " 31/05/2022",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "822713",
+   "num_jogo": "85",
+   "rodada": "2",
+   "grupo": "GRUPO 62",
+   "mandante": {
+    "id": "20800",
+    "nome": "Cuiabá",
+    "gols": "0",
+    "panaltis": "3"
+   },
+   "visitante": {
+    "id": "20093",
+    "nome": "Atlético",
+    "gols": "0",
+    "panaltis": "5"
+   },
+   "local": "Arena Pantanal - Cuiaba - MT",
+   "campeonato": "Copa do Brasil",
+   "data": " 11/05/2022",
+   "hora": "22:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "822708",
+   "num_jogo": "80",
+   "rodada": "2",
+   "grupo": "GRUPO 63",
+   "mandante": {
+    "id": "20031",
+    "nome": "Ceará",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "34027",
+    "nome": "Tombense",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Arena Castelão - Fortaleza - CE",
+   "campeonato": "Copa do Brasil",
+   "data": " 11/05/2022",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "822711",
+   "num_jogo": "83",
+   "rodada": "2",
+   "grupo": "GRUPO 64",
+   "mandante": {
+    "id": "20079",
+    "nome": "Vila Nova",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20014",
+    "nome": "Fluminense",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Serra Dourada - Goiania - GO",
+   "campeonato": "Copa do Brasil",
+   "data": " 11/05/2022",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "822706",
+   "num_jogo": "78",
+   "rodada": "2",
+   "grupo": "GRUPO 65",
+   "mandante": {
+    "id": "56804",
+    "nome": "Azuriz",
+    "gols": "1",
+    "panaltis": "3"
+   },
+   "visitante": {
+    "id": "20006",
+    "nome": "Esporte Clube Bahia",
+    "gols": "1",
+    "panaltis": "4"
+   },
+   "local": "Os Pioneiros - Pato Branco - PR",
+   "campeonato": "Copa do Brasil",
+   "data": " 10/05/2022",
+   "hora": "20:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "822715",
+   "num_jogo": "87",
+   "rodada": "2",
+   "grupo": "GRUPO 66",
+   "mandante": {
+    "id": "20005",
+    "nome": "São Paulo",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20027",
+    "nome": "Juventude",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Arena Barueri - Barueri - SP",
+   "campeonato": "Copa do Brasil",
+   "data": " 12/05/2022",
+   "hora": "19:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "822712",
+   "num_jogo": "84",
+   "rodada": "2",
+   "grupo": "GRUPO 67",
+   "mandante": {
+    "id": "20001",
+    "nome": "Corinthians",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20805",
+    "nome": "Portuguesa",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Neo Química Arena - Sao Paulo - SP",
+   "campeonato": "Copa do Brasil",
+   "data": " 11/05/2022",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "822716",
+   "num_jogo": "88",
+   "rodada": "2",
+   "grupo": "GRUPO 68",
+   "mandante": {
+    "id": "60175",
+    "nome": "Botafogo",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20418",
+    "nome": "Ceilândia",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Nilton Santos - Rio de Janeiro - RJ",
+   "campeonato": "Copa do Brasil",
+   "data": " 12/05/2022",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "822720",
+   "num_jogo": "92",
+   "rodada": "2",
+   "grupo": "GRUPO 69",
+   "mandante": {
+    "id": "20446",
+    "nome": "Brasiliense",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20003",
+    "nome": "Atlético Mineiro",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Kleber Andrade - Cariacica - ES",
+   "campeonato": "Copa do Brasil",
+   "data": " 22/05/2022",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "822714",
+   "num_jogo": "86",
+   "rodada": "2",
+   "grupo": "GRUPO 70",
+   "mandante": {
+    "id": "20018",
+    "nome": "Vitória",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20048",
+    "nome": "Fortaleza Esporte Clube",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Manoel Barradas - Salvador - BA",
+   "campeonato": "Copa do Brasil",
+   "data": " 12/05/2022",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "822707",
+   "num_jogo": "79",
+   "rodada": "2",
+   "grupo": "GRUPO 71",
+   "mandante": {
+    "id": "20052",
+    "nome": "Athletico Paranaense",
+    "gols": "4",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20288",
+    "nome": "Tocantinopolis",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Arena da Baixada - Curitiba - PR",
+   "campeonato": "Copa do Brasil",
+   "data": " 10/05/2022",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "822709",
+   "num_jogo": "81",
+   "rodada": "2",
+   "grupo": "GRUPO 72",
+   "mandante": {
+    "id": "35212",
+    "nome": "Juazeirense",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20002",
+    "nome": "Palmeiras",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Do Café - Londrina - PR",
+   "campeonato": "Copa do Brasil",
+   "data": " 11/05/2022",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "822705",
+   "num_jogo": "77",
+   "rodada": "2",
+   "grupo": "GRUPO 73",
+   "mandante": {
+    "id": "59897",
+    "nome": "América",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20045",
+    "nome": "Csa",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Independência - Belo Horizonte - MG",
+   "campeonato": "Copa do Brasil",
+   "data": " 10/05/2022",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "822710",
+   "num_jogo": "82",
+   "rodada": "2",
+   "grupo": "GRUPO 74",
+   "mandante": {
+    "id": "59849",
+    "nome": "Cruzeiro",
+    "gols": "1",
+    "panaltis": "5"
+   },
+   "visitante": {
+    "id": "20022",
+    "nome": "Remo",
+    "gols": "0",
+    "panaltis": "4"
+   },
+   "local": "Independência - Belo Horizonte - MG",
+   "campeonato": "Copa do Brasil",
+   "data": " 12/05/2022",
+   "hora": "19:30",
+   "qtd_alteracoes_jogo": 2,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "822719",
+   "num_jogo": "91",
+   "rodada": "2",
+   "grupo": "GRUPO 75",
+   "mandante": {
+    "id": "20016",
+    "nome": "Flamengo",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "53914",
+    "nome": "Altos",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Raulino de Oliveira - Volta Redonda - RJ",
+   "campeonato": "Copa do Brasil",
+   "data": " 11/05/2022",
+   "hora": "19:30",
+   "qtd_alteracoes_jogo": 2,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "822717",
+   "num_jogo": "89",
+   "rodada": "2",
+   "grupo": "GRUPO 76",
+   "mandante": {
+    "id": "20008",
+    "nome": "Santos FC",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20025",
+    "nome": "Coritiba",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Vila Belmiro - Santos - SP",
+   "campeonato": "Copa do Brasil",
+   "data": " 12/05/2022",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "823023",
+   "num_jogo": "101",
+   "rodada": "2",
+   "grupo": "GRUPO 77",
+   "mandante": {
+    "id": "20008",
+    "nome": "Santos FC",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20001",
+    "nome": "Corinthians",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Vila Belmiro - Santos - SP",
+   "campeonato": "Copa do Brasil",
+   "data": " 13/07/2022",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "823024",
+   "num_jogo": "102",
+   "rodada": "2",
+   "grupo": "GRUPO 78",
+   "mandante": {
+    "id": "20002",
+    "nome": "Palmeiras",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20005",
+    "nome": "São Paulo",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Nubank Parque  - Sao Paulo - SP",
+   "campeonato": "Copa do Brasil",
+   "data": " 14/07/2022",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "823025",
+   "num_jogo": "103",
+   "rodada": "2",
+   "grupo": "GRUPO 79",
+   "mandante": {
+    "id": "20052",
+    "nome": "Athletico Paranaense",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20006",
+    "nome": "Esporte Clube Bahia",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Arena da Baixada - Curitiba - PR",
+   "campeonato": "Copa do Brasil",
+   "data": " 12/07/2022",
+   "hora": "20:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "823026",
+   "num_jogo": "104",
+   "rodada": "2",
+   "grupo": "GRUPO 80",
+   "mandante": {
+    "id": "20028",
+    "nome": "Goiás",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20093",
+    "nome": "Atlético",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "local": "Hailé Pinheiro - Goiania - GO",
+   "campeonato": "Copa do Brasil",
+   "data": " 13/07/2022",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "823027",
+   "num_jogo": "105",
+   "rodada": "2",
+   "grupo": "GRUPO 81",
+   "mandante": {
+    "id": "20031",
+    "nome": "Ceará",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20048",
+    "nome": "Fortaleza Esporte Clube",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Arena Castelão - Fortaleza - CE",
+   "campeonato": "Copa do Brasil",
+   "data": " 13/07/2022",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "823028",
+   "num_jogo": "106",
+   "rodada": "2",
+   "grupo": "GRUPO 82",
+   "mandante": {
+    "id": "59849",
+    "nome": "Cruzeiro",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20014",
+    "nome": "Fluminense",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "local": "Mineirão - Belo Horizonte - MG",
+   "campeonato": "Copa do Brasil",
+   "data": " 12/07/2022",
+   "hora": "21:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "823029",
+   "num_jogo": "107",
+   "rodada": "2",
+   "grupo": "GRUPO 83",
+   "mandante": {
+    "id": "60175",
+    "nome": "Botafogo",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "59897",
+    "nome": "América",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Nilton Santos - Rio de Janeiro - RJ",
+   "campeonato": "Copa do Brasil",
+   "data": " 14/07/2022",
+   "hora": "21:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "823030",
+   "num_jogo": "108",
+   "rodada": "2",
+   "grupo": "GRUPO 84",
+   "mandante": {
+    "id": "20016",
+    "nome": "Flamengo",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20003",
+    "nome": "Atlético Mineiro",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Maracanã - Rio de Janeiro - RJ",
+   "campeonato": "Copa do Brasil",
+   "data": " 13/07/2022",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "823145",
+   "num_jogo": "114",
+   "rodada": "2",
+   "grupo": "GRUPO 85",
+   "mandante": {
+    "id": "20001",
+    "nome": "Corinthians",
+    "gols": "4",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20093",
+    "nome": "Atlético",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Neo Química Arena - Sao Paulo - SP",
+   "campeonato": "Copa do Brasil",
+   "data": " 17/08/2022",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "823144",
+   "num_jogo": "113",
+   "rodada": "2",
+   "grupo": "GRUPO 86",
+   "mandante": {
+    "id": "20014",
+    "nome": "Fluminense",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20048",
+    "nome": "Fortaleza Esporte Clube",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Maracanã - Rio de Janeiro - RJ",
+   "campeonato": "Copa do Brasil",
+   "data": " 17/08/2022",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "823147",
+   "num_jogo": "116",
+   "rodada": "2",
+   "grupo": "GRUPO 87",
+   "mandante": {
+    "id": "59897",
+    "nome": "América",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20005",
+    "nome": "São Paulo",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Independência - Belo Horizonte - MG",
+   "campeonato": "Copa do Brasil",
+   "data": " 18/08/2022",
+   "hora": "21:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "823146",
+   "num_jogo": "115",
+   "rodada": "2",
+   "grupo": "GRUPO 88",
+   "mandante": {
+    "id": "20052",
+    "nome": "Athletico Paranaense",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20016",
+    "nome": "Flamengo",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Arena da Baixada - Curitiba - PR",
+   "campeonato": "Copa do Brasil",
+   "data": " 17/08/2022",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "823341",
+   "num_jogo": "120",
+   "rodada": "2",
+   "grupo": "GRUPO 89",
+   "mandante": {
+    "id": "20001",
+    "nome": "Corinthians",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20014",
+    "nome": "Fluminense",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Neo Química Arena - Sao Paulo - SP",
+   "campeonato": "Copa do Brasil",
+   "data": " 15/09/2022",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "823340",
+   "num_jogo": "119",
+   "rodada": "2",
+   "grupo": "GRUPO 90",
+   "mandante": {
+    "id": "20016",
+    "nome": "Flamengo",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20005",
+    "nome": "São Paulo",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Maracanã - Rio de Janeiro - RJ",
+   "campeonato": "Copa do Brasil",
+   "data": " 14/09/2022",
+   "hora": "21:45",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "823444",
+   "num_jogo": "122",
+   "rodada": "2",
+   "grupo": "GRUPO 91",
+   "mandante": {
+    "id": "20016",
+    "nome": "Flamengo",
+    "gols": "1",
+    "panaltis": "6"
+   },
+   "visitante": {
+    "id": "20001",
+    "nome": "Corinthians",
+    "gols": "1",
+    "panaltis": "5"
+   },
+   "local": "Maracanã - Rio de Janeiro - RJ",
+   "campeonato": "Copa do Brasil",
+   "data": " 19/10/2022",
+   "hora": "21:45",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  }
+ ]
+}

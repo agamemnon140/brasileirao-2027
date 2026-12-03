@@ -1,0 +1,2941 @@
+{
+ "fonte": "https://www.cbf.com.br/api/cbf/jogos/campeonato/12554/rodada/<n>/fase",
+ "comp": "CB",
+ "ano": 2023,
+ "id_campeonato": "12554",
+ "lidoEm": "2026-12-03T15:02:18.902Z",
+ "rodadas": [
+  1,
+  2
+ ],
+ "jogos": [
+  {
+   "id_jogo": "823763",
+   "num_jogo": "1",
+   "rodada": "1",
+   "grupo": "GRUPO 1",
+   "mandante": {
+    "id": "20060",
+    "nome": "Campinense",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20013",
+    "nome": "Grêmio",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Mané Garrincha - Brasilia - DF",
+   "campeonato": "Copa do Brasil",
+   "data": " 01/03/2023",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "823772",
+   "num_jogo": "10",
+   "rodada": "1",
+   "grupo": "GRUPO 10",
+   "mandante": {
+    "id": "59896",
+    "nome": "Athletic SAF",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20446",
+    "nome": "Brasiliense",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Arena Sicredi - Sao Joao del Rei - MG",
+   "campeonato": "Copa do Brasil",
+   "data": " 01/03/2023",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "823773",
+   "num_jogo": "11",
+   "rodada": "1",
+   "grupo": "GRUPO 11",
+   "mandante": {
+    "id": "33061",
+    "nome": "São Luiz",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20027",
+    "nome": "Juventude",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "19 de Outubro - Ijui - RS",
+   "campeonato": "Copa do Brasil",
+   "data": " 23/02/2023",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "823774",
+   "num_jogo": "12",
+   "rodada": "1",
+   "grupo": "GRUPO 12",
+   "mandante": {
+    "id": "20081",
+    "nome": "Vitoria F. C.",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20022",
+    "nome": "Remo",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Salvador Costa - Vitoria - ES",
+   "campeonato": "Copa do Brasil",
+   "data": " 23/02/2023",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "823775",
+   "num_jogo": "13",
+   "rodada": "1",
+   "grupo": "GRUPO 13",
+   "mandante": {
+    "id": "20108",
+    "nome": "Asa",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20028",
+    "nome": "Goiás",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Coaracy Fonseca - Arapiraca - AL",
+   "campeonato": "Copa do Brasil",
+   "data": " 01/03/2023",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "823776",
+   "num_jogo": "14",
+   "rodada": "1",
+   "grupo": "GRUPO 14",
+   "mandante": {
+    "id": "20782",
+    "nome": "Aguia de Maraba",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20063",
+    "nome": "Botafogo",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Zinho Oliveira - Maraba - PA",
+   "campeonato": "Copa do Brasil",
+   "data": " 02/03/2023",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "823777",
+   "num_jogo": "15",
+   "rodada": "1",
+   "grupo": "GRUPO 15",
+   "mandante": {
+    "id": "20100",
+    "nome": "Tuna Luso",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20045",
+    "nome": "Csa",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Francisco Vasques - Belem - PA",
+   "campeonato": "Copa do Brasil",
+   "data": " 01/03/2023",
+   "hora": "15:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "823778",
+   "num_jogo": "16",
+   "rodada": "1",
+   "grupo": "GRUPO 16",
+   "mandante": {
+    "id": "20383",
+    "nome": "Marilia",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20233",
+    "nome": "Brusque",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "local": "Bento de Abreu - Marilia - SP",
+   "campeonato": "Copa do Brasil",
+   "data": " 22/02/2023",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "823779",
+   "num_jogo": "17",
+   "rodada": "1",
+   "grupo": "GRUPO 17",
+   "mandante": {
+    "id": "20288",
+    "nome": "Tocantinopolis",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "59897",
+    "nome": "América",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "João Ribeiro - Tocantinopolis - TO",
+   "campeonato": "Copa do Brasil",
+   "data": " 28/02/2023",
+   "hora": "19:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "823780",
+   "num_jogo": "18",
+   "rodada": "1",
+   "grupo": "GRUPO 18",
+   "mandante": {
+    "id": "20432",
+    "nome": "EC Democrata",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20039",
+    "nome": "Santa Cruz",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Mamudão - Governador Valadares - MG",
+   "campeonato": "Copa do Brasil",
+   "data": " 28/02/2023",
+   "hora": "19:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "823781",
+   "num_jogo": "19",
+   "rodada": "1",
+   "grupo": "GRUPO 19",
+   "mandante": {
+    "id": "20207",
+    "nome": "Marcílio Dias",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20086",
+    "nome": "Chapecoense",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Hercílio Luz - Itajai - SC",
+   "campeonato": "Copa do Brasil",
+   "data": " 21/02/2023",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "823764",
+   "num_jogo": "2",
+   "rodada": "1",
+   "grupo": "GRUPO 2",
+   "mandante": {
+    "id": "21881",
+    "nome": "Resende",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20091",
+    "nome": "Ferroviário",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Do Trabalhador - Resende - RJ",
+   "campeonato": "Copa do Brasil",
+   "data": " 28/02/2023",
+   "hora": "15:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "823782",
+   "num_jogo": "20",
+   "rodada": "1",
+   "grupo": "GRUPO 20",
+   "mandante": {
+    "id": "21918",
+    "nome": "Maringá FC SAF",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20056",
+    "nome": "Sampaio Corrêa",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Willie Davids - Maringa - PR",
+   "campeonato": "Copa do Brasil",
+   "data": " 02/03/2023",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "823783",
+   "num_jogo": "21",
+   "rodada": "1",
+   "grupo": "GRUPO 21",
+   "mandante": {
+    "id": "35152",
+    "nome": "Jacuipense",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "61377",
+    "nome": "Bahia",
+    "gols": "4",
+    "panaltis": "0"
+   },
+   "local": "Pituaçu - Salvador - BA",
+   "campeonato": "Copa do Brasil",
+   "data": " 01/03/2023",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "823784",
+   "num_jogo": "22",
+   "rodada": "1",
+   "grupo": "GRUPO 22",
+   "mandante": {
+    "id": "37936",
+    "nome": "Camboriu Futebol Clube",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "52844",
+    "nome": "Manaus",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Nações - Balneario Camboriu - SC",
+   "campeonato": "Copa do Brasil",
+   "data": " 01/03/2023",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "823785",
+   "num_jogo": "23",
+   "rodada": "1",
+   "grupo": "GRUPO 23",
+   "mandante": {
+    "id": "54133",
+    "nome": "Humaitá",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20025",
+    "nome": "Coritiba",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "local": "Florestão - Rio Branco - AC",
+   "campeonato": "Copa do Brasil",
+   "data": " 23/02/2023",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "823786",
+   "num_jogo": "24",
+   "rodada": "1",
+   "grupo": "GRUPO 24",
+   "mandante": {
+    "id": "35668",
+    "nome": "Real Ariquemes",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20019",
+    "nome": "Criciúma",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "local": "Valerião - Ariquemes - RO",
+   "campeonato": "Copa do Brasil",
+   "data": " 02/03/2023",
+   "hora": "16:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "823787",
+   "num_jogo": "25",
+   "rodada": "1",
+   "grupo": "GRUPO 25",
+   "mandante": {
+    "id": "20236",
+    "nome": "Atlético de Alagoinhas",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20093",
+    "nome": "Atlético",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Antônio Carneiro - Alagoinhas - BA",
+   "campeonato": "Copa do Brasil",
+   "data": " 01/03/2023",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "823788",
+   "num_jogo": "26",
+   "rodada": "1",
+   "grupo": "GRUPO 26",
+   "mandante": {
+    "id": "58978",
+    "nome": "Falcon Futebol Clube",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20065",
+    "nome": "Voltaço",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "local": "Batistão - Aracaju - SE",
+   "campeonato": "Copa do Brasil",
+   "data": " 22/02/2023",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "823789",
+   "num_jogo": "27",
+   "rodada": "1",
+   "grupo": "GRUPO 27",
+   "mandante": {
+    "id": "21942",
+    "nome": "Real Noroeste Capixaba F. C.",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20079",
+    "nome": "Vila Nova",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "José Olimpio da Rocha - Aguia Branca - ES",
+   "campeonato": "Copa do Brasil",
+   "data": " 28/02/2023",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "823790",
+   "num_jogo": "28",
+   "rodada": "1",
+   "grupo": "GRUPO 28",
+   "mandante": {
+    "id": "31790",
+    "nome": "São Bernardo SAF",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20023",
+    "nome": "Náutico",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "1º de Maio - Sao Bernardo do Campo - SP",
+   "campeonato": "Copa do Brasil",
+   "data": " 01/03/2023",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "823791",
+   "num_jogo": "29",
+   "rodada": "1",
+   "grupo": "GRUPO 29",
+   "mandante": {
+    "id": "21878",
+    "nome": "Bahia de Feira",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20007",
+    "nome": "Red Bull Bragantino",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Arena Cajueiro - Feira de Santana - BA",
+   "campeonato": "Copa do Brasil",
+   "data": " 01/03/2023",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "823765",
+   "num_jogo": "3",
+   "rodada": "1",
+   "grupo": "GRUPO 3",
+   "mandante": {
+    "id": "35775",
+    "nome": "Fluminense",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20037",
+    "nome": "Ponte Preta",
+    "gols": "4",
+    "panaltis": "0"
+   },
+   "local": "Lindolfo Monteiro - Teresina - PI",
+   "campeonato": "Copa do Brasil",
+   "data": " 28/02/2023",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "823792",
+   "num_jogo": "30",
+   "rodada": "1",
+   "grupo": "GRUPO 30",
+   "mandante": {
+    "id": "32811",
+    "nome": "Sao Francisco",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20379",
+    "nome": "Ypiranga",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Florestão - Rio Branco - AC",
+   "campeonato": "Copa do Brasil",
+   "data": " 22/02/2023",
+   "hora": "21:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "823793",
+   "num_jogo": "31",
+   "rodada": "1",
+   "grupo": "GRUPO 31",
+   "mandante": {
+    "id": "20810",
+    "nome": "Trem",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "60646",
+    "nome": "Vasco da Gama Saf",
+    "gols": "4",
+    "panaltis": "0"
+   },
+   "local": "Mané Garrincha - Brasilia - DF",
+   "campeonato": "Copa do Brasil",
+   "data": " 23/02/2023",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "823794",
+   "num_jogo": "32",
+   "rodada": "1",
+   "grupo": "GRUPO 32",
+   "mandante": {
+    "id": "32758",
+    "nome": "Tuntum",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20042",
+    "nome": "Abc F. C.",
+    "gols": "5",
+    "panaltis": "0"
+   },
+   "local": "Rafael Seabra - Tuntum - MA",
+   "campeonato": "Copa do Brasil",
+   "data": " 01/03/2023",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "823795",
+   "num_jogo": "33",
+   "rodada": "1",
+   "grupo": "GRUPO 33",
+   "mandante": {
+    "id": "20418",
+    "nome": "Ceilândia",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20008",
+    "nome": "Santos FC",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Boca do Jacaré / Serejão - Brasilia - DF",
+   "campeonato": "Copa do Brasil",
+   "data": " 23/02/2023",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 2,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "823796",
+   "num_jogo": "34",
+   "rodada": "1",
+   "grupo": "GRUPO 34",
+   "mandante": {
+    "id": "35361",
+    "nome": "Iguatu",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20030",
+    "nome": "América",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Morenão - Iguatu - CE",
+   "campeonato": "Copa do Brasil",
+   "data": " 02/03/2023",
+   "hora": "19:15",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "823797",
+   "num_jogo": "35",
+   "rodada": "1",
+   "grupo": "GRUPO 35",
+   "mandante": {
+    "id": "55531",
+    "nome": "Retrô",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20058",
+    "nome": "Avaí",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Arena Pernambuco - São Lourenço da Mata - PE",
+   "campeonato": "Copa do Brasil",
+   "data": " 01/03/2023",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 2,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "823798",
+   "num_jogo": "36",
+   "rodada": "1",
+   "grupo": "GRUPO 36",
+   "mandante": {
+    "id": "21806",
+    "nome": "Caucaia",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "34027",
+    "nome": "Tombense",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "João Ronaldo - Pacajus - CE",
+   "campeonato": "Copa do Brasil",
+   "data": " 22/02/2023",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "823799",
+   "num_jogo": "37",
+   "rodada": "1",
+   "grupo": "GRUPO 37",
+   "mandante": {
+    "id": "21638",
+    "nome": "São Raimundo",
+    "gols": "4",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20800",
+    "nome": "Cuiabá",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "local": "Canarinho - Boa Vista - RR",
+   "campeonato": "Copa do Brasil",
+   "data": " 22/02/2023",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "823800",
+   "num_jogo": "38",
+   "rodada": "1",
+   "grupo": "GRUPO 38",
+   "mandante": {
+    "id": "20429",
+    "nome": "Parnahyba",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "56654",
+    "nome": "Botafogo",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Mão Santa - Parnaiba - PI",
+   "campeonato": "Copa do Brasil",
+   "data": " 01/03/2023",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "823801",
+   "num_jogo": "39",
+   "rodada": "1",
+   "grupo": "GRUPO 39",
+   "mandante": {
+    "id": "21751",
+    "nome": "Nova Iguaçu",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20018",
+    "nome": "Vitória",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Jânio Moraes - Nova Iguacu - RJ",
+   "campeonato": "Copa do Brasil",
+   "data": " 01/03/2023",
+   "hora": "15:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "823766",
+   "num_jogo": "4",
+   "rodada": "1",
+   "grupo": "GRUPO 4",
+   "mandante": {
+    "id": "32776",
+    "nome": "Cordino",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20090",
+    "nome": "Brasil",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Leandro Silva - Barra do Corda - MA",
+   "campeonato": "Copa do Brasil",
+   "data": " 01/03/2023",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "823802",
+   "num_jogo": "40",
+   "rodada": "1",
+   "grupo": "GRUPO 40",
+   "mandante": {
+    "id": "57118",
+    "nome": "Nova Mutum Ec",
+    "gols": "4",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20069",
+    "nome": "Londrina",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Valdir Doilho Wons - Nova Mutum - MT",
+   "campeonato": "Copa do Brasil",
+   "data": " 22/02/2023",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "825222",
+   "num_jogo": "59",
+   "rodada": "1",
+   "grupo": "GRUPO 41",
+   "mandante": {
+    "id": "20013",
+    "nome": "Grêmio",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20091",
+    "nome": "Ferroviário",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Arena do Grêmio - Porto Alegre - RS",
+   "campeonato": "Copa do Brasil",
+   "data": " 16/03/2023",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "825204",
+   "num_jogo": "41",
+   "rodada": "1",
+   "grupo": "GRUPO 42",
+   "mandante": {
+    "id": "20090",
+    "nome": "Brasil",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20037",
+    "nome": "Ponte Preta",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Bento Freitas - Pelotas - RS",
+   "campeonato": "Copa do Brasil",
+   "data": " 07/03/2023",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "825215",
+   "num_jogo": "52",
+   "rodada": "1",
+   "grupo": "GRUPO 43",
+   "mandante": {
+    "id": "20281",
+    "nome": "Ituano",
+    "gols": "1",
+    "panaltis": "4"
+   },
+   "visitante": {
+    "id": "20031",
+    "nome": "Ceará",
+    "gols": "1",
+    "panaltis": "2"
+   },
+   "local": "Novelli Junior - Itu - SP",
+   "campeonato": "Copa do Brasil",
+   "data": " 15/03/2023",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "825218",
+   "num_jogo": "55",
+   "rodada": "1",
+   "grupo": "GRUPO 44",
+   "mandante": {
+    "id": "20032",
+    "nome": "CRB",
+    "gols": "5",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20041",
+    "nome": "Operário",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Rei Pelé - Maceio - AL",
+   "campeonato": "Copa do Brasil",
+   "data": " 15/03/2023",
+   "hora": "19:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "825217",
+   "num_jogo": "54",
+   "rodada": "1",
+   "grupo": "GRUPO 45",
+   "mandante": {
+    "id": "60175",
+    "nome": "Botafogo",
+    "gols": "7",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20446",
+    "nome": "Brasiliense",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Kleber Andrade - Cariacica - ES",
+   "campeonato": "Copa do Brasil",
+   "data": " 15/03/2023",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "825206",
+   "num_jogo": "43",
+   "rodada": "1",
+   "grupo": "GRUPO 46",
+   "mandante": {
+    "id": "20022",
+    "nome": "Remo",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "33061",
+    "nome": "São Luiz",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Baenão - Belem - PA",
+   "campeonato": "Copa do Brasil",
+   "data": " 08/03/2023",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "825216",
+   "num_jogo": "53",
+   "rodada": "1",
+   "grupo": "GRUPO 47",
+   "mandante": {
+    "id": "20782",
+    "nome": "Aguia de Maraba",
+    "gols": "0",
+    "panaltis": "7"
+   },
+   "visitante": {
+    "id": "20028",
+    "nome": "Goiás",
+    "gols": "0",
+    "panaltis": "6"
+   },
+   "local": "Zinho Oliveira - Maraba - PA",
+   "campeonato": "Copa do Brasil",
+   "data": " 15/03/2023",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "825220",
+   "num_jogo": "57",
+   "rodada": "1",
+   "grupo": "GRUPO 48",
+   "mandante": {
+    "id": "20045",
+    "nome": "Csa",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20233",
+    "nome": "Brusque",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Rei Pelé - Maceio - AL",
+   "campeonato": "Copa do Brasil",
+   "data": " 16/03/2023",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "825213",
+   "num_jogo": "50",
+   "rodada": "1",
+   "grupo": "GRUPO 49",
+   "mandante": {
+    "id": "59897",
+    "nome": "América",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20039",
+    "nome": "Santa Cruz",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Independência - Belo Horizonte - MG",
+   "campeonato": "Copa do Brasil",
+   "data": " 14/03/2023",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "823767",
+   "num_jogo": "5",
+   "rodada": "1",
+   "grupo": "GRUPO 5",
+   "mandante": {
+    "id": "20103",
+    "nome": "Caldense",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20031",
+    "nome": "Ceará",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "local": "Ronaldo Junqueira - Pocos de Caldas - MG",
+   "campeonato": "Copa do Brasil",
+   "data": " 01/03/2023",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "825211",
+   "num_jogo": "48",
+   "rodada": "1",
+   "grupo": "GRUPO 50",
+   "mandante": {
+    "id": "21918",
+    "nome": "Maringá FC SAF",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20207",
+    "nome": "Marcílio Dias",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Willie Davids - Maringa - PR",
+   "campeonato": "Copa do Brasil",
+   "data": " 14/03/2023",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "825205",
+   "num_jogo": "42",
+   "rodada": "1",
+   "grupo": "GRUPO 51",
+   "mandante": {
+    "id": "37936",
+    "nome": "Camboriu Futebol Clube",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "61377",
+    "nome": "Bahia",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Nações - Balneario Camboriu - SC",
+   "campeonato": "Copa do Brasil",
+   "data": " 08/03/2023",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "825212",
+   "num_jogo": "49",
+   "rodada": "1",
+   "grupo": "GRUPO 52",
+   "mandante": {
+    "id": "20025",
+    "nome": "Coritiba",
+    "gols": "1",
+    "panaltis": "6"
+   },
+   "visitante": {
+    "id": "20019",
+    "nome": "Criciúma",
+    "gols": "1",
+    "panaltis": "5"
+   },
+   "local": "Couto Pereira - Curitiba - PR",
+   "campeonato": "Copa do Brasil",
+   "data": " 14/03/2023",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "825221",
+   "num_jogo": "58",
+   "rodada": "1",
+   "grupo": "GRUPO 53",
+   "mandante": {
+    "id": "20093",
+    "nome": "Atlético",
+    "gols": "1",
+    "panaltis": "4"
+   },
+   "visitante": {
+    "id": "20065",
+    "nome": "Voltaço",
+    "gols": "1",
+    "panaltis": "5"
+   },
+   "local": "Antônio Accioly - Goiania - GO",
+   "campeonato": "Copa do Brasil",
+   "data": " 15/03/2023",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "825208",
+   "num_jogo": "45",
+   "rodada": "1",
+   "grupo": "GRUPO 54",
+   "mandante": {
+    "id": "20023",
+    "nome": "Náutico",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20079",
+    "nome": "Vila Nova",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Aflitos - Recife - PE",
+   "campeonato": "Copa do Brasil",
+   "data": " 09/03/2023",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "825219",
+   "num_jogo": "56",
+   "rodada": "1",
+   "grupo": "GRUPO 55",
+   "mandante": {
+    "id": "20379",
+    "nome": "Ypiranga",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20007",
+    "nome": "Red Bull Bragantino",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Colosso da Lagoa - Erechim - RS",
+   "campeonato": "Copa do Brasil",
+   "data": " 15/03/2023",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "825223",
+   "num_jogo": "60",
+   "rodada": "1",
+   "grupo": "GRUPO 56",
+   "mandante": {
+    "id": "60646",
+    "nome": "Vasco da Gama Saf",
+    "gols": "0",
+    "panaltis": "5"
+   },
+   "visitante": {
+    "id": "20042",
+    "nome": "Abc F. C.",
+    "gols": "0",
+    "panaltis": "6"
+   },
+   "local": "São Januário - Rio de Janeiro - RJ",
+   "campeonato": "Copa do Brasil",
+   "data": " 16/03/2023",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "825210",
+   "num_jogo": "47",
+   "rodada": "1",
+   "grupo": "GRUPO 57",
+   "mandante": {
+    "id": "20008",
+    "nome": "Santos FC",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "35361",
+    "nome": "Iguatu",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Vila Belmiro - Santos - SP",
+   "campeonato": "Copa do Brasil",
+   "data": " 09/03/2023",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "825207",
+   "num_jogo": "44",
+   "rodada": "1",
+   "grupo": "GRUPO 58",
+   "mandante": {
+    "id": "34027",
+    "nome": "Tombense",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "55531",
+    "nome": "Retrô",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Soares de Azevedo - Muriae - MG",
+   "campeonato": "Copa do Brasil",
+   "data": " 08/03/2023",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "825209",
+   "num_jogo": "46",
+   "rodada": "1",
+   "grupo": "GRUPO 59",
+   "mandante": {
+    "id": "56654",
+    "nome": "Botafogo",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "21638",
+    "nome": "São Raimundo",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Santa Cruz - Ribeirao Preto - SP",
+   "campeonato": "Copa do Brasil",
+   "data": " 09/03/2023",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "823768",
+   "num_jogo": "6",
+   "rodada": "1",
+   "grupo": "GRUPO 6",
+   "mandante": {
+    "id": "20428",
+    "nome": "Princesa do Solimões",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20281",
+    "nome": "Ituano",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Gilberto Mestrinho - Manacapuru - AM",
+   "campeonato": "Copa do Brasil",
+   "data": " 01/03/2023",
+   "hora": "21:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "825214",
+   "num_jogo": "51",
+   "rodada": "1",
+   "grupo": "GRUPO 60",
+   "mandante": {
+    "id": "21751",
+    "nome": "Nova Iguaçu",
+    "gols": "5",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "57118",
+    "nome": "Nova Mutum Ec",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Jânio Moraes - Nova Iguacu - RJ",
+   "campeonato": "Copa do Brasil",
+   "data": " 15/03/2023",
+   "hora": "15:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "825521",
+   "num_jogo": "61",
+   "rodada": "1",
+   "grupo": "GRUPO 61",
+   "mandante": {
+    "id": "56654",
+    "nome": "Botafogo",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20008",
+    "nome": "Santos FC",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Santa Cruz - Ribeirao Preto - SP",
+   "campeonato": "Copa do Brasil",
+   "data": " 11/04/2023",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "825522",
+   "num_jogo": "62",
+   "rodada": "1",
+   "grupo": "GRUPO 62",
+   "mandante": {
+    "id": "21751",
+    "nome": "Nova Iguaçu",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "59897",
+    "nome": "América",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Raulino de Oliveira - Volta Redonda - RJ",
+   "campeonato": "Copa do Brasil",
+   "data": " 12/04/2023",
+   "hora": "16:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "825523",
+   "num_jogo": "63",
+   "rodada": "1",
+   "grupo": "GRUPO 63",
+   "mandante": {
+    "id": "20025",
+    "nome": "Coritiba",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20010",
+    "nome": "Sport Recife",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "local": "Couto Pereira - Curitiba - PR",
+   "campeonato": "Copa do Brasil",
+   "data": " 12/04/2023",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "825524",
+   "num_jogo": "64",
+   "rodada": "1",
+   "grupo": "GRUPO 64",
+   "mandante": {
+    "id": "20023",
+    "nome": "Náutico",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "59849",
+    "nome": "Cruzeiro",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Aflitos - Recife - PE",
+   "campeonato": "Copa do Brasil",
+   "data": " 13/04/2023",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "825525",
+   "num_jogo": "65",
+   "rodada": "1",
+   "grupo": "GRUPO 65",
+   "mandante": {
+    "id": "20003",
+    "nome": "Atlético Mineiro",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20090",
+    "nome": "Brasil",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Mineirão - Belo Horizonte - MG",
+   "campeonato": "Copa do Brasil",
+   "data": " 12/04/2023",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "825526",
+   "num_jogo": "66",
+   "rodada": "1",
+   "grupo": "GRUPO 66",
+   "mandante": {
+    "id": "20065",
+    "nome": "Voltaço",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "61377",
+    "nome": "Bahia",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Raulino de Oliveira - Volta Redonda - RJ",
+   "campeonato": "Copa do Brasil",
+   "data": " 11/04/2023",
+   "hora": "16:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "825527",
+   "num_jogo": "67",
+   "rodada": "1",
+   "grupo": "GRUPO 67",
+   "mandante": {
+    "id": "20379",
+    "nome": "Ypiranga",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "60175",
+    "nome": "Botafogo",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Colosso da Lagoa - Erechim - RS",
+   "campeonato": "Copa do Brasil",
+   "data": " 12/04/2023",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "825528",
+   "num_jogo": "68",
+   "rodada": "1",
+   "grupo": "GRUPO 68",
+   "mandante": {
+    "id": "20042",
+    "nome": "Abc F. C.",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20013",
+    "nome": "Grêmio",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Frasqueirão - Natal - RN",
+   "campeonato": "Copa do Brasil",
+   "data": " 13/04/2023",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "825529",
+   "num_jogo": "69",
+   "rodada": "1",
+   "grupo": "GRUPO 69",
+   "mandante": {
+    "id": "21918",
+    "nome": "Maringá FC SAF",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20016",
+    "nome": "Flamengo",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Willie Davids - Maringa - PR",
+   "campeonato": "Copa do Brasil",
+   "data": " 13/04/2023",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "823769",
+   "num_jogo": "7",
+   "rodada": "1",
+   "grupo": "GRUPO 7",
+   "mandante": {
+    "id": "20287",
+    "nome": "União",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20032",
+    "nome": "CRB",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Luthero Lopes - Rondonopolis - MT",
+   "campeonato": "Copa do Brasil",
+   "data": " 01/03/2023",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "825530",
+   "num_jogo": "70",
+   "rodada": "1",
+   "grupo": "GRUPO 70",
+   "mandante": {
+    "id": "20005",
+    "nome": "São Paulo",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20281",
+    "nome": "Ituano",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Morumbi - Sao Paulo - SP",
+   "campeonato": "Copa do Brasil",
+   "data": " 11/04/2023",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "825531",
+   "num_jogo": "71",
+   "rodada": "1",
+   "grupo": "GRUPO 71",
+   "mandante": {
+    "id": "20014",
+    "nome": "Fluminense",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20017",
+    "nome": "Paysandu",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Maracanã - Rio de Janeiro - RJ",
+   "campeonato": "Copa do Brasil",
+   "data": " 12/04/2023",
+   "hora": "19:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "825532",
+   "num_jogo": "72",
+   "rodada": "1",
+   "grupo": "GRUPO 72",
+   "mandante": {
+    "id": "20022",
+    "nome": "Remo",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20001",
+    "nome": "Corinthians",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Mangueirão - Belem - PA",
+   "campeonato": "Copa do Brasil",
+   "data": " 12/04/2023",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "825533",
+   "num_jogo": "73",
+   "rodada": "1",
+   "grupo": "GRUPO 73",
+   "mandante": {
+    "id": "20011",
+    "nome": "Internacional",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20045",
+    "nome": "Csa",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Beira-Rio - Porto Alegre - RS",
+   "campeonato": "Copa do Brasil",
+   "data": " 11/04/2023",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "825534",
+   "num_jogo": "74",
+   "rodada": "1",
+   "grupo": "GRUPO 74",
+   "mandante": {
+    "id": "20048",
+    "nome": "Fortaleza Esporte Clube",
+    "gols": "6",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20782",
+    "nome": "Aguia de Maraba",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Arena Castelão - Fortaleza - CE",
+   "campeonato": "Copa do Brasil",
+   "data": " 11/04/2023",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "825535",
+   "num_jogo": "75",
+   "rodada": "1",
+   "grupo": "GRUPO 75",
+   "mandante": {
+    "id": "20032",
+    "nome": "CRB",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20052",
+    "nome": "Athletico Paranaense",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Rei Pelé - Maceio - AL",
+   "campeonato": "Copa do Brasil",
+   "data": " 12/04/2023",
+   "hora": "19:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "825536",
+   "num_jogo": "76",
+   "rodada": "1",
+   "grupo": "GRUPO 76",
+   "mandante": {
+    "id": "20002",
+    "nome": "Palmeiras",
+    "gols": "4",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "34027",
+    "nome": "Tombense",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Nubank Parque  - Sao Paulo - SP",
+   "campeonato": "Copa do Brasil",
+   "data": " 12/04/2023",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "825691",
+   "num_jogo": "93",
+   "rodada": "1",
+   "grupo": "GRUPO 77",
+   "mandante": {
+    "id": "59897",
+    "nome": "América",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20011",
+    "nome": "Internacional",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Independência - Belo Horizonte - MG",
+   "campeonato": "Copa do Brasil",
+   "data": " 17/05/2023",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "825692",
+   "num_jogo": "94",
+   "rodada": "1",
+   "grupo": "GRUPO 78",
+   "mandante": {
+    "id": "20010",
+    "nome": "Sport Recife",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20005",
+    "nome": "São Paulo",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Ilha do Retiro - Recife - PE",
+   "campeonato": "Copa do Brasil",
+   "data": " 17/05/2023",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "825697",
+   "num_jogo": "95",
+   "rodada": "1",
+   "grupo": "GRUPO 79",
+   "mandante": {
+    "id": "20052",
+    "nome": "Athletico Paranaense",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "60175",
+    "nome": "Botafogo",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Arena da Baixada - Curitiba - PR",
+   "campeonato": "Copa do Brasil",
+   "data": " 17/05/2023",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "823770",
+   "num_jogo": "8",
+   "rodada": "1",
+   "grupo": "GRUPO 8",
+   "mandante": {
+    "id": "20041",
+    "nome": "Operário",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20106",
+    "nome": "Operário",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Jacques da Luz - Campo Grande - MS",
+   "campeonato": "Copa do Brasil",
+   "data": " 01/03/2023",
+   "hora": "21:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "825698",
+   "num_jogo": "96",
+   "rodada": "1",
+   "grupo": "GRUPO 80",
+   "mandante": {
+    "id": "20014",
+    "nome": "Fluminense",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20016",
+    "nome": "Flamengo",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Maracanã - Rio de Janeiro - RJ",
+   "campeonato": "Copa do Brasil",
+   "data": " 16/05/2023",
+   "hora": "21:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "825699",
+   "num_jogo": "97",
+   "rodada": "1",
+   "grupo": "GRUPO 81",
+   "mandante": {
+    "id": "20008",
+    "nome": "Santos FC",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "61377",
+    "nome": "Bahia",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Vila Belmiro - Santos - SP",
+   "campeonato": "Copa do Brasil",
+   "data": " 17/05/2023",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "825700",
+   "num_jogo": "98",
+   "rodada": "1",
+   "grupo": "GRUPO 82",
+   "mandante": {
+    "id": "20002",
+    "nome": "Palmeiras",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20048",
+    "nome": "Fortaleza Esporte Clube",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Nubank Parque  - Sao Paulo - SP",
+   "campeonato": "Copa do Brasil",
+   "data": " 17/05/2023",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "825701",
+   "num_jogo": "99",
+   "rodada": "1",
+   "grupo": "GRUPO 83",
+   "mandante": {
+    "id": "20003",
+    "nome": "Atlético Mineiro",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20001",
+    "nome": "Corinthians",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Mineirão - Belo Horizonte - MG",
+   "campeonato": "Copa do Brasil",
+   "data": " 17/05/2023",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "825702",
+   "num_jogo": "100",
+   "rodada": "1",
+   "grupo": "GRUPO 84",
+   "mandante": {
+    "id": "20013",
+    "nome": "Grêmio",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "59849",
+    "nome": "Cruzeiro",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Arena do Grêmio - Porto Alegre - RS",
+   "campeonato": "Copa do Brasil",
+   "data": " 17/05/2023",
+   "hora": "19:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "825764",
+   "num_jogo": "109",
+   "rodada": "1",
+   "grupo": "GRUPO 85",
+   "mandante": {
+    "id": "59897",
+    "nome": "América",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20001",
+    "nome": "Corinthians",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Independência - Belo Horizonte - MG",
+   "campeonato": "Copa do Brasil",
+   "data": " 05/07/2023",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "825765",
+   "num_jogo": "110",
+   "rodada": "1",
+   "grupo": "GRUPO 86",
+   "mandante": {
+    "id": "20005",
+    "nome": "São Paulo",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20002",
+    "nome": "Palmeiras",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Morumbi - Sao Paulo - SP",
+   "campeonato": "Copa do Brasil",
+   "data": " 05/07/2023",
+   "hora": "19:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "825766",
+   "num_jogo": "111",
+   "rodada": "1",
+   "grupo": "GRUPO 87",
+   "mandante": {
+    "id": "61377",
+    "nome": "Bahia",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20013",
+    "nome": "Grêmio",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Arena Fonte Nova - Salvador - BA",
+   "campeonato": "Copa do Brasil",
+   "data": " 04/07/2023",
+   "hora": "21:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "825767",
+   "num_jogo": "112",
+   "rodada": "1",
+   "grupo": "GRUPO 88",
+   "mandante": {
+    "id": "20016",
+    "nome": "Flamengo",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20052",
+    "nome": "Athletico Paranaense",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Maracanã - Rio de Janeiro - RJ",
+   "campeonato": "Copa do Brasil",
+   "data": " 05/07/2023",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "825839",
+   "num_jogo": "117",
+   "rodada": "1",
+   "grupo": "GRUPO 89",
+   "mandante": {
+    "id": "20001",
+    "nome": "Corinthians",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20005",
+    "nome": "São Paulo",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Neo Química Arena - Sao Paulo - SP",
+   "campeonato": "Copa do Brasil",
+   "data": " 25/07/2023",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "823771",
+   "num_jogo": "9",
+   "rodada": "1",
+   "grupo": "GRUPO 9",
+   "mandante": {
+    "id": "20034",
+    "nome": "Sergipe",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "60175",
+    "nome": "Botafogo",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Batistão - Aracaju - SE",
+   "campeonato": "Copa do Brasil",
+   "data": " 02/03/2023",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "825840",
+   "num_jogo": "118",
+   "rodada": "1",
+   "grupo": "GRUPO 90",
+   "mandante": {
+    "id": "20013",
+    "nome": "Grêmio",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20016",
+    "nome": "Flamengo",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Arena do Grêmio - Porto Alegre - RS",
+   "campeonato": "Copa do Brasil",
+   "data": " 26/07/2023",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "826015",
+   "num_jogo": "121",
+   "rodada": "1",
+   "grupo": "GRUPO 91",
+   "mandante": {
+    "id": "20016",
+    "nome": "Flamengo",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20005",
+    "nome": "São Paulo",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Maracanã - Rio de Janeiro - RJ",
+   "campeonato": "Copa do Brasil",
+   "data": " 17/09/2023",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "825537",
+   "num_jogo": "77",
+   "rodada": "2",
+   "grupo": "GRUPO 61",
+   "mandante": {
+    "id": "20008",
+    "nome": "Santos FC",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "56654",
+    "nome": "Botafogo",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Vila Belmiro - Santos - SP",
+   "campeonato": "Copa do Brasil",
+   "data": " 26/04/2023",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "825538",
+   "num_jogo": "78",
+   "rodada": "2",
+   "grupo": "GRUPO 62",
+   "mandante": {
+    "id": "59897",
+    "nome": "América",
+    "gols": "5",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "21751",
+    "nome": "Nova Iguaçu",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Independência - Belo Horizonte - MG",
+   "campeonato": "Copa do Brasil",
+   "data": " 26/04/2023",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "825539",
+   "num_jogo": "79",
+   "rodada": "2",
+   "grupo": "GRUPO 63",
+   "mandante": {
+    "id": "20010",
+    "nome": "Sport Recife",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20025",
+    "nome": "Coritiba",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Ilha do Retiro - Recife - PE",
+   "campeonato": "Copa do Brasil",
+   "data": " 26/04/2023",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "825540",
+   "num_jogo": "80",
+   "rodada": "2",
+   "grupo": "GRUPO 64",
+   "mandante": {
+    "id": "59849",
+    "nome": "Cruzeiro",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20023",
+    "nome": "Náutico",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Independência - Belo Horizonte - MG",
+   "campeonato": "Copa do Brasil",
+   "data": " 25/04/2023",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "825541",
+   "num_jogo": "81",
+   "rodada": "2",
+   "grupo": "GRUPO 65",
+   "mandante": {
+    "id": "20090",
+    "nome": "Brasil",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20003",
+    "nome": "Atlético Mineiro",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Bento Freitas - Pelotas - RS",
+   "campeonato": "Copa do Brasil",
+   "data": " 26/04/2023",
+   "hora": "19:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "825542",
+   "num_jogo": "82",
+   "rodada": "2",
+   "grupo": "GRUPO 66",
+   "mandante": {
+    "id": "61377",
+    "nome": "Bahia",
+    "gols": "4",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20065",
+    "nome": "Voltaço",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Arena Fonte Nova - Salvador - BA",
+   "campeonato": "Copa do Brasil",
+   "data": " 27/04/2023",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "825543",
+   "num_jogo": "83",
+   "rodada": "2",
+   "grupo": "GRUPO 67",
+   "mandante": {
+    "id": "60175",
+    "nome": "Botafogo",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20379",
+    "nome": "Ypiranga",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Nilton Santos - Rio de Janeiro - RJ",
+   "campeonato": "Copa do Brasil",
+   "data": " 27/04/2023",
+   "hora": "19:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "825544",
+   "num_jogo": "84",
+   "rodada": "2",
+   "grupo": "GRUPO 68",
+   "mandante": {
+    "id": "20013",
+    "nome": "Grêmio",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20042",
+    "nome": "Abc F. C.",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Arena do Grêmio - Porto Alegre - RS",
+   "campeonato": "Copa do Brasil",
+   "data": " 27/04/2023",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "825545",
+   "num_jogo": "85",
+   "rodada": "2",
+   "grupo": "GRUPO 69",
+   "mandante": {
+    "id": "20016",
+    "nome": "Flamengo",
+    "gols": "8",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "21918",
+    "nome": "Maringá FC SAF",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Maracanã - Rio de Janeiro - RJ",
+   "campeonato": "Copa do Brasil",
+   "data": " 26/04/2023",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "825546",
+   "num_jogo": "86",
+   "rodada": "2",
+   "grupo": "GRUPO 70",
+   "mandante": {
+    "id": "20281",
+    "nome": "Ituano",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20005",
+    "nome": "São Paulo",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Novelli Junior - Itu - SP",
+   "campeonato": "Copa do Brasil",
+   "data": " 25/04/2023",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "825547",
+   "num_jogo": "87",
+   "rodada": "2",
+   "grupo": "GRUPO 71",
+   "mandante": {
+    "id": "20017",
+    "nome": "Paysandu",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20014",
+    "nome": "Fluminense",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "local": "Mangueirão - Belem - PA",
+   "campeonato": "Copa do Brasil",
+   "data": " 25/04/2023",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "825548",
+   "num_jogo": "88",
+   "rodada": "2",
+   "grupo": "GRUPO 72",
+   "mandante": {
+    "id": "20001",
+    "nome": "Corinthians",
+    "gols": "2",
+    "panaltis": "5"
+   },
+   "visitante": {
+    "id": "20022",
+    "nome": "Remo",
+    "gols": "0",
+    "panaltis": "4"
+   },
+   "local": "Neo Química Arena - Sao Paulo - SP",
+   "campeonato": "Copa do Brasil",
+   "data": " 26/04/2023",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "825549",
+   "num_jogo": "89",
+   "rodada": "2",
+   "grupo": "GRUPO 73",
+   "mandante": {
+    "id": "20045",
+    "nome": "Csa",
+    "gols": "2",
+    "panaltis": "6"
+   },
+   "visitante": {
+    "id": "20011",
+    "nome": "Internacional",
+    "gols": "1",
+    "panaltis": "7"
+   },
+   "local": "Rei Pelé - Maceio - AL",
+   "campeonato": "Copa do Brasil",
+   "data": " 27/04/2023",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "825550",
+   "num_jogo": "90",
+   "rodada": "2",
+   "grupo": "GRUPO 74",
+   "mandante": {
+    "id": "20782",
+    "nome": "Aguia de Maraba",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20048",
+    "nome": "Fortaleza Esporte Clube",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Mangueirão - Belem - PA",
+   "campeonato": "Copa do Brasil",
+   "data": " 26/04/2023",
+   "hora": "19:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "825551",
+   "num_jogo": "91",
+   "rodada": "2",
+   "grupo": "GRUPO 75",
+   "mandante": {
+    "id": "20052",
+    "nome": "Athletico Paranaense",
+    "gols": "2",
+    "panaltis": "4"
+   },
+   "visitante": {
+    "id": "20032",
+    "nome": "CRB",
+    "gols": "1",
+    "panaltis": "2"
+   },
+   "local": "Arena da Baixada - Curitiba - PR",
+   "campeonato": "Copa do Brasil",
+   "data": " 25/04/2023",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "825552",
+   "num_jogo": "92",
+   "rodada": "2",
+   "grupo": "GRUPO 76",
+   "mandante": {
+    "id": "34027",
+    "nome": "Tombense",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20002",
+    "nome": "Palmeiras",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Parque do Sabiá - Uberlandia - MG",
+   "campeonato": "Copa do Brasil",
+   "data": " 26/04/2023",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "825703",
+   "num_jogo": "101",
+   "rodada": "2",
+   "grupo": "GRUPO 77",
+   "mandante": {
+    "id": "20011",
+    "nome": "Internacional",
+    "gols": "3",
+    "panaltis": "4"
+   },
+   "visitante": {
+    "id": "59897",
+    "nome": "América",
+    "gols": "1",
+    "panaltis": "5"
+   },
+   "local": "Beira-Rio - Porto Alegre - RS",
+   "campeonato": "Copa do Brasil",
+   "data": " 31/05/2023",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "825704",
+   "num_jogo": "102",
+   "rodada": "2",
+   "grupo": "GRUPO 78",
+   "mandante": {
+    "id": "20005",
+    "nome": "São Paulo",
+    "gols": "1",
+    "panaltis": "5"
+   },
+   "visitante": {
+    "id": "20010",
+    "nome": "Sport Recife",
+    "gols": "3",
+    "panaltis": "3"
+   },
+   "local": "Morumbi - Sao Paulo - SP",
+   "campeonato": "Copa do Brasil",
+   "data": " 01/06/2023",
+   "hora": "19:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "825705",
+   "num_jogo": "103",
+   "rodada": "2",
+   "grupo": "GRUPO 79",
+   "mandante": {
+    "id": "60175",
+    "nome": "Botafogo",
+    "gols": "1",
+    "panaltis": "2"
+   },
+   "visitante": {
+    "id": "20052",
+    "nome": "Athletico Paranaense",
+    "gols": "0",
+    "panaltis": "4"
+   },
+   "local": "Nilton Santos - Rio de Janeiro - RJ",
+   "campeonato": "Copa do Brasil",
+   "data": " 31/05/2023",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "825706",
+   "num_jogo": "104",
+   "rodada": "2",
+   "grupo": "GRUPO 80",
+   "mandante": {
+    "id": "20016",
+    "nome": "Flamengo",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20014",
+    "nome": "Fluminense",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Maracanã - Rio de Janeiro - RJ",
+   "campeonato": "Copa do Brasil",
+   "data": " 01/06/2023",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "825707",
+   "num_jogo": "105",
+   "rodada": "2",
+   "grupo": "GRUPO 81",
+   "mandante": {
+    "id": "61377",
+    "nome": "Bahia",
+    "gols": "1",
+    "panaltis": "4"
+   },
+   "visitante": {
+    "id": "20008",
+    "nome": "Santos FC",
+    "gols": "1",
+    "panaltis": "3"
+   },
+   "local": "Arena Fonte Nova - Salvador - BA",
+   "campeonato": "Copa do Brasil",
+   "data": " 31/05/2023",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "825708",
+   "num_jogo": "106",
+   "rodada": "2",
+   "grupo": "GRUPO 82",
+   "mandante": {
+    "id": "20048",
+    "nome": "Fortaleza Esporte Clube",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20002",
+    "nome": "Palmeiras",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Arena Castelão - Fortaleza - CE",
+   "campeonato": "Copa do Brasil",
+   "data": " 31/05/2023",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "825709",
+   "num_jogo": "107",
+   "rodada": "2",
+   "grupo": "GRUPO 83",
+   "mandante": {
+    "id": "20001",
+    "nome": "Corinthians",
+    "gols": "2",
+    "panaltis": "3"
+   },
+   "visitante": {
+    "id": "20003",
+    "nome": "Atlético Mineiro",
+    "gols": "0",
+    "panaltis": "1"
+   },
+   "local": "Neo Química Arena - Sao Paulo - SP",
+   "campeonato": "Copa do Brasil",
+   "data": " 31/05/2023",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "825710",
+   "num_jogo": "108",
+   "rodada": "2",
+   "grupo": "GRUPO 84",
+   "mandante": {
+    "id": "59849",
+    "nome": "Cruzeiro",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20013",
+    "nome": "Grêmio",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Mineirão - Belo Horizonte - MG",
+   "campeonato": "Copa do Brasil",
+   "data": " 31/05/2023",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "825768",
+   "num_jogo": "113",
+   "rodada": "2",
+   "grupo": "GRUPO 85",
+   "mandante": {
+    "id": "20001",
+    "nome": "Corinthians",
+    "gols": "3",
+    "panaltis": "3"
+   },
+   "visitante": {
+    "id": "59897",
+    "nome": "América",
+    "gols": "2",
+    "panaltis": "1"
+   },
+   "local": "Neo Química Arena - Sao Paulo - SP",
+   "campeonato": "Copa do Brasil",
+   "data": " 15/07/2023",
+   "hora": "16:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "825769",
+   "num_jogo": "114",
+   "rodada": "2",
+   "grupo": "GRUPO 86",
+   "mandante": {
+    "id": "20002",
+    "nome": "Palmeiras",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20005",
+    "nome": "São Paulo",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Nubank Parque  - Sao Paulo - SP",
+   "campeonato": "Copa do Brasil",
+   "data": " 13/07/2023",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "825770",
+   "num_jogo": "115",
+   "rodada": "2",
+   "grupo": "GRUPO 87",
+   "mandante": {
+    "id": "20013",
+    "nome": "Grêmio",
+    "gols": "1",
+    "panaltis": "4"
+   },
+   "visitante": {
+    "id": "61377",
+    "nome": "Bahia",
+    "gols": "1",
+    "panaltis": "3"
+   },
+   "local": "Arena do Grêmio - Porto Alegre - RS",
+   "campeonato": "Copa do Brasil",
+   "data": " 12/07/2023",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "825771",
+   "num_jogo": "116",
+   "rodada": "2",
+   "grupo": "GRUPO 88",
+   "mandante": {
+    "id": "20052",
+    "nome": "Athletico Paranaense",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20016",
+    "nome": "Flamengo",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Arena da Baixada - Curitiba - PR",
+   "campeonato": "Copa do Brasil",
+   "data": " 12/07/2023",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "825841",
+   "num_jogo": "119",
+   "rodada": "2",
+   "grupo": "GRUPO 89",
+   "mandante": {
+    "id": "20005",
+    "nome": "São Paulo",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20001",
+    "nome": "Corinthians",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Morumbi - Sao Paulo - SP",
+   "campeonato": "Copa do Brasil",
+   "data": " 16/08/2023",
+   "hora": "19:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "825842",
+   "num_jogo": "120",
+   "rodada": "2",
+   "grupo": "GRUPO 90",
+   "mandante": {
+    "id": "20016",
+    "nome": "Flamengo",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20013",
+    "nome": "Grêmio",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Maracanã - Rio de Janeiro - RJ",
+   "campeonato": "Copa do Brasil",
+   "data": " 16/08/2023",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "826016",
+   "num_jogo": "122",
+   "rodada": "2",
+   "grupo": "GRUPO 91",
+   "mandante": {
+    "id": "20005",
+    "nome": "São Paulo",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20016",
+    "nome": "Flamengo",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Morumbi - Sao Paulo - SP",
+   "campeonato": "Copa do Brasil",
+   "data": " 24/09/2023",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  }
+ ]
+}
