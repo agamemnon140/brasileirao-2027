@@ -1,0 +1,7 @@
+{
+  "_obs": "Pedido de coleta. Mudar este arquivo num ramo eval/** dispara o workflow \"Coletar dados\", que lê as fontes e grava os dados no mesmo ramo.",
+  "cbf": [
+    { "comp": "CB", "anos": "2022-2026" },
+    { "comp": "A,B,C,D", "anos": "2026" }
+  ]
+}
