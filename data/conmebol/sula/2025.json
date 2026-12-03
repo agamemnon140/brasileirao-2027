@@ -8,7 +8,7 @@
   "2025 Copa Sudamericana group stage",
   "2025 Copa Sudamericana final stages"
  ],
- "lidoEm": "2026-12-03T15:09:53Z",
+ "lidoEm": "2026-12-03T16:00:29Z",
  "equipes": [
   {
    "pais": "Argentina",
@@ -465,7 +465,8 @@
    "foraPais": "Bolivian Football Federation",
    "gc": 0,
    "gf": 1,
-   "placar": "0–1"
+   "placar": "0–1",
+   "local": "Estadio Félix Capriles, Cochabamba"
   },
   {
    "papel": "preliminar",
@@ -480,7 +481,8 @@
    "foraPais": "Bolivian Football Federation",
    "gc": 0,
    "gf": 1,
-   "placar": "0–1"
+   "placar": "0–1",
+   "local": "Estadio Félix Capriles, Cochabamba"
   },
   {
    "papel": "preliminar",
@@ -495,7 +497,8 @@
    "foraPais": "Football Federation of Chile",
    "gc": 1,
    "gf": 1,
-   "placar": "1–1"
+   "placar": "1–1",
+   "local": "Estadio Municipal Francisco Sánchez Rumoroso, Coquimbo"
   },
   {
    "papel": "preliminar",
@@ -510,7 +513,8 @@
    "foraPais": "Football Federation of Chile",
    "gc": 2,
    "gf": 2,
-   "placar": "2–2"
+   "placar": "2–2",
+   "local": "Estadio Bicentenario de La Florida, Santiago"
   },
   {
    "papel": "preliminar",
@@ -525,7 +529,8 @@
    "foraPais": "Colombian Football Federation",
    "gc": 2,
    "gf": 2,
-   "placar": "2–2"
+   "placar": "2–2",
+   "local": "Estadio Metropolitano Roberto Meléndez, Barranquilla"
   },
   {
    "papel": "preliminar",
@@ -540,7 +545,8 @@
    "foraPais": "Colombian Football Federation",
    "gc": 1,
    "gf": 0,
-   "placar": "1–0"
+   "placar": "1–0",
+   "local": "Estadio Palogrande, Manizales"
   },
   {
    "papel": "preliminar",
@@ -555,7 +561,8 @@
    "foraPais": "Ecuadorian Football Federation",
    "gc": 2,
    "gf": 1,
-   "placar": "2–1"
+   "placar": "2–1",
+   "local": "Estadio Olímpico Fernando Guerrero, Riobamba"
   },
   {
    "papel": "preliminar",
@@ -570,7 +577,8 @@
    "foraPais": "Ecuadorian Football Federation",
    "gc": 0,
    "gf": 0,
-   "placar": "0–0"
+   "placar": "0–0",
+   "local": "Estadio Olímpico Atahualpa, Quito"
   },
   {
    "papel": "preliminar",
@@ -585,7 +593,8 @@
    "foraPais": "Paraguayan Football Association",
    "gc": 2,
    "gf": 0,
-   "placar": "2–0"
+   "placar": "2–0",
+   "local": "Estadio Arsenio Erico, Asunción"
   },
   {
    "papel": "preliminar",
@@ -600,7 +609,8 @@
    "foraPais": "Paraguayan Football Association",
    "gc": 2,
    "gf": 0,
-   "placar": "2–0"
+   "placar": "2–0",
+   "local": "Estadio Arsenio Erico, Asunción"
   },
   {
    "papel": "preliminar",
@@ -615,7 +625,8 @@
    "foraPais": "Peruvian Football Federation",
    "gc": 1,
    "gf": 1,
-   "placar": "1–1"
+   "placar": "1–1",
+   "local": "Estadio Huancayo, Huancayo[note 10]"
   },
   {
    "papel": "preliminar",
@@ -630,7 +641,8 @@
    "foraPais": "Peruvian Football Federation",
    "gc": 0,
    "gf": 0,
-   "placar": "0–0"
+   "placar": "0–0",
+   "local": "Estadio Mansiche, Trujillo[note 11]"
   },
   {
    "papel": "preliminar",
@@ -645,7 +657,8 @@
    "foraPais": "Uruguayan Football Association",
    "gc": 0,
    "gf": 0,
-   "placar": "0–0"
+   "placar": "0–0",
+   "local": "Estadio Centenario, Montevideo[note 13]"
   },
   {
    "papel": "preliminar",
@@ -660,7 +673,8 @@
    "foraPais": "Uruguayan Football Association",
    "gc": 2,
    "gf": 2,
-   "placar": "2–2"
+   "placar": "2–2",
+   "local": "Estadio Arquitecto Antonio Eleuterio Ubilla, Melo"
   },
   {
    "papel": "preliminar",
@@ -675,7 +689,8 @@
    "foraPais": "Venezuelan Football Federation",
    "gc": 3,
    "gf": 0,
-   "placar": "3–0"
+   "placar": "3–0",
+   "local": "Estadio Misael Delgado, Valencia[note 15]"
   },
   {
    "papel": "preliminar",
@@ -690,7 +705,8 @@
    "foraPais": "Venezuelan Football Federation",
    "gc": 0,
    "gf": 2,
-   "placar": "0–2"
+   "placar": "0–2",
+   "local": "Estadio Olímpico de la UCV, Caracas"
   },
   {
    "papel": "grupos",
@@ -705,7 +721,8 @@
    "foraPais": "Paraguayan Football Association",
    "gc": 3,
    "gf": 3,
-   "placar": "3–3"
+   "placar": "3–3",
+   "local": "Estadio Centenario, Montevideo"
   },
   {
    "papel": "grupos",
@@ -720,7 +737,8 @@
    "foraPais": "Argentine Football Association",
    "gc": 2,
    "gf": 0,
-   "placar": "2–0"
+   "placar": "2–0",
+   "local": "Estadio Víctor Agustín Ugarte, Potosí"
   },
   {
    "papel": "grupos",
@@ -735,7 +753,8 @@
    "foraPais": "Uruguayan Football Association",
    "gc": 2,
    "gf": 1,
-   "placar": "2–1"
+   "placar": "2–1",
+   "local": "Estadio Libertadores de América, Avellaneda"
   },
   {
    "papel": "grupos",
@@ -750,7 +769,8 @@
    "foraPais": "Bolivian Football Federation",
    "gc": 2,
    "gf": 0,
-   "placar": "2–0"
+   "placar": "2–0",
+   "local": "Estadio Defensores del Chaco, Asunción"
   },
   {
    "papel": "grupos",
@@ -765,7 +785,8 @@
    "foraPais": "Argentine Football Association",
    "gc": 2,
    "gf": 1,
-   "placar": "2–1"
+   "placar": "2–1",
+   "local": "Estadio Defensores del Chaco, Asunción"
   },
   {
    "papel": "grupos",
@@ -780,7 +801,8 @@
    "foraPais": "Bolivian Football Federation",
    "gc": 2,
    "gf": 1,
-   "placar": "2–1"
+   "placar": "2–1",
+   "local": "Estadio Centenario, Montevideo"
   },
   {
    "papel": "grupos",
@@ -795,7 +817,8 @@
    "foraPais": "Paraguayan Football Association",
    "gc": 2,
    "gf": 2,
-   "placar": "2–2"
+   "placar": "2–2",
+   "local": "Estadio Víctor Agustín Ugarte, Potosí"
   },
   {
    "papel": "grupos",
@@ -810,7 +833,8 @@
    "foraPais": "Argentine Football Association",
    "gc": 1,
    "gf": 5,
-   "placar": "1–5"
+   "placar": "1–5",
+   "local": "Estadio Centenario, Montevideo"
   },
   {
    "papel": "grupos",
@@ -825,7 +849,8 @@
    "foraPais": "Uruguayan Football Association",
    "gc": 3,
    "gf": 0,
-   "placar": "3–0"
+   "placar": "3–0",
+   "local": "Estadio Víctor Agustín Ugarte, Potosí"
   },
   {
    "papel": "grupos",
@@ -840,7 +865,8 @@
    "foraPais": "Paraguayan Football Association",
    "gc": 1,
    "gf": 0,
-   "placar": "1–0"
+   "placar": "1–0",
+   "local": "Estadio Libertadores de América, Avellaneda"
   },
   {
    "papel": "grupos",
@@ -855,7 +881,8 @@
    "foraPais": "Bolivian Football Federation",
    "gc": 7,
    "gf": 0,
-   "placar": "7–0"
+   "placar": "7–0",
+   "local": "Estadio Libertadores de América, Avellaneda"
   },
   {
    "papel": "grupos",
@@ -870,7 +897,8 @@
    "foraPais": "Uruguayan Football Association",
    "gc": 0,
    "gf": 5,
-   "placar": "0–5"
+   "placar": "0–5",
+   "local": "Estadio Defensores del Chaco, Asunción"
   },
   {
    "papel": "grupos",
@@ -885,7 +913,8 @@
    "foraPais": "Ecuadorian Football Federation",
    "gc": 1,
    "gf": 1,
-   "placar": "1–1"
+   "placar": "1–1",
+   "local": "Barradão, Salvador"
   },
   {
    "papel": "grupos",
@@ -900,7 +929,8 @@
    "foraPais": "Argentine Football Association",
    "gc": 0,
    "gf": 0,
-   "placar": "0–0"
+   "placar": "0–0",
+   "local": "Estadio Centenario, Montevideo"
   },
   {
    "papel": "grupos",
@@ -915,7 +945,8 @@
    "foraPais": "Brazilian Football Confederation",
    "gc": 0,
    "gf": 0,
-   "placar": "0–0"
+   "placar": "0–0",
+   "local": "Estadio Norberto Tomaghello, Gobernador Costa"
   },
   {
    "papel": "grupos",
@@ -930,7 +961,8 @@
    "foraPais": "Uruguayan Football Association",
    "gc": 3,
    "gf": 1,
-   "placar": "3–1"
+   "placar": "3–1",
+   "local": "Estadio Olímpico Atahualpa, Quito"
   },
   {
    "papel": "grupos",
@@ -945,7 +977,8 @@
    "foraPais": "Uruguayan Football Association",
    "gc": 0,
    "gf": 1,
-   "placar": "0–1"
+   "placar": "0–1",
+   "local": "Barradão, Salvador"
   },
   {
    "papel": "grupos",
@@ -960,7 +993,8 @@
    "foraPais": "Argentine Football Association",
    "gc": 3,
    "gf": 1,
-   "placar": "3–1"
+   "placar": "3–1",
+   "local": "Estadio Olímpico Atahualpa, Quito"
   },
   {
    "papel": "grupos",
@@ -975,7 +1009,8 @@
    "foraPais": "Argentine Football Association",
    "gc": 1,
    "gf": 1,
-   "placar": "1–1"
+   "placar": "1–1",
+   "local": "Barradão, Salvador"
   },
   {
    "papel": "grupos",
@@ -990,7 +1025,8 @@
    "foraPais": "Ecuadorian Football Federation",
    "gc": 1,
    "gf": 3,
-   "placar": "1–3"
+   "placar": "1–3",
+   "local": "Estadio Centenario, Montevideo"
   },
   {
    "papel": "grupos",
@@ -1005,7 +1041,8 @@
    "foraPais": "Ecuadorian Football Federation",
    "gc": 1,
    "gf": 1,
-   "placar": "1–1"
+   "placar": "1–1",
+   "local": "Estadio Norberto Tomaghello, Gobernador Costa"
   },
   {
    "papel": "grupos",
@@ -1020,7 +1057,8 @@
    "foraPais": "Brazilian Football Confederation",
    "gc": 0,
    "gf": 1,
-   "placar": "0–1"
+   "placar": "0–1",
+   "local": "Estadio Centenario, Montevideo"
   },
   {
    "papel": "grupos",
@@ -1035,7 +1073,8 @@
    "foraPais": "Uruguayan Football Association",
    "gc": 1,
    "gf": 2,
-   "placar": "1–2"
+   "placar": "1–2",
+   "local": "Estadio Norberto Tomaghello, Gobernador Costa"
   },
   {
    "papel": "grupos",
@@ -1050,7 +1089,8 @@
    "foraPais": "Brazilian Football Confederation",
    "gc": 1,
    "gf": 0,
-   "placar": "1–0"
+   "placar": "1–0",
+   "local": "Estadio Olímpico Atahualpa, Quito"
   },
   {
    "papel": "grupos",
@@ -1065,7 +1105,8 @@
    "foraPais": "Argentine Football Association",
    "gc": 1,
    "gf": 2,
-   "placar": "1–2"
+   "placar": "1–2",
+   "local": "Neo Química Arena, São Paulo"
   },
   {
    "papel": "grupos",
@@ -1080,7 +1121,8 @@
    "foraPais": "Colombian Football Federation",
    "gc": 1,
    "gf": 3,
-   "placar": "1–3"
+   "placar": "1–3",
+   "local": "Estadio Centenario, Montevideo"
   },
   {
    "papel": "grupos",
@@ -1095,7 +1137,8 @@
    "foraPais": "Brazilian Football Confederation",
    "gc": 1,
    "gf": 1,
-   "placar": "1–1"
+   "placar": "1–1",
+   "local": "Estadio Pascual Guerrero, Cali"
   },
   {
    "papel": "grupos",
@@ -1110,7 +1153,8 @@
    "foraPais": "Uruguayan Football Association",
    "gc": 5,
    "gf": 0,
-   "placar": "5–0"
+   "placar": "5–0",
+   "local": "Estadio Tomás Adolfo Ducó, Buenos Aires"
   },
   {
    "papel": "grupos",
@@ -1125,7 +1169,8 @@
    "foraPais": "Colombian Football Federation",
    "gc": 0,
    "gf": 0,
-   "placar": "0–0"
+   "placar": "0–0",
+   "local": "Estadio Tomás Adolfo Ducó, Buenos Aires"
   },
   {
    "papel": "grupos",
@@ -1140,7 +1185,8 @@
    "foraPais": "Uruguayan Football Association",
    "gc": 1,
    "gf": 0,
-   "placar": "1–0"
+   "placar": "1–0",
+   "local": "Neo Química Arena, São Paulo"
   },
   {
    "papel": "grupos",
@@ -1155,7 +1201,8 @@
    "foraPais": "Colombian Football Federation",
    "gc": 1,
    "gf": 1,
-   "placar": "1–1"
+   "placar": "1–1",
+   "local": "Neo Química Arena, São Paulo"
   },
   {
    "papel": "grupos",
@@ -1170,7 +1217,8 @@
    "foraPais": "Argentine Football Association",
    "gc": 1,
    "gf": 3,
-   "placar": "1–3"
+   "placar": "1–3",
+   "local": "Estadio Centenario, Montevideo"
   },
   {
    "papel": "grupos",
@@ -1185,7 +1233,8 @@
    "foraPais": "Argentine Football Association",
    "gc": 0,
    "gf": 0,
-   "placar": "0–0"
+   "placar": "0–0",
+   "local": "Estadio Pascual Guerrero, Cali"
   },
   {
    "papel": "grupos",
@@ -1200,7 +1249,8 @@
    "foraPais": "Brazilian Football Confederation",
    "gc": 0,
    "gf": 1,
-   "placar": "0–1"
+   "placar": "0–1",
+   "local": "Estadio Centenario, Montevideo"
   },
   {
    "papel": "grupos",
@@ -1215,7 +1265,8 @@
    "foraPais": "Uruguayan Football Association",
    "gc": 1,
    "gf": 1,
-   "placar": "1–1"
+   "placar": "1–1",
+   "local": "Estadio Pascual Guerrero, Cali"
   },
   {
    "papel": "grupos",
@@ -1230,7 +1281,8 @@
    "foraPais": "Brazilian Football Confederation",
    "gc": 1,
    "gf": 0,
-   "placar": "1–0"
+   "placar": "1–0",
+   "local": "Estadio Tomás Adolfo Ducó, Buenos Aires"
   },
   {
    "papel": "grupos",
@@ -1245,7 +1297,8 @@
    "foraPais": "Brazilian Football Confederation",
    "gc": 1,
    "gf": 2,
-   "placar": "1–2"
+   "placar": "1–2",
+   "local": "Estadio Defensores del Chaco, Asunción"
   },
   {
    "papel": "grupos",
@@ -1260,7 +1313,8 @@
    "foraPais": "Argentine Football Association",
    "gc": 0,
    "gf": 2,
-   "placar": "0–2"
+   "placar": "0–2",
+   "local": "Estadio Alejandro Villanueva, Lima"
   },
   {
    "papel": "grupos",
@@ -1275,7 +1329,8 @@
    "foraPais": "Peruvian Football Federation",
    "gc": 2,
    "gf": 0,
-   "placar": "2–0"
+   "placar": "2–0",
+   "local": "Arena do Grêmio, Porto Alegre"
   },
   {
    "papel": "grupos",
@@ -1290,7 +1345,8 @@
    "foraPais": "Paraguayan Football Association",
    "gc": 2,
    "gf": 0,
-   "placar": "2–0"
+   "placar": "2–0",
+   "local": "Estadio Malvinas Argentinas, Mendoza"
   },
   {
    "papel": "grupos",
@@ -1305,7 +1361,8 @@
    "foraPais": "Paraguayan Football Association",
    "gc": 2,
    "gf": 2,
-   "placar": "2–2"
+   "placar": "2–2",
+   "local": "Estadio Monumental, Lima"
   },
   {
    "papel": "grupos",
@@ -1320,7 +1377,8 @@
    "foraPais": "Brazilian Football Confederation",
    "gc": 2,
    "gf": 2,
-   "placar": "2–2"
+   "placar": "2–2",
+   "local": "Estadio Malvinas Argentinas, Mendoza"
   },
   {
    "papel": "grupos",
@@ -1335,7 +1393,8 @@
    "foraPais": "Argentine Football Association",
    "gc": 0,
    "gf": 1,
-   "placar": "0–1"
+   "placar": "0–1",
+   "local": "Estadio La Huerta, Asunción"
   },
   {
    "papel": "grupos",
@@ -1350,7 +1409,8 @@
    "foraPais": "Brazilian Football Confederation",
    "gc": 0,
    "gf": 0,
-   "placar": "0–0"
+   "placar": "0–0",
+   "local": "Estadio Alejandro Villanueva, Lima"
   },
   {
    "papel": "grupos",
@@ -1365,7 +1425,8 @@
    "foraPais": "Argentine Football Association",
    "gc": 1,
    "gf": 1,
-   "placar": "1–1"
+   "placar": "1–1",
+   "local": "Arena do Grêmio, Porto Alegre"
   },
   {
    "papel": "grupos",
@@ -1380,7 +1441,8 @@
    "foraPais": "Peruvian Football Federation",
    "gc": 1,
    "gf": 1,
-   "placar": "1–1"
+   "placar": "1–1",
+   "local": "Estadio Defensores del Chaco, Asunción"
   },
   {
    "papel": "grupos",
@@ -1395,7 +1457,8 @@
    "foraPais": "Paraguayan Football Association",
    "gc": 1,
    "gf": 0,
-   "placar": "1–0"
+   "placar": "1–0",
+   "local": "Arena do Grêmio, Porto Alegre"
   },
   {
    "papel": "grupos",
@@ -1410,7 +1473,8 @@
    "foraPais": "Peruvian Football Federation",
    "gc": 2,
    "gf": 2,
-   "placar": "2–2"
+   "placar": "2–2",
+   "local": "Estadio Malvinas Argentinas, Mendoza"
   },
   {
    "papel": "grupos",
@@ -1425,7 +1489,8 @@
    "foraPais": "Brazilian Football Confederation",
    "gc": 1,
    "gf": 0,
-   "placar": "1–0"
+   "placar": "1–0",
+   "local": "Estadio 15 de Abril, Santa Fe"
   },
   {
    "papel": "grupos",
@@ -1440,7 +1505,8 @@
    "foraPais": "Football Federation of Chile",
    "gc": 3,
    "gf": 2,
-   "placar": "3–2"
+   "placar": "3–2",
+   "local": "Estadio Olímpico Fernando Guerrero, Riobamba"
   },
   {
    "papel": "grupos",
@@ -1455,7 +1521,8 @@
    "foraPais": "Argentine Football Association",
    "gc": 2,
    "gf": 0,
-   "placar": "2–0"
+   "placar": "2–0",
+   "local": "Estadio Nacional Julio Martínez Prádanos, Santiago[note 10]"
   },
   {
    "papel": "grupos",
@@ -1470,7 +1537,8 @@
    "foraPais": "Ecuadorian Football Federation",
    "gc": 1,
    "gf": 2,
-   "placar": "1–2"
+   "placar": "1–2",
+   "local": "Mineirão, Belo Horizonte"
   },
   {
    "papel": "grupos",
@@ -1485,7 +1553,8 @@
    "foraPais": "Argentine Football Association",
    "gc": 3,
    "gf": 0,
-   "placar": "3–0"
+   "placar": "3–0",
+   "local": "Estadio Olímpico Fernando Guerrero, Riobamba"
   },
   {
    "papel": "grupos",
@@ -1500,7 +1569,8 @@
    "foraPais": "Brazilian Football Confederation",
    "gc": 2,
    "gf": 1,
-   "placar": "2–1"
+   "placar": "2–1",
+   "local": "Estadio Municipal Francisco Sánchez Rumoroso, Coquimbo[note 12]"
   },
   {
    "papel": "grupos",
@@ -1515,7 +1585,8 @@
    "foraPais": "Football Federation of Chile",
    "gc": 1,
    "gf": 2,
-   "placar": "1–2"
+   "placar": "1–2",
+   "local": "Estadio 15 de Abril, Santa Fe"
   },
   {
    "papel": "grupos",
@@ -1530,7 +1601,8 @@
    "foraPais": "Brazilian Football Confederation",
    "gc": 1,
    "gf": 1,
-   "placar": "1–1"
+   "placar": "1–1",
+   "local": "Estadio Olímpico Fernando Guerrero, Riobamba"
   },
   {
    "papel": "grupos",
@@ -1545,7 +1617,8 @@
    "foraPais": "Ecuadorian Football Federation",
    "gc": 0,
    "gf": 1,
-   "placar": "0–1"
+   "placar": "0–1",
+   "local": "Estadio 15 de Abril, Santa Fe"
   },
   {
    "papel": "grupos",
@@ -1560,7 +1633,8 @@
    "foraPais": "Football Federation of Chile",
    "gc": 2,
    "gf": 1,
-   "placar": "2–1"
+   "placar": "2–1",
+   "local": "Mineirão, Belo Horizonte"
   },
   {
    "papel": "grupos",
@@ -1575,7 +1649,8 @@
    "foraPais": "Argentine Football Association",
    "gc": 0,
    "gf": 0,
-   "placar": "0–0"
+   "placar": "0–0",
+   "local": "Mineirão, Belo Horizonte"
   },
   {
    "papel": "grupos",
@@ -1590,7 +1665,8 @@
    "foraPais": "Ecuadorian Football Federation",
    "gc": 0,
    "gf": 2,
-   "placar": "0–2"
+   "placar": "0–2",
+   "local": "Estadio Bicentenario de La Florida, Santiago[note 13]"
   },
   {
    "papel": "grupos",
@@ -1605,7 +1681,8 @@
    "foraPais": "Brazilian Football Confederation",
    "gc": 0,
    "gf": 1,
-   "placar": "0–1"
+   "placar": "0–1",
+   "local": "Estadio Palogrande, Manizales"
   },
   {
    "papel": "grupos",
@@ -1620,7 +1697,8 @@
    "foraPais": "Football Federation of Chile",
    "gc": 1,
    "gf": 1,
-   "placar": "1–1"
+   "placar": "1–1",
+   "local": "Estadio Hernando Siles, La Paz[note 14]"
   },
   {
    "papel": "grupos",
@@ -1635,7 +1713,8 @@
    "foraPais": "Colombian Football Federation",
    "gc": 0,
    "gf": 2,
-   "placar": "0–2"
+   "placar": "0–2",
+   "local": "Estadio Sausalito, Viña del Mar[note 15]"
   },
   {
    "papel": "grupos",
@@ -1650,7 +1729,8 @@
    "foraPais": "Bolivian Football Federation",
    "gc": 5,
    "gf": 0,
-   "placar": "5–0"
+   "placar": "5–0",
+   "local": "Estádio do Maracanã, Rio de Janeiro"
   },
   {
    "papel": "grupos",
@@ -1665,7 +1745,8 @@
    "foraPais": "Colombian Football Federation",
    "gc": 2,
    "gf": 3,
-   "placar": "2–3"
+   "placar": "2–3",
+   "local": "Estadio Hernando Siles, La Paz[note 14]"
   },
   {
    "papel": "grupos",
@@ -1680,7 +1761,8 @@
    "foraPais": "Brazilian Football Confederation",
    "gc": 1,
    "gf": 1,
-   "placar": "1–1"
+   "placar": "1–1",
+   "local": "Estadio Bicentenario de La Florida, Santiago[note 17]"
   },
   {
    "papel": "grupos",
@@ -1695,7 +1777,8 @@
    "foraPais": "Football Federation of Chile",
    "gc": 1,
    "gf": 0,
-   "placar": "1–0"
+   "placar": "1–0",
+   "local": "Estadio Palogrande, Manizales"
   },
   {
    "papel": "grupos",
@@ -1710,7 +1793,8 @@
    "foraPais": "Brazilian Football Confederation",
    "gc": 1,
    "gf": 0,
-   "placar": "1–0"
+   "placar": "1–0",
+   "local": "Estadio Hernando Siles, La Paz[note 14]"
   },
   {
    "papel": "grupos",
@@ -1725,7 +1809,8 @@
    "foraPais": "Football Federation of Chile",
    "gc": 2,
    "gf": 0,
-   "placar": "2–0"
+   "placar": "2–0",
+   "local": "Estádio do Maracanã, Rio de Janeiro"
   },
   {
    "papel": "grupos",
@@ -1740,7 +1825,8 @@
    "foraPais": "Bolivian Football Federation",
    "gc": 2,
    "gf": 1,
-   "placar": "2–1"
+   "placar": "2–1",
+   "local": "Estadio Palogrande, Manizales"
   },
   {
    "papel": "grupos",
@@ -1755,7 +1841,8 @@
    "foraPais": "Colombian Football Federation",
    "gc": 2,
    "gf": 0,
-   "placar": "2–0"
+   "placar": "2–0",
+   "local": "Estádio do Maracanã, Rio de Janeiro"
   },
   {
    "papel": "grupos",
@@ -1770,7 +1857,8 @@
    "foraPais": "Bolivian Football Federation",
    "gc": 4,
    "gf": 0,
-   "placar": "4–0"
+   "placar": "4–0",
+   "local": "Estadio Bicentenario de La Florida, Santiago[note 17]"
   },
   {
    "papel": "grupos",
@@ -1785,7 +1873,8 @@
    "foraPais": "Brazilian Football Confederation",
    "gc": 3,
    "gf": 3,
-   "placar": "3–3"
+   "placar": "3–3",
+   "local": "Estadio Monumental de la UNSA, Arequipa"
   },
   {
    "papel": "grupos",
@@ -1800,7 +1889,8 @@
    "foraPais": "Argentine Football Association",
    "gc": 2,
    "gf": 2,
-   "placar": "2–2"
+   "placar": "2–2",
+   "local": "Estadio Misael Delgado, Valencia[note 18]"
   },
   {
    "papel": "grupos",
@@ -1815,7 +1905,8 @@
    "foraPais": "Venezuelan Football Federation",
    "gc": 1,
    "gf": 0,
-   "placar": "1–0"
+   "placar": "1–0",
+   "local": "Estádio São Januário, Rio de Janeiro"
   },
   {
    "papel": "grupos",
@@ -1830,7 +1921,8 @@
    "foraPais": "Peruvian Football Federation",
    "gc": 3,
    "gf": 0,
-   "placar": "3–0"
+   "placar": "3–0",
+   "local": "Estadio Ciudad de Lanús, Lanús"
   },
   {
    "papel": "grupos",
@@ -1845,7 +1937,8 @@
    "foraPais": "Argentine Football Association",
    "gc": 0,
    "gf": 0,
-   "placar": "0–0"
+   "placar": "0–0",
+   "local": "Estádio São Januário, Rio de Janeiro"
   },
   {
    "papel": "grupos",
@@ -1860,7 +1953,8 @@
    "foraPais": "Venezuelan Football Federation",
    "gc": 1,
    "gf": 0,
-   "placar": "1–0"
+   "placar": "1–0",
+   "local": "Estadio Monumental de la UNSA, Arequipa"
   },
   {
    "papel": "grupos",
@@ -1875,7 +1969,8 @@
    "foraPais": "Argentine Football Association",
    "gc": 0,
    "gf": 1,
-   "placar": "0–1"
+   "placar": "0–1",
+   "local": "Estadio Monumental de la UNSA, Arequipa"
   },
   {
    "papel": "grupos",
@@ -1890,7 +1985,8 @@
    "foraPais": "Brazilian Football Confederation",
    "gc": 4,
    "gf": 1,
-   "placar": "4–1"
+   "placar": "4–1",
+   "local": "Estadio Misael Delgado, Valencia[note 18]"
   },
   {
    "papel": "grupos",
@@ -1905,7 +2001,8 @@
    "foraPais": "Brazilian Football Confederation",
    "gc": 1,
    "gf": 0,
-   "placar": "1–0"
+   "placar": "1–0",
+   "local": "Estadio Ciudad de Lanús, Lanús"
   },
   {
    "papel": "grupos",
@@ -1920,7 +2017,8 @@
    "foraPais": "Peruvian Football Federation",
    "gc": 0,
    "gf": 1,
-   "placar": "0–1"
+   "placar": "0–1",
+   "local": "Estadio Misael Delgado, Valencia[note 18]"
   },
   {
    "papel": "grupos",
@@ -1935,7 +2033,8 @@
    "foraPais": "Venezuelan Football Federation",
    "gc": 2,
    "gf": 2,
-   "placar": "2–2"
+   "placar": "2–2",
+   "local": "Estadio Ciudad de Lanús, Lanús"
   },
   {
    "papel": "grupos",
@@ -1950,7 +2049,8 @@
    "foraPais": "Peruvian Football Federation",
    "gc": 3,
    "gf": 0,
-   "placar": "3–0"
+   "placar": "3–0",
+   "local": "Estádio São Januário, Rio de Janeiro"
   },
   {
    "papel": "grupos",
@@ -1965,7 +2065,8 @@
    "foraPais": "Venezuelan Football Federation",
    "gc": 1,
    "gf": 2,
-   "placar": "1–2"
+   "placar": "1–2",
+   "local": "Estadio Tierra de Campeones, Iquique"
   },
   {
    "papel": "grupos",
@@ -1980,7 +2081,8 @@
    "foraPais": "Brazilian Football Confederation",
    "gc": 0,
    "gf": 0,
-   "placar": "0–0"
+   "placar": "0–0",
+   "local": "Estadio Garcilaso, Cusco"
   },
   {
    "papel": "grupos",
@@ -1995,7 +2097,8 @@
    "foraPais": "Peruvian Football Federation",
    "gc": 2,
    "gf": 2,
-   "placar": "2–2"
+   "placar": "2–2",
+   "local": "Estadio Olímpico de la UCV, Caracas"
   },
   {
    "papel": "grupos",
@@ -2010,7 +2113,8 @@
    "foraPais": "Football Federation of Chile",
    "gc": 4,
    "gf": 0,
-   "placar": "4–0"
+   "placar": "4–0",
+   "local": "Mineirão, Belo Horizonte[note 19]"
   },
   {
    "papel": "grupos",
@@ -2025,7 +2129,8 @@
    "foraPais": "Brazilian Football Confederation",
    "gc": 1,
    "gf": 1,
-   "placar": "1–1"
+   "placar": "1–1",
+   "local": "Estadio Olímpico de la UCV, Caracas"
   },
   {
    "papel": "grupos",
@@ -2040,7 +2145,8 @@
    "foraPais": "Peruvian Football Federation",
    "gc": 2,
    "gf": 2,
-   "placar": "2–2"
+   "placar": "2–2",
+   "local": "Estadio Tierra de Campeones, Iquique"
   },
   {
    "papel": "grupos",
@@ -2055,7 +2161,8 @@
    "foraPais": "Brazilian Football Confederation",
    "gc": 3,
    "gf": 2,
-   "placar": "3–2"
+   "placar": "3–2",
+   "local": "Estadio Tierra de Campeones, Iquique"
   },
   {
    "papel": "grupos",
@@ -2070,7 +2177,8 @@
    "foraPais": "Venezuelan Football Federation",
    "gc": 3,
    "gf": 1,
-   "placar": "3–1"
+   "placar": "3–1",
+   "local": "Estadio Garcilaso, Cusco"
   },
   {
    "papel": "grupos",
@@ -2085,7 +2193,8 @@
    "foraPais": "Venezuelan Football Federation",
    "gc": 3,
    "gf": 1,
-   "placar": "3–1"
+   "placar": "3–1",
+   "local": "Arena MRV, Belo Horizonte"
   },
   {
    "papel": "grupos",
@@ -2100,7 +2209,8 @@
    "foraPais": "Football Federation of Chile",
    "gc": 4,
    "gf": 0,
-   "placar": "4–0"
+   "placar": "4–0",
+   "local": "Estadio Garcilaso, Cusco"
   },
   {
    "papel": "grupos",
@@ -2115,7 +2225,8 @@
    "foraPais": "Peruvian Football Federation",
    "gc": 1,
    "gf": 1,
-   "placar": "1–1"
+   "placar": "1–1",
+   "local": "Arena MRV, Belo Horizonte"
   },
   {
    "papel": "grupos",
@@ -2130,7 +2241,8 @@
    "foraPais": "Football Federation of Chile",
    "gc": 2,
    "gf": 1,
-   "placar": "2–1"
+   "placar": "2–1",
+   "local": "Estadio Olímpico de la UCV, Caracas"
   },
   {
    "papel": "finais",
@@ -2145,7 +2257,8 @@
    "foraPais": "Brazilian Football Confederation",
    "gc": 2,
    "gf": 0,
-   "placar": "2–0"
+   "placar": "2–0",
+   "local": "Estadio Alejandro Villanueva, Lima"
   },
   {
    "papel": "finais",
@@ -2160,7 +2273,8 @@
    "foraPais": "Peruvian Football Federation",
    "gc": 1,
    "gf": 1,
-   "placar": "1–1"
+   "placar": "1–1",
+   "local": "Arena do Grêmio, Porto Alegre"
   },
   {
    "papel": "finais",
@@ -2175,7 +2289,8 @@
    "foraPais": "Colombian Football Federation",
    "gc": 0,
    "gf": 3,
-   "placar": "0–3"
+   "placar": "0–3",
+   "local": "Estadio Félix Capriles, Cochabamba"
   },
   {
    "papel": "finais",
@@ -2190,7 +2305,8 @@
    "foraPais": "Bolivian Football Federation",
    "gc": 4,
    "gf": 0,
-   "placar": "4–0"
+   "placar": "4–0",
+   "local": "Estadio Palogrande, Manizales"
   },
   {
    "papel": "finais",
@@ -2205,7 +2321,8 @@
    "foraPais": "Brazilian Football Confederation",
    "gc": 0,
    "gf": 1,
-   "placar": "0–1"
+   "placar": "0–1",
+   "local": "Estadio Américo Montanini, Bucaramanga"
   },
   {
    "papel": "finais",
@@ -2220,7 +2337,8 @@
    "foraPais": "Colombian Football Federation",
    "gc": 0,
    "gf": 1,
-   "placar": "0–1"
+   "placar": "0–1",
+   "local": "Arena MRV, Belo Horizonte"
   },
   {
    "papel": "finais",
@@ -2235,7 +2353,8 @@
    "foraPais": "Football Federation of Chile",
    "gc": 3,
    "gf": 0,
-   "placar": "3–0"
+   "placar": "3–0",
+   "local": "Estadio Hernando Siles, La Paz"
   },
   {
    "papel": "finais",
@@ -2250,7 +2369,8 @@
    "foraPais": "Bolivian Football Federation",
    "gc": 0,
    "gf": 3,
-   "placar": "0–3"
+   "placar": "0–3",
+   "local": "Estadio Nacional Julio Martínez Prádanos, Santiago"
   },
   {
    "papel": "finais",
@@ -2265,7 +2385,8 @@
    "foraPais": "Colombian Football Federation",
    "gc": 0,
    "gf": 0,
-   "placar": "0–0"
+   "placar": "0–0",
+   "local": "Arena Fonte Nova, Salvador"
   },
   {
    "papel": "finais",
@@ -2280,7 +2401,8 @@
    "foraPais": "Brazilian Football Confederation",
    "gc": 2,
    "gf": 0,
-   "placar": "2–0"
+   "placar": "2–0",
+   "local": "Estadio Pascual Guerrero, Cali"
   },
   {
    "papel": "finais",
@@ -2295,7 +2417,8 @@
    "foraPais": "Brazilian Football Confederation",
    "gc": 4,
    "gf": 0,
-   "placar": "4–0"
+   "placar": "4–0",
+   "local": "Estadio Olímpico Atahualpa, Quito"
   },
   {
    "papel": "finais",
@@ -2310,7 +2433,8 @@
    "foraPais": "Ecuadorian Football Federation",
    "gc": 1,
    "gf": 1,
-   "placar": "1–1"
+   "placar": "1–1",
+   "local": "Estádio São Januário, Rio de Janeiro"
   },
   {
    "papel": "finais",
@@ -2325,7 +2449,8 @@
    "foraPais": "Paraguayan Football Association",
    "gc": 5,
    "gf": 0,
-   "placar": "5–0"
+   "placar": "5–0",
+   "local": "Estadio Nacional Julio Martínez Prádanos, Santiago"
   },
   {
    "papel": "finais",
@@ -2340,7 +2465,8 @@
    "foraPais": "Football Federation of Chile",
    "gc": 2,
    "gf": 1,
-   "placar": "2–1"
+   "placar": "2–1",
+   "local": "Estadio General Pablo Rojas, Asunción"
   },
   {
    "papel": "finais",
@@ -2355,7 +2481,8 @@
    "foraPais": "Uruguayan Football Association",
    "gc": 0,
    "gf": 0,
-   "placar": "0–0"
+   "placar": "0–0",
+   "local": "Estadio Único Madre de Ciudades, Santiago del Estero"
   },
   {
    "papel": "finais",
@@ -2370,7 +2497,8 @@
    "foraPais": "Argentine Football Association",
    "gc": 0,
    "gf": 3,
-   "placar": "0–3"
+   "placar": "0–3",
+   "local": "Estadio Campeón del Siglo, Montevideo"
   },
   {
    "papel": "finais",
@@ -2385,7 +2513,8 @@
    "foraPais": "Ecuadorian Football Federation",
    "gc": 2,
    "gf": 0,
-   "placar": "2–0"
+   "placar": "2–0",
+   "local": "Estadio Alejandro Villanueva, Lima"
   },
   {
    "papel": "finais",
@@ -2400,7 +2529,8 @@
    "foraPais": "Peruvian Football Federation",
    "gc": 1,
    "gf": 2,
-   "placar": "1–2"
+   "placar": "1–2",
+   "local": "Estadio Olímpico Atahualpa, Quito"
   },
   {
    "papel": "finais",
@@ -2415,7 +2545,8 @@
    "foraPais": "Peruvian Football Federation",
    "gc": 2,
    "gf": 0,
-   "placar": "2–0"
+   "placar": "2–0",
+   "local": "Estadio Hernando Siles, La Paz"
   },
   {
    "papel": "finais",
@@ -2430,7 +2561,8 @@
    "foraPais": "Bolivian Football Federation",
    "gc": 0,
    "gf": 2,
-   "placar": "0–2"
+   "placar": "0–2",
+   "local": "Estadio Garcilaso, Cusco"
   },
   {
    "papel": "finais",
@@ -2445,7 +2577,8 @@
    "foraPais": "Argentine Football Association",
    "gc": 1,
    "gf": 0,
-   "placar": "1–0"
+   "placar": "1–0",
+   "local": "Estadio Palogrande, Manizales"
   },
   {
    "papel": "finais",
@@ -2460,7 +2593,8 @@
    "foraPais": "Colombian Football Federation",
    "gc": 1,
    "gf": 3,
-   "placar": "1–3"
+   "placar": "1–3",
+   "local": "Estadio Tomás Adolfo Ducó, Buenos Aires"
   },
   {
    "papel": "finais",
@@ -2475,7 +2609,8 @@
    "foraPais": "Brazilian Football Confederation",
    "gc": 1,
    "gf": 2,
-   "placar": "1–2"
+   "placar": "1–2",
+   "local": "Estadio Pascual Guerrero, Cali"
   },
   {
    "papel": "finais",
@@ -2490,7 +2625,8 @@
    "foraPais": "Colombian Football Federation",
    "gc": 2,
    "gf": 0,
-   "placar": "2–0"
+   "placar": "2–0",
+   "local": "Estádio do Maracanã, Rio de Janeiro"
   },
   {
    "papel": "finais",
@@ -2505,7 +2641,8 @@
    "foraPais": "Argentine Football Association",
    "gc": 1,
    "gf": 0,
-   "placar": "1–0"
+   "placar": "1–0",
+   "local": "Estadio Único Madre de Ciudades, Santiago del Estero"
   },
   {
    "papel": "finais",
@@ -2520,7 +2657,8 @@
    "foraPais": "Argentine Football Association",
    "gc": 1,
    "gf": 0,
-   "placar": "1–0"
+   "placar": "1–0",
+   "local": "Estadio Ciudad de Lanús, Lanús"
   },
   {
    "papel": "finais",
@@ -2535,7 +2673,8 @@
    "foraPais": "Ecuadorian Football Federation",
    "gc": 1,
    "gf": 0,
-   "placar": "1–0"
+   "placar": "1–0",
+   "local": "Estadio Banco Guayaquil, Quito"
   },
   {
    "papel": "finais",
@@ -2550,7 +2689,8 @@
    "foraPais": "Ecuadorian Football Federation",
    "gc": 2,
    "gf": 1,
-   "placar": "2–1"
+   "placar": "2–1",
+   "local": "Estadio Olímpico Atahualpa, Quito"
   },
   {
    "papel": "finais",
@@ -2565,7 +2705,8 @@
    "foraPais": "Argentine Football Association",
    "gc": 2,
    "gf": 1,
-   "placar": "2–1"
+   "placar": "2–1",
+   "local": "Arena MRV, Belo Horizonte"
   },
   {
    "papel": "finais",
@@ -2580,7 +2721,8 @@
    "foraPais": "Brazilian Football Confederation",
    "gc": 0,
    "gf": 1,
-   "placar": "0–1"
+   "placar": "0–1",
+   "local": "Estadio Feliciano Gambarte, Godoy Cruz"
   },
   {
    "papel": "finais",
@@ -2595,7 +2737,8 @@
    "foraPais": "Argentine Football Association",
    "gc": 1,
    "gf": 0,
-   "placar": "1–0"
+   "placar": "1–0",
+   "local": "Estadio Nacional Julio Martínez Prádanos, Santiago"
   },
   {
    "papel": "finais",
@@ -2610,7 +2753,8 @@
    "foraPais": "Football Federation of Chile",
    "gc": 1,
    "gf": 1,
-   "placar": "1–1Abandoned"
+   "placar": "1–1Abandoned",
+   "local": "Estadio Libertadores de América, Avellaneda"
   },
   {
    "papel": "finais",
@@ -2625,7 +2769,8 @@
    "foraPais": "Football Federation of Chile",
    "gc": 0,
    "gf": 0,
-   "placar": "0–0"
+   "placar": "0–0",
+   "local": "Estadio Alejandro Villanueva, Lima"
   },
   {
    "papel": "finais",
@@ -2640,7 +2785,8 @@
    "foraPais": "Peruvian Football Federation",
    "gc": 2,
    "gf": 1,
-   "placar": "2–1"
+   "placar": "2–1",
+   "local": "Estadio Municipal Francisco Sánchez Rumoroso, Coquimbo"
   },
   {
    "papel": "finais",
@@ -2655,7 +2801,8 @@
    "foraPais": "Brazilian Football Confederation",
    "gc": 2,
    "gf": 2,
-   "placar": "2–2"
+   "placar": "2–2",
+   "local": "Estadio Hernando Siles, La Paz"
   },
   {
    "papel": "finais",
@@ -2670,7 +2817,8 @@
    "foraPais": "Bolivian Football Federation",
    "gc": 1,
    "gf": 0,
-   "placar": "1–0"
+   "placar": "1–0",
+   "local": "Arena MRV, Belo Horizonte"
   },
   {
    "papel": "finais",
@@ -2685,7 +2833,8 @@
    "foraPais": "Colombian Football Federation",
    "gc": 0,
    "gf": 2,
-   "placar": "0–2"
+   "placar": "0–2",
+   "local": "Estadio Banco Guayaquil, Quito"
   },
   {
    "papel": "finais",
@@ -2700,7 +2849,8 @@
    "foraPais": "Ecuadorian Football Federation",
    "gc": 0,
    "gf": 2,
-   "placar": "0–2"
+   "placar": "0–2",
+   "local": "Estadio Palogrande, Manizales"
   },
   {
    "papel": "finais",
@@ -2715,7 +2865,8 @@
    "foraPais": "Brazilian Football Confederation",
    "gc": 1,
    "gf": 0,
-   "placar": "1–0"
+   "placar": "1–0",
+   "local": "Estadio Ciudad de Lanús, Lanús"
   },
   {
    "papel": "finais",
@@ -2730,7 +2881,8 @@
    "foraPais": "Argentine Football Association",
    "gc": 1,
    "gf": 1,
-   "placar": "1–1"
+   "placar": "1–1",
+   "local": "Estádio do Maracanã, Rio de Janeiro"
   },
   {
    "papel": "finais",
@@ -2745,7 +2897,8 @@
    "foraPais": "Argentine Football Association",
    "gc": 2,
    "gf": 2,
-   "placar": "2–2"
+   "placar": "2–2",
+   "local": "Estadio Nacional Julio Martínez Prádanos, Santiago"
   },
   {
    "papel": "finais",
@@ -2760,7 +2913,8 @@
    "foraPais": "Football Federation of Chile",
    "gc": 1,
    "gf": 0,
-   "placar": "1–0"
+   "placar": "1–0",
+   "local": "Estadio Ciudad de Lanús, Lanús"
   },
   {
    "papel": "finais",
@@ -2775,7 +2929,8 @@
    "foraPais": "Brazilian Football Confederation",
    "gc": 1,
    "gf": 1,
-   "placar": "1–1"
+   "placar": "1–1",
+   "local": "Estadio Banco Guayaquil, Quito"
   },
   {
    "papel": "finais",
@@ -2790,7 +2945,8 @@
    "foraPais": "Ecuadorian Football Federation",
    "gc": 3,
    "gf": 1,
-   "placar": "3–1"
+   "placar": "3–1",
+   "local": "Arena MRV, Belo Horizonte"
   },
   {
    "papel": "finais",
@@ -2805,7 +2961,8 @@
    "foraPais": "Brazilian Football Confederation",
    "gc": 0,
    "gf": 0,
-   "placar": "0–0 (a.e.t.)"
+   "placar": "0–0 (a.e.t.)",
+   "local": "Estadio Defensores del Chaco, Asunción"
   }
  ]
 }
