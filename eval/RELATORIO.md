@@ -233,7 +233,8 @@ Na escala do motor (média da Série A = 0), com a altitude do jogo, ajuste com 
 
 Erro de 0,03 a 0,06. Para comparar: Série B −0,36, Série D −0,82. Fora da altitude, o
 participante argentino médio vale um clube médio da Série A; colombiano, equatoriano,
-uruguaio, paraguaio e chileno, um da Série B; o boliviano, um da Série D. Jogo continental
+uruguaio, paraguaio e chileno, um da Série B; peruano e venezuelano ficam entre a B e a D; o
+boliviano vale um da Série D. Jogo continental
 entre iguais: 2,25 gols, fatia do mandante 0,563; altitude 0,37 de ρ por km de subida.
 
 ## 4. Um motor só
