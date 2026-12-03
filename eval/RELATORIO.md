@@ -9,15 +9,16 @@ a coleta não tem fonte de xG por jogo; o substituto por finalizações não foi
 | Pergunta | Resultado pela R1 | Tamanho |
 |---|---|---|
 | Degrau do país para clube estrangeiro | **Passa** | Brier −0,035 nos jogos continentais; −0,050 em Brasil × estrangeiro |
+| **Altitude do jogo** (quanto o visitante sobe), por cima do degrau do país | **Passa** | −0,0127 [−0,0200; −0,0053], 4 de 4 anos. La Paz para clube do nível do mar: gols do mandante ×2,2, do visitante ×0,45 |
 | Ordem do clube dentro do país, por cima do degrau | Não passa, por um fio | −0,0020, IC [−0,0040; +0,0000]; melhora nos 4 anos e em 2026 |
-| Mando diferente por país (altitude) | Não passa | −0,0011, 2 de 4 anos |
+| Mando diferente por país | Não passa | −0,0011, 2 de 4 anos |
 | Memória do ano anterior e ajuste de quem subiu, **só na Série A** | **Passa** (variante definida depois de ver os cortes) | −0,0011 em todos os jogos; −0,0039 nos da Série A |
 | Memória e troca de divisão em todas as séries | Não passa, por 0,0001 | −0,0013, IC [−0,0027; +0,0001]; 2026 confirma (−0,0045) |
 | Degrau do estado (Série D e clubes sem série) | Não passa | −0,0002 sobre a anterior |
 | Mando da Copa do Brasil: 0,60 contra 0,652 | Empate | pelos gols 0,605 [0,579; 0,631]; pelo Brier não se distingue |
 | Peso da Copa do Brasil na força: 0 · 0,5 · 1,5 · 2 contra 1 | Nenhum bate o 1 | 1,5 e 2 pioram; 0 e 0,5 empatam |
 | Peso do jogo continental na força do brasileiro: 0 · 0,5 contra 1 | Nenhum bate o 1 | diferenças abaixo de 0,0005 |
-| Um motor só (brasileiro entra na copa continental com a força do motor) | Não piora; ganho não fecha o intervalo | −0,0028 [−0,0060; +0,0004] |
+| Um motor só (brasileiro entra na copa continental com a força do motor) | Não piora; ganho não fecha o intervalo | −0,0026 [−0,0058; +0,0006] |
 
 Brier por jogo: soma dos três desfechos, menor é melhor. Intervalos de 95%.
 
@@ -147,7 +148,9 @@ Base P0: todos iguais. 1.248 jogos em 2022–2025, 312 em 2026.
 | P2: + ordem dentro do país (linear) | −0,0020 [−0,0040; +0,0000] | 4/4 | −0,0027 [−0,0064; +0,0013] | não |
 | P2: + ordem (logaritmo) | −0,0019 [−0,0044; +0,0007] | 3/4 | −0,0042 [−0,0088; +0,0005] | não |
 | H1: mando por país do mandante | −0,0011 [−0,0037; +0,0017] | 2/4 | −0,0004 [−0,0054; +0,0045] | não |
-| Aprender dentro da copa: peso 0 contra 1 | +0,0043 [+0,0000; +0,0087] | 0/4 | +0,0005 | fica 1 |
+| ALT: altitude do jogo, reta | −0,0127 [−0,0200; −0,0053] | 4/4 | −0,0110 [−0,0275; +0,0053] | **adota** |
+| ALT: altitude do jogo, degrau fixo | −0,0082 [−0,0145; −0,0018] | 3/4 | −0,0041 [−0,0182; +0,0101] | passa, mas perde da reta |
+| Aprender dentro da copa: peso 0 contra 1 | +0,0036 [−0,0005; +0,0078] | 0/4 | −0,0001 | fica 1 |
 
 O Brier vai de 0,624 para 0,589 com o degrau do país; a calibração melhora (erro de 2,06
 para 1,59 pontos). A ordem dentro do país falha no critério (a) por 0,00002 a 0,00009,
@@ -157,26 +160,94 @@ estável em quatro sementes de reamostragem: não é ruído do sorteio, é um ef
 Libertadores, depois as da Sul-Americana), que segue a campanha doméstica do ano anterior.
 É uma aproximação de "classificação no último torneio nacional", não a tabela em si.
 
-Degraus para 2027, na escala do motor (média da Série A = 0; ajuste com 2022–2026):
+### Altitude do jogo
 
-| ARG | ECU | COL | URU | PAR | CHI | PER | BOL | VEN |
+Pedido do dono depois da primeira rodada: altitude de cada jogo em vez de mando por país. O
+país mistura sedes: Bolívia tem La Paz (3.640 m) e Santa Cruz (416 m); Equador, Quito e
+Guayaquil; Peru, Cusco e Lima.
+
+A medida é a **subida do visitante**: quantos quilômetros acima de 1.500 m a sede está além
+do que ele tem em casa. La Paz para um clube do nível do mar, 2,14; Quito para um de Bogotá,
+0,16; qualquer sede abaixo de 1.500 m, zero. A casa do visitante é a cidade onde ele mais
+mandou jogos continentais no ano. A força extra do mandante entra dos dois lados: mais gols
+dele, menos do visitante. Em cinco anos, 254 jogos foram em sede acima de 1.500 m e em 229 o
+visitante subiu.
+
+Duas formas foram escritas antes de rodar: reta (proporcional à subida) e degrau fixo (sede a
+2.500 m ou mais, visitante de menos de 1.500 m). As duas passam; a reta bate o degrau
+(−0,0045 [−0,0078; −0,0012]). Reta: **0,37 ± 0,04 de ρ por quilômetro de subida**.
+
+| Visitante do nível do mar em | Subida | Gols do mandante | Gols do visitante |
+|---|---|---|---|
+| Bogotá (2.640 m) | 1,14 km | ×1,53 | ×0,65 |
+| Quito (2.800 m) | 1,30 km | ×1,62 | ×0,62 |
+| Cusco (3.400 m) | 1,90 km | ×2,03 | ×0,49 |
+| La Paz (3.640 m) | 2,14 km | ×2,22 | ×0,45 |
+| El Alto (4.090 m) | 2,59 km | ×2,62 | ×0,38 |
+
+O ganho não fica só na serra. Com a altitude separada, o degrau dos países de serra cai
+(Bolívia de −0,52 para −0,80, Equador de −0,10 para −0,27, Peru de −0,39 para −0,48) e o
+mando geral cai de 0,60 para 0,563: antes, as vitórias na altitude inflavam a força desses
+clubes em qualquer campo. Os jogos sem subida também melhoram (−0,0071 [−0,0126; −0,0019]).
+
+Vitória do mandante, observada e prevista, 2022–2026 (cada ano previsto de fora):
+
+| Jogo | Jogos | Aconteceu | Sem altitude | Reta | Duas inclinações |
+|---|---|---|---|---|---|
+| Sem subida | 1.102 | 43% | 48% | 44% | 44% |
+| Clube da serra visitando o nível baixo | 219 | 65% | 55% | 60% | 59% |
+| Subida de menos de 1 km | 41 | 39% | 37% | 41% | 40% |
+| Subida de 1 a 2 km (Quito, Bogotá, Cusco) | 137 | 48% | 46% | 62% | 57% |
+| Subida de mais de 2 km (La Paz, El Alto, Potosí) | 51 | 69% | 31% | 56% | 62% |
+
+Acima de 2 km o modelo sem altitude dava 31% ao mandante que venceu 69%; o Brier ali cai de
+0,768 para 0,535. **A reta erra a forma**: exagera entre 1 e 2 km (62% previstos, 48%
+ocorridos; o Brier dessa faixa piora de 0,621 para 0,640) e ainda fica curta acima de 2.
+
+Por isso testei, depois de ver essa tabela, uma forma com **duas inclinações**: 0,24 ± 0,06
+por km até 2.800 m e 0,73 ± 0,11 por km acima. Ela corrige parte do erro de forma (57% e
+62%) e passa contra a base (−0,0134 [−0,0208; −0,0060]), mas não bate a reta pela régua
+(−0,0008 [−0,0030; +0,0015], 2 de 4 anos; 2026 −0,0039). Pela letra, fica a reta. Com duas
+inclinações: Bogotá ×1,31 e ×0,76; Quito ×1,36 e ×0,74; La Paz ×2,50 e ×0,40; El Alto ×3,47
+e ×0,29.
+
+Brasileiro visitante na serra, 2022–2026:
+
+| Sede | Jogos | Brasileiro venceu / empatou / perdeu | Chance de vitória prevista: sem altitude → reta |
+|---|---|---|---|
+| Quito | 22 | 3 / 7 / 12 | 31% → 20% |
+| La Paz | 17 | 3 / 3 / 11 | 55% → 31% |
+| Bogotá | 8 | 2 / 6 / 0 | 36% → 21% |
+| Cusco | 5 | 1 / 2 / 2 | 49% → 20% |
+
+As altitudes são por cidade, aproximadas, numa tabela escrita à mão em
+`eval/lib/continentais.mjs`; abaixo de 1.500 m o valor não entra na conta.
+
+### Degraus para 2027
+
+Na escala do motor (média da Série A = 0), com a altitude do jogo, ajuste com 2022–2026:
+
+| ARG | COL | ECU | URU | PAR | CHI | PER | VEN | BOL |
 |---|---|---|---|---|---|---|---|---|
-| −0,04 | −0,10 | −0,20 | −0,29 | −0,29 | −0,33 | −0,39 | −0,52 | −0,64 |
+| −0,05 | −0,25 | −0,27 | −0,29 | −0,30 | −0,33 | −0,48 | −0,64 | −0,80 |
 
-Erro de 0,03 a 0,05. Para comparar: Série B −0,36. O participante argentino médio vale um
-clube médio da Série A; o chileno e o peruano, um da Série B; o boliviano e o venezuelano
-ficam entre a B e a D. Jogo continental entre iguais: 2,31 gols, fatia do mandante 0,60.
+Erro de 0,03 a 0,06. Para comparar: Série B −0,36, Série D −0,82. Fora da altitude, o
+participante argentino médio vale um clube médio da Série A; colombiano, equatoriano,
+uruguaio, paraguaio e chileno, um da Série B; o boliviano, um da Série D. Jogo continental
+entre iguais: 2,25 gols, fatia do mandante 0,563; altitude 0,37 de ρ por km de subida.
 
 ## 4. Um motor só
 
 Libertadores e Sul-Americana no mesmo replay das competições brasileiras: o brasileiro joga a
 copa com a força que tem no motor naquele dia; o estrangeiro, com o degrau do país.
 
-- Contra as copas previstas isoladas: −0,0028 [−0,0060; +0,0004] nos jogos continentais, 3
-  de 4 anos; −0,0067 [−0,0143; +0,0008] nos jogos com brasileiro; 2026 −0,0010. Não piora, e
-  o ganho não fecha o intervalo.
-- Peso do jogo continental na força do brasileiro, 0 contra 1: +0,0002 [−0,0004; +0,0009] nos
-  jogos do Brasil; +0,0013 [−0,0013; +0,0039] na Série A. 0,5 contra 1: zero. Fica 1.
+- Contra as copas previstas isoladas (as duas com a altitude do jogo): −0,0026
+  [−0,0058; +0,0006] nos jogos continentais, 2 de 4 anos; −0,0061 [−0,0136; +0,0013] nos jogos
+  com brasileiro; 2026 −0,0004. Não piora, e o ganho não fecha o intervalo.
+- A altitude do jogo dentro do motor único: −0,0124 [−0,0197; −0,0050], 4 de 4 anos; 2026
+  −0,0104. Mesmo tamanho do estudo isolado.
+- Peso do jogo continental na força do brasileiro, 0 contra 1: +0,0002 [−0,0005; +0,0009] nos
+  jogos do Brasil; +0,0010 [−0,0016; +0,0035] na Série A. 0,5 contra 1: zero. Fica 1.
 
 A conclusão é a mesma com as três forças de partida (KA, K2 e K0).
 
@@ -197,13 +268,16 @@ jogo das Séries A a D. O que há em mãos são finalizações de 2017 a 2023, q
   2027 usam os cinco anos.
 - A final continental em jogo único conta como campo neutro; prorrogação conta como empate
   em 90 minutos (três jogos em cinco anos).
+- Altitude: 51 jogos com subida acima de 2 km em cinco anos. O tamanho do efeito lá em cima
+  é o número menos firme do relatório, e a forma (reta ou duas inclinações) não se decide
+  com essa amostra.
 - Não medidos aqui: peso do estadual, poupar jogadores, drift alternativo, ataque e defesa
   herdados em separado.
 
 ## Como reproduzir
 
 ```
-npm test                      # 17 testes: paridade do motor, replay, base de dados, régua
+npm test                      # 18 testes: paridade do motor, replay, base de dados, régua
 node eval/continentais.mjs    # seção 3
 node eval/copa_do_brasil.mjs  # seções 1 e 2
 node eval/integrado.mjs       # seção 4

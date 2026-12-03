@@ -47,3 +47,12 @@ test('copas continentais: 312 jogos por ano, todo clube com país e ordem', () =
     for (const [k, c] of Object.entries(D.clubes[a])) assert.ok(c.pais && c.ord >= 1, `${a} ${k}`);
   }
 });
+
+test('copas continentais: todo jogo tem sede com altitude e todo visitante tem casa', () => {
+  const D = carregarContinentais();
+  assert.deepEqual(D.semCasa, []);
+  for (const g of D.jogos) assert.ok(Number.isFinite(g.altSede) && g.subida >= 0, `${g.ano} ${g.casaNome} x ${g.foraNome}`);
+  const laPaz = D.jogos.find(g => g.cidade === 'La Paz' && g.foraPais === 'BRA');
+  assert.ok(Math.abs(laPaz.subida - 2.14) < 1e-9, 'brasileiro em La Paz sobe 2,14 km acima de 1.500 m');
+  assert.ok(D.jogos.filter(g => g.altSede < 1500).every(g => g.subida === 0), 'sem subida em sede baixa');
+});

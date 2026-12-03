@@ -185,15 +185,16 @@ O que a régua decidiu:
 
 | Tema | Resultado | Número para 2027 |
 |---|---|---|
-| Clube estrangeiro | Degrau do país **passa** (Brier −0,035; −0,050 em Brasil × estrangeiro) | ρ na escala do motor, média da Série A = 0: ARG −0,04, ECU −0,10, COL −0,20, URU −0,29, PAR −0,29, CHI −0,33, PER −0,39, BOL −0,52, VEN −0,64. Jogo entre iguais: 2,31 gols, fatia do mandante 0,60 |
-| Mando por país (altitude) | Não passa | — |
+| Clube estrangeiro | Degrau do país **passa** (Brier −0,035; −0,050 em Brasil × estrangeiro) | ρ na escala do motor, média da Série A = 0, já com a altitude separada: ARG −0,05, COL −0,25, ECU −0,27, URU −0,29, PAR −0,30, CHI −0,33, PER −0,48, VEN −0,64, BOL −0,80. Jogo entre iguais: 2,25 gols, fatia do mandante 0,563 |
+| Altitude do jogo | **Passa** (−0,0127 [−0,0200; −0,0053], 4 de 4 anos; 2026 −0,0110). Pedida pelo dono no lugar do mando por país. Mede a subida do visitante: km acima de 1.500 m além do que ele tem em casa | Reta: 0,37 de ρ por km de subida, dos dois lados (La Paz para clube do nível do mar: gols do mandante ×2,2, do visitante ×0,45) |
+| Mando por país | Não passa | — |
 | Força de partida | Memória e ajuste de quem subiu **só na Série A** passam (−0,0011 em todos os jogos; −0,0039 nos da A). Variante definida depois de ver os cortes por série | Degrau da divisão (ρ, A = 0): B −0,36, C −0,44, D −0,82, sem série −1,04. Memória da A: 0,30 de ρ por ponto por jogo acima da média. Subiu para a A: −0,12 |
 | Degrau do estado | Não passa (−0,0002 sobre a anterior) | Medido: AC −0,72, RR −0,53, AP −0,43; DF +0,38, SC +0,25, SP +0,22 |
 | Peso da Copa do Brasil na força | Nenhum peso bate o 1 (1,5 e 2 pioram; 0 e 0,5 empatam) | 1 |
 | Peso do jogo continental na força do brasileiro | Nenhum peso bate o 1 | 1 |
 | Um motor só para Brasil e continente | Não piora; ganho de −0,0028 não fecha o intervalo | — |
 
-Três pontos ficaram na divisa e esperam a palavra do dono:
+Quatro pontos ficaram na divisa e esperam a palavra do dono:
 
 1. **Ordem do clube dentro do país**, por cima do degrau do país (decisão 10): −0,0020, IC
    [−0,0040; +0,0000], melhora nos 4 anos e em 2026. Falha no critério do intervalo por menos
@@ -207,6 +208,12 @@ Três pontos ficaram na divisa e esperam a palavra do dono:
    fica fora do intervalo; pelo Brier dos 488 jogos, 0,60 e 0,652 empatam (+0,0036
    [−0,0045; +0,0118] em 2022–2025, −0,0027 em 2026). A leitura "empate fica com a mais
    simples" dá 0,60, o mesmo das ligas. Jogo de copa entre iguais: 2,12 gols (o app usava 2,50).
+
+4. **Forma da altitude**: a reta, escrita antes de rodar, passa e é a que a régua adota; mas
+   exagera entre 1 e 2 km de subida (62% de vitória do mandante previstos, 48% ocorridos em
+   137 jogos) e fica curta acima de 2 km (56% contra 69% em 51 jogos). A forma com duas
+   inclinações (0,24 por km até 2.800 m, 0,73 acima), escrita depois de ver isso, corrige
+   parte do erro e não bate a reta pela régua (−0,0008 [−0,0030; +0,0015]).
 
 Achados de passagem: Séries B e C têm o mesmo nível nos jogos entre divisões; o degrau da
 Série D medido na Copa do Brasil (razão de gols de 5,2 contra a A) é bem maior que o medido

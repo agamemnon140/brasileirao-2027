@@ -4,7 +4,8 @@
 //
 // Um replay só por ano: Séries A a D, Copa do Brasil, Libertadores e Sul-Americana em ordem
 // de data. O clube brasileiro entra no jogo continental com a força que tem no motor naquele
-// dia; o estrangeiro, com o degrau do seu país. Os degraus dos países são reajustados para
+// dia; o estrangeiro, com o degrau do seu país, e o mandante ganha a força extra da altitude
+// do jogo (a forma reta, que passou na régua). Os degraus dos países são reajustados para
 // essa escala (a força do brasileiro entra como parcela fixa no Poisson), sempre com os anos
 // de treino. Perguntas, pela régua R1:
 //   1. Jogo continental: prever o brasileiro pela força do motor é melhor do que tratá-lo
@@ -26,7 +27,7 @@ import { LIGA } from './copa_do_brasil.mjs';
 import { prever as preverIsolado, treino } from './continentais.mjs';
 
 const B = carregarBrasil(), D = carregarContinentais(), TODOS = [...ANOS_ESCOLHA, ANO_CONFIRMA];
-const ESTR = SIGLAS.filter(s => s !== 'BRA'), CP = { mu: 0, mando: 1, pais: Object.fromEntries(ESTR.map((s, i) => [s, 2 + i])) }, NP = 2 + ESTR.length;
+const ESTR = SIGLAS.filter(s => s !== 'BRA'), CP = { mu: 0, mando: 1, pais: Object.fromEntries(ESTR.map((s, i) => [s, 2 + i])), alt: 2 + ESTR.length }, NP = 3 + ESTR.length;
 
 // Nome do clube brasileiro na Wikipédia → [padrão no nome da CBF, UF]
 const BR = { Palmeiras: [/palmeiras/, 'SP'], 'Athletico Paranaense': [/athletico/, 'PR'], 'Atlético Mineiro': [/^atletico/, 'MG'], Flamengo: [/flamengo/, 'RJ'], Fortaleza: [/fortaleza/, 'CE'], Corinthians: [/corinthians/, 'SP'],
@@ -50,13 +51,16 @@ function mapaBR(ano) {
 const memo = {};
 const fitK = (anos, vK) => (memo['k' + anos.join() + JSON.stringify(vK)] ||= ajustarSementes(anos, vK));
 // Degraus dos países na escala do motor: o brasileiro entra com a força de partida do ano.
-function fitPaises(anos, vK) {
-  return (memo['p' + anos.join() + JSON.stringify(vK)] ||= (() => {
+// alt: com a altitude do jogo (força extra do mandante por km de subida do visitante; a forma
+// reta, que passou na régua em eval/continentais.mjs).
+function fitPaises(anos, vK, alt = true) {
+  return (memo['p' + alt + anos.join() + JSON.stringify(vK)] ||= (() => {
     const fk = fitK(anos, vK), linhas = [];
     for (const g of D.jogos) {
       if (!anos.includes(g.ano) || g.prorrogacao) continue;
       const mp = mapaBR(g.ano), x = [], lado = (k, p, s) => (mp[k] ? s * rhoDe(B.situacao(mp[k], g.ano), vK, fk.b) : (x.push([CP.pais[p], s]), 0));
       const o = lado(g.casa, g.casaPais, 1) + lado(g.fora, g.foraPais, -1);
+      if (alt && g.subida) x.push([CP.alt, g.subida]);
       linhas.push({ y: g.gc, o, x: [[CP.mu, 1], ...(g.neutro ? [] : [[CP.mando, 1]]), ...x] });
       linhas.push({ y: g.gf, o: -o, x: [[CP.mu, 1], ...x.map(([j, u]) => [j, -u])] });
     }
@@ -64,26 +68,26 @@ function fitPaises(anos, vK) {
   })());
 }
 
-export function preverIntegrado(ano, vK, { wCont = 1 } = {}) {
-  const T = treino(ano), fk = fitK(T, vK), fp = fitPaises(T, vK), mp = mapaBR(ano);
+export function preverIntegrado(ano, vK, { wCont = 1, alt = true } = {}) {
+  const T = treino(ano), fk = fitK(T, vK), fp = fitPaises(T, vK, alt), mp = mapaBR(ano);
   const doBrasil = B.jogos.filter(g => g.ano === ano);
   const cont = D.jogos.filter(g => g.ano === ano).map(g => ({ ...g, comp: g.copa, casa: mp[g.casa] ?? g.casa, fora: mp[g.fora] ?? g.fora, casaBR: !!mp[g.casa], foraBR: !!mp[g.fora], ...(g.prorrogacao ? { gc: Math.min(g.gc, g.gf), gf: Math.min(g.gc, g.gf) } : {}) }));
   const jogos = [...doBrasil.map(g => ({ ...g, ord: 0 })), ...cont.map(g => ({ ...g, ord: 1 }))].sort((a, b) => a.data.localeCompare(b.data) || a.ord - b.ord);
   const brasileiros = [...new Set(doBrasil.flatMap(g => [g.casa, g.fora]))], rho = Object.fromEntries(brasileiros.map(c => [c, rhoDe(B.situacao(c, ano), vK, fk.b)]));
   for (const [k, c] of Object.entries(D.clubes[ano])) if (!mp[k]) rho[k] = fp.b[CP.pais[c.pais]];
   const forca = forcaSimetrica(rho), K = Object.fromEntries(SERIES.map(s => [s, normalizadores(brasileiros.filter(c => B.divisao(c, ano) === s), forca)]));
-  const cb = contextoDe(fk.b, 'CB'), e = Math.exp(fp.b[CP.mando]), totalC = Math.exp(fp.b[CP.mu]);
+  const cb = contextoDe(fk.b, 'CB'), muC = fp.b[CP.mu], hC = fp.b[CP.mando], gama = alt ? fp.b[CP.alt] : 0;
   return replay(jogos, forca, g => {
     if (g.comp === 'CB') return { ...cb, w: 1 };
     if (LIGA[g.comp]) return { ...LIGA[g.comp], ...K[g.comp], w: 1 };
-    const base = g.neutro ? { total: totalC * 2, pesoCasa: 0.5 } : { total: totalC * (1 + e), pesoCasa: e / (1 + e) };
+    const a = gama * (g.subida || 0), mc = Math.exp(muC + (g.neutro ? 0 : hC) + a), mf = Math.exp(muC - a), base = { total: mc + mf, pesoCasa: mc / (mc + mf) };
     return g.prorrogacao ? { ...base, w: 0 } : { ...base, wCasa: g.casaBR ? wCont : 1, wFora: g.foraBR ? wCont : 1 };
   });
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(RAIZ, 'eval', 'integrado.mjs')) {
   const saida = {}, ehCont = x => x.jogo.comp === 'lib' || x.jogo.comp === 'sula', ehBrasil = x => !ehCont(x), comBR = x => ehCont(x) && (x.jogo.casaBR || x.jogo.foraBR);
-  const isolado = Object.fromEntries(TODOS.map(a => [a, preverIsolado(a, treino(a), { pais: true })]));
+  const isolado = Object.fromEntries(TODOS.map(a => [a, preverIsolado(a, treino(a), { pais: true, altitude: 'lin' })]));
   console.log(`Clubes brasileiros nas copas continentais ligados ao id da CBF: ${TODOS.map(a => `${a}: ${Object.keys(mapaBR(a)).length}`).join(', ')}\n`);
   for (const [rot, vK] of [['KA', { memoria: ['A'], troca: ['subiu|A'] }], ['K2', { memoria: true, troca: true }], ['K0', {}]]) {
     const rodar = w => Object.fromEntries(TODOS.map(a => [a, preverIntegrado(a, vK, { wCont: w })]));
@@ -96,12 +100,17 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(RAIZ, 'eva
     const paraPar = Object.fromEntries(TODOS.map(a => [a, isolado[a].map((x, i) => ({ ...x, jogo: soCont[a][i].jogo }))]));
     cmp('continental, motor único × copas isoladas [todos os jogos continentais]', soCont, paraPar);
     cmp('continental, motor único × copas isoladas [jogos com brasileiro]', soCont, paraPar, comBR);
+    // a altitude do jogo dentro do motor único
+    const semAlt = Object.fromEntries(TODOS.map(a => [a, preverIntegrado(a, vK, { alt: false })]));
+    cmp('motor único, com altitude do jogo × sem [jogos continentais]', R1, semAlt, ehCont);
+    cmp('motor único, com altitude do jogo × sem [brasileiro subindo]', R1, semAlt, x => ehCont(x) && x.jogo.subida > 0 && x.jogo.foraBR);
     // 2. peso do jogo continental na força do brasileiro
     for (const w of [0, 0.5]) { const r = rodar(w); cmp(`peso continental ${w} × 1 [jogos do Brasil]`, r, R1, ehBrasil); cmp(`peso continental ${w} × 1 [jogos continentais com brasileiro]`, r, R1, comBR);
       cmp(`peso continental ${w} × 1 [Série A]`, r, R1, x => x.jogo.comp === 'A'); }
     for (const [r2, anos] of [['2022-2025', ANOS_ESCOLHA], ['2022-2026', TODOS]]) { const f = fitPaises(anos, vK), ee = Math.exp(f.b[CP.mando]);
       s['paises ' + r2] = { total: +(Math.exp(f.b[CP.mu]) * (1 + ee)).toFixed(3), pesoCasa: +(ee / (1 + ee)).toFixed(3), rho: Object.fromEntries(ESTR.map(p => [p, { v: +f.b[CP.pais[p]].toFixed(3), ep: +f.ep[CP.pais[p]].toFixed(3) }])) };
-      console.log(`  países ${r2} (ρ na escala do motor, média da Série A = 0): ` + ESTR.map(p => `${p} ${f.b[CP.pais[p]].toFixed(2)}±${f.ep[CP.pais[p]].toFixed(2)}`).join('  ') + `  | total ${s['paises ' + r2].total}, pesoCasa ${s['paises ' + r2].pesoCasa}`); }
+      s['paises ' + r2].altitude = { gamaPorKm: +f.b[CP.alt].toFixed(4), ep: +f.ep[CP.alt].toFixed(4) };
+      console.log(`  países ${r2} (ρ na escala do motor, média da Série A = 0): ` + ESTR.map(p => `${p} ${f.b[CP.pais[p]].toFixed(2)}±${f.ep[CP.pais[p]].toFixed(2)}`).join('  ') + `  | total ${s['paises ' + r2].total}, pesoCasa ${s['paises ' + r2].pesoCasa} | altitude ${f.b[CP.alt].toFixed(3)}±${f.ep[CP.alt].toFixed(3)} por km de subida`); }
     console.log('');
   }
   fs.writeFileSync(path.join(RAIZ, 'eval', 'out', 'integrado.json'), JSON.stringify(saida, null, 1) + '\n');
