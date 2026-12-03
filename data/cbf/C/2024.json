@@ -1,0 +1,5214 @@
+{
+ "fonte": "https://www.cbf.com.br/api/cbf/jogos/campeonato/12586/rodada/<n>/fase",
+ "comp": "C",
+ "ano": 2024,
+ "id_campeonato": "12586",
+ "lidoEm": "2026-12-03T15:34:57.752Z",
+ "rodadas": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19
+ ],
+ "jogos": [
+  {
+   "id_jogo": "827261",
+   "num_jogo": "1",
+   "rodada": "1",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "34027",
+    "nome": "Tombense",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20319",
+    "nome": "São José",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Antônio Guimarães de Almeida - Tombos - MG",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 20/04/2024",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "827264",
+   "num_jogo": "4",
+   "rodada": "1",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20022",
+    "nome": "Remo",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20065",
+    "nome": "Voltaço",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Baenão - Belem - PA",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 20/04/2024",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "827265",
+   "num_jogo": "5",
+   "rodada": "1",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20062",
+    "nome": "Caxias",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "59896",
+    "nome": "Athletic SAF",
+    "gols": "4",
+    "panaltis": "0"
+   },
+   "local": "Centenário - Caxias do Sul - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 20/04/2024",
+   "hora": "19:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "827268",
+   "num_jogo": "8",
+   "rodada": "1",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20379",
+    "nome": "Ypiranga",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20045",
+    "nome": "Csa",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Colosso da Lagoa - Erechim - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 20/04/2024",
+   "hora": "19:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "827263",
+   "num_jogo": "3",
+   "rodada": "1",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20023",
+    "nome": "Náutico",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "31790",
+    "nome": "São Bernardo SAF",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Aflitos - Recife - PE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 21/04/2024",
+   "hora": "16:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "827267",
+   "num_jogo": "7",
+   "rodada": "1",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "59879",
+    "nome": "Figueirense",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20091",
+    "nome": "Ferroviário",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Orlando Scarpelli - Florianopolis - SC",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 21/04/2024",
+   "hora": "16:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "827266",
+   "num_jogo": "6",
+   "rodada": "1",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "35322",
+    "nome": "Floresta",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20063",
+    "nome": "Botafogo",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Presidente Vargas - Fortaleza - CE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 21/04/2024",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "827262",
+   "num_jogo": "2",
+   "rodada": "1",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20067",
+    "nome": "Confiança",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "62726",
+    "nome": "Londrina SAF",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Batistão - Aracaju - SE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 22/04/2024",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "827269",
+   "num_jogo": "9",
+   "rodada": "1",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20038",
+    "nome": "Ferroviária",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20042",
+    "nome": "Abc F. C.",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Fonte Luminosa - Araraquara - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 22/04/2024",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "827270",
+   "num_jogo": "10",
+   "rodada": "1",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "21889",
+    "nome": "Aparecidense",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20056",
+    "nome": "Sampaio Corrêa",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Anibal Batista de Toledo - Aparecida de Goiania - GO",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 24/04/2024",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "828650",
+   "num_jogo": "191",
+   "rodada": "1",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "20022",
+    "nome": "Remo",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20063",
+    "nome": "Botafogo",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Mangueirão - Belem - PA",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 31/08/2024",
+   "hora": "17:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "828651",
+   "num_jogo": "192",
+   "rodada": "1",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "20065",
+    "nome": "Voltaço",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "31790",
+    "nome": "São Bernardo SAF",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Raulino de Oliveira - Volta Redonda - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 01/09/2024",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "828653",
+   "num_jogo": "194",
+   "rodada": "1",
+   "grupo": "GRUPO C",
+   "mandante": {
+    "id": "20379",
+    "nome": "Ypiranga",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20038",
+    "nome": "Ferroviária",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Colosso da Lagoa - Erechim - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 31/08/2024",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "828652",
+   "num_jogo": "193",
+   "rodada": "1",
+   "grupo": "GRUPO C",
+   "mandante": {
+    "id": "62726",
+    "nome": "Londrina SAF",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "59896",
+    "nome": "Athletic SAF",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "local": "Do Café - Londrina - PR",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 02/09/2024",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "828781",
+   "num_jogo": "215",
+   "rodada": "1",
+   "grupo": "GRUPO D",
+   "mandante": {
+    "id": "20065",
+    "nome": "Voltaço",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "59896",
+    "nome": "Athletic SAF",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Raulino de Oliveira - Volta Redonda - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 12/10/2024",
+   "hora": "17:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "827274",
+   "num_jogo": "14",
+   "rodada": "2",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20056",
+    "nome": "Sampaio Corrêa",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "59879",
+    "nome": "Figueirense",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Nhozinho Santos - Sao Luis - MA",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 27/04/2024",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "827276",
+   "num_jogo": "16",
+   "rodada": "2",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20042",
+    "nome": "Abc F. C.",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20023",
+    "nome": "Náutico",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "local": "Frasqueirão - Natal - RN",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 27/04/2024",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "827279",
+   "num_jogo": "19",
+   "rodada": "2",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "31790",
+    "nome": "São Bernardo SAF",
+    "gols": "4",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "34027",
+    "nome": "Tombense",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "1º de Maio - Sao Bernardo do Campo - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 27/04/2024",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "827271",
+   "num_jogo": "11",
+   "rodada": "2",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "59896",
+    "nome": "Athletic SAF",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20022",
+    "nome": "Remo",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Arena Sicredi - Sao Joao del Rei - MG",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 27/04/2024",
+   "hora": "19:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "827272",
+   "num_jogo": "12",
+   "rodada": "2",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20045",
+    "nome": "Csa",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20038",
+    "nome": "Ferroviária",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Rei Pelé - Maceio - AL",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 28/04/2024",
+   "hora": "16:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "827275",
+   "num_jogo": "15",
+   "rodada": "2",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "62726",
+    "nome": "Londrina SAF",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20379",
+    "nome": "Ypiranga",
+    "gols": "4",
+    "panaltis": "0"
+   },
+   "local": "Do Café - Londrina - PR",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 28/04/2024",
+   "hora": "16:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "827280",
+   "num_jogo": "20",
+   "rodada": "2",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20063",
+    "nome": "Botafogo",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20062",
+    "nome": "Caxias",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Almeidão - Joao Pessoa - PB",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 28/04/2024",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "827277",
+   "num_jogo": "17",
+   "rodada": "2",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20065",
+    "nome": "Voltaço",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "35322",
+    "nome": "Floresta",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Raulino de Oliveira - Volta Redonda - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 28/04/2024",
+   "hora": "19:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "827278",
+   "num_jogo": "18",
+   "rodada": "2",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20319",
+    "nome": "São José",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20067",
+    "nome": "Confiança",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Francisco Novelletto - Porto Alegre - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 29/04/2024",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "827273",
+   "num_jogo": "13",
+   "rodada": "2",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20091",
+    "nome": "Ferroviário",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "21889",
+    "nome": "Aparecidense",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Presidente Vargas - Fortaleza - CE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 29/04/2024",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "828654",
+   "num_jogo": "195",
+   "rodada": "2",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "20063",
+    "nome": "Botafogo",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20065",
+    "nome": "Voltaço",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Almeidão - Joao Pessoa - PB",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 08/09/2024",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "828655",
+   "num_jogo": "196",
+   "rodada": "2",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "31790",
+    "nome": "São Bernardo SAF",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20022",
+    "nome": "Remo",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "1º de Maio - Sao Bernardo do Campo - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 09/09/2024",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "828656",
+   "num_jogo": "197",
+   "rodada": "2",
+   "grupo": "GRUPO C",
+   "mandante": {
+    "id": "59896",
+    "nome": "Athletic SAF",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20379",
+    "nome": "Ypiranga",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Arena Sicredi - Sao Joao del Rei - MG",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 07/09/2024",
+   "hora": "17:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "828657",
+   "num_jogo": "198",
+   "rodada": "2",
+   "grupo": "GRUPO C",
+   "mandante": {
+    "id": "20038",
+    "nome": "Ferroviária",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "62726",
+    "nome": "Londrina SAF",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Fonte Luminosa - Araraquara - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 07/09/2024",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "828782",
+   "num_jogo": "216",
+   "rodada": "2",
+   "grupo": "GRUPO D",
+   "mandante": {
+    "id": "59896",
+    "nome": "Athletic SAF",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20065",
+    "nome": "Voltaço",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Arena Sicredi - Sao Joao del Rei - MG",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 19/10/2024",
+   "hora": "17:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "827282",
+   "num_jogo": "22",
+   "rodada": "3",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20067",
+    "nome": "Confiança",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "34027",
+    "nome": "Tombense",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Batistão - Aracaju - SE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 04/05/2024",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 3
+  },
+  {
+   "id_jogo": "827286",
+   "num_jogo": "26",
+   "rodada": "3",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "35322",
+    "nome": "Floresta",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20038",
+    "nome": "Ferroviária",
+    "gols": "4",
+    "panaltis": "0"
+   },
+   "local": "Presidente Vargas - Fortaleza - CE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 04/05/2024",
+   "hora": "19:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 3
+  },
+  {
+   "id_jogo": "827287",
+   "num_jogo": "27",
+   "rodada": "3",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "59879",
+    "nome": "Figueirense",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "21889",
+    "nome": "Aparecidense",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Orlando Scarpelli - Florianopolis - SC",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 05/05/2024",
+   "hora": "16:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 3
+  },
+  {
+   "id_jogo": "827290",
+   "num_jogo": "30",
+   "rodada": "3",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20063",
+    "nome": "Botafogo",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20022",
+    "nome": "Remo",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Almeidão - Joao Pessoa - PB",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 05/05/2024",
+   "hora": "16:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 3
+  },
+  {
+   "id_jogo": "827281",
+   "num_jogo": "21",
+   "rodada": "3",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "59896",
+    "nome": "Athletic SAF",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20042",
+    "nome": "Abc F. C.",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Arena Sicredi - Sao Joao del Rei - MG",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 05/05/2024",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 3
+  },
+  {
+   "id_jogo": "827285",
+   "num_jogo": "25",
+   "rodada": "3",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "62726",
+    "nome": "Londrina SAF",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20045",
+    "nome": "Csa",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Do Café - Londrina - PR",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 06/05/2024",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 3
+  },
+  {
+   "id_jogo": "827289",
+   "num_jogo": "29",
+   "rodada": "3",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "31790",
+    "nome": "São Bernardo SAF",
+    "gols": "5",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20091",
+    "nome": "Ferroviário",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "1º de Maio - Sao Bernardo do Campo - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 06/05/2024",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 3
+  },
+  {
+   "id_jogo": "827288",
+   "num_jogo": "28",
+   "rodada": "3",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20319",
+    "nome": "São José",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20065",
+    "nome": "Voltaço",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "local": "Francisco Novelletto - Porto Alegre - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 29/05/2024",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 4,
+   "rodada_pedida": 3
+  },
+  {
+   "id_jogo": "827284",
+   "num_jogo": "24",
+   "rodada": "3",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20056",
+    "nome": "Sampaio Corrêa",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20062",
+    "nome": "Caxias",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Castelão - Sao Luis - MA",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 12/06/2024",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 5,
+   "rodada_pedida": 3
+  },
+  {
+   "id_jogo": "827283",
+   "num_jogo": "23",
+   "rodada": "3",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20023",
+    "nome": "Náutico",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20379",
+    "nome": "Ypiranga",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Aflitos - Recife - PE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 31/07/2024",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 2,
+   "rodada_pedida": 3
+  },
+  {
+   "id_jogo": "828658",
+   "num_jogo": "199",
+   "rodada": "3",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "31790",
+    "nome": "São Bernardo SAF",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20063",
+    "nome": "Botafogo",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "1º de Maio - Sao Bernardo do Campo - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 14/09/2024",
+   "hora": "17:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 3
+  },
+  {
+   "id_jogo": "828659",
+   "num_jogo": "200",
+   "rodada": "3",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "20022",
+    "nome": "Remo",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20065",
+    "nome": "Voltaço",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Mangueirão - Belem - PA",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 15/09/2024",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 3
+  },
+  {
+   "id_jogo": "828661",
+   "num_jogo": "202",
+   "rodada": "3",
+   "grupo": "GRUPO C",
+   "mandante": {
+    "id": "62726",
+    "nome": "Londrina SAF",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20379",
+    "nome": "Ypiranga",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Do Café - Londrina - PR",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 14/09/2024",
+   "hora": "16:30",
+   "qtd_alteracoes_jogo": 2,
+   "rodada_pedida": 3
+  },
+  {
+   "id_jogo": "828660",
+   "num_jogo": "201",
+   "rodada": "3",
+   "grupo": "GRUPO C",
+   "mandante": {
+    "id": "20038",
+    "nome": "Ferroviária",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "59896",
+    "nome": "Athletic SAF",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Fonte Luminosa - Araraquara - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 16/09/2024",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 3
+  },
+  {
+   "id_jogo": "827291",
+   "num_jogo": "31",
+   "rodada": "4",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "34027",
+    "nome": "Tombense",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20056",
+    "nome": "Sampaio Corrêa",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Antônio Guimarães de Almeida - Tombos - MG",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 11/05/2024",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 4
+  },
+  {
+   "id_jogo": "827296",
+   "num_jogo": "36",
+   "rodada": "4",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20042",
+    "nome": "Abc F. C.",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "62726",
+    "nome": "Londrina SAF",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Frasqueirão - Natal - RN",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 11/05/2024",
+   "hora": "19:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 4
+  },
+  {
+   "id_jogo": "827299",
+   "num_jogo": "39",
+   "rodada": "4",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20038",
+    "nome": "Ferroviária",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20023",
+    "nome": "Náutico",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Fonte Luminosa - Araraquara - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 12/05/2024",
+   "hora": "16:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 4
+  },
+  {
+   "id_jogo": "827292",
+   "num_jogo": "32",
+   "rodada": "4",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20045",
+    "nome": "Csa",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "59896",
+    "nome": "Athletic SAF",
+    "gols": "5",
+    "panaltis": "0"
+   },
+   "local": "Rei Pelé - Maceio - AL",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 12/05/2024",
+   "hora": "16:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 4
+  },
+  {
+   "id_jogo": "827294",
+   "num_jogo": "34",
+   "rodada": "4",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20022",
+    "nome": "Remo",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "35322",
+    "nome": "Floresta",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Baenão - Belem - PA",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 12/05/2024",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 4
+  },
+  {
+   "id_jogo": "827297",
+   "num_jogo": "37",
+   "rodada": "4",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20065",
+    "nome": "Voltaço",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20063",
+    "nome": "Botafogo",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "local": "Raulino de Oliveira - Volta Redonda - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 12/05/2024",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 4
+  },
+  {
+   "id_jogo": "827300",
+   "num_jogo": "40",
+   "rodada": "4",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "21889",
+    "nome": "Aparecidense",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "31790",
+    "nome": "São Bernardo SAF",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Anibal Batista de Toledo - Aparecida de Goiania - GO",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 13/05/2024",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 4
+  },
+  {
+   "id_jogo": "827298",
+   "num_jogo": "38",
+   "rodada": "4",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20379",
+    "nome": "Ypiranga",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "59879",
+    "nome": "Figueirense",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Colosso da Lagoa - Erechim - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 30/05/2024",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 2,
+   "rodada_pedida": 4
+  },
+  {
+   "id_jogo": "827293",
+   "num_jogo": "33",
+   "rodada": "4",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20091",
+    "nome": "Ferroviário",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20319",
+    "nome": "São José",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Presidente Vargas - Fortaleza - CE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 19/06/2024",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 4,
+   "rodada_pedida": 4
+  },
+  {
+   "id_jogo": "827295",
+   "num_jogo": "35",
+   "rodada": "4",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20062",
+    "nome": "Caxias",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20067",
+    "nome": "Confiança",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Centenário - Caxias do Sul - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 31/07/2024",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 2,
+   "rodada_pedida": 4
+  },
+  {
+   "id_jogo": "828663",
+   "num_jogo": "204",
+   "rodada": "4",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "20065",
+    "nome": "Voltaço",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20022",
+    "nome": "Remo",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Raulino de Oliveira - Volta Redonda - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 21/09/2024",
+   "hora": "17:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 4
+  },
+  {
+   "id_jogo": "828662",
+   "num_jogo": "203",
+   "rodada": "4",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "20063",
+    "nome": "Botafogo",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "31790",
+    "nome": "São Bernardo SAF",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Almeidão - Joao Pessoa - PB",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 21/09/2024",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 4
+  },
+  {
+   "id_jogo": "828665",
+   "num_jogo": "206",
+   "rodada": "4",
+   "grupo": "GRUPO C",
+   "mandante": {
+    "id": "20379",
+    "nome": "Ypiranga",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "62726",
+    "nome": "Londrina SAF",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Colosso da Lagoa - Erechim - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 22/09/2024",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 4
+  },
+  {
+   "id_jogo": "828664",
+   "num_jogo": "205",
+   "rodada": "4",
+   "grupo": "GRUPO C",
+   "mandante": {
+    "id": "59896",
+    "nome": "Athletic SAF",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20038",
+    "nome": "Ferroviária",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Arena Sicredi - Sao Joao del Rei - MG",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 23/09/2024",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 4
+  },
+  {
+   "id_jogo": "827302",
+   "num_jogo": "42",
+   "rodada": "5",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20045",
+    "nome": "Csa",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20056",
+    "nome": "Sampaio Corrêa",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Rei Pelé - Maceio - AL",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 18/05/2024",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 5
+  },
+  {
+   "id_jogo": "827307",
+   "num_jogo": "47",
+   "rodada": "5",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20065",
+    "nome": "Voltaço",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20023",
+    "nome": "Náutico",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Raulino de Oliveira - Volta Redonda - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 18/05/2024",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 5
+  },
+  {
+   "id_jogo": "827309",
+   "num_jogo": "49",
+   "rodada": "5",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20038",
+    "nome": "Ferroviária",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20067",
+    "nome": "Confiança",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Fonte Luminosa - Araraquara - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 18/05/2024",
+   "hora": "19:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 5
+  },
+  {
+   "id_jogo": "827304",
+   "num_jogo": "44",
+   "rodada": "5",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20022",
+    "nome": "Remo",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "34027",
+    "nome": "Tombense",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Baenão - Belem - PA",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 19/05/2024",
+   "hora": "16:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 5
+  },
+  {
+   "id_jogo": "827305",
+   "num_jogo": "45",
+   "rodada": "5",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "62726",
+    "nome": "Londrina SAF",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "31790",
+    "nome": "São Bernardo SAF",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Do Café - Londrina - PR",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 19/05/2024",
+   "hora": "16:30",
+   "qtd_alteracoes_jogo": 2,
+   "rodada_pedida": 5
+  },
+  {
+   "id_jogo": "827303",
+   "num_jogo": "43",
+   "rodada": "5",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20091",
+    "nome": "Ferroviário",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20042",
+    "nome": "Abc F. C.",
+    "gols": "4",
+    "panaltis": "0"
+   },
+   "local": "Presidente Vargas - Fortaleza - CE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 19/05/2024",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 5
+  },
+  {
+   "id_jogo": "827306",
+   "num_jogo": "46",
+   "rodada": "5",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "35322",
+    "nome": "Floresta",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "59879",
+    "nome": "Figueirense",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Presidente Vargas - Fortaleza - CE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 20/05/2024",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 5
+  },
+  {
+   "id_jogo": "827301",
+   "num_jogo": "41",
+   "rodada": "5",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "59896",
+    "nome": "Athletic SAF",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "21889",
+    "nome": "Aparecidense",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Arena Sicredi - Sao Joao del Rei - MG",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 20/05/2024",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 5
+  },
+  {
+   "id_jogo": "827310",
+   "num_jogo": "50",
+   "rodada": "5",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20063",
+    "nome": "Botafogo",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20319",
+    "nome": "São José",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Almeidão - Joao Pessoa - PB",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 17/07/2024",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 4,
+   "rodada_pedida": 5
+  },
+  {
+   "id_jogo": "827308",
+   "num_jogo": "48",
+   "rodada": "5",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20379",
+    "nome": "Ypiranga",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20062",
+    "nome": "Caxias",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Colosso da Lagoa - Erechim - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 07/08/2024",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 3,
+   "rodada_pedida": 5
+  },
+  {
+   "id_jogo": "828666",
+   "num_jogo": "207",
+   "rodada": "5",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "20065",
+    "nome": "Voltaço",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20063",
+    "nome": "Botafogo",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Raulino de Oliveira - Volta Redonda - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 28/09/2024",
+   "hora": "17:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 5
+  },
+  {
+   "id_jogo": "828667",
+   "num_jogo": "208",
+   "rodada": "5",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "20022",
+    "nome": "Remo",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "31790",
+    "nome": "São Bernardo SAF",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Mangueirão - Belem - PA",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 29/09/2024",
+   "hora": "16:30",
+   "qtd_alteracoes_jogo": 2,
+   "rodada_pedida": 5
+  },
+  {
+   "id_jogo": "828668",
+   "num_jogo": "209",
+   "rodada": "5",
+   "grupo": "GRUPO C",
+   "mandante": {
+    "id": "20379",
+    "nome": "Ypiranga",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "59896",
+    "nome": "Athletic SAF",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Colosso da Lagoa - Erechim - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 28/09/2024",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 5
+  },
+  {
+   "id_jogo": "828669",
+   "num_jogo": "210",
+   "rodada": "5",
+   "grupo": "GRUPO C",
+   "mandante": {
+    "id": "62726",
+    "nome": "Londrina SAF",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20038",
+    "nome": "Ferroviária",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Do Café - Londrina - PR",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 29/09/2024",
+   "hora": "18:30",
+   "qtd_alteracoes_jogo": 3,
+   "rodada_pedida": 5
+  },
+  {
+   "id_jogo": "827312",
+   "num_jogo": "52",
+   "rodada": "6",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20067",
+    "nome": "Confiança",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20042",
+    "nome": "Abc F. C.",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Batistão - Aracaju - SE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 25/05/2024",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 6
+  },
+  {
+   "id_jogo": "827313",
+   "num_jogo": "53",
+   "rodada": "6",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20023",
+    "nome": "Náutico",
+    "gols": "4",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20022",
+    "nome": "Remo",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Aflitos - Recife - PE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 25/05/2024",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 6
+  },
+  {
+   "id_jogo": "827314",
+   "num_jogo": "54",
+   "rodada": "6",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20056",
+    "nome": "Sampaio Corrêa",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20063",
+    "nome": "Botafogo",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Castelão - Sao Luis - MA",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 25/05/2024",
+   "hora": "19:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 6
+  },
+  {
+   "id_jogo": "827319",
+   "num_jogo": "59",
+   "rodada": "6",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "31790",
+    "nome": "São Bernardo SAF",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20045",
+    "nome": "Csa",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "1º de Maio - Sao Bernardo do Campo - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 26/05/2024",
+   "hora": "16:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 6
+  },
+  {
+   "id_jogo": "827317",
+   "num_jogo": "57",
+   "rodada": "6",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "59879",
+    "nome": "Figueirense",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20038",
+    "nome": "Ferroviária",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Orlando Scarpelli - Florianopolis - SC",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 26/05/2024",
+   "hora": "16:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 6
+  },
+  {
+   "id_jogo": "827315",
+   "num_jogo": "55",
+   "rodada": "6",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "62726",
+    "nome": "Londrina SAF",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20065",
+    "nome": "Voltaço",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Do Café - Londrina - PR",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 26/05/2024",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 6
+  },
+  {
+   "id_jogo": "827316",
+   "num_jogo": "56",
+   "rodada": "6",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "35322",
+    "nome": "Floresta",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20091",
+    "nome": "Ferroviário",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Presidente Vargas - Fortaleza - CE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 28/05/2024",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 3,
+   "rodada_pedida": 6
+  },
+  {
+   "id_jogo": "827311",
+   "num_jogo": "51",
+   "rodada": "6",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "34027",
+    "nome": "Tombense",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20062",
+    "nome": "Caxias",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Antônio Guimarães de Almeida - Tombos - MG",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 26/06/2024",
+   "hora": "18:00",
+   "qtd_alteracoes_jogo": 2,
+   "rodada_pedida": 6
+  },
+  {
+   "id_jogo": "827318",
+   "num_jogo": "58",
+   "rodada": "6",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20319",
+    "nome": "São José",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "59896",
+    "nome": "Athletic SAF",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Francisco Novelletto - Porto Alegre - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 04/07/2024",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 3,
+   "rodada_pedida": 6
+  },
+  {
+   "id_jogo": "827320",
+   "num_jogo": "60",
+   "rodada": "6",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "21889",
+    "nome": "Aparecidense",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20379",
+    "nome": "Ypiranga",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Anibal Batista de Toledo - Aparecida de Goiania - GO",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 24/07/2024",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 2,
+   "rodada_pedida": 6
+  },
+  {
+   "id_jogo": "828670",
+   "num_jogo": "211",
+   "rodada": "6",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "20063",
+    "nome": "Botafogo",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20022",
+    "nome": "Remo",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Almeidão - Joao Pessoa - PB",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 05/10/2024",
+   "hora": "17:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 6
+  },
+  {
+   "id_jogo": "828671",
+   "num_jogo": "212",
+   "rodada": "6",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "31790",
+    "nome": "São Bernardo SAF",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20065",
+    "nome": "Voltaço",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "1º de Maio - Sao Bernardo do Campo - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 05/10/2024",
+   "hora": "17:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 6
+  },
+  {
+   "id_jogo": "828672",
+   "num_jogo": "213",
+   "rodada": "6",
+   "grupo": "GRUPO C",
+   "mandante": {
+    "id": "59896",
+    "nome": "Athletic SAF",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "62726",
+    "nome": "Londrina SAF",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Arena Sicredi - Sao Joao del Rei - MG",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 05/10/2024",
+   "hora": "17:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 6
+  },
+  {
+   "id_jogo": "828673",
+   "num_jogo": "214",
+   "rodada": "6",
+   "grupo": "GRUPO C",
+   "mandante": {
+    "id": "20038",
+    "nome": "Ferroviária",
+    "gols": "4",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20379",
+    "nome": "Ypiranga",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Fonte Luminosa - Araraquara - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 05/10/2024",
+   "hora": "17:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 6
+  },
+  {
+   "id_jogo": "827324",
+   "num_jogo": "64",
+   "rodada": "7",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20056",
+    "nome": "Sampaio Corrêa",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20022",
+    "nome": "Remo",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Castelão - Sao Luis - MA",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 01/06/2024",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 7
+  },
+  {
+   "id_jogo": "827322",
+   "num_jogo": "62",
+   "rodada": "7",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20067",
+    "nome": "Confiança",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "21889",
+    "nome": "Aparecidense",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Batistão - Aracaju - SE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 01/06/2024",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 7
+  },
+  {
+   "id_jogo": "827323",
+   "num_jogo": "63",
+   "rodada": "7",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20091",
+    "nome": "Ferroviário",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "62726",
+    "nome": "Londrina SAF",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Presidente Vargas - Fortaleza - CE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 01/06/2024",
+   "hora": "19:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 7
+  },
+  {
+   "id_jogo": "827321",
+   "num_jogo": "61",
+   "rodada": "7",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "34027",
+    "nome": "Tombense",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20038",
+    "nome": "Ferroviária",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Antônio Guimarães de Almeida - Tombos - MG",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 01/06/2024",
+   "hora": "19:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 7
+  },
+  {
+   "id_jogo": "827329",
+   "num_jogo": "69",
+   "rodada": "7",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "31790",
+    "nome": "São Bernardo SAF",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20379",
+    "nome": "Ypiranga",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "1º de Maio - Sao Bernardo do Campo - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 02/06/2024",
+   "hora": "16:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 7
+  },
+  {
+   "id_jogo": "827325",
+   "num_jogo": "65",
+   "rodada": "7",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20062",
+    "nome": "Caxias",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "59879",
+    "nome": "Figueirense",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Centenário - Caxias do Sul - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 02/06/2024",
+   "hora": "16:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 7
+  },
+  {
+   "id_jogo": "827326",
+   "num_jogo": "66",
+   "rodada": "7",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20042",
+    "nome": "Abc F. C.",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "35322",
+    "nome": "Floresta",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Frasqueirão - Natal - RN",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 02/06/2024",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 7
+  },
+  {
+   "id_jogo": "827327",
+   "num_jogo": "67",
+   "rodada": "7",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20065",
+    "nome": "Voltaço",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20045",
+    "nome": "Csa",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Raulino de Oliveira - Volta Redonda - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 03/06/2024",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 7
+  },
+  {
+   "id_jogo": "827328",
+   "num_jogo": "68",
+   "rodada": "7",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20319",
+    "nome": "São José",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20023",
+    "nome": "Náutico",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Francisco Novelletto - Porto Alegre - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 03/06/2024",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 7
+  },
+  {
+   "id_jogo": "827330",
+   "num_jogo": "70",
+   "rodada": "7",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20063",
+    "nome": "Botafogo",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "59896",
+    "nome": "Athletic SAF",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Almeidão - Joao Pessoa - PB",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 03/06/2024",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 7
+  },
+  {
+   "id_jogo": "827337",
+   "num_jogo": "77",
+   "rodada": "8",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "59879",
+    "nome": "Figueirense",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20042",
+    "nome": "Abc F. C.",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Orlando Scarpelli - Florianopolis - SC",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 08/06/2024",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 8
+  },
+  {
+   "id_jogo": "827335",
+   "num_jogo": "75",
+   "rodada": "8",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "62726",
+    "nome": "Londrina SAF",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20056",
+    "nome": "Sampaio Corrêa",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Do Café - Londrina - PR",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 08/06/2024",
+   "hora": "19:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 8
+  },
+  {
+   "id_jogo": "827339",
+   "num_jogo": "79",
+   "rodada": "8",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20038",
+    "nome": "Ferroviária",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "21889",
+    "nome": "Aparecidense",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Fonte Luminosa - Araraquara - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 08/06/2024",
+   "hora": "19:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 8
+  },
+  {
+   "id_jogo": "827340",
+   "num_jogo": "80",
+   "rodada": "8",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20063",
+    "nome": "Botafogo",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20091",
+    "nome": "Ferroviário",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Almeidão - Joao Pessoa - PB",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 09/06/2024",
+   "hora": "16:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 8
+  },
+  {
+   "id_jogo": "827331",
+   "num_jogo": "71",
+   "rodada": "8",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "59896",
+    "nome": "Athletic SAF",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20065",
+    "nome": "Voltaço",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Arena Sicredi - Sao Joao del Rei - MG",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 09/06/2024",
+   "hora": "16:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 8
+  },
+  {
+   "id_jogo": "827333",
+   "num_jogo": "73",
+   "rodada": "8",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20023",
+    "nome": "Náutico",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20062",
+    "nome": "Caxias",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Aflitos - Recife - PE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 09/06/2024",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 8
+  },
+  {
+   "id_jogo": "827334",
+   "num_jogo": "74",
+   "rodada": "8",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20022",
+    "nome": "Remo",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "31790",
+    "nome": "São Bernardo SAF",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Baenão - Belem - PA",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 09/06/2024",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 8
+  },
+  {
+   "id_jogo": "827332",
+   "num_jogo": "72",
+   "rodada": "8",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20045",
+    "nome": "Csa",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20319",
+    "nome": "São José",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Rei Pelé - Maceio - AL",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 10/06/2024",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 8
+  },
+  {
+   "id_jogo": "827336",
+   "num_jogo": "76",
+   "rodada": "8",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "35322",
+    "nome": "Floresta",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20067",
+    "nome": "Confiança",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Presidente Vargas - Fortaleza - CE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 10/06/2024",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 8
+  },
+  {
+   "id_jogo": "827338",
+   "num_jogo": "78",
+   "rodada": "8",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20379",
+    "nome": "Ypiranga",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "34027",
+    "nome": "Tombense",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Colosso da Lagoa - Erechim - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 10/06/2024",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 8
+  },
+  {
+   "id_jogo": "827342",
+   "num_jogo": "82",
+   "rodada": "9",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20045",
+    "nome": "Csa",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20063",
+    "nome": "Botafogo",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Rei Pelé - Maceio - AL",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 15/06/2024",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 9
+  },
+  {
+   "id_jogo": "827350",
+   "num_jogo": "90",
+   "rodada": "9",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "21889",
+    "nome": "Aparecidense",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "34027",
+    "nome": "Tombense",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Anibal Batista de Toledo - Aparecida de Goiania - GO",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 15/06/2024",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 9
+  },
+  {
+   "id_jogo": "827341",
+   "num_jogo": "81",
+   "rodada": "9",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "59896",
+    "nome": "Athletic SAF",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20091",
+    "nome": "Ferroviário",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Arena Sicredi - Sao Joao del Rei - MG",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 15/06/2024",
+   "hora": "19:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 9
+  },
+  {
+   "id_jogo": "827347",
+   "num_jogo": "87",
+   "rodada": "9",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "59879",
+    "nome": "Figueirense",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20067",
+    "nome": "Confiança",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Orlando Scarpelli - Florianopolis - SC",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 16/06/2024",
+   "hora": "16:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 9
+  },
+  {
+   "id_jogo": "827348",
+   "num_jogo": "88",
+   "rodada": "9",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20319",
+    "nome": "São José",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "62726",
+    "nome": "Londrina SAF",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Francisco Novelletto - Porto Alegre - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 16/06/2024",
+   "hora": "16:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 9
+  },
+  {
+   "id_jogo": "827344",
+   "num_jogo": "84",
+   "rodada": "9",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20022",
+    "nome": "Remo",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20379",
+    "nome": "Ypiranga",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Baenão - Belem - PA",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 16/06/2024",
+   "hora": "16:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 9
+  },
+  {
+   "id_jogo": "827345",
+   "num_jogo": "85",
+   "rodada": "9",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20062",
+    "nome": "Caxias",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20038",
+    "nome": "Ferroviária",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Centenário - Caxias do Sul - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 16/06/2024",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 9
+  },
+  {
+   "id_jogo": "827346",
+   "num_jogo": "86",
+   "rodada": "9",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20042",
+    "nome": "Abc F. C.",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20065",
+    "nome": "Voltaço",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Frasqueirão - Natal - RN",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 17/06/2024",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 9
+  },
+  {
+   "id_jogo": "827343",
+   "num_jogo": "83",
+   "rodada": "9",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20023",
+    "nome": "Náutico",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "35322",
+    "nome": "Floresta",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Aflitos - Recife - PE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 17/06/2024",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 9
+  },
+  {
+   "id_jogo": "827349",
+   "num_jogo": "89",
+   "rodada": "9",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "31790",
+    "nome": "São Bernardo SAF",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20056",
+    "nome": "Sampaio Corrêa",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "1º de Maio - Sao Bernardo do Campo - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 18/06/2024",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 9
+  },
+  {
+   "id_jogo": "827351",
+   "num_jogo": "91",
+   "rodada": "10",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "34027",
+    "nome": "Tombense",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "35322",
+    "nome": "Floresta",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Antônio Guimarães de Almeida - Tombos - MG",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 22/06/2024",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 10
+  },
+  {
+   "id_jogo": "827355",
+   "num_jogo": "95",
+   "rodada": "10",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "62726",
+    "nome": "Londrina SAF",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20063",
+    "nome": "Botafogo",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Do Café - Londrina - PR",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 22/06/2024",
+   "hora": "19:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 10
+  },
+  {
+   "id_jogo": "827358",
+   "num_jogo": "98",
+   "rodada": "10",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20319",
+    "nome": "São José",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20379",
+    "nome": "Ypiranga",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Francisco Novelletto - Porto Alegre - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 23/06/2024",
+   "hora": "16:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 10
+  },
+  {
+   "id_jogo": "827359",
+   "num_jogo": "99",
+   "rodada": "10",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "31790",
+    "nome": "São Bernardo SAF",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "59879",
+    "nome": "Figueirense",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "1º de Maio - Sao Bernardo do Campo - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 23/06/2024",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 10
+  },
+  {
+   "id_jogo": "827357",
+   "num_jogo": "97",
+   "rodada": "10",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20065",
+    "nome": "Voltaço",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20062",
+    "nome": "Caxias",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Raulino de Oliveira - Volta Redonda - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 23/06/2024",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 10
+  },
+  {
+   "id_jogo": "827360",
+   "num_jogo": "100",
+   "rodada": "10",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "21889",
+    "nome": "Aparecidense",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20023",
+    "nome": "Náutico",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Anibal Batista de Toledo - Aparecida de Goiania - GO",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 24/06/2024",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 10
+  },
+  {
+   "id_jogo": "827356",
+   "num_jogo": "96",
+   "rodada": "10",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20042",
+    "nome": "Abc F. C.",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20022",
+    "nome": "Remo",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Frasqueirão - Natal - RN",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 24/06/2024",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 10
+  },
+  {
+   "id_jogo": "827354",
+   "num_jogo": "94",
+   "rodada": "10",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20056",
+    "nome": "Sampaio Corrêa",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "59896",
+    "nome": "Athletic SAF",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Castelão - Sao Luis - MA",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 26/06/2024",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 10
+  },
+  {
+   "id_jogo": "827353",
+   "num_jogo": "93",
+   "rodada": "10",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20091",
+    "nome": "Ferroviário",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20038",
+    "nome": "Ferroviária",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Presidente Vargas - Fortaleza - CE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 26/06/2024",
+   "hora": "21:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 10
+  },
+  {
+   "id_jogo": "827352",
+   "num_jogo": "92",
+   "rodada": "10",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20067",
+    "nome": "Confiança",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20045",
+    "nome": "Csa",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Batistão - Aracaju - SE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 27/06/2024",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 10
+  },
+  {
+   "id_jogo": "827367",
+   "num_jogo": "107",
+   "rodada": "11",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20065",
+    "nome": "Voltaço",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20056",
+    "nome": "Sampaio Corrêa",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Raulino de Oliveira - Volta Redonda - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 29/06/2024",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 11
+  },
+  {
+   "id_jogo": "827368",
+   "num_jogo": "108",
+   "rodada": "11",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20379",
+    "nome": "Ypiranga",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20042",
+    "nome": "Abc F. C.",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Colosso da Lagoa - Erechim - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 29/06/2024",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 11
+  },
+  {
+   "id_jogo": "827361",
+   "num_jogo": "101",
+   "rodada": "11",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "59896",
+    "nome": "Athletic SAF",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "31790",
+    "nome": "São Bernardo SAF",
+    "gols": "4",
+    "panaltis": "0"
+   },
+   "local": "Arena Sicredi - Sao Joao del Rei - MG",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 29/06/2024",
+   "hora": "19:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 11
+  },
+  {
+   "id_jogo": "827364",
+   "num_jogo": "104",
+   "rodada": "11",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20022",
+    "nome": "Remo",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20091",
+    "nome": "Ferroviário",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Baenão - Belem - PA",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 29/06/2024",
+   "hora": "19:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 11
+  },
+  {
+   "id_jogo": "827369",
+   "num_jogo": "109",
+   "rodada": "11",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20038",
+    "nome": "Ferroviária",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20319",
+    "nome": "São José",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "José Maria de Campos Maia - Mirassol - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 30/06/2024",
+   "hora": "16:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 11
+  },
+  {
+   "id_jogo": "827366",
+   "num_jogo": "106",
+   "rodada": "11",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "35322",
+    "nome": "Floresta",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20062",
+    "nome": "Caxias",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Presidente Vargas - Fortaleza - CE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 30/06/2024",
+   "hora": "16:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 11
+  },
+  {
+   "id_jogo": "827363",
+   "num_jogo": "103",
+   "rodada": "11",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20023",
+    "nome": "Náutico",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20067",
+    "nome": "Confiança",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Aflitos - Recife - PE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 01/07/2024",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 11
+  },
+  {
+   "id_jogo": "827365",
+   "num_jogo": "105",
+   "rodada": "11",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "62726",
+    "nome": "Londrina SAF",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "34027",
+    "nome": "Tombense",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "local": "Do Café - Londrina - PR",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 01/07/2024",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 11
+  },
+  {
+   "id_jogo": "827370",
+   "num_jogo": "110",
+   "rodada": "11",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20063",
+    "nome": "Botafogo",
+    "gols": "4",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "21889",
+    "nome": "Aparecidense",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "local": "Almeidão - Joao Pessoa - PB",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 03/07/2024",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 11
+  },
+  {
+   "id_jogo": "827362",
+   "num_jogo": "102",
+   "rodada": "11",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20045",
+    "nome": "Csa",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "59879",
+    "nome": "Figueirense",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Rei Pelé - Maceio - AL",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 03/07/2024",
+   "hora": "20:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 11
+  },
+  {
+   "id_jogo": "827373",
+   "num_jogo": "113",
+   "rodada": "12",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20091",
+    "nome": "Ferroviário",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20065",
+    "nome": "Voltaço",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Presidente Vargas - Fortaleza - CE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 06/07/2024",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 12
+  },
+  {
+   "id_jogo": "827374",
+   "num_jogo": "114",
+   "rodada": "12",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20056",
+    "nome": "Sampaio Corrêa",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20038",
+    "nome": "Ferroviária",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Castelão - Sao Luis - MA",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 06/07/2024",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 2,
+   "rodada_pedida": 12
+  },
+  {
+   "id_jogo": "827376",
+   "num_jogo": "116",
+   "rodada": "12",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20042",
+    "nome": "Abc F. C.",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20045",
+    "nome": "Csa",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Frasqueirão - Natal - RN",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 06/07/2024",
+   "hora": "19:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 12
+  },
+  {
+   "id_jogo": "827380",
+   "num_jogo": "120",
+   "rodada": "12",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "21889",
+    "nome": "Aparecidense",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "62726",
+    "nome": "Londrina SAF",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Anibal Batista de Toledo - Aparecida de Goiania - GO",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 06/07/2024",
+   "hora": "19:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 12
+  },
+  {
+   "id_jogo": "827377",
+   "num_jogo": "117",
+   "rodada": "12",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "59879",
+    "nome": "Figueirense",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "59896",
+    "nome": "Athletic SAF",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Orlando Scarpelli - Florianopolis - SC",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 07/07/2024",
+   "hora": "16:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 12
+  },
+  {
+   "id_jogo": "827371",
+   "num_jogo": "111",
+   "rodada": "12",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "34027",
+    "nome": "Tombense",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20023",
+    "nome": "Náutico",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Antônio Guimarães de Almeida - Tombos - MG",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 07/07/2024",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 12
+  },
+  {
+   "id_jogo": "827372",
+   "num_jogo": "112",
+   "rodada": "12",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20067",
+    "nome": "Confiança",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20379",
+    "nome": "Ypiranga",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Batistão - Aracaju - SE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 07/07/2024",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 12
+  },
+  {
+   "id_jogo": "827375",
+   "num_jogo": "115",
+   "rodada": "12",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20062",
+    "nome": "Caxias",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20022",
+    "nome": "Remo",
+    "gols": "4",
+    "panaltis": "0"
+   },
+   "local": "Centenário - Caxias do Sul - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 08/07/2024",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 12
+  },
+  {
+   "id_jogo": "827378",
+   "num_jogo": "118",
+   "rodada": "12",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20319",
+    "nome": "São José",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "35322",
+    "nome": "Floresta",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Francisco Novelletto - Porto Alegre - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 08/07/2024",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 12
+  },
+  {
+   "id_jogo": "827379",
+   "num_jogo": "119",
+   "rodada": "12",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "31790",
+    "nome": "São Bernardo SAF",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20063",
+    "nome": "Botafogo",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "1º de Maio - Sao Bernardo do Campo - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 08/07/2024",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 12
+  },
+  {
+   "id_jogo": "827381",
+   "num_jogo": "121",
+   "rodada": "13",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "59896",
+    "nome": "Athletic SAF",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "62726",
+    "nome": "Londrina SAF",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Arena Sicredi - Sao Joao del Rei - MG",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 13/07/2024",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 13
+  },
+  {
+   "id_jogo": "827390",
+   "num_jogo": "130",
+   "rodada": "13",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20063",
+    "nome": "Botafogo",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20067",
+    "nome": "Confiança",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "local": "Almeidão - Joao Pessoa - PB",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 13/07/2024",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 13
+  },
+  {
+   "id_jogo": "827384",
+   "num_jogo": "124",
+   "rodada": "13",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20056",
+    "nome": "Sampaio Corrêa",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20319",
+    "nome": "São José",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Castelão - Sao Luis - MA",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 13/07/2024",
+   "hora": "19:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 13
+  },
+  {
+   "id_jogo": "827387",
+   "num_jogo": "127",
+   "rodada": "13",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20065",
+    "nome": "Voltaço",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "31790",
+    "nome": "São Bernardo SAF",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "local": "Raulino de Oliveira - Volta Redonda - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 14/07/2024",
+   "hora": "16:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 13
+  },
+  {
+   "id_jogo": "827382",
+   "num_jogo": "122",
+   "rodada": "13",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20045",
+    "nome": "Csa",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "35322",
+    "nome": "Floresta",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Rei Pelé - Maceio - AL",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 14/07/2024",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 13
+  },
+  {
+   "id_jogo": "827383",
+   "num_jogo": "123",
+   "rodada": "13",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20023",
+    "nome": "Náutico",
+    "gols": "4",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "59879",
+    "nome": "Figueirense",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Aflitos - Recife - PE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 14/07/2024",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 13
+  },
+  {
+   "id_jogo": "827386",
+   "num_jogo": "126",
+   "rodada": "13",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20042",
+    "nome": "Abc F. C.",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "34027",
+    "nome": "Tombense",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Frasqueirão - Natal - RN",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 15/07/2024",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 13
+  },
+  {
+   "id_jogo": "827389",
+   "num_jogo": "129",
+   "rodada": "13",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20038",
+    "nome": "Ferroviária",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20022",
+    "nome": "Remo",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "José Maria de Campos Maia - Mirassol - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 15/07/2024",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 13
+  },
+  {
+   "id_jogo": "827385",
+   "num_jogo": "125",
+   "rodada": "13",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20062",
+    "nome": "Caxias",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "21889",
+    "nome": "Aparecidense",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Centenário - Caxias do Sul - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 17/07/2024",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 13
+  },
+  {
+   "id_jogo": "827388",
+   "num_jogo": "128",
+   "rodada": "13",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20379",
+    "nome": "Ypiranga",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20091",
+    "nome": "Ferroviário",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Colosso da Lagoa - Erechim - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 17/07/2024",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 13
+  },
+  {
+   "id_jogo": "827395",
+   "num_jogo": "135",
+   "rodada": "14",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "62726",
+    "nome": "Londrina SAF",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20062",
+    "nome": "Caxias",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Do Café - Londrina - PR",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 20/07/2024",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 14
+  },
+  {
+   "id_jogo": "827399",
+   "num_jogo": "139",
+   "rodada": "14",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "31790",
+    "nome": "São Bernardo SAF",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20038",
+    "nome": "Ferroviária",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "1º de Maio - Sao Bernardo do Campo - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 20/07/2024",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 14
+  },
+  {
+   "id_jogo": "827391",
+   "num_jogo": "131",
+   "rodada": "14",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "34027",
+    "nome": "Tombense",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "59879",
+    "nome": "Figueirense",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Antônio Guimarães de Almeida - Tombos - MG",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 20/07/2024",
+   "hora": "19:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 14
+  },
+  {
+   "id_jogo": "827397",
+   "num_jogo": "137",
+   "rodada": "14",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20065",
+    "nome": "Voltaço",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20379",
+    "nome": "Ypiranga",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Raulino de Oliveira - Volta Redonda - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 21/07/2024",
+   "hora": "16:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 14
+  },
+  {
+   "id_jogo": "827393",
+   "num_jogo": "133",
+   "rodada": "14",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20023",
+    "nome": "Náutico",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "59896",
+    "nome": "Athletic SAF",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Aflitos - Recife - PE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 21/07/2024",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 14
+  },
+  {
+   "id_jogo": "827400",
+   "num_jogo": "140",
+   "rodada": "14",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20063",
+    "nome": "Botafogo",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20042",
+    "nome": "Abc F. C.",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Almeidão - Joao Pessoa - PB",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 21/07/2024",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 14
+  },
+  {
+   "id_jogo": "827398",
+   "num_jogo": "138",
+   "rodada": "14",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20319",
+    "nome": "São José",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "21889",
+    "nome": "Aparecidense",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Francisco Novelletto - Porto Alegre - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 21/07/2024",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 14
+  },
+  {
+   "id_jogo": "827396",
+   "num_jogo": "136",
+   "rodada": "14",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "35322",
+    "nome": "Floresta",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20056",
+    "nome": "Sampaio Corrêa",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Presidente Vargas - Fortaleza - CE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 22/07/2024",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 14
+  },
+  {
+   "id_jogo": "827394",
+   "num_jogo": "134",
+   "rodada": "14",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20022",
+    "nome": "Remo",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20045",
+    "nome": "Csa",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Mangueirão - Belem - PA",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 22/07/2024",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 2,
+   "rodada_pedida": 14
+  },
+  {
+   "id_jogo": "827392",
+   "num_jogo": "132",
+   "rodada": "14",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20067",
+    "nome": "Confiança",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20091",
+    "nome": "Ferroviário",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Batistão - Aracaju - SE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 22/07/2024",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 14
+  },
+  {
+   "id_jogo": "827404",
+   "num_jogo": "144",
+   "rodada": "15",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20056",
+    "nome": "Sampaio Corrêa",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20023",
+    "nome": "Náutico",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Castelão - Sao Luis - MA",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 27/07/2024",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 15
+  },
+  {
+   "id_jogo": "827407",
+   "num_jogo": "147",
+   "rodada": "15",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "59879",
+    "nome": "Figueirense",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20022",
+    "nome": "Remo",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Orlando Scarpelli - Florianopolis - SC",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 27/07/2024",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 15
+  },
+  {
+   "id_jogo": "827401",
+   "num_jogo": "141",
+   "rodada": "15",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "34027",
+    "nome": "Tombense",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "59896",
+    "nome": "Athletic SAF",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Antônio Guimarães de Almeida - Tombos - MG",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 27/07/2024",
+   "hora": "19:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 15
+  },
+  {
+   "id_jogo": "827403",
+   "num_jogo": "143",
+   "rodada": "15",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20091",
+    "nome": "Ferroviário",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20045",
+    "nome": "Csa",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Presidente Vargas - Fortaleza - CE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 27/07/2024",
+   "hora": "19:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 15
+  },
+  {
+   "id_jogo": "827405",
+   "num_jogo": "145",
+   "rodada": "15",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20062",
+    "nome": "Caxias",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20319",
+    "nome": "São José",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Centenário - Caxias do Sul - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 28/07/2024",
+   "hora": "16:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 15
+  },
+  {
+   "id_jogo": "827406",
+   "num_jogo": "146",
+   "rodada": "15",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20042",
+    "nome": "Abc F. C.",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "31790",
+    "nome": "São Bernardo SAF",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Frasqueirão - Natal - RN",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 28/07/2024",
+   "hora": "16:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 15
+  },
+  {
+   "id_jogo": "827408",
+   "num_jogo": "148",
+   "rodada": "15",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20379",
+    "nome": "Ypiranga",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20063",
+    "nome": "Botafogo",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Colosso da Lagoa - Erechim - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 28/07/2024",
+   "hora": "16:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 15
+  },
+  {
+   "id_jogo": "827402",
+   "num_jogo": "142",
+   "rodada": "15",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20067",
+    "nome": "Confiança",
+    "gols": "4",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20065",
+    "nome": "Voltaço",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Batistão - Aracaju - SE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 28/07/2024",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 15
+  },
+  {
+   "id_jogo": "827409",
+   "num_jogo": "149",
+   "rodada": "15",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20038",
+    "nome": "Ferroviária",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "62726",
+    "nome": "Londrina SAF",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Fonte Luminosa - Araraquara - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 29/07/2024",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 15
+  },
+  {
+   "id_jogo": "827410",
+   "num_jogo": "150",
+   "rodada": "15",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "21889",
+    "nome": "Aparecidense",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "35322",
+    "nome": "Floresta",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Anibal Batista de Toledo - Aparecida de Goiania - GO",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 29/07/2024",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 15
+  },
+  {
+   "id_jogo": "827417",
+   "num_jogo": "157",
+   "rodada": "16",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20065",
+    "nome": "Voltaço",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "34027",
+    "nome": "Tombense",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Raulino de Oliveira - Volta Redonda - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 03/08/2024",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 16
+  },
+  {
+   "id_jogo": "827420",
+   "num_jogo": "160",
+   "rodada": "16",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20063",
+    "nome": "Botafogo",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "59879",
+    "nome": "Figueirense",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Almeidão - Joao Pessoa - PB",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 03/08/2024",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 16
+  },
+  {
+   "id_jogo": "827416",
+   "num_jogo": "156",
+   "rodada": "16",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20042",
+    "nome": "Abc F. C.",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20319",
+    "nome": "São José",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Frasqueirão - Natal - RN",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 03/08/2024",
+   "hora": "19:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 16
+  },
+  {
+   "id_jogo": "827411",
+   "num_jogo": "151",
+   "rodada": "16",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "59896",
+    "nome": "Athletic SAF",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20067",
+    "nome": "Confiança",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Arena Sicredi - Sao Joao del Rei - MG",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 03/08/2024",
+   "hora": "19:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 16
+  },
+  {
+   "id_jogo": "827415",
+   "num_jogo": "155",
+   "rodada": "16",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "62726",
+    "nome": "Londrina SAF",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "35322",
+    "nome": "Floresta",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Do Café - Londrina - PR",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 04/08/2024",
+   "hora": "16:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 16
+  },
+  {
+   "id_jogo": "827418",
+   "num_jogo": "158",
+   "rodada": "16",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20379",
+    "nome": "Ypiranga",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20038",
+    "nome": "Ferroviária",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Colosso da Lagoa - Erechim - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 04/08/2024",
+   "hora": "16:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 16
+  },
+  {
+   "id_jogo": "827419",
+   "num_jogo": "159",
+   "rodada": "16",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "31790",
+    "nome": "São Bernardo SAF",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20062",
+    "nome": "Caxias",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "1º de Maio - Sao Bernardo do Campo - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 04/08/2024",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 16
+  },
+  {
+   "id_jogo": "827412",
+   "num_jogo": "152",
+   "rodada": "16",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20045",
+    "nome": "Csa",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20023",
+    "nome": "Náutico",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Rei Pelé - Maceio - AL",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 04/08/2024",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 16
+  },
+  {
+   "id_jogo": "827413",
+   "num_jogo": "153",
+   "rodada": "16",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20091",
+    "nome": "Ferroviário",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20056",
+    "nome": "Sampaio Corrêa",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Presidente Vargas - Fortaleza - CE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 05/08/2024",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 16
+  },
+  {
+   "id_jogo": "827414",
+   "num_jogo": "154",
+   "rodada": "16",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20022",
+    "nome": "Remo",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "21889",
+    "nome": "Aparecidense",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Mangueirão - Belem - PA",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 05/08/2024",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 2,
+   "rodada_pedida": 16
+  },
+  {
+   "id_jogo": "827422",
+   "num_jogo": "162",
+   "rodada": "17",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20067",
+    "nome": "Confiança",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20022",
+    "nome": "Remo",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Batistão - Aracaju - SE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 10/08/2024",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 17
+  },
+  {
+   "id_jogo": "827428",
+   "num_jogo": "168",
+   "rodada": "17",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20319",
+    "nome": "São José",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "31790",
+    "nome": "São Bernardo SAF",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Francisco Novelletto - Porto Alegre - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 10/08/2024",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 17
+  },
+  {
+   "id_jogo": "827429",
+   "num_jogo": "169",
+   "rodada": "17",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20038",
+    "nome": "Ferroviária",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "59896",
+    "nome": "Athletic SAF",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Fonte Luminosa - Araraquara - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 10/08/2024",
+   "hora": "19:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 17
+  },
+  {
+   "id_jogo": "827425",
+   "num_jogo": "165",
+   "rodada": "17",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20062",
+    "nome": "Caxias",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20091",
+    "nome": "Ferroviário",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Centenário - Caxias do Sul - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 10/08/2024",
+   "hora": "19:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 17
+  },
+  {
+   "id_jogo": "827430",
+   "num_jogo": "170",
+   "rodada": "17",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "21889",
+    "nome": "Aparecidense",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20065",
+    "nome": "Voltaço",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Anibal Batista de Toledo - Aparecida de Goiania - GO",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 11/08/2024",
+   "hora": "16:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 17
+  },
+  {
+   "id_jogo": "827427",
+   "num_jogo": "167",
+   "rodada": "17",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "59879",
+    "nome": "Figueirense",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "62726",
+    "nome": "Londrina SAF",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Orlando Scarpelli - Florianopolis - SC",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 11/08/2024",
+   "hora": "16:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 17
+  },
+  {
+   "id_jogo": "827421",
+   "num_jogo": "161",
+   "rodada": "17",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "34027",
+    "nome": "Tombense",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20045",
+    "nome": "Csa",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Antônio Guimarães de Almeida - Tombos - MG",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 11/08/2024",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 17
+  },
+  {
+   "id_jogo": "827423",
+   "num_jogo": "163",
+   "rodada": "17",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20023",
+    "nome": "Náutico",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20063",
+    "nome": "Botafogo",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Aflitos - Recife - PE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 11/08/2024",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 17
+  },
+  {
+   "id_jogo": "827424",
+   "num_jogo": "164",
+   "rodada": "17",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20056",
+    "nome": "Sampaio Corrêa",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20042",
+    "nome": "Abc F. C.",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Castelão - Sao Luis - MA",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 12/08/2024",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 17
+  },
+  {
+   "id_jogo": "827426",
+   "num_jogo": "166",
+   "rodada": "17",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "35322",
+    "nome": "Floresta",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20379",
+    "nome": "Ypiranga",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Presidente Vargas - Fortaleza - CE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 12/08/2024",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 17
+  },
+  {
+   "id_jogo": "827433",
+   "num_jogo": "173",
+   "rodada": "18",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20023",
+    "nome": "Náutico",
+    "gols": "4",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20091",
+    "nome": "Ferroviário",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Aflitos - Recife - PE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 17/08/2024",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 18
+  },
+  {
+   "id_jogo": "827436",
+   "num_jogo": "176",
+   "rodada": "18",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "35322",
+    "nome": "Floresta",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "59896",
+    "nome": "Athletic SAF",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "local": "Presidente Vargas - Fortaleza - CE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 17/08/2024",
+   "hora": "19:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 18
+  },
+  {
+   "id_jogo": "827438",
+   "num_jogo": "178",
+   "rodada": "18",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20379",
+    "nome": "Ypiranga",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20056",
+    "nome": "Sampaio Corrêa",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Colosso da Lagoa - Erechim - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 17/08/2024",
+   "hora": "19:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 18
+  },
+  {
+   "id_jogo": "827434",
+   "num_jogo": "174",
+   "rodada": "18",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20022",
+    "nome": "Remo",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "62726",
+    "nome": "Londrina SAF",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Mangueirão - Belem - PA",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 17/08/2024",
+   "hora": "21:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 18
+  },
+  {
+   "id_jogo": "827435",
+   "num_jogo": "175",
+   "rodada": "18",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20062",
+    "nome": "Caxias",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20042",
+    "nome": "Abc F. C.",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Centenário - Caxias do Sul - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 18/08/2024",
+   "hora": "16:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 18
+  },
+  {
+   "id_jogo": "827437",
+   "num_jogo": "177",
+   "rodada": "18",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "59879",
+    "nome": "Figueirense",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20319",
+    "nome": "São José",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Orlando Scarpelli - Florianopolis - SC",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 18/08/2024",
+   "hora": "16:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 18
+  },
+  {
+   "id_jogo": "827432",
+   "num_jogo": "172",
+   "rodada": "18",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20067",
+    "nome": "Confiança",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "31790",
+    "nome": "São Bernardo SAF",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Batistão - Aracaju - SE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 18/08/2024",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 18
+  },
+  {
+   "id_jogo": "827440",
+   "num_jogo": "180",
+   "rodada": "18",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "21889",
+    "nome": "Aparecidense",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20045",
+    "nome": "Csa",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Anibal Batista de Toledo - Aparecida de Goiania - GO",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 18/08/2024",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 18
+  },
+  {
+   "id_jogo": "827431",
+   "num_jogo": "171",
+   "rodada": "18",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "34027",
+    "nome": "Tombense",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20063",
+    "nome": "Botafogo",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Antônio Guimarães de Almeida - Tombos - MG",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 19/08/2024",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 18
+  },
+  {
+   "id_jogo": "827439",
+   "num_jogo": "179",
+   "rodada": "18",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20038",
+    "nome": "Ferroviária",
+    "gols": "5",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20065",
+    "nome": "Voltaço",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Fonte Luminosa - Araraquara - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 19/08/2024",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 18
+  },
+  {
+   "id_jogo": "827441",
+   "num_jogo": "181",
+   "rodada": "19",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "59896",
+    "nome": "Athletic SAF",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20379",
+    "nome": "Ypiranga",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Arena Sicredi - Sao Joao del Rei - MG",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 24/08/2024",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 19
+  },
+  {
+   "id_jogo": "827442",
+   "num_jogo": "182",
+   "rodada": "19",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20045",
+    "nome": "Csa",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20062",
+    "nome": "Caxias",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Rei Pelé - Maceio - AL",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 24/08/2024",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 19
+  },
+  {
+   "id_jogo": "827443",
+   "num_jogo": "183",
+   "rodada": "19",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20091",
+    "nome": "Ferroviário",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "34027",
+    "nome": "Tombense",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "local": "Presidente Vargas - Fortaleza - CE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 24/08/2024",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 19
+  },
+  {
+   "id_jogo": "827444",
+   "num_jogo": "184",
+   "rodada": "19",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20056",
+    "nome": "Sampaio Corrêa",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20067",
+    "nome": "Confiança",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Castelão - Sao Luis - MA",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 24/08/2024",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 19
+  },
+  {
+   "id_jogo": "827445",
+   "num_jogo": "185",
+   "rodada": "19",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "62726",
+    "nome": "Londrina SAF",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20023",
+    "nome": "Náutico",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Do Café - Londrina - PR",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 24/08/2024",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 19
+  },
+  {
+   "id_jogo": "827446",
+   "num_jogo": "186",
+   "rodada": "19",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20042",
+    "nome": "Abc F. C.",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "21889",
+    "nome": "Aparecidense",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Frasqueirão - Natal - RN",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 24/08/2024",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 19
+  },
+  {
+   "id_jogo": "827447",
+   "num_jogo": "187",
+   "rodada": "19",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20065",
+    "nome": "Voltaço",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "59879",
+    "nome": "Figueirense",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Raulino de Oliveira - Volta Redonda - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 24/08/2024",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 19
+  },
+  {
+   "id_jogo": "827448",
+   "num_jogo": "188",
+   "rodada": "19",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20319",
+    "nome": "São José",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20022",
+    "nome": "Remo",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Francisco Novelletto - Porto Alegre - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 24/08/2024",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 19
+  },
+  {
+   "id_jogo": "827449",
+   "num_jogo": "189",
+   "rodada": "19",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "31790",
+    "nome": "São Bernardo SAF",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "35322",
+    "nome": "Floresta",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "1º de Maio - Sao Bernardo do Campo - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 24/08/2024",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 19
+  },
+  {
+   "id_jogo": "827450",
+   "num_jogo": "190",
+   "rodada": "19",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20063",
+    "nome": "Botafogo",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20038",
+    "nome": "Ferroviária",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Almeidão - Joao Pessoa - PB",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 24/08/2024",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 19
+  }
+ ]
+}

@@ -1,0 +1,4973 @@
+{
+ "fonte": "https://www.cbf.com.br/api/cbf/jogos/campeonato/12490/rodada/<n>/fase",
+ "comp": "C",
+ "ano": 2021,
+ "id_campeonato": "12490",
+ "lidoEm": "2026-12-03T15:32:42.407Z",
+ "rodadas": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18
+ ],
+ "jogos": [
+  {
+   "id_jogo": "819183",
+   "num_jogo": "2",
+   "rodada": "1",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "35322",
+    "nome": "Floresta",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "35152",
+    "nome": "Jacuipense",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Domingão - Horizonte - CE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 29/05/2021",
+   "hora": "15:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "819185",
+   "num_jogo": "4",
+   "rodada": "1",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20063",
+    "nome": "Botafogo",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20091",
+    "nome": "Ferroviário",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Almeidão - Joao Pessoa - PB",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 29/05/2021",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "819186",
+   "num_jogo": "5",
+   "rodada": "1",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "34027",
+    "nome": "Tombense",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20017",
+    "nome": "Paysandu",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Antônio Guimarães de Almeida - Tombos - MG",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 29/05/2021",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "819184",
+   "num_jogo": "3",
+   "rodada": "1",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "53914",
+    "nome": "Altos",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20065",
+    "nome": "Voltaço",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Lindolfo Monteiro - Teresina - PI",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 30/05/2021",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 2,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "819182",
+   "num_jogo": "1",
+   "rodada": "1",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "52844",
+    "nome": "Manaus",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20039",
+    "nome": "Santa Cruz",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Arena da Amazônia - Manaus - AM",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 30/05/2021",
+   "hora": "18:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "819187",
+   "num_jogo": "6",
+   "rodada": "1",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "31514",
+    "nome": "Gremio Novorizontino - Saf",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20040",
+    "nome": "Figueirense",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Jorge de Biasi - Novo Horizonte - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 29/05/2021",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "819189",
+   "num_jogo": "8",
+   "rodada": "1",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "20019",
+    "nome": "Criciúma",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20281",
+    "nome": "Ituano",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Heriberto Hulse - Criciuma - SC",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 29/05/2021",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 2,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "819190",
+   "num_jogo": "9",
+   "rodada": "1",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "56654",
+    "nome": "Botafogo",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20319",
+    "nome": "São José",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Santa Cruz - Ribeirao Preto - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 30/05/2021",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "819191",
+   "num_jogo": "10",
+   "rodada": "1",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "20379",
+    "nome": "Ypiranga",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20015",
+    "nome": "Parana",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Colosso da Lagoa - Erechim - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 31/05/2021",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "819188",
+   "num_jogo": "7",
+   "rodada": "1",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "21853",
+    "nome": "Osasco Sporting",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20385",
+    "nome": "Mirassol",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Arena Barueri - Barueri - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 16/06/2021",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "820333",
+   "num_jogo": "181",
+   "rodada": "1",
+   "grupo": "GRUPO C",
+   "mandante": {
+    "id": "20063",
+    "nome": "Botafogo",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20281",
+    "nome": "Ituano",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Almeidão - Joao Pessoa - PB",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 02/10/2021",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "820336",
+   "num_jogo": "184",
+   "rodada": "1",
+   "grupo": "GRUPO C",
+   "mandante": {
+    "id": "20019",
+    "nome": "Criciúma",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20017",
+    "nome": "Paysandu",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Heriberto Hulse - Criciuma - SC",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 03/10/2021",
+   "hora": "18:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "820334",
+   "num_jogo": "182",
+   "rodada": "1",
+   "grupo": "GRUPO D",
+   "mandante": {
+    "id": "20379",
+    "nome": "Ypiranga",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "34027",
+    "nome": "Tombense",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Colosso da Lagoa - Erechim - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 02/10/2021",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "820335",
+   "num_jogo": "183",
+   "rodada": "1",
+   "grupo": "GRUPO D",
+   "mandante": {
+    "id": "52844",
+    "nome": "Manaus",
+    "gols": "5",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "31514",
+    "nome": "Gremio Novorizontino - Saf",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Ismael Benigno - Manaus - AM",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 03/10/2021",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "820518",
+   "num_jogo": "205",
+   "rodada": "1",
+   "grupo": "GRUPO E",
+   "mandante": {
+    "id": "34027",
+    "nome": "Tombense",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20281",
+    "nome": "Ituano",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Antônio Guimarães de Almeida - Tombos - MG",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 13/11/2021",
+   "hora": "17:15",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "819193",
+   "num_jogo": "12",
+   "rodada": "2",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20091",
+    "nome": "Ferroviário",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "53914",
+    "nome": "Altos",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Elzir Cabral - Fortaleza - CE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 05/06/2021",
+   "hora": "15:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "819195",
+   "num_jogo": "14",
+   "rodada": "2",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20039",
+    "nome": "Santa Cruz",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "35322",
+    "nome": "Floresta",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Arruda - Recife - PE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 05/06/2021",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "819196",
+   "num_jogo": "15",
+   "rodada": "2",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20065",
+    "nome": "Voltaço",
+    "gols": "5",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "52844",
+    "nome": "Manaus",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Raulino de Oliveira - Volta Redonda - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 06/06/2021",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "819194",
+   "num_jogo": "13",
+   "rodada": "2",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "35152",
+    "nome": "Jacuipense",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "34027",
+    "nome": "Tombense",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Pituaçu - Salvador - BA",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 06/06/2021",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "819192",
+   "num_jogo": "11",
+   "rodada": "2",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20017",
+    "nome": "Paysandu",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20063",
+    "nome": "Botafogo",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Curuzu - Belem - PA",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 07/06/2021",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "819200",
+   "num_jogo": "19",
+   "rodada": "2",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "20281",
+    "nome": "Ituano",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "31514",
+    "nome": "Gremio Novorizontino - Saf",
+    "gols": "4",
+    "panaltis": "0"
+   },
+   "local": "Novelli Junior - Itu - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 05/06/2021",
+   "hora": "11:00",
+   "qtd_alteracoes_jogo": 2,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "819199",
+   "num_jogo": "18",
+   "rodada": "2",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "20040",
+    "nome": "Figueirense",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "21853",
+    "nome": "Osasco Sporting",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Orlando Scarpelli - Florianopolis - SC",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 05/06/2021",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "819197",
+   "num_jogo": "16",
+   "rodada": "2",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "20385",
+    "nome": "Mirassol",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20379",
+    "nome": "Ypiranga",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "José Maria de Campos Maia - Mirassol - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 05/06/2021",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "819198",
+   "num_jogo": "17",
+   "rodada": "2",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "20015",
+    "nome": "Parana",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "56654",
+    "nome": "Botafogo",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Vila Capanema  - Curitiba - PR",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 05/06/2021",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "819201",
+   "num_jogo": "20",
+   "rodada": "2",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "20319",
+    "nome": "São José",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20019",
+    "nome": "Criciúma",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Francisco Novelletto - Porto Alegre - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 06/06/2021",
+   "hora": "18:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "820340",
+   "num_jogo": "188",
+   "rodada": "2",
+   "grupo": "GRUPO C",
+   "mandante": {
+    "id": "20281",
+    "nome": "Ituano",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20019",
+    "nome": "Criciúma",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Novelli Junior - Itu - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 10/10/2021",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "820339",
+   "num_jogo": "187",
+   "rodada": "2",
+   "grupo": "GRUPO C",
+   "mandante": {
+    "id": "20017",
+    "nome": "Paysandu",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20063",
+    "nome": "Botafogo",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Curuzu - Belem - PA",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 11/10/2021",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "820337",
+   "num_jogo": "185",
+   "rodada": "2",
+   "grupo": "GRUPO D",
+   "mandante": {
+    "id": "34027",
+    "nome": "Tombense",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "52844",
+    "nome": "Manaus",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Antônio Guimarães de Almeida - Tombos - MG",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 09/10/2021",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "820338",
+   "num_jogo": "186",
+   "rodada": "2",
+   "grupo": "GRUPO D",
+   "mandante": {
+    "id": "31514",
+    "nome": "Gremio Novorizontino - Saf",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20379",
+    "nome": "Ypiranga",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Jorge de Biasi - Novo Horizonte - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 09/10/2021",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "820519",
+   "num_jogo": "206",
+   "rodada": "2",
+   "grupo": "GRUPO E",
+   "mandante": {
+    "id": "20281",
+    "nome": "Ituano",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "34027",
+    "nome": "Tombense",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Novelli Junior - Itu - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 20/11/2021",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "819202",
+   "num_jogo": "21",
+   "rodada": "3",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "52844",
+    "nome": "Manaus",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "35322",
+    "nome": "Floresta",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Arena da Amazônia - Manaus - AM",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 12/06/2021",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 3
+  },
+  {
+   "id_jogo": "819204",
+   "num_jogo": "23",
+   "rodada": "3",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "35152",
+    "nome": "Jacuipense",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20017",
+    "nome": "Paysandu",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Pituaçu - Salvador - BA",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 12/06/2021",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 3
+  },
+  {
+   "id_jogo": "819206",
+   "num_jogo": "25",
+   "rodada": "3",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "34027",
+    "nome": "Tombense",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "53914",
+    "nome": "Altos",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Antônio Guimarães de Almeida - Tombos - MG",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 13/06/2021",
+   "hora": "11:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 3
+  },
+  {
+   "id_jogo": "819205",
+   "num_jogo": "24",
+   "rodada": "3",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20063",
+    "nome": "Botafogo",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20065",
+    "nome": "Voltaço",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Almeidão - Joao Pessoa - PB",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 13/06/2021",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 3
+  },
+  {
+   "id_jogo": "819203",
+   "num_jogo": "22",
+   "rodada": "3",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20091",
+    "nome": "Ferroviário",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20039",
+    "nome": "Santa Cruz",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Arena Castelão - Fortaleza - CE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 14/06/2021",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 3
+  },
+  {
+   "id_jogo": "819207",
+   "num_jogo": "26",
+   "rodada": "3",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "31514",
+    "nome": "Gremio Novorizontino - Saf",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "21853",
+    "nome": "Osasco Sporting",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Jorge de Biasi - Novo Horizonte - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 12/06/2021",
+   "hora": "15:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 3
+  },
+  {
+   "id_jogo": "819211",
+   "num_jogo": "30",
+   "rodada": "3",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "20319",
+    "nome": "São José",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20281",
+    "nome": "Ituano",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Francisco Novelletto - Porto Alegre - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 12/06/2021",
+   "hora": "15:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 3
+  },
+  {
+   "id_jogo": "819210",
+   "num_jogo": "29",
+   "rodada": "3",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "56654",
+    "nome": "Botafogo",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20385",
+    "nome": "Mirassol",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "local": "Santa Cruz - Ribeirao Preto - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 12/06/2021",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 3
+  },
+  {
+   "id_jogo": "819209",
+   "num_jogo": "28",
+   "rodada": "3",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "20019",
+    "nome": "Criciúma",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20379",
+    "nome": "Ypiranga",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Heriberto Hulse - Criciuma - SC",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 13/06/2021",
+   "hora": "11:00",
+   "qtd_alteracoes_jogo": 2,
+   "rodada_pedida": 3
+  },
+  {
+   "id_jogo": "819208",
+   "num_jogo": "27",
+   "rodada": "3",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "20015",
+    "nome": "Parana",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20040",
+    "nome": "Figueirense",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Vila Capanema  - Curitiba - PR",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 13/06/2021",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 3
+  },
+  {
+   "id_jogo": "820341",
+   "num_jogo": "189",
+   "rodada": "3",
+   "grupo": "GRUPO C",
+   "mandante": {
+    "id": "20281",
+    "nome": "Ituano",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20017",
+    "nome": "Paysandu",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Novelli Junior - Itu - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 16/10/2021",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 3
+  },
+  {
+   "id_jogo": "820342",
+   "num_jogo": "190",
+   "rodada": "3",
+   "grupo": "GRUPO C",
+   "mandante": {
+    "id": "20019",
+    "nome": "Criciúma",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20063",
+    "nome": "Botafogo",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Heriberto Hulse - Criciuma - SC",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 16/10/2021",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 3
+  },
+  {
+   "id_jogo": "820343",
+   "num_jogo": "191",
+   "rodada": "3",
+   "grupo": "GRUPO D",
+   "mandante": {
+    "id": "52844",
+    "nome": "Manaus",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20379",
+    "nome": "Ypiranga",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Arena da Amazônia - Manaus - AM",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 17/10/2021",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 3
+  },
+  {
+   "id_jogo": "820344",
+   "num_jogo": "192",
+   "rodada": "3",
+   "grupo": "GRUPO D",
+   "mandante": {
+    "id": "34027",
+    "nome": "Tombense",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "31514",
+    "nome": "Gremio Novorizontino - Saf",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Antônio Guimarães de Almeida - Tombos - MG",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 18/10/2021",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 3
+  },
+  {
+   "id_jogo": "819216",
+   "num_jogo": "35",
+   "rodada": "4",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "34027",
+    "nome": "Tombense",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20091",
+    "nome": "Ferroviário",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Antônio Guimarães de Almeida - Tombos - MG",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 18/06/2021",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 4
+  },
+  {
+   "id_jogo": "819213",
+   "num_jogo": "32",
+   "rodada": "4",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "35322",
+    "nome": "Floresta",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20063",
+    "nome": "Botafogo",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Domingão - Horizonte - CE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 19/06/2021",
+   "hora": "15:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 4
+  },
+  {
+   "id_jogo": "819212",
+   "num_jogo": "31",
+   "rodada": "4",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20017",
+    "nome": "Paysandu",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20065",
+    "nome": "Voltaço",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Curuzu - Belem - PA",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 19/06/2021",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 4
+  },
+  {
+   "id_jogo": "819214",
+   "num_jogo": "33",
+   "rodada": "4",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "53914",
+    "nome": "Altos",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "52844",
+    "nome": "Manaus",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Lindolfo Monteiro - Teresina - PI",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 20/06/2021",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 2,
+   "rodada_pedida": 4
+  },
+  {
+   "id_jogo": "819215",
+   "num_jogo": "34",
+   "rodada": "4",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20039",
+    "nome": "Santa Cruz",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "35152",
+    "nome": "Jacuipense",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Arruda - Recife - PE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 21/06/2021",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 4
+  },
+  {
+   "id_jogo": "819217",
+   "num_jogo": "36",
+   "rodada": "4",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "31514",
+    "nome": "Gremio Novorizontino - Saf",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20319",
+    "nome": "São José",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Jorge de Biasi - Novo Horizonte - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 19/06/2021",
+   "hora": "11:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 4
+  },
+  {
+   "id_jogo": "819220",
+   "num_jogo": "39",
+   "rodada": "4",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "20281",
+    "nome": "Ituano",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20015",
+    "nome": "Parana",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Novelli Junior - Itu - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 19/06/2021",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 4
+  },
+  {
+   "id_jogo": "819218",
+   "num_jogo": "37",
+   "rodada": "4",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "21853",
+    "nome": "Osasco Sporting",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20019",
+    "nome": "Criciúma",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Arena Barueri - Barueri - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 19/06/2021",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 4
+  },
+  {
+   "id_jogo": "819221",
+   "num_jogo": "40",
+   "rodada": "4",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "20379",
+    "nome": "Ypiranga",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "56654",
+    "nome": "Botafogo",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Colosso da Lagoa - Erechim - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 20/06/2021",
+   "hora": "11:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 4
+  },
+  {
+   "id_jogo": "819219",
+   "num_jogo": "38",
+   "rodada": "4",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "20040",
+    "nome": "Figueirense",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20385",
+    "nome": "Mirassol",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Orlando Scarpelli - Florianopolis - SC",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 20/06/2021",
+   "hora": "18:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 4
+  },
+  {
+   "id_jogo": "820345",
+   "num_jogo": "193",
+   "rodada": "4",
+   "grupo": "GRUPO C",
+   "mandante": {
+    "id": "20017",
+    "nome": "Paysandu",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20281",
+    "nome": "Ituano",
+    "gols": "4",
+    "panaltis": "0"
+   },
+   "local": "Curuzu - Belem - PA",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 23/10/2021",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 4
+  },
+  {
+   "id_jogo": "820346",
+   "num_jogo": "194",
+   "rodada": "4",
+   "grupo": "GRUPO C",
+   "mandante": {
+    "id": "20063",
+    "nome": "Botafogo",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20019",
+    "nome": "Criciúma",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Almeidão - Joao Pessoa - PB",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 23/10/2021",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 4
+  },
+  {
+   "id_jogo": "820347",
+   "num_jogo": "195",
+   "rodada": "4",
+   "grupo": "GRUPO D",
+   "mandante": {
+    "id": "31514",
+    "nome": "Gremio Novorizontino - Saf",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "34027",
+    "nome": "Tombense",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Jorge de Biasi - Novo Horizonte - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 24/10/2021",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 4
+  },
+  {
+   "id_jogo": "820348",
+   "num_jogo": "196",
+   "rodada": "4",
+   "grupo": "GRUPO D",
+   "mandante": {
+    "id": "20379",
+    "nome": "Ypiranga",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "52844",
+    "nome": "Manaus",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Colosso da Lagoa - Erechim - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 24/10/2021",
+   "hora": "18:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 4
+  },
+  {
+   "id_jogo": "819225",
+   "num_jogo": "44",
+   "rodada": "5",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20063",
+    "nome": "Botafogo",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "53914",
+    "nome": "Altos",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Almeidão - Joao Pessoa - PB",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 25/06/2021",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 5
+  },
+  {
+   "id_jogo": "819224",
+   "num_jogo": "43",
+   "rodada": "5",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "35152",
+    "nome": "Jacuipense",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20091",
+    "nome": "Ferroviário",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Pituaçu - Salvador - BA",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 26/06/2021",
+   "hora": "15:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 5
+  },
+  {
+   "id_jogo": "819222",
+   "num_jogo": "41",
+   "rodada": "5",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "52844",
+    "nome": "Manaus",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "34027",
+    "nome": "Tombense",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Arena da Amazônia - Manaus - AM",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 26/06/2021",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 5
+  },
+  {
+   "id_jogo": "819226",
+   "num_jogo": "45",
+   "rodada": "5",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20065",
+    "nome": "Voltaço",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20039",
+    "nome": "Santa Cruz",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Raulino de Oliveira - Volta Redonda - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 26/06/2021",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 5
+  },
+  {
+   "id_jogo": "819223",
+   "num_jogo": "42",
+   "rodada": "5",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "35322",
+    "nome": "Floresta",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20017",
+    "nome": "Paysandu",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Domingão - Horizonte - CE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 27/06/2021",
+   "hora": "15:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 5
+  },
+  {
+   "id_jogo": "819228",
+   "num_jogo": "47",
+   "rodada": "5",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "20015",
+    "nome": "Parana",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20319",
+    "nome": "São José",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Vila Capanema  - Curitiba - PR",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 26/06/2021",
+   "hora": "11:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 5
+  },
+  {
+   "id_jogo": "819227",
+   "num_jogo": "46",
+   "rodada": "5",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "20385",
+    "nome": "Mirassol",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20281",
+    "nome": "Ituano",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "José Maria de Campos Maia - Mirassol - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 26/06/2021",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 5
+  },
+  {
+   "id_jogo": "819230",
+   "num_jogo": "49",
+   "rodada": "5",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "56654",
+    "nome": "Botafogo",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "21853",
+    "nome": "Osasco Sporting",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Santa Cruz - Ribeirao Preto - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 27/06/2021",
+   "hora": "11:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 5
+  },
+  {
+   "id_jogo": "819229",
+   "num_jogo": "48",
+   "rodada": "5",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "20019",
+    "nome": "Criciúma",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "31514",
+    "nome": "Gremio Novorizontino - Saf",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Heriberto Hulse - Criciuma - SC",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 27/06/2021",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 5
+  },
+  {
+   "id_jogo": "819231",
+   "num_jogo": "50",
+   "rodada": "5",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "20379",
+    "nome": "Ypiranga",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20040",
+    "nome": "Figueirense",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Colosso da Lagoa - Erechim - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 28/06/2021",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 5
+  },
+  {
+   "id_jogo": "820350",
+   "num_jogo": "198",
+   "rodada": "5",
+   "grupo": "GRUPO C",
+   "mandante": {
+    "id": "20019",
+    "nome": "Criciúma",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20281",
+    "nome": "Ituano",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Heriberto Hulse - Criciuma - SC",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 31/10/2021",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 5
+  },
+  {
+   "id_jogo": "820349",
+   "num_jogo": "197",
+   "rodada": "5",
+   "grupo": "GRUPO C",
+   "mandante": {
+    "id": "20063",
+    "nome": "Botafogo",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20017",
+    "nome": "Paysandu",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Almeidão - Joao Pessoa - PB",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 31/10/2021",
+   "hora": "18:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 5
+  },
+  {
+   "id_jogo": "820352",
+   "num_jogo": "200",
+   "rodada": "5",
+   "grupo": "GRUPO D",
+   "mandante": {
+    "id": "52844",
+    "nome": "Manaus",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "34027",
+    "nome": "Tombense",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Arena da Amazônia - Manaus - AM",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 30/10/2021",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 5
+  },
+  {
+   "id_jogo": "820351",
+   "num_jogo": "199",
+   "rodada": "5",
+   "grupo": "GRUPO D",
+   "mandante": {
+    "id": "20379",
+    "nome": "Ypiranga",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "31514",
+    "nome": "Gremio Novorizontino - Saf",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Colosso da Lagoa - Erechim - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 30/10/2021",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 5
+  },
+  {
+   "id_jogo": "819233",
+   "num_jogo": "52",
+   "rodada": "6",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20091",
+    "nome": "Ferroviário",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20065",
+    "nome": "Voltaço",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Elzir Cabral - Fortaleza - CE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 03/07/2021",
+   "hora": "15:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 6
+  },
+  {
+   "id_jogo": "819232",
+   "num_jogo": "51",
+   "rodada": "6",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "52844",
+    "nome": "Manaus",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "35152",
+    "nome": "Jacuipense",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Arena da Amazônia - Manaus - AM",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 03/07/2021",
+   "hora": "16:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 6
+  },
+  {
+   "id_jogo": "819236",
+   "num_jogo": "55",
+   "rodada": "6",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "34027",
+    "nome": "Tombense",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20063",
+    "nome": "Botafogo",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Antônio Guimarães de Almeida - Tombos - MG",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 03/07/2021",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 6
+  },
+  {
+   "id_jogo": "819235",
+   "num_jogo": "54",
+   "rodada": "6",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20039",
+    "nome": "Santa Cruz",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20017",
+    "nome": "Paysandu",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Arruda - Recife - PE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 03/07/2021",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 6
+  },
+  {
+   "id_jogo": "819234",
+   "num_jogo": "53",
+   "rodada": "6",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "53914",
+    "nome": "Altos",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "35322",
+    "nome": "Floresta",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Lindolfo Monteiro - Teresina - PI",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 04/07/2021",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 6
+  },
+  {
+   "id_jogo": "819238",
+   "num_jogo": "57",
+   "rodada": "6",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "21853",
+    "nome": "Osasco Sporting",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20379",
+    "nome": "Ypiranga",
+    "gols": "4",
+    "panaltis": "0"
+   },
+   "local": "Arena Barueri - Barueri - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 03/07/2021",
+   "hora": "11:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 6
+  },
+  {
+   "id_jogo": "819237",
+   "num_jogo": "56",
+   "rodada": "6",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "31514",
+    "nome": "Gremio Novorizontino - Saf",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "56654",
+    "nome": "Botafogo",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Jorge de Biasi - Novo Horizonte - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 03/07/2021",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 6
+  },
+  {
+   "id_jogo": "819241",
+   "num_jogo": "60",
+   "rodada": "6",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "20319",
+    "nome": "São José",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20385",
+    "nome": "Mirassol",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Francisco Novelletto - Porto Alegre - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 04/07/2021",
+   "hora": "11:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 6
+  },
+  {
+   "id_jogo": "819239",
+   "num_jogo": "58",
+   "rodada": "6",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "20019",
+    "nome": "Criciúma",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20015",
+    "nome": "Parana",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Heriberto Hulse - Criciuma - SC",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 04/07/2021",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 6
+  },
+  {
+   "id_jogo": "819240",
+   "num_jogo": "59",
+   "rodada": "6",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "20281",
+    "nome": "Ituano",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20040",
+    "nome": "Figueirense",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Novelli Junior - Itu - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 05/07/2021",
+   "hora": "18:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 6
+  },
+  {
+   "id_jogo": "820353",
+   "num_jogo": "201",
+   "rodada": "6",
+   "grupo": "GRUPO C",
+   "mandante": {
+    "id": "20017",
+    "nome": "Paysandu",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20019",
+    "nome": "Criciúma",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Curuzu - Belem - PA",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 06/11/2021",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 6
+  },
+  {
+   "id_jogo": "820354",
+   "num_jogo": "202",
+   "rodada": "6",
+   "grupo": "GRUPO C",
+   "mandante": {
+    "id": "20281",
+    "nome": "Ituano",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20063",
+    "nome": "Botafogo",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Novelli Junior - Itu - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 06/11/2021",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 6
+  },
+  {
+   "id_jogo": "820355",
+   "num_jogo": "203",
+   "rodada": "6",
+   "grupo": "GRUPO D",
+   "mandante": {
+    "id": "31514",
+    "nome": "Gremio Novorizontino - Saf",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "52844",
+    "nome": "Manaus",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Jorge de Biasi - Novo Horizonte - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 07/11/2021",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 6
+  },
+  {
+   "id_jogo": "820356",
+   "num_jogo": "204",
+   "rodada": "6",
+   "grupo": "GRUPO D",
+   "mandante": {
+    "id": "34027",
+    "nome": "Tombense",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20379",
+    "nome": "Ypiranga",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Antônio Guimarães de Almeida - Tombos - MG",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 07/11/2021",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 6
+  },
+  {
+   "id_jogo": "819246",
+   "num_jogo": "65",
+   "rodada": "7",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20065",
+    "nome": "Voltaço",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "35152",
+    "nome": "Jacuipense",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Raulino de Oliveira - Volta Redonda - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 10/07/2021",
+   "hora": "11:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 7
+  },
+  {
+   "id_jogo": "819244",
+   "num_jogo": "63",
+   "rodada": "7",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "53914",
+    "nome": "Altos",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20039",
+    "nome": "Santa Cruz",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Albertão - Teresina - PI",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 10/07/2021",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 7
+  },
+  {
+   "id_jogo": "819245",
+   "num_jogo": "64",
+   "rodada": "7",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20063",
+    "nome": "Botafogo",
+    "gols": "4",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "52844",
+    "nome": "Manaus",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Almeidão - Joao Pessoa - PB",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 10/07/2021",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 7
+  },
+  {
+   "id_jogo": "819243",
+   "num_jogo": "62",
+   "rodada": "7",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "35322",
+    "nome": "Floresta",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "34027",
+    "nome": "Tombense",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Domingão - Horizonte - CE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 11/07/2021",
+   "hora": "15:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 7
+  },
+  {
+   "id_jogo": "819242",
+   "num_jogo": "61",
+   "rodada": "7",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20017",
+    "nome": "Paysandu",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20091",
+    "nome": "Ferroviário",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Curuzu - Belem - PA",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 11/07/2021",
+   "hora": "18:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 7
+  },
+  {
+   "id_jogo": "819251",
+   "num_jogo": "70",
+   "rodada": "7",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "20379",
+    "nome": "Ypiranga",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "31514",
+    "nome": "Gremio Novorizontino - Saf",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Colosso da Lagoa - Erechim - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 09/07/2021",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 7
+  },
+  {
+   "id_jogo": "819247",
+   "num_jogo": "66",
+   "rodada": "7",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "20385",
+    "nome": "Mirassol",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20015",
+    "nome": "Parana",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "local": "José Maria de Campos Maia - Mirassol - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 10/07/2021",
+   "hora": "15:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 7
+  },
+  {
+   "id_jogo": "819248",
+   "num_jogo": "67",
+   "rodada": "7",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "21853",
+    "nome": "Osasco Sporting",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20281",
+    "nome": "Ituano",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Arena Barueri - Barueri - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 10/07/2021",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 7
+  },
+  {
+   "id_jogo": "819249",
+   "num_jogo": "68",
+   "rodada": "7",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "20040",
+    "nome": "Figueirense",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20319",
+    "nome": "São José",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Orlando Scarpelli - Florianopolis - SC",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 11/07/2021",
+   "hora": "11:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 7
+  },
+  {
+   "id_jogo": "819250",
+   "num_jogo": "69",
+   "rodada": "7",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "56654",
+    "nome": "Botafogo",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20019",
+    "nome": "Criciúma",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Santa Cruz - Ribeirao Preto - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 12/07/2021",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 7
+  },
+  {
+   "id_jogo": "819254",
+   "num_jogo": "73",
+   "rodada": "8",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "35152",
+    "nome": "Jacuipense",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20063",
+    "nome": "Botafogo",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Pituaçu - Salvador - BA",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 17/07/2021",
+   "hora": "15:00",
+   "qtd_alteracoes_jogo": 2,
+   "rodada_pedida": 8
+  },
+  {
+   "id_jogo": "819255",
+   "num_jogo": "74",
+   "rodada": "8",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20039",
+    "nome": "Santa Cruz",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "34027",
+    "nome": "Tombense",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Arruda - Recife - PE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 17/07/2021",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 8
+  },
+  {
+   "id_jogo": "819252",
+   "num_jogo": "71",
+   "rodada": "8",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20017",
+    "nome": "Paysandu",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "53914",
+    "nome": "Altos",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Curuzu - Belem - PA",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 17/07/2021",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 8
+  },
+  {
+   "id_jogo": "819256",
+   "num_jogo": "75",
+   "rodada": "8",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20065",
+    "nome": "Voltaço",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "35322",
+    "nome": "Floresta",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Raulino de Oliveira - Volta Redonda - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 18/07/2021",
+   "hora": "11:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 8
+  },
+  {
+   "id_jogo": "819253",
+   "num_jogo": "72",
+   "rodada": "8",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20091",
+    "nome": "Ferroviário",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "52844",
+    "nome": "Manaus",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Vovozão - Fortaleza - CE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 18/07/2021",
+   "hora": "18:00",
+   "qtd_alteracoes_jogo": 2,
+   "rodada_pedida": 8
+  },
+  {
+   "id_jogo": "819261",
+   "num_jogo": "80",
+   "rodada": "8",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "20319",
+    "nome": "São José",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "21853",
+    "nome": "Osasco Sporting",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Francisco Novelletto - Porto Alegre - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 16/07/2021",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 8
+  },
+  {
+   "id_jogo": "819257",
+   "num_jogo": "76",
+   "rodada": "8",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "20385",
+    "nome": "Mirassol",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20019",
+    "nome": "Criciúma",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "José Maria de Campos Maia - Mirassol - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 17/07/2021",
+   "hora": "11:00",
+   "qtd_alteracoes_jogo": 2,
+   "rodada_pedida": 8
+  },
+  {
+   "id_jogo": "819259",
+   "num_jogo": "78",
+   "rodada": "8",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "20040",
+    "nome": "Figueirense",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "56654",
+    "nome": "Botafogo",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Orlando Scarpelli - Florianopolis - SC",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 17/07/2021",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 8
+  },
+  {
+   "id_jogo": "819260",
+   "num_jogo": "79",
+   "rodada": "8",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "20281",
+    "nome": "Ituano",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20379",
+    "nome": "Ypiranga",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Novelli Junior - Itu - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 18/07/2021",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 8
+  },
+  {
+   "id_jogo": "819258",
+   "num_jogo": "77",
+   "rodada": "8",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "20015",
+    "nome": "Parana",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "31514",
+    "nome": "Gremio Novorizontino - Saf",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Vila Capanema  - Curitiba - PR",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 19/07/2021",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 8
+  },
+  {
+   "id_jogo": "819265",
+   "num_jogo": "84",
+   "rodada": "9",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "34027",
+    "nome": "Tombense",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20065",
+    "nome": "Voltaço",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Antônio Guimarães de Almeida - Tombos - MG",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 24/07/2021",
+   "hora": "11:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 9
+  },
+  {
+   "id_jogo": "819262",
+   "num_jogo": "81",
+   "rodada": "9",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "35322",
+    "nome": "Floresta",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20091",
+    "nome": "Ferroviário",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Vovozão - Fortaleza - CE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 24/07/2021",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 9
+  },
+  {
+   "id_jogo": "819264",
+   "num_jogo": "83",
+   "rodada": "9",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20063",
+    "nome": "Botafogo",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20039",
+    "nome": "Santa Cruz",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Almeidão - Joao Pessoa - PB",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 24/07/2021",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 9
+  },
+  {
+   "id_jogo": "819263",
+   "num_jogo": "82",
+   "rodada": "9",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "53914",
+    "nome": "Altos",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "35152",
+    "nome": "Jacuipense",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Albertão - Teresina - PI",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 25/07/2021",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 2,
+   "rodada_pedida": 9
+  },
+  {
+   "id_jogo": "819266",
+   "num_jogo": "85",
+   "rodada": "9",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "52844",
+    "nome": "Manaus",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20017",
+    "nome": "Paysandu",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Arena da Amazônia - Manaus - AM",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 25/07/2021",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 9
+  },
+  {
+   "id_jogo": "819269",
+   "num_jogo": "88",
+   "rodada": "9",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "20019",
+    "nome": "Criciúma",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20040",
+    "nome": "Figueirense",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Heriberto Hulse - Criciuma - SC",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 23/07/2021",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 9
+  },
+  {
+   "id_jogo": "819268",
+   "num_jogo": "87",
+   "rodada": "9",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "21853",
+    "nome": "Osasco Sporting",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20015",
+    "nome": "Parana",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Arena Barueri - Barueri - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 23/07/2021",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 9
+  },
+  {
+   "id_jogo": "819271",
+   "num_jogo": "90",
+   "rodada": "9",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "20379",
+    "nome": "Ypiranga",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20319",
+    "nome": "São José",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Colosso da Lagoa - Erechim - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 24/07/2021",
+   "hora": "15:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 9
+  },
+  {
+   "id_jogo": "819267",
+   "num_jogo": "86",
+   "rodada": "9",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "31514",
+    "nome": "Gremio Novorizontino - Saf",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20385",
+    "nome": "Mirassol",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Jorge de Biasi - Novo Horizonte - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 24/07/2021",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 9
+  },
+  {
+   "id_jogo": "819270",
+   "num_jogo": "89",
+   "rodada": "9",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "56654",
+    "nome": "Botafogo",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20281",
+    "nome": "Ituano",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Santa Cruz - Ribeirao Preto - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 25/07/2021",
+   "hora": "11:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 9
+  },
+  {
+   "id_jogo": "819276",
+   "num_jogo": "95",
+   "rodada": "10",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20065",
+    "nome": "Voltaço",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "53914",
+    "nome": "Altos",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Raulino de Oliveira - Volta Redonda - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 30/07/2021",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 10
+  },
+  {
+   "id_jogo": "819273",
+   "num_jogo": "92",
+   "rodada": "10",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20091",
+    "nome": "Ferroviário",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20063",
+    "nome": "Botafogo",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Elzir Cabral - Fortaleza - CE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 31/07/2021",
+   "hora": "15:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 10
+  },
+  {
+   "id_jogo": "819272",
+   "num_jogo": "91",
+   "rodada": "10",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20017",
+    "nome": "Paysandu",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "34027",
+    "nome": "Tombense",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Curuzu - Belem - PA",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 31/07/2021",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 10
+  },
+  {
+   "id_jogo": "819274",
+   "num_jogo": "93",
+   "rodada": "10",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "35152",
+    "nome": "Jacuipense",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "35322",
+    "nome": "Floresta",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Pituaçu - Salvador - BA",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 31/07/2021",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 10
+  },
+  {
+   "id_jogo": "819275",
+   "num_jogo": "94",
+   "rodada": "10",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20039",
+    "nome": "Santa Cruz",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "52844",
+    "nome": "Manaus",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Arruda - Recife - PE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 01/08/2021",
+   "hora": "18:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 10
+  },
+  {
+   "id_jogo": "819277",
+   "num_jogo": "96",
+   "rodada": "10",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "20385",
+    "nome": "Mirassol",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "21853",
+    "nome": "Osasco Sporting",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "José Maria de Campos Maia - Mirassol - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 31/07/2021",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 10
+  },
+  {
+   "id_jogo": "819279",
+   "num_jogo": "98",
+   "rodada": "10",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "20040",
+    "nome": "Figueirense",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "31514",
+    "nome": "Gremio Novorizontino - Saf",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Orlando Scarpelli - Florianopolis - SC",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 01/08/2021",
+   "hora": "11:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 10
+  },
+  {
+   "id_jogo": "819281",
+   "num_jogo": "100",
+   "rodada": "10",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "20319",
+    "nome": "São José",
+    "gols": "4",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "56654",
+    "nome": "Botafogo",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Francisco Novelletto - Porto Alegre - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 01/08/2021",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 10
+  },
+  {
+   "id_jogo": "819278",
+   "num_jogo": "97",
+   "rodada": "10",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "20015",
+    "nome": "Parana",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20379",
+    "nome": "Ypiranga",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Vila Capanema  - Curitiba - PR",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 02/08/2021",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 10
+  },
+  {
+   "id_jogo": "819280",
+   "num_jogo": "99",
+   "rodada": "10",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "20281",
+    "nome": "Ituano",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20019",
+    "nome": "Criciúma",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Novelli Junior - Itu - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 04/08/2021",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 10
+  },
+  {
+   "id_jogo": "819284",
+   "num_jogo": "103",
+   "rodada": "11",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "53914",
+    "nome": "Altos",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20091",
+    "nome": "Ferroviário",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Albertão - Teresina - PI",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 06/08/2021",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 11
+  },
+  {
+   "id_jogo": "819286",
+   "num_jogo": "105",
+   "rodada": "11",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "34027",
+    "nome": "Tombense",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "35152",
+    "nome": "Jacuipense",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Antônio Guimarães de Almeida - Tombos - MG",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 07/08/2021",
+   "hora": "15:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 11
+  },
+  {
+   "id_jogo": "819283",
+   "num_jogo": "102",
+   "rodada": "11",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "35322",
+    "nome": "Floresta",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20039",
+    "nome": "Santa Cruz",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Raimundão - Caucaia - CE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 07/08/2021",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 11
+  },
+  {
+   "id_jogo": "819282",
+   "num_jogo": "101",
+   "rodada": "11",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "52844",
+    "nome": "Manaus",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20065",
+    "nome": "Voltaço",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Arena da Amazônia - Manaus - AM",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 08/08/2021",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 11
+  },
+  {
+   "id_jogo": "819285",
+   "num_jogo": "104",
+   "rodada": "11",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20063",
+    "nome": "Botafogo",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20017",
+    "nome": "Paysandu",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Almeidão - Joao Pessoa - PB",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 08/08/2021",
+   "hora": "18:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 11
+  },
+  {
+   "id_jogo": "819291",
+   "num_jogo": "110",
+   "rodada": "11",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "20379",
+    "nome": "Ypiranga",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20385",
+    "nome": "Mirassol",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Colosso da Lagoa - Erechim - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 07/08/2021",
+   "hora": "11:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 11
+  },
+  {
+   "id_jogo": "819287",
+   "num_jogo": "106",
+   "rodada": "11",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "31514",
+    "nome": "Gremio Novorizontino - Saf",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20281",
+    "nome": "Ituano",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Jorge de Biasi - Novo Horizonte - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 07/08/2021",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 11
+  },
+  {
+   "id_jogo": "819290",
+   "num_jogo": "109",
+   "rodada": "11",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "56654",
+    "nome": "Botafogo",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20015",
+    "nome": "Parana",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Santa Cruz - Ribeirao Preto - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 07/08/2021",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 11
+  },
+  {
+   "id_jogo": "819288",
+   "num_jogo": "107",
+   "rodada": "11",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "21853",
+    "nome": "Osasco Sporting",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20040",
+    "nome": "Figueirense",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Arena Barueri - Barueri - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 08/08/2021",
+   "hora": "11:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 11
+  },
+  {
+   "id_jogo": "819289",
+   "num_jogo": "108",
+   "rodada": "11",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "20019",
+    "nome": "Criciúma",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20319",
+    "nome": "São José",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Heriberto Hulse - Criciuma - SC",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 09/08/2021",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 11
+  },
+  {
+   "id_jogo": "819293",
+   "num_jogo": "112",
+   "rodada": "12",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "35322",
+    "nome": "Floresta",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "52844",
+    "nome": "Manaus",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Cidade Vozão - Itaitinga - CE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 14/08/2021",
+   "hora": "15:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 12
+  },
+  {
+   "id_jogo": "819296",
+   "num_jogo": "115",
+   "rodada": "12",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20065",
+    "nome": "Voltaço",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20063",
+    "nome": "Botafogo",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Raulino de Oliveira - Volta Redonda - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 14/08/2021",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 12
+  },
+  {
+   "id_jogo": "819292",
+   "num_jogo": "111",
+   "rodada": "12",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20017",
+    "nome": "Paysandu",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "35152",
+    "nome": "Jacuipense",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Curuzu - Belem - PA",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 14/08/2021",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 12
+  },
+  {
+   "id_jogo": "819294",
+   "num_jogo": "113",
+   "rodada": "12",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "53914",
+    "nome": "Altos",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "34027",
+    "nome": "Tombense",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Lindolfo Monteiro - Teresina - PI",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 15/08/2021",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 12
+  },
+  {
+   "id_jogo": "819295",
+   "num_jogo": "114",
+   "rodada": "12",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20039",
+    "nome": "Santa Cruz",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20091",
+    "nome": "Ferroviário",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Arruda - Recife - PE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 15/08/2021",
+   "hora": "18:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 12
+  },
+  {
+   "id_jogo": "819301",
+   "num_jogo": "120",
+   "rodada": "12",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "20379",
+    "nome": "Ypiranga",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20019",
+    "nome": "Criciúma",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Colosso da Lagoa - Erechim - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 13/08/2021",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 12
+  },
+  {
+   "id_jogo": "819297",
+   "num_jogo": "116",
+   "rodada": "12",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "20385",
+    "nome": "Mirassol",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "56654",
+    "nome": "Botafogo",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "José Maria de Campos Maia - Mirassol - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 14/08/2021",
+   "hora": "11:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 12
+  },
+  {
+   "id_jogo": "819300",
+   "num_jogo": "119",
+   "rodada": "12",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "20281",
+    "nome": "Ituano",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20319",
+    "nome": "São José",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Novelli Junior - Itu - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 14/08/2021",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 12
+  },
+  {
+   "id_jogo": "819298",
+   "num_jogo": "117",
+   "rodada": "12",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "21853",
+    "nome": "Osasco Sporting",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "31514",
+    "nome": "Gremio Novorizontino - Saf",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Arena Barueri - Barueri - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 15/08/2021",
+   "hora": "11:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 12
+  },
+  {
+   "id_jogo": "819299",
+   "num_jogo": "118",
+   "rodada": "12",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "20040",
+    "nome": "Figueirense",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20015",
+    "nome": "Parana",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Orlando Scarpelli - Florianopolis - SC",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 16/08/2021",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 12
+  },
+  {
+   "id_jogo": "819305",
+   "num_jogo": "124",
+   "rodada": "13",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20063",
+    "nome": "Botafogo",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "35322",
+    "nome": "Floresta",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Almeidão - Joao Pessoa - PB",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 20/08/2021",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 13
+  },
+  {
+   "id_jogo": "819303",
+   "num_jogo": "122",
+   "rodada": "13",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20091",
+    "nome": "Ferroviário",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "34027",
+    "nome": "Tombense",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Elzir Cabral - Fortaleza - CE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 21/08/2021",
+   "hora": "15:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 13
+  },
+  {
+   "id_jogo": "819302",
+   "num_jogo": "121",
+   "rodada": "13",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "52844",
+    "nome": "Manaus",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "53914",
+    "nome": "Altos",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Arena da Amazônia - Manaus - AM",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 21/08/2021",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 13
+  },
+  {
+   "id_jogo": "819306",
+   "num_jogo": "125",
+   "rodada": "13",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20065",
+    "nome": "Voltaço",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20017",
+    "nome": "Paysandu",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Raulino de Oliveira - Volta Redonda - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 22/08/2021",
+   "hora": "18:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 13
+  },
+  {
+   "id_jogo": "819304",
+   "num_jogo": "123",
+   "rodada": "13",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "35152",
+    "nome": "Jacuipense",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20039",
+    "nome": "Santa Cruz",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Manoel Barradas - Salvador - BA",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 23/08/2021",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 13
+  },
+  {
+   "id_jogo": "819311",
+   "num_jogo": "130",
+   "rodada": "13",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "20319",
+    "nome": "São José",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "31514",
+    "nome": "Gremio Novorizontino - Saf",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Francisco Novelletto - Porto Alegre - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 21/08/2021",
+   "hora": "11:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 13
+  },
+  {
+   "id_jogo": "819307",
+   "num_jogo": "126",
+   "rodada": "13",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "20385",
+    "nome": "Mirassol",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20040",
+    "nome": "Figueirense",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "José Maria de Campos Maia - Mirassol - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 21/08/2021",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 13
+  },
+  {
+   "id_jogo": "819308",
+   "num_jogo": "127",
+   "rodada": "13",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "20015",
+    "nome": "Parana",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20281",
+    "nome": "Ituano",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Vila Capanema  - Curitiba - PR",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 21/08/2021",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 13
+  },
+  {
+   "id_jogo": "819309",
+   "num_jogo": "128",
+   "rodada": "13",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "20019",
+    "nome": "Criciúma",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "21853",
+    "nome": "Osasco Sporting",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Heriberto Hulse - Criciuma - SC",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 22/08/2021",
+   "hora": "11:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 13
+  },
+  {
+   "id_jogo": "819310",
+   "num_jogo": "129",
+   "rodada": "13",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "56654",
+    "nome": "Botafogo",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20379",
+    "nome": "Ypiranga",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Santa Cruz - Ribeirao Preto - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 22/08/2021",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 13
+  },
+  {
+   "id_jogo": "819313",
+   "num_jogo": "132",
+   "rodada": "14",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20091",
+    "nome": "Ferroviário",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "35152",
+    "nome": "Jacuipense",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Elzir Cabral - Fortaleza - CE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 28/08/2021",
+   "hora": "15:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 14
+  },
+  {
+   "id_jogo": "819316",
+   "num_jogo": "135",
+   "rodada": "14",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "34027",
+    "nome": "Tombense",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "52844",
+    "nome": "Manaus",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Antônio Guimarães de Almeida - Tombos - MG",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 28/08/2021",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 14
+  },
+  {
+   "id_jogo": "819312",
+   "num_jogo": "131",
+   "rodada": "14",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20017",
+    "nome": "Paysandu",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "35322",
+    "nome": "Floresta",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Curuzu - Belem - PA",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 28/08/2021",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 14
+  },
+  {
+   "id_jogo": "819314",
+   "num_jogo": "133",
+   "rodada": "14",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "53914",
+    "nome": "Altos",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20063",
+    "nome": "Botafogo",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Albertão - Teresina - PI",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 29/08/2021",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 14
+  },
+  {
+   "id_jogo": "819315",
+   "num_jogo": "134",
+   "rodada": "14",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20039",
+    "nome": "Santa Cruz",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20065",
+    "nome": "Voltaço",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Arruda - Recife - PE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 30/08/2021",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 14
+  },
+  {
+   "id_jogo": "819317",
+   "num_jogo": "136",
+   "rodada": "14",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "31514",
+    "nome": "Gremio Novorizontino - Saf",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20019",
+    "nome": "Criciúma",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Jorge de Biasi - Novo Horizonte - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 27/08/2021",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 14
+  },
+  {
+   "id_jogo": "819318",
+   "num_jogo": "137",
+   "rodada": "14",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "21853",
+    "nome": "Osasco Sporting",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "56654",
+    "nome": "Botafogo",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Arena Barueri - Barueri - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 28/08/2021",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 14
+  },
+  {
+   "id_jogo": "819320",
+   "num_jogo": "139",
+   "rodada": "14",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "20281",
+    "nome": "Ituano",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20385",
+    "nome": "Mirassol",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Novelli Junior - Itu - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 28/08/2021",
+   "hora": "21:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 14
+  },
+  {
+   "id_jogo": "819319",
+   "num_jogo": "138",
+   "rodada": "14",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "20040",
+    "nome": "Figueirense",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20379",
+    "nome": "Ypiranga",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Orlando Scarpelli - Florianopolis - SC",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 29/08/2021",
+   "hora": "11:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 14
+  },
+  {
+   "id_jogo": "819321",
+   "num_jogo": "140",
+   "rodada": "14",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "20319",
+    "nome": "São José",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20015",
+    "nome": "Parana",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Francisco Novelletto - Porto Alegre - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 29/08/2021",
+   "hora": "18:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 14
+  },
+  {
+   "id_jogo": "819323",
+   "num_jogo": "142",
+   "rodada": "15",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "35322",
+    "nome": "Floresta",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "53914",
+    "nome": "Altos",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Cidade Vozão - Itaitinga - CE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 04/09/2021",
+   "hora": "15:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 15
+  },
+  {
+   "id_jogo": "819324",
+   "num_jogo": "143",
+   "rodada": "15",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "35152",
+    "nome": "Jacuipense",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "52844",
+    "nome": "Manaus",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Manoel Barradas - Salvador - BA",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 04/09/2021",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 15
+  },
+  {
+   "id_jogo": "819326",
+   "num_jogo": "145",
+   "rodada": "15",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20065",
+    "nome": "Voltaço",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20091",
+    "nome": "Ferroviário",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Raulino de Oliveira - Volta Redonda - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 04/09/2021",
+   "hora": "21:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 15
+  },
+  {
+   "id_jogo": "819322",
+   "num_jogo": "141",
+   "rodada": "15",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20017",
+    "nome": "Paysandu",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20039",
+    "nome": "Santa Cruz",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Curuzu - Belem - PA",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 05/09/2021",
+   "hora": "18:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 15
+  },
+  {
+   "id_jogo": "819325",
+   "num_jogo": "144",
+   "rodada": "15",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20063",
+    "nome": "Botafogo",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "34027",
+    "nome": "Tombense",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Almeidão - Joao Pessoa - PB",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 05/09/2021",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 15
+  },
+  {
+   "id_jogo": "819327",
+   "num_jogo": "146",
+   "rodada": "15",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "20385",
+    "nome": "Mirassol",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20319",
+    "nome": "São José",
+    "gols": "5",
+    "panaltis": "0"
+   },
+   "local": "José Maria de Campos Maia - Mirassol - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 03/09/2021",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 15
+  },
+  {
+   "id_jogo": "819330",
+   "num_jogo": "149",
+   "rodada": "15",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "56654",
+    "nome": "Botafogo",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "31514",
+    "nome": "Gremio Novorizontino - Saf",
+    "gols": "4",
+    "panaltis": "0"
+   },
+   "local": "Santa Cruz - Ribeirao Preto - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 04/09/2021",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 15
+  },
+  {
+   "id_jogo": "819328",
+   "num_jogo": "147",
+   "rodada": "15",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "20015",
+    "nome": "Parana",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20019",
+    "nome": "Criciúma",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Vila Capanema  - Curitiba - PR",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 04/09/2021",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 15
+  },
+  {
+   "id_jogo": "819331",
+   "num_jogo": "150",
+   "rodada": "15",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "20379",
+    "nome": "Ypiranga",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "21853",
+    "nome": "Osasco Sporting",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Colosso da Lagoa - Erechim - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 05/09/2021",
+   "hora": "11:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 15
+  },
+  {
+   "id_jogo": "819329",
+   "num_jogo": "148",
+   "rodada": "15",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "20040",
+    "nome": "Figueirense",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20281",
+    "nome": "Ituano",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Orlando Scarpelli - Florianopolis - SC",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 06/09/2021",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 15
+  },
+  {
+   "id_jogo": "819335",
+   "num_jogo": "154",
+   "rodada": "16",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20039",
+    "nome": "Santa Cruz",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "53914",
+    "nome": "Altos",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Arruda - Recife - PE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 11/09/2021",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 16
+  },
+  {
+   "id_jogo": "819334",
+   "num_jogo": "153",
+   "rodada": "16",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "35152",
+    "nome": "Jacuipense",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20065",
+    "nome": "Voltaço",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Manoel Barradas - Salvador - BA",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 11/09/2021",
+   "hora": "21:00",
+   "qtd_alteracoes_jogo": 2,
+   "rodada_pedida": 16
+  },
+  {
+   "id_jogo": "819336",
+   "num_jogo": "155",
+   "rodada": "16",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "34027",
+    "nome": "Tombense",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "35322",
+    "nome": "Floresta",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Antônio Guimarães de Almeida - Tombos - MG",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 12/09/2021",
+   "hora": "11:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 16
+  },
+  {
+   "id_jogo": "819332",
+   "num_jogo": "151",
+   "rodada": "16",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "52844",
+    "nome": "Manaus",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20063",
+    "nome": "Botafogo",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Ismael Benigno - Manaus - AM",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 12/09/2021",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 16
+  },
+  {
+   "id_jogo": "819333",
+   "num_jogo": "152",
+   "rodada": "16",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20091",
+    "nome": "Ferroviário",
+    "gols": "5",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20017",
+    "nome": "Paysandu",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Cidade Vozão - Itaitinga - CE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 13/09/2021",
+   "hora": "15:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 16
+  },
+  {
+   "id_jogo": "819341",
+   "num_jogo": "160",
+   "rodada": "16",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "20319",
+    "nome": "São José",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20040",
+    "nome": "Figueirense",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Francisco Novelletto - Porto Alegre - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 11/09/2021",
+   "hora": "11:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 16
+  },
+  {
+   "id_jogo": "819340",
+   "num_jogo": "159",
+   "rodada": "16",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "20281",
+    "nome": "Ituano",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "21853",
+    "nome": "Osasco Sporting",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Novelli Junior - Itu - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 11/09/2021",
+   "hora": "15:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 16
+  },
+  {
+   "id_jogo": "819337",
+   "num_jogo": "156",
+   "rodada": "16",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "31514",
+    "nome": "Gremio Novorizontino - Saf",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20379",
+    "nome": "Ypiranga",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Jorge de Biasi - Novo Horizonte - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 11/09/2021",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 16
+  },
+  {
+   "id_jogo": "819339",
+   "num_jogo": "158",
+   "rodada": "16",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "20019",
+    "nome": "Criciúma",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "56654",
+    "nome": "Botafogo",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Heriberto Hulse - Criciuma - SC",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 11/09/2021",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 16
+  },
+  {
+   "id_jogo": "819338",
+   "num_jogo": "157",
+   "rodada": "16",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "20015",
+    "nome": "Parana",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20385",
+    "nome": "Mirassol",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Vila Capanema  - Curitiba - PR",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 12/09/2021",
+   "hora": "18:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 16
+  },
+  {
+   "id_jogo": "819343",
+   "num_jogo": "162",
+   "rodada": "17",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "35322",
+    "nome": "Floresta",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20065",
+    "nome": "Voltaço",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Cidade Vozão - Itaitinga - CE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 18/09/2021",
+   "hora": "15:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 17
+  },
+  {
+   "id_jogo": "819344",
+   "num_jogo": "163",
+   "rodada": "17",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "53914",
+    "nome": "Altos",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20017",
+    "nome": "Paysandu",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "local": "Albertão - Teresina - PI",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 18/09/2021",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 17
+  },
+  {
+   "id_jogo": "819342",
+   "num_jogo": "161",
+   "rodada": "17",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "52844",
+    "nome": "Manaus",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20091",
+    "nome": "Ferroviário",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Ismael Benigno - Manaus - AM",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 19/09/2021",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 17
+  },
+  {
+   "id_jogo": "819346",
+   "num_jogo": "165",
+   "rodada": "17",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "34027",
+    "nome": "Tombense",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20039",
+    "nome": "Santa Cruz",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Antônio Guimarães de Almeida - Tombos - MG",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 19/09/2021",
+   "hora": "18:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 17
+  },
+  {
+   "id_jogo": "819345",
+   "num_jogo": "164",
+   "rodada": "17",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20063",
+    "nome": "Botafogo",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "35152",
+    "nome": "Jacuipense",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Almeidão - Joao Pessoa - PB",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 19/09/2021",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 17
+  },
+  {
+   "id_jogo": "819348",
+   "num_jogo": "167",
+   "rodada": "17",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "21853",
+    "nome": "Osasco Sporting",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20319",
+    "nome": "São José",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Arena Barueri - Barueri - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 18/09/2021",
+   "hora": "11:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 17
+  },
+  {
+   "id_jogo": "819349",
+   "num_jogo": "168",
+   "rodada": "17",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "20019",
+    "nome": "Criciúma",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20385",
+    "nome": "Mirassol",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Heriberto Hulse - Criciuma - SC",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 18/09/2021",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 17
+  },
+  {
+   "id_jogo": "819350",
+   "num_jogo": "169",
+   "rodada": "17",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "56654",
+    "nome": "Botafogo",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20040",
+    "nome": "Figueirense",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Santa Cruz - Ribeirao Preto - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 18/09/2021",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 3,
+   "rodada_pedida": 17
+  },
+  {
+   "id_jogo": "819347",
+   "num_jogo": "166",
+   "rodada": "17",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "31514",
+    "nome": "Gremio Novorizontino - Saf",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20015",
+    "nome": "Parana",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Jorge de Biasi - Novo Horizonte - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 18/09/2021",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 17
+  },
+  {
+   "id_jogo": "819351",
+   "num_jogo": "170",
+   "rodada": "17",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "20379",
+    "nome": "Ypiranga",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20281",
+    "nome": "Ituano",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Colosso da Lagoa - Erechim - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 19/09/2021",
+   "hora": "11:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 17
+  },
+  {
+   "id_jogo": "819352",
+   "num_jogo": "171",
+   "rodada": "18",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20017",
+    "nome": "Paysandu",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "52844",
+    "nome": "Manaus",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Curuzu - Belem - PA",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 25/09/2021",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 18
+  },
+  {
+   "id_jogo": "819353",
+   "num_jogo": "172",
+   "rodada": "18",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20091",
+    "nome": "Ferroviário",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "35322",
+    "nome": "Floresta",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Vovozão - Fortaleza - CE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 25/09/2021",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 18
+  },
+  {
+   "id_jogo": "819354",
+   "num_jogo": "173",
+   "rodada": "18",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "35152",
+    "nome": "Jacuipense",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "53914",
+    "nome": "Altos",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Manoel Barradas - Salvador - BA",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 25/09/2021",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 18
+  },
+  {
+   "id_jogo": "819355",
+   "num_jogo": "174",
+   "rodada": "18",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20039",
+    "nome": "Santa Cruz",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20063",
+    "nome": "Botafogo",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Arena Pernambuco - São Lourenço da Mata - PE",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 25/09/2021",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 18
+  },
+  {
+   "id_jogo": "819356",
+   "num_jogo": "175",
+   "rodada": "18",
+   "grupo": "GRUPO A",
+   "mandante": {
+    "id": "20065",
+    "nome": "Voltaço",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "34027",
+    "nome": "Tombense",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Raulino de Oliveira - Volta Redonda - RJ",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 25/09/2021",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 18
+  },
+  {
+   "id_jogo": "819358",
+   "num_jogo": "177",
+   "rodada": "18",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "20015",
+    "nome": "Parana",
+    "gols": "4",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "21853",
+    "nome": "Osasco Sporting",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Vila Capanema  - Curitiba - PR",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 25/09/2021",
+   "hora": "15:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 18
+  },
+  {
+   "id_jogo": "819359",
+   "num_jogo": "178",
+   "rodada": "18",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "20040",
+    "nome": "Figueirense",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20019",
+    "nome": "Criciúma",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Orlando Scarpelli - Florianopolis - SC",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 25/09/2021",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 18
+  },
+  {
+   "id_jogo": "819360",
+   "num_jogo": "179",
+   "rodada": "18",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "20281",
+    "nome": "Ituano",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "56654",
+    "nome": "Botafogo",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Novelli Junior - Itu - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 25/09/2021",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 18
+  },
+  {
+   "id_jogo": "819361",
+   "num_jogo": "180",
+   "rodada": "18",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "20319",
+    "nome": "São José",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20379",
+    "nome": "Ypiranga",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Francisco Novelletto - Porto Alegre - RS",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 25/09/2021",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 18
+  },
+  {
+   "id_jogo": "819357",
+   "num_jogo": "176",
+   "rodada": "18",
+   "grupo": "GRUPO B",
+   "mandante": {
+    "id": "20385",
+    "nome": "Mirassol",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "31514",
+    "nome": "Gremio Novorizontino - Saf",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "José Maria de Campos Maia - Mirassol - SP",
+   "campeonato": "Campeonato Brasileiro",
+   "data": " 25/09/2021",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 18
+  }
+ ]
+}
