@@ -1,0 +1,234 @@
+# Brasileirão 2027: registro de decisões
+
+Fechado em 03/12/2026, numa sessão de interrogatório do plano. Registra o que foi decidido,
+o que foi medido naquele dia e o que ficou em aberto, para que uma sessão futura não refaça
+a conversa. Quando uma decisão mudar, edite a linha e diga o que a fez mudar.
+
+## O que é
+
+O simulador da temporada 2027 num repositório só, `brasileirao-2027`, nascido do esqueleto
+do `paulistao-2027`. Cobre Séries A a D, Copa do Brasil, Libertadores, Sul-Americana e
+Paulistão A1 e A2. O pedido de origem tinha quatro frentes: (A) incorporar os aprendizados
+de calibração, (B) integrar campeonato nacional, Copa do Brasil, copas internacionais e
+Paulistão, (C) melhorar a UX e (D) facilitar a visão do ano seguinte, 2028.
+
+Nada foi construído nesta sessão além da sonda de fontes. A construção começa quando o
+dono pedir.
+
+## Decisões
+
+| # | Tema | Decisão | Por quê |
+|---|---|---|---|
+| 1 | Base de código | Modular desde já, a partir do esqueleto do `paulistao-2027`: motor em `engine/*.mjs`, interface em JSX, build pelo Vite, testes e CI. As features de 2026 são portadas com teste de paridade | O app de 2026 é um HTML transpilado de 1,1 MB editado à mão; a reforma de UX e a integração seriam feitas em `createElement` |
+| 2 | Um app só | Desde 10/01. O `brasileirao-2027` nasce como cópia do `paulistao-2027`, com o Paulistão como primeira competição; o endereço antigo redireciona. `brasileiro-2026` e `paulistao-2027` viram arquivo | Com dois apps, UX e ajustes seriam feitos duas vezes até março |
+| 3 | Competições simuladas | Séries A, B, C e D (B, C e D já em janeiro, em projeção pré-tabela), Copa do Brasil desde a 1ª fase, Libertadores desde a pré, Sul-Americana, Paulistão A1 e A2. Carioca, Mineiro e Gaúcho são P2 | Pedido do dono. Aviso registrado: a projeção de B, C e D antes da bola rolar sai quase uniforme |
+| 4 | Prazo | Sem ordem de corte | "Não se preocupe com o prazo" |
+| 5 | Calibração: adoção | "Jogo a jogo também conta". `pesoCasa` 0,60 nas quatro ligas, valor único. Total de gols da Série D em 2,31. m 1,23 no "sem objetivo", com marca nos jogos. Confronto direto no desempate, depois sorteio. Parâmetros inertes (`kElo`, `homeAdv`, `targetRatio`) fora da tela. Drift 15, preset Conservador e modo ATK/DEF ficam | Pela régua de zona nada passa, porque mando e gols não mexem na tabela; jogo a jogo o erro é medido e sistemático. Conferido com a temporada de 2026 completa: não piora |
+| 6 | Peso de casa por série | Descartado. Fica o valor único | Testado em 03/12: a diferença entre séries não tem sentido único e nenhum peso diferenciado bate o único com um ano de fora |
+| 7 | Porteira de calibração | O motor novo só entra se a calibração não piorar em 2022–2026, conferida por faixa fina (caudas incluídas), por quarto do campeonato e também jogo a jogo. Drift alternativo (menor, ou que cai no fim do campeonato) é testado com régua fixada antes: melhorar a faixa de 70–80% sem piorar o "quase certo" | As probabilidades honestas são o principal ativo do modelo, e 2027 muda a atualização da força |
+| 8 | Força de partida | Memória por série, medida. Partida = degrau da divisão + desvio do clube em 2026 × memória da série + ajuste medido de quem trocou de divisão + degrau do estado para quem não tem série nacional (candidata). Ataque e defesa simétricos; herdá-los separados é candidata só na Série A. Os números finais saem do backtest com a Copa do Brasil de 2022–2026 | Nem continuar nem zerar: o ano anterior se repete pela metade na A, um terço em B e C e quase nada na D |
+| 9 | O que mexe na força | Toda competição alimenta, cada família com peso medido; liga nacional vale 1. No estadual mede-se um peso único e testa-se à parte um peso menor para clubes da Série A. Peso diferente de 1 só entra se bater o 1 com um ano de fora | Pedido do dono ("tudo alimenta, com pesos diferentes; importante testar"). A primeira medida mostra sinal do Paulistão abaixo da Série A |
+| 10 | Clubes estrangeiros | Degrau do país + classificação no último torneio nacional do clube. Medidos nos jogos continentais de 2022–2026. Só se publica força de estrangeiro depois do backtest | Mais fácil de testar e pega o clube de pouca tradição que está em boa fase |
+| 11 | Poupar jogadores | Medir antes. Estudo com jogos de liga colados em mata-mata de copa, régua fixada antes de ver os números. Só vira ajuste se passar, com chave nos ajustes e marca no jogo | Mesmo rito do "sem objetivo" |
+| 12 | Onde a projeção é calculada | A Action roda o Monte Carlo, publica a projeção e grava o arquivo de previsões. O navegador só simula no "e se" (placar digitado ou ajuste alterado) | O app abre com os números prontos e a tela passa a ser igual ao arquivado |
+| 13 | Agenda da Action | Porteiro diário: um gatilho de madrugada que consulta o calendário guardado no repo. Sem jogo encerrado desde a última leitura, termina sem tocar em fonte; com jogo, lê só as competições que jogaram | Agenda orientada às rodadas, robusta a remarcação |
+| 14 | Fontes de resultados | CBF pela API do site, sem PDF. Conmebol pelo site institucional. Paulistão por duas fontes de terceiros que precisam concordar; a reserva é a leitura sob demanda pelo Chrome do dono, do JSON oficial da FPF | Medido pela sonda (abaixo). A FPF recusa a Action |
+| 15 | Navegação | Dois níveis. Em cima, o seletor de competição em três grupos (Nacional, Copas, Estadual); dentro de cada uma, as mesmas seções (Projeção, Jogos, Mata-mata, Uma temporada, Evolução). Clube, 2028 e Ajustes numa barra fixa embaixo. A escolha de modelo vai para Ajustes | Seriam cerca de 15 abas numa faixa só |
+| 16 | UX: o que entra | Variação desde a última atualização, chave visual do mata-mata, agenda por data. Por padrão: passador de rodadas com atalho para a rodada atual, clube favorito, tema claro e escuro, aviso de "e se", "<1%" e ">99%" no lugar de 0% e 100% | Pedido do dono, mais as sugestões aceitas |
+| 17 | Cores | Protótipo clicável com três direções, claro e escuro, antes de construir a interface | O visual se decide olhando |
+| 18 | Evolução | A aba continua e passa a ler o arquivo de previsões | O arquivo já existe pela auditoria e pela "variação"; reconstituir no celular custaria minutos |
+| 19 | O que sai | Extração de PDF com chave Anthropic no navegador; aba de calibração dentro do app, que vira relatório do eval | A API da CBF traz Copa do Brasil e mata-mata com pênaltis |
+| 20 | Visão 2028 | Uma área só. A primeira tela é a composição de cada série de 2028: quem está garantido, quem disputa vaga e por qual caminho. Estados, copas e ranking em abas ao lado | Em 2026 as previsões do ano seguinte ficavam em cinco lugares; o foco é a distribuição entre séries |
+
+Premissas aceitas no fechamento: copas regionais e Supercopa entram só como resultado, para
+as vagas de 2028; as regras de 2028 ainda não existem, então valem as de 2027 congeladas,
+rotuladas como premissa.
+
+## Datas de referência
+
+Copa do Brasil de 06/01 a 05/12 (128 clubes; os da Série A entram na 5ª fase). Estaduais de
+10/01 a 07/03. Supercopa em 24/01. Série A de 27/01 a 01/12. Série B de 20/03 a 27/11.
+Copas regionais de 24/03 a 13/06. Série C de 04/04 a 31/10. Série D de 04/04 a 12/09.
+Libertadores: pré de 03/02 a 10/03, sorteio dos grupos em 17/03, grupos de 07/04 a 26/05,
+sorteio do mata-mata em 02/06, oitavas em 11 e 18/08, final em 27/11. Sul-Americana:
+grupos de 07/04 a 26/05, playoffs em 21 e 28/07, final em 20/11.
+
+## Fatos medidos em 03/12/2026
+
+Tudo abaixo rodou numa cópia de rascunho do `brasileiro-2026` (commit `00383a0`, v4.98). Os
+scripts estão em `eval/rascunho-2026-12-03/`. Onde diz "2022–2025", a semente é "todos
+iguais"; onde diz "2026", é a semente do app.
+
+**Rodada 38 da Série A.** O `results.json` ia até a rodada 37. Os dez placares vieram da
+imprensa; a tabela reconstruída bate com a final publicada nos 20 clubes (Flamengo 82,
+Palmeiras 75, Cruzeiro 72, até Chapecoense 25). Falta repetir com a rodada oficial.
+
+**Candidata (`pesoCasa` 0,60 + total observado) em 2026, 1.430 jogos.** Quatro ligas:
+−0,0020 [−0,0048; +0,0012]. Série A, 380 jogos: −0,0042 [−0,0156; +0,0059], com o viés de
+casa indo de +6,2 pp para −0,1. Série B +0,0012, Série C −0,0003, Série D −0,0034
+(significativa). Na Série A depois de 19/08 a candidata fica +0,0017, dentro do ruído. O
+preset `base` foi pior em A, B e C.
+
+**Zonas de 2026 com a tabela final.** Quatro séries: erro médio de calibração de 1,3 pp;
+50% anunciados, 51% ocorridos. Série A: habilidade sobre a taxa-base de 48% no título, 67%
+no G4, 64% no G6 e 36% no Z4.
+
+**Caudas e faixas altas.**
+
+| Chance anunciada | Aconteceu em 2026 | Aconteceu em 2022–2025 |
+|---|---|---|
+| abaixo de 0,5% | 0,2% | 0,1% |
+| 0,5–2% (média 1,2%) | 1,4% | 0,4% |
+| 2–5% (média 3,4%) | 4,6% | 2,1% |
+| 5–10% (média 7,3%) | 6,1% | 4,8% |
+| 70–80% (média 75%) | 83,5% | 78,1% |
+| 80–90% (média 85%) | 91,3% | 84,9% |
+| 98–99,5% (média 98,8%) | 100% | 96,0% |
+
+O modelo não subestima o improvável; quando erra, é por dar chance demais. O lado a vigiar
+é o "quase certo": na Série A de 2022–2025 foram 85,7% em 35 previsões. A timidez em 70–80%
+é de +8 pontos em 2026 e de +3 no histórico, dentro da margem.
+
+**Zonas por quarto do campeonato.**
+
+| Quarto | Erro médio 2022–25 | Erro médio 2026 | "75%" aconteceu em 2022–25 | "75%" aconteceu em 2026 |
+|---|---|---|---|---|
+| 1º | 1,5 pp | 2,6 pp | 77% | 85% |
+| 2º | 2,2 pp | 1,9 pp | 75% | 81% |
+| 3º | 0,8 pp | 2,0 pp | 79% | 86% |
+| 4º | 0,8 pp | 0,8 pp | 83% | 83% |
+
+O que muda com a fase é a nitidez (o Brier cai de 0,138 para 0,042 em 2022–2025), não a
+honestidade. Ressalva: na primeira metade o improvável é superestimado (o que recebia
+cerca de 5% aconteceu 3,3% no 1º quarto e 1,8% no 2º).
+
+**Jogo a jogo por quarto, 2022–2025, 5.592 jogos, config vigente.** Erro médio de 1,1, 2,9,
+1,5 e 1,1 pp. Habilidade sobre a taxa-base de 2,5%, 2,6%, 3,1% e 5,6% (com a candidata:
+3,3%, 3,0%, 3,5% e 6,7%). Viés de casa da Série A por quarto: +8,3, +6,4, +4,8 e +10,8 pp
+na vigente; +1,3, −0,5, −1,9 e +4,1 na candidata. Em 2026 a habilidade por quarto foi de
+3%, 3%, 3% e 7%. Favoritos: sem semente, quem recebe 65% por jogo vence 71%; com a semente
+de 2026, quem recebia 71% venceu 64%. A calibração do favorito depende da amplitude da
+semente.
+
+**Peso de casa por série, 2022–2025.**
+
+| Série | Gols em casa | Melhor peso | Melhor peso, ano a ano |
+|---|---|---|---|
+| A | 58,5% | 0,60 | 0,58 a 0,62 |
+| B | 60,5% | 0,62 | 0,60 a 0,65 |
+| C | 59,3% | 0,61 | 0,60 a 0,63 |
+| D | 59,9% | 0,59 | 0,55 a 0,61 |
+
+Com um ano de fora: o valor único bate a config vigente em 16 de 16 células (−0,0040
+[−0,0055; −0,0025]). Peso livre por série fica +0,0002 [−0,0005; +0,0010] contra o único e
+melhora 4 de 16. Com sentido único subindo a escada o ajuste vira A 0,60 e B, C, D 0,61,
+com diferença zero. Em 2026 os diferenciados foram piores (+0,0007 a +0,0010).
+
+**Origem do clube, 2022–2025** (pontos por jogo em relação à média da própria liga).
+
+| Suposição de 2026 | Medido |
+|---|---|
+| A: promovido começa embaixo | −0,19 ± 0,08 (16 casos) |
+| B: rebaixado da A começa em cima | +0,16 ± 0,05 (16 casos) |
+| C: rebaixado da B começa em cima | +0,03 ± 0,07 (16 casos): sem efeito |
+| D: rebaixado da C ganha +45 | +0,27 ± 0,09 (17 casos) |
+| D: sem série nacional no ano anterior | −0,08 ± 0,04 (117 casos) |
+
+**Quanto do ano anterior se repete**, para quem ficou na mesma série (1 = tudo, 0 = nada).
+
+| Série | Pontos | Ataque | Defesa |
+|---|---|---|---|
+| A | 0,54 ± 0,15 | 0,45 | 0,46 |
+| B | 0,31 ± 0,26 | 0,09 | 0,22 |
+| C | 0,28 ± 0,20 | 0,38 | 0,05 |
+| D | 0,11 ± 0,10 | 0,06 | 0,17 |
+
+**Degrau entre divisões, nos 1.184 jogos do Paulistão (A1 e A2, 2022–2026).** O nível de
+cada clube é a série nacional que ele joga no ano.
+
+| Campo neutro | Razão de gols (IC95) | Vitória / empate / derrota |
+|---|---|---|
+| Série A × Série B | 1,83 (1,49 a 2,25) | 53 / 26 / 20 |
+| Série B × Série C | 0,94 (0,74 a 1,20) | 34 / 29 / 37 |
+| Série C × Série D | 1,29 (1,02 a 1,63) | 43 / 28 / 29 |
+| Série D × sem série nacional (A2) | 1,32 (1,06 a 1,65) | 44 / 28 / 28 |
+| Série A × Série D | 2,22 (1,78 a 2,77) | 59 / 24 / 17 |
+
+Um degrau grande, da A para o resto, e degraus pequenos abaixo. Ressalva: só clubes
+paulistas, e os grandes poupam no estadual, então o degrau da A deve estar subestimado. A
+Copa do Brasil dá a medida nacional.
+
+**O Paulistão antecipa a série nacional do mesmo ano?** 65 campanhas de clubes paulistas em
+2022–2025; alvo: percentil da posição final na série; controle: o ano anterior.
+
+| Grupo | Casos | Coeficiente do Paulistão | Variação explicada |
+|---|---|---|---|
+| Todas as séries | 65 | −0,278 ± 0,093 (t −3,0) | 0,08 → 0,20 |
+| Séries B e C | 29 | −0,400 ± 0,118 (t −3,4) | 0,11 → 0,40 |
+| Série A | 20 | −0,243 ± 0,188 (t −1,3) | 0,16 → 0,24 |
+| Série D | 16 | +0,293 ± 0,381 | 0,01 → 0,06 |
+
+Negativo quer dizer que ir bem no Paulistão antecipa ir bem na série. O estadual carrega
+informação, sobretudo abaixo da Série A. É uma regressão dentro da amostra, de um estado
+só: indica, não confirma.
+
+## Sonda de fontes (03/12/2026)
+
+Workflow "Sonda de fontes" (`scripts/sonda/fontes.mjs`), disparo manual, só leitura comum.
+Ela não tenta passar por proteção contra robôs: fonte que recusa é um resultado.
+
+| Fonte | Leitura a partir da Action | O que traz |
+|---|---|---|
+| API do site da CBF | Responde | Séries A a D e Copa do Brasil de 2018 a 2026. A Copa do Brasil vem inteira (125 confrontos, ida e volta, pênaltis), e o mata-mata da Série D também. As edições de 2027 ainda não estão listadas |
+| JSON do site da FPF | Recusa (403) | O site fica atrás de um desafio contra robôs, que barrou a leitura direta e também um navegador automatizado no runner. Um navegador comum, numa máquina comum, lê normalmente |
+| Portal de jogos da Conmebol (`gol.conmebol.com`) | Recusa a leitura direta (202, corpo vazio) | Página de desafio do firewall |
+| Site institucional da Conmebol | Responde | Um endpoint próprio de jogos, com placar e pênaltis, mas só os últimos 11 jogos de cada copa |
+| Wikipédia em português | Responde | Jogos do A1 e da A2 de 2026 no texto das páginas. Depende de voluntário atualizar |
+| ESPN | Responde | Lista Paulista, Carioca, Mineiro, Gaúcho, Libertadores e Sul-Americana. A consulta de jogos tentada voltou erro de formato; falta acertar. Não tem a A2 |
+| ge | Responde | A página do Paulistão 2027 abre; os jogos em formato legível por máquina ainda não foram achados nela |
+
+## O que ainda não se sabe
+
+- Os ids das edições de 2027 na API da CBF, e o regulamento de 2027 de cada série (a Série C
+  passa a ter 24 clubes pela conta de acessos e rebaixamentos de 2026; conferir o formato).
+- A fonte do Paulistão: acertar a consulta da ESPN e medir, em janeiro, o atraso da
+  Wikipédia e da ESPN em relação ao jogo.
+- Conmebol: se a janela de 11 jogos basta numa semana de grupos (16 jogos por copa), e de
+  onde vem a tabela de cada fase depois dos sorteios.
+- O histórico das copas continentais de 2022–2026 e a classificação doméstica dos clubes
+  dos dez países: nada disso está coletado.
+- O mando no mata-mata (hoje 0,65 na Copa do Brasil): não medido.
+- A medida nacional do degrau entre divisões e entre estados: sai da Copa do Brasil de
+  2022–2026, ainda não coletada.
+- Se o sinal do Paulistão vale para outros estaduais.
+
+## Pendências de 2026, no `brasileiro-2026`
+
+- Repetir a conferência com a rodada 38 oficial e rodar a corrida completa de dezembro
+  (`node eval/run.cjs --full`).
+- Reescrever a seção de lições do `eval/REPORT.md`, com o rótulo novo "confirmada
+  multi-temporada jogo a jogo, sem efeito na tabela".
+
+## Ordem do trabalho
+
+1. Feito em 03/12: este registro e a sonda de fontes.
+2. Esqueleto: `brasileirao-2027` como cópia do `paulistao-2027`; porte do motor de 2026 com
+   teste de paridade; `eval/` portado para o motor novo.
+3. Coletas para os backtests: Copa do Brasil de 2022–2026 pela API da CBF, copas
+   continentais de 2022–2026 e classificações domésticas.
+4. Backtests, cada um com a régua fixada antes: força de partida (degraus e memória),
+   pesos por competição, força dos estrangeiros, drift alternativo, "poupar jogadores". A
+   porteira de calibração vale para todos.
+5. Protótipo de navegação e de cores, em três direções.
+6. Ingestão: API da CBF, Conmebol, Paulistão por duas fontes; porteiro diário; projeção e
+   arquivo de previsões pela Action.
+7. Competições, na ordem do calendário; área 2028.
+
+## Fontes
+
+- Calendário da CBF para 2027: https://www.flashscore.com.br/noticias/futebol-brasileirao-serie-a-calendario-de-2027-tera-brasileirao-em-janeiro-e-paralisacao-para-a-copa-feminina-veja-datas/lYnYqvFE/
+- Calendário da Conmebol para 2027: https://www.netflu.com.br/conmebol-define-datas-base-da-libertadores-2027-e-de-outras-competicoes/
+- Rodada 38 e classificação final da Série A de 2026: https://hojecidades.com.br/brasileirao-2026-classificacao-final-resultados-rebaixados/
+- Modelo e avaliação de origem: https://github.com/agamemnon140/brasileiro-2026 (`eval/REPORT.md`, `eval/REVISAO.md`)
+- Piloto da arquitetura: https://github.com/agamemnon140/paulistao-2027 (`docs/DECISOES.md`)
+- Registros anteriores no Projeto: `claude/avaliacao_2026_decisoes.md`, `claude/avaliacao_2026_resultados.md`, `claude/paulistao_2027_decisoes.md`
