@@ -56,3 +56,16 @@ test('copas continentais: todo jogo tem sede com altitude e todo visitante tem c
   assert.ok(Math.abs(laPaz.subida - 2.14) < 1e-9, 'brasileiro em La Paz sobe 2,14 km acima de 1.500 m');
   assert.ok(D.jogos.filter(g => g.altSede < 1500).every(g => g.subida === 0), 'sem subida em sede baixa');
 });
+
+test('Paulistão: 1.184 jogos, clubes ligados ao id da CBF sem confundir homônimos', async () => {
+  const { carregarPaulistao } = await import('../eval/lib/paulistao.mjs');
+  const P = carregarPaulistao();
+  assert.equal(P.jogos.length, 1184);
+  assert.equal(P.clubes.size, 39);
+  assert.notEqual(P.ids['Portuguesa Santista'], P.ids['Portuguesa-SP']);
+  assert.equal(P.ids['Red Bull Bragantino II'], 'sp:Red Bull Bragantino II'); // time B não é o clube
+  assert.equal(B.uf[P.ids['Botafogo-SP']], 'SP');
+  assert.equal(P.situacao(P.ids.Palmeiras, 2025).div, 'A');
+  assert.deepEqual(P.situacao('sp:Juventus', 2025), { div: 'N', ant: 'N', tipo: 'N', dev: 0, uf: 'SP' });
+  assert.ok(P.jogos.every(g => /^\d{4}-\d{2}-\d{2}$/.test(g.data) && g.data.slice(0, 4) === String(g.ano)));
+});

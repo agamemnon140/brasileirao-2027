@@ -173,7 +173,7 @@ Negativo quer dizer que ir bem no Paulistão antecipa ir bem na série. O estadu
 informação, sobretudo abaixo da Série A. É uma regressão dentro da amostra, de um estado
 só: indica, não confirma.
 
-## Backtests de 03/12/2026: Copa do Brasil e copas continentais
+## Backtests de 03/12/2026: Copa do Brasil, copas continentais e Paulistão
 
 Relatório completo em `eval/RELATORIO.md`. Régua R1, fixada pelo dono antes dos números:
 melhora agregada do Brier por jogo em 2022–2025 com intervalo de 95% que exclui o zero (cada
@@ -192,9 +192,11 @@ O que a régua decidiu:
 | Degrau do estado | Não passa (−0,0002 sobre a anterior) | Medido: AC −0,72, RR −0,53, AP −0,43; DF +0,38, SC +0,25, SP +0,22 |
 | Peso da Copa do Brasil na força | Nenhum peso bate o 1 (1,5 e 2 pioram; 0 e 0,5 empatam) | 1 |
 | Peso do jogo continental na força do brasileiro | Nenhum peso bate o 1 | 1 |
-| Um motor só para Brasil e continente | Não piora; ganho de −0,0028 não fecha o intervalo | — |
+| Um motor só para Brasil e continente | Não piora; ganho de −0,0026 não fecha o intervalo | — |
+| Paulistão: partida do clube paulista | Degrau paulista por divisão **passa** (−0,0017 em todos os jogos; −0,0103 nos do Paulistão; calibração do Paulistão de 4,5 para 2,1 pontos) | ρ acima do degrau nacional da divisão: Série B −0,03, C +0,10, D +0,19, sem série +0,44. Paulistão entre iguais: 2,22 gols, fatia do mandante 0,563 |
+| Peso do estadual na força | Nenhum peso bate o 1 (0, 1,5 e 2 pioram; 0,5 empata). Peso menor só para clubes da Série A: sem diferença | 1 para todos |
 
-Quatro pontos ficaram na divisa e esperam a palavra do dono:
+Seis pontos ficaram na divisa e esperam a palavra do dono:
 
 1. **Ordem do clube dentro do país**, por cima do degrau do país (decisão 10): −0,0020, IC
    [−0,0040; +0,0000], melhora nos 4 anos e em 2026. Falha no critério do intervalo por menos
@@ -214,6 +216,17 @@ Quatro pontos ficaram na divisa e esperam a palavra do dono:
    137 jogos) e fica curta acima de 2 km (56% contra 69% em 51 jogos). A forma com duas
    inclinações (0,24 por km até 2.800 m, 0,73 acima), escrita depois de ver isso, corrige
    parte do erro e não bate a reta pela régua (−0,0008 [−0,0030; +0,0015]).
+
+5. **Ajustes dentro da Série D** (rebaixado da C, estreante, memória, estado): pela letra da
+   régua nenhum entra, porque em 2022–2025 o intervalo não fecha (os quatro juntos, nos jogos
+   da D: −0,0015 [−0,0053; +0,0028], 3 de 4 anos). Em 2026, único ano com a D de 96 clubes,
+   que é o formato de 2027, dão −0,0092 [−0,0184; +0,0002] e baixam o erro de calibração da D
+   de 1,9 para 1,1 ponto. A régua não previa a troca de formato.
+6. **Desconto do clube de Série A dentro do Paulistão**: mede 0,20 ± 0,07 de ρ nos gols e
+   não passa sozinho na régua (−0,0003). Sem ele, ajustar estadual e nacional juntos encolhe
+   os degraus nacionais (Série D de −0,82 para −0,68) e a Copa do Brasil piora nos 4 anos
+   (+0,0037 [−0,0011; +0,0087]; calibração da copa de 1,4 para 2,5 pontos). Com ele os degraus
+   voltam ao lugar.
 
 Achados de passagem: Séries B e C têm o mesmo nível nos jogos entre divisões; o degrau da
 Série D medido na Copa do Brasil (razão de gols de 5,2 contra a A) é bem maior que o medido
@@ -249,7 +262,9 @@ Ela não tenta passar por proteção contra robôs: fonte que recusa é um resul
 - Uma fonte de xG por jogo das Séries A a D: sem ela o estudo de xG não roda (regra R2).
 - O efeito da força de partida nas projeções de pré-temporada (eventos de zona): o backtest
   de dezembro mediu só o Brier por jogo.
-- Se o sinal do Paulistão vale para outros estaduais.
+- Se o que foi medido no Paulistão (peso 1, degrau do estado por divisão, desconto do clube
+  de Série A) vale para outros estaduais. As datas dos jogos do Paulistão de 2022–2026
+  também faltam: o backtest usou datas aproximadas pela rodada.
 
 ## Pendências de 2026, no `brasileiro-2026`
 
@@ -267,9 +282,10 @@ Ela não tenta passar por proteção contra robôs: fonte que recusa é um resul
 3. Feito em 03/12: coletas para os backtests — Séries A a D de 2021–2026 e Copa do Brasil
    de 2022–2026 pela API da CBF; copas continentais de 2022–2026 pela Wikipédia em inglês.
 4. Backtests, cada um com a régua fixada antes. Feitos em 03/12: força de partida, Copa do
-   Brasil (mando e peso), força dos estrangeiros e motor único (`eval/RELATORIO.md`). Faltam:
-   peso do estadual, drift alternativo, "poupar jogadores", ataque e defesa herdados em
-   separado na Série A, xG (quando houver fonte). A porteira de calibração vale para todos.
+   Brasil (mando e peso), força dos estrangeiros, altitude, motor único e Paulistão
+   (`eval/RELATORIO.md`). Faltam: drift alternativo, "poupar jogadores", ataque e defesa
+   herdados em separado na Série A, xG (quando houver fonte). A porteira de calibração vale
+   para todos.
 5. Protótipo de navegação e de cores, em três direções.
 6. Ingestão: API da CBF, Conmebol, Paulistão por duas fontes; porteiro diário; projeção e
    arquivo de previsões pela Action.

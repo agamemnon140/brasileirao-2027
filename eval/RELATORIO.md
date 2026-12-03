@@ -1,4 +1,4 @@
-# Backtests de dezembro de 2026: Copa do Brasil, copas continentais e xG
+# Backtests de dezembro de 2026: Copa do Brasil, copas continentais, Paulistão e xG
 
 Feito em 03/12/2026, no ramo `eval/backtests-dez-2026`. Régua fixada pelo dono antes de
 qualquer número (R1, abaixo). O estudo de xG **não rodou**: a regra R2 pede xG de verdade e
@@ -19,6 +19,10 @@ a coleta não tem fonte de xG por jogo; o substituto por finalizações não foi
 | Peso da Copa do Brasil na força: 0 · 0,5 · 1,5 · 2 contra 1 | Nenhum bate o 1 | 1,5 e 2 pioram; 0 e 0,5 empatam |
 | Peso do jogo continental na força do brasileiro: 0 · 0,5 contra 1 | Nenhum bate o 1 | diferenças abaixo de 0,0005 |
 | Um motor só (brasileiro entra na copa continental com a força do motor) | Não piora; ganho não fecha o intervalo | −0,0026 [−0,0058; +0,0006] |
+| **Degrau paulista** (clube de SP de divisão baixa acima da média nacional da divisão) | **Passa** | −0,0017 em todos os jogos; −0,0103 nos do Paulistão |
+| Peso do estadual na força: 0 · 0,5 · 1,5 · 2 contra 1 | Nenhum bate o 1 | 0, 1,5 e 2 pioram; 0,5 empata |
+| Peso menor do estadual só para clubes da Série A: 0 · 0,5 contra 1 | Nenhum bate o 1 | diferenças abaixo de 0,0001 |
+| Desconto do clube de Série A dentro do Paulistão (elenco de pré-temporada) | Não passa sozinho | −0,0003; nos gols mede 0,20 ± 0,07 e protege os degraus nacionais (seção 5) |
 
 Brier por jogo: soma dos três desfechos, menor é melhor. Intervalos de 95%.
 
@@ -98,6 +102,24 @@ O ganho do ano anterior está na Série A. Em B, C e D não aparece em 2022–20
 semente do ano anterior ajudou em 3 de 4 temporadas na Série A e em 1 ou 2 de 4 na C e na D,
 sem passar na regra de então. **KA foi definida depois de ver esses cortes**: passa na regra,
 mas não foi escolhida às cegas.
+
+**Dentro da Série D**, peça por peça, contra KA (pergunta do dono: a D fica sem ajuste de
+rebaixado, de estreante e de estado?). Só os jogos da Série D:
+
+| Acrescenta na D | 2022–2025 | Anos | 2026 |
+|---|---|---|---|
+| Caiu da C e estreia na D | −0,0013 [−0,0035; +0,0009] | 4/4 | −0,0035 [−0,0076; +0,0006] |
+| Memória do ano anterior | +0,0007 [−0,0014; +0,0028] | 2/4 | −0,0041 [−0,0079; −0,0004] |
+| Os dois | −0,0004 [−0,0034; +0,0026] | 2/4 | −0,0070 [−0,0125; −0,0019] |
+| Os dois e o degrau do estado | −0,0015 [−0,0053; +0,0028] | 3/4 | −0,0092 [−0,0184; +0,0002] |
+| Só o degrau do estado | −0,0017 [−0,0048; +0,0016] | 3/4 | −0,0047 [−0,0129; +0,0039] |
+
+Pela letra da régua, nenhum entra: em 2022–2025 o intervalo não fecha. Mas 2026 é o único
+ano com a Série D de 96 clubes, o formato de 2027, e nele os ajustes somados melhoram a D
+com intervalo fechado e baixam o erro de calibração da D de 1,9 para 1,1 a 1,2 ponto. A régua
+foi escrita sem prever a troca de formato; a decisão é do dono. Na Série B o desenho é
+parecido e mais fraco (−0,0008 em 2022–2025, 4 de 4 anos; −0,0028 em 2026); na C não há
+sinal (pior nos 4 anos).
 
 No primeiro quarto das ligas o efeito de K2 é o dobro (−0,0026 [−0,0063; +0,0011]) e em 2026
 chega a −0,0103: a partida importa no começo e o motor a esquece depois, como esperado.
@@ -252,7 +274,63 @@ copa com a força que tem no motor naquele dia; o estrangeiro, com o degrau do p
 
 A conclusão é a mesma com as três forças de partida (KA, K2 e K0).
 
-## 5. xG
+## 5. Paulistão
+
+Séries A a D, Copa do Brasil e Paulistão (A1 e A2, 1.184 jogos de 2022 a 2026) num replay só.
+Os arquivos do Paulistão não têm a data do jogo, só a rodada; a data usada é aproximada (as
+rodadas espalhadas entre o começo e o fim de cada campeonato). Dos 39 clubes, 27 têm id da
+CBF; os outros 12 nunca jogaram competição nacional no período e entram como "sem série".
+
+**Partida do clube paulista.** No estadual jogam clubes de todas as divisões. Com só o
+degrau nacional (S0), o clube de Série A que enfrenta um de fora dela recebe 68% de chance e
+vence 57% (221 jogos). Candidata S1: um degrau paulista por divisão, ajustado junto com os
+jogos do estadual.
+
+| Candidata | 2022–2025 | Anos | 2026 | R1 |
+|---|---|---|---|---|
+| S1 × S0, todos os jogos | −0,0017 [−0,0029; −0,0005] | 4/4 | −0,0024 [−0,0049; −0,0001] | **adota** |
+| S1 × S0, só Paulistão | −0,0103 [−0,0178; −0,0024] | 4/4 | −0,0156 [−0,0325; +0,0007] | |
+| S1 × S0, só Copa do Brasil | +0,0037 [−0,0011; +0,0087] | 0/4 | +0,0032 [−0,0053; +0,0110] | |
+| S2 × S1, todos os jogos | −0,0003 [−0,0007; +0,0002] | 2/4 | +0,0000 [−0,0007; +0,0007] | não |
+| S2 × S0, todos os jogos | −0,0020 [−0,0032; −0,0007] | 4/4 | −0,0024 [−0,0050; −0,0000] | passa |
+| S2 × S0, só Copa do Brasil | +0,0008 [−0,0032; +0,0050] | 2/4 | +0,0024 [−0,0052; +0,0096] | |
+
+Degrau paulista (ρ, com 2022–2026): Série B −0,03 ± 0,02, Série C +0,10 ± 0,04, Série D
++0,19 ± 0,03, sem série +0,44 ± 0,10. O erro de calibração nos jogos do Paulistão cai de 4,5
+para 2,1 pontos.
+
+**O efeito colateral de S1.** O clube de Série A rende menos no estadual do que no resto do
+ano. Ajustados juntos, os jogos do Paulistão encolhem os degraus nacionais (Série D de −0,82
+para −0,68; sem série de −1,04 para −0,96), e a Copa do Brasil fica pior nos 4 anos, com o
+erro de calibração da copa indo de 1,4 para 2,5 pontos. O intervalo não fecha, mas o sentido
+é um só.
+
+**S2**, escrita depois de ver isso: S1 mais um **desconto do clube de Série A dentro do
+Paulistão**, que vale só nos jogos do estadual e não é força do clube. Mede 0,20 ± 0,07 de
+ρ: 18% menos gols marcados, 22% mais sofridos. Com ele os degraus nacionais voltam ao lugar
+(B −0,38, C −0,47, D −0,77, sem série −1,05) e a Copa do Brasil deixa de piorar. Sozinho,
+contra S1, não passa na régua (−0,0003). Previsão para o clube de Série A contra o de fora
+dela: 68% em S0, 59% em S1, 54% em S2; aconteceu 57%.
+
+**Peso do estadual na força** (contra 1, todos os jogos, sobre S1):
+
+| Peso | 2022–2025 | Anos | 2026 |
+|---|---|---|---|
+| 0 | +0,0005 [−0,0004; +0,0015] | 1/4 | +0,0021 [+0,0004; +0,0038] |
+| 0,5 | −0,0001 [−0,0006; +0,0003] | 2/4 | +0,0007 [−0,0001; +0,0015] |
+| 1,5 | +0,0006 [+0,0002; +0,0010] | 0/4 | −0,0002 [−0,0009; +0,0005] |
+| 2 | +0,0015 [+0,0008; +0,0023] | 0/4 | −0,0001 [−0,0014; +0,0012] |
+| 0 só para clubes da Série A | +0,0000 [−0,0004; +0,0004] | 2/4 | +0,0000 |
+| 0,5 só para clubes da Série A | −0,0001 [−0,0002; +0,0001] | 2/4 | −0,0000 |
+
+Fica 1 para todos. Desligar o estadual piora (em 2026 com intervalo fechado); dar mais peso
+piora; tratar o clube de Série A com peso menor não muda nada. A hipótese "time de
+pré-temporada" aparece no nível (o desconto de S2), não no peso.
+
+Paulistão entre iguais: 2,22 gols, fatia do mandante 0,563. Tudo vale só para São Paulo: não
+há outro estadual na base.
+
+## 6. xG
 
 Não rodou. A regra R2 é "só com xG de verdade", e a coleta não tem hoje uma fonte de xG por
 jogo das Séries A a D. O que há em mãos são finalizações de 2017 a 2023, que a regra exclui.
@@ -272,16 +350,18 @@ jogo das Séries A a D. O que há em mãos são finalizações de 2017 a 2023, q
 - Altitude: 51 jogos com subida acima de 2 km em cinco anos. O tamanho do efeito lá em cima
   é o número menos firme do relatório, e a forma (reta ou duas inclinações) não se decide
   com essa amostra.
-- Não medidos aqui: peso do estadual, poupar jogadores, drift alternativo, ataque e defesa
-  herdados em separado.
+- Paulistão: datas aproximadas pela rodada (erro de uma a duas semanas) e um estado só.
+- Não medidos aqui: poupar jogadores, drift alternativo, ataque e defesa herdados em
+  separado.
 
 ## Como reproduzir
 
 ```
-npm test                      # 18 testes: paridade do motor, replay, base de dados, régua
+npm test                      # 19 testes: paridade do motor, replay, base de dados, régua
 node eval/continentais.mjs    # seção 3
 node eval/copa_do_brasil.mjs  # seções 1 e 2
 node eval/integrado.mjs       # seção 4
+node eval/estadual.mjs        # seção 5
 ```
 
 Saídas em `eval/out/`. Coleta: mudar `scripts/coleta/pedido.json` num ramo `eval/**` dispara o
