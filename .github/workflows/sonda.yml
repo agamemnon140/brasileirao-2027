@@ -1,17 +1,23 @@
 name: Sonda de fontes
 
 # Disparo manual. Só lê e imprime: mede, a partir do runner do GitHub, quais fontes
-# OFICIAIS de resultados respondem e como. Não grava nem publica nada.
+# OFICIAIS de resultados respondem a uma leitura comum e com o quê. Não grava nem publica
+# nada, e não tenta passar por proteção contra robôs: fonte que recusa é um resultado.
 #
-#   CBF       API do site (a mesma da Action do brasileiro-2026)
-#   FPF       JSON oficial, por leitura direta e por navegador automatizado
-#   Conmebol  portal oficial de jogos, por leitura direta e por navegador automatizado
+#   cbf       API do site (a mesma da Action do brasileiro-2026)
+#   fpf       JSON oficial do site da federação
+#   conmebol  site institucional e o endpoint de jogos que as páginas dele chamam
 #
-# O resultado é o log de cada passo. Os dois passos de navegador não derrubam o job: uma
-# fonte que recusa o runner é uma resposta, não um defeito da sonda.
+# O resultado é o log do passo. Leitura de 03/12/2026 no README.
 
 on:
   workflow_dispatch:
+    inputs:
+      so:
+        description: 'Qual fonte medir'
+        type: choice
+        default: tudo
+        options: [tudo, cbf, fpf, conmebol]
 
 permissions:
   contents: read
@@ -23,38 +29,15 @@ concurrency:
 jobs:
   sonda:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
-    defaults:
-      run:
-        working-directory: scripts/sonda
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with:
           node-version: '24'
 
-      - name: Instalar dependências (versão travada)
-        run: npm ci
-
-      - name: Conferir assinaturas do registro
-        run: npm audit signatures
-
       - name: Leitura direta (fetch do Node)
         env:
           NODE_EXTRA_CA_CERTS: ${{ github.workspace }}/scripts/sonda/cbf-ca.pem
-        run: node fontes.mjs
-
-      - name: Baixar o Chromium do Playwright
-        run: npx playwright install --with-deps chromium
-
-      - name: Leitura pelo navegador (Chromium do Playwright)
-        continue-on-error: true
-        timeout-minutes: 6
-        run: node navegador.mjs
-
-      - name: Leitura pelo navegador (Google Chrome do runner)
-        continue-on-error: true
-        timeout-minutes: 6
-        env:
-          CANAL: chrome
-        run: node navegador.mjs
+          SO: ${{ inputs.so }}
+        run: node scripts/sonda/fontes.mjs

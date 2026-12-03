@@ -1,7 +1,12 @@
-// Sonda de fontes oficiais, parte 1: leitura direta com o fetch do Node, do jeito que a
-// Action do brasileiro-2026 lê a CBF. Só lê e imprime; não grava nada.
+// Sonda de fontes oficiais: leitura direta com o fetch do Node, do jeito que a Action do
+// brasileiro-2026 lê a CBF. Só lê e imprime; não grava nada.
 //
 //   NODE_EXTRA_CA_CERTS=scripts/sonda/cbf-ca.pem node scripts/sonda/fontes.mjs
+//   SO=conmebol node scripts/sonda/fontes.mjs        # só uma fonte: cbf, fpf ou conmebol
+//
+// A sonda só faz o que um leitor comum faz: pede a página ou o JSON e registra a resposta.
+// Quando a fonte recusa (403, página de desafio), a recusa é o resultado; a sonda não
+// tenta passar por proteção contra robôs.
 //
 // Perguntas que responde, a partir de onde for executada (o que interessa é o runner do
 // GitHub):
@@ -104,13 +109,11 @@ async function fpf() {
 
 async function conmebol() {
   console.log('\n===== Conmebol: portal oficial, leitura direta =====');
+  // gol.conmebol.com (portal de jogos) respondeu 202 com corpo vazio em 03/12/2026: é a
+  // página de desafio do firewall. Fica só o site institucional, que responde normalmente.
   const urls = [
-    'https://gol.conmebol.com/',
-    'https://gol.conmebol.com/libertadores/',
-    'https://gol.conmebol.com/libertadores/fixture',
-    'https://gol.conmebol.com/sudamericana/',
-    'https://www.conmebol.com/',
     'https://www.conmebol.com/pt-br/libertadores/',
+    'https://www.conmebol.com/pt-br/sudamericana/',
   ];
   for (const u of urls) {
     const r = await ler('Conmebol', u, DE_NAVEGADOR);
@@ -122,7 +125,28 @@ async function conmebol() {
   }
 }
 
-await cbf();
-await fpf();
-await conmebol();
+// O site institucional da Conmebol tem um endpoint próprio de jogos, chamado pela página
+// de cada copa. O que ele cobre: só os jogos recentes e próximos, ou a temporada inteira?
+async function conmebolJogos() {
+  console.log('\n===== Conmebol: endpoint de jogos do site institucional =====');
+  const base = 'https://www.conmebol.com/wp-content/d31e2044-b9ad-4828-9ec8-895816eccb67/getOptaFixtures.php';
+  for (const comp of ['libertadores', 'sudamericana']) {
+    const r = await ler(`Conmebol jogos ${comp}`, `${base}?location=${comp}&timezone=-3`, { ...DE_NAVEGADOR, 'Referer': `https://www.conmebol.com/pt-br/${comp}/` });
+    if (!r.texto) continue;
+    const classes = [...new Set(r.texto.match(/class="[^"]+"/g) || [])].slice(0, 30).join(' ');
+    console.log('    classes: ' + amostra(classes, 700));
+    const linhas = r.texto.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<[^>]+>/g, '\n').replace(/[ \t]+/g, ' ').split('\n').map(l => l.trim()).filter(Boolean);
+    console.log(`    ${linhas.length} linhas de texto. Início:`);
+    console.log('      | ' + linhas.slice(0, 90).join(' · ').slice(0, 1800));
+    console.log('    Fim:');
+    console.log('      | ' + linhas.slice(-40).join(' · ').slice(0, 900));
+    const ids = [...new Set(r.texto.match(/match=([a-z0-9]{20,})/g) || [])];
+    console.log(`    ${ids.length} jogos com identificador próprio`);
+  }
+}
+
+const SO = (process.env.SO || 'tudo').toLowerCase();
+if (SO === 'tudo' || SO === 'cbf') await cbf();
+if (SO === 'tudo' || SO === 'fpf') await fpf();
+if (SO === 'tudo' || SO === 'conmebol') { await conmebol(); await conmebolJogos(); }
 console.log('\nfim da leitura direta');
