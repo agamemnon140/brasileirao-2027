@@ -6,13 +6,14 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { projetar, estadoDe, comNumeros, colunasDe, registroDe, normalizarRegistro, cfgDe, AJUSTES_PADRAO, N_SIMS, SEMENTE_RNG } from '../engine/projecao.mjs';
+import { projetar2028, N_SIMS_2028, SEMENTE_2028 } from '../engine/ano2028.mjs';
 
 export const RAIZ = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const ARQ = { projecao: 'data/2027/projecao.json', previsoes: 'predictions.jsonl', evolucao: 'data/2027/evolucao.json' };
 const ler = rel => JSON.parse(fs.readFileSync(path.join(RAIZ, rel), 'utf8'));
 
 export function lerEntradas() {
-  return { clubes: ler('data/2027/clubes.json').clubes, parametros: ler('data/2027/parametros.json'), competicoes: ler('data/2027/competicoes.json').competicoes, resultados: ler('data/2027/resultados.json').jogos };
+  return { clubes: ler('data/2027/clubes.json').clubes, parametros: ler('data/2027/parametros.json'), competicoes: ler('data/2027/competicoes.json').competicoes, resultados: ler('data/2027/resultados.json').jogos, base2028: ler('data/2027/base2028.json') };
 }
 
 const codigoDoMotor = () => fs.readdirSync(path.join(RAIZ, 'engine')).filter(a => a.endsWith('.mjs')).sort().map(a => a + '\n' + fs.readFileSync(path.join(RAIZ, 'engine', a), 'utf8')).join('\n');
@@ -30,6 +31,8 @@ export function impressoes(entradas, { nS = N_SIMS, seed = SEMENTE_RNG, ajustes 
     h.update(codigo);
     out[comp.id] = h.digest('hex').slice(0, 16);
   }
+  // a visão de 2028 depende de todas as competições e da base de 2026
+  out['2028'] = crypto.createHash('sha256').update(JSON.stringify({ comps: out, base: entradas.base2028, nS: N_SIMS_2028, seed: SEMENTE_2028 })).digest('hex').slice(0, 16);
   return out;
 }
 
@@ -61,7 +64,7 @@ export function rodar({ quando, nS = N_SIMS, seed = SEMENTE_RNG } = {}) {
     const ultimo = anteriores.filter(x => x.competicao === comp.id).at(-1), novo = registroDe(comp, proj.competicoes[comp.id], { quando, impressao: imp[comp.id] });
     if (!ultimo || (ultimo.entradas !== imp[comp.id] && JSON.stringify(normalizarRegistro(ultimo).times) !== JSON.stringify(novo.times))) novos.push(novo);
   }
-  const projecao = { _obs: 'Gerado por `node scripts/projetar.mjs --gravar` (a Action faz isso); não editar. É o que o app mostra ao abrir; o navegador só simula no "e se".', geradoEm: quando, impressoes: imp, ...proj };
+  const projecao = { _obs: 'Gerado por `node scripts/projetar.mjs --gravar` (a Action faz isso); não editar. É o que o app mostra ao abrir; o navegador só simula no "e se".', geradoEm: quando, impressoes: imp, ...proj, ano2028: projetar2028(entradas) };
   return { entradas, projecao, novos, evolucao: evolucaoDe([...anteriores, ...novos], entradas) };
 }
 

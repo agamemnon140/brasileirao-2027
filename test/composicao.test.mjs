@@ -15,6 +15,7 @@ const conjunto = (a, b, rotulo) => assert.deepEqual([...a].sort(), [...b].sort()
 test('clubes.json e competicoes.json estão em dia com o gerador', () => {
   assert.equal(txt('data/2027/clubes.json'), serializar(G.clubes), 'rode `npm run compor`');
   assert.equal(txt('data/2027/competicoes.json'), serializar(G.competicoes), 'rode `npm run compor`');
+  assert.equal(txt('data/2027/base2028.json'), serializar(G.base2028), 'rode `npm run compor`');
 });
 
 test('parametros.json é o fechamento de 03/12/2026, número por número', () => {

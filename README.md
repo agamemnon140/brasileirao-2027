@@ -16,6 +16,7 @@ decidido estão em [`docs/DECISOES.md`](docs/DECISOES.md); os backtests, em
 | Projeção (`scripts/projetar.mjs`, workflow "Publicar") | Calculada fora do navegador; arquivo de previsões desde a primeira |
 | Ingestão de resultados de 2027 | Não feita. O porteiro (`scripts/porteiro.mjs`) já decide o que ler; falta ligar as fontes |
 | Porteira de calibração (`eval/porteira.mjs`) | Fecha: zonas não pioram em 2022–2026 |
+| Visão de 2028 (`engine/ano2028.mjs`, [`docs/VISAO_2028.md`](docs/VISAO_2028.md)) | Séries, estados, copas e ranking de 2028, com as regras de vaga aplicadas a cada temporada sorteada. Premissa: os estaduais de 2027 repetem 2026 (o Paulistão é simulado); ranking aproximado |
 | Drift alternativo (`eval/drift.mjs`) | Nenhuma forma passa na régua; fica o drift 15. As copas não têm régua ainda |
 
 ## Rodar
@@ -80,6 +81,7 @@ aparelho, com as mesmas funções de `engine/`.
 | `competicoes.mjs` | Estado do modelo, formatos das ligas e do Paulistão, Monte Carlo |
 | `copas.mjs` | Sorteios, mata-mata da Série D, Copa do Brasil, Libertadores e Sul-Americana, altitude |
 | `projecao.mjs` | Das entradas ao que a tela mostra; composição de 2028; arquivo |
+| `ano2028.mjs` | As competições de 2027 sorteadas juntas e as regras de vaga de 2028: Série D, copas, estados e ranking |
 
 Regra herdada: `core.mjs` não muda de comportamento. Melhoria de modelo entra como parâmetro
 de quem chama, depois de medida no `eval/`.

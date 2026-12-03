@@ -43,7 +43,9 @@ export const MANUAL = {
   'D|GRUPO F03': '20101',
   // O app de 2026 chama o mesmo clube de dois jeitos em telas diferentes. Nome na projeção da
   // Copa do Brasil | UF → nome usado aqui (o das séries nacionais e da Série D projetada).
-  apelidos: { 'Barra|SC': 'Barra-SC', 'Ypiranga|RS': 'Ypiranga-RS', 'Rio Branco|AC': 'Rio Branco-AC', 'Potiguar|RN': 'Potiguar de Mossoró', 'União|TO': 'União Araguainense' }
+  apelidos: { 'Barra|SC': 'Barra-SC', 'Ypiranga|RS': 'Ypiranga-RS', 'Rio Branco|AC': 'Rio Branco-AC', 'Potiguar|RN': 'Potiguar de Mossoró', 'União|TO': 'União Araguainense',
+    // no Ranking Nacional de Clubes da CBF
+    'Rio Branco VN|ES': 'Rio Branco de Venda Nova', 'Nacional|PB': 'Nacional de Patos' }
 };
 
 // Tabela de uma fase de liga: pontos, vitórias, saldo, gols pró. Devolve os ids em ordem.
@@ -195,7 +197,15 @@ export function gerar() {
     const gols = d.tipo === 'estadual' ? { ...d.gols, descontoSerieA: P.descontoSerieANoPaulistao } : d.gols || extras[d.id].gols;
     return { ...d, ano: 2027, gols, ...(extras[d.id] || {}), times: times[d.id], tabela: tabelas[d.id] || null };
   });
+  // Base da visão de 2028 (fontes/base_2028.json, do app de 2026) com os nomes daqui.
+  const b28 = ler('data/2027/fontes/base_2028.json'), n28 = (nome, uf) => (nome === null ? null : MANUAL.apelidos[`${nome}|${uf}`] || nome);
+  const base2028 = { _obs: 'Gerado por `node scripts/compor2027.mjs` a partir de fontes/base_2028.json (app de 2026); não editar. Filas e ordens de 2026 que decidem vagas em 2028 e a base do Ranking Nacional de Clubes. Ver engine/ano2028.mjs.', origem: b28.origem,
+    serieD: { cotas: b28.serieD.cotas, fila: Object.fromEntries(Object.entries(b28.serieD.fila).map(([u, f]) => [u, f.map(t => n28(t, u))])), copaPaulista: b28.serieD.copaPaulista.map(t => n28(t, 'SP')) },
+    copaDoBrasil: { regionais: b28.copaDoBrasil.regionais.map(r => ({ ...r, ordem: r.ordem.map((t, k) => n28(t, r.ufs[k])) })),
+      ufs: Object.fromEntries(Object.entries(b28.copaDoBrasil.ufs).map(([u, U]) => [u, { estadual: { ...U.estadual, ordem: U.estadual.ordem.map(t => n28(t, u)) }, copas: U.copas.map(c => ({ ...c, ordem: c.ordem.map(t => n28(t, u)) })) }])) },
+    ranking: b28.ranking.map(r => ({ ...r, nome: n28(r.nome, r.uf) })) };
   return {
+    base2028,
     clubes: { _obs: 'Gerado por `node scripts/compor2027.mjs`; não editar. A situação de cada clube ao começar 2027, tirada dos jogos de 2026 da CBF: é o que a regra da força de partida lê (engine/forca.mjs). `dev` = pontos por jogo acima da média da liga em 2026, só para quem ficou na mesma série.', clubes },
     competicoes: { _obs: 'Gerado por `node scripts/compor2027.mjs` a partir de definicoes.json, dos jogos de 2026 e de fontes/; não editar.', competicoes }
   };
@@ -208,6 +218,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   if (!process.argv.includes('--conferir')) {
     fs.writeFileSync(path.join(RAIZ, 'data/2027/clubes.json'), serializar(g.clubes));
     fs.writeFileSync(path.join(RAIZ, 'data/2027/competicoes.json'), serializar(g.competicoes));
+    fs.writeFileSync(path.join(RAIZ, 'data/2027/base2028.json'), serializar(g.base2028));
     console.log('\ngravados data/2027/clubes.json e data/2027/competicoes.json');
   }
 }

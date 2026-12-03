@@ -138,7 +138,7 @@ export default function App({ inicial = {} }) {
           </>
         ))}
         {area === 'clube' && <Clube favorito={favorito} setFavorito={setFavorito} abrir={abrir} />}
-        {area === '2028' && <Ano2028 favorito={favorito} />}
+        {area === '2028' && <Ano2028 favorito={favorito} inicial={inicial.ano2028} />}
         {area === 'ajustes' && <Ajustes tema={tema} setTema={setTema} direcao={direcao} setDirecao={setDirecao} favorito={favorito} setFavorito={setFavorito} ajustes={ajustes} setAjustes={setAjustes} nPlacares={extras.length} limparPlacares={limparPlacares} />}
       </main>
 

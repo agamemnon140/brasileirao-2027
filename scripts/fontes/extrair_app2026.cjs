@@ -15,6 +15,7 @@ const { loadEngine } = require(path.join(REPO, 'scripts', 'engine.cjs'));
 const NS = parseInt(process.env.NS || '1500', 10), RAIZ = path.join(__dirname, '..', '..');
 const E = loadEngine(['DEFAULT_CFG', 'simMC', 'simMC_D', 'simMC_CB', 'parseTab', 'buildRNC', 'buildCB2027', 'build2027Alloc', 'sorteio2027', 'mergeRes',
   'applyQuadCAuto', 'applySdKoAuto', 'applyPoBAuto', 'applyCbAuto', 'CB27_UF', 'SD_TIMES', 'SD_INFO', 'SD27_CFG', 'EST_QUOTA_2027',
+  'EST_FILA_2027', 'EST_QUOTA_2027', 'CB27_REG', 'CB27_NAC_D', 'RNC_2026', 'rncOf', 'rncHistSerie', 'rncHistCB', 'rncEsp', 'ufOfTeam',
   'SA_RANKING', 'SA_TAB', 'SA_NM', 'SA_DATES', 'SA_RES', 'SB_RANKING', 'SB_TAB', 'SB_NM', 'SB_DATES', 'SB_RES', 'SC_RANKING', 'SC_TAB', 'SC_NM', 'SC_DATES', 'SC_RES']);
 const results = JSON.parse(fs.readFileSync(path.join(REPO, 'results.json'), 'utf8'));
 E.applyCbAuto(results.cb || []); E.applyPoBAuto(results.po_b || []); E.applySdKoAuto(results.ko_d || []); E.applyQuadCAuto(results.quad_c || []);
@@ -59,6 +60,28 @@ const copa = {
 };
 fs.writeFileSync(path.join(RAIZ, 'data/2027/fontes/serie_d_projetada.json'), JSON.stringify(serieD, null, 1) + '\n');
 fs.writeFileSync(path.join(RAIZ, 'data/2027/fontes/copa_do_brasil_projetada.json'), JSON.stringify(copa, null, 1) + '\n');
+// Base para a visão de 2028: as filas e as ordens de 2026 que decidem vagas (Série D e Copa
+// do Brasil) e os pontos do Ranking Nacional de Clubes que seguem valendo em 2028.
+const p26De = {}; // pontos de 2026 de quem não está no RNC 2026 (estreante em competição nacional)
+for (const [k, serie] of [['A', 'A'], ['B', 'B'], ['C', 'C'], ['D', 'D']]) for (const p of dash[k].probs) { const pos = k === 'D' ? p.posGe : p.posF; if (pos) p26De[p.time] = (p26De[p.time] || 0) + E.rncEsp(E.rncHistSerie(pos, serie)); }
+for (const p of dash.CB.probs) p26De[p.time] = (p26De[p.time] || 0) + E.rncEsp(E.rncHistCB(p));
+const noRanking = new Set(rnc.clubes.filter(c => c.app).map(c => c.app));
+const base2028 = {
+  _obs: 'Gerado por scripts/fontes/extrair_app2026.cjs; não editar. O que o app de 2026 sabe e a visão de 2028 reaproveita: a fila de cada federação para as vagas da Série D (EST_FILA_2027) e as cotas (EST_QUOTA_2027); a classificação geral de cada estadual de 2026, as copas estaduais e as copas regionais que dão vaga na Copa do Brasil (CB27_UF, CB27_REG); e o Ranking Nacional de Clubes (RNC 2026 oficial, a soma s5 dos pontos de 2021 a 2025 e os pontos de 2026, p26, que saem dos resultados de 2026). Clube fora do RNC 2026 entra só com p26, e sem os pontos de Copa do Brasil de quem caiu antes da 5ª fase.',
+  origem,
+  serieD: { cotas: E.EST_QUOTA_2027, fila: Object.fromEntries(Object.entries(E.EST_FILA_2027).map(([u, f]) => [u, f.map(e => e.n || null)])),
+    // em São Paulo a quarta vaga é da Copa Paulista; as outras saem da classificação do Paulistão
+    copaPaulista: E.EST_FILA_2027.SP.filter(e => /Copa Paulista/.test(e.via)).map(e => e.n) },
+  copaDoBrasil: {
+    regionais: E.CB27_REG.map(r => ({ nome: r.k.replace(/ 2026$/, ''), ordem: r.ordem, ufs: r.uf })),
+    ufs: Object.fromEntries(Object.entries(E.CB27_UF).map(([u, U]) => [u, { estadual: { nome: U.est.comp.replace(/ 2026.*$/, ''), vagas: U.est.vagas, ordem: U.est.ordem },
+      copas: U.copas.map(c => ({ nome: c.nome.replace(/ 2026$/, ''), vagas: c.vagas, decidida: c.st === 'ok', ordem: [c.dono].concat(c.ordem || []).filter(Boolean) })) }]))
+  },
+  ranking: rnc.clubes.map(c => ({ nome: c.app || c.n, uf: c.u, rnc26: c.rnc26, s5: c.s5, p26: +c.p26.toFixed(2) }))
+    .concat(Object.entries(p26De).filter(([t]) => !noRanking.has(t) && !E.rncOf(t)).map(([t, v]) => ({ nome: t, uf: E.ufOfTeam(t), rnc26: 0, s5: 0, p26: +v.toFixed(2) })))
+};
+fs.writeFileSync(path.join(RAIZ, 'data/2027/fontes/base_2028.json'), JSON.stringify(base2028, null, 1) + '\n');
+console.log('Base de 2028:', base2028.ranking.length, 'clubes no ranking,', Object.values(base2028.serieD.fila).flat().length, 'nomes nas filas da Série D');
 console.log('Série D:', serieD.grupos.flatMap(g => g.times).filter(t => t.nome).length, 'clubes com nome,', serieD.grupos.flatMap(g => g.times).filter(t => !t.nome).length, 'vaga(s) em aberto');
 console.log('Copa do Brasil:', copa.clubes.filter(c => c.p >= 99.95).length, 'certos de', copa.clubes.length, 'listados');
 })().catch(e => { console.error(e); process.exit(1); });

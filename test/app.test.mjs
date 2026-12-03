@@ -116,6 +116,16 @@ test('clube, 2028 e ajustes', () => {
   assert.ok(!app.CLUBES.some(c => c.startsWith('Vaga em aberto') || c === 'Boca Juniors'), 'vaga e clube estrangeiro não são escolhíveis');
   const y = tela({ area: '2028' }); ver(y, '2028');
   assert.ok(y.includes('Série A de 2028: 20 vagas') && y.includes('Flamengo') && y.includes('sobe da Série B') && y.includes('Premissa') && y.includes('Estados'));
+  for (const [ini, textos] of [[{ serie: 'D' }, ['Série D de 2028: 96 vagas', 'vaga do estado', 'ranking da CBF', 'vaga sem dono']], [{ aba: 'estados' }, ['Clubes de cada estado em 2028', 'Série D', 'SP']],
+    [{ aba: 'copas' }, ['Brasileiros na Libertadores de 2028', 'Grupos', 'Pré', 'Flamengo']], [{ aba: 'copas', copa: 'sula' }, ['Brasileiros na Sul-Americana de 2028']],
+    [{ aba: 'copas', copa: 'cb' }, ['Copa do Brasil de 2028: 128 vagas', '2ª fase', 'Paysandu']], [{ aba: 'ranking' }, ['Ranking Nacional de Clubes de 2028', 'Aproximado', 'Flamengo']]]) {
+    const t = tela({ area: '2028', ano2028: ini }); ver(t, '2028 ' + JSON.stringify(ini));
+    for (const x of [...textos, 'Premissas de 2028', 'repetem a classificação de 2026']) assert.ok(t.includes(x), `2028 ${JSON.stringify(ini)}: ${x}`);
+    assert.ok(!t.includes('ainda sem números'), 'nenhuma aba de 2028 fica vazia');
+  }
+  const nor = tela({ area: 'clube', favorito: 'Noroeste' });
+  assert.ok(nor.includes('joga a Série D de 2028') && nor.includes('Copa do Brasil de 2028'), 'clube sem série nacional: a chance de entrar na Série D de 2028');
+  assert.ok(tela({ area: 'clube', favorito: 'Flamengo' }).includes('Libertadores de 2028'));
   const aj = tela({ area: 'ajustes' }); ver(aj, 'ajustes');
   for (const x of ['Súmula', 'Gramado', 'Canarinho', 'Gramado é o padrão', 'Do aparelho', 'Conservador', 'Clube favorito', 'Nenhum placar digitado', '20.000 temporadas']) assert.ok(aj.includes(x), x);
 });

@@ -330,9 +330,10 @@ Pedido do dono: "criar a aplicação com o desenho discutido; análise de xG fic
 | Porteiro (decisão 13) | `scripts/porteiro.mjs` | A regra está pronta e testada; o gatilho diário entra com a ingestão |
 | Porteira de calibração (decisão 7) | `eval/porteira.mjs`, `eval/out/porteira.txt` | Fecha; números abaixo |
 
-**O que tem estrutura e não tem números**, com o motivo na própria tela: na área 2028,
-Estados, Copas e Ranking. Série D, Copa do Brasil, Libertadores e Sul-Americana ganharam
-números em 03/12, sobre listas e sorteios projetados (seção "Série D, copas e drift").
+**O que tem estrutura e não tem números**: nada, desde 03/12. Série D, Copa do Brasil,
+Libertadores e Sul-Americana ganharam números sobre listas e sorteios projetados (seção
+"Série D, copas e drift"); Estados, Copas e Ranking de 2028, sobre a premissa de que os
+estaduais de 2027 repetem 2026 (`docs/VISAO_2028.md`).
 
 **Decidido durante a construção, sem pergunta ao dono. Cada um é uma linha para inverter.**
 
@@ -594,8 +595,8 @@ substitui o sorteio simulado, fase a fase.
 7. Competições, na ordem do calendário. Com números desde 03/12: Paulistão A1 e A2, Séries
    A, B e C, e, sobre lista e sorteio projetados, Série D, Copa do Brasil, Libertadores e
    Sul-Americana. Falta trocar cada projeção pela lista e pela chave oficiais quando saírem
-   (Copa do Brasil primeiro: começa em 06/01). Área 2028: a composição das séries existe,
-   com os seis que sobem da Série D; faltam Estados, Copas e Ranking.
+   (Copa do Brasil primeiro: começa em 06/01). Área 2028: completa desde 03/12, com as
+   premissas de `docs/VISAO_2028.md`.
 
 ## Fontes
 
@@ -613,4 +614,5 @@ substitui o sorteio simulado, fase a fase.
 - Classificados à Libertadores de 2027 por país (26/11/2026): https://www.tnh1.com.br/noticia/nid/veja-todos-os-times-ja-classificados-para-a-libertadores-2027/
 - Brasileiros e estrangeiros na Sul-Americana de 2027 (03/12/2026): https://www.band.com.br/esportes/futebol/copa-sul-americana/copa-sul-americana-2027-veja-os-seis-brasileiros-classificados e https://www.faroldabahia.com.br/noticia/seis-clubes-brasileiros-garantem-vaga-na-sul-americana-de-2027
 - Série D e Copa do Brasil de 2027 projetadas: app de 2026, https://github.com/agamemnon140/brasileiro-2026 (`build2027Alloc`, `sorteio2027`, `buildCB2027`)
+- Visão de 2028 (premissas, regras e limites): `docs/VISAO_2028.md`; no Projeto, `claude/brasileirao_2027_visao_2028.md`
 - Registros anteriores no Projeto: `claude/avaliacao_2026_decisoes.md`, `claude/avaliacao_2026_resultados.md`, `claude/paulistao_2027_decisoes.md`
