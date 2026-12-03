@@ -1,0 +1,40 @@
+// FECHAMENTO de 03/12/2026: tudo o que foi adotado para o futebol brasileiro e o Paulistão,
+// num ajuste só, e a conferência de que as peças juntas não se atrapalham.
+//
+//   node eval/consolidado.mjs
+//
+// Peças: o desenho da força de partida (eval/desenho.mjs), o degrau paulista por divisão e o
+// desconto do clube de Série A dentro do Paulistão. Replay com Séries A a D, Copa do Brasil e
+// Paulistão; todas as competições com peso 1. Contra duas bases, pela régua R1:
+//   mínima   só o degrau da divisão, todos iguais dentro dela, sem degrau paulista
+//   anterior memória e promovido só na Série A, com degrau paulista (o que tinha passado antes)
+// Os parâmetros impressos no fim (ajuste com 2022–2026) são os que valem para 2027.
+import fs from 'node:fs';
+import path from 'node:path';
+import { RAIZ } from './lib/dados.mjs';
+import { preverEstadual, fitDe } from './estadual.mjs';
+import { DESENHO, INTENSIDADE } from './desenho.mjs';
+import { contextoDe, COL } from './lib/sementes.mjs';
+import { regraR1, linhaR1, ANOS_ESCOLHA, ANO_CONFIRMA } from './lib/metricas.mjs';
+
+const TODOS = [...ANOS_ESCOLHA, ANO_CONFIRMA], FINAL = { ...DESENHO, sp: true, spA: true };
+const rodar = (v, opt) => Object.fromEntries(TODOS.map(a => [a, preverEstadual(a, v, opt)]));
+const F = rodar(FINAL, { intensidade: INTENSIDADE }), minima = rodar({}), anterior = rodar({ memoria: ['A'], troca: ['subiu|A'], sp: true }), saida = {};
+const l = (n, b, f) => { const r = regraR1(F, b, f); saida[n] = r; console.log(linhaR1(n, r)); };
+l('fechamento × base mínima [todos os jogos]', minima); l('fechamento × base anterior [todos os jogos]', anterior);
+for (const [n, f] of [['Série A', 'A'], ['Série B', 'B'], ['Série C', 'C'], ['Série D', 'D'], ['Copa do Brasil', 'CB'], ['Paulistão', 'SP']]) l(`   fechamento × base mínima [${n}]`, minima, x => x.jogo.comp === f);
+const f = fitDe(TODOS, FINAL), c = (j, k = 1) => `${f.b[j] * k >= 0 ? '+' : ''}${(f.b[j] * k).toFixed(3)}`, cb = contextoDe(f.b, 'CB'), sp = contextoDe(f.b, 'SP');
+const P = { degrau: Object.fromEntries(Object.entries(COL.nivel).map(([k, j]) => [k, +f.b[j].toFixed(3)])), serieA: { memoria: +f.b[COL.memoria.A].toFixed(3), promovido: +f.b[COL.troca['subiu|A']].toFixed(3) },
+  serieB: { g12: +f.b[COL.g12B].toFixed(3), rebaixado: +(f.b[COL.troca['caiu|B']] * 0.5).toFixed(3) }, serieD: { rebaixado: +(f.b[COL.troca['caiu|D']] * 0.5).toFixed(3), estreante: +(f.b[COL.troca['novo|D']] * 0.5).toFixed(3) },
+  estado: Object.fromEntries(Object.entries(COL.uf).map(([k, j]) => [k, +(f.b[j] * 0.5).toFixed(3)])), paulista: Object.fromEntries(Object.entries(COL.sp).map(([k, j]) => [k, +f.b[j].toFixed(3)])), descontoSerieANoPaulistao: +f.b[COL.spA].toFixed(3),
+  copaDoBrasil: { total: +cb.total.toFixed(2), pesoCasaPelosGols: +cb.pesoCasa.toFixed(3), pesoCasaAdotado: 0.60 }, paulistao: { total: +sp.total.toFixed(2), pesoCasa: +sp.pesoCasa.toFixed(3) }, ridgeUf: f.ridgeUf, jogos: f.jogos };
+saida.parametros2027 = P;
+console.log(`\nParâmetros para 2027 (ρ; um ajuste só com ${f.jogos} jogos de 2022–2026; já na intensidade adotada):`);
+console.log(`  degrau da divisão (A = 0): ${Object.entries(P.degrau).map(([k, v]) => `${k === 'N' ? 'sem série' : k} ${v}`).join('  ')}`);
+console.log(`  Série A: memória ${P.serieA.memoria} por ponto por jogo; promovido ${P.serieA.promovido}`);
+console.log(`  Série B: G12 ${P.serieB.g12} (inteiro); rebaixado ${P.serieB.rebaixado} (metade)`);
+console.log(`  Série D: rebaixado ${P.serieD.rebaixado}; estreante ${P.serieD.estreante} (metades)`);
+console.log(`  estado, Série D e sem série (metade): ${Object.entries(P.estado).map(([k, v]) => `${k} ${v}`).join(' ')}`);
+console.log(`  degrau paulista: ${Object.entries(P.paulista).map(([k, v]) => `${k === 'N' ? 'sem série' : k} ${v}`).join('  ')} | desconto do clube de Série A dentro do Paulistão: ${P.descontoSerieANoPaulistao}`);
+console.log(`  Copa do Brasil entre iguais: ${P.copaDoBrasil.total} gols (mando pelos gols ${P.copaDoBrasil.pesoCasaPelosGols}; adotado 0,60) | Paulistão entre iguais: ${P.paulistao.total} gols, mandante ${P.paulistao.pesoCasa}`);
+fs.writeFileSync(path.join(RAIZ, 'eval', 'out', 'consolidado.json'), JSON.stringify(saida, null, 1) + '\n');

@@ -19,6 +19,7 @@ a coleta não tem fonte de xG por jogo; o substituto por finalizações não foi
 | Peso da Copa do Brasil na força: 0 · 0,5 · 1,5 · 2 contra 1 | Nenhum bate o 1 | 1,5 e 2 pioram; 0 e 0,5 empatam |
 | Peso do jogo continental na força do brasileiro: 0 · 0,5 contra 1 | Nenhum bate o 1 | diferenças abaixo de 0,0005 |
 | Um motor só (brasileiro entra na copa continental com a força do motor) | Não piora; ganho não fecha o intervalo | −0,0026 [−0,0058; +0,0006] |
+| **Desenho de partida fechado**: A com memória e promovido; B com G12 e rebaixado; C sem ajuste; D com rebaixado, estreante e estado pela metade | **Passa** | −0,0015 sobre a variante só-Série-A; −0,0026 sobre todos iguais; passa em A, B e D separadamente |
 | **Degrau paulista** (clube de SP de divisão baixa acima da média nacional da divisão) | **Passa** | −0,0017 em todos os jogos; −0,0103 nos do Paulistão |
 | Peso do estadual na força: 0 · 0,5 · 1,5 · 2 contra 1 | Nenhum bate o 1 | 0, 1,5 e 2 pioram; 0,5 empata |
 | Peso menor do estadual só para clubes da Série A: 0 · 0,5 contra 1 | Nenhum bate o 1 | diferenças abaixo de 0,0001 |
@@ -225,19 +226,19 @@ Chapecoense: a Série B de 2027 tem dois clubes do G12, e este fator decide a pa
 | Série | Partida | Valor (ρ) |
 |---|---|---|
 | A | memória e promovido, coeficiente inteiro | 0,31 por ponto por jogo; promovido −0,11 |
-| B | rebaixado e G12, metade do coeficiente; nada para o promovido | rebaixado +0,05; G12 +0,13 |
+| B | G12 com o coeficiente inteiro (decisão do dono), rebaixado com metade; nada para o promovido | G12 +0,26; rebaixado +0,05 |
 | C | nenhum ajuste | — |
 | D | rebaixado, estreante e estado, metade do coeficiente | rebaixado +0,06; estreante −0,04; estado de −0,37 (AC) a +0,19 (DF) |
 
 | Contra | 2022–2025 | Anos | 2026 | R1 |
 |---|---|---|---|---|
-| Só Série A (KA), todos os jogos | −0,0014 [−0,0022; −0,0006] | 4/4 | −0,0029 [−0,0051; −0,0008] | **passa** |
-| Todos iguais (K0), todos os jogos | −0,0025 [−0,0035; −0,0013] | 4/4 | −0,0045 [−0,0072; −0,0020] | **passa** |
+| Só Série A (KA), todos os jogos | −0,0015 [−0,0023; −0,0006] | 4/4 | −0,0029 [−0,0051; −0,0008] | **passa** |
+| Todos iguais (K0), todos os jogos | −0,0026 [−0,0037; −0,0014] | 4/4 | −0,0045 [−0,0072; −0,0020] | **passa** |
 | K0, só Série A | −0,0038 [−0,0070; −0,0005] | 4/4 | −0,0080 | passa |
-| K0, só Série B | −0,0015 [−0,0026; −0,0004] | 4/4 | −0,0008 | passa |
+| K0, só Série B | −0,0020 [−0,0039; −0,0001] | 4/4 | −0,0008 | passa |
 | K0, só Série C | +0,0000 | 1/4 | +0,0001 | sem efeito |
 | K0, só Série D | −0,0027 [−0,0048; −0,0006] | 4/4 | −0,0073 [−0,0124; −0,0021] | passa |
-| K0, só Copa do Brasil | −0,0044 [−0,0099; +0,0012] | 3/4 | −0,0010 | não fecha |
+| K0, só Copa do Brasil | −0,0040 [−0,0096; +0,0019] | 3/4 | −0,0010 | não fecha |
 
 Degraus da divisão nesse ajuste: B −0,42, C −0,46, D −0,86, sem série −1,09 (a Série D sai um
 pouco mais baixa que antes porque parte do nível passa para o degrau do estado).
@@ -502,6 +503,27 @@ há outro estadual na base.
 Não rodou. A regra R2 é "só com xG de verdade", e a coleta não tem hoje uma fonte de xG por
 jogo das Séries A a D. O que há em mãos são finalizações de 2017 a 2023, que a regra exclui.
 
+## 7. Fechamento
+
+Decisões do dono em 03/12, depois das perguntas: o desenho de partida da seção 1 com o G12
+inteiro; peso 1 em toda competição; estrangeiro por país e altitude do jogo (reta), sem a
+ordem dentro do país; mando da Copa do Brasil em 0,60; degrau paulista e desconto do clube de
+Série A dentro do Paulistão. A tabela de valores está em `docs/DECISOES.md`, seção
+"Fechamento de 03/12/2026", e sai de `node eval/consolidado.mjs` (um ajuste só, 9.360 jogos).
+
+Tudo junto, com Séries A a D, Copa do Brasil e Paulistão no mesmo replay:
+
+| Contra | 2022–2025 | Anos | 2026 | R1 |
+|---|---|---|---|---|
+| Base mínima (só o degrau da divisão) | −0,0043 [−0,0059; −0,0027] | 4/4 | −0,0067 [−0,0102; −0,0033] | **passa** |
+| O que tinha passado antes das perguntas (só Série A, com degrau paulista) | −0,0017 [−0,0026; −0,0008] | 4/4 | −0,0027 [−0,0047; −0,0008] | **passa** |
+
+Por competição, contra a base mínima: Série A −0,0048, Série C −0,0031, Série D −0,0025 e
+Paulistão −0,0143 fecham o intervalo; Série B (−0,0012 [−0,0031; +0,0007], 2 de 4 anos) e
+Copa do Brasil (−0,0021) não fecham. A Série B rende menos aqui do que no teste do desenho
+sozinho (−0,0020): com o Paulistão no replay, a força dos paulistas da B chega à liga já
+mexida pelo estadual. A Série C melhora sem ter ajuste próprio, pelo degrau paulista.
+
 ## Ressalvas
 
 - O intervalo reamostra jogos, não clubes. Erros do mesmo clube andam juntos, então os
@@ -532,7 +554,8 @@ node eval/estadual.mjs        # seção 5
 node eval/partida_por_serie.mjs   # seção 1, série por série
 node eval/intensidade.mjs         # seção 1, intensidade dos ajustes
 node eval/serie_b.mjs             # seção 1, variações da Série B
-node eval/desenho.mjs             # seção 1, o desenho que passa e os valores para 2027
+node eval/desenho.mjs             # seção 1, o desenho que passa
+node eval/consolidado.mjs         # seção 7, tudo junto e os parâmetros para 2027
 ```
 
 Saídas em `eval/out/`. Coleta: mudar `scripts/coleta/pedido.json` num ramo `eval/**` dispara o

@@ -27,9 +27,9 @@ construção dele começa quando o dono pedir.
 | 5 | Calibração: adoção | "Jogo a jogo também conta". `pesoCasa` 0,60 nas quatro ligas, valor único. Total de gols da Série D em 2,31. m 1,23 no "sem objetivo", com marca nos jogos. Confronto direto no desempate, depois sorteio. Parâmetros inertes (`kElo`, `homeAdv`, `targetRatio`) fora da tela. Drift 15, preset Conservador e modo ATK/DEF ficam | Pela régua de zona nada passa, porque mando e gols não mexem na tabela; jogo a jogo o erro é medido e sistemático. Conferido com a temporada de 2026 completa: não piora |
 | 6 | Peso de casa por série | Descartado. Fica o valor único | Testado em 03/12: a diferença entre séries não tem sentido único e nenhum peso diferenciado bate o único com um ano de fora |
 | 7 | Porteira de calibração | O motor novo só entra se a calibração não piorar em 2022–2026, conferida por faixa fina (caudas incluídas), por quarto do campeonato e também jogo a jogo. Drift alternativo (menor, ou que cai no fim do campeonato) é testado com régua fixada antes: melhorar a faixa de 70–80% sem piorar o "quase certo" | As probabilidades honestas são o principal ativo do modelo, e 2027 muda a atualização da força |
-| 8 | Força de partida | Memória por série, medida. Partida = degrau da divisão + desvio do clube em 2026 × memória da série + ajuste medido de quem trocou de divisão + degrau do estado para quem não tem série nacional (candidata). Ataque e defesa simétricos; herdá-los separados é candidata só na Série A. Os números finais saem do backtest com a Copa do Brasil de 2022–2026 | Nem continuar nem zerar: o ano anterior se repete pela metade na A, um terço em B e C e quase nada na D |
-| 9 | O que mexe na força | Toda competição alimenta, cada família com peso medido; liga nacional vale 1. No estadual mede-se um peso único e testa-se à parte um peso menor para clubes da Série A. Peso diferente de 1 só entra se bater o 1 com um ano de fora | Pedido do dono ("tudo alimenta, com pesos diferentes; importante testar"). A primeira medida mostra sinal do Paulistão abaixo da Série A |
-| 10 | Clubes estrangeiros | Degrau do país + classificação no último torneio nacional do clube. Medidos nos jogos continentais de 2022–2026. Só se publica força de estrangeiro depois do backtest | Mais fácil de testar e pega o clube de pouca tradição que está em boa fase |
+| 8 | Força de partida | **Fechada em 03/12 depois do backtest.** Degrau da divisão para todos. Série A: memória do ano anterior e ajuste de quem subiu, efeito inteiro. Série B: clube do G12 com efeito inteiro e rebaixado com metade; nada para o promovido. Série C: nenhum ajuste. Série D: rebaixado da C, estreante e degrau do estado, metade do efeito. Ataque e defesa simétricos. Valores na seção "Fechamento de 03/12/2026" | O que mudou em relação ao plano: a memória só se sustenta na Série A; em B e D o que vale é de onde o clube veio, e com efeito menor que o medido; na C nada ajuda. O conjunto passa na régua R1 em todos os jogos |
+| 9 | O que mexe na força | **Fechada em 03/12: toda competição alimenta com peso 1** — liga nacional, Copa do Brasil, copa continental e estadual. No Paulistão o clube de Série A joga com um desconto que vale só dentro do estadual | Testado: nenhum peso diferente de 1 bateu o 1 em nenhuma família, nem o peso menor só para clubes da Série A. A hipótese do time de pré-temporada apareceu no nível (o desconto), não no peso |
+| 10 | Clubes estrangeiros | **Fechada em 03/12: degrau do país + altitude do jogo** (reta, pela subida do visitante). A classificação doméstica do clube fica de fora | O degrau do país e a altitude passam com folga; a ordem dentro do país falhou na régua por menos de 0,0001 e pediria coletar a classificação de dez países |
 | 11 | Poupar jogadores | Medir antes. Estudo com jogos de liga colados em mata-mata de copa, régua fixada antes de ver os números. Só vira ajuste se passar, com chave nos ajustes e marca no jogo | Mesmo rito do "sem objetivo" |
 | 12 | Onde a projeção é calculada | A Action roda o Monte Carlo, publica a projeção e grava o arquivo de previsões. O navegador só simula no "e se" (placar digitado ou ajuste alterado) | O app abre com os números prontos e a tela passa a ser igual ao arquivado |
 | 13 | Agenda da Action | Porteiro diário: um gatilho de madrugada que consulta o calendário guardado no repo. Sem jogo encerrado desde a última leitura, termina sem tocar em fonte; com jogo, lê só as competições que jogaram | Agenda orientada às rodadas, robusta a remarcação |
@@ -197,7 +197,8 @@ O que a régua decidiu:
 | Vale integrar o Paulistão? | Brasil → Paulistão: prever o estadual com a força nacional do clube, contra um Paulistão isolado com todos iguais, dá −0,0136 [−0,0229; −0,0037], 4 de 4 anos. Paulistão → Brasil: desligar o estadual não muda os jogos nacionais dos paulistas em 2022–2025 (0,0000) e piora em 2026 (+0,0061 [+0,0017; +0,0104]) | Uma força só |
 | Peso do estadual na força | Nenhum peso bate o 1 (0, 1,5 e 2 pioram). Grade fina de 0,5 a 0,9: curva chata em 2022–2025 (no máximo −0,0002) e todos piores em 2026. Só nos jogos nacionais dos clubes paulistas o tamanho é quatro vezes maior e o veredito é o mesmo: 2022–2025 inclina para menos de 1 sem fechar o intervalo (0,7: −0,0005), 2026 inclina contra (0,7: +0,0012 [+0,0001; +0,0023]). Peso menor só para clubes da Série A: sem diferença | 1 para todos |
 
-Seis pontos ficaram na divisa e esperam a palavra do dono:
+Seis pontos ficaram na divisa da régua. Como cada um foi fechado está em "Fechamento de
+03/12/2026", logo abaixo; o texto a seguir é o registro do que foi medido:
 
 1. **Ordem do clube dentro do país**, por cima do degrau do país (decisão 10): −0,0020, IC
    [−0,0040; +0,0000], melhora nos 4 anos e em 2026. Falha no critério do intervalo por menos
@@ -271,6 +272,42 @@ Série D medido na Copa do Brasil (razão de gols de 5,2 contra a A) é bem maio
 no Paulistão (2,2), porque o clube paulista de divisão baixa está acima da média nacional; a
 identidade de clube pela API da CBF precisa de nome, cidade e UF do estádio (27 clubes
 trocaram de id entre 2021 e 2026).
+
+## Fechamento de 03/12/2026
+
+O que vale para 2027, depois dos backtests e das perguntas do dono. Força em ρ (logaritmo:
+ataque = e^ρ, defesa = e^−ρ); os valores brasileiros vêm de um ajuste só, com 9.360 jogos de
+2022–2026 (`node eval/consolidado.mjs`).
+
+| Parâmetro | Valor | Como foi fechado |
+|---|---|---|
+| Degrau da divisão (Série A = 0) | B −0,43, C −0,48, D −0,84, sem série −1,09 | medido |
+| Série A | memória 0,31 por ponto por jogo acima da média; promovido −0,11 | passou na régua |
+| Série B | G12 +0,26 (efeito inteiro); rebaixado +0,045 (metade); promovido sem ajuste | G12 a 100%: decisão do dono. Rebaixado mantido por recomendação, sem objeção |
+| Série C | nenhum ajuste | nada passou |
+| Série D | rebaixado +0,065, estreante −0,035, estado pela metade (de −0,37 no AC a +0,20 no DF) | desenho aprovado pelo dono; passa na régua com a meia intensidade |
+| Clube paulista | degrau paulista por divisão: B −0,02, C +0,10, D +0,29, sem série +0,46 | passou na régua |
+| Clube de Série A dentro do Paulistão | desconto de 0,19, só nos jogos do estadual | por recomendação; o dono não respondeu à pergunta — confirmar |
+| Clube estrangeiro | ARG −0,05, COL −0,25, ECU −0,27, URU −0,29, PAR −0,30, CHI −0,33, PER −0,48, VEN −0,64, BOL −0,80 | passou na régua |
+| Altitude do jogo | 0,37 por km de subida do visitante acima de 1.500 m, dos dois lados | reta: recomendação, sem objeção |
+| Ordem do clube dentro do país | fora | recomendação, sem objeção |
+| Peso na força | 1 em toda competição | nenhum peso bateu o 1 |
+| Ligas | fatia do mandante 0,60; gols A 2,46, B 2,13, C 2,23, D 2,31 | decisão 5 |
+| Copa do Brasil | fatia do mandante 0,60; 2,10 gols entre iguais | 0,60 por recomendação, sem objeção |
+| Copas continentais | fatia do mandante 0,563; 2,25 gols entre iguais | medido |
+| Paulistão | fatia do mandante 0,563; 2,24 gols entre iguais | medido |
+
+Conferência do conjunto, com Séries A a D, Copa do Brasil e Paulistão no mesmo replay:
+contra a base mínima (só o degrau da divisão), −0,0043 [−0,0059; −0,0027], 4 de 4 anos, 2026
+−0,0067 [−0,0102; −0,0033]; contra o que tinha passado antes das perguntas (memória só na
+Série A, com degrau paulista), −0,0017 [−0,0026; −0,0008], 4 de 4 anos, 2026 −0,0027
+[−0,0047; −0,0008]. Passa nos quatro critérios nos dois casos.
+
+Ressalvas que acompanham o fechamento: a meia intensidade saiu de uma grade de quatro
+valores; o G12 são quatro campanhas e entrou inteiro por decisão do dono (pela régua,
+passava até 75%); os degraus dos países vêm do estudo continental, feito com a variante
+só-Série-A, e mudam na segunda casa com a partida final; estado, degrau paulista e desconto
+valem só onde foram medidos (o Paulistão é o único estadual da base).
 
 ## Sonda de fontes (03/12/2026)
 

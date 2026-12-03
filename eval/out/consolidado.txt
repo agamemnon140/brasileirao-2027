@@ -1,0 +1,17 @@
+fechamento × base mínima [todos os jogos]: 2022–25 −0.0043 [−0.0059; −0.0027] n=7394 · anos 4/4 (−0.0044 −0.0016 −0.0056 −0.0055) · 2026 −0.0067 [−0.0102; −0.0033] n=1966 · calib 0.75→0.84 pp · ADOTA (passa em tudo)
+fechamento × base anterior [todos os jogos]: 2022–25 −0.0017 [−0.0026; −0.0008] n=7394 · anos 4/4 (−0.0023 −0.0009 −0.0027 −0.0009) · 2026 −0.0027 [−0.0047; −0.0008] n=1966 · calib 1.00→0.84 pp · ADOTA (passa em tudo)
+   fechamento × base mínima [Série A]: 2022–25 −0.0048 [−0.0081; −0.0015] n=1520 · anos 4/4 (−0.0038 −0.0045 −0.0049 −0.0061) · 2026 −0.0076 [−0.0151; −0.0004] n=380 · calib 1.22→1.47 pp · ADOTA (passa em tudo)
+   fechamento × base mínima [Série B]: 2022–25 −0.0012 [−0.0031; +0.0007] n=1520 · anos 2/4 (−0.0052 +0.0013 +0.0008 −0.0015) · 2026 −0.0002 [−0.0014; +0.0009] n=384 · calib 1.01→1.08 pp · não adota (falha a, falha b)
+   fechamento × base mínima [Série C]: 2022–25 −0.0031 [−0.0054; −0.0010] n=864 · anos 4/4 (−0.0031 −0.0001 −0.0069 −0.0025) · 2026 −0.0059 [−0.0164; +0.0049] n=216 · calib 0.53→0.54 pp · ADOTA (passa em tudo)
+   fechamento × base mínima [Série D]: 2022–25 −0.0025 [−0.0049; −0.0001] n=2040 · anos 3/4 (+0.0002 −0.0028 −0.0037 −0.0039) · 2026 −0.0080 [−0.0137; −0.0023] n=610 · calib 1.71→1.64 pp · ADOTA (passa em tudo)
+   fechamento × base mínima [Copa do Brasil]: 2022–25 −0.0021 [−0.0092; +0.0054] n=488 · anos 2/4 (+0.0008 +0.0037 −0.0090 −0.0038) · 2026 −0.0009 [−0.0163; +0.0143] n=154 · calib 2.21→1.85 pp · não adota (falha a, falha b)
+   fechamento × base mínima [Paulistão]: 2022–25 −0.0143 [−0.0234; −0.0053] n=962 · anos 4/4 (−0.0179 −0.0035 −0.0182 −0.0178) · 2026 −0.0177 [−0.0359; −0.0004] n=222 · calib 4.48→1.71 pp · ADOTA (passa em tudo)
+
+Parâmetros para 2027 (ρ; um ajuste só com 9360 jogos de 2022–2026; já na intensidade adotada):
+  degrau da divisão (A = 0): B -0.427  C -0.483  D -0.835  sem série -1.092
+  Série A: memória 0.309 por ponto por jogo; promovido -0.112
+  Série B: G12 0.263 (inteiro); rebaixado 0.045 (metade)
+  Série D: rebaixado 0.065; estreante -0.035 (metades)
+  estado, Série D e sem série (metade): AC -0.369 AL 0.054 AM -0.023 AP -0.222 BA 0.001 CE -0.001 DF 0.198 ES 0.089 GO 0.111 MA -0.038 MG 0.049 MS -0.005 MT 0.08 PA -0.069 PB 0.065 PE 0.094 PI -0.078 PR 0.122 RJ 0.081 RN 0.038 RO -0.098 RR -0.252 RS 0.071 SC 0.138 SE 0.073 SP 0 TO -0.108
+  degrau paulista: B -0.016  C 0.097  D 0.286  sem série 0.457 | desconto do clube de Série A dentro do Paulistão: -0.189
+  Copa do Brasil entre iguais: 2.1 gols (mando pelos gols 0.612; adotado 0,60) | Paulistão entre iguais: 2.24 gols, mandante 0.563

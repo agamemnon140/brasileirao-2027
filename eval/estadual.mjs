@@ -35,7 +35,7 @@ const B = carregarBrasil(), P = carregarPaulistao(), TODOS = [...ANOS_ESCOLHA, A
 const memo = {};
 // Com degrau paulista: um ajuste só, jogos nacionais e do Paulistão juntos. Sem: a força vem do
 // ajuste nacional, e o Paulistão só fornece os seus gols e o seu mando (Poisson com a força fixa).
-const fitDe = (anos, v) => (memo[anos.join() + JSON.stringify(v)] ||= (() => {
+export const fitDe = (anos, v) => (memo[anos.join() + JSON.stringify(v)] ||= (() => {
   if (v.sp) return ajustarSementes(anos, v, { extras: P.jogos, sit: P.situacao });
   const f = ajustarSementes(anos, v), linhas = [];
   for (const g of P.jogos) { if (!anos.includes(g.ano)) continue; const d = rhoDe(P.situacao(g.casa, g.ano), v, f.b) - rhoDe(P.situacao(g.fora, g.ano), v, f.b);
@@ -45,11 +45,11 @@ const fitDe = (anos, v) => (memo[anos.join() + JSON.stringify(v)] ||= (() => {
 })());
 
 // opt: { w: peso do estadual para todos, wA: peso só dos clubes da Série A (padrão: w) }
-export function preverEstadual(ano, v, { w = 1, wA = null } = {}) {
+export function preverEstadual(ano, v, { w = 1, wA = null, intensidade = null } = {}) {
   const fit = fitDe(treino(ano), v);
   const jogos = [...B.jogos.filter(g => g.ano === ano).map(g => ({ ...g, ord: 1 })), ...P.jogos.filter(g => g.ano === ano).map(g => ({ ...g, ord: 0 }))].sort((a, b) => a.data.localeCompare(b.data) || a.ord - b.ord);
   const clubes = [...new Set(jogos.flatMap(g => [g.casa, g.fora]))];
-  const forca = forcaSimetrica(Object.fromEntries(clubes.map(c => [c, rhoDe(P.situacao(c, ano), v, fit.b)])));
+  const forca = forcaSimetrica(Object.fromEntries(clubes.map(c => [c, rhoDe(P.situacao(c, ano), v, fit.b, intensidade)])));
   const K = Object.fromEntries(SERIES.map(s => [s, normalizadores(clubes.filter(c => B.divisao(c, ano) === s), forca)]));
   const cb = contextoDe(fit.b, 'CB'), pesoDe = c => (wA !== null && B.divisao(c, ano) === 'A' ? wA : w), ehA = c => (B.divisao(c, ano) === 'A' ? 1 : 0);
   const muS = fit.b[COL.mu.SP], hS = fit.b[COL.mando.SP], dA = v.spA ? fit.b[COL.spA] : 0;
