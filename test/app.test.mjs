@@ -118,7 +118,7 @@ test('clube, 2028 e ajustes', () => {
   assert.ok(y.includes('Série A de 2028: 20 vagas') && y.includes('Flamengo') && y.includes('sobe da Série B') && y.includes('Premissa') && y.includes('Estados'));
   for (const [ini, textos] of [[{ serie: 'D' }, ['Série D de 2028: 96 vagas', 'vaga do estado', 'ranking da CBF', 'vaga sem dono']], [{ aba: 'estados' }, ['Clubes de cada estado em 2028', 'Série D', 'SP']],
     [{ aba: 'copas' }, ['Brasileiros na Libertadores de 2028', 'Grupos', 'Pré', 'Flamengo']], [{ aba: 'copas', copa: 'sula' }, ['Brasileiros na Sul-Americana de 2028']],
-    [{ aba: 'copas', copa: 'cb' }, ['Copa do Brasil de 2028: 128 vagas', '2ª fase', 'Paysandu']], [{ aba: 'ranking' }, ['Ranking Nacional de Clubes de 2028', 'Aproximado', 'Flamengo']]]) {
+    [{ aba: 'copas', copa: 'cb' }, ['Copa do Brasil de 2028: 128 vagas', '2ª fase', 'Paysandu']], [{ aba: 'ranking' }, ['Ranking Nacional de Clubes de 2028', 'refeitos dos jogos', 'dá o total publicado para 235 dos 235 clubes', 'Flamengo']]]) {
     const t = tela({ area: '2028', ano2028: ini }); ver(t, '2028 ' + JSON.stringify(ini));
     for (const x of [...textos, 'Premissas de 2028', 'repetem a classificação de 2026']) assert.ok(t.includes(x), `2028 ${JSON.stringify(ini)}: ${x}`);
     assert.ok(!t.includes('ainda sem números'), 'nenhuma aba de 2028 fica vazia');
@@ -129,3 +129,16 @@ test('clube, 2028 e ajustes', () => {
   const aj = tela({ area: 'ajustes' }); ver(aj, 'ajustes');
   for (const x of ['Súmula', 'Gramado', 'Canarinho', 'Gramado é o padrão', 'Do aparelho', 'Conservador', 'Clube favorito', 'Nenhum placar digitado', '20.000 temporadas']) assert.ok(aj.includes(x), x);
 });
+
+test('premissa dos estaduais na área 2028: a frase acompanha o que já entrou de 2027', () => {
+  const f = app.fraseDosEstaduais, todos = ['AC', 'AL', 'AM', 'AP', 'BA', 'CE', 'DF', 'ES', 'GO', 'MA', 'MG', 'MS', 'MT', 'PA', 'PB', 'PE', 'PI', 'PR', 'RJ', 'RN', 'RO', 'RR', 'RS', 'SC', 'SE', 'TO'];
+  const nada = f({ encerrados: [], emAndamento: [], participantes: [], repetem2026: todos });
+  assert.equal(nada, f(null)); assert.match(nada, /repetem a classificação de 2026, menos o Paulistão/);
+  assert.equal(nada, 'Os estaduais, as copas estaduais e as copas regionais de 2027 repetem a classificação de 2026, menos o Paulistão, que é simulado.');
+  const meio = f({ encerrados: ['RJ', 'MG'], emAndamento: ['PA'], participantes: ['RS'], repetem2026: todos.filter(u => !['RJ', 'MG', 'RS', 'PA'].includes(u)) });
+  assert.match(meio, /^Dos 26 estaduais fora de São Paulo, 2 já têm o resultado de 2027, 1 entra com a classificação parcial e 1 tem só a lista de quem joga; os outros 22 repetem a classificação de 2026\. O Paulistão é simulado\./);
+  const fim = f({ encerrados: todos, emAndamento: [], participantes: [], repetem2026: [] });
+  assert.match(fim, /^Dos 26 estaduais fora de São Paulo, 26 já têm o resultado de 2027\. O Paulistão é simulado\./);
+  assert.equal(app.PUBLICADA.ano2028.estaduais.encerrados.length + app.PUBLICADA.ano2028.estaduais.emAndamento.length + app.PUBLICADA.ano2028.estaduais.participantes.length + app.PUBLICADA.ano2028.estaduais.repetem2026.length, 26);
+});
+

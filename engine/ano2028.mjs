@@ -33,13 +33,10 @@ export const RNC = {
 export const pontosDaSerie = (serie, pos) => RNC.base[serie] * RNC.pct[Math.min(pos, 23) - 1] / 100;
 const media = (serie, de, ate) => { let s = 0; for (let p = de; p <= ate; p++) s += pontosDaSerie(serie, p); return s / (ate - de + 1); };
 
-// O que cada clube carrega para o RNC 2028 sem contar 2027: 4·P26 + 3·P25 + 2·P24 + P23.
-// Do que a CBF publica saem RNC26 = 5·P25 + 4·P24 + 3·P23 + 2·P22 + P21 e s5 = P21 + … + P25;
-// daí 3·P25 + 2·P24 + P23 = RNC26 − 2·s5 + P21, e o P21 é estimado pela reta (premissa 3).
-export function carregado({ rnc26, s5, p26 }) {
-  const p21 = Math.max(0, Math.min(s5, (4 * s5 - rnc26) / 5));
-  return 4 * p26 + Math.max(0, rnc26 - 2 * s5 + p21);
-}
+// O que cada clube carrega para o RNC 2028 sem contar 2027: 4·P26 + 3·P25 + 2·P24 + P23. Os
+// pontos de cada ano são os refeitos dos jogos (scripts/fontes/ranking_ano_a_ano.mjs), que
+// somados com os pesos do RNC 2026 dão o total publicado pela CBF para todos os clubes.
+export const carregado = ({ p23 = 0, p24 = 0, p25 = 0, p26 = 0 }) => 4 * p26 + 3 * p25 + 2 * p24 + p23;
 
 // Mesmo clube, grafias diferentes: a chave tira o sufixo de UF, os acentos e a pontuação, e
 // junta o estado (há vários Operários, Atléticos e Américas).
@@ -110,6 +107,12 @@ export function projetar2028(entradas, { nS = N_SIMS_2028, seed = SEMENTE_2028, 
   const ufI = U.lista.map(c => UFS.indexOf(c.uf)), cota = UFS.map(u => base.serieD.cotas[u]);
   const copaPaulista = base.serieD.copaPaulista.map(t => U.porNome.get(t)).filter(i => i !== undefined);
   const rnd = mulberry32(seed), rndD = mulberry32((seed ^ 0x5bd1e995) >>> 0);
+  // Final da Copa do Brasil de 2026 ainda sem resultado: cada temporada sorteia o campeão, que
+  // leva a diferença entre título e vice com o peso de 2026 (4). Gerador próprio, para o
+  // sorteio não deslocar os outros.
+  const F = base.finalDaCopa2026, rndF = mulberry32((seed ^ 0x2026c0ba) >>> 0);
+  const finalistas = F ? F.finalistas.map(f => U.porNome.get(f.nome)) : null;
+  if (F && finalistas.some(i => i === undefined)) throw new Error('ano2028: finalista da Copa do Brasil de 2026 fora do universo de clubes');
 
   // contadores
   const z = () => new Int32Array(n), serie = { A: z(), B: z(), C: z() }, d28 = { caiu: z(), estadual: z(), fase3: z(), ranking: z() };
@@ -151,6 +154,7 @@ export function projetar2028(entradas, { nS = N_SIMS_2028, seed = SEMENTE_2028, 
       for (let i = 0; i < P.CB.n; i++) if (M.CB[i] >= 0 && ate[i] >= 0) pts[M.CB[i]] += RNC.copa[fases[ate[i]]];
     }
     for (let i = 0; i < n; i++) rnc[i] = U.lista[i].carry + 5 * pts[i];
+    if (F) rnc[finalistas[rndF() < F.finalistas[0].pTitulo ? 0 : 1]] += 4 * F.pontosAMaisDoCampeao;
     ordemRnc.sort((a, b) => rnc[b] - rnc[a] || a - b);
     for (let p = 0; p < n; p++) { const i = ordemRnc[p]; somaPts[i] += rnc[i]; somaPos[i] += p + 1; histPos[i * NPOS + Math.min(p, NPOS - 1)]++; }
 
@@ -216,6 +220,10 @@ export function projetar2028(entradas, { nS = N_SIMS_2028, seed = SEMENTE_2028, 
     libertadores: todos.filter(i => lib.grupos[i] + lib.pre[i] > 0).sort((a, b) => lib.grupos[b] + lib.pre[b] - lib.grupos[a] - lib.pre[a] || lib.grupos[b] - lib.grupos[a]).map(i => ({ time: nome(i), p: pc(lib.grupos[i] + lib.pre[i]), grupos: pc(lib.grupos[i]), pre: pc(lib.pre[i]) })),
     sulAmericana: todos.filter(i => sula[i] > 0).sort((a, b) => sula[b] - sula[a]).map(i => ({ time: nome(i), p: pc(sula[i]) })),
     copaDoBrasil: todos.filter(i => cbTotal(i) > 0).sort((a, b) => cbTotal(b) - cbTotal(a) || cb.serieA[b] - cb.serieA[a] || somaPts[b] - somaPts[a]).map(i => ({ time: nome(i), uf: uf(i), p: pc(cbTotal(i)), serieA: pc(cb.serieA[i]), campeao: pc(cb.campeao[i]), estadual: pc(cb.estadual[i]), fase2: pc(cb.fase2[i]) })),
-    ranking: todos.filter(i => somaPts[i] > 0).sort((a, b) => somaPts[b] - somaPts[a]).map(i => ({ time: nome(i), uf: uf(i), pts: Math.round(somaPts[i] / nS), pos: +(somaPos[i] / nS).toFixed(1), p10: pctl(i, 0.1), p90: pctl(i, 0.9), serie: U.lista[i].serie27 }))
+    ranking: todos.filter(i => somaPts[i] > 0).sort((a, b) => somaPts[b] - somaPts[a]).map(i => ({ time: nome(i), uf: uf(i), pts: Math.round(somaPts[i] / nS), pos: +(somaPos[i] / nS).toFixed(1), p10: pctl(i, 0.1), p90: pctl(i, 0.9), serie: U.lista[i].serie27 })),
+    // de onde vêm os pontos de 2023 a 2026 e o que ainda falta decidir neles
+    rankingBase: { conferido: base.rankingConferido || null, finalDaCopa2026: F || null },
+    // o que já entrou dos estaduais de 2027 por cima da premissa "repete 2026"
+    estaduais: base.estaduais2027 || null
   };
 }

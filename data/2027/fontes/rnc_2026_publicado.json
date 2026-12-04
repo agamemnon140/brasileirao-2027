@@ -1,0 +1,1652 @@
+{
+ "_obs": "Gerado por scripts/fontes/extrair_app2026.cjs; não editar. Ranking Nacional de Clubes de 2026 como a CBF publicou em 23/12/2025, transcrito no app de 2026 (RNC_2026). `pontos` e `pos` são os publicados (a CBF repete a posição no empate). `soma5` não é publicada: é a soma simples dos pontos de 2021 a 2025 que o app de 2026 reconstruiu em agosto de 2026 a partir das classificações finais, e serve aqui de segunda conferência.",
+ "fonte": "https://stcbfsiteprdimgbrs.blob.core.windows.net/img-site/cdn/RNC_Ranking_Nacional_dos_Clubes_2026_27e24418e7.pdf",
+ "publicadoEm": "2025-12-23",
+ "clubes": [
+  {
+   "pos": 1,
+   "nome": "Flamengo",
+   "uf": "RJ",
+   "pontos": 16314,
+   "soma5": 5482
+  },
+  {
+   "pos": 2,
+   "nome": "Corinthians",
+   "uf": "SP",
+   "pontos": 14930,
+   "soma5": 4704
+  },
+  {
+   "pos": 3,
+   "nome": "Palmeiras",
+   "uf": "SP",
+   "pontos": 13860,
+   "soma5": 4580
+  },
+  {
+   "pos": 4,
+   "nome": "Atlético-MG",
+   "uf": "MG",
+   "pontos": 13696,
+   "soma5": 4816
+  },
+  {
+   "pos": 5,
+   "nome": "São Paulo",
+   "uf": "SP",
+   "pontos": 13556,
+   "soma5": 4634
+  },
+  {
+   "pos": 6,
+   "nome": "Fluminense",
+   "uf": "RJ",
+   "pontos": 13006,
+   "soma5": 4412
+  },
+  {
+   "pos": 7,
+   "nome": "Botafogo",
+   "uf": "RJ",
+   "pontos": 12834,
+   "soma5": 3850
+  },
+  {
+   "pos": 8,
+   "nome": "Athletico-PR",
+   "uf": "PR",
+   "pontos": 12656,
+   "soma5": 4408
+  },
+  {
+   "pos": 9,
+   "nome": "Bahia",
+   "uf": "BA",
+   "pontos": 12632,
+   "soma5": 3876
+  },
+  {
+   "pos": 10,
+   "nome": "Vasco da Gama",
+   "uf": "RJ",
+   "pontos": 11330,
+   "soma5": 3230
+  },
+  {
+   "pos": 11,
+   "nome": "Cruzeiro",
+   "uf": "MG",
+   "pontos": 11010,
+   "soma5": 3215
+  },
+  {
+   "pos": 12,
+   "nome": "Grêmio",
+   "uf": "RS",
+   "pontos": 10636,
+   "soma5": 3591
+  },
+  {
+   "pos": 13,
+   "nome": "Fortaleza",
+   "uf": "CE",
+   "pontos": 10382,
+   "soma5": 3858
+  },
+  {
+   "pos": 14,
+   "nome": "Internacional",
+   "uf": "RS",
+   "pontos": 10014,
+   "soma5": 3297
+  },
+  {
+   "pos": 15,
+   "nome": "Red Bull Bragantino",
+   "uf": "SP",
+   "pontos": 9802,
+   "soma5": 3194
+  },
+  {
+   "pos": 16,
+   "nome": "Santos",
+   "uf": "SP",
+   "pontos": 8852,
+   "soma5": 3260
+  },
+  {
+   "pos": 17,
+   "nome": "Juventude",
+   "uf": "RS",
+   "pontos": 8426,
+   "soma5": 2728
+  },
+  {
+   "pos": 18,
+   "nome": "Atlético-GO",
+   "uf": "GO",
+   "pontos": 7476,
+   "soma5": 2840
+  },
+  {
+   "pos": 19,
+   "nome": "América-MG",
+   "uf": "MG",
+   "pontos": 7429,
+   "soma5": 2926
+  },
+  {
+   "pos": 20,
+   "nome": "Vitória",
+   "uf": "BA",
+   "pontos": 7205,
+   "soma5": 2215
+  },
+  {
+   "pos": 21,
+   "nome": "Ceará",
+   "uf": "CE",
+   "pontos": 7122,
+   "soma5": 2498
+  },
+  {
+   "pos": 22,
+   "nome": "Cuiabá",
+   "uf": "MT",
+   "pontos": 6746,
+   "soma5": 2420
+  },
+  {
+   "pos": 23,
+   "nome": "Goiás",
+   "uf": "GO",
+   "pontos": 6463,
+   "soma5": 2275
+  },
+  {
+   "pos": 24,
+   "nome": "Coritiba",
+   "uf": "PR",
+   "pontos": 6381,
+   "soma5": 2210
+  },
+  {
+   "pos": 25,
+   "nome": "Sport",
+   "uf": "PE",
+   "pontos": 6340,
+   "soma5": 2083
+  },
+  {
+   "pos": 26,
+   "nome": "CRB",
+   "uf": "AL",
+   "pontos": 6150,
+   "soma5": 2001
+  },
+  {
+   "pos": 27,
+   "nome": "Criciúma",
+   "uf": "SC",
+   "pontos": 6090,
+   "soma5": 1928
+  },
+  {
+   "pos": 28,
+   "nome": "Mirassol",
+   "uf": "SP",
+   "pontos": 5537,
+   "soma5": 1543
+  },
+  {
+   "pos": 29,
+   "nome": "Vila Nova",
+   "uf": "GO",
+   "pontos": 4750,
+   "soma5": 1622
+  },
+  {
+   "pos": 30,
+   "nome": "Operário",
+   "uf": "PR",
+   "pontos": 4525,
+   "soma5": 1434
+  },
+  {
+   "pos": 31,
+   "nome": "Avaí",
+   "uf": "SC",
+   "pontos": 4491,
+   "soma5": 1655
+  },
+  {
+   "pos": 32,
+   "nome": "Novorizontino",
+   "uf": "SP",
+   "pontos": 4436,
+   "soma5": 1327
+  },
+  {
+   "pos": 33,
+   "nome": "Chapecoense",
+   "uf": "SC",
+   "pontos": 4277,
+   "soma5": 1590
+  },
+  {
+   "pos": 34,
+   "nome": "Botafogo",
+   "uf": "SP",
+   "pontos": 4036,
+   "soma5": 1217
+  },
+  {
+   "pos": 35,
+   "nome": "Paysandu",
+   "uf": "PA",
+   "pontos": 4030,
+   "soma5": 1218
+  },
+  {
+   "pos": 36,
+   "nome": "Brusque",
+   "uf": "SC",
+   "pontos": 3807,
+   "soma5": 1259
+  },
+  {
+   "pos": 37,
+   "nome": "Remo",
+   "uf": "PA",
+   "pontos": 3764,
+   "soma5": 1273
+  },
+  {
+   "pos": 38,
+   "nome": "Ponte Preta",
+   "uf": "SP",
+   "pontos": 3743,
+   "soma5": 1314
+  },
+  {
+   "pos": 39,
+   "nome": "CSA",
+   "uf": "AL",
+   "pontos": 3736,
+   "soma5": 1320
+  },
+  {
+   "pos": 40,
+   "nome": "Amazonas",
+   "uf": "AM",
+   "pontos": 3403,
+   "soma5": 876
+  },
+  {
+   "pos": 41,
+   "nome": "Ituano",
+   "uf": "SP",
+   "pontos": 3380,
+   "soma5": 1185
+  },
+  {
+   "pos": 42,
+   "nome": "Tombense",
+   "uf": "MG",
+   "pontos": 3240,
+   "soma5": 1177
+  },
+  {
+   "pos": 43,
+   "nome": "Volta Redonda",
+   "uf": "RJ",
+   "pontos": 3210,
+   "soma5": 1020
+  },
+  {
+   "pos": 44,
+   "nome": "Náutico",
+   "uf": "PE",
+   "pontos": 3200,
+   "soma5": 1113
+  },
+  {
+   "pos": 45,
+   "nome": "Guarani",
+   "uf": "SP",
+   "pontos": 3186,
+   "soma5": 1184
+  },
+  {
+   "pos": 46,
+   "nome": "ABC",
+   "uf": "RN",
+   "pontos": 3008,
+   "soma5": 1108
+  },
+  {
+   "pos": 47,
+   "nome": "Sampaio Corrêa",
+   "uf": "MA",
+   "pontos": 2908,
+   "soma5": 1130
+  },
+  {
+   "pos": 48,
+   "nome": "Londrina",
+   "uf": "PR",
+   "pontos": 2865,
+   "soma5": 1054
+  },
+  {
+   "pos": 49,
+   "nome": "Retrô",
+   "uf": "PE",
+   "pontos": 2707,
+   "soma5": 732
+  },
+  {
+   "pos": 50,
+   "nome": "Ypiranga",
+   "uf": "RS",
+   "pontos": 2686,
+   "soma5": 900
+  },
+  {
+   "pos": 51,
+   "nome": "Athletic",
+   "uf": "MG",
+   "pontos": 2570,
+   "soma5": 596
+  },
+  {
+   "pos": 52,
+   "nome": "Botafogo",
+   "uf": "PB",
+   "pontos": 2529,
+   "soma5": 783
+  },
+  {
+   "pos": 53,
+   "nome": "Confiança",
+   "uf": "SE",
+   "pontos": 2363,
+   "soma5": 822
+  },
+  {
+   "pos": 54,
+   "nome": "Ferroviária",
+   "uf": "SP",
+   "pontos": 2201,
+   "soma5": 603
+  },
+  {
+   "pos": 55,
+   "nome": "Aparecidense",
+   "uf": "GO",
+   "pontos": 2091,
+   "soma5": 652
+  },
+  {
+   "pos": 56,
+   "nome": "Maringá",
+   "uf": "PR",
+   "pontos": 2086,
+   "soma5": 503
+  },
+  {
+   "pos": 57,
+   "nome": "São Bernardo FC",
+   "uf": "SP",
+   "pontos": 2061,
+   "soma5": 555
+  },
+  {
+   "pos": 58,
+   "nome": "Caxias",
+   "uf": "RS",
+   "pontos": 2051,
+   "soma5": 586
+  },
+  {
+   "pos": 59,
+   "nome": "Figueirense",
+   "uf": "SC",
+   "pontos": 1983,
+   "soma5": 705
+  },
+  {
+   "pos": 60,
+   "nome": "Ferroviário",
+   "uf": "CE",
+   "pontos": 1916,
+   "soma5": 697
+  },
+  {
+   "pos": 61,
+   "nome": "Floresta",
+   "uf": "CE",
+   "pontos": 1838,
+   "soma5": 604
+  },
+  {
+   "pos": 62,
+   "nome": "América",
+   "uf": "RN",
+   "pontos": 1818,
+   "soma5": 604
+  },
+  {
+   "pos": 63,
+   "nome": "São José",
+   "uf": "RS",
+   "pontos": 1741,
+   "soma5": 599
+  },
+  {
+   "pos": 64,
+   "nome": "Manaus",
+   "uf": "AM",
+   "pontos": 1697,
+   "soma5": 657
+  },
+  {
+   "pos": 65,
+   "nome": "Altos",
+   "uf": "PI",
+   "pontos": 1575,
+   "soma5": 597
+  },
+  {
+   "pos": 66,
+   "nome": "Nova Iguaçu",
+   "uf": "RJ",
+   "pontos": 1566,
+   "soma5": 442
+  },
+  {
+   "pos": 67,
+   "nome": "Águia de Marabá",
+   "uf": "PA",
+   "pontos": 1437,
+   "soma5": 378
+  },
+  {
+   "pos": 68,
+   "nome": "Brasil",
+   "uf": "RS",
+   "pontos": 1434,
+   "soma5": 614
+  },
+  {
+   "pos": 69,
+   "nome": "Anápolis",
+   "uf": "GO",
+   "pontos": 1404,
+   "soma5": 364
+  },
+  {
+   "pos": 70,
+   "nome": "Sousa",
+   "uf": "PB",
+   "pontos": 1394,
+   "soma5": 423
+  },
+  {
+   "pos": 71,
+   "nome": "Tocantinópolis",
+   "uf": "TO",
+   "pontos": 1297,
+   "soma5": 446
+  },
+  {
+   "pos": 72,
+   "nome": "FC Cascavel",
+   "uf": "PR",
+   "pontos": 1271,
+   "soma5": 434
+  },
+  {
+   "pos": 73,
+   "nome": "Brasiliense",
+   "uf": "DF",
+   "pontos": 1242,
+   "soma5": 527
+  },
+  {
+   "pos": 74,
+   "nome": "ASA",
+   "uf": "AL",
+   "pontos": 1239,
+   "soma5": 390
+  },
+  {
+   "pos": 75,
+   "nome": "Porto Velho",
+   "uf": "RO",
+   "pontos": 1185,
+   "soma5": 366
+  },
+  {
+   "pos": 76,
+   "nome": "Pouso Alegre",
+   "uf": "MG",
+   "pontos": 1168,
+   "soma5": 365
+  },
+  {
+   "pos": 77,
+   "nome": "Ceilândia",
+   "uf": "DF",
+   "pontos": 1131,
+   "soma5": 352
+  },
+  {
+   "pos": 78,
+   "nome": "Portuguesa",
+   "uf": "RJ",
+   "pontos": 1101,
+   "soma5": 369
+  },
+  {
+   "pos": 79,
+   "nome": "Inter de Limeira",
+   "uf": "SP",
+   "pontos": 1070,
+   "soma5": 319
+  },
+  {
+   "pos": 80,
+   "nome": "Humaitá",
+   "uf": "AC",
+   "pontos": 1064,
+   "soma5": 304
+  },
+  {
+   "pos": 80,
+   "nome": "Trem",
+   "uf": "AP",
+   "pontos": 1064,
+   "soma5": 304
+  },
+  {
+   "pos": 82,
+   "nome": "Sergipe",
+   "uf": "SE",
+   "pontos": 1045,
+   "soma5": 356
+  },
+  {
+   "pos": 83,
+   "nome": "Juazeirense",
+   "uf": "BA",
+   "pontos": 1016,
+   "soma5": 508
+  },
+  {
+   "pos": 84,
+   "nome": "Itabaiana",
+   "uf": "SE",
+   "pontos": 1011,
+   "soma5": 262
+  },
+  {
+   "pos": 85,
+   "nome": "Maranhão",
+   "uf": "MA",
+   "pontos": 1001,
+   "soma5": 243
+  },
+  {
+   "pos": 86,
+   "nome": "Santa Cruz",
+   "uf": "PE",
+   "pontos": 979,
+   "soma5": 399
+  },
+  {
+   "pos": 87,
+   "nome": "Tuna Luso",
+   "uf": "PA",
+   "pontos": 978,
+   "soma5": 289
+  },
+  {
+   "pos": 88,
+   "nome": "São Raimundo",
+   "uf": "RR",
+   "pontos": 965,
+   "soma5": 359
+  },
+  {
+   "pos": 89,
+   "nome": "Maracanã",
+   "uf": "CE",
+   "pontos": 959,
+   "soma5": 202
+  },
+  {
+   "pos": 90,
+   "nome": "Cianorte",
+   "uf": "PR",
+   "pontos": 940,
+   "soma5": 363
+  },
+  {
+   "pos": 91,
+   "nome": "Iguatu",
+   "uf": "CE",
+   "pontos": 926,
+   "soma5": 244
+  },
+  {
+   "pos": 92,
+   "nome": "União",
+   "uf": "MT",
+   "pontos": 793,
+   "soma5": 288
+  },
+  {
+   "pos": 93,
+   "nome": "Operário",
+   "uf": "MS",
+   "pontos": 783,
+   "soma5": 202
+  },
+  {
+   "pos": 94,
+   "nome": "Jacuipense",
+   "uf": "BA",
+   "pontos": 756,
+   "soma5": 319
+  },
+  {
+   "pos": 95,
+   "nome": "Capital",
+   "uf": "DF",
+   "pontos": 755,
+   "soma5": 151
+  },
+  {
+   "pos": 96,
+   "nome": "Real Noroeste",
+   "uf": "ES",
+   "pontos": 754,
+   "soma5": 263
+  },
+  {
+   "pos": 97,
+   "nome": "Fluminense",
+   "uf": "PI",
+   "pontos": 734,
+   "soma5": 253
+  },
+  {
+   "pos": 98,
+   "nome": "São Luiz",
+   "uf": "RS",
+   "pontos": 707,
+   "soma5": 202
+  },
+  {
+   "pos": 99,
+   "nome": "Barra",
+   "uf": "SC",
+   "pontos": 704,
+   "soma5": 151
+  },
+  {
+   "pos": 100,
+   "nome": "Treze",
+   "uf": "PB",
+   "pontos": 703,
+   "soma5": 220
+  },
+  {
+   "pos": 101,
+   "nome": "Atlético",
+   "uf": "CE",
+   "pontos": 679,
+   "soma5": 294
+  },
+  {
+   "pos": 102,
+   "nome": "Operário",
+   "uf": "MT",
+   "pontos": 667,
+   "soma5": 206
+  },
+  {
+   "pos": 103,
+   "nome": "Manauara",
+   "uf": "AM",
+   "pontos": 665,
+   "soma5": 151
+  },
+  {
+   "pos": 104,
+   "nome": "Água Santa",
+   "uf": "SP",
+   "pontos": 659,
+   "soma5": 152
+  },
+  {
+   "pos": 105,
+   "nome": "Marcílio Dias",
+   "uf": "SC",
+   "pontos": 658,
+   "soma5": 228
+  },
+  {
+   "pos": 106,
+   "nome": "Moto Club",
+   "uf": "MA",
+   "pontos": 615,
+   "soma5": 274
+  },
+  {
+   "pos": 107,
+   "nome": "Parnahyba",
+   "uf": "PI",
+   "pontos": 608,
+   "soma5": 152
+  },
+  {
+   "pos": 108,
+   "nome": "Concórdia",
+   "uf": "SC",
+   "pontos": 607,
+   "soma5": 152
+  },
+  {
+   "pos": 109,
+   "nome": "Campinense",
+   "uf": "PB",
+   "pontos": 599,
+   "soma5": 314
+  },
+  {
+   "pos": 110,
+   "nome": "Santa Cruz",
+   "uf": "RN",
+   "pontos": 584,
+   "soma5": 127
+  },
+  {
+   "pos": 111,
+   "nome": "Azuriz",
+   "uf": "PR",
+   "pontos": 559,
+   "soma5": 203
+  },
+  {
+   "pos": 112,
+   "nome": "Rio Branco",
+   "uf": "ES",
+   "pontos": 536,
+   "soma5": 188
+  },
+  {
+   "pos": 113,
+   "nome": "Boavista",
+   "uf": "RJ",
+   "pontos": 531,
+   "soma5": 227
+  },
+  {
+   "pos": 113,
+   "nome": "GAS",
+   "uf": "RR",
+   "pontos": 531,
+   "soma5": 152
+  },
+  {
+   "pos": 115,
+   "nome": "Santo André",
+   "uf": "SP",
+   "pontos": 510,
+   "soma5": 204
+  },
+  {
+   "pos": 116,
+   "nome": "Guarany de Bagé",
+   "uf": "RS",
+   "pontos": 505,
+   "soma5": 101
+  },
+  {
+   "pos": 116,
+   "nome": "União",
+   "uf": "TO",
+   "pontos": 505,
+   "soma5": 101
+  },
+  {
+   "pos": 118,
+   "nome": "Bahia de Feira",
+   "uf": "BA",
+   "pontos": 501,
+   "soma5": 230
+  },
+  {
+   "pos": 119,
+   "nome": "Mixto",
+   "uf": "MT",
+   "pontos": 494,
+   "soma5": 109
+  },
+  {
+   "pos": 120,
+   "nome": "Rio Branco",
+   "uf": "AC",
+   "pontos": 482,
+   "soma5": 165
+  },
+  {
+   "pos": 121,
+   "nome": "Portuguesa",
+   "uf": "SP",
+   "pontos": 461,
+   "soma5": 133
+  },
+  {
+   "pos": 122,
+   "nome": "Iporá",
+   "uf": "GO",
+   "pontos": 459,
+   "soma5": 153
+  },
+  {
+   "pos": 123,
+   "nome": "Atlético",
+   "uf": "BA",
+   "pontos": 456,
+   "soma5": 228
+  },
+  {
+   "pos": 123,
+   "nome": "Costa Rica",
+   "uf": "MS",
+   "pontos": 456,
+   "soma5": 152
+  },
+  {
+   "pos": 125,
+   "nome": "Princesa do Solimões",
+   "uf": "AM",
+   "pontos": 448,
+   "soma5": 131
+  },
+  {
+   "pos": 126,
+   "nome": "Patrocinense",
+   "uf": "MG",
+   "pontos": 438,
+   "soma5": 163
+  },
+  {
+   "pos": 127,
+   "nome": "Lagarto",
+   "uf": "SE",
+   "pontos": 435,
+   "soma5": 141
+  },
+  {
+   "pos": 128,
+   "nome": "CSE",
+   "uf": "AL",
+   "pontos": 431,
+   "soma5": 127
+  },
+  {
+   "pos": 129,
+   "nome": "Real Brasília",
+   "uf": "DF",
+   "pontos": 429,
+   "soma5": 126
+  },
+  {
+   "pos": 130,
+   "nome": "Petrolina",
+   "uf": "PE",
+   "pontos": 404,
+   "soma5": 101
+  },
+  {
+   "pos": 130,
+   "nome": "Capital",
+   "uf": "TO",
+   "pontos": 404,
+   "soma5": 101
+  },
+  {
+   "pos": 132,
+   "nome": "Barcelona",
+   "uf": "BA",
+   "pontos": 380,
+   "soma5": 76
+  },
+  {
+   "pos": 132,
+   "nome": "Jequié",
+   "uf": "BA",
+   "pontos": 380,
+   "soma5": 76
+  },
+  {
+   "pos": 132,
+   "nome": "Independência",
+   "uf": "AC",
+   "pontos": 380,
+   "soma5": 76
+  },
+  {
+   "pos": 135,
+   "nome": "Hercílio Luz",
+   "uf": "SC",
+   "pontos": 372,
+   "soma5": 107
+  },
+  {
+   "pos": 136,
+   "nome": "Joinville",
+   "uf": "SC",
+   "pontos": 370,
+   "soma5": 166
+  },
+  {
+   "pos": 137,
+   "nome": "Potiguar",
+   "uf": "RN",
+   "pontos": 366,
+   "soma5": 105
+  },
+  {
+   "pos": 138,
+   "nome": "CRAC",
+   "uf": "GO",
+   "pontos": 361,
+   "soma5": 103
+  },
+  {
+   "pos": 139,
+   "nome": "Novo Hamburgo",
+   "uf": "RS",
+   "pontos": 357,
+   "soma5": 102
+  },
+  {
+   "pos": 140,
+   "nome": "Globo",
+   "uf": "RN",
+   "pontos": 355,
+   "soma5": 152
+  },
+  {
+   "pos": 141,
+   "nome": "Central",
+   "uf": "PE",
+   "pontos": 351,
+   "soma5": 111
+  },
+  {
+   "pos": 142,
+   "nome": "Olaria",
+   "uf": "RJ",
+   "pontos": 350,
+   "soma5": 75
+  },
+  {
+   "pos": 143,
+   "nome": "Uberlândia",
+   "uf": "MG",
+   "pontos": 347,
+   "soma5": 143
+  },
+  {
+   "pos": 144,
+   "nome": "Imperatriz",
+   "uf": "MA",
+   "pontos": 346,
+   "soma5": 110
+  },
+  {
+   "pos": 145,
+   "nome": "Goianésia",
+   "uf": "GO",
+   "pontos": 331,
+   "soma5": 127
+  },
+  {
+   "pos": 146,
+   "nome": "Goiatuba",
+   "uf": "GO",
+   "pontos": 330,
+   "soma5": 66
+  },
+  {
+   "pos": 147,
+   "nome": "Rio Branco VN",
+   "uf": "ES",
+   "pontos": 326,
+   "soma5": 126
+  },
+  {
+   "pos": 148,
+   "nome": "Camboriú",
+   "uf": "SC",
+   "pontos": 324,
+   "soma5": 108
+  },
+  {
+   "pos": 149,
+   "nome": "Nova Venécia",
+   "uf": "ES",
+   "pontos": 320,
+   "soma5": 135
+  },
+  {
+   "pos": 150,
+   "nome": "Itabuna",
+   "uf": "BA",
+   "pontos": 316,
+   "soma5": 79
+  },
+  {
+   "pos": 151,
+   "nome": "Luverdense",
+   "uf": "MT",
+   "pontos": 315,
+   "soma5": 103
+  },
+  {
+   "pos": 152,
+   "nome": "Aimoré",
+   "uf": "RS",
+   "pontos": 314,
+   "soma5": 157
+  },
+  {
+   "pos": 153,
+   "nome": "Maricá",
+   "uf": "RJ",
+   "pontos": 305,
+   "soma5": 76
+  },
+  {
+   "pos": 153,
+   "nome": "Paraná",
+   "uf": "PR",
+   "pontos": 305,
+   "soma5": 221
+  },
+  {
+   "pos": 155,
+   "nome": "Audax Rio",
+   "uf": "RJ",
+   "pontos": 304,
+   "soma5": 76
+  },
+  {
+   "pos": 155,
+   "nome": "River",
+   "uf": "PI",
+   "pontos": 304,
+   "soma5": 76
+  },
+  {
+   "pos": 157,
+   "nome": "Caucaia",
+   "uf": "CE",
+   "pontos": 279,
+   "soma5": 127
+  },
+  {
+   "pos": 158,
+   "nome": "Murici",
+   "uf": "AL",
+   "pontos": 276,
+   "soma5": 126
+  },
+  {
+   "pos": 159,
+   "nome": "Quatro de Julho",
+   "uf": "PI",
+   "pontos": 264,
+   "soma5": 213
+  },
+  {
+   "pos": 160,
+   "nome": "Oeste",
+   "uf": "SP",
+   "pontos": 260,
+   "soma5": 184
+  },
+  {
+   "pos": 161,
+   "nome": "Monte Azul",
+   "uf": "SP",
+   "pontos": 255,
+   "soma5": 51
+  },
+  {
+   "pos": 161,
+   "nome": "Itabirito",
+   "uf": "MG",
+   "pontos": 255,
+   "soma5": 51
+  },
+  {
+   "pos": 161,
+   "nome": "Horizonte",
+   "uf": "CE",
+   "pontos": 255,
+   "soma5": 51
+  },
+  {
+   "pos": 161,
+   "nome": "Pacajus",
+   "uf": "CE",
+   "pontos": 255,
+   "soma5": 102
+  },
+  {
+   "pos": 161,
+   "nome": "Goiânia",
+   "uf": "GO",
+   "pontos": 255,
+   "soma5": 51
+  },
+  {
+   "pos": 161,
+   "nome": "Penedense",
+   "uf": "AL",
+   "pontos": 255,
+   "soma5": 51
+  },
+  {
+   "pos": 161,
+   "nome": "Porto Vitória",
+   "uf": "ES",
+   "pontos": 255,
+   "soma5": 51
+  },
+  {
+   "pos": 168,
+   "nome": "Caldense",
+   "uf": "MG",
+   "pontos": 253,
+   "soma5": 152
+  },
+  {
+   "pos": 169,
+   "nome": "Real Ariquemes",
+   "uf": "RO",
+   "pontos": 238,
+   "soma5": 86
+  },
+  {
+   "pos": 170,
+   "nome": "Democrata GV",
+   "uf": "MG",
+   "pontos": 234,
+   "soma5": 78
+  },
+  {
+   "pos": 170,
+   "nome": "Castanhal",
+   "uf": "PA",
+   "pontos": 234,
+   "soma5": 158
+  },
+  {
+   "pos": 172,
+   "nome": "Nova Mutum",
+   "uf": "MT",
+   "pontos": 229,
+   "soma5": 129
+  },
+  {
+   "pos": 173,
+   "nome": "Resende",
+   "uf": "RJ",
+   "pontos": 228,
+   "soma5": 76
+  },
+  {
+   "pos": 173,
+   "nome": "Cordino",
+   "uf": "MA",
+   "pontos": 228,
+   "soma5": 76
+  },
+  {
+   "pos": 173,
+   "nome": "Falcon",
+   "uf": "SE",
+   "pontos": 228,
+   "soma5": 76
+  },
+  {
+   "pos": 173,
+   "nome": "Vitória",
+   "uf": "ES",
+   "pontos": 228,
+   "soma5": 76
+  },
+  {
+   "pos": 173,
+   "nome": "São Francisco",
+   "uf": "AC",
+   "pontos": 228,
+   "soma5": 76
+  },
+  {
+   "pos": 178,
+   "nome": "São José",
+   "uf": "SP",
+   "pontos": 204,
+   "soma5": 51
+  },
+  {
+   "pos": 178,
+   "nome": "Democrata SL",
+   "uf": "MG",
+   "pontos": 204,
+   "soma5": 51
+  },
+  {
+   "pos": 178,
+   "nome": "Ipatinga",
+   "uf": "MG",
+   "pontos": 204,
+   "soma5": 51
+  },
+  {
+   "pos": 178,
+   "nome": "Avenida",
+   "uf": "RS",
+   "pontos": 204,
+   "soma5": 51
+  },
+  {
+   "pos": 178,
+   "nome": "Cametá",
+   "uf": "PA",
+   "pontos": 204,
+   "soma5": 51
+  },
+  {
+   "pos": 178,
+   "nome": "Serra",
+   "uf": "ES",
+   "pontos": 204,
+   "soma5": 51
+  },
+  {
+   "pos": 184,
+   "nome": "Villa Nova",
+   "uf": "MG",
+   "pontos": 200,
+   "soma5": 50
+  },
+  {
+   "pos": 185,
+   "nome": "Nacional",
+   "uf": "AM",
+   "pontos": 195,
+   "soma5": 65
+  },
+  {
+   "pos": 186,
+   "nome": "Nacional",
+   "uf": "PB",
+   "pontos": 180,
+   "soma5": 60
+  },
+  {
+   "pos": 187,
+   "nome": "Juventude",
+   "uf": "MA",
+   "pontos": 178,
+   "soma5": 127
+  },
+  {
+   "pos": 188,
+   "nome": "Tuntum",
+   "uf": "MA",
+   "pontos": 175,
+   "soma5": 75
+  },
+  {
+   "pos": 189,
+   "nome": "XV de Piracicaba",
+   "uf": "SP",
+   "pontos": 153,
+   "soma5": 51
+  },
+  {
+   "pos": 189,
+   "nome": "Sãojoseense",
+   "uf": "PR",
+   "pontos": 153,
+   "soma5": 51
+  },
+  {
+   "pos": 189,
+   "nome": "Juventus",
+   "uf": "SC",
+   "pontos": 153,
+   "soma5": 102
+  },
+  {
+   "pos": 189,
+   "nome": "Cruzeiro",
+   "uf": "AL",
+   "pontos": 153,
+   "soma5": 51
+  },
+  {
+   "pos": 189,
+   "nome": "Interporto",
+   "uf": "TO",
+   "pontos": 153,
+   "soma5": 51
+  },
+  {
+   "pos": 194,
+   "nome": "URT",
+   "uf": "MG",
+   "pontos": 152,
+   "soma5": 76
+  },
+  {
+   "pos": 194,
+   "nome": "Icasa",
+   "uf": "CE",
+   "pontos": 152,
+   "soma5": 76
+  },
+  {
+   "pos": 194,
+   "nome": "Grêmio Anápolis",
+   "uf": "GO",
+   "pontos": 152,
+   "soma5": 76
+  },
+  {
+   "pos": 194,
+   "nome": "São Raimundo",
+   "uf": "AM",
+   "pontos": 152,
+   "soma5": 76
+  },
+  {
+   "pos": 198,
+   "nome": "Votuporanguense",
+   "uf": "SP",
+   "pontos": 125,
+   "soma5": 25
+  },
+  {
+   "pos": 198,
+   "nome": "Barcelona",
+   "uf": "RO",
+   "pontos": 125,
+   "soma5": 25
+  },
+  {
+   "pos": 198,
+   "nome": "Dourados",
+   "uf": "MS",
+   "pontos": 125,
+   "soma5": 25
+  },
+  {
+   "pos": 198,
+   "nome": "Oratório",
+   "uf": "AP",
+   "pontos": 125,
+   "soma5": 25
+  },
+  {
+   "pos": 202,
+   "nome": "Pérolas Negras",
+   "uf": "RJ",
+   "pontos": 102,
+   "soma5": 51
+  },
+  {
+   "pos": 202,
+   "nome": "Crato",
+   "uf": "CE",
+   "pontos": 102,
+   "soma5": 51
+  },
+  {
+   "pos": 202,
+   "nome": "Próspera",
+   "uf": "SC",
+   "pontos": 102,
+   "soma5": 51
+  },
+  {
+   "pos": 202,
+   "nome": "Afogados",
+   "uf": "PE",
+   "pontos": 102,
+   "soma5": 51
+  },
+  {
+   "pos": 202,
+   "nome": "Ação",
+   "uf": "MT",
+   "pontos": 102,
+   "soma5": 51
+  },
+  {
+   "pos": 202,
+   "nome": "São Paulo Crystal",
+   "uf": "PB",
+   "pontos": 102,
+   "soma5": 51
+  },
+  {
+   "pos": 202,
+   "nome": "Náutico",
+   "uf": "RR",
+   "pontos": 102,
+   "soma5": 51
+  },
+  {
+   "pos": 209,
+   "nome": "Portuguesa Santista",
+   "uf": "SP",
+   "pontos": 100,
+   "soma5": 25
+  },
+  {
+   "pos": 209,
+   "nome": "Marília",
+   "uf": "SP",
+   "pontos": 100,
+   "soma5": 50
+  },
+  {
+   "pos": 209,
+   "nome": "Glória",
+   "uf": "RS",
+   "pontos": 100,
+   "soma5": 50
+  },
+  {
+   "pos": 209,
+   "nome": "Ji-Paraná",
+   "uf": "RO",
+   "pontos": 100,
+   "soma5": 25
+  },
+  {
+   "pos": 209,
+   "nome": "Independente",
+   "uf": "AP",
+   "pontos": 100,
+   "soma5": 25
+  },
+  {
+   "pos": 214,
+   "nome": "Guarany de Sobral",
+   "uf": "CE",
+   "pontos": 89,
+   "soma5": 89
+  },
+  {
+   "pos": 215,
+   "nome": "Esportivo",
+   "uf": "RS",
+   "pontos": 83,
+   "soma5": 83
+  },
+  {
+   "pos": 216,
+   "nome": "Penarol",
+   "uf": "AM",
+   "pontos": 77,
+   "soma5": 77
+  },
+  {
+   "pos": 217,
+   "nome": "Madureira",
+   "uf": "RJ",
+   "pontos": 76,
+   "soma5": 76
+  },
+  {
+   "pos": 217,
+   "nome": "Jaraguá",
+   "uf": "GO",
+   "pontos": 76,
+   "soma5": 76
+  },
+  {
+   "pos": 217,
+   "nome": "Gama",
+   "uf": "DF",
+   "pontos": 76,
+   "soma5": 76
+  },
+  {
+   "pos": 217,
+   "nome": "Palmas",
+   "uf": "TO",
+   "pontos": 76,
+   "soma5": 76
+  },
+  {
+   "pos": 217,
+   "nome": "Atlético",
+   "uf": "AC",
+   "pontos": 76,
+   "soma5": 76
+  },
+  {
+   "pos": 217,
+   "nome": "Galvez",
+   "uf": "AC",
+   "pontos": 76,
+   "soma5": 76
+  },
+  {
+   "pos": 217,
+   "nome": "Águia Negra",
+   "uf": "MS",
+   "pontos": 76,
+   "soma5": 76
+  },
+  {
+   "pos": 217,
+   "nome": "Ypiranga",
+   "uf": "AP",
+   "pontos": 76,
+   "soma5": 76
+  },
+  {
+   "pos": 225,
+   "nome": "Salgueiro",
+   "uf": "PE",
+   "pontos": 75,
+   "soma5": 50
+  },
+  {
+   "pos": 226,
+   "nome": "Paragominas",
+   "uf": "PA",
+   "pontos": 63,
+   "soma5": 63
+  },
+  {
+   "pos": 227,
+   "nome": "Picos",
+   "uf": "PI",
+   "pontos": 60,
+   "soma5": 60
+  },
+  {
+   "pos": 228,
+   "nome": "São Bento",
+   "uf": "SP",
+   "pontos": 51,
+   "soma5": 51
+  },
+  {
+   "pos": 228,
+   "nome": "Bangu",
+   "uf": "RJ",
+   "pontos": 51,
+   "soma5": 51
+  },
+  {
+   "pos": 228,
+   "nome": "Boa Esporte",
+   "uf": "MG",
+   "pontos": 51,
+   "soma5": 51
+  },
+  {
+   "pos": 228,
+   "nome": "Rio Branco",
+   "uf": "PR",
+   "pontos": 51,
+   "soma5": 51
+  },
+  {
+   "pos": 228,
+   "nome": "Fast Clube",
+   "uf": "AM",
+   "pontos": 51,
+   "soma5": 51
+  },
+  {
+   "pos": 233,
+   "nome": "Santa Cruz",
+   "uf": "RS",
+   "pontos": 25,
+   "soma5": 25
+  },
+  {
+   "pos": 234,
+   "nome": "Aquidauanense",
+   "uf": "MS",
+   "pontos": 10,
+   "soma5": 10
+  },
+  {
+   "pos": 234,
+   "nome": "Santana",
+   "uf": "AP",
+   "pontos": 10,
+   "soma5": 10
+  }
+ ]
+}

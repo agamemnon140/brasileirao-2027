@@ -21,11 +21,10 @@ test('vagas continentais: a regra reproduz o que valeu de 2026 para 2027, ganhe 
 
 test('ranking: escala de pontos da CBF, o que vem dos anos anteriores e a chave de nomes', () => {
   assert.deepEqual([pontosDaSerie('A', 1), pontosDaSerie('A', 2), pontosDaSerie('B', 5), pontosDaSerie('D', 23), pontosDaSerie('D', 60)], [800, 640, 276, 51, 51]);
-  // clube com os mesmos P pontos todo ano: RNC26 = 15P, s5 = 5P; para 2028 ficam 4·P26 + 3P + 2P + P
-  assert.equal(carregado({ rnc26: 1500, s5: 500, p26: 100 }), 400 + 600);
-  assert.equal(carregado({ rnc26: 0, s5: 0, p26: 51 }), 204, 'estreante: só 2026, com peso 4');
-  // todos os pontos em 2025 (RNC26 = 5·s5): nada de 2021 a tirar, sobram 3·P25
-  assert.equal(carregado({ rnc26: 1000, s5: 200, p26: 0 }), 600);
+  // o que vale em 2028 sem contar 2027: 4·P26 + 3·P25 + 2·P24 + P23, exato
+  assert.equal(carregado({ p23: 100, p24: 100, p25: 100, p26: 100 }), 1000);
+  assert.equal(carregado({ p26: 51 }), 204, 'estreante: só 2026, com peso 4');
+  assert.equal(carregado({ p23: 7, p24: 30, p25: 200, p26: 1000 }), 4000 + 600 + 60 + 7);
   assert.equal(chaveDe('Operário-MS', 'MS'), chaveDe('Operário', 'MS')); assert.notEqual(chaveDe('Operário', 'MS'), chaveDe('Operário', 'MT'));
   assert.equal(chaveDe('América-RN', 'RN'), 'america|RN');
 });
@@ -63,5 +62,10 @@ test('2028, o que a premissa "repete 2026" dá: campeões regionais, cotas dos e
   // ranking: Flamengo e Palmeiras no alto, e a posição do meio dentro da faixa
   assert.deepEqual(R.ranking.slice(0, 2).map(x => x.time).sort(), ['Flamengo', 'Palmeiras']);
   for (const x of R.ranking.slice(0, 50)) assert.ok(x.p10 <= x.pos + 1 && x.p90 >= x.pos - 1 && x.pts > 0, x.time);
+  // a base do ranking diz de onde veio e, enquanto a final da Copa do Brasil de 2026 não entra, quem a joga
+  assert.equal(R.rankingBase.conferido.conferem, R.rankingBase.conferido.clubes);
+  const F = E.base2028.finalDaCopa2026;
+  if (F) { assert.deepEqual(R.rankingBase.finalDaCopa2026, F); assert.equal(F.finalistas.length, 2); perto(F.finalistas[0].pTitulo + F.finalistas[1].pTitulo, 1, 1e-9, 'chances da final'); }
+  else assert.equal(R.rankingBase.finalDaCopa2026, null);
   assert.deepEqual(projetar2028(E, { nS: 30, seed: 5 }), projetar2028(E, { nS: 30, seed: 5 }), 'mesma semente, mesmo resultado');
 });

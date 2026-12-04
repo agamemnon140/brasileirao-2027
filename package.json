@@ -12,6 +12,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "node --test \"test/**/*.test.mjs\"",
+    "ranking": "node scripts/fontes/ranking_ano_a_ano.mjs",
     "compor": "node scripts/compor2027.mjs",
     "projetar": "node scripts/projetar.mjs",
     "porteiro": "node scripts/porteiro.mjs"

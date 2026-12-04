@@ -13,16 +13,22 @@ têm números desde esta data.
    `CB27_REG`), extraída por `scripts/fontes/extrair_app2026.cjs`. O **Paulistão A1 é a
    exceção**: como já é simulado, vale a classificação de cada temporada sorteada; a Copa
    Paulista repete 2026.
-3. **Ranking Nacional de Clubes aproximado.** A CBF publica o total de cada clube, não os
-   pontos de cada ano. Para 2028 saem da conta os pontos de 2021, que não estão em lugar
-   nenhum do repositório; foram estimados por uma reta entre os dois números conhecidos de
-   cada clube (o RNC 2026 e a soma de 2021 a 2025). O tamanho do erro não foi medido.
+3. **Ranking Nacional de Clubes: exato desde 03/12/2026** (pedido do dono: "reconstruir ano
+   a ano"). Os pontos de 2023 a 2026 de cada clube são refeitos dos jogos da CBF; só os de
+   2027 são simulados. Ver "Ranking ano a ano", abaixo. A única premissa que sobra é a final
+   da Copa do Brasil de 2026 (Grêmio × Palmeiras, 06/12), ainda sem resultado: cada
+   temporada sorteia o campeão, 68% Palmeiras e 32% Grêmio, a chance que o app de 2026 dá.
 
 Por que "repete 2026" e não um sorteio dos 27 estaduais: o simulador não tem os
 participantes nem os formatos de 2027 dos outros 26 estados, e a força que ele dá a clubes
 sem série nacional é igual dentro do estado, então o sorteio distribuiria as vagas quase por
 igual. Repetir 2026 é uma premissa só, visível, e sai de cena sozinha: os estaduais de 2027
 terminam até abril, e cada resultado real que entrar substitui a linha correspondente.
+
+Desde 03/12/2026 há momentos agendados para isso (pedido do dono): seis datas do calendário
+de 2027 em que o resultado real de cada estadual, copa estadual e copa regional entra em
+`data/2027/fontes/estaduais_2027.json` e substitui a premissa, estado por estado. O roteiro
+e as datas estão em `docs/ESTADUAIS_2027.md`.
 
 ## Como é calculado (`engine/ano2028.mjs`)
 
@@ -38,7 +44,7 @@ junto com a projeção (mais cerca de 35 segundos na Action).
 | Série D de 2028 (96) | 1. os dois que caem da Série C; 2. 64 vagas das federações, pela fila de cada estado, descendo quando o clube está nas Séries A a C ou sobe; 3. quem chegou à 3ª fase da Série D de 2027 e não subiu, se ainda não entrou; 4. o resto pelo ranking da CBF | `build2027Alloc` do app de 2026 (Art. 2º do regulamento da Série D); cotas de 2027: SP 4, oito estados com 3, os demais com 2 |
 | Copa do Brasil de 2028 (128) | 20 da Série A; seis campeões (quatro copas regionais, Série D e Série C, passando ao seguinte quando o campeão está na Série A); 102 vagas dos estados (92 pelos estaduais, 10 por copas estaduais); os 66 mais bem colocados no ranking entram na 2ª fase | `buildCB2027` do app de 2026 |
 | Libertadores e Sul-Americana de 2028 | campeão da Copa do Brasil e 1º a 4º do Brasileiro nos grupos; 5º e vice da Copa do Brasil na pré; campeão brasileiro da Libertadores ou da Sul-Americana abre uma vaga a mais; quem já tem vaga passa a sua adiante (a de campeão da Copa do Brasil, ao vice); só entra quem está na Série A de 2028; os seis seguintes vão à Sul-Americana | o que valeu de 2026 para 2027 |
-| Ranking de 2028 | 5·P27 + 4·P26 + 3·P25 + 2·P24 + P23, com a escala de pontos da CBF (campeão: A 800, B 400, C 200, D 100; Copa do Brasil pela fase em que caiu) | `buildRNC` do app de 2026 |
+| Ranking de 2028 | 5·P27 + 4·P26 + 3·P25 + 2·P24 + P23, com a escala de pontos da CBF (campeão: A 800, B 400, C 200, D 100; Copa do Brasil pela fase em que caiu). P23 a P26 refeitos dos jogos; P27 das temporadas sorteadas | `scripts/fontes/ranking_ano_a_ano.mjs` |
 
 ## Conferências
 
@@ -50,21 +56,76 @@ junto com a projeção (mais cerca de 35 segundos na Action).
   Brasil soma 128, a Sul-Americana 6 e a pré-Libertadores 2.
 - **Séries A, B e C e as sete competições de 2027**: os números publicados não mudaram.
 
+## Ranking ano a ano
+
+A CBF publica só o total de cada clube. O do RNC 2026 é 5·P25 + 4·P24 + 3·P23 + 2·P22 + P21,
+e cada P soma a série nacional (pela colocação geral final) e a Copa do Brasil (pela fase em
+que o clube caiu). `scripts/fontes/ranking_ano_a_ano.mjs` refaz as colocações e as fases de
+2021 a 2026 a partir dos jogos da API da CBF (`data/cbf`) e grava
+`data/2027/fontes/ranking_ano_a_ano.json`.
+
+**A régua, fixada antes:** o total refeito tem de ser igual ao publicado para todos os
+clubes do RNC 2026, e nenhum clube com pontos de 2021 a 2025 pode ficar fora do publicado.
+**Resultado: 235 de 235, sem sobra.** A soma simples dos cinco anos, que o app de 2026 tinha
+reconstruído em agosto por outro caminho (classificações da Wikipédia), também bate nos 235.
+O script não grava nada se a conferência não fechar, e o teste refaz a conta a cada execução.
+
+O que a régua decidiu, porque as alternativas erram (`--alternativas`):
+
+| Regra | Alternativa testada | Clubes que deixam de fechar |
+|---|---|---|
+| Série C, 3º ao 8º: os dois vices dos quadrangulares e depois os outros quatro, cada bloco pela campanha em todas as fases | campanha só nos quadrangulares | 14 |
+| | posição no quadrangular (3º-4º vices, 5º-6º terceiros, 7º-8º quartos) | 13 |
+| Série D, dentro de cada fase do mata-mata: campanha em todas as fases | campanha só na fase de grupos | 42 |
+| Série C de 2021, 9º ao 20º: 5º contra 5º, 6º contra 6º… | os doze juntos pela campanha | 0 (a régua não separa as duas) |
+
+O que não sai dos jogos está escrito em `MANUAL`, no script, cada item com a prova:
+
+- **28 clubes com mais de um id na CBF** (viraram SAF ou foram recadastrados). Para 22, a
+  soma dos ids dá o total publicado. Os outros seis só têm o id novo em 2026 (Confiança,
+  Uberlândia, Brasil de Pelotas, Ituano, CRAC e Nova Iguaçu): valem pela continuidade até o
+  RNC 2027 sair.
+- **Um erro da fonte**: na Copa do Brasil de 2021 a API traz o CRB como mandante de um jogo
+  que foi Sergipe 0 × 0 Cuiabá. Sem a troca, o Sergipe fica 25 pontos abaixo do publicado.
+- **Fase preliminar da Série D de 2021**: quem caiu nela tem 10 pontos (é o que fecha para
+  os quatro clubes).
+- **Série A de 2026**: Mirassol 15º e Grêmio 16º, iguais em tudo até o confronto direto e
+  separados por um cartão amarelo (96 a 97).
+- **Série D de 2026**: o Goiatuba subiu no playoff (a API não traz os pênaltis). A colocação
+  5º-6º para quem venceu o playoff e 7º-8º para quem perdeu é leitura do regulamento novo,
+  ainda sem ranking publicado que a confirme; vale até 3 pontos em 2026 para quatro clubes.
+
+**O que mudou em relação à aproximação:** a diferença mediana no que cada clube carrega para
+2028 é de 15 pontos, e a maior, de 516 (Palmeiras). Além da estimativa de 2021, a base
+antiga tinha dois erros em 2026, que vinham do app de 2026: a Série C entrava pela posição
+na 1ª fase e não pela colocação final (o Maringá, campeão, tinha os pontos de 4º), e os
+estreantes não tinham os pontos das primeiras fases da Copa do Brasil. No alto do ranking a
+ordem muda pouco (Atlético-MG de 6º para 4º, Corinthians de 3º para 5º). Na Série D de 2028
+muda muito, porque as vagas pelo ranking são decididas por poucos pontos: Rio Branco-ES de
+0% para 94%, Ivinhema de 21% para 85%, Betim de 18% para 70%, Operário-MT de 96% para 30%,
+Água Santa de 88% para 33%, Independência-AC de 68% para 1%.
+
+De passagem, três clubes da Série D de 2027 que jogaram a de 2026 estavam sem o id da CBF
+(GAS, ABECAT e São Joseense: a API os chama de Sampaio, AGRO ESPORTE SAF e Sãojoseense).
+Foram ligados à mão e a composição agora para se isso se repetir. Nenhum número publicado
+mudou: a força de partida da Série D não usa a campanha do ano anterior.
+
 ## O que sai (20.000 temporadas)
 
 - **Libertadores de 2028**: Flamengo 72% (60% nos grupos), Palmeiras 63%, Cruzeiro 62%,
   Fluminense 50%, Bahia 48%, Athletico-PR 44%, Santos 43%. Em média 7,8 brasileiros.
 - **Sul-Americana de 2028**: quase plana, com quinze clubes entre 30% e 33%.
-- **Série D de 2028**: 152 clubes com 1% ou mais. Das 96 vagas, 2 são de quem cai da Série
+- **Série D de 2028**: 151 clubes com 1% ou mais. Das 96 vagas, 2 são de quem cai da Série
   C, 62,7 das federações, 8,8 da 3ª fase da Série D e 21,2 do ranking; 1,3 fica sem dono.
-  Paulistas: São José-SP 89%, Água Santa 88% (pelo ranking), Portuguesa-SP 87%,
-  Primavera-SP 74%, Capivariano 73%, Noroeste 69%, Juventus 66%.
+  Paulistas: São José-SP 89%, Portuguesa-SP 87%, Primavera-SP 77%, Capivariano 73%,
+  Noroeste 69%, Juventus 66%, Velo Clube 63% (pelo ranking), XV de Piracicaba e Água Santa
+  33% (pelo ranking).
 - **Copa do Brasil de 2028**: 97 clubes com 99% ou mais. Vaga do Nordeste: Sport 43%,
   Vitória 26%, Fortaleza 22%, ABC 13% (os dois do meio só se caírem da Série A).
 - **Estados**: São Paulo passa de 7 para 6,2 clubes na Série A, em média; Pernambuco, de 0
   para 0,5.
-- **Ranking**: Flamengo e Palmeiras entre 1º e 3º; Corinthians, Cruzeiro, Vasco e
-  Atlético-MG em seguida.
+- **Ranking**: Flamengo (1º a 3º) e Palmeiras (1º a 4º); depois Cruzeiro, Atlético-MG,
+  Corinthians e Vasco, separados por menos de 70 pontos.
 
 ## Limites
 
@@ -76,16 +137,20 @@ junto com a projeção (mais cerca de 35 segundos na Action).
    sem campeão nos dados do app) e 1,3 da Série D (a da Copa Santa Catarina, e filas de
    estado que acabam antes de preencher a cota).
 3. A Série D e as copas de 2027 que alimentam a conta ainda são lista e sorteio projetados.
-4. O ranking tem a aproximação dos pontos de 2021 e, para clube fora do RNC 2026, não tem os
-   pontos de Copa do Brasil de quem caiu antes da 5ª fase em 2026. O exato pede reconstruir
-   os pontos de cada ano (2022 a 2025) com os jogos da CBF que o repositório já tem e
-   conferir com os 235 clubes do RNC 2026; não foi feito.
-5. A final da Copa do Brasil de 2026 (06/12) entra no ranking como valor esperado.
+4. No ranking, os pontos de 2027 de quem cai no mata-mata da Série D ou fica do 3º ao 8º
+   na Série C entram pela média da faixa (a simulação não ordena a campanha dentro da
+   fase): até 3 pontos por clube e por temporada sorteada. Não afeta as vagas da Série D
+   pelo ranking, que são de clubes da 33ª colocação em diante, todos com 51 pontos.
+5. A final da Copa do Brasil de 2026 (06/12) entra como sorteio do campeão até o resultado
+   ser coletado.
 6. Cotas das federações: as de 2027. As de 2028 saem do ranking de federações de dezembro
    de 2027, que não é projetado.
 
 ## Perguntas ao dono
 
-1. A premissa "repete 2026" serve, ou prefere sortear os estaduais com a força do modelo
-   (mais incerteza, menos informação sobre clubes pequenos)?
-2. Vale reconstruir os pontos ano a ano para o ranking ficar exato?
+1. Respondida em 03/12/2026: mantém "repete 2026" e agenda a entrada do resultado real
+   (`docs/ESTADUAIS_2027.md`).
+2. Respondida em 03/12/2026: reconstruir ano a ano. Feito.
+3. Nova: as copas regionais de 2027 são Nordeste, Verde e Sul-Sudeste (calendário da CBF),
+   e as regras de vaga usadas aqui têm quatro (Nordeste, Norte, Centro-Oeste e Sul-Sudeste,
+   as de 2026). Qual regra vale para a Copa do Brasil de 2028 quando a CBF publicar?

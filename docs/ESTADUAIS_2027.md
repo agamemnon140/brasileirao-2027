@@ -1,0 +1,145 @@
+# Estaduais de 2027: como o resultado real entra
+
+A visão de 2028 parte de uma premissa: os estaduais, as copas estaduais e as copas regionais
+de 2027 repetem a classificação de 2026 (`docs/VISAO_2028.md`). Este documento diz como a
+premissa sai de cena: em seis momentos do calendário, alguém (uma sessão agendada do Claude
+ou o dono) busca o que já aconteceu e escreve em **um arquivo**,
+`data/2027/fontes/estaduais_2027.json`. O resto é máquina: `npm run compor` confere e aplica,
+a projeção é refeita e a área 2028 passa a dizer quantos estados já têm resultado de 2027.
+
+Pedido do dono em 03/12/2026: "prever momentos agendados para buscar informações atualizadas
+dos campeonatos estaduais".
+
+## Os momentos
+
+O calendário de 2027 da CBF (divulgado em 09/10/2026): estaduais de 10/01 a 07/03, e os que
+têm clube da Série A acabam até 07/03 sem exceção; copas regionais (Nordeste, Verde e
+Sul-Sudeste) de 24/03 a 13/06; copas estaduais no segundo semestre (a Copa MS, por exemplo,
+vai de 28/10 a 06/12).
+
+| Quando | O que buscar | Como fica o arquivo |
+|---|---|---|
+| seg 04/01/2027 | Quem joga a 1ª divisão de cada um dos 26 estaduais fora de São Paulo. De passagem: a final da Copa do Brasil de 2026 e o RNC 2027 da CBF (ver "Ranking" abaixo). | estados em `participantes` |
+| seg 08/02/2027 | Classificação parcial: quem já caiu (posição final) e quem segue vivo (ordem do momento). | estados em `em_andamento` |
+| seg 08/03/2027 | Classificação final dos estaduais encerrados até 07/03 e a fila de cada federação para a Série D de 2028. | estados em `encerrado` |
+| seg 05/04/2027 | Os estaduais que acabam depois (sem clube da Série A) e o que ficou pendente. | os que faltavam em `encerrado` |
+| seg 14/06/2027 | Campeão e ordem das copas regionais; pendências. | bloco `regionais` |
+| ter 07/12/2027 | Campeões das copas estaduais que dão vaga (Copa Paulista, Copa Rio, Copa FGF e as outras da lista de cada estado). | `copas` de cada estado |
+
+As tarefas agendadas foram criadas em 03/12/2026 com estes nomes: "Estaduais 2027: quem
+joga", "Estaduais 2027: classificação parcial", "Estaduais 2027: resultados finais",
+"Estaduais 2027: os que acabam depois", "Copas regionais de 2027" e "Copas estaduais de
+2027". O dono pode mudar a data ou apagar qualquer uma na lista de tarefas agendadas.
+
+## O arquivo
+
+```json
+{
+ "atualizadoEm": "2027-03-08",
+ "historico": [{ "em": "2027-03-08", "oQue": "RJ, MG e RS encerrados; PA parcial" }],
+ "pendencias": ["AP: a federação ainda não publicou a classificação final"],
+ "estados": {
+  "RJ": {
+   "situacao": "encerrado",
+   "conferidoEm": "2027-03-08",
+   "fontes": ["https://…página da federação ou da Wikipédia com a classificação…"],
+   "participantes": ["Flamengo", "Fluminense", "…os doze…"],
+   "estadual": { "ordem": ["Flamengo", "…classificação geral final, todos os participantes…"] },
+   "filaSerieD": ["Madureira", "Bangu", "…quem a federação chama, na ordem…"],
+   "copas": [{ "nome": "Copa Rio", "decidida": true, "ordem": ["campeão", "vice", "3º"] }],
+   "outrasVias": [{ "clube": "…", "via": "campeão da copa da federação de 2027" }],
+   "clubesNovos": ["nome que o repositório ainda não conhece"],
+   "obs": "o que alguém precisaria saber para conferir"
+  },
+  "MG": { "situacao": "repete2026" }
+ },
+ "regionais": {
+  "Copa do Nordeste": { "conferidoEm": "2027-06-14", "fontes": ["https://…"], "ordem": ["campeão", "vice", "3º", "4º"], "ufs": ["BA", "CE", "PE", "RN"] }
+ }
+}
+```
+
+Situação de cada estado, da menos para a mais informada:
+
+- `repete2026`: nada de 2027. Nenhum outro campo (só `copas`, se alguma já foi decidida).
+- `participantes`: a lista de quem joga a 1ª divisão de 2027. A ordem de 2026 fica só com
+  eles e os outros participantes entram no fim da fila.
+- `em_andamento`: `participantes`, `estadual.ordem` e `filaSerieD` com a classificação do dia.
+  Quem já foi eliminado entra na posição final; quem segue vivo, na ordem do momento. É
+  premissa também (a parte de cima ainda muda), só que com dado de 2027.
+- `encerrado`: os mesmos três campos, agora finais.
+
+O que cada campo decide:
+
+- `estadual.ordem` é a classificação geral, do campeão ao último. As vagas do estado na
+  Copa do Brasil de 2028 descem por ela. A convenção, quando a federação não publica a
+  classificação geral: campeão, vice, semifinalistas pela campanha da 1ª fase, depois o
+  resto da 1ª fase.
+- `filaSerieD` é a ordem em que a federação chama para as vagas do estado na Série D de 2028.
+  Entram só os clubes que disputam vaga (quem está nas Séries A, B ou C não precisa aparecer:
+  o simulador pula quem estiver numa série maior naquela temporada sorteada, e desce na
+  fila). Cada federação tem a sua regra (turno, copa, play-off de vagas). O guia é
+  `data/2027/fontes/base_2028.json`, campo `serieD.comoEm2026`: diz de onde saiu cada lugar
+  da fila em 2026. Se o regulamento de 2027 mudou, vale o de 2027, com a fonte.
+  O lugar que em 2026 foi de uma competição do segundo semestre (Copa FGF, Copa Rio, torneio
+  de vagas) continua com o clube de 2026 até a edição de 2027 acabar: é a mesma premissa
+  "repete 2026", só para aquela vaga. Clube que entra na fila sem jogar o estadual de 2027
+  e sem estar na fila de 2026 precisa de uma linha em `outrasVias`:
+  `{ "clube": "…", "via": "campeão da Copa FGF de 2027" }`.
+- `copas`: só copas que já existem nas regras do estado (os nomes estão em
+  `data/2027/base2028.json`, `copaDoBrasil.ufs.<UF>.copas`), e só depois de decididas. Em
+  São Paulo, a Copa Paulista traz também `paraSerieD`: quem ficou com a vaga da Série D.
+- `regionais`: só as quatro das regras de 2027 (os nomes estão em `base2028.json`,
+  `copaDoBrasil.regionais`).
+
+São Paulo é diferente: o Paulistão é simulado dentro do app e o resultado dele entra pelos
+jogos (`data/2027/resultados.json`), não por aqui. Em `SP` só entram `copas`.
+
+## Regras de preenchimento
+
+1. **Nada sem fonte.** Cada estado preenchido traz `fontes` (endereço da página) e
+   `conferidoEm`. Ordem de preferência: site da federação, CBF, Wikipédia em português
+   (página do campeonato de 2027), ge.globo. Dois lugares discordando: fica o da federação e
+   a divergência vai em `obs`.
+2. **Nada adivinhado.** Estado que não deu para confirmar fica como está e ganha uma linha
+   em `pendencias`. Vale mais um estado em `repete2026` do que um resultado torto.
+3. **Nomes iguais aos do repositório.** O nome é o de `data/2027/clubes.json` ou, para quem
+   não está lá, o de `data/2027/base2028.json` (filas, ordens e ranking). Homônimos levam o
+   estado no nome, como já está lá (`Operário-MS`, `São José-RS`). Clube que o repositório
+   nunca viu vai também em `clubesNovos` do estado; sem isso `npm run compor` para e diz qual
+   nome não reconheceu. É de propósito: grafia diferente criaria um clube fantasma.
+4. **Regra que mudou não se improvisa.** Copa regional nova (a Copa Verde no lugar das Copas
+   Norte e Centro-Oeste, por exemplo), cota de vagas diferente, copa estadual que deixou de
+   dar vaga: escrever em `pendencias` e avisar o dono. As regras de vaga de 2028 são decisão
+   dele (hoje valem as de 2027).
+5. **Histórico.** Cada atualização acrescenta uma linha em `historico` e muda `atualizadoEm`.
+
+## Passo a passo de uma atualização
+
+```bash
+git checkout -b dados/estaduais-AAAA-MM-DD      # a partir do ramo principal do app
+# editar data/2027/fontes/estaduais_2027.json
+npm run compor                                   # confere o arquivo e refaz base2028.json
+npm test
+node scripts/projetar.mjs --gravar               # refaz a projeção, com a visão de 2028
+npm run build
+git add -A && git commit                         # mensagem dizendo quais estados entraram
+git push -u origin dados/estaduais-AAAA-MM-DD    # e abrir o PR; não fazer o merge
+```
+
+O PR diz: quais estados mudaram de situação, as fontes, o que mudou na visão de 2028 (Série
+D e Copa do Brasil de 2028 dos clubes mais afetados) e as pendências. O merge é do dono.
+
+## Ranking
+
+Duas pendências do ranking fecham de passagem no primeiro momento (04/01/2027):
+
+- **Final da Copa do Brasil de 2026** (Grêmio × Palmeiras, 06/12/2026). Pedir a coleta
+  (`scripts/coleta/pedido.json` com `{"comp": "CB", "anos": "2026-2026"}` num ramo
+  `eval/**`), trazer `data/cbf/CB/2026.json` e rodar `npm run ranking`: com o placar, o
+  campeão soma 600 e o vice 480, e o sorteio do campeão sai da visão de 2028.
+- **RNC 2027.** A CBF publica o ranking em dezembro. O total de cada clube tem de ser
+  5·P26 + 4·P25 + 3·P24 + 2·P23 + P22 com os pontos de `fontes/ranking_ano_a_ano.json`.
+  Conferir os 20 primeiros e os clubes citados em `MANUAL` de
+  `scripts/fontes/ranking_ano_a_ano.mjs` (uniões de id de 2026, colocação do playoff da
+  Série D de 2026). Divergência não se corrige no escuro: registrar e avisar o dono.

@@ -334,6 +334,8 @@ Pedido do dono: "criar a aplicação com o desenho discutido; análise de xG fic
 Libertadores e Sul-Americana ganharam números sobre listas e sorteios projetados (seção
 "Série D, copas e drift"); Estados, Copas e Ranking de 2028, sobre a premissa de que os
 estaduais de 2027 repetem 2026 (`docs/VISAO_2028.md`).
+Desde 03/12 o ranking de 2028 usa os pontos de cada ano refeitos dos jogos, e o resultado real
+dos estaduais de 2027 tem data marcada para entrar (`docs/ESTADUAIS_2027.md`).
 
 **Decidido durante a construção, sem pergunta ao dono. Cada um é uma linha para inverter.**
 
@@ -615,4 +617,6 @@ substitui o sorteio simulado, fase a fase.
 - Brasileiros e estrangeiros na Sul-Americana de 2027 (03/12/2026): https://www.band.com.br/esportes/futebol/copa-sul-americana/copa-sul-americana-2027-veja-os-seis-brasileiros-classificados e https://www.faroldabahia.com.br/noticia/seis-clubes-brasileiros-garantem-vaga-na-sul-americana-de-2027
 - Série D e Copa do Brasil de 2027 projetadas: app de 2026, https://github.com/agamemnon140/brasileiro-2026 (`build2027Alloc`, `sorteio2027`, `buildCB2027`)
 - Visão de 2028 (premissas, regras e limites): `docs/VISAO_2028.md`; no Projeto, `claude/brasileirao_2027_visao_2028.md`
+- Ranking da CBF ano a ano (03/12/2026): seção "Ranking ano a ano" de `docs/VISAO_2028.md`; RNC 2026 publicado em https://stcbfsiteprdimgbrs.blob.core.windows.net/img-site/cdn/RNC_Ranking_Nacional_dos_Clubes_2026_27e24418e7.pdf; desempate de Mirassol e Grêmio na Série A de 2026 em https://www.portaldecamaqua.com.br/noticias/114782/tabela-brasileirao-2026-gremio-escapa-do-rebaixamento-inter-cai-e-classificacao-tem-mudancas-na-ultima-rodada.html
+- Estaduais de 2027, momentos agendados e roteiro: `docs/ESTADUAIS_2027.md`; calendário de 2027 da CBF em https://www.olympics.com/pt/noticias/calendario-futebol-brasileiro-em-2027 e https://diariodonordeste.verdesmares.com.br/jogada/cbf-divulga-calendario-do-futebol-brasileiro-para-2027-veja-datas-das-competicoes-1.3797779
 - Registros anteriores no Projeto: `claude/avaliacao_2026_decisoes.md`, `claude/avaliacao_2026_resultados.md`, `claude/paulistao_2027_decisoes.md`

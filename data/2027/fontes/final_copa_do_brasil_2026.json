@@ -1,0 +1,18 @@
+{
+ "_obs": "Gerado por scripts/fontes/extrair_app2026.cjs; não editar. Final da Copa do Brasil de 2026 (jogo único em 06/12/2026, em Brasília), ainda sem resultado nos dados. `pTitulo` é a chance de título de cada finalista pelo modelo do app de 2026. Vale enquanto data/cbf/CB/2026.json não trouxer o placar: aí o campeão soma 600 pontos no ranking, o vice 480, e este arquivo deixa de ser lido.",
+ "origem": {
+  "app": "brasileiro-2026",
+  "resultadosAte": "2026-12-01T04:28:08.650Z",
+  "sorteios": 20000
+ },
+ "finalistas": [
+  {
+   "nome": "Palmeiras",
+   "pTitulo": 0.68
+  },
+  {
+   "nome": "Grêmio",
+   "pTitulo": 0.32
+  }
+ ]
+}

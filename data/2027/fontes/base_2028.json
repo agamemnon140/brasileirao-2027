@@ -1,5 +1,5 @@
 {
- "_obs": "Gerado por scripts/fontes/extrair_app2026.cjs; não editar. O que o app de 2026 sabe e a visão de 2028 reaproveita: a fila de cada federação para as vagas da Série D (EST_FILA_2027) e as cotas (EST_QUOTA_2027); a classificação geral de cada estadual de 2026, as copas estaduais e as copas regionais que dão vaga na Copa do Brasil (CB27_UF, CB27_REG); e o Ranking Nacional de Clubes (RNC 2026 oficial, a soma s5 dos pontos de 2021 a 2025 e os pontos de 2026, p26, que saem dos resultados de 2026). Clube fora do RNC 2026 entra só com p26, e sem os pontos de Copa do Brasil de quem caiu antes da 5ª fase.",
+ "_obs": "Gerado por scripts/fontes/extrair_app2026.cjs; não editar. O que o app de 2026 sabe e a visão de 2028 reaproveita: a fila de cada federação para as vagas da Série D (EST_FILA_2027) e as cotas (EST_QUOTA_2027); a classificação geral de cada estadual de 2026, as copas estaduais e as copas regionais que dão vaga na Copa do Brasil (CB27_UF, CB27_REG). Os pontos do Ranking Nacional de Clubes não saem mais daqui: são refeitos dos jogos, ano a ano, em fontes/ranking_ano_a_ano.json.",
  "origem": {
   "app": "brasileiro-2026 v4.98",
   "resultadosAte": "2026-12-01T04:28:08.650Z",
@@ -252,7 +252,853 @@
   },
   "copaPaulista": [
    "São José-SP"
-  ]
+  ],
+  "comoEm2026": {
+   "SP": [
+    {
+     "clube": "Portuguesa-SP",
+     "via": "5º do Paulistão",
+     "confirmado": true
+    },
+    {
+     "clube": "Capivariano",
+     "via": "7º do Paulistão",
+     "confirmado": true
+    },
+    {
+     "clube": "Primavera-SP",
+     "via": "12º do Paulistão",
+     "confirmado": true
+    },
+    {
+     "clube": "São José-SP",
+     "via": "campeão da Copa Paulista 2026 (1×1 na ida, 0×0 e 4×3 nos pênaltis no Martins Pereira, 17/10); declarou preferir a Série D — o União São João (vice) fica com a Copa do Brasil",
+     "confirmado": true
+    },
+    {
+     "clube": "Noroeste",
+     "via": "14º do Paulistão",
+     "confirmado": true
+    },
+    {
+     "clube": "Velo Clube",
+     "via": "15º do Paulistão",
+     "confirmado": false
+    }
+   ],
+   "RJ": [
+    {
+     "clube": "Madureira",
+     "via": "4º do Carioca, semifinalista",
+     "confirmado": true
+    },
+    {
+     "clube": "Bangu",
+     "via": "6º do Carioca, vice da Taça Rio",
+     "confirmado": true
+    },
+    {
+     "clube": "Boavista",
+     "via": "campeão da Copa Rio 2026 (1×1 e 2×0 no Nova Iguaçu, 26/09), optou pela Série D; o Nova Iguaçu (vice) optou pela Copa do Brasil e o Sampaio Corrêa-RJ (3º) ficou com a Copa Sul-Sudeste",
+     "confirmado": true
+    },
+    {
+     "clube": "Boavista",
+     "via": "8º do Carioca",
+     "confirmado": false
+    },
+    {
+     "clube": "Sampaio Corrêa-RJ",
+     "via": "10º do Carioca",
+     "confirmado": false
+    },
+    {
+     "clube": "Nova Iguaçu",
+     "via": "11º do Carioca",
+     "confirmado": false
+    },
+    {
+     "clube": "Maricá",
+     "via": "12º do Carioca",
+     "confirmado": false
+    }
+   ],
+   "MG": [
+    {
+     "clube": "Pouso Alegre",
+     "via": "Módulo I, classificado à fase final",
+     "confirmado": false
+    },
+    {
+     "clube": "North",
+     "via": "campeão do Troféu Inconfidência",
+     "confirmado": true
+    },
+    {
+     "clube": "URT",
+     "via": "vice do Troféu Inconfidência",
+     "confirmado": true
+    },
+    {
+     "clube": "Tombense",
+     "via": "semifinalista do Troféu Inconfidência",
+     "confirmado": false
+    },
+    {
+     "clube": "Democrata GV",
+     "via": "Módulo I — ordem entre este e o Itabirito não confirmada",
+     "confirmado": false
+    },
+    {
+     "clube": "Itabirito",
+     "via": "Módulo I — ordem não confirmada",
+     "confirmado": false
+    }
+   ],
+   "RS": [
+    {
+     "clube": "São Luiz-RS",
+     "via": "5º do Gauchão",
+     "confirmado": true
+    },
+    {
+     "clube": "Novo Hamburgo",
+     "via": "6º do Gauchão",
+     "confirmado": true
+    },
+    {
+     "clube": "Gramadense",
+     "via": "campeão da Copa FGF",
+     "confirmado": true
+    },
+    {
+     "clube": "São José-RS",
+     "via": "8º do Gauchão",
+     "confirmado": false
+    },
+    {
+     "clube": "Monsoon",
+     "via": "9º do Gauchão",
+     "confirmado": false
+    },
+    {
+     "clube": "Guarany de Bagé",
+     "via": "10º do Gauchão",
+     "confirmado": false
+    },
+    {
+     "clube": "Avenida",
+     "via": "11º do Gauchão",
+     "confirmado": false
+    },
+    {
+     "clube": "Inter de Santa Maria",
+     "via": "12º do Gauchão",
+     "confirmado": false
+    }
+   ],
+   "PR": [
+    {
+     "clube": "São Joseense",
+     "via": "5º do Paranaense",
+     "confirmado": true
+    },
+    {
+     "clube": "Azuriz",
+     "via": "6º do Paranaense",
+     "confirmado": true
+    },
+    {
+     "clube": "Foz do Iguaçu",
+     "via": "7º do Paranaense",
+     "confirmado": true
+    },
+    {
+     "clube": "Andraus",
+     "via": "11º do Paranaense",
+     "confirmado": false
+    },
+    {
+     "clube": "Galo Maringá",
+     "via": "12º do Paranaense",
+     "confirmado": false
+    }
+   ],
+   "CE": [
+    {
+     "clube": "Ferroviário",
+     "via": "venceu a disputa de 3º do Cearense",
+     "confirmado": true
+    },
+    {
+     "clube": "Iguatu",
+     "via": "venceu a disputa de 5º do Cearense",
+     "confirmado": true
+    },
+    {
+     "clube": "Horizonte",
+     "via": "perdeu a disputa de 5º do Cearense",
+     "confirmado": true
+    },
+    {
+     "clube": "Maracanã",
+     "via": "7º do Cearense",
+     "confirmado": false
+    },
+    {
+     "clube": "Maranguape",
+     "via": "8º do Cearense",
+     "confirmado": false
+    },
+    {
+     "clube": "Quixadá",
+     "via": "9º do Cearense",
+     "confirmado": false
+    },
+    {
+     "clube": "Tirol",
+     "via": "10º do Cearense",
+     "confirmado": false
+    }
+   ],
+   "GO": [
+    {
+     "clube": "Anapolina",
+     "via": "semifinalista do Goianão, melhor elegível",
+     "confirmado": true
+    },
+    {
+     "clube": "ABECAT",
+     "via": "venceu o play-off de vagas (5º)",
+     "confirmado": true
+    },
+    {
+     "clube": "Jataiense",
+     "via": "venceu a semi do play-off (6º)",
+     "confirmado": true
+    },
+    {
+     "clube": "CRAC",
+     "via": "perdeu a semi do play-off",
+     "confirmado": false
+    },
+    {
+     "clube": "Goiatuba",
+     "via": "9º da 1ª fase do Goianão",
+     "confirmado": false
+    },
+    {
+     "clube": "Aparecidense",
+     "via": "10º da 1ª fase",
+     "confirmado": false
+    },
+    {
+     "clube": "Centro Oeste",
+     "via": "11º da 1ª fase",
+     "confirmado": false
+    },
+    {
+     "clube": "Inhumas",
+     "via": "12º da 1ª fase",
+     "confirmado": false
+    }
+   ],
+   "SC": [
+    {
+     "clube": "Camboriú",
+     "via": "Catarinense",
+     "confirmado": true
+    },
+    {
+     "clube": "Santa Catarina",
+     "via": "Catarinense",
+     "confirmado": true
+    },
+    {
+     "clube": null,
+     "via": "Copa Santa Catarina — 9 clubes em turno único (desde 29/08), 4 vão às semis; término estimado: nov/2026. Mesma regra da Copa Paulista: campeão opta entre Copa do Brasil e Série D, vice fica com a outra, e quem já tem calendário nacional é pulado (FCF). Marcílio Dias lidera, já garantido na D pela 3ª fase; Figueirense (Série C) também disputa",
+     "confirmado": true
+    },
+    {
+     "clube": "Carlos Renaux",
+     "via": "Catarinense — ordem do pool não confirmada",
+     "confirmado": false
+    },
+    {
+     "clube": "Concórdia",
+     "via": "Catarinense — ordem não confirmada",
+     "confirmado": false
+    },
+    {
+     "clube": "Joinville",
+     "via": "Catarinense — ordem não confirmada",
+     "confirmado": false
+    }
+   ],
+   "BA": [
+    {
+     "clube": "Jacuipense",
+     "via": "3º do Baiano",
+     "confirmado": true
+    },
+    {
+     "clube": "Juazeirense",
+     "via": "4º do Baiano",
+     "confirmado": true
+    },
+    {
+     "clube": "Jequié",
+     "via": "5º do Baiano",
+     "confirmado": true
+    },
+    {
+     "clube": "Porto",
+     "via": "6º do Baiano",
+     "confirmado": false
+    },
+    {
+     "clube": "Barcelona-BA",
+     "via": "7º do Baiano",
+     "confirmado": false
+    },
+    {
+     "clube": "Galícia",
+     "via": "8º do Baiano",
+     "confirmado": false
+    },
+    {
+     "clube": "Bahia de Feira",
+     "via": "9º do Baiano",
+     "confirmado": false
+    },
+    {
+     "clube": "Atlético-BA",
+     "via": "10º do Baiano",
+     "confirmado": false
+    }
+   ],
+   "PE": [
+    {
+     "clube": "Retrô",
+     "via": "3º do Pernambucano, 1º elegível",
+     "confirmado": true
+    },
+    {
+     "clube": "Decisão",
+     "via": "5º do Pernambucano",
+     "confirmado": true
+    },
+    {
+     "clube": "Maguary",
+     "via": "6º do Pernambucano",
+     "confirmado": false
+    },
+    {
+     "clube": "Vitória das Tabocas",
+     "via": "7º do Pernambucano",
+     "confirmado": false
+    },
+    {
+     "clube": "Jaguar",
+     "via": "8º do Pernambucano",
+     "confirmado": false
+    }
+   ],
+   "AL": [
+    {
+     "clube": "ASA",
+     "via": "2º do Alagoano",
+     "confirmado": true
+    },
+    {
+     "clube": "CSA",
+     "via": "3º do Alagoano",
+     "confirmado": true
+    },
+    {
+     "clube": "Murici",
+     "via": "4º do Alagoano",
+     "confirmado": true
+    },
+    {
+     "clube": "Cruzeiro-AL",
+     "via": "5º do Alagoano",
+     "confirmado": false
+    },
+    {
+     "clube": "Coruripe",
+     "via": "6º do Alagoano",
+     "confirmado": false
+    },
+    {
+     "clube": "Penedense",
+     "via": "7º do Alagoano",
+     "confirmado": false
+    },
+    {
+     "clube": "CSE",
+     "via": "8º do Alagoano",
+     "confirmado": false
+    }
+   ],
+   "RN": [
+    {
+     "clube": "América-RN",
+     "via": "campeão do Potiguar",
+     "confirmado": true
+    },
+    {
+     "clube": "ABC",
+     "via": "vice do Potiguar",
+     "confirmado": true
+    },
+    {
+     "clube": "Potiguar de Mossoró",
+     "via": "3º do Potiguar",
+     "confirmado": true
+    }
+   ],
+   "PB": [
+    {
+     "clube": "Campinense",
+     "via": "2º do Paraibano",
+     "confirmado": false
+    },
+    {
+     "clube": "Sousa",
+     "via": "3º do Paraibano",
+     "confirmado": false
+    },
+    {
+     "clube": "Serra Branca",
+     "via": "4º do Paraibano",
+     "confirmado": false
+    },
+    {
+     "clube": "Nacional de Patos",
+     "via": "5º do Paraibano",
+     "confirmado": false
+    },
+    {
+     "clube": "Treze",
+     "via": "6º do Paraibano",
+     "confirmado": false
+    },
+    {
+     "clube": "Esporte",
+     "via": "7º do Paraibano",
+     "confirmado": false
+    }
+   ],
+   "AM": [
+    {
+     "clube": "Nacional-AM",
+     "via": "campeão do Amazonense",
+     "confirmado": true
+    },
+    {
+     "clube": "Manaus",
+     "via": "3º do Amazonense, semifinalista eliminado",
+     "confirmado": true
+    },
+    {
+     "clube": "Manauara",
+     "via": "4º do Amazonense",
+     "confirmado": false
+    },
+    {
+     "clube": "Princesa do Solimões",
+     "via": "5º do Amazonense",
+     "confirmado": false
+    },
+    {
+     "clube": "Parintins",
+     "via": "6º do Amazonense",
+     "confirmado": false
+    },
+    {
+     "clube": "Itacoatiara",
+     "via": "7º do Amazonense",
+     "confirmado": false
+    }
+   ],
+   "DF": [
+    {
+     "clube": "Gama",
+     "via": "campeão do Candangão",
+     "confirmado": true
+    },
+    {
+     "clube": "Sobradinho",
+     "via": "vice do Candangão",
+     "confirmado": true
+    },
+    {
+     "clube": "Ceilândia",
+     "via": "3º — perdeu a semi para o Gama",
+     "confirmado": true
+    },
+    {
+     "clube": "Samambaia",
+     "via": "4º — perdeu a semi para o Sobradinho",
+     "confirmado": true
+    }
+   ],
+   "SE": [
+    {
+     "clube": "Sergipe",
+     "via": "campeão do Sergipano 2026",
+     "confirmado": true
+    },
+    {
+     "clube": "Desportiva Aracaju",
+     "via": "campeã da Copa do Governador 2026 (2×0 no Falcon na final, 30/08)",
+     "confirmado": true
+    },
+    {
+     "clube": "Lagarto",
+     "via": "3º do Sergipano (sucessão)",
+     "confirmado": false
+    },
+    {
+     "clube": "Guarany-SE",
+     "via": "5º do Sergipano",
+     "confirmado": false
+    },
+    {
+     "clube": "América-SE",
+     "via": "6º do Sergipano",
+     "confirmado": false
+    }
+   ],
+   "ES": [
+    {
+     "clube": "Porto Vitória",
+     "via": "campeão do Capixaba",
+     "confirmado": true
+    },
+    {
+     "clube": "Rio Branco de Venda Nova",
+     "via": "campeão da Copa ES 2026",
+     "confirmado": true
+    }
+   ],
+   "PA": [
+    {
+     "clube": "Cametá",
+     "via": "3º geral do Paraense, semifinalista",
+     "confirmado": true
+    },
+    {
+     "clube": "Castanhal",
+     "via": "4º geral do Paraense, semifinalista",
+     "confirmado": true
+    },
+    {
+     "clube": "Águia de Marabá",
+     "via": "5º geral do Paraense",
+     "confirmado": true
+    },
+    {
+     "clube": "Capitão Poço",
+     "via": "6º geral do Paraense",
+     "confirmado": true
+    },
+    {
+     "clube": "Tuna Luso",
+     "via": "7º geral do Paraense",
+     "confirmado": true
+    },
+    {
+     "clube": "Santa Rosa",
+     "via": "8º geral do Paraense",
+     "confirmado": true
+    }
+   ],
+   "MT": [
+    {
+     "clube": "Mixto",
+     "via": "campeão do Mato-Grossense (pênaltis)",
+     "confirmado": true
+    },
+    {
+     "clube": "Luverdense",
+     "via": "vice do Mato-Grossense",
+     "confirmado": true
+    },
+    {
+     "clube": "Operário-MT",
+     "via": "semifinalista, 3º da 1ª fase (CEOV)",
+     "confirmado": false
+    },
+    {
+     "clube": "Sport Sinop",
+     "via": "semifinalista, 4º da 1ª fase",
+     "confirmado": false
+    },
+    {
+     "clube": "Nova Mutum",
+     "via": "6º da 1ª fase (Cuiabá inelegível)",
+     "confirmado": false
+    },
+    {
+     "clube": "Chapada",
+     "via": "7º da 1ª fase",
+     "confirmado": false
+    }
+   ],
+   "MA": [
+    {
+     "clube": "IAPE",
+     "via": "campeão do Maranhense",
+     "confirmado": true
+    },
+    {
+     "clube": "Sampaio Corrêa",
+     "via": "3º geral — herdou do vice Maranhão AC, inelegível (Série C)",
+     "confirmado": true
+    },
+    {
+     "clube": "Moto Club",
+     "via": "semifinalista — posição frágil: a tabela pública não explica Sampaio à frente do Moto",
+     "confirmado": false
+    },
+    {
+     "clube": "Luminense",
+     "via": "5º da 1ª fase",
+     "confirmado": false
+    },
+    {
+     "clube": "Tuntum",
+     "via": "6º da 1ª fase",
+     "confirmado": false
+    }
+   ],
+   "PI": [
+    {
+     "clube": "Piauí",
+     "via": "campeão do Piauiense",
+     "confirmado": true
+    },
+    {
+     "clube": "Atlético Piauiense",
+     "via": "vice do Piauiense",
+     "confirmado": true
+    },
+    {
+     "clube": "Fluminense-PI",
+     "via": "semifinalista, 3º da 1ª fase — vaga na CdB 2027 corrobora",
+     "confirmado": false
+    },
+    {
+     "clube": "Altos",
+     "via": "semifinalista, 4º da 1ª fase",
+     "confirmado": false
+    },
+    {
+     "clube": "Oeirense",
+     "via": "5º da 1ª fase",
+     "confirmado": false
+    },
+    {
+     "clube": "Teresina",
+     "via": "6º da 1ª fase",
+     "confirmado": false
+    }
+   ],
+   "TO": [
+    {
+     "clube": "Tocantinópolis",
+     "via": "campeão do Tocantinense",
+     "confirmado": true
+    },
+    {
+     "clube": "União Araguainense",
+     "via": "vice do Tocantinense",
+     "confirmado": true
+    },
+    {
+     "clube": "Gurupi",
+     "via": "3º geral, eliminado na semifinal",
+     "confirmado": true
+    },
+    {
+     "clube": "Capital-TO",
+     "via": "4º geral",
+     "confirmado": true
+    },
+    {
+     "clube": "Araguaína",
+     "via": "5º geral",
+     "confirmado": true
+    },
+    {
+     "clube": "Bela Vista",
+     "via": "6º geral",
+     "confirmado": true
+    }
+   ],
+   "AC": [
+    {
+     "clube": "Santa Cruz-AC",
+     "via": "campeão do Acreano (1×0 na final)",
+     "confirmado": true
+    },
+    {
+     "clube": "Rio Branco-AC",
+     "via": "vice do Acreano",
+     "confirmado": true
+    },
+    {
+     "clube": "Galvez",
+     "via": "semifinalista, 1º da 1ª fase",
+     "confirmado": false
+    },
+    {
+     "clube": "Humaitá",
+     "via": "semifinalista, 2º da 1ª fase",
+     "confirmado": false
+    },
+    {
+     "clube": "Independência",
+     "via": "5º da 1ª fase",
+     "confirmado": false
+    },
+    {
+     "clube": "Vasco-AC",
+     "via": "6º da 1ª fase",
+     "confirmado": false
+    }
+   ],
+   "RO": [
+    {
+     "clube": "Guaporé",
+     "via": "campeão do Rondoniense",
+     "confirmado": true
+    },
+    {
+     "clube": "Rondoniense",
+     "via": "vice do Rondoniense",
+     "confirmado": true
+    },
+    {
+     "clube": "Ji-Paraná",
+     "via": "3º geral — vaga na CdB 2027 em 15/03 confirma",
+     "confirmado": true
+    },
+    {
+     "clube": "Porto Velho",
+     "via": "semifinalista, 2º da 1ª fase",
+     "confirmado": false
+    },
+    {
+     "clube": "Barcelona-RO",
+     "via": "5º da 1ª fase",
+     "confirmado": false
+    },
+    {
+     "clube": "Genus",
+     "via": "6º da 1ª fase",
+     "confirmado": false
+    }
+   ],
+   "RR": [
+    {
+     "clube": "GAS",
+     "via": "campeão do Roraimense (2×0 na final)",
+     "confirmado": true
+    },
+    {
+     "clube": "Baré",
+     "via": "vice do Roraimense",
+     "confirmado": true
+    },
+    {
+     "clube": "São Raimundo-RR",
+     "via": "semifinalista, 1º da 1ª fase",
+     "confirmado": false
+    },
+    {
+     "clube": "Monte Roraima",
+     "via": "semifinalista, 2º da 1ª fase",
+     "confirmado": false
+    },
+    {
+     "clube": "River-RR",
+     "via": "5º da 1ª fase",
+     "confirmado": false
+    },
+    {
+     "clube": "Progresso-RR",
+     "via": "6º da 1ª fase",
+     "confirmado": false
+    }
+   ],
+   "MS": [
+    {
+     "clube": "Operário-MS",
+     "via": "campeão do Sul-Mato-Grossense (tri invicto)",
+     "confirmado": true
+    },
+    {
+     "clube": "Bataguassu",
+     "via": "vice do Sul-Mato-Grossense",
+     "confirmado": true
+    },
+    {
+     "clube": "Naviraiense",
+     "via": "semifinalista, 1º da 1ª fase",
+     "confirmado": false
+    },
+    {
+     "clube": "Corumbaense",
+     "via": "semifinalista, 3º da 1ª fase",
+     "confirmado": false
+    },
+    {
+     "clube": "Ivinhema",
+     "via": "4º da 1ª fase",
+     "confirmado": false
+    },
+    {
+     "clube": "Dourados",
+     "via": "6º da 1ª fase",
+     "confirmado": false
+    }
+   ],
+   "AP": [
+    {
+     "clube": "Santos-AP",
+     "via": "campeão do Amapaense (4×0 na final)",
+     "confirmado": true
+    },
+    {
+     "clube": "São José-AP",
+     "via": "vice do Amapaense",
+     "confirmado": true
+    },
+    {
+     "clube": "Oratório",
+     "via": "semifinalista, 2º da 1ª fase",
+     "confirmado": false
+    },
+    {
+     "clube": "Independente-AP",
+     "via": "semifinalista, 4º da 1ª fase",
+     "confirmado": false
+    },
+    {
+     "clube": "Trem",
+     "via": "5º da 1ª fase",
+     "confirmado": false
+    },
+    {
+     "clube": "Ypiranga-AP",
+     "via": "6º da 1ª fase",
+     "confirmado": false
+    }
+   ]
+  }
  },
  "copaDoBrasil": {
   "regionais": [
@@ -923,1806 +1769,5 @@
     "copas": []
    }
   }
- },
- "ranking": [
-  {
-   "nome": "Flamengo",
-   "uf": "RJ",
-   "rnc26": 16314,
-   "s5": 5482,
-   "p26": 1000
-  },
-  {
-   "nome": "Palmeiras",
-   "uf": "SP",
-   "rnc26": 13860,
-   "s5": 4580,
-   "p26": 1201.12
-  },
-  {
-   "nome": "Corinthians",
-   "uf": "SP",
-   "rnc26": 14930,
-   "s5": 4704,
-   "p26": 796
-  },
-  {
-   "nome": "Atlético-MG",
-   "uf": "MG",
-   "rnc26": 13696,
-   "s5": 4816,
-   "p26": 962
-  },
-  {
-   "nome": "Vasco",
-   "uf": "RJ",
-   "rnc26": 11330,
-   "s5": 3230,
-   "p26": 970
-  },
-  {
-   "nome": "Fluminense",
-   "uf": "RJ",
-   "rnc26": 13006,
-   "s5": 4412,
-   "p26": 860
-  },
-  {
-   "nome": "Cruzeiro",
-   "uf": "MG",
-   "rnc26": 11010,
-   "s5": 3215,
-   "p26": 1000
-  },
-  {
-   "nome": "Bahia",
-   "uf": "BA",
-   "rnc26": 12632,
-   "s5": 3876,
-   "p26": 752
-  },
-  {
-   "nome": "Athletico-PR",
-   "uf": "PR",
-   "rnc26": 12656,
-   "s5": 4408,
-   "p26": 844
-  },
-  {
-   "nome": "São Paulo",
-   "uf": "SP",
-   "rnc26": 13556,
-   "s5": 4634,
-   "p26": 704
-  },
-  {
-   "nome": "Botafogo",
-   "uf": "RJ",
-   "rnc26": 12834,
-   "s5": 3850,
-   "p26": 656
-  },
-  {
-   "nome": "Grêmio",
-   "uf": "RS",
-   "rnc26": 10636,
-   "s5": 3591,
-   "p26": 982.88
-  },
-  {
-   "nome": "Internacional",
-   "uf": "RS",
-   "rnc26": 10014,
-   "s5": 3297,
-   "p26": 848
-  },
-  {
-   "nome": "Santos",
-   "uf": "SP",
-   "rnc26": 8852,
-   "s5": 3260,
-   "p26": 936
-  },
-  {
-   "nome": "Red Bull Bragantino",
-   "uf": "SP",
-   "rnc26": 9802,
-   "s5": 3194,
-   "p26": 728
-  },
-  {
-   "nome": "Fortaleza",
-   "uf": "CE",
-   "rnc26": 10382,
-   "s5": 3858,
-   "p26": 580
-  },
-  {
-   "nome": "Vitória",
-   "uf": "BA",
-   "rnc26": 7205,
-   "s5": 2215,
-   "p26": 880
-  },
-  {
-   "nome": "Juventude",
-   "uf": "RS",
-   "rnc26": 8426,
-   "s5": 2728,
-   "p26": 620
-  },
-  {
-   "nome": "Mirassol",
-   "uf": "SP",
-   "rnc26": 5537,
-   "s5": 1543,
-   "p26": 772
-  },
-  {
-   "nome": "Coritiba",
-   "uf": "PR",
-   "rnc26": 6381,
-   "s5": 2210,
-   "p26": 688
-  },
-  {
-   "nome": "Atlético-GO",
-   "uf": "GO",
-   "rnc26": 7476,
-   "s5": 2840,
-   "p26": 472
-  },
-  {
-   "nome": "Ceará",
-   "uf": "CE",
-   "rnc26": 7122,
-   "s5": 2498,
-   "p26": 432
-  },
-  {
-   "nome": "Goiás",
-   "uf": "GO",
-   "rnc26": 6463,
-   "s5": 2275,
-   "p26": 464
-  },
-  {
-   "nome": "CRB",
-   "uf": "AL",
-   "rnc26": 6150,
-   "s5": 2001,
-   "p26": 468
-  },
-  {
-   "nome": "Chapecoense",
-   "uf": "SC",
-   "rnc26": 4277,
-   "s5": 1590,
-   "p26": 732
-  },
-  {
-   "nome": "Remo",
-   "uf": "PA",
-   "rnc26": 3764,
-   "s5": 1273,
-   "p26": 740
-  },
-  {
-   "nome": "Sport",
-   "uf": "PE",
-   "rnc26": 6340,
-   "s5": 2083,
-   "p26": 360
-  },
-  {
-   "nome": "América-MG",
-   "uf": "MG",
-   "rnc26": 7429,
-   "s5": 2926,
-   "p26": 270
-  },
-  {
-   "nome": "Cuiabá",
-   "uf": "MT",
-   "rnc26": 6746,
-   "s5": 2420,
-   "p26": 265
-  },
-  {
-   "nome": "Novorizontino",
-   "uf": "SP",
-   "rnc26": 4436,
-   "s5": 1327,
-   "p26": 500
-  },
-  {
-   "nome": "Criciúma",
-   "uf": "SC",
-   "rnc26": 6090,
-   "s5": 1928,
-   "p26": 276
-  },
-  {
-   "nome": "Operário-PR",
-   "uf": "PR",
-   "rnc26": 4525,
-   "s5": 1434,
-   "p26": 456
-  },
-  {
-   "nome": "Vila Nova",
-   "uf": "GO",
-   "rnc26": 4750,
-   "s5": 1622,
-   "p26": 400
-  },
-  {
-   "nome": "Paysandu",
-   "uf": "PA",
-   "rnc26": 4030,
-   "s5": 1218,
-   "p26": 334
-  },
-  {
-   "nome": "Avaí",
-   "uf": "SC",
-   "rnc26": 4491,
-   "s5": 1655,
-   "p26": 278
-  },
-  {
-   "nome": "Athletic",
-   "uf": "MG",
-   "rnc26": 2570,
-   "s5": 596,
-   "p26": 444
-  },
-  {
-   "nome": "Botafogo-SP",
-   "uf": "SP",
-   "rnc26": 4036,
-   "s5": 1217,
-   "p26": 248
-  },
-  {
-   "nome": "Ponte Preta",
-   "uf": "SP",
-   "rnc26": 3743,
-   "s5": 1314,
-   "p26": 316
-  },
-  {
-   "nome": "Londrina",
-   "uf": "PR",
-   "rnc26": 2865,
-   "s5": 1054,
-   "p26": 324
-  },
-  {
-   "nome": "Amazonas",
-   "uf": "AM",
-   "rnc26": 3403,
-   "s5": 876,
-   "p26": 172
-  },
-  {
-   "nome": "Brusque",
-   "uf": "SC",
-   "rnc26": 3807,
-   "s5": 1259,
-   "p26": 160
-  },
-  {
-   "nome": "Volta Redonda",
-   "uf": "RJ",
-   "rnc26": 3210,
-   "s5": 1020,
-   "p26": 216
-  },
-  {
-   "nome": "Náutico",
-   "uf": "PE",
-   "rnc26": 3200,
-   "s5": 1113,
-   "p26": 236
-  },
-  {
-   "nome": "São Bernardo",
-   "uf": "SP",
-   "rnc26": 2061,
-   "s5": 555,
-   "p26": 352
-  },
-  {
-   "nome": "Confiança",
-   "uf": "SE",
-   "rnc26": 2363,
-   "s5": 822,
-   "p26": 308
-  },
-  {
-   "nome": "CSA",
-   "uf": "AL",
-   "rnc26": 3736,
-   "s5": 1320,
-   "p26": 92
-  },
-  {
-   "nome": "Botafogo-PB",
-   "uf": "PB",
-   "rnc26": 2529,
-   "s5": 783,
-   "p26": 225
-  },
-  {
-   "nome": "Ituano",
-   "uf": "SP",
-   "rnc26": 3380,
-   "s5": 1185,
-   "p26": 118
-  },
-  {
-   "nome": "Maringá",
-   "uf": "PR",
-   "rnc26": 2086,
-   "s5": 503,
-   "p26": 240
-  },
-  {
-   "nome": "Guarani",
-   "uf": "SP",
-   "rnc26": 3186,
-   "s5": 1184,
-   "p26": 153
-  },
-  {
-   "nome": "Ypiranga",
-   "uf": "RS",
-   "rnc26": 2686,
-   "s5": 900,
-   "p26": 180
-  },
-  {
-   "nome": "Tombense",
-   "uf": "MG",
-   "rnc26": 3240,
-   "s5": 1177,
-   "p26": 101
-  },
-  {
-   "nome": "Figueirense",
-   "uf": "SC",
-   "rnc26": 1983,
-   "s5": 705,
-   "p26": 226
-  },
-  {
-   "nome": "ABC",
-   "uf": "RN",
-   "rnc26": 3008,
-   "s5": 1108,
-   "p26": 95
-  },
-  {
-   "nome": "Retrô",
-   "uf": "PE",
-   "rnc26": 2707,
-   "s5": 732,
-   "p26": 76
-  },
-  {
-   "nome": "Ferroviária",
-   "uf": "SP",
-   "rnc26": 2201,
-   "s5": 603,
-   "p26": 150
-  },
-  {
-   "nome": "Caxias",
-   "uf": "RS",
-   "rnc26": 2051,
-   "s5": 586,
-   "p26": 145
-  },
-  {
-   "nome": "Barra",
-   "uf": "SC",
-   "rnc26": 704,
-   "s5": 151,
-   "p26": 314
-  },
-  {
-   "nome": "Sampaio Corrêa",
-   "uf": "MA",
-   "rnc26": 2908,
-   "s5": 1130,
-   "p26": 51
-  },
-  {
-   "nome": "Floresta",
-   "uf": "CE",
-   "rnc26": 1838,
-   "s5": 604,
-   "p26": 138
-  },
-  {
-   "nome": "Nova Iguaçu",
-   "uf": "RJ",
-   "rnc26": 1566,
-   "s5": 442,
-   "p26": 151
-  },
-  {
-   "nome": "Anápolis",
-   "uf": "GO",
-   "rnc26": 1404,
-   "s5": 364,
-   "p26": 162
-  },
-  {
-   "nome": "Águia de Marabá",
-   "uf": "PA",
-   "rnc26": 1437,
-   "s5": 378,
-   "p26": 152
-  },
-  {
-   "nome": "América-RN",
-   "uf": "RN",
-   "rnc26": 1818,
-   "s5": 604,
-   "p26": 115
-  },
-  {
-   "nome": "Aparecidense",
-   "uf": "GO",
-   "rnc26": 2091,
-   "s5": 652,
-   "p26": 51
-  },
-  {
-   "nome": "Jacuipense",
-   "uf": "BA",
-   "rnc26": 756,
-   "s5": 319,
-   "p26": 251
-  },
-  {
-   "nome": "Maranhão",
-   "uf": "MA",
-   "rnc26": 1001,
-   "s5": 243,
-   "p26": 174
-  },
-  {
-   "nome": "Manaus",
-   "uf": "AM",
-   "rnc26": 1697,
-   "s5": 657,
-   "p26": 101
-  },
-  {
-   "nome": "Ferroviário",
-   "uf": "CE",
-   "rnc26": 1916,
-   "s5": 697,
-   "p26": 63
-  },
-  {
-   "nome": "Sousa",
-   "uf": "PB",
-   "rnc26": 1394,
-   "s5": 423,
-   "p26": 101
-  },
-  {
-   "nome": "São José-RS",
-   "uf": "RS",
-   "rnc26": 1741,
-   "s5": 599,
-   "p26": 66
-  },
-  {
-   "nome": "Inter de Limeira",
-   "uf": "SP",
-   "rnc26": 1070,
-   "s5": 319,
-   "p26": 136
-  },
-  {
-   "nome": "Itabaiana",
-   "uf": "SE",
-   "rnc26": 1011,
-   "s5": 262,
-   "p26": 135
-  },
-  {
-   "nome": "ASA",
-   "uf": "AL",
-   "rnc26": 1239,
-   "s5": 390,
-   "p26": 105
-  },
-  {
-   "nome": "Santa Cruz",
-   "uf": "PE",
-   "rnc26": 979,
-   "s5": 399,
-   "p26": 157
-  },
-  {
-   "nome": "Altos",
-   "uf": "PI",
-   "rnc26": 1575,
-   "s5": 597,
-   "p26": 76
-  },
-  {
-   "nome": "Porto Velho",
-   "uf": "RO",
-   "rnc26": 1185,
-   "s5": 366,
-   "p26": 103
-  },
-  {
-   "nome": "Portuguesa-RJ",
-   "uf": "RJ",
-   "rnc26": 1101,
-   "s5": 369,
-   "p26": 101
-  },
-  {
-   "nome": "Tocantinópolis",
-   "uf": "TO",
-   "rnc26": 1297,
-   "s5": 446,
-   "p26": 76
-  },
-  {
-   "nome": "Tuna Luso",
-   "uf": "PA",
-   "rnc26": 978,
-   "s5": 289,
-   "p26": 101
-  },
-  {
-   "nome": "Ceilândia",
-   "uf": "DF",
-   "rnc26": 1131,
-   "s5": 352,
-   "p26": 76
-  },
-  {
-   "nome": "Trem",
-   "uf": "AP",
-   "rnc26": 1064,
-   "s5": 304,
-   "p26": 79
-  },
-  {
-   "nome": "Portuguesa-SP",
-   "uf": "SP",
-   "rnc26": 461,
-   "s5": 133,
-   "p26": 164
-  },
-  {
-   "nome": "Capital",
-   "uf": "DF",
-   "rnc26": 755,
-   "s5": 151,
-   "p26": 107
-  },
-  {
-   "nome": "Maracanã",
-   "uf": "CE",
-   "rnc26": 959,
-   "s5": 202,
-   "p26": 76
-  },
-  {
-   "nome": "FC Cascavel",
-   "uf": "PR",
-   "rnc26": 1271,
-   "s5": 434,
-   "p26": 51
-  },
-  {
-   "nome": "Operário-MS",
-   "uf": "MS",
-   "rnc26": 783,
-   "s5": 202,
-   "p26": 101
-  },
-  {
-   "nome": "Brasil-RS",
-   "uf": "RS",
-   "rnc26": 1434,
-   "s5": 614,
-   "p26": 51
-  },
-  {
-   "nome": "Pouso Alegre",
-   "uf": "MG",
-   "rnc26": 1168,
-   "s5": 365,
-   "p26": 51
-  },
-  {
-   "nome": "Manauara",
-   "uf": "AM",
-   "rnc26": 665,
-   "s5": 151,
-   "p26": 105
-  },
-  {
-   "nome": "Humaitá",
-   "uf": "AC",
-   "rnc26": 1064,
-   "s5": 304,
-   "p26": 51
-  },
-  {
-   "nome": "Cianorte",
-   "uf": "PR",
-   "rnc26": 940,
-   "s5": 363,
-   "p26": 85
-  },
-  {
-   "nome": "Iguatu",
-   "uf": "CE",
-   "rnc26": 926,
-   "s5": 244,
-   "p26": 62
-  },
-  {
-   "nome": "Fluminense-PI",
-   "uf": "PI",
-   "rnc26": 734,
-   "s5": 253,
-   "p26": 101
-  },
-  {
-   "nome": "Brasiliense",
-   "uf": "DF",
-   "rnc26": 1242,
-   "s5": 527,
-   "p26": 51
-  },
-  {
-   "nome": "Uberlândia",
-   "uf": "MG",
-   "rnc26": 347,
-   "s5": 143,
-   "p26": 150
-  },
-  {
-   "nome": "Sergipe",
-   "uf": "SE",
-   "rnc26": 1045,
-   "s5": 356,
-   "p26": 51
-  },
-  {
-   "nome": "São Luiz-RS",
-   "uf": "RS",
-   "rnc26": 707,
-   "s5": 202,
-   "p26": 84
-  },
-  {
-   "nome": "Guarany de Bagé",
-   "uf": "RS",
-   "rnc26": 505,
-   "s5": 101,
-   "p26": 101
-  },
-  {
-   "nome": "Mixto",
-   "uf": "MT",
-   "rnc26": 494,
-   "s5": 109,
-   "p26": 101
-  },
-  {
-   "nome": "Juazeirense",
-   "uf": "BA",
-   "rnc26": 1016,
-   "s5": 508,
-   "p26": 76
-  },
-  {
-   "nome": "São Raimundo-RR",
-   "uf": "RR",
-   "rnc26": 965,
-   "s5": 359,
-   "p26": 51
-  },
-  {
-   "nome": "Operário-MT",
-   "uf": "MT",
-   "rnc26": 667,
-   "s5": 206,
-   "p26": 76
-  },
-  {
-   "nome": "Treze",
-   "uf": "PB",
-   "rnc26": 703,
-   "s5": 220,
-   "p26": 61
-  },
-  {
-   "nome": "Água Santa",
-   "uf": "SP",
-   "rnc26": 659,
-   "s5": 152,
-   "p26": 51
-  },
-  {
-   "nome": "União-MT",
-   "uf": "MT",
-   "rnc26": 793,
-   "s5": 288,
-   "p26": 51
-  },
-  {
-   "nome": "GAS",
-   "uf": "RR",
-   "rnc26": 531,
-   "s5": 152,
-   "p26": 76
-  },
-  {
-   "nome": "Real Noroeste",
-   "uf": "ES",
-   "rnc26": 754,
-   "s5": 263,
-   "p26": 51
-  },
-  {
-   "nome": "Azuriz",
-   "uf": "PR",
-   "rnc26": 559,
-   "s5": 203,
-   "p26": 76
-  },
-  {
-   "nome": "Parnahyba",
-   "uf": "PI",
-   "rnc26": 608,
-   "s5": 152,
-   "p26": 51
-  },
-  {
-   "nome": "Joinville",
-   "uf": "SC",
-   "rnc26": 370,
-   "s5": 166,
-   "p26": 101
-  },
-  {
-   "nome": "Marcílio Dias",
-   "uf": "SC",
-   "rnc26": 658,
-   "s5": 228,
-   "p26": 51
-  },
-  {
-   "nome": "Independência",
-   "uf": "AC",
-   "rnc26": 380,
-   "s5": 76,
-   "p26": 76
-  },
-  {
-   "nome": "Lagarto",
-   "uf": "SE",
-   "rnc26": 435,
-   "s5": 141,
-   "p26": 76
-  },
-  {
-   "nome": "Atlético-CE",
-   "uf": "CE",
-   "rnc26": 679,
-   "s5": 294,
-   "p26": 51
-  },
-  {
-   "nome": "Imperatriz",
-   "uf": "MA",
-   "rnc26": 346,
-   "s5": 110,
-   "p26": 76
-  },
-  {
-   "nome": "Atlético-BA",
-   "uf": "BA",
-   "rnc26": 456,
-   "s5": 228,
-   "p26": 76
-  },
-  {
-   "nome": "Goiatuba",
-   "uf": "GO",
-   "rnc26": 330,
-   "s5": 66,
-   "p26": 68
-  },
-  {
-   "nome": "Rio Branco-ES",
-   "uf": "ES",
-   "rnc26": 536,
-   "s5": 188,
-   "p26": 51
-  },
-  {
-   "nome": "Nacional-AM",
-   "uf": "AM",
-   "rnc26": 195,
-   "s5": 65,
-   "p26": 94
-  },
-  {
-   "nome": "Moto Club",
-   "uf": "MA",
-   "rnc26": 615,
-   "s5": 274,
-   "p26": 51
-  },
-  {
-   "nome": "CSE",
-   "uf": "AL",
-   "rnc26": 431,
-   "s5": 127,
-   "p26": 51
-  },
-  {
-   "nome": "CRAC",
-   "uf": "GO",
-   "rnc26": 361,
-   "s5": 103,
-   "p26": 51
-  },
-  {
-   "nome": "Madureira",
-   "uf": "RJ",
-   "rnc26": 76,
-   "s5": 76,
-   "p26": 101
-  },
-  {
-   "nome": "Luverdense",
-   "uf": "MT",
-   "rnc26": 315,
-   "s5": 103,
-   "p26": 58
-  },
-  {
-   "nome": "Gama",
-   "uf": "DF",
-   "rnc26": 76,
-   "s5": 76,
-   "p26": 100
-  },
-  {
-   "nome": "Central",
-   "uf": "PE",
-   "rnc26": 351,
-   "s5": 111,
-   "p26": 51
-  },
-  {
-   "nome": "Maricá",
-   "uf": "RJ",
-   "rnc26": 305,
-   "s5": 76,
-   "p26": 51
-  },
-  {
-   "nome": "Oratório",
-   "uf": "AP",
-   "rnc26": 125,
-   "s5": 25,
-   "p26": 76
-  },
-  {
-   "nome": "Santa Cruz",
-   "uf": "RN",
-   "rnc26": 584,
-   "s5": 127,
-   "p26": 0
-  },
-  {
-   "nome": "Concórdia",
-   "uf": "SC",
-   "rnc26": 607,
-   "s5": 152,
-   "p26": 0
-  },
-  {
-   "nome": "Boavista",
-   "uf": "RJ",
-   "rnc26": 531,
-   "s5": 227,
-   "p26": 25
-  },
-  {
-   "nome": "Capital",
-   "uf": "TO",
-   "rnc26": 404,
-   "s5": 101,
-   "p26": 25
-  },
-  {
-   "nome": "Democrata GV",
-   "uf": "MG",
-   "rnc26": 234,
-   "s5": 78,
-   "p26": 51
-  },
-  {
-   "nome": "Vitória-ES",
-   "uf": "ES",
-   "rnc26": 228,
-   "s5": 76,
-   "p26": 51
-  },
-  {
-   "nome": "União",
-   "uf": "TO",
-   "rnc26": 505,
-   "s5": 101,
-   "p26": 0
-  },
-  {
-   "nome": "XV de Piracicaba",
-   "uf": "SP",
-   "rnc26": 153,
-   "s5": 51,
-   "p26": 51
-  },
-  {
-   "nome": "São Joseense",
-   "uf": "PR",
-   "rnc26": 153,
-   "s5": 51,
-   "p26": 51
-  },
-  {
-   "nome": "Penedense",
-   "uf": "AL",
-   "rnc26": 255,
-   "s5": 51,
-   "p26": 25
-  },
-  {
-   "nome": "Porto Vitória",
-   "uf": "ES",
-   "rnc26": 255,
-   "s5": 51,
-   "p26": 25
-  },
-  {
-   "nome": "Castanhal",
-   "uf": "PA",
-   "rnc26": 234,
-   "s5": 158,
-   "p26": 50
-  },
-  {
-   "nome": "Rio Branco",
-   "uf": "AC",
-   "rnc26": 482,
-   "s5": 165,
-   "p26": 0
-  },
-  {
-   "nome": "Princesa do Solimões",
-   "uf": "AM",
-   "rnc26": 448,
-   "s5": 131,
-   "p26": 0
-  },
-  {
-   "nome": "Santo André",
-   "uf": "SP",
-   "rnc26": 510,
-   "s5": 204,
-   "p26": 0
-  },
-  {
-   "nome": "Iporá",
-   "uf": "GO",
-   "rnc26": 459,
-   "s5": 153,
-   "p26": 0
-  },
-  {
-   "nome": "Galvez",
-   "uf": "AC",
-   "rnc26": 76,
-   "s5": 76,
-   "p26": 61
-  },
-  {
-   "nome": "Costa Rica",
-   "uf": "MS",
-   "rnc26": 456,
-   "s5": 152,
-   "p26": 0
-  },
-  {
-   "nome": "Barcelona",
-   "uf": "BA",
-   "rnc26": 380,
-   "s5": 76,
-   "p26": 0
-  },
-  {
-   "nome": "Jequié",
-   "uf": "BA",
-   "rnc26": 380,
-   "s5": 76,
-   "p26": 0
-  },
-  {
-   "nome": "Real Brasília",
-   "uf": "DF",
-   "rnc26": 429,
-   "s5": 126,
-   "p26": 0
-  },
-  {
-   "nome": "Petrolina",
-   "uf": "PE",
-   "rnc26": 404,
-   "s5": 101,
-   "p26": 0
-  },
-  {
-   "nome": "Campinense",
-   "uf": "PB",
-   "rnc26": 599,
-   "s5": 314,
-   "p26": 0
-  },
-  {
-   "nome": "Patrocinense",
-   "uf": "MG",
-   "rnc26": 438,
-   "s5": 163,
-   "p26": 0
-  },
-  {
-   "nome": "Olaria",
-   "uf": "RJ",
-   "rnc26": 350,
-   "s5": 75,
-   "p26": 0
-  },
-  {
-   "nome": "Bahia de Feira",
-   "uf": "BA",
-   "rnc26": 501,
-   "s5": 230,
-   "p26": 0
-  },
-  {
-   "nome": "Hercílio Luz",
-   "uf": "SC",
-   "rnc26": 372,
-   "s5": 107,
-   "p26": 0
-  },
-  {
-   "nome": "Potiguar",
-   "uf": "RN",
-   "rnc26": 366,
-   "s5": 105,
-   "p26": 0
-  },
-  {
-   "nome": "Novo Hamburgo",
-   "uf": "RS",
-   "rnc26": 357,
-   "s5": 102,
-   "p26": 0
-  },
-  {
-   "nome": "Itabuna",
-   "uf": "BA",
-   "rnc26": 316,
-   "s5": 79,
-   "p26": 0
-  },
-  {
-   "nome": "Audax Rio",
-   "uf": "RJ",
-   "rnc26": 304,
-   "s5": 76,
-   "p26": 0
-  },
-  {
-   "nome": "River",
-   "uf": "PI",
-   "rnc26": 304,
-   "s5": 76,
-   "p26": 0
-  },
-  {
-   "nome": "Camboriú",
-   "uf": "SC",
-   "rnc26": 324,
-   "s5": 108,
-   "p26": 0
-  },
-  {
-   "nome": "Goianésia",
-   "uf": "GO",
-   "rnc26": 331,
-   "s5": 127,
-   "p26": 0
-  },
-  {
-   "nome": "Monte Azul",
-   "uf": "SP",
-   "rnc26": 255,
-   "s5": 51,
-   "p26": 0
-  },
-  {
-   "nome": "Itabirito",
-   "uf": "MG",
-   "rnc26": 255,
-   "s5": 51,
-   "p26": 0
-  },
-  {
-   "nome": "Horizonte",
-   "uf": "CE",
-   "rnc26": 255,
-   "s5": 51,
-   "p26": 0
-  },
-  {
-   "nome": "Goiânia",
-   "uf": "GO",
-   "rnc26": 255,
-   "s5": 51,
-   "p26": 0
-  },
-  {
-   "nome": "Globo",
-   "uf": "RN",
-   "rnc26": 355,
-   "s5": 152,
-   "p26": 0
-  },
-  {
-   "nome": "Rio Branco VN",
-   "uf": "ES",
-   "rnc26": 326,
-   "s5": 126,
-   "p26": 0
-  },
-  {
-   "nome": "Ji-Paraná",
-   "uf": "RO",
-   "rnc26": 100,
-   "s5": 25,
-   "p26": 25
-  },
-  {
-   "nome": "Nova Venécia",
-   "uf": "ES",
-   "rnc26": 320,
-   "s5": 135,
-   "p26": 0
-  },
-  {
-   "nome": "Aimoré",
-   "uf": "RS",
-   "rnc26": 314,
-   "s5": 157,
-   "p26": 0
-  },
-  {
-   "nome": "Pacajus",
-   "uf": "CE",
-   "rnc26": 255,
-   "s5": 102,
-   "p26": 0
-  },
-  {
-   "nome": "São José",
-   "uf": "SP",
-   "rnc26": 204,
-   "s5": 51,
-   "p26": 0
-  },
-  {
-   "nome": "Democrata SL",
-   "uf": "MG",
-   "rnc26": 204,
-   "s5": 51,
-   "p26": 0
-  },
-  {
-   "nome": "Ipatinga",
-   "uf": "MG",
-   "rnc26": 204,
-   "s5": 51,
-   "p26": 0
-  },
-  {
-   "nome": "Avenida",
-   "uf": "RS",
-   "rnc26": 204,
-   "s5": 51,
-   "p26": 0
-  },
-  {
-   "nome": "Cametá",
-   "uf": "PA",
-   "rnc26": 204,
-   "s5": 51,
-   "p26": 0
-  },
-  {
-   "nome": "Serra",
-   "uf": "ES",
-   "rnc26": 204,
-   "s5": 51,
-   "p26": 0
-  },
-  {
-   "nome": "Caucaia",
-   "uf": "CE",
-   "rnc26": 279,
-   "s5": 127,
-   "p26": 0
-  },
-  {
-   "nome": "Real Ariquemes",
-   "uf": "RO",
-   "rnc26": 238,
-   "s5": 86,
-   "p26": 0
-  },
-  {
-   "nome": "Resende",
-   "uf": "RJ",
-   "rnc26": 228,
-   "s5": 76,
-   "p26": 0
-  },
-  {
-   "nome": "Cordino",
-   "uf": "MA",
-   "rnc26": 228,
-   "s5": 76,
-   "p26": 0
-  },
-  {
-   "nome": "Falcon",
-   "uf": "SE",
-   "rnc26": 228,
-   "s5": 76,
-   "p26": 0
-  },
-  {
-   "nome": "São Francisco",
-   "uf": "AC",
-   "rnc26": 228,
-   "s5": 76,
-   "p26": 0
-  },
-  {
-   "nome": "Murici",
-   "uf": "AL",
-   "rnc26": 276,
-   "s5": 126,
-   "p26": 0
-  },
-  {
-   "nome": "Villa Nova",
-   "uf": "MG",
-   "rnc26": 200,
-   "s5": 50,
-   "p26": 0
-  },
-  {
-   "nome": "Independente",
-   "uf": "AP",
-   "rnc26": 100,
-   "s5": 25,
-   "p26": 10
-  },
-  {
-   "nome": "Nacional",
-   "uf": "PB",
-   "rnc26": 180,
-   "s5": 60,
-   "p26": 0
-  },
-  {
-   "nome": "Cruzeiro",
-   "uf": "AL",
-   "rnc26": 153,
-   "s5": 51,
-   "p26": 0
-  },
-  {
-   "nome": "Interporto",
-   "uf": "TO",
-   "rnc26": 153,
-   "s5": 51,
-   "p26": 0
-  },
-  {
-   "nome": "Caldense",
-   "uf": "MG",
-   "rnc26": 253,
-   "s5": 152,
-   "p26": 0
-  },
-  {
-   "nome": "Nova Mutum",
-   "uf": "MT",
-   "rnc26": 229,
-   "s5": 129,
-   "p26": 0
-  },
-  {
-   "nome": "Tuntum",
-   "uf": "MA",
-   "rnc26": 175,
-   "s5": 75,
-   "p26": 0
-  },
-  {
-   "nome": "Votuporanguense",
-   "uf": "SP",
-   "rnc26": 125,
-   "s5": 25,
-   "p26": 0
-  },
-  {
-   "nome": "Barcelona",
-   "uf": "RO",
-   "rnc26": 125,
-   "s5": 25,
-   "p26": 0
-  },
-  {
-   "nome": "Dourados",
-   "uf": "MS",
-   "rnc26": 125,
-   "s5": 25,
-   "p26": 0
-  },
-  {
-   "nome": "Paraná",
-   "uf": "PR",
-   "rnc26": 305,
-   "s5": 221,
-   "p26": 0
-  },
-  {
-   "nome": "Oeste",
-   "uf": "SP",
-   "rnc26": 260,
-   "s5": 184,
-   "p26": 0
-  },
-  {
-   "nome": "URT",
-   "uf": "MG",
-   "rnc26": 152,
-   "s5": 76,
-   "p26": 0
-  },
-  {
-   "nome": "Icasa",
-   "uf": "CE",
-   "rnc26": 152,
-   "s5": 76,
-   "p26": 0
-  },
-  {
-   "nome": "Grêmio Anápolis",
-   "uf": "GO",
-   "rnc26": 152,
-   "s5": 76,
-   "p26": 0
-  },
-  {
-   "nome": "São Raimundo",
-   "uf": "AM",
-   "rnc26": 152,
-   "s5": 76,
-   "p26": 0
-  },
-  {
-   "nome": "Portuguesa Santista",
-   "uf": "SP",
-   "rnc26": 100,
-   "s5": 25,
-   "p26": 0
-  },
-  {
-   "nome": "Quatro de Julho",
-   "uf": "PI",
-   "rnc26": 264,
-   "s5": 213,
-   "p26": 0
-  },
-  {
-   "nome": "Juventude",
-   "uf": "MA",
-   "rnc26": 178,
-   "s5": 127,
-   "p26": 0
-  },
-  {
-   "nome": "Juventus",
-   "uf": "SC",
-   "rnc26": 153,
-   "s5": 102,
-   "p26": 0
-  },
-  {
-   "nome": "Pérolas Negras",
-   "uf": "RJ",
-   "rnc26": 102,
-   "s5": 51,
-   "p26": 0
-  },
-  {
-   "nome": "Crato",
-   "uf": "CE",
-   "rnc26": 102,
-   "s5": 51,
-   "p26": 0
-  },
-  {
-   "nome": "Próspera",
-   "uf": "SC",
-   "rnc26": 102,
-   "s5": 51,
-   "p26": 0
-  },
-  {
-   "nome": "Afogados",
-   "uf": "PE",
-   "rnc26": 102,
-   "s5": 51,
-   "p26": 0
-  },
-  {
-   "nome": "Ação",
-   "uf": "MT",
-   "rnc26": 102,
-   "s5": 51,
-   "p26": 0
-  },
-  {
-   "nome": "São Paulo Crystal",
-   "uf": "PB",
-   "rnc26": 102,
-   "s5": 51,
-   "p26": 0
-  },
-  {
-   "nome": "Náutico",
-   "uf": "RR",
-   "rnc26": 102,
-   "s5": 51,
-   "p26": 0
-  },
-  {
-   "nome": "Marília",
-   "uf": "SP",
-   "rnc26": 100,
-   "s5": 50,
-   "p26": 0
-  },
-  {
-   "nome": "Glória",
-   "uf": "RS",
-   "rnc26": 100,
-   "s5": 50,
-   "p26": 0
-  },
-  {
-   "nome": "Salgueiro",
-   "uf": "PE",
-   "rnc26": 75,
-   "s5": 50,
-   "p26": 0
-  },
-  {
-   "nome": "Guarany de Sobral",
-   "uf": "CE",
-   "rnc26": 89,
-   "s5": 89,
-   "p26": 0
-  },
-  {
-   "nome": "Esportivo",
-   "uf": "RS",
-   "rnc26": 83,
-   "s5": 83,
-   "p26": 0
-  },
-  {
-   "nome": "Penarol",
-   "uf": "AM",
-   "rnc26": 77,
-   "s5": 77,
-   "p26": 0
-  },
-  {
-   "nome": "Jaraguá",
-   "uf": "GO",
-   "rnc26": 76,
-   "s5": 76,
-   "p26": 0
-  },
-  {
-   "nome": "Palmas",
-   "uf": "TO",
-   "rnc26": 76,
-   "s5": 76,
-   "p26": 0
-  },
-  {
-   "nome": "Atlético",
-   "uf": "AC",
-   "rnc26": 76,
-   "s5": 76,
-   "p26": 0
-  },
-  {
-   "nome": "Águia Negra",
-   "uf": "MS",
-   "rnc26": 76,
-   "s5": 76,
-   "p26": 0
-  },
-  {
-   "nome": "Ypiranga",
-   "uf": "AP",
-   "rnc26": 76,
-   "s5": 76,
-   "p26": 0
-  },
-  {
-   "nome": "Paragominas",
-   "uf": "PA",
-   "rnc26": 63,
-   "s5": 63,
-   "p26": 0
-  },
-  {
-   "nome": "Picos",
-   "uf": "PI",
-   "rnc26": 60,
-   "s5": 60,
-   "p26": 0
-  },
-  {
-   "nome": "São Bento",
-   "uf": "SP",
-   "rnc26": 51,
-   "s5": 51,
-   "p26": 0
-  },
-  {
-   "nome": "Bangu",
-   "uf": "RJ",
-   "rnc26": 51,
-   "s5": 51,
-   "p26": 0
-  },
-  {
-   "nome": "Boa Esporte",
-   "uf": "MG",
-   "rnc26": 51,
-   "s5": 51,
-   "p26": 0
-  },
-  {
-   "nome": "Rio Branco",
-   "uf": "PR",
-   "rnc26": 51,
-   "s5": 51,
-   "p26": 0
-  },
-  {
-   "nome": "Fast Clube",
-   "uf": "AM",
-   "rnc26": 51,
-   "s5": 51,
-   "p26": 0
-  },
-  {
-   "nome": "Santa Cruz",
-   "uf": "RS",
-   "rnc26": 25,
-   "s5": 25,
-   "p26": 0
-  },
-  {
-   "nome": "Aquidauanense",
-   "uf": "MS",
-   "rnc26": 10,
-   "s5": 10,
-   "p26": 0
-  },
-  {
-   "nome": "Santana",
-   "uf": "AP",
-   "rnc26": 10,
-   "s5": 10,
-   "p26": 0
-  },
-  {
-   "nome": "Santa Catarina",
-   "uf": "SC",
-   "rnc26": 0,
-   "s5": 0,
-   "p26": 51
-  },
-  {
-   "nome": "Blumenau",
-   "uf": "SC",
-   "rnc26": 0,
-   "s5": 0,
-   "p26": 51
-  },
-  {
-   "nome": "Decisão",
-   "uf": "PE",
-   "rnc26": 0,
-   "s5": 0,
-   "p26": 51
-  },
-  {
-   "nome": "Serra Branca",
-   "uf": "PB",
-   "rnc26": 0,
-   "s5": 0,
-   "p26": 51
-  },
-  {
-   "nome": "Laguna",
-   "uf": "RN",
-   "rnc26": 0,
-   "s5": 0,
-   "p26": 51
-  },
-  {
-   "nome": "Primavera",
-   "uf": "MT",
-   "rnc26": 0,
-   "s5": 0,
-   "p26": 51
-  },
-  {
-   "nome": "ABECAT",
-   "uf": "GO",
-   "rnc26": 0,
-   "s5": 0,
-   "p26": 51
-  },
-  {
-   "nome": "Maguary",
-   "uf": "PE",
-   "rnc26": 0,
-   "s5": 0,
-   "p26": 51
-  },
-  {
-   "nome": "Noroeste",
-   "uf": "SP",
-   "rnc26": 0,
-   "s5": 0,
-   "p26": 51
-  },
-  {
-   "nome": "America-RJ",
-   "uf": "RJ",
-   "rnc26": 0,
-   "s5": 0,
-   "p26": 51
-  },
-  {
-   "nome": "Porto",
-   "uf": "BA",
-   "rnc26": 0,
-   "s5": 0,
-   "p26": 51
-  },
-  {
-   "nome": "Velo Clube",
-   "uf": "SP",
-   "rnc26": 0,
-   "s5": 0,
-   "p26": 51
-  },
-  {
-   "nome": "Tirol",
-   "uf": "CE",
-   "rnc26": 0,
-   "s5": 0,
-   "p26": 51
-  },
-  {
-   "nome": "Sampaio Corrêa-RJ",
-   "uf": "RJ",
-   "rnc26": 0,
-   "s5": 0,
-   "p26": 51
-  },
-  {
-   "nome": "IAPE",
-   "uf": "MA",
-   "rnc26": 0,
-   "s5": 0,
-   "p26": 51
-  },
-  {
-   "nome": "Inhumas",
-   "uf": "GO",
-   "rnc26": 0,
-   "s5": 0,
-   "p26": 51
-  },
-  {
-   "nome": "Piauí",
-   "uf": "PI",
-   "rnc26": 0,
-   "s5": 0,
-   "p26": 51
-  },
-  {
-   "nome": "Betim",
-   "uf": "MG",
-   "rnc26": 0,
-   "s5": 0,
-   "p26": 51
-  },
-  {
-   "nome": "Ivinhema",
-   "uf": "MS",
-   "rnc26": 0,
-   "s5": 0,
-   "p26": 51
-  },
-  {
-   "nome": "Araguaína",
-   "uf": "TO",
-   "rnc26": 0,
-   "s5": 0,
-   "p26": 51
-  },
-  {
-   "nome": "Guaporé",
-   "uf": "RO",
-   "rnc26": 0,
-   "s5": 0,
-   "p26": 56
-  },
-  {
-   "nome": "Monte Roraima",
-   "uf": "RR",
-   "rnc26": 0,
-   "s5": 0,
-   "p26": 51
-  }
- ]
+ }
 }

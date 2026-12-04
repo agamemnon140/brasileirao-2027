@@ -3,6 +3,8 @@
 //
 //   node scripts/fontes/extrair_app2026.cjs /caminho/do/brasileiro-2026
 //
+//   node scripts/fontes/extrair_app2026.cjs /caminho/do/brasileiro-2026 --so-rnc   (só o RNC publicado e a final da Copa)
+//
 // Grava data/2027/fontes/serie_d_projetada.json e copa_do_brasil_projetada.json. O app de
 // 2026 é a fonte: a alocação das 96 vagas (build2027Alloc), os grupos projetados por
 // geografia (sorteio2027) e a composição da Copa do Brasil (buildCB2027) são dele, sem
@@ -20,6 +22,31 @@ const E = loadEngine(['DEFAULT_CFG', 'simMC', 'simMC_D', 'simMC_CB', 'parseTab',
 const results = JSON.parse(fs.readFileSync(path.join(REPO, 'results.json'), 'utf8'));
 E.applyCbAuto(results.cb || []); E.applyPoBAuto(results.po_b || []); E.applySdKoAuto(results.ko_d || []); E.applyQuadCAuto(results.quad_c || []);
 const RL = k => (results.results || []).filter(r => r && r.serie === k).map(r => ({ c: r.casa, f: r.fora, gc: +r.gc, gf: +r.gf, r: +r.rodada }));
+
+// O RNC 2026 como a CBF publicou (o app de 2026 guarda a transcrição do PDF) e a chance de
+// título de cada finalista da Copa do Brasil de 2026 pelo modelo do app. Servem à
+// reconstrução do ranking ano a ano (scripts/fontes/ranking_ano_a_ano.mjs). `--so-rnc` grava
+// só estes dois arquivos, sem refazer as listas projetadas da Série D e da Copa do Brasil.
+function gravarRnc() {
+  const publicado = {
+    _obs: 'Gerado por scripts/fontes/extrair_app2026.cjs; não editar. Ranking Nacional de Clubes de 2026 como a CBF publicou em 23/12/2025, transcrito no app de 2026 (RNC_2026). `pontos` e `pos` são os publicados (a CBF repete a posição no empate). `soma5` não é publicada: é a soma simples dos pontos de 2021 a 2025 que o app de 2026 reconstruiu em agosto de 2026 a partir das classificações finais, e serve aqui de segunda conferência.',
+    fonte: 'https://stcbfsiteprdimgbrs.blob.core.windows.net/img-site/cdn/RNC_Ranking_Nacional_dos_Clubes_2026_27e24418e7.pdf',
+    publicadoEm: '2025-12-23',
+    clubes: E.RNC_2026.map(r => ({ pos: r.pos, nome: r.n, uf: r.u, pontos: r.p, soma5: r.s5 })),
+  };
+  fs.writeFileSync(path.join(RAIZ, 'data/2027/fontes/rnc_2026_publicado.json'), JSON.stringify(publicado, null, 1) + '\n');
+  const cb = E.simMC_CB({ ...E.DEFAULT_CFG, drift: 15 }, parseInt(process.env.NS_FINAL || '20000', 10), 'conservador', false, {}, {});
+  const finalistas = cb.probs.filter(p => p.fin > 99.95).map(p => ({ nome: p.time, pTitulo: +(p.ch / 100).toFixed(2) }));
+  const final = {
+    _obs: 'Gerado por scripts/fontes/extrair_app2026.cjs; não editar. Final da Copa do Brasil de 2026 (jogo único em 06/12/2026, em Brasília), ainda sem resultado nos dados. `pTitulo` é a chance de título de cada finalista pelo modelo do app de 2026. Vale enquanto data/cbf/CB/2026.json não trouxer o placar: aí o campeão soma 600 pontos no ranking, o vice 480, e este arquivo deixa de ser lido.',
+    origem: { app: 'brasileiro-2026', resultadosAte: results.updated_at || results.updatedAt || null, sorteios: parseInt(process.env.NS_FINAL || '20000', 10) },
+    finalistas,
+  };
+  fs.writeFileSync(path.join(RAIZ, 'data/2027/fontes/final_copa_do_brasil_2026.json'), JSON.stringify(final, null, 1) + '\n');
+  console.log('RNC 2026 publicado:', publicado.clubes.length, 'clubes · final da Copa do Brasil de 2026:', finalistas.map(f => `${f.nome} ${f.pTitulo}`).join(' × ') || 'sem finalistas certos');
+}
+gravarRnc();
+if (process.argv.includes('--so-rnc')) process.exit(0);
 (async () => {
 // O results.json do app parou na rodada 37 da Série A (01/12). Os jogos que faltam entram
 // aqui, em memória, dos mesmos dados da CBF que este repositório usa (data/cbf/A/2026.json):
@@ -62,26 +89,22 @@ fs.writeFileSync(path.join(RAIZ, 'data/2027/fontes/serie_d_projetada.json'), JSO
 fs.writeFileSync(path.join(RAIZ, 'data/2027/fontes/copa_do_brasil_projetada.json'), JSON.stringify(copa, null, 1) + '\n');
 // Base para a visão de 2028: as filas e as ordens de 2026 que decidem vagas (Série D e Copa
 // do Brasil) e os pontos do Ranking Nacional de Clubes que seguem valendo em 2028.
-const p26De = {}; // pontos de 2026 de quem não está no RNC 2026 (estreante em competição nacional)
-for (const [k, serie] of [['A', 'A'], ['B', 'B'], ['C', 'C'], ['D', 'D']]) for (const p of dash[k].probs) { const pos = k === 'D' ? p.posGe : p.posF; if (pos) p26De[p.time] = (p26De[p.time] || 0) + E.rncEsp(E.rncHistSerie(pos, serie)); }
-for (const p of dash.CB.probs) p26De[p.time] = (p26De[p.time] || 0) + E.rncEsp(E.rncHistCB(p));
-const noRanking = new Set(rnc.clubes.filter(c => c.app).map(c => c.app));
 const base2028 = {
-  _obs: 'Gerado por scripts/fontes/extrair_app2026.cjs; não editar. O que o app de 2026 sabe e a visão de 2028 reaproveita: a fila de cada federação para as vagas da Série D (EST_FILA_2027) e as cotas (EST_QUOTA_2027); a classificação geral de cada estadual de 2026, as copas estaduais e as copas regionais que dão vaga na Copa do Brasil (CB27_UF, CB27_REG); e o Ranking Nacional de Clubes (RNC 2026 oficial, a soma s5 dos pontos de 2021 a 2025 e os pontos de 2026, p26, que saem dos resultados de 2026). Clube fora do RNC 2026 entra só com p26, e sem os pontos de Copa do Brasil de quem caiu antes da 5ª fase.',
+  _obs: 'Gerado por scripts/fontes/extrair_app2026.cjs; não editar. O que o app de 2026 sabe e a visão de 2028 reaproveita: a fila de cada federação para as vagas da Série D (EST_FILA_2027) e as cotas (EST_QUOTA_2027); a classificação geral de cada estadual de 2026, as copas estaduais e as copas regionais que dão vaga na Copa do Brasil (CB27_UF, CB27_REG). Os pontos do Ranking Nacional de Clubes não saem mais daqui: são refeitos dos jogos, ano a ano, em fontes/ranking_ano_a_ano.json.',
   origem,
   serieD: { cotas: E.EST_QUOTA_2027, fila: Object.fromEntries(Object.entries(E.EST_FILA_2027).map(([u, f]) => [u, f.map(e => e.n || null)])),
     // em São Paulo a quarta vaga é da Copa Paulista; as outras saem da classificação do Paulistão
-    copaPaulista: E.EST_FILA_2027.SP.filter(e => /Copa Paulista/.test(e.via)).map(e => e.n) },
+    copaPaulista: E.EST_FILA_2027.SP.filter(e => /Copa Paulista/.test(e.via)).map(e => e.n),
+    // de onde saiu cada lugar da fila em 2026 (guia para montar a de 2027; `confirmado` = lido em fonte, não inferido da classificação)
+    comoEm2026: Object.fromEntries(Object.entries(E.EST_FILA_2027).map(([u, f]) => [u, f.map(e => ({ clube: e.n || null, via: e.via || null, confirmado: e.src === 'C' }))])) },
   copaDoBrasil: {
     regionais: E.CB27_REG.map(r => ({ nome: r.k.replace(/ 2026$/, ''), ordem: r.ordem, ufs: r.uf })),
     ufs: Object.fromEntries(Object.entries(E.CB27_UF).map(([u, U]) => [u, { estadual: { nome: U.est.comp.replace(/ 2026.*$/, ''), vagas: U.est.vagas, ordem: U.est.ordem },
       copas: U.copas.map(c => ({ nome: c.nome.replace(/ 2026$/, ''), vagas: c.vagas, decidida: c.st === 'ok', ordem: [c.dono].concat(c.ordem || []).filter(Boolean) })) }]))
-  },
-  ranking: rnc.clubes.map(c => ({ nome: c.app || c.n, uf: c.u, rnc26: c.rnc26, s5: c.s5, p26: +c.p26.toFixed(2) }))
-    .concat(Object.entries(p26De).filter(([t]) => !noRanking.has(t) && !E.rncOf(t)).map(([t, v]) => ({ nome: t, uf: E.ufOfTeam(t), rnc26: 0, s5: 0, p26: +v.toFixed(2) })))
+  }
 };
 fs.writeFileSync(path.join(RAIZ, 'data/2027/fontes/base_2028.json'), JSON.stringify(base2028, null, 1) + '\n');
-console.log('Base de 2028:', base2028.ranking.length, 'clubes no ranking,', Object.values(base2028.serieD.fila).flat().length, 'nomes nas filas da Série D');
+console.log('Base de 2028:', Object.values(base2028.serieD.fila).flat().length, 'nomes nas filas da Série D');
 console.log('Série D:', serieD.grupos.flatMap(g => g.times).filter(t => t.nome).length, 'clubes com nome,', serieD.grupos.flatMap(g => g.times).filter(t => !t.nome).length, 'vaga(s) em aberto');
 console.log('Copa do Brasil:', copa.clubes.filter(c => c.p >= 99.95).length, 'certos de', copa.clubes.length, 'listados');
 })().catch(e => { console.error(e); process.exit(1); });

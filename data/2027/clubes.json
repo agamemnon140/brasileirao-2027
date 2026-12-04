@@ -935,12 +935,17 @@
    "g12": false
   },
   "GAS": {
-   "cbf": null,
+   "cbf": "20353",
    "uf": "RR",
    "serie": "D",
-   "em2026": null,
+   "em2026": {
+    "serie": "D",
+    "pos": 6,
+    "de": 6,
+    "ppj": 0.5
+   },
    "tipo": "ficou",
-   "dev": 0,
+   "dev": -0.8333,
    "g12": false
   },
   "Baré": {
@@ -1082,12 +1087,17 @@
    "g12": false
   },
   "ABECAT": {
-   "cbf": null,
+   "cbf": "63665",
    "uf": "GO",
    "serie": "D",
-   "em2026": null,
+   "em2026": {
+    "serie": "D",
+    "pos": 5,
+    "de": 6,
+    "ppj": 1.2
+   },
    "tipo": "ficou",
-   "dev": 0,
+   "dev": -0.1333,
    "g12": false
   },
   "Jataiense": {
@@ -1670,12 +1680,17 @@
    "g12": false
   },
   "São Joseense": {
-   "cbf": null,
+   "cbf": "54488",
    "uf": "PR",
    "serie": "D",
-   "em2026": null,
+   "em2026": {
+    "serie": "D",
+    "pos": 3,
+    "de": 6,
+    "ppj": 1.3
+   },
    "tipo": "ficou",
-   "dev": 0,
+   "dev": -0.0333,
    "g12": false
   },
   "Azuriz": {

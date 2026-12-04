@@ -3,5 +3,6 @@ import { renderToString } from 'react-dom/server';
 import App from './App.jsx';
 export { ENTRADAS, PUBLICADA, COMPETICOES, EVOLUCAO, CLUBES } from './dados.js';
 export { SECOES } from './secoes.jsx';
+export { fraseDosEstaduais } from './areas.jsx';
 
 export const renderizar = inicial => renderToString(<App inicial={inicial} />);

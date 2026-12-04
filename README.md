@@ -16,7 +16,7 @@ decidido estão em [`docs/DECISOES.md`](docs/DECISOES.md); os backtests, em
 | Projeção (`scripts/projetar.mjs`, workflow "Publicar") | Calculada fora do navegador; arquivo de previsões desde a primeira |
 | Ingestão de resultados de 2027 | Não feita. O porteiro (`scripts/porteiro.mjs`) já decide o que ler; falta ligar as fontes |
 | Porteira de calibração (`eval/porteira.mjs`) | Fecha: zonas não pioram em 2022–2026 |
-| Visão de 2028 (`engine/ano2028.mjs`, [`docs/VISAO_2028.md`](docs/VISAO_2028.md)) | Séries, estados, copas e ranking de 2028, com as regras de vaga aplicadas a cada temporada sorteada. Premissa: os estaduais de 2027 repetem 2026 (o Paulistão é simulado); ranking aproximado |
+| Visão de 2028 (`engine/ano2028.mjs`, [`docs/VISAO_2028.md`](docs/VISAO_2028.md)) | Séries, estados, copas e ranking de 2028, com as regras de vaga aplicadas a cada temporada sorteada. Premissa: os estaduais de 2027 repetem 2026 (o Paulistão é simulado) até o resultado real entrar, nos momentos de [`docs/ESTADUAIS_2027.md`](docs/ESTADUAIS_2027.md). Ranking com os pontos de cada ano refeitos dos jogos e conferidos com o RNC 2026 da CBF (235 de 235 clubes) |
 | Drift alternativo (`eval/drift.mjs`) | Nenhuma forma passa na régua; fica o drift 15. As copas não têm régua ainda |
 
 ## Rodar
@@ -36,6 +36,7 @@ node scripts/porteiro.mjs           # quais competições têm jogo encerrado se
 node eval/porteira.mjs              # porteira de calibração (cerca de dois minutos)
 node eval/drift.mjs                 # estudo do drift alternativo (cerca de sete minutos)
 node scripts/fontes/extrair_app2026.cjs ../brasileiro-2026   # Série D e Copa do Brasil projetadas
+npm run ranking                                              # pontos do ranking da CBF ano a ano, conferidos com o publicado
 ```
 
 ## Como os números chegam à tela
@@ -66,7 +67,10 @@ aparelho, com as mesmas funções de `engine/`.
   arquivada de novo.
 - `data/2027/fontes/` guarda o que não sai dos jogos da CBF: sorteio e tabela do Paulistão,
   a Série D e a Copa do Brasil projetadas pelo app de 2026 (geradas, não editar) e os
-  participantes das copas continentais (digitados, com as fontes).
+  participantes das copas continentais (digitados, com as fontes). Também o ranking da
+  CBF: o RNC 2026 como publicado, os pontos de cada clube ano a ano (gerado; só é gravado
+  se a soma der o total publicado) e `estaduais_2027.json`, onde o resultado real de cada
+  estadual de 2027 entra à mão, com fonte, nos momentos de `docs/ESTADUAIS_2027.md`.
 - O que é premissa (regulamento de 2027 ainda não publicado) aparece como premissa na tela.
 
 ## Motor

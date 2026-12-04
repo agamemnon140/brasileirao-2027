@@ -65,7 +65,7 @@ export function Clube({ favorito, setFavorito, abrir }) {
               ...(y28.d && (!c28 || c28.de === 'D') ? [['joga a Série D de 2028', y28.d.p, 'neutro']] : []),
               ...(y28.lib ? [['Libertadores de 2028', y28.lib.p, '']] : []), ...(y28.sula ? [['Sul-Americana de 2028', y28.sula.p, 'neutro']] : []), ...(y28.cb ? [['Copa do Brasil de 2028', y28.cb.p, 'neutro']] : [])
             ]} />
-            {y28.pos >= 0 && <p className="pequeno apagado" style={{ marginBottom: 0 }}>Ranking da CBF de 2028: entre {Y.ranking[y28.pos].p10}º e {Y.ranking[y28.pos].p90}º, aproximado. Premissas na área 2028.</p>}
+            {y28.pos >= 0 && <p className="pequeno apagado" style={{ marginBottom: 0 }}>Ranking da CBF de 2028: entre {Y.ranking[y28.pos].p10}º e {Y.ranking[y28.pos].p90}º. Premissas na área 2028.</p>}
           </div>
         )}
       </div>
@@ -86,6 +86,15 @@ export function Clube({ favorito, setFavorito, abrir }) {
 // ------------------------------------------------------------------ 2028
 
 const TOM_CAMINHO = (de, serie) => (de === serie ? 'fica' : de < serie ? 'cai' : 'sobe'); // 'A' < 'B': cair é ir para a letra seguinte
+// O que vale para os estaduais de 2027: enquanto nenhum tem dado de 2027, todos repetem 2026;
+// depois, a frase conta quantos já têm o resultado e quantos só a lista de participantes.
+export function fraseDosEstaduais(E) {
+  const fim = E ? E.encerrados.length : 0, meio = E ? (E.emAndamento || []).length : 0, part = E ? E.participantes.length : 0;
+  if (!fim && !meio && !part) return 'Os estaduais, as copas estaduais e as copas regionais de 2027 repetem a classificação de 2026, menos o Paulistão, que é simulado.';
+  const partes = [fim ? `${fim} já ${fim === 1 ? 'tem' : 'têm'} o resultado de 2027` : null, meio ? `${meio} ${meio === 1 ? 'entra' : 'entram'} com a classificação parcial` : null, part ? `${part} ${part === 1 ? 'tem' : 'têm'} só a lista de quem joga` : null].filter(Boolean);
+  const lista = partes.length > 1 ? `${partes.slice(0, -1).join(', ')} e ${partes[partes.length - 1]}` : partes[0], resto = E.repetem2026.length;
+  return `Dos 26 estaduais fora de São Paulo, ${lista}${resto ? `; ${resto === 1 ? 'o outro repete' : `os outros ${resto} repetem`} a classificação de 2026` : ''}. O Paulistão é simulado. Copas estaduais e regionais ainda sem resultado de 2027 repetem a classificação de 2026.`;
+}
 const ABAS_2028 = [['series', 'Séries'], ['estados', 'Estados'], ['copas', 'Copas'], ['ranking', 'Ranking']];
 const Y = PUBLICADA.ano2028;
 const VIA_D = [['caiu', 'cai da Série C'], ['estadual', 'vaga do estado'], ['fase3', '3ª fase da Série D de 2027'], ['ranking', 'ranking da CBF']];
@@ -152,6 +161,7 @@ function Estados28() {
         </table>
       </div>
       <p className="estado">A Série D de cada estado é quase toda cota fixa da federação (64 das 96 vagas); o que varia é quem cai da Série C, quem sobe e quem entra pelo ranking. As cotas são as de 2027.</p>
+      {Y.estaduais && Y.estaduais.repetem2026.length < 26 && <p className="estado">Estaduais de 2027 nos dados{Y.estaduais.atualizadoEm ? ` (até ${Y.estaduais.atualizadoEm.split('-').reverse().join('/')})` : ''}: {[Y.estaduais.encerrados.length ? `encerrados ${Y.estaduais.encerrados.join(', ')}` : null, (Y.estaduais.emAndamento || []).length ? `com classificação parcial ${Y.estaduais.emAndamento.join(', ')}` : null, Y.estaduais.participantes.length ? `só com a lista de participantes ${Y.estaduais.participantes.join(', ')}` : null].filter(Boolean).join('; ')}.</p>}
     </>
   );
 }
@@ -199,6 +209,7 @@ function Copas28({ favorito, inicial }) {
 }
 
 function Ranking28({ favorito }) {
+  const B = Y.rankingBase, F = B && B.finalDaCopa2026;
   return (
     <>
       <h2>Ranking Nacional de Clubes de 2028</h2>
@@ -209,7 +220,8 @@ function Ranking28({ favorito }) {
           <tbody>{L.map((x, i) => <tr key={x.time + x.uf} className={x.time === favorito ? 'favorito' : ''}><td className="pos">{i + 1}</td><th scope="row" className="clube">{x.time}<span className="selo">{x.uf}{x.serie ? `, Série ${x.serie}` : ''}</span></th><td>{x.pts.toLocaleString('pt-BR')}</td><td>{x.p10 === x.p90 ? `${x.p10}º` : `${x.p10}º a ${x.p90}º`}</td></tr>)}</tbody>
         </table></div>
       )}</Corte>
-      <p className="estado">Aproximado. A CBF publica o total de cada clube e não os pontos de cada ano; os de 2021, que saem da conta em 2028, foram estimados por uma reta a partir do ranking de 2026. A ordem entre clubes vizinhos pode trocar; o tamanho do erro não foi medido.</p>
+      {B && B.conferido && <p className="estado">Os pontos de 2023 a 2026 são os que a CBF contou, refeitos dos jogos das quatro séries e da Copa do Brasil. A conferência: com os pesos do ranking de 2026, a soma dá o total publicado para {B.conferido.conferem} dos {B.conferido.clubes} clubes.</p>}
+      {F && <p className="estado">A final da Copa do Brasil de 2026, {F.finalistas[0].nome} × {F.finalistas[1].nome}, ainda não tem resultado nos dados. Cada temporada sorteia o campeão ({Math.round(F.finalistas[0].pTitulo * 100)}% {F.finalistas[0].nome}, {Math.round(F.finalistas[1].pTitulo * 100)}% {F.finalistas[1].nome}), que soma {F.pontosAMaisDoCampeao} pontos a mais em 2026.</p>}
     </>
   );
 }
@@ -219,7 +231,7 @@ export function Ano2028({ favorito, inicial = {} }) {
   return (
     <>
       <div className="ferramentas"><Troca rotulo="Visão de 2028" valor={aba} onChange={setAba} opcoes={ABAS_2028} /></div>
-      <div className="aviso"><p><strong>Premissas de 2028.</strong> Valem as regras de 2027. Os estaduais, as copas estaduais e as copas regionais de 2027 repetem a classificação de 2026, menos o Paulistão, que é simulado. Série D e copas de 2027 ainda são lista e sorteio projetados.</p></div>
+      <div className="aviso"><p><strong>Premissas de 2028.</strong> Valem as regras de 2027. {fraseDosEstaduais(Y.estaduais)} Série D e copas de 2027 ainda são lista e sorteio projetados.</p></div>
       {aba === 'series' && <Series28 favorito={favorito} inicial={inicial.serie} />}
       {aba === 'estados' && <Estados28 />}
       {aba === 'copas' && <Copas28 favorito={favorito} inicial={inicial.copa} />}

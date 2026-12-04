@@ -138,3 +138,72 @@ test('copas continentais: 47 e 44 clubes, os brasileiros publicados, país e alt
   // casas possíveis de uma vaga: as dos clubes do país em 2022–2026; na Bolívia, quase todas na altitude
   const bo = comps.LIB.altitude.casas.BOL; assert.ok(bo.length >= 20 && bo.filter(a => a > 2500).length > bo.length / 2 && bo.includes(416));
 });
+
+// ---------------------------------------------------------------- estaduais de 2027
+import { aplicarEstaduais2027 } from '../scripts/compor2027.mjs';
+
+const baseEst = () => {
+  const ufs = {}, fila = {};
+  for (const u of ['AC', 'AL', 'AM', 'AP', 'BA', 'CE', 'DF', 'ES', 'GO', 'MA', 'MG', 'MS', 'MT', 'PA', 'PB', 'PE', 'PI', 'PR', 'RJ', 'RN', 'RO', 'RR', 'RS', 'SC', 'SE', 'SP', 'TO']) { ufs[u] = { estadual: { nome: 'Estadual', vagas: 2, ordem: [`${u}1`, `${u}2`, `${u}3`, `${u}4`] }, copas: [] }; fila[u] = [`${u}2`, `${u}3`, `${u}4`]; }
+  ufs.RJ.copas = [{ nome: 'Copa Rio', vagas: 1, decidida: true, ordem: ['RJ9', 'RJ3'] }]; fila.RJ = ['RJ2', 'RJ9', 'RJ3', 'RJ4'];
+  ufs.SP.copas = [{ nome: 'Copa Paulista', vagas: 1, decidida: true, ordem: ['SP8', 'SP9'] }];
+  return { serieD: { cotas: {}, fila, copaPaulista: ['SP8'] }, copaDoBrasil: { ufs, regionais: [{ nome: 'Copa do Nordeste', ordem: ['BA1', 'CE1', 'PE1', 'RN1'], ufs: ['BA', 'CE', 'PE', 'RN'] }] } };
+};
+const vazio = () => ({ atualizadoEm: null, estados: Object.fromEntries(Object.keys(baseEst().copaDoBrasil.ufs).map(u => [u, { situacao: 'repete2026' }])), regionais: {} });
+const conhece = (n, uf) => new RegExp(`^${uf}\\d$`).test(n);
+const prova = { fontes: ['https://exemplo.org/tabela'], conferidoEm: '2027-03-08' };
+
+test('estaduais de 2027: sem dado novo nada muda; o arquivo do repositório é válido', () => {
+  const r = aplicarEstaduais2027(baseEst(), vazio(), conhece);
+  assert.deepEqual(r.base, baseEst());
+  assert.equal(r.resumo.repetem2026.length, 26); assert.deepEqual(r.resumo.encerrados, []);
+  const R27 = G.base2028.estaduais2027;
+  assert.equal(R27.encerrados.length + R27.emAndamento.length + R27.participantes.length + R27.repetem2026.length, 26, 'os 26 estados fora de São Paulo, cada um numa situação');
+});
+
+test('estaduais de 2027: lista de participantes tira quem não joga e põe os outros no fim', () => {
+  const e = vazio(); e.estados.RJ = { situacao: 'participantes', ...prova, participantes: ['RJ1', 'RJ2', 'RJ4', 'RJ5'] };
+  const r = aplicarEstaduais2027(baseEst(), e, conhece);
+  assert.deepEqual(r.base.copaDoBrasil.ufs.RJ.estadual.ordem, ['RJ1', 'RJ2', 'RJ4', 'RJ5'], 'RJ3 caiu: sai da ordem; RJ5 subiu: entra no fim');
+  assert.deepEqual(r.base.serieD.fila.RJ, ['RJ2', 'RJ9', 'RJ4', 'RJ1', 'RJ5'], 'RJ9 chegou à fila por fora do estadual de 2026 e fica; RJ3 jogou o de 2026, não joga o de 2027 e sai');
+  assert.deepEqual(r.resumo.participantes, ['RJ']);
+  assert.deepEqual(r.base.copaDoBrasil.ufs.MG, baseEst().copaDoBrasil.ufs.MG, 'os outros estados não mudam');
+});
+
+test('estaduais de 2027: encerrado troca a ordem e a fila; copa e regional entram quando decididas', () => {
+  const e = vazio();
+  e.estados.RJ = { situacao: 'encerrado', ...prova, participantes: ['RJ1', 'RJ2', 'RJ4', 'RJ5'], estadual: { ordem: ['RJ4', 'RJ1', 'RJ5', 'RJ2'] }, filaSerieD: ['RJ5', 'RJ9', 'RJ2'],
+    copas: [{ nome: 'Copa Rio', decidida: true, ordem: ['RJ5', 'RJ6'] }], clubesNovos: [] };
+  e.estados.SP = { situacao: 'repete2026', ...prova, copas: [{ nome: 'Copa Paulista', decidida: true, ordem: ['SP7', 'SP6'], paraSerieD: ['SP6'] }] };
+  e.regionais['Copa do Nordeste'] = { ...prova, ordem: ['PE2', 'BA1', 'CE1', 'RN1'], ufs: ['PE', 'BA', 'CE', 'RN'] };
+  const r = aplicarEstaduais2027(baseEst(), e, conhece);
+  assert.deepEqual(r.base.copaDoBrasil.ufs.RJ.estadual.ordem, ['RJ4', 'RJ1', 'RJ5', 'RJ2']);
+  assert.deepEqual(r.base.serieD.fila.RJ, ['RJ5', 'RJ9', 'RJ2']);
+  assert.deepEqual(r.base.copaDoBrasil.ufs.RJ.copas[0].ordem, ['RJ5', 'RJ6']);
+  assert.deepEqual(r.base.serieD.copaPaulista, ['SP6']); assert.deepEqual(r.base.copaDoBrasil.ufs.SP.copas[0].ordem, ['SP7', 'SP6']);
+  assert.deepEqual(r.base.copaDoBrasil.regionais[0].ordem, ['PE2', 'BA1', 'CE1', 'RN1']);
+  // classificação parcial: mesmos campos, outra etiqueta
+  const p = vazio(); p.estados.MG = { situacao: 'em_andamento', ...prova, participantes: ['MG1', 'MG2', 'MG3'], estadual: { ordem: ['MG3', 'MG1', 'MG2'] }, filaSerieD: ['MG3', 'MG2'] };
+  const rp = aplicarEstaduais2027(baseEst(), p, conhece);
+  assert.deepEqual(rp.base.copaDoBrasil.ufs.MG.estadual.ordem, ['MG3', 'MG1', 'MG2']); assert.deepEqual(rp.resumo.emAndamento, ['MG']); assert.deepEqual(rp.resumo.encerrados, []);
+  assert.deepEqual(r.resumo.encerrados, ['RJ']); assert.deepEqual(r.resumo.regionaisEncerradas, ['Copa do Nordeste']); assert.deepEqual(r.resumo.copasDecididas, ['Copa Rio (RJ)', 'Copa Paulista (SP)']);
+});
+
+test('estaduais de 2027: o que não está certo para a composição, em vez de entrar torto', () => {
+  const com = (uf, dado, extra = {}) => { const e = vazio(); e.estados[uf] = dado; Object.assign(e, extra); return () => aplicarEstaduais2027(baseEst(), e, conhece); };
+  assert.throws(com('RJ', { situacao: 'encerrado', participantes: ['RJ1', 'RJ2'], estadual: { ordem: ['RJ1', 'RJ2'] }, filaSerieD: ['RJ2'] }), /sem fonte/);
+  assert.throws(com('RJ', { situacao: 'encerrado', ...prova, participantes: ['RJ1', 'RJ2'], estadual: { ordem: ['RJ1'] }, filaSerieD: ['RJ2'] }), /mesmos clubes/);
+  assert.throws(com('RJ', { situacao: 'participantes', ...prova, participantes: ['RJ1', 'Flamengo'] }), /não é um clube conhecido/);
+  assert.doesNotThrow(com('RJ', { situacao: 'participantes', ...prova, participantes: ['RJ1', 'Estreante'], clubesNovos: ['Estreante'] }));
+  assert.throws(com('RJ', { situacao: 'participantes', ...prova, participantes: ['RJ1', 'RJ2'], clubesNovos: ['RJ2'] }), /já é conhecido/);
+  assert.throws(com('RJ', { situacao: 'encerrado', ...prova, participantes: ['RJ1', 'RJ2'], estadual: { ordem: ['RJ2', 'RJ1'] }, filaSerieD: ['RJ7'] }), /sem ter jogado/);
+  assert.doesNotThrow(com('RJ', { situacao: 'encerrado', ...prova, participantes: ['RJ1', 'RJ2'], estadual: { ordem: ['RJ2', 'RJ1'] }, filaSerieD: ['RJ2', 'RJ7'], outrasVias: [{ clube: 'RJ7', via: 'campeão da copa da federação de 2027' }] }));
+  assert.throws(com('MG', { situacao: 'encerrado', ...prova, participantes: ['MG1', 'MG2'], estadual: { ordem: ['MG2', 'MG1'] }, filaSerieD: ['MG3'] }), /sem ter jogado/, 'jogou o estadual de 2026 e não o de 2027: não tem como estar na fila');
+  assert.throws(com('RJ', { situacao: 'acabou' }), /não existe/);
+  assert.throws(com('RJ', { situacao: 'repete2026', ...prova, copas: [{ nome: 'Copa Carioca', decidida: true, ordem: ['RJ1'] }] }), /não existe nas regras de 2027/);
+  assert.throws(com('RJ', { situacao: 'repete2026', ...prova, copas: [{ nome: 'Copa Rio', decidida: false, ordem: ['RJ1'] }] }), /depois de decidida/);
+  assert.throws(com('SP', { situacao: 'encerrado', ...prova, participantes: ['SP1'], estadual: { ordem: ['SP1'] }, filaSerieD: ['SP1'] }), /Paulistão é simulado/);
+  assert.throws(com('RJ', { situacao: 'repete2026' }, { regionais: { 'Copa Verde': { ...prova, ordem: ['PA1'], ufs: ['PA'] } } }), /não existe nas regras de 2027/);
+  const falta = vazio(); delete falta.estados.TO;
+  assert.throws(() => aplicarEstaduais2027(baseEst(), falta, conhece), /faltam TO/);
+});
