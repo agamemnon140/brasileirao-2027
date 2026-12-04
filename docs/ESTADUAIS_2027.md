@@ -13,8 +13,8 @@ dos campeonatos estaduais".
 ## Os momentos
 
 O calendário de 2027 da CBF (divulgado em 09/10/2026): estaduais de 10/01 a 07/03, e os que
-têm clube da Série A acabam até 07/03 sem exceção; copas regionais de 24/03 a 13/06; copas estaduais no segundo semestre (a Copa MS, por exemplo,
-vai de 28/10 a 06/12).
+têm clube da Série A acabam até 07/03 sem exceção; copas regionais de 24/03 a 13/06; copas
+estaduais no segundo semestre (a Copa MS, por exemplo, vai de 28/10 a 06/12).
 
 | Quando | O que buscar | Como fica o arquivo |
 |---|---|---|
@@ -25,10 +25,11 @@ vai de 28/10 a 06/12).
 | seg 14/06/2027 | Campeão e ordem das copas regionais; pendências. | bloco `regionais` |
 | ter 07/12/2027 | Campeões das copas estaduais que dão vaga (Copa Paulista, Copa Rio, Copa FGF e as outras da lista de cada estado). | `copas` de cada estado |
 
-As tarefas agendadas foram criadas em 03/12/2026, todas para as 7h40 de Brasília, com estes nomes: "Estaduais 2027: quem
-joga", "Estaduais 2027: classificação parcial", "Estaduais 2027: resultados finais",
-"Estaduais 2027: os que acabam depois", "Copas regionais de 2027" e "Copas estaduais de
-2027". O dono pode mudar a data ou apagar qualquer uma na lista de tarefas agendadas.
+As tarefas agendadas foram criadas em 03/12/2026, todas para as 7h40 de Brasília, com estes
+nomes: "Estaduais 2027: quem joga", "Estaduais 2027: classificação parcial", "Estaduais
+2027: resultados finais", "Estaduais 2027: os que acabam depois", "Copas regionais de 2027"
+e "Copas estaduais de 2027". Cada uma abre uma sessão nova, segue este roteiro e termina num
+PR sem merge. O dono pode mudar a data ou apagar qualquer uma na lista de tarefas agendadas.
 
 ## O arquivo
 
