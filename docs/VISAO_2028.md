@@ -151,6 +151,8 @@ mudou: a força de partida da Série D não usa a campanha do ano anterior.
 1. Respondida em 03/12/2026: mantém "repete 2026" e agenda a entrada do resultado real
    (`docs/ESTADUAIS_2027.md`).
 2. Respondida em 03/12/2026: reconstruir ano a ano. Feito.
-3. Nova: as copas regionais de 2027 são Nordeste, Verde e Sul-Sudeste (calendário da CBF),
-   e as regras de vaga usadas aqui têm quatro (Nordeste, Norte, Centro-Oeste e Sul-Sudeste,
-   as de 2026). Qual regra vale para a Copa do Brasil de 2028 quando a CBF publicar?
+
+A conferir em junho de 2027 (está no roteiro): o calendário de 2027 da CBF fala em "Copa do
+Nordeste, Copa Verde e Copa Sul-Sudeste", e as regras de vaga usadas aqui têm quatro copas
+regionais com campeão na Copa do Brasil (Nordeste, Norte, Centro-Oeste e Sul-Sudeste, as de
+2026). Se o desenho mudou, a regra de 2028 vira pergunta ao dono.

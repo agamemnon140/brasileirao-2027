@@ -13,8 +13,7 @@ dos campeonatos estaduais".
 ## Os momentos
 
 O calendário de 2027 da CBF (divulgado em 09/10/2026): estaduais de 10/01 a 07/03, e os que
-têm clube da Série A acabam até 07/03 sem exceção; copas regionais (Nordeste, Verde e
-Sul-Sudeste) de 24/03 a 13/06; copas estaduais no segundo semestre (a Copa MS, por exemplo,
+têm clube da Série A acabam até 07/03 sem exceção; copas regionais de 24/03 a 13/06; copas estaduais no segundo semestre (a Copa MS, por exemplo,
 vai de 28/10 a 06/12).
 
 | Quando | O que buscar | Como fica o arquivo |
@@ -26,7 +25,7 @@ vai de 28/10 a 06/12).
 | seg 14/06/2027 | Campeão e ordem das copas regionais; pendências. | bloco `regionais` |
 | ter 07/12/2027 | Campeões das copas estaduais que dão vaga (Copa Paulista, Copa Rio, Copa FGF e as outras da lista de cada estado). | `copas` de cada estado |
 
-As tarefas agendadas foram criadas em 03/12/2026 com estes nomes: "Estaduais 2027: quem
+As tarefas agendadas foram criadas em 03/12/2026, todas para as 7h40 de Brasília, com estes nomes: "Estaduais 2027: quem
 joga", "Estaduais 2027: classificação parcial", "Estaduais 2027: resultados finais",
 "Estaduais 2027: os que acabam depois", "Copas regionais de 2027" e "Copas estaduais de
 2027". O dono pode mudar a data ou apagar qualquer uma na lista de tarefas agendadas.
@@ -108,10 +107,11 @@ jogos (`data/2027/resultados.json`), não por aqui. Em `SP` só entram `copas`.
    estado no nome, como já está lá (`Operário-MS`, `São José-RS`). Clube que o repositório
    nunca viu vai também em `clubesNovos` do estado; sem isso `npm run compor` para e diz qual
    nome não reconheceu. É de propósito: grafia diferente criaria um clube fantasma.
-4. **Regra que mudou não se improvisa.** Copa regional nova (a Copa Verde no lugar das Copas
-   Norte e Centro-Oeste, por exemplo), cota de vagas diferente, copa estadual que deixou de
-   dar vaga: escrever em `pendencias` e avisar o dono. As regras de vaga de 2028 são decisão
-   dele (hoje valem as de 2027).
+4. **Regra que mudou não se improvisa.** Copa regional com outro desenho (o calendário de
+   2027 fala em Copa Verde e não cita as Copas Norte e Centro-Oeste, que deram vaga em 2026:
+   é para conferir), cota de vagas diferente, copa estadual que deixou de dar vaga: escrever
+   em `pendencias` e avisar o dono. As regras de vaga de 2028 são decisão dele (hoje valem
+   as de 2027).
 5. **Histórico.** Cada atualização acrescenta uma linha em `historico` e muda `atualizadoEm`.
 
 ## Passo a passo de uma atualização
