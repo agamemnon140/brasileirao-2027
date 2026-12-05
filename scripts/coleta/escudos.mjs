@@ -6,12 +6,16 @@
 //   node scripts/coleta/escudos.mjs --so-alvos      só a ligação clube → fonte, sem rede
 //
 // De onde vem cada um:
-//   clube brasileiro   a API do site da CBF. O mandante e o visitante de cada jogo trazem o
+//   clube brasileiro   o da API do site da CBF: o mandante e o visitante de cada jogo trazem o
 //                      endereço do escudo (o coletor de jogos joga esses campos fora). Vale o
 //                      da edição mais recente em que o clube jogou, de 2021 a 2026, lido numa
 //                      rodada em que ele jogou. O id vem de clubes.json; quem não tem (o
 //                      estreante, o clube que só aparece na visão de 2028) é ligado pelo nome e
 //                      pela UF nos jogos da CBF.
+//                      Na frente dele, quando o Wikidata tem o clube com o mesmo nome no mesmo
+//                      estado, o logotipo do Commons (PNG sem fundo): o da CBF é JPG de fundo
+//                      branco, que no tema escuro vira uma plaquinha branca. O da CBF fica de
+//                      `reserva`, para quando o do Commons não carregar.
 //   clube estrangeiro  o logotipo do clube no Wikidata (P154), servido pelo Wikimedia Commons.
 //   e brasileiro fora  Procura pelo nome, com filtro de país e de clube de futebol.
 //   da CBF
@@ -225,6 +229,54 @@ async function doWikidata(pedidos, ufs) {
   return { out, falhas };
 }
 
+// ---------- Commons para os brasileiros ----------
+
+// Uma consulta só: todo clube de futebol do Brasil no Wikidata com logotipo, com o estado (pela
+// sigla ISO, BR-XX, de algum lugar acima da cidade ou da sede) e os nomes em português e inglês.
+const SPARQL = `SELECT ?c ?logo ?rank ?fim ?iso (GROUP_CONCAT(DISTINCT ?n; separator="|") AS ?nomes) WHERE {
+  ?c wdt:P17 wd:Q155 ; wdt:P31 ?tipo ; p:P154 ?st .
+  VALUES ?tipo { ${[...CLUBE_WD].map(q => 'wd:' + q).join(' ')} }
+  ?st ps:P154 ?logo ; wikibase:rank ?rank .
+  FILTER(?rank != wikibase:DeprecatedRank)
+  OPTIONAL { ?st pq:P582 ?fim }
+  OPTIONAL { ?c (wdt:P131|wdt:P159)/wdt:P131* ?e . ?e wdt:P300 ?iso . FILTER(STRSTARTS(?iso, "BR-")) }
+  OPTIONAL { { ?c rdfs:label ?n } UNION { ?c skos:altLabel ?n } FILTER(LANG(?n) IN ("pt", "pt-br", "en")) }
+} GROUP BY ?c ?logo ?rank ?fim ?iso`;
+
+// Ligação conferida a olho, lado a lado com o escudo da CBF, que fica valendo: nome do app → motivo.
+const SEM_COMMONS = {};
+
+// { nome do app: { url, ref } } para os brasileiros que têm escudo da CBF.
+async function commonsBrasil(pedidos) {
+  const r = await json(`https://query.wikidata.org/sparql?format=json&query=${encodeURIComponent(SPARQL)}`, { 'User-Agent': UA, Accept: 'application/sparql-results+json' });
+  const Q = {};
+  for (const b of r.results.bindings) {
+    const id = b.c.value.split('/').pop(), q = (Q[id] ||= { id, logos: [], ufs: new Set(), nomes: new Set() });
+    q.logos.push({ arq: decodeURIComponent(b.logo.value.split('/').pop()), pref: b.rank.value.endsWith('PreferredRank'), fim: !!b.fim });
+    if (b.iso) q.ufs.add(b.iso.value.slice(3));
+    for (const n of (b.nomes?.value || '').split('|')) if (n) q.nomes.add(normNome(n));
+  }
+  const todos = Object.values(Q);
+  console.log(`Wikidata: ${todos.length} clubes brasileiros com logotipo, ${todos.filter(q => q.ufs.size).length} com estado.`);
+  const out = {}, ligacoes = [];
+  for (const [t, p] of Object.entries(pedidos)) {
+    if (SEM_COMMONS[t]) continue;
+    const apelido = Object.entries(MANUAL.apelidos).find(([, v]) => v === t);
+    const alvos = [...new Set([tiraUf(t, p.uf), t, p.nomeCbf, apelido && apelido[0].split('|')[0]].filter(Boolean).map(normNome).filter(Boolean))];
+    const doEstado = todos.filter(q => q.ufs.has(p.uf));
+    let cand = doEstado.filter(q => alvos.some(a => q.nomes.has(a))), como = 'nome';
+    if (!cand.length) {
+      const palavras = s => s.split(' ').filter(Boolean), dentro = (a, b) => palavras(a).every(x => palavras(b).includes(x));
+      cand = doEstado.filter(q => [...q.nomes].some(n => alvos.some(a => dentro(a, n) || dentro(n, a)))); como = 'palavras';
+    }
+    if (cand.length !== 1) { if (cand.length > 1) ligacoes.push(`${t} (${p.uf}): ${cand.length} candidatos, nenhum usado (${cand.map(q => q.id).join(', ')})`); continue; }
+    const q = cand[0], logo = q.logos.find(l => l.pref) || q.logos.find(l => !l.fim) || q.logos[0];
+    out[t] = { url: `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(logo.arq)}?width=120`, ref: `${q.id} (${como}), ${logo.arq}` };
+  }
+  if (ligacoes.length) console.log(`Commons, não ligados:\n  ${ligacoes.join('\n  ')}`);
+  return out;
+}
+
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const pl = plano();
   console.log(`CBF: ${Object.keys(pl.cbf).length} clubes, ${new Set(Object.values(pl.cbf).map(p => p.idCampeonato + '|' + p.rodada)).size} leituras. Wikidata: ${Object.keys(pl.wikidata).length} clubes.`);
@@ -235,19 +287,36 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const cbf = await daCbf(pl.cbf);
   console.log(`CBF: ${Object.keys(cbf.out).length} endereços, ${Object.keys(cbf.falhas).length} sem.`);
   const wd = await doWikidata(pl.wikidata, pl.ufs);
-  console.log(`Lidos: CBF ${Object.keys(cbf.out).length}, Wikidata ${Object.keys(wd.out).length}. Conferindo as imagens…`);
+  let br = {};
+  try { br = await commonsBrasil(Object.fromEntries(Object.keys(cbf.out).map(t => [t, { uf: pl.ufs[t], nomeCbf: pl.cbf[t].nomeCbf }]))); }
+  catch (e) { console.log(`::warning::Commons dos brasileiros: ${e.message}; ficam os da CBF`); }
+  console.log(`Lidos: CBF ${Object.keys(cbf.out).length} (${Object.keys(br).length} também no Commons), Wikidata ${Object.keys(wd.out).length}. Conferindo as imagens…`);
   const escudos = {}, naoConferidos = [], sem = { ...cbf.falhas, ...wd.falhas }, fila = Object.entries({ ...cbf.out, ...wd.out });
+  // A Action não alcança conteudo.cbf.com.br (05/12/2026: a conexão expira, UND_ERR_CONNECT_TIMEOUT;
+  // o servidor não atende o datacenter). No navegador abre: 227 de 227 conferidos no Chrome do
+  // dono em 05/12, o do Brasil de Pelotas pela reserva. Se as três primeiras tentativas falham
+  // na rede, as outras nem são tentadas (cada uma esperaria 15 s). O endereço fica, marcado; o
+  // app mostra a inicial se a imagem não carregar.
+  let cbfFora = 0;
   // seis de cada vez: são uns 300 endereços, e um servidor lento não pode prender o resto
   await Promise.all(Array.from({ length: 6 }, async () => {
     for (let x = fila.shift(); x; x = fila.shift()) {
-      const [t, e] = x, c = await conferir(e.url);
+      const [t, e] = x, c = e.fonte === 'cbf' && cbfFora >= 3 ? { ok: false, rede: true, motivo: 'não tentado' } : await conferir(e.url);
       if (c.ok) escudos[t] = { ...e, url: e.fonte === 'wikidata' ? c.final : e.url, tipo: c.tipo, bytes: c.bytes };
-      // A Action não alcança conteudo.cbf.com.br (05/12/2026: a conexão expira, UND_ERR_CONNECT_TIMEOUT;
-      // o servidor não atende o datacenter). No navegador abre: 227 de 227 conferidos no Chrome
-      // do dono em 05/12, o do Brasil de Pelotas pela reserva. O endereço fica, marcado; o app
-      // mostra a inicial se a imagem não carregar.
-      else if (c.rede && e.fonte === 'cbf') { escudos[t] = { ...e, conferido: false }; naoConferidos.push(c.motivo); }
+      else if (c.rede && e.fonte === 'cbf') { escudos[t] = { ...e, conferido: false }; naoConferidos.push(c.motivo); if (c.motivo !== 'não tentado') cbfFora++; }
       else sem[t] = `${e.fonte}: ${e.url} não respondeu com imagem (${c.motivo})`;
+    }
+  }));
+  // O do Commons na frente do da CBF, que vira reserva. Conferido aqui (o Commons a Action alcança).
+  const filaBr = Object.entries(br);
+  await Promise.all(Array.from({ length: 4 }, async () => {
+    for (let x = filaBr.shift(); x; x = filaBr.shift()) {
+      const [t, e] = x, cbfDele = escudos[t];
+      if (!cbfDele) continue;
+      const c = await conferir(e.url);
+      if (c.ok) escudos[t] = { url: c.final, reserva: [cbfDele.url, ...(cbfDele.reserva || [])], fonte: 'wikidata', ref: e.ref, cbf: cbfDele.ref, tipo: c.tipo, bytes: c.bytes };
+      else console.log(`  Commons de ${t} não respondeu (${c.motivo}); fica o da CBF`);
+      await dormir(150);
     }
   }));
   const ord = o => Object.fromEntries(Object.entries(o).sort(([a], [b]) => a.localeCompare(b, 'pt-BR')));
@@ -261,6 +330,6 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const porFonte = Object.values(escudos).reduce((a, e) => ({ ...a, [e.fonte]: (a[e.fonte] || 0) + 1 }), {});
   console.log(`Escudos: ${Object.keys(escudos).length} (${Object.entries(porFonte).map(([f, n]) => `${f} ${n}`).join(', ')}). Sem: ${Object.keys(sem).length}.`);
   for (const [t, m] of Object.entries(ord(sem))) console.log(`  sem ${t}: ${m}`);
-  for (const [t, e] of Object.entries(escudos).filter(([, e]) => e.fonte === 'wikidata')) console.log(`  wikidata ${t}: ${e.ref}`);
+  for (const [t, e] of Object.entries(escudos).filter(([, e]) => e.fonte === 'wikidata')) console.log(`  wikidata ${t}: ${e.ref}${e.cbf ? `  [CBF: ${e.cbf}]` : ''}`);
   if (Object.keys(escudos).length < 100) { console.error('::error::menos de 100 escudos: a fonte mudou?'); process.exit(1); }
 }
