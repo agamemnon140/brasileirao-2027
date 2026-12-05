@@ -1,7 +1,7 @@
 // Peças pequenas que todas as telas usam: formatação, o nome do clube, a célula de chance, a
 // ordenação das tabelas e a escolha de clube.
 import { useState } from 'react';
-import { ENTRADAS, CLUBES } from './dados.js';
+import { ENTRADAS, CLUBES, ESCUDOS } from './dados.js';
 
 const nf1 = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const nf2 = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -31,12 +31,34 @@ export const nomeDoPais = p => PAIS[p] || p;
 // Nas copas, a série do clube brasileiro ao lado do nome (o país do estrangeiro já vem na sigla).
 export const seloDoClube = t => { if (paisDoClube(t)) return null; const s = serieDoClube(t); return s ? `Série ${s}` : 'sem série'; };
 
-// O nome do clube com a sigla do estado em letra pequena, como no app de 2026 (do país, para
-// os estrangeiros). Quem já traz a sigla no nome (Athletico-PR, Nacional-PAR) e as vagas ainda
-// sem dono ficam sem. `uf`: para clubes de fora do simulador, que só aparecem na visão de 2028.
-export function Nome({ t, uf }) {
+// Escudo do clube: o endereço publicado pela CBF (brasileiros) ou pelo Wikimedia Commons
+// (estrangeiros e alguns brasileiros), em data/2027/escudos.json; a imagem não fica no app.
+// Em ordem: o escudo, a `reserva` (o mesmo escudo com o id antigo do clube na CBF), a bandeira
+// do país (estrangeiro sem escudo, vaga de país) e, sem nada disso ou sem rede, a inicial num
+// círculo. A bandeira é imagem do Commons: a bandeira em emoji não aparece no Windows.
+const PAIS_EN = { ARG: 'Argentina', BOL: 'Bolivia', CHI: 'Chile', COL: 'Colombia', ECU: 'Ecuador', PAR: 'Paraguay', PER: 'Peru', URU: 'Uruguay', VEN: 'Venezuela' };
+const bandeira = p => `https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_${PAIS_EN[p]}.svg?width=60`;
+const inicial = t => (t.match(/\p{L}|\d/u) || ['?'])[0].toUpperCase();
+export function Escudo({ t }) {
+  const e = ESCUDOS[t], c = ENTRADAS.clubes[t], [i, setI] = useState(0);
+  const fontes = [...(e ? [e.url, ...(e.reserva || [])].map(src => [src, e.fonte]) : []), ...(c?.pais && PAIS_EN[c.pais] ? [[bandeira(c.pais), 'bandeira']] : [])];
+  if (i < fontes.length) return <img className={`escudo ${fontes[i][1]}`} src={fontes[i][0]} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" draggable="false" onError={() => setI(i + 1)} />;
+  // a letra vai pelo CSS (attr), para não entrar no texto do nome ao copiar ou ler em voz alta
+  return <span className="escudo sem" aria-hidden="true" data-s={c?.vaga ? '?' : inicial(t)} />;
+}
+
+// O nome do clube com o escudo antes e a sigla do estado em letra pequena, como no app de 2026
+// (do país, para os estrangeiros). Quem já traz a sigla no nome (Athletico-PR, Nacional-PAR) e
+// as vagas ainda sem dono ficam sem sigla. `uf`: para clubes de fora do simulador, que só
+// aparecem na visão de 2028. `escudoDepois`: o visitante, alinhado à direita no cartão do jogo.
+export function Nome({ t, uf, escudoDepois = false }) {
   const c = ENTRADAS.clubes[t], sigla = uf || c?.uf || (c?.pais && !c.vaga ? c.pais : null);
-  return <span className="nome-clube"><span className="n">{t}</span>{sigla && !t.endsWith(`-${sigla}`) && <span className="uf" title={c?.pais ? nomeDoPais(c.pais) : undefined}>{sigla}</span>}</span>;
+  return (
+    <span className={`nome-clube${escudoDepois ? ' depois' : ''}`}>
+      <Escudo t={t} key={t} />
+      <span className="n">{t}</span>{sigla && !t.endsWith(`-${sigla}`) && <span className="uf" title={c?.pais ? nomeDoPais(c.pais) : undefined}>{sigla}</span>}
+    </span>
+  );
 }
 
 // Ordenar uma tabela pelo cabeçalho: o primeiro toque ordena do maior para o menor (nomes, de A

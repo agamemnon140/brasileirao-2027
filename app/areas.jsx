@@ -157,7 +157,7 @@ export function Clube({ favorito, setFavorito, abrir }) {
       {proximos.length ? proximos.map(j => (
         <div className="jogo" key={j.comp.id + j.casa + j.fora}>
           <div className="meta"><span>{j.comp.nome}, rodada {j.rodada}{j.data ? `, ${diaBR(j.data)}` : ''}</span><span>{j.casa === favorito ? 'em casa' : 'fora'}</span></div>
-          <div className="times"><span><Nome t={j.casa} /></span><span className="apagado">×</span><span className="fora"><Nome t={j.fora} /></span></div>
+          <div className="times"><span><Nome t={j.casa} /></span><span className="apagado">×</span><span className="fora"><Nome t={j.fora} escudoDepois /></span></div>
           <Barras linhas={[[`vitória do ${favorito}`, j.casa === favorito ? j.pH : j.pA, ''], ['empate', j.pD, 'neutro'], ['derrota', j.casa === favorito ? j.pA : j.pH, 'ruim']]} />
         </div>
       )) : <p className="apagado">Nenhuma competição do {favorito} tem tabela com datas ainda.</p>}

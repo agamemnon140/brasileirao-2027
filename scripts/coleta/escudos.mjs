@@ -242,9 +242,10 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     for (let x = fila.shift(); x; x = fila.shift()) {
       const [t, e] = x, c = await conferir(e.url);
       if (c.ok) escudos[t] = { ...e, url: e.fonte === 'wikidata' ? c.final : e.url, tipo: c.tipo, bytes: c.bytes };
-      // A Action não consegue abrir conteudo.cbf.com.br (falha de rede, não resposta: a cadeia do
-      // certificado vem incompleta e o Node não a completa, o navegador sim). O endereço fica,
-      // marcado; o app mostra a inicial se a imagem não carregar.
+      // A Action não alcança conteudo.cbf.com.br (05/12/2026: a conexão expira, UND_ERR_CONNECT_TIMEOUT;
+      // o servidor não atende o datacenter). No navegador abre: 227 de 227 conferidos no Chrome
+      // do dono em 05/12, o do Brasil de Pelotas pela reserva. O endereço fica, marcado; o app
+      // mostra a inicial se a imagem não carregar.
       else if (c.rede && e.fonte === 'cbf') { escudos[t] = { ...e, conferido: false }; naoConferidos.push(c.motivo); }
       else sem[t] = `${e.fonte}: ${e.url} não respondeu com imagem (${c.motivo})`;
     }
