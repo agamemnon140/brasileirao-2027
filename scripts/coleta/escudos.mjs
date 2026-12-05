@@ -133,7 +133,7 @@ async function json(url, headers, tentativas = 4) {
 // A imagem responde? Pede como o app (sem referenciador) e devolve o endereço final.
 async function conferir(url) {
   try {
-    const r = await fetch(url, { headers: { 'User-Agent': UA }, redirect: 'follow', signal: AbortSignal.timeout(30000) });
+    const r = await fetch(url, { headers: { 'User-Agent': UA }, redirect: 'follow', signal: AbortSignal.timeout(15000) });
     const tipo = r.headers.get('content-type') || '', corpo = r.ok ? await r.arrayBuffer() : null;
     if (!r.ok || !tipo.startsWith('image/') || !corpo || corpo.byteLength < 100) return { ok: false, motivo: `HTTP ${r.status} ${tipo} ${corpo ? corpo.byteLength : 0} B` };
     return { ok: true, final: r.url, tipo, bytes: corpo.byteLength };
@@ -191,7 +191,9 @@ async function noEstado(e, uf) {
 
 async function doWikidata(pedidos, ufs) {
   const out = {}, falhas = {};
+  let n = 0;
   for (const [t, pais] of Object.entries(pedidos)) {
+    if (++n % 20 === 0) console.log(`  Wikidata: ${n} de ${Object.keys(pedidos).length}`);
     const termos = [...new Set([BUSCA[t], t.replace(/-[A-Z]{2,3}$/, '')].filter(Boolean))];
     try {
       const ids = new Set();
@@ -221,14 +223,19 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   console.log(`Para o Wikidata: ${Object.entries(pl.wikidata).map(([t, p]) => `${t} [${p}]`).join(', ')}`);
   if (process.argv.includes('--so-alvos')) process.exit(0);
 
-  const cbf = await daCbf(pl.cbf), wd = await doWikidata(pl.wikidata, pl.ufs);
-  const escudos = {}, sem = { ...cbf.falhas, ...wd.falhas };
-  for (const [t, e] of Object.entries({ ...cbf.out, ...wd.out })) {
-    const c = await conferir(e.url);
-    if (c.ok) escudos[t] = { url: e.fonte === 'wikidata' ? c.final : e.url, fonte: e.fonte, ref: e.ref, tipo: c.tipo, bytes: c.bytes };
-    else sem[t] = `${e.fonte}: ${e.url} não respondeu com imagem (${c.motivo})`;
-    await dormir(100);
-  }
+  const cbf = await daCbf(pl.cbf);
+  console.log(`CBF: ${Object.keys(cbf.out).length} endereços, ${Object.keys(cbf.falhas).length} sem.`);
+  const wd = await doWikidata(pl.wikidata, pl.ufs);
+  console.log(`Lidos: CBF ${Object.keys(cbf.out).length}, Wikidata ${Object.keys(wd.out).length}. Conferindo as imagens…`);
+  const escudos = {}, sem = { ...cbf.falhas, ...wd.falhas }, fila = Object.entries({ ...cbf.out, ...wd.out });
+  // seis de cada vez: são uns 300 endereços, e um servidor lento não pode prender o resto
+  await Promise.all(Array.from({ length: 6 }, async () => {
+    for (let x = fila.shift(); x; x = fila.shift()) {
+      const [t, e] = x, c = await conferir(e.url);
+      if (c.ok) escudos[t] = { url: e.fonte === 'wikidata' ? c.final : e.url, fonte: e.fonte, ref: e.ref, tipo: c.tipo, bytes: c.bytes };
+      else sem[t] = `${e.fonte}: ${e.url} não respondeu com imagem (${c.motivo})`;
+    }
+  }));
   const ord = o => Object.fromEntries(Object.entries(o).sort(([a], [b]) => a.localeCompare(b, 'pt-BR')));
   const saida = {
     _obs: 'Gerado por `node scripts/coleta/escudos.mjs` (workflow "Coletar dados"); não editar. Só o endereço publicado pela fonte, conferido no dia: a imagem não é copiada. Clube sem escudo aqui aparece no app com a inicial.',
