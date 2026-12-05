@@ -193,13 +193,23 @@ test('clube: faixa de pontos, até onde vai nas copas e o cartão de cansaço e 
   const pal = tela({ area: 'clube', favorito: 'Palmeiras' }), l = app.PUBLICADA.competicoes.A.linhas.find(x => x.time === 'Palmeiras');
   assert.ok(pal.includes(`de ${l.p10} a ${l.p90} em 8 de cada 10 temporadas; ${l.p50} na do meio`), 'faixa de pontos do clube');
   assert.ok(pal.includes('Salva 42') && pal.includes('Título 77'), 'linhas do que costuma bastar');
-  assert.ok(pal.includes('Cansaço e motivação') && pal.includes('Tem pelo que jogar'));
-  // os números do cartão são os medidos (eval/motivacao.json e eval/congestao.json)
-  const M = JSON.parse(fs.readFileSync(fileURLToPath(new URL('../eval/out/motivacao.json', import.meta.url)), 'utf8')).efeitos.pratica.A;
-  const C = JSON.parse(fs.readFileSync(fileURLToPath(new URL('../eval/out/congestao.json', import.meta.url)), 'utf8')).efeitos;
-  const f2 = v => (v < 0 ? '−' : '+') + Math.abs(v).toFixed(2).replace('.', ',');
-  assert.ok(pal.includes(`${f2(M.media)} ponto por jogo, com intervalo de ${f2(M.lo)} a ${f2(M.hi)}`), `motivação: ${f2(M.media)} [${f2(M.lo)}; ${f2(M.hi)}]`);
-  assert.ok(!(M.lo > 0 || M.hi < 0), 'motivação: o intervalo contém o zero, como a tela diz');
+  const f2 = v => (v < 0 ? '−' : '+') + Math.abs(v).toFixed(2).replace('.', ','), ler = f => JSON.parse(fs.readFileSync(path.join(RAIZ, 'eval', 'out', f), 'utf8'));
+  // motivação: a regra decidida em novembro, a frequência simulada e a conferência na base longa (eval/motivacao.mjs)
+  const M = ler('motivacao.json').regraDeNovembro.morto;
+  assert.ok(pal.includes('Cansaço e motivação') && pal.includes(`Sem objetivo no fim: ${Math.round(l.semObj.temporadas)}% das temporadas`) && pal.includes('divididos por 1,23'));
+  assert.ok(pal.includes(`${f2(M.A.media)} ponto por jogo, com intervalo de ${f2(M.A.lo)} a ${f2(M.A.hi)}`), `conferência: ${f2(M.A.media)} [${f2(M.A.lo)}; ${f2(M.A.hi)}]`);
+  assert.ok(M.A.hi < 0 && M.B.hi < 0 && ler('motivacao.json').regraDeNovembro.advMorto.A.lo > 0, 'na base longa o efeito existe dos dois lados do confronto');
+  assert.ok(!pal.includes('não desconta motivação') && !pal.includes('não rendeu menos'), 'a leitura errada de 05/12 saiu da tela');
+  // cansaço: as rodadas com copa nos 4 dias seguintes, pelo calendário e pela chance de o clube estar na fase
+  const C = ler('congestao.json').efeitos;
   assert.equal(f2(C.depois.media), '−0,10'); assert.ok(C.depois.existe && C.depois.relevante && !C.antes.existe, 'calendário: o jogo de copa seguinte passou no limite, o anterior não');
-  assert.ok(pal.includes('0,10 ponto a menos por jogo') && pal.includes('não entrou no modelo'));
+  assert.ok(pal.includes('0,10 ponto a menos por jogo') && pal.includes('não está no modelo') && pal.includes('Antes de jogo de copa:'));
+  const R = app.rodadasAntesDeCopa('A', 'Palmeiras'), r9 = R.find(x => x.rodada === 9), r1 = R.find(x => x.rodada === 1);
+  assert.equal(R.length, 38); assert.equal(r9.data, '2027-04-04'); assert.ok(r9.p > 99 && r9.perto[0].comp === 'LIB' && r9.perto[0].data === '2027-04-07', '9ª rodada: domingo antes da 1ª rodada dos grupos da Libertadores');
+  assert.equal(r1.p, 0, '1ª rodada: nenhuma data de copa do Palmeiras nos 4 dias seguintes');
+  // clube de Série C: sem ajuste e sem a faixa do calendário
+  const pon = tela({ area: 'clube', favorito: 'Ponte Preta' });
+  assert.ok(pon.includes('não desconta o time sem objetivo') && !pon.includes('Antes de jogo de copa:'));
+  // ajustes: a chave
+  assert.ok(tela({ area: 'ajustes' }).includes('Time sem objetivo nas rodadas finais'));
 });

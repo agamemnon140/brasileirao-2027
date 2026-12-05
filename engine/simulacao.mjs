@@ -72,18 +72,48 @@ export const probsDoJogo = (at, df, c, f, gols) => {
 //   base    { at0, df0 }: a força para onde o desvio volta (padrão: a do começo desta fase)
 //   T       campanha onde somar (para fases que acumulam)
 //   registro  opcional: recebe {c, f, r, gc, gf, real} de cada jogo
-export function faseDeLiga({ n, jogos, fixos, at, df, gols, sigma, volta = 1, base = null, rodadaReal = 0, rnd, T, registro }) {
-  let ultimaComDrift = 0;
+// TIME SEM OBJETIVO (decisão 5; regra do app de 2026, v4.98). Nas últimas rodadas, quem já não
+// tem nada em jogo rende menos contra quem ainda briga. Um time está DECIDIDO no corte k quando
+// já garantiu o top-k ou já não o alcança (só aritmética de pontos; quem pode empatar em pontos
+// conta como ameaça, então a regra erra para o lado de não marcar). Sem objetivo = decidido em
+// todos os cortes da competição. `fl[t]` = 1 para quem está sem objetivo.
+export function semObjetivo(T, cortes, jogosPorTime, fl) {
+  const { n, P, J } = T;
+  for (let t = 0; t < n; t++) {
+    const max = P[t] + 3 * (jogosPorTime - J[t]);
+    let acima = 0, alcancam = 0;
+    for (let u = 0; u < n; u++) if (u !== t) { if (P[u] > max) acima++; if (P[u] + 3 * (jogosPorTime - J[u]) >= P[t]) alcancam++; }
+    let dec = 1;
+    for (let i = 0; i < cortes.length; i++) if (!(acima >= cortes[i] || alcancam < cortes[i])) { dec = 0; break; }
+    fl[t] = dec;
+  }
+  return fl;
+}
+
+// `so` (opcional): { cortes, m, ultimas, rodadas, fl, conta, contra }. As bandeiras são refeitas
+// no começo de cada uma das últimas `ultimas` rodadas, com a tabela DESTA simulação. Só no
+// confronto assimétrico: gols esperados do sem-objetivo ÷ m, os do adversário × m. Não mexe na
+// força. `conta[t]`: jogos de t como o lado sem objetivo; `contra[t]`: jogos de t contra ele.
+// Jogo com placar real leva a marca e não o ajuste.
+export function faseDeLiga({ n, jogos, fixos, at, df, gols, sigma, volta = 1, base = null, rodadaReal = 0, rnd, T, registro, so = null }) {
+  let ultimaComDrift = 0, rodadaDasBandeiras = -1, fl = null;
   const at0 = volta === 1 ? null : base ? base.at0 : Float64Array.from(at), df0 = volta === 1 ? null : base ? base.df0 : Float64Array.from(df);
   for (let k = 0; k < jogos.length; k++) {
     const { c, f, r } = jogos[k];
     if (r > ultimaComDrift && r > rodadaReal) { const sg = typeof sigma === 'function' ? sigma(r) : sigma; if (sg > 0) { ultimaComDrift = r; drift(n, at, df, sg, rnd, volta, at0, df0); } }
+    if (so && r !== rodadaDasBandeiras) { rodadaDasBandeiras = r; fl = so.rodadas - r < so.ultimas ? semObjetivo(T, so.cortes, so.rodadas, so.fl) : null; }
+    const morto = fl && fl[c] !== fl[f] ? (fl[c] ? 1 : 2) : 0; // 1: o mandante está sem objetivo; 2: o visitante
     let gc, gf;
     const fx = fixos && fixos[k];
     if (fx) { gc = fx[0]; gf = fx[1]; }
-    else { const { lC, lF } = lambdas(at, df, c, f, gols); gc = poissonRandom(lC, rnd); gf = poissonRandom(lF, rnd); }
+    else {
+      let { lC, lF } = lambdas(at, df, c, f, gols);
+      if (morto === 1) { lC /= so.m; lF *= so.m; } else if (morto === 2) { lC *= so.m; lF /= so.m; }
+      gc = poissonRandom(lC, rnd); gf = poissonRandom(lF, rnd);
+    }
+    if (morto && so.conta) { so.conta[morto === 1 ? c : f]++; so.contra[morto === 1 ? f : c]++; }
     somarJogo(T, c, f, gc, gf);
-    if (registro) registro.push({ c, f, r, gc, gf, real: !!fx });
+    if (registro) registro.push({ c, f, r, gc, gf, real: !!fx, ...(morto ? { so: morto } : {}) });
   }
   return T;
 }

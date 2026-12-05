@@ -328,3 +328,9 @@ tr.detalhe > td { white-space: normal; text-align: left; padding: 4px 12px 16px;
   .fp-uma .fp-cab, .fp-uma .fp-linha, .esc-uma .esc-linha { grid-template-columns: 1fr 3.2em; }
   .fp-nome .uf, .esc-nome .uf, .mp-nome .uf { display: none; }
 }
+
+/* Rodadas da liga com jogo de copa logo depois: turno em cima, returno embaixo. */
+.rodadas-copa { display: grid; grid-template-columns: repeat(19, 1fr); gap: 2px; margin: 4px 0; }
+.rodadas-copa i { display: grid; place-items: center; aspect-ratio: 1; min-height: 16px; border-radius: 3px; font-style: normal; font-size: 0.625rem; font-variant-numeric: tabular-nums; color: var(--tinta-2);
+  background: color-mix(in oklab, var(--neutro-hi) calc(var(--f) * 1%), var(--neutro-lo)); }
+.rodadas-copa i.forte { color: var(--sobre-hi); font-weight: 650; }

@@ -393,8 +393,9 @@ O jogo a jogo já estava conferido no fechamento (régua R1, critério d). Três
   e avisa. É o drift de 15 somado a uma partida que agora separa os clubes: entrou como dado
   no estudo do drift alternativo, feito em 03/12 (seção "Série D, copas e drift").
 
-**Do app de 2026 que ainda não foi portado:** ajuste "sem objetivo" (m 1,23) com marca nos
-jogos, linha dinâmica das vagas continentais, "garantido" por pontos, pontos × posição,
+**Do app de 2026 que ainda não foi portado** (o ajuste "sem objetivo", m 1,23, entrou em 05/12:
+ver "O ajuste 'sem objetivo' no motor de 2027"): marca do ajuste nos jogos da tabela real,
+linha dinâmica das vagas continentais, "garantido" por pontos, pontos × posição,
 Ranking Nacional, Estados, Copa do Brasil do ano seguinte, confronto entre dois clubes
 (H2H) e o painel "Simular tudo". Nenhum faz falta antes de a bola rolar.
 
@@ -430,8 +431,8 @@ Ela não tenta passar por proteção contra robôs: fonte que recusa é um resul
 - Uma fonte de xG por jogo que se consiga ler: o FBref tem a Série A, mas barra o navegador do
   app e a leitura direta (04/12); no Sofascore, a leitura por jogo foi barrada (05/12). Sem ela
   o estudo de xG não roda (regra R2).
-- O calendário de 2027 das Séries A a D: sem ele não há relógio comum para um drift só por
-  clube, nem como medir pela R1 o jogo do Brasileiro antes de uma copa.
+- O calendário de 2027 entrou em 05/12 (datas-base da CBF). Falta usá-lo como relógio comum de
+  um drift só por clube e rodar a R1 do jogo do Brasileiro antes de uma copa (decisão 11).
 - O ranking de clubes da Conmebol de dezembro de 2026: os potes usam o de dezembro de 2025.
 - Os regulamentos de 2027 das Séries A, B e C e do Paulistão: formato, desempate e vagas
   estão no app como premissa (ver "Construção do app").
@@ -893,8 +894,8 @@ estreita demais) e qualquer pergunta de dobradinha.
 Um caminho por clube pede duas coisas: a forma (presa ou solta) passa a ser do clube, não da
 competição: presa para os clubes de A, B e C, solta para os da D, o que as medidas permitem
 (nas copas a presa e a solta não se distinguem); e um relógio de calendário comum, em vez de
-"por rodada" nas ligas e "por data de jogo" nas copas. As tabelas de 2027 das Séries A a D
-ainda não têm datas; até a CBF publicar, o calendário seria premissa. Com o relógio novo, o
+"por rodada" nas ligas e "por data de jogo" nas copas. As datas-base de 2027 entraram no mesmo
+dia (calendário da CBF de 09/10/2026). Com o relógio novo, o
 tamanho do drift precisa ser medido de novo (réguas H, S e K).
 
 ### Uma copa mexe com o campeonato? (eval/congestao.mjs)
@@ -919,7 +920,7 @@ temporada. Mas passa no limite, foi uma de quatro marcas medidas, e com janela d
 passa (−0,050 [−0,159; +0,056]); com 5 dias dá −0,095 [−0,187; −0,001], 5/5. Não entra no
 motor por ora: o teste que decide é a régua R1 (prever melhor os jogos de 2026 com o ajuste
 treinado em 2022–2025), que dá para rodar já com as datas de 2022–2026; usar o ajuste nas
-projeções de 2027 pede o calendário de 2027, que ainda não existe.
+projeções de 2027 pede o calendário de 2027 (entrou no mesmo dia: ver abaixo).
 
 ### Também em 05/12
 
@@ -934,27 +935,92 @@ projeções de 2027 pede o calendário de 2027, que ainda não existe.
   conferência usa jogos que entraram no ajuste, então não é independente, mas mostra que o
   número não é artefato.
 
-### O clube sem objetivo rende menos? (eval/motivacao.mjs)
+### O time sem objetivo: a leitura errada de 05/12 e a correção (eval/motivacao.mjs)
 
 Pedido do dono em 05/12: ver na página do clube se ele está "cansado ou desmotivado na série
-porque não tem mais pelo que jogar". Antes de pôr na tela, a medida. Série A de 2007 a 2026,
-15.198 jogos-clube; resíduo contra o replay da base longa (força de partida "base"). Régua
-escrita antes: existe se, dentro do clube-ano (A) e nas rodadas 29 a 38 entre clubes (B), o
-intervalo de 95% exclui zero com o mesmo sinal, repetido em 2007–2016 e em 2017–2026; relevante
-se |efeito| ≥ 0,10 ponto por jogo.
+porque não tem mais pelo que jogar". **A primeira resposta estava errada.** Medi, na Série A de
+2007 a 2026, duas definições minhas de "sem objetivo" e concluí que o clube não rende menos
+(−0,02 ponto por jogo [−0,11; +0,07]); pus isso na tela ("o modelo não desconta motivação"). O
+dono apontou: "não era essa a conclusão a que chegamos sobre as rodadas finais quando
+discutimos o brasileirao-2026". Ele tem razão, e a decisão 5 deste registro já dizia: ajuste
+"sem objetivo", m 1,23, com marca nos jogos. Não reli a decisão antes de medir.
 
-- Sem objetivo pela conta matemática (salvo e sem como chegar ao G6): só 1,1% dos jogos, quase
-  todos na última rodada; +0,085 [−0,097; +0,273] em A. Não existe pela régua, e a amostra é
-  pequena demais para dizer algo.
-- Sem objetivo na prática (definição escrita depois de ver a primeira, antes de medir com ela:
-  menos de 2% de cair e de chegar ao G6, pelo resto do campeonato sorteado com a força do dia):
-  4,3% dos jogos, 17% a 33% dos clubes nas últimas cinco rodadas. **−0,023 [−0,113; +0,068]** em
-  A, −0,052 [−0,155; +0,048] em B; 2007–2016 −0,08 e 2017–2026 +0,02. Não existe pela régua, e o
-  intervalo já exclui um efeito maior que 0,11 ponto por jogo.
-- O adversário sem objetivo: +0,03 [−0,07; +0,13]. Também não.
+Por que o número saiu diferente. A regra de novembro não é a que eu medi:
 
-Leitura: o "jogo sem objetivo" não aparece no placar da Série A. O modelo não desconta
-motivação, e a tela diz isso.
+1. Ela é do confronto **assimétrico**: o time sem objetivo contra quem ainda briga. Eu juntei
+   todos os adversários.
+2. Ela marca quem está **decidido em todos os cortes** (título, cada linha continental ainda
+   possível, queda). Na prática é o já rebaixado e o já campeão. As minhas definições pediam
+   chance de queda abaixo de 2% e deixavam justamente o já rebaixado de fora.
+3. As minhas contavam como "sem objetivo" o meio de tabela que ainda briga pela Sul-Americana.
+
+Refeito com a regra de novembro (a do app de 2026), últimas 8 rodadas, na mesma base:
+
+| Quem | Dentro do clube-ano | Rodadas 31–38, entre clubes | Jogos |
+|---|---|---|---|
+| Já rebaixado ou já campeão contra quem ainda briga, 2007–2026 | −0,23 [−0,46; −0,01] | −0,43 [−0,61; −0,24] | 140 |
+| O outro lado: quem ainda briga contra ele | +0,39 [+0,19; +0,58] | +0,43 [+0,24; +0,63] | 140 |
+| Decidido em todos os cortes de 2027, 2017–2026 | −0,23 [−0,50; +0,03] | −0,37 [−0,62; −0,12] | 94 |
+
+É o que novembro tinha medido fora deste repositório: Série A de 2006 a 2025, −0,23 ponto por
+jogo (−0,33 a −0,39 com o critério matemático); Série B de 2012 a 2021, −0,19; cinco ligas
+europeias, −0,14; e as casas de aposta já descontam. As duas primeiras definições ficam no
+arquivo, rotuladas como o que são: outra pergunta (o meio de tabela "tranquilo" contra qualquer
+adversário), para a qual não há efeito.
+
+### O ajuste "sem objetivo" no motor de 2027 (decisão 5, portado em 05/12)
+
+Era o primeiro item de "do app de 2026 que ainda não foi portado". Agora está no motor
+(`semObjetivo` e `faseDeLiga` em `engine/simulacao.mjs`), com a regra do app de 2026:
+
+- Nas últimas 8 rodadas, no começo de cada rodada e com a tabela daquela simulação, um time
+  está decidido no corte k se já garantiu o top-k ou já não o alcança (só aritmética de pontos;
+  quem pode empatar em pontos conta como ameaça). Sem objetivo = decidido em todos os cortes.
+- Só no confronto assimétrico: gols esperados do sem-objetivo ÷ 1,23, os do adversário × 1,23.
+  Não mexe na força. Jogo com placar real leva a marca e não o ajuste.
+- Cortes (`semObjetivo` em `data/2027/definicoes.json`): Série A 1, 4 a 9, 11 a 15 e 16 (toda
+  linha continental que as copas ainda podem empurrar; mudam quando uma copa se decidir, como
+  no app de 2026); Série B 1, 2, 6 e 16. Séries C e D e o Paulistão: sem ajuste.
+- Chave em Ajustes (ligado na publicada). `CFG_MODELO.semObj`: `null` = o de cada competição;
+  `false` desliga em todas.
+
+**Porteira (decisão 7), `node eval/sem_objetivo.mjs`**, régua G escrita antes: zonas das Séries
+A e B em 2022–2026 (11.780 previsões), forma publicada com e sem o ajuste. Calibração 0,73 →
+0,58 pp no agregado; por quarto, de −0,39 a +0,36 pp; Brier +0,0000 [−0,0002; +0,0002]. Passa
+nas três (G1, G2, G3). Leitura honesta: nas chances de zona o ajuste não aparece, nem para
+melhor nem para pior; ele age em 8 a 11 jogos por temporada. Entra pelo que foi medido jogo a
+jogo em novembro.
+
+**O que mudou na publicada** (20.000 temporadas; Séries A e B e, por elas, a visão de 2028): com
+o ajuste desligado o motor reproduz a projeção de 04/12 número por número; ligado, a maior
+mudança é de 1,0 ponto percentual (Cruzeiro na Sul-Americana, 31,7% → 30,7%; Maringá no playoff
+da B, 19,0% → 18,0%), dentro do ruído de simulação. Flamengo: título 23,5% → 23,5%, queda 1,9%
+→ 2,0%. Palmeiras: 15,3% → 15,2% e 3,6% → 3,9%. Na média, um clube da Série A tem jogo sem
+objetivo em 22% das temporadas (0,4 jogo por temporada; 8 jogos marcados por campeonato, contra
+7 a 11 no histórico); na Série B, 36% e 0,55.
+
+Falta: a marca nos jogos da tabela real (aba Jogos), que só existe quando a tabela chegar às
+últimas 8 rodadas; e a linha dinâmica das vagas continentais, que estreita os cortes da Série A
+quando as copas se decidem.
+
+### Calendário de 2027 (CBF, PDF de 09/10/2026, anexado pelo dono em 05/12)
+
+`scripts/fontes/calendario_cbf.py` lê o quadro pela posição de cada palavra (o texto corrido sai
+embaralhado) e grava `data/2027/fontes/calendario_cbf.json`: a data-base de cada rodada das
+Séries A (38), B (38, mais o playoff em 23 e 27/11), C (31 datas, as duas últimas a final) e D
+(24), e de cada fase da Copa do Brasil (17 datas), da Libertadores (17, da Fase 2 em diante) e
+da Sul-Americana (15). Conferências do script: os números de dia de cada mês saem de 1 ao
+último sem falha, e 104 datas batem com o dia da semana impresso na margem. Conferido também
+com a nota da CBF: Série A de 27/01 a 01/12 com 41 dias de pausa (17/06 a 28/07); 5ª fase da
+Copa do Brasil em 24/02, 03/03, 17/03 e 21/04; oitavas em 12/05, 02/06, 20/06 e 23/06. São
+datas-base (observação 12 do calendário): a tabela detalhada pode mexer.
+
+Primeiro uso: na página do clube, as rodadas da Série A com jogo de copa do clube nos 4 dias
+seguintes, pela chance de ele estar em cada fase (na 5ª fase e nas oitavas da Copa do Brasil,
+duas janelas: metade da chance para cada, premissa). Para o Palmeiras, 12,8 das 38 rodadas em
+média. O efeito medido nessas rodadas (−0,10 ponto por jogo, no limite) continua fora do
+modelo; a régua R1 desse ajuste (decisão 11) ainda não rodou. O relógio comum para um drift só
+por clube também passa a ter de onde tirar as datas; não foi feito.
 
 ### Tela de 05/12
 
@@ -965,15 +1031,13 @@ motivação, e a tela diz isso.
   da outra, mais escura quanto mais longe; o número é o título). A vista segue a ordem escolhida
   na tabela.
 - **Clube**: a faixa de pontos em cada liga, com as linhas das zonas; o "até onde vai" em cada
-  copa, a partir da fase em que o clube entra; e o cartão **Cansaço e motivação**: se o clube
-  tem pelo que jogar na sua série pelas chances de agora (objetivo = zona boa, título ou acesso,
-  e zona de queda; "sem objetivo na prática" quando tudo fica abaixo de 2%, a mesma definição
-  medida), o que se mediu sobre motivação e sobre o jogo de copa logo depois, e que o modelo
-  não desconta nenhum dos dois. As rodadas com copa perto entram quando o calendário de 2027
-  estiver no app.
-- O calendário de 2027 da CBF (publicado em 09/10/2026, em PDF) não pôde ser baixado daqui: a
-  rede da sessão recusa o endereço, a leitura pela ferramenta de páginas embaralha o quadro, e
-  pôr a coleta no workflow foi barrado pela checagem de permissão. Falta o dono anexar o PDF.
+  copa, a partir da fase em que o clube entra; e o cartão **Cansaço e motivação**, refeito depois
+  do reparo do dono: em quantas temporadas simuladas o clube joga alguma das últimas 8 rodadas
+  sem objetivo (e contra quantos adversários nessa situação), o desconto que o modelo aplica e de
+  onde ele vem; e a faixa das 38 rodadas da Série A, cada uma com a chance de ter jogo de copa do
+  clube nos 4 dias seguintes.
+- **Uma temporada**: o jogo em que o ajuste agiu leva a marca "(clube sem objetivo)".
+- **Ajustes**: chave "Time sem objetivo nas rodadas finais".
 
 ## Ordem do trabalho
 

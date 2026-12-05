@@ -33,7 +33,7 @@ export default function App({ inicial = {} }) {
   // O que a pessoa escolheu em outra visita.
   useEffect(() => {
     const f = lerGuardado('br27-favorito', null); if (f && ENTRADAS.clubes[f]) setFav(f);
-    const a = lerGuardado('br27-ajustes2', null); if (a && ['conservador', 'base', 'agressivo'].includes(a.preset) && [0, 15, 30].includes(a.drift) && VOLTAS.includes(a.volta ?? null)) setAj({ preset: a.preset, drift: a.drift, volta: a.volta ?? null });
+    const a = lerGuardado('br27-ajustes2', null); if (a && ['conservador', 'base', 'agressivo'].includes(a.preset) && [0, 15, 30].includes(a.drift) && VOLTAS.includes(a.volta ?? null)) setAj({ preset: a.preset, drift: a.drift, volta: a.volta ?? null, semObj: a.semObj !== false });
     const p = lerGuardado('br27-placares', null); if (p && typeof p === 'object') setPlacares(p);
     try { const t = localStorage.getItem('br27-tema'); if (t === 'claro' || t === 'escuro') setTemaEstado(t); const d = localStorage.getItem('br27-direcao'); if (d === 'sumula' || d === 'canarinho') setDirecaoEstado(d); } catch { /* idem */ }
   }, []);

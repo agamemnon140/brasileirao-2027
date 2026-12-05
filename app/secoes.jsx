@@ -383,7 +383,8 @@ function Temporada({ comp, estado, eSe, favorito, inicial }) {
         <details>
           <summary>Os {T.jogos.length} jogos {T.grupos ? 'dos grupos' : 'da fase de liga'}, rodada a rodada</summary>
           <div className="dentro">
-            {rodadas.map(r => <p key={r} className="pequeno"><strong>Rodada {r}.</strong> {T.jogos.filter(j => j.rodada === r).map(j => `${j.casa} ${j.gc} × ${j.gf} ${j.fora}`).join('; ')}.</p>)}
+            {rodadas.map(r => <p key={r} className="pequeno"><strong>Rodada {r}.</strong> {T.jogos.filter(j => j.rodada === r).map(j => `${j.casa} ${j.gc} × ${j.gf} ${j.fora}${j.semObjetivo ? ` (${j.semObjetivo} sem objetivo)` : ''}`).join('; ')}.</p>)}
+            {T.jogos.some(j => j.semObjetivo) && <p className="pequeno apagado">Sem objetivo: nesta temporada o clube chegou ao jogo já decidido em tudo, contra quem ainda brigava, e o modelo descontou os gols esperados dele.</p>}
             {T.mandoSorteado && <p className="pequeno apagado">O mando de cada jogo foi sorteado: a tabela oficial ainda não saiu.</p>}
           </div>
         </details>

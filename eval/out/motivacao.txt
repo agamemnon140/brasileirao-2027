@@ -23,3 +23,20 @@ o adversário sem objetivo na prática:
   B, rodadas 29–38: +0.031 pts/jogo [-0.074; +0.134] · 631 de 3998 jogos-clube marcados · 2007–16 +0.071 · 2017–26 -0.007
   → não existe pela régua
 
+A REGRA DE NOVEMBRO (app de 2026), últimas 8 rodadas, só o confronto assimétrico:
+já rebaixado ou já campeão contra quem ainda briga, 2007–2026:
+  A, dentro do clube-ano: -0.232 pts/jogo [-0.459; -0.015] · 140 jogos em 56 clubes-ano · até 2016 -0.357 · depois -0.122
+  B, rodadas 31–38: -0.425 pts/jogo [-0.605; -0.240] · 140 de 3198 jogos-clube · até 2016 -0.508 · depois -0.351
+
+o outro lado: quem ainda briga contra o já rebaixado ou já campeão:
+  A, dentro do clube-ano: +0.395 pts/jogo [+0.190; +0.585] · 140 jogos em 125 clubes-ano · até 2016 +0.450 · depois +0.345
+  B, rodadas 31–38: +0.431 pts/jogo [+0.237; +0.626] · 140 de 3198 jogos-clube · até 2016 +0.496 · depois +0.373
+
+decidido em todos os cortes de 2027 contra quem não está, 2017–2026:
+  A, dentro do clube-ano: -0.225 pts/jogo [-0.500; +0.030] · 94 jogos em 47 clubes-ano · até 2021 -0.304 · depois -0.140
+  B, rodadas 31–38: -0.373 pts/jogo [-0.618; -0.118] · 94 de 1600 jogos-clube · até 2021 -0.437 · depois -0.303
+
+o outro lado, 2017–2026:
+  A, dentro do clube-ano: +0.398 pts/jogo [+0.135; +0.656] · 94 jogos em 80 clubes-ano · até 2021 +0.467 · depois +0.322
+  B, rodadas 31–38: +0.399 pts/jogo [+0.126; +0.653] · 94 de 1600 jogos-clube · até 2021 +0.468 · depois +0.325
+

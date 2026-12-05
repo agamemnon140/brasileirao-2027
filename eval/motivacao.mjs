@@ -15,6 +15,24 @@
 //              campeonato sorteado 400 vezes com a força do replay naquele dia (sem drift).
 //              Só a partir da 19ª rodada.
 // A régua é a mesma para as duas definições.
+// TERCEIRA DEFINIÇÃO (05/12, depois do reparo do dono: "não era essa a conclusão a que chegamos
+// sobre as rodadas finais quando discutimos o brasileirao-2026"). Ele tem razão: as duas
+// definições acima NÃO são a regra que foi medida e decidida em novembro (decisão 5: ajuste
+// "sem objetivo", m 1,23, com marca nos jogos). Diferenças: (1) a regra de novembro é do
+// confronto ASSIMÉTRICO, o time sem objetivo contra quem ainda briga, e aqui entravam todos os
+// adversários; (2) ela marca quem está decidido em TODOS os cortes (título, cada linha
+// continental ainda plausível, Sul-Americana, queda), e isso é sobretudo o já rebaixado e o já
+// campeão, que as definições acima deixavam de fora (pediam chance de queda < 2%); (3) as de
+// cima contavam como "sem objetivo" o meio de tabela que ainda briga pela Sul-Americana.
+// Aqui, a regra do app de 2026 (semObjFlags), nas últimas 8 rodadas, só no confronto assimétrico:
+//   morto     já rebaixado (16 clubes já têm mais pontos do que ele alcança) ou já campeão
+//             (ninguém o alcança): decidido em todo corte em qualquer ano, 2007–2026
+//   regra2027 decidido em todos os cortes de 2027 (1, 4 a 9, 11 a 15, 16), só 2017–2026, anos
+//             com o G6 e seis vagas de Sul-Americana pela tabela
+// O que foi medido em novembro, fora deste repositório: Série A 2006–25 −0,23 ponto por jogo
+// (−0,33 a −0,39 com o critério matemático, ~11 jogos por temporada), Série B 2012–21 −0,19,
+// cinco ligas europeias −0,14, e as casas de aposta já descontam. A decisão não sai deste
+// arquivo; ele só confere se a base longa daqui conta a mesma história.
 // O G6 é premissa para os vinte anos (a zona da Libertadores variou de 4 a 8 vagas); a
 // Sul-Americana não conta como objetivo. A conta ignora desempate, o que deixa a marca um
 // pouco conservadora (o clube marcado está mesmo sem objetivo).
@@ -44,6 +62,7 @@ import { RAIZ } from './lib/dados.mjs';
 
 const T = carregar(), ANOS = Array.from({ length: 20 }, (_, i) => 2007 + i), TREINO = ANOS.filter(a => a <= 2021);
 const vars = DESENHOS.base, coef = ajustarDesenho(T, TREINO, vars);
+const CORTES_2027 = [1, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 15, 16];
 
 function linhasDoAno(ano) {
   const S = T[ano], forca = forcaDe(T, ano, vars, coef), K = normalizadores(S.clubes, forca);
@@ -80,11 +99,16 @@ function linhasDoAno(ano) {
       return alcancam <= 15 && acima >= 6;
     };
     const marca = Object.fromEntries(S.clubes.map(c => [c, semObjetivo(c)]));
+    // a regra do app de 2026: decidido no corte k se já garantiu o top-k ou já não o alcança
+    const conta = c => { let acima = 0, alc = 0; for (const o of S.clubes) if (o !== c) { if (pts[o] > max(c)) acima++; if (max(o) >= pts[c]) alc++; } return { acima, alc }; };
+    const CT = Object.fromEntries(S.clubes.map(c => [c, conta(c)]));
+    const morto = c => CT[c].acima >= 16 || CT[c].alc === 0, r27 = c => ano >= 2017 && CORTES_2027.every(k => CT[c].acima >= k || CT[c].alc < k);
     for (const r of lote) {
       const g = r.jogo, pc = g.gc > g.gf ? 3 : g.gc === g.gf ? 1 : 0, pf = g.gf > g.gc ? 3 : g.gc === g.gf ? 1 : 0;
-      const pr = c => !!ch && ch[c].queda < 0.02 && ch[c].g6 < 0.02;
-      linhas.push({ ano, clube: g.casa, rodada: g.rodada, res: pc - (3 * r.pH + r.pD), sem: marca[g.casa], advSem: marca[g.fora], pratica: pr(g.casa), advPratica: pr(g.fora) });
-      linhas.push({ ano, clube: g.fora, rodada: g.rodada, res: pf - (3 * r.pA + r.pD), sem: marca[g.fora], advSem: marca[g.casa], pratica: pr(g.fora), advPratica: pr(g.casa) });
+      const pr = c => !!ch && ch[c].queda < 0.02 && ch[c].g6 < 0.02, fim8 = g.rodada > nJ - 8;
+      const as = (f, a, b) => fim8 && f(a) && !f(b);
+      linhas.push({ ano, clube: g.casa, rodada: g.rodada, res: pc - (3 * r.pH + r.pD), sem: marca[g.casa], advSem: marca[g.fora], pratica: pr(g.casa), advPratica: pr(g.fora), morto: as(morto, g.casa, g.fora), advMorto: as(morto, g.fora, g.casa), r27: as(r27, g.casa, g.fora), advR27: as(r27, g.fora, g.casa) });
+      linhas.push({ ano, clube: g.fora, rodada: g.rodada, res: pf - (3 * r.pA + r.pD), sem: marca[g.fora], advSem: marca[g.casa], pratica: pr(g.fora), advPratica: pr(g.casa), morto: as(morto, g.fora, g.casa), advMorto: as(morto, g.casa, g.fora), r27: as(r27, g.fora, g.casa), advR27: as(r27, g.casa, g.fora) });
     }
     for (const r of lote) { const g = r.jogo; jog[g.casa]++; jog[g.fora]++; if (g.gc > g.gf) pts[g.casa] += 3; else if (g.gc < g.gf) pts[g.fora] += 3; else { pts[g.casa]++; pts[g.fora]++; } }
   }
@@ -96,21 +120,21 @@ const rnd = mulberry32(20261205);
 const boot = (itens, est) => { const bs = []; for (let b = 0; b < 4000; b++) { const v = []; for (let i = 0; i < itens.length; i++) v.push(itens[(rnd() * itens.length) | 0]); bs.push(est(v)); } bs.sort((a, b) => a - b); return [bs[100], bs[3899]]; };
 
 // A: dentro do clube-ano
-function dentro(linhas, chave, filtro = () => true) {
+function dentro(linhas, chave, filtro = () => true, meio = 2016) {
   const por = {};
   for (const l of linhas.filter(filtro)) { const x = (por[`${l.ano}|${l.clube}`] ||= { ano: l.ano, m: [], n: [] }); (l[chave] ? x.m : x.n).push(l.res); }
   const cs = Object.values(por).filter(x => x.m.length && x.n.length).map(x => ({ ano: x.ano, w: x.m.length, d: media(x.m) - media(x.n) }));
   const est = v => v.reduce((s, x) => s + x.w * x.d, 0) / v.reduce((s, x) => s + x.w, 0);
-  const [lo, hi] = boot(cs, est), m1 = est(cs.filter(x => x.ano <= 2016)), m2 = est(cs.filter(x => x.ano >= 2017));
+  const [lo, hi] = boot(cs, est), m1 = est(cs.filter(x => x.ano <= meio)), m2 = est(cs.filter(x => x.ano > meio));
   return { media: est(cs), lo, hi, m1, m2, clubesAno: cs.length, marcados: cs.reduce((s, x) => s + x.w, 0) };
 }
 // B: só as últimas dez rodadas, entre clubes; bootstrap por clube-ano
-function fim(linhas, chave) {
-  const L = linhas.filter(l => l.rodada >= 29), por = {};
+function fim(linhas, chave, filtro = () => true, meio = 2016, de = 29) {
+  const L = linhas.filter(l => l.rodada >= de && filtro(l)), por = {};
   for (const l of L) (por[`${l.ano}|${l.clube}`] ||= []).push(l);
   const grupos = Object.values(por);
   const est = gs => { const a = gs.flat(); const m = a.filter(l => l[chave]), n = a.filter(l => !l[chave]); return media(m.map(l => l.res)) - media(n.map(l => l.res)); };
-  const [lo, hi] = boot(grupos, est), m1 = est(grupos.filter(g => g[0].ano <= 2016)), m2 = est(grupos.filter(g => g[0].ano >= 2017));
+  const [lo, hi] = boot(grupos, est), m1 = est(grupos.filter(g => g[0].ano <= meio)), m2 = est(grupos.filter(g => g[0].ano > meio));
   return { media: est(grupos), lo, hi, m1, m2, marcados: L.filter(l => l[chave]).length, total: L.length };
 }
 
@@ -133,6 +157,16 @@ for (const [chave, rotulo] of [['sem', 'o próprio clube sem objetivo (conta mat
     `  A, dentro do clube-ano: ${f3(A.media)} pts/jogo [${f3(A.lo)}; ${f3(A.hi)}] · ${A.marcados} jogos marcados em ${A.clubesAno} clubes-ano · 2007–16 ${f3(A.m1)} · 2017–26 ${f3(A.m2)}`,
     `  B, rodadas 29–38: ${f3(B.media)} pts/jogo [${f3(B.lo)}; ${f3(B.hi)}] · ${B.marcados} de ${B.total} jogos-clube marcados · 2007–16 ${f3(B.m1)} · 2017–26 ${f3(B.m2)}`,
     `  → ${existe ? 'EXISTE' : 'não existe pela régua'}${existe ? (relevante ? ', RELEVANTE' : ', pequeno demais para o motor') : ''}`, '');
+}
+txt.push('A REGRA DE NOVEMBRO (app de 2026), últimas 8 rodadas, só o confronto assimétrico:');
+json.regraDeNovembro = {};
+for (const [chave, rotulo, filtro, meio] of [['morto', 'já rebaixado ou já campeão contra quem ainda briga, 2007–2026', () => true, 2016], ['advMorto', 'o outro lado: quem ainda briga contra o já rebaixado ou já campeão', () => true, 2016],
+  ['r27', 'decidido em todos os cortes de 2027 contra quem não está, 2017–2026', l => l.ano >= 2017, 2021], ['advR27', 'o outro lado, 2017–2026', l => l.ano >= 2017, 2021]]) {
+  const A = dentro(linhas, chave, filtro, meio), B = fim(linhas, chave, filtro, meio, 31);
+  json.regraDeNovembro[chave] = { A, B };
+  txt.push(`${rotulo}:`,
+    `  A, dentro do clube-ano: ${f3(A.media)} pts/jogo [${f3(A.lo)}; ${f3(A.hi)}] · ${A.marcados} jogos em ${A.clubesAno} clubes-ano · até ${meio} ${f3(A.m1)} · depois ${f3(A.m2)}`,
+    `  B, rodadas 31–38: ${f3(B.media)} pts/jogo [${f3(B.lo)}; ${f3(B.hi)}] · ${B.marcados} de ${B.total} jogos-clube · até ${meio} ${f3(B.m1)} · depois ${f3(B.m2)}`, '');
 }
 console.log(txt.join('\n'));
 const OUT = path.join(RAIZ, 'eval', 'out');

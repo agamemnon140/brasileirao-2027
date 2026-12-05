@@ -6,11 +6,14 @@ import competicoes from '../data/2027/competicoes.json';
 import resultados from '../data/2027/resultados.json';
 import publicada from '../data/2027/projecao.json';
 import evolucao from '../data/2027/evolucao.json';
+import calendario from '../data/2027/fontes/calendario_cbf.json';
 
 export const ENTRADAS = { clubes: clubes.clubes, parametros, competicoes: competicoes.competicoes, resultados: resultados.jogos };
 export const COMPETICOES = ENTRADAS.competicoes;
 export const PUBLICADA = publicada;
 export const EVOLUCAO = evolucao.competicoes;
+// Datas-base de cada rodada e de cada fase de copa (CBF, 09/10/2026).
+export const CALENDARIO = calendario;
 export const GRUPOS = [['nacional', 'Nacional'], ['copas', 'Copas'], ['estadual', 'Estadual']];
 // Clubes que a pessoa pode escolher: os brasileiros com nome (fora as vagas em aberto e os estrangeiros).
 export const CLUBES = Object.keys(ENTRADAS.clubes).filter(t => !ENTRADAS.clubes[t].vaga && !ENTRADAS.clubes[t].pais).sort((a, b) => a.localeCompare(b, 'pt-BR'));

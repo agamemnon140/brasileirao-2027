@@ -36,8 +36,9 @@ function igual(obtido, esperado, caminho = '') {
 test('config do modelo é a do original (menos os lambdas por série)', () => {
   // `volta` é daqui (o drift que volta à força de partida): null deixa valer a de cada
   // competição; a paridade com o laço de 2026 é conferida com o passeio livre do original
-  const { lambdas, ...resto } = N.cfg, { volta, ...modelo } = CFG_MODELO;
-  assert.equal(volta, null);
+  // `semObj` também é daqui: o app de 2026 no commit de referência é anterior ao ajuste (v4.98)
+  const { lambdas, ...resto } = N.cfg, { volta, semObj, ...modelo } = CFG_MODELO;
+  assert.equal(volta, null); assert.equal(semObj, null);
   assert.deepEqual(modelo, resto);
 });
 

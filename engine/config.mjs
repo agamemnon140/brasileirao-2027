@@ -11,6 +11,10 @@ export const CFG_MODELO = {
   // `volta` em data/2027/definicoes.json, decidido em 04/12/2026: 0,95 nas Séries A, B e C;
   // quem não tem o campo fica com 1). Um número aqui vale para todas (é o ajuste da tela).
   volta: null,
+  // Ajuste "time sem objetivo" nas rodadas finais (decisão 5: m 1,23). `null` = o de cada
+  // competição (o campo `semObjetivo` em data/2027/definicoes.json: Séries A e B); `false`
+  // desliga em todas (é o ajuste da tela).
+  semObj: null,
   defaultAlpha: 'conservador',
   alphas: {
     conservador: { atk: 0.05, def: 0.08, kElo: 16, label: 'Conservador' },

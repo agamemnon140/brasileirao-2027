@@ -6,7 +6,9 @@ import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { lerEntradas, impressoes, lerPrevisoes, evolucaoDe } from '../scripts/projecao.mjs';
 import { projetarCompeticao, composicao2028, colunasDe, valorDe, variacao, normalizarRegistro, comNumeros, N_SIMS, AJUSTES_PADRAO, cfgDe, mesmoModelo, VOLTAS } from '../engine/projecao.mjs';
-import { voltaDe } from '../engine/competicoes.mjs';
+import { voltaDe, semObjDe } from '../engine/competicoes.mjs';
+import { faseDeLiga, novaCampanha, semObjetivo } from '../engine/simulacao.mjs';
+import { mulberry32 } from '../engine/rng.mjs';
 
 const txt = rel => fs.readFileSync(fileURLToPath(new URL('../' + rel, import.meta.url)), 'utf8');
 const E = lerEntradas(), proj = JSON.parse(txt('data/2027/projecao.json')), previsoes = lerPrevisoes(), comps = comNumeros(E.competicoes);
@@ -41,9 +43,11 @@ test('evolucao.json está em dia e a linha antiga do Paulistão é lida no forma
   assert.equal(ev.A1[0].times.Palmeiras[i], 30.47, 'título do Palmeiras na projeção de 14/11');
   assert.equal(ev.A1[1].times.Palmeiras[i], proj.competicoes.A1.linhas.find(l => l.time === 'Palmeiras').ev.titulo);
   // Série A: a primeira previsão (incerteza solta) e a de 04/12, com a incerteza presa
-  assert.equal(ev.A.length, 2);
+  // e a de 05/12, com o ajuste do time sem objetivo (decisão 5)
+  assert.equal(ev.A.length, 3);
   const daA = previsoes.filter(x => x.competicao === 'A');
-  assert.deepEqual(daA.map(x => x.config.volta ?? 1), [1, 0.95]);
+  assert.deepEqual(daA.map(x => x.config.volta ?? 1), [1, 0.95, 0.95]);
+  assert.deepEqual(daA.map(x => x.config.semObjetivo?.m ?? null), [null, null, 1.23]);
   assert.ok(daA[1].times.Palmeiras.zonas.rebaixado < daA[0].times.Palmeiras.zonas.rebaixado / 2, 'a queda do Palmeiras cai para menos da metade');
 });
 
@@ -69,7 +73,7 @@ test('2028: clube das Séries A a C soma 100% entre as séries; as séries fecha
 });
 
 test('incerteza por competição (decisão de 04/12): presa nas Séries A, B e C, solta no resto; o ajuste da tela vale para todas', () => {
-  assert.deepEqual(AJUSTES_PADRAO, { preset: 'conservador', drift: 15, volta: null }); assert.deepEqual(VOLTAS, [null, 1, 0.95]);
+  assert.deepEqual(AJUSTES_PADRAO, { preset: 'conservador', drift: 15, volta: null, semObj: true }); assert.deepEqual(VOLTAS, [null, 1, 0.95]);
   assert.equal(cfgDe().volta, null); assert.equal(cfgDe({ preset: 'base', drift: 30, volta: 0.95 }).volta, 0.95); assert.equal(cfgDe({ preset: 'base', drift: 30 }).volta, null, 'ajuste guardado sem o campo');
   assert.ok(mesmoModelo({ preset: 'conservador', drift: 15 }) && mesmoModelo(AJUSTES_PADRAO) && !mesmoModelo({ ...AJUSTES_PADRAO, volta: 0.95 }) && !mesmoModelo({ ...AJUSTES_PADRAO, volta: 1 }) && !mesmoModelo({ ...AJUSTES_PADRAO, drift: 0 }));
   const E = lerEntradas(), C = Object.fromEntries(E.competicoes.map(c => [c.id, c])), cfg = cfgDe();
@@ -91,4 +95,50 @@ test('incerteza por competição (decisão de 04/12): presa nas Séries A, B e C
   const c16 = r => r.cortes.find(c => c.zona === 'rebaixado'); assert.equal(c16(solta).pos, 16); assert.ok(c16(presa).p50 > c16(solta).p50);
   // Série D e copas: a publicada é a solta, e o ajuste "solta em tudo" não muda nada nelas
   assert.deepEqual(projetarCompeticao(E, 'A1', { nS: 500 }).linhas.map(x => x.pts), projetarCompeticao(E, 'A1', { nS: 500, ajustes: { ...AJUSTES_PADRAO, volta: 1 } }).linhas.map(x => x.pts));
+});
+
+test('time sem objetivo (decisão 5): a regra do app de 2026, só nas Séries A e B, com chave nos ajustes', () => {
+  const C = Object.fromEntries(E.competicoes.map(c => [c.id, c]));
+  assert.deepEqual(Object.keys(C).filter(id => semObjDe(C[id], cfgDe())), ['A', 'B']);
+  assert.deepEqual(C.A.semObjetivo, { m: 1.23, ultimas: 8, cortes: [1, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 15, 16] }); assert.deepEqual(C.B.semObjetivo.cortes, [1, 2, 6, 16]);
+  assert.equal(semObjDe(C.A, cfgDe({ ...AJUSTES_PADRAO, semObj: false })), null); assert.ok(!mesmoModelo({ ...AJUSTES_PADRAO, semObj: false }) && mesmoModelo({ preset: 'conservador', drift: 15, volta: null }), 'ajuste guardado sem o campo é o publicado');
+  // a regra, numa tabela de 4 clubes a 1 rodada do fim (6 jogos cada), com os cortes 1 (título) e 3 (queda do 4º)
+  const T = novaCampanha(4); T.P.set([15, 9, 8, 3]); T.J.fill(5);
+  assert.deepEqual([...semObjetivo(T, [1, 3], 6, new Uint8Array(4))], [1, 1, 1, 1], 'todos decididos: ninguém alcança o líder e o lanterna não alcança o 3º');
+  T.P.set([15, 13, 8, 6]);
+  assert.deepEqual([...semObjetivo(T, [1, 3], 6, new Uint8Array(4))], [0, 0, 0, 0], 'título e queda abertos (empatar em pontos conta como alcançar)');
+  T.P.set([15, 10, 8, 6]);
+  assert.deepEqual([...semObjetivo(T, [1, 3], 6, new Uint8Array(4))], [1, 1, 0, 0], 'campeão e vice decididos; o 3º e o 4º brigam pela queda');
+  T.P.set([15, 9, 8, 6]);
+  assert.deepEqual([...semObjetivo(T, [1, 3], 6, new Uint8Array(4))], [1, 0, 0, 0], 'o 4º ainda pode empatar em pontos com o vice: o vice não está decidido');
+  // no laço: com m = 1 as bandeiras não mexem em nenhum sorteio; com m = 1,23 o time sem objetivo faz menos pontos
+  const jogos = []; for (let r = 1; r <= 6; r++) for (const [c, f] of [[[0, 1], [2, 3]], [[0, 2], [1, 3]], [[0, 3], [1, 2]]][(r - 1) % 3]) jogos.push(r > 3 ? { c: f, f: c, r } : { c, f, r });
+  const fixos = jogos.map(j => (j.r <= 5 ? (j.c === 0 || j.f === 0 ? (j.c === 0 ? [2, 0] : [0, 2]) : [1, 1]) : null)); // o clube 0 vence tudo até a 5ª rodada; os outros empatam entre si
+  const roda = (so, seed) => { let pts = 0, marcados = 0; const rnd = mulberry32(seed);
+    for (let s = 0; s < 4000; s++) { const conta = new Uint8Array(4), T2 = faseDeLiga({ n: 4, jogos, fixos, at: Float64Array.of(1, 1, 1, 1), df: Float64Array.of(1, 1, 1, 1), gols: { mc: 1.4, mf: 1.0 }, sigma: 0, rnd, T: novaCampanha(4), so: so && { ...so, rodadas: 6, fl: new Uint8Array(4), conta, contra: new Uint8Array(4) } }); pts += T2.P[0]; marcados += conta[0]; }
+    return [pts / 4000, marcados / 4000]; };
+  const sem = roda(null, 7), neutro = roda({ m: 1, ultimas: 1, cortes: [1, 3] }, 7), com = roda({ m: 1.23, ultimas: 1, cortes: [1, 3] }, 7);
+  assert.equal(neutro[0], sem[0], 'm = 1: mesmos sorteios, mesmos pontos'); assert.equal(neutro[1], 1, 'o campeão antecipado joga a última rodada marcado, em toda temporada');
+  assert.ok(com[0] < sem[0] - 0.1, `com m 1,23 o campeão antecipado faz menos pontos na última rodada: ${com[0]} contra ${sem[0]}`);
+  // o que vai ao ar: a linha de cada clube das Séries A e B traz a frequência; as outras competições, não
+  const A = proj.competicoes.A.linhas, soma = k => A.reduce((s, l) => s + l.semObj[k], 0);
+  assert.ok(A.every(l => l.semObj && l.semObj.temporadas > 5 && l.semObj.temporadas < 60) && !proj.competicoes.C.linhas[0].semObj);
+  assert.ok(Math.abs(soma('jogos') - soma('contra')) < 0.05 && soma('jogos') > 5 && soma('jogos') < 12, `jogos marcados por temporada na Série A: ${soma('jogos')} (no histórico, 7 a 11)`);
+  // a porteira: passou, e é o que a tela diz
+  const G = JSON.parse(txt('eval/out/sem_objetivo.json'));
+  assert.ok(G.passa && G.m === C.A.semObjetivo.m && Math.abs(G.tudo.eceCom - G.tudo.eceSem) < 0.005 && G.tudo.dif.lo < 0 && G.tudo.dif.hi > 0, 'calibração de zona sem mudança detectável');
+});
+
+test('calendário da CBF: datas-base de cada rodada e de cada fase de copa', () => {
+  const K = JSON.parse(txt('data/2027/fontes/calendario_cbf.json')), r = (s, n) => K.ligas[s].rodadas[n];
+  assert.deepEqual(['A', 'B', 'C', 'D'].map(s => Object.keys(K.ligas[s].rodadas).length), [38, 40, 31, 24]);
+  // o que a CBF anunciou em 09/10/2026: Série A de 27/01 a 01/12, com 41 dias de pausa; B de 20/03 a 27/11 (playoff em 23 e 27); C e D de 04/04
+  assert.deepEqual([r('A', 1), r('A', 38), r('A', 19), r('A', 20)], ['2027-01-27', '2027-12-01', '2027-06-17', '2027-07-28']);
+  assert.equal((Date.parse(r('A', 20)) - Date.parse(r('A', 19))) / 864e5, 41);
+  assert.deepEqual([r('B', 1), r('B', 38), r('B', 39), r('B', 40), r('C', 1), r('C', 31), r('D', 1), r('D', 24)], ['2027-03-20', '2027-11-20', '2027-11-23', '2027-11-27', '2027-04-04', '2027-10-31', '2027-04-04', '2027-09-12']);
+  const cb = f => K.copas.CB.filter(e => e.fase === f).map(e => e.data);
+  assert.deepEqual(cb('fase5'), ['2027-02-24', '2027-03-03', '2027-03-17', '2027-04-21']); assert.deepEqual(cb('oitavas'), ['2027-05-12', '2027-06-02', '2027-06-20', '2027-06-23']);
+  assert.deepEqual([cb('fase1')[0], cb('final')[0], K.copas.LIB.at(-1).data, K.copas.SULA.at(-1).data, K.supercopa[0]], ['2027-01-06', '2027-12-05', '2027-11-27', '2027-11-20', '2027-01-24']);
+  // rodadas em ordem de data em cada liga
+  for (const s of ['A', 'B', 'C', 'D']) { const d = Object.values(K.ligas[s].rodadas); assert.deepEqual(d, [...d].sort(), s); }
 });

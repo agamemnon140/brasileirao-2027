@@ -4,6 +4,25 @@
   {
    "id": "A",
    "volta": 0.95,
+   "semObjetivo": {
+    "m": 1.23,
+    "ultimas": 8,
+    "cortes": [
+     1,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16
+    ]
+   },
    "nome": "Série A",
    "grupo": "nacional",
    "tipo": "liga",
@@ -64,7 +83,8 @@
    },
    "premissas": [
     "A tabela de 2027 ainda não saiu: os 380 jogos são conhecidos (todo par joga em cada casa), a ordem das rodadas é provisória.",
-    "Vagas continentais pela regra de 2026: 1º a 4º na fase de grupos da Libertadores, 5º na fase preliminar, os seis seguintes na Sul-Americana. A linha muda com os campeões das copas."
+    "Vagas continentais pela regra de 2026: 1º a 4º na fase de grupos da Libertadores, 5º na fase preliminar, os seis seguintes na Sul-Americana. A linha muda com os campeões das copas.",
+    "Time sem objetivo: nas últimas 8 rodadas, quem já está decidido em todos os cortes (título, cada linha continental ainda possível, do 4º ao 9º e do 11º ao 15º, e a queda) tem os gols esperados divididos por 1,23 contra quem ainda briga, e o adversário tem os dele multiplicados por 1,23. Na prática é o já rebaixado e o já campeão."
    ],
    "ano": 2027,
    "times": [
@@ -94,6 +114,16 @@
   {
    "id": "B",
    "volta": 0.95,
+   "semObjetivo": {
+    "m": 1.23,
+    "ultimas": 8,
+    "cortes": [
+     1,
+     2,
+     6,
+     16
+    ]
+   },
    "nome": "Série B",
    "grupo": "nacional",
    "tipo": "liga",
@@ -140,6 +170,7 @@
    },
    "premissas": [
     "A tabela de 2027 ainda não saiu: a ordem das rodadas é provisória.",
+    "Time sem objetivo: nas últimas 8 rodadas, quem já está decidido em todos os cortes (título, acesso direto, playoff e queda) tem os gols esperados divididos por 1,23 contra quem ainda briga, e o adversário tem os dele multiplicados por 1,23.",
     "Formato de 2026: sobem os dois primeiros e os vencedores de 3º × 6º e 4º × 5º, em ida e volta, com a volta na casa do melhor colocado. O calendário de 2027 reserva 23 e 27/11 para o playoff; o regulamento de 2027 não saiu."
    ],
    "ano": 2027,

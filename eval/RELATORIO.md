@@ -593,3 +593,14 @@ node eval/consolidado.mjs         # seção 7, tudo junto e os parâmetros para 
 
 Saídas em `eval/out/`. Coleta: mudar `scripts/coleta/pedido.json` num ramo `eval/**` dispara o
 workflow, que grava em `data/`.
+
+## 9. Rodadas finais e calendário (05/12/2026)
+
+Registro completo em `docs/DECISOES.md`, seções de 05/12.
+
+```
+node eval/motivacao.mjs       # o time sem objetivo na base longa da Série A (a regra de novembro: −0,23 [−0,46; −0,01])
+node eval/sem_objetivo.mjs    # porteira do ajuste "sem objetivo" (m 1,23) nas zonas de 2022–2026: passa, sem mudança detectável
+node eval/congestao.mjs       # o jogo do Brasileiro perto de um jogo de copa (−0,10 ponto antes de copa, no limite; fora do modelo)
+python3 -I scripts/fontes/calendario_cbf.py <PDF da CBF> data/2027/fontes/calendario_cbf.json
+```

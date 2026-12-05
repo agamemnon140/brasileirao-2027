@@ -1,10 +1,9 @@
 // As três áreas da barra de baixo, além das competições: Clube, 2028 e Ajustes
 // (docs/DECISOES.md, 15 e 20).
 import { useState } from 'react';
-import { ENTRADAS, PUBLICADA, COMPETICOES } from './dados.js';
+import { ENTRADAS, PUBLICADA, COMPETICOES, CALENDARIO } from './dados.js';
 import { colunasDe, valorDe, comNumeros, composicao2028, AJUSTES_PADRAO, mesmoModelo } from '../engine/projecao.mjs';
 import { pct, num1, num2, dataHoraBR, diaBR, curto, Nome, useOrdem, ThOrd, DICA_ORDEM, Troca, EscolherClubePorSerie, Barras, Chance, FaixaPontos, eixoDePontos, Escada, CADEIA } from './pecas.jsx';
-import { EVENTOS } from '../engine/competicoes.mjs';
 
 const ord = n => `${n}º`, ordF = n => `${n}ª`, mil = v => Math.round(v).toLocaleString('pt-BR');
 const C2028 = composicao2028(ENTRADAS, PUBLICADA);
@@ -26,28 +25,53 @@ function Posicoes({ comp, linha }) {
   );
 }
 
-// Cansaço e motivação: pelo que o clube joga na sua série (as chances de agora) e o que se
-// mediu sobre os dois efeitos (eval/motivacao.mjs e eval/congestao.mjs). O modelo não desconta
-// nenhum dos dois; a tela diz isso.
-export const SEM_OBJETIVO = 2; // % abaixo do qual a zona não conta como objetivo (a definição medida)
-export function objetivosDe(comp, l) {
-  const bons = [...comp.zonas.filter(z => z.tom === 'bom').map(z => [curto(z), l.zonas[z.id] ?? 0, 'bom']),
-    ...(EVENTOS[comp.formato] || []).filter(e => e[2] === 'bom' && !comp.zonas.some(z => z.id === e[0]) && ['titulo', 'acesso'].includes(e[0])).map(e => [e[1], l.ev[e[0]] ?? 0, 'bom'])];
-  const ruins = comp.zonas.filter(z => z.tom === 'ruim').map(z => [curto(z), l.zonas[z.id] ?? 0, 'ruim']);
-  return { bons, ruins, sem: [...bons, ...ruins].every(([, v]) => v < SEM_OBJETIVO) };
+// Cansaço e motivação. Motivação: o ajuste "time sem objetivo" (decisão 5), que o motor aplica
+// nas últimas 8 rodadas das Séries A e B; a tela mostra em quantas temporadas simuladas o clube
+// passa por isso. Cansaço: as rodadas da Série A com jogo de copa do clube nos 4 dias seguintes,
+// pelo calendário da CBF e pela chance de o clube estar em cada fase; o efeito medido
+// (eval/congestao.mjs) passou no limite e não está no modelo.
+const DIA = 864e5, diasEntre = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / DIA), ddmm = iso => `${iso.slice(8)}/${iso.slice(5, 7)}`;
+const NOME_COPA = { CB: 'Copa do Brasil', LIB: 'Libertadores', SULA: 'Sul-Americana' };
+// Datas de copa do clube, com a chance (%) de ele jogar cada uma: a chance de chegar à fase; na
+// 5ª fase e nas oitavas da Copa do Brasil, que têm duas janelas, metade para cada (premissa).
+export function datasDeCopaDe(t) {
+  const out = [];
+  for (const id of ['CB', 'LIB', 'SULA']) { const l = linhaDe(id, t); if (!l) continue;
+    for (const e of CALENDARIO.copas[id]) { const p = (l.ev[e.fase] ?? 0) / (e.janela ? 2 : 1); if (p >= 0.5) out.push({ comp: id, data: e.data, fase: e.fase, p }); } }
+  return out;
 }
-function CansacoEMotivacao({ favorito, serie, copas }) {
-  const comp = serie && COMPETICOES.find(x => x.id === serie), l = comp && linhaDe(comp.id, favorito);
+// Por rodada da liga: a chance de haver jogo de copa do clube de 1 a 4 dias depois (as copas
+// entram como independentes) e qual é o mais provável.
+export function rodadasAntesDeCopa(serie, t) {
+  const copas = datasDeCopaDe(t), R = CALENDARIO.ligas[serie]?.rodadas || {};
+  return Object.entries(R).filter(([r]) => +r <= 38).map(([r, data]) => {
+    const perto = copas.filter(c => { const d = diasEntre(data, c.data); return d >= 1 && d <= 4; });
+    return { rodada: +r, data, p: 100 * (1 - perto.reduce((a, c) => a * (1 - c.p / 100), 1)), perto: perto.sort((a, b) => b.p - a.p) };
+  });
+}
+function CansacoEMotivacao({ favorito, serie }) {
+  const comp = serie && COMPETICOES.find(x => x.id === serie), l = comp && linhaDe(comp.id, favorito), so = l?.semObj, desligado = comp && !comp.semObjetivo;
   if (!l) return null;
-  const O = objetivosDe(comp, l), vale = O.bons.filter(([, v]) => v >= SEM_OBJETIVO);
+  const R = serie === 'A' ? rodadasAntesDeCopa('A', favorito) : [], esperado = R.reduce((a, x) => a + x.p / 100, 0), fortes = R.filter(x => x.p >= 50);
   return (
     <div className="cartao">
       <h3>Cansaço e motivação</h3>
-      <p style={{ marginTop: 0 }}><strong>{O.sem ? 'Sem objetivo na prática' : 'Tem pelo que jogar'}</strong> na {comp.nome}, pelas chances de agora: {O.sem
-        ? `menos de ${SEM_OBJETIVO}% de chance de ${[...O.bons, ...O.ruins].map(([r]) => r.toLowerCase()).join(', ')}.`
-        : `${vale.length ? vale.map(([r, v]) => `${r} ${pct(v)}%`).join(', ') : 'nenhuma zona de cima'}${O.ruins.length ? `; ${O.ruins.map(([r, v]) => `${r.toLowerCase()} ${pct(v)}%`).join(', ')}` : ''}.`}</p>
-      <p className="pequeno apagado">Desmotivado? Em 20 anos de Série A (2007 a 2026), o clube que entrou na reta final sem objetivo na prática (menos de {SEM_OBJETIVO}% de cair e de chegar ao G6) não rendeu menos do que o modelo esperava: −0,02 ponto por jogo, com intervalo de −0,11 a +0,07. O modelo não desconta motivação.</p>
-      <p className="pequeno apagado" style={{ marginBottom: 0 }}>Cansado? {copas.length ? `O ${favorito} joga também ${copas.map(x => x.nome).join(' e ')}. ` : ''}Na Série A de 2022 a 2026, o clube fez 0,10 ponto a menos por jogo no Brasileiro quando tinha jogo de copa nos 4 dias seguintes (o time poupado); o jogo de copa dos dias anteriores não pesou. A primeira medida passou no limite e não entrou no modelo. As rodadas com copa perto aparecem aqui quando o calendário de 2027 entrar no app.</p>
+      {so ? (
+        <>
+          <p style={{ marginTop: 0 }}><strong>Sem objetivo no fim: {pct(so.temporadas)}% das temporadas.</strong> É a frequência com que o {favorito} joga pelo menos uma das últimas {comp.semObjetivo.ultimas} rodadas da {comp.nome} já decidido em tudo (título, vagas e queda) contra quem ainda briga; na média, {num1(so.jogos)} jogo por temporada. Do outro lado, enfrenta em média {num1(so.contra)} adversário nessa situação.</p>
+          <p className="pequeno apagado">O modelo desconta esses jogos: os gols esperados de quem não tem mais objetivo são divididos por {num2(comp.semObjetivo.m)} e os do adversário, multiplicados. De onde vem: na Série A de 2006 a 2025 o time sem objetivo fez 0,23 ponto a menos por jogo do que o esperado contra quem ainda brigava; na Série B, 0,19; em cinco ligas europeias, 0,14. Conferido na base deste app (Série A de 2007 a 2026, já rebaixado ou já campeão contra quem ainda briga): −0,23 ponto por jogo, com intervalo de −0,46 a −0,01. Hoje ninguém está decidido: a marca aparece nos jogos quando a tabela real chegar lá.</p>
+        </>
+      ) : <p style={{ marginTop: 0 }} className="pequeno apagado">{desligado ? `Na ${comp.nome} o modelo não desconta o time sem objetivo: o efeito foi medido nas Séries A e B e em ligas europeias, em pontos corridos.` : 'O ajuste do time sem objetivo está desligado nos seus ajustes.'}</p>}
+      {serie === 'A' && (
+        <>
+          <p style={{ marginBottom: 4 }}><strong>Antes de jogo de copa: {num1(esperado)} das 38 rodadas, em média.</strong> A cor de cada rodada é a chance de o {favorito} ter jogo de copa nos 4 dias seguintes.</p>
+          <div className="rodadas-copa" role="img" aria-label={`Rodadas da Série A com jogo de copa do ${favorito} nos 4 dias seguintes: ${fortes.length ? fortes.map(x => `${x.rodada}ª`).join(', ') : 'nenhuma acima de 50%'}`}>
+            {R.map(x => <i key={x.rodada} className={x.p >= 58 ? 'forte' : ''} style={{ '--f': Math.round(x.p) }} title={`${x.rodada}ª rodada, ${ddmm(x.data)}: ${x.perto.length ? x.perto.map(c => `${NOME_COPA[c.comp]} em ${ddmm(c.data)} (${pct(c.p)}%)`).join(', ') : 'sem copa nos 4 dias seguintes'}`}>{x.rodada}</i>)}
+          </div>
+          {fortes.length > 0 && <p className="pequeno" style={{ margin: '6px 0 0' }}>Mais prováveis: {fortes.slice(0, 6).map(x => `${x.rodada}ª (${ddmm(x.data)}, ${NOME_COPA[x.perto[0].comp]} em ${ddmm(x.perto[0].data)})`).join('; ')}{fortes.length > 6 ? `; e mais ${fortes.length - 6}` : ''}.</p>}
+          <p className="pequeno apagado" style={{ marginBottom: 0 }}>O que foi medido: na Série A de 2022 a 2026 o clube fez 0,10 ponto a menos por jogo nessas rodadas (o time poupado); o jogo de copa dos dias anteriores não pesou. A medida passou no limite e não está no modelo: se valer, são cerca de {num1(esperado * 0.1)} ponto a menos na temporada do {favorito}. Datas-base do calendário da CBF de 09/10/2026; na 5ª fase e nas oitavas da Copa do Brasil, que têm duas janelas, metade da chance para cada.</p>
+        </>
+      )}
     </div>
   );
 }
@@ -114,7 +138,7 @@ export function Clube({ favorito, setFavorito, abrir }) {
             <p style={{ marginBottom: 0 }}><button type="button" className="texto" onClick={() => abrir(x.id)}>Abrir {x.nome}</button></p>
           </div>
         ); })}
-        <CansacoEMotivacao favorito={favorito} serie={c.serie} copas={comps.filter(x => x.tipo === 'copa')} />
+        <CansacoEMotivacao favorito={favorito} serie={c.serie} />
         {(c28 || y28.d || y28.cb) && (
           <div className="cartao">
             <h3>Onde joga em 2028</h3>
@@ -522,7 +546,12 @@ export function Ajustes({ tema, setTema, direcao, setDirecao, favorito, setFavor
         <p className="pequeno apagado">Solta: a dúvida sobre cada clube cresce sem limite até a última rodada. Presa: a cada rodada some 5% do desvio acumulado, e a dúvida para de crescer por volta do meio do campeonato. A publicada, decidida em 04/12/2026, é presa nas Séries A, B e C e solta na Série D, nas copas e no Paulistão.</p>
         <p className="pequeno apagado">O que foi medido antes da 1ª rodada. Em 20 temporadas da Série A (2007 a 2026), a faixa de pontos que deveria conter 80% dos clubes conteve 92% com a solta e 84% com a presa, e as quedas anunciadas entre os quatro primeiros do ano anterior foram 9 e 6, contra 2 que aconteceram. Em 2022 a 2026: na Série B, 93% e 82%; na C as duas ficam dentro da folga; na D é a solta que acerta (80%, contra 76%). Dentro da temporada, a presa passa 1 ponto percentual do limite combinado numa das faixas de conferência (chances de 70% a 80%): foi adotada sabendo disso. Nas copas (Copa do Brasil, Libertadores e Sul-Americana de 2022 a 2026, a partir da fase com 32 clubes), nenhuma forma previu melhor que a solta quem chega a cada fase, e dobrar o drift piora: ficam soltas. O Paulistão não tem medida.</p>
       </div>
-      <p className="pequeno apagado">A projeção publicada usa Conservador, 15 e a incerteza de cada competição. Mudar qualquer um refaz as chances da competição aberta no seu aparelho, com 10.000 temporadas; Clube e 2028 continuam com a publicada.</p>
+      <div className="campo">
+        <span className="rotulo">Time sem objetivo nas rodadas finais</span>
+        <Troca rotulo="Time sem objetivo" valor={ajustes.semObj === false ? 'nao' : 'sim'} onChange={v => setAjustes({ ...ajustes, semObj: v === 'sim' })} opcoes={[['sim', 'Ligado (publicada)'], ['nao', 'Desligado']]} />
+        <p className="pequeno apagado">Nas últimas 8 rodadas das Séries A e B, quem já está decidido em todos os cortes da tabela tem os gols esperados divididos por 1,23 contra quem ainda briga, e o adversário tem os dele multiplicados. Medido jogo a jogo em novembro: Série A de 2006 a 2025, 0,23 ponto a menos por jogo para o time sem objetivo; Série B, 0,19; cinco ligas europeias, 0,14. Nas chances de zona de 2022 a 2026, ligar ou desligar não muda o erro do modelo.</p>
+      </div>
+      <p className="pequeno apagado">A projeção publicada usa Conservador, 15, a incerteza de cada competição e o ajuste do time sem objetivo. Mudar qualquer um refaz as chances da competição aberta no seu aparelho, com 10.000 temporadas; Clube e 2028 continuam com a publicada.</p>
       {!padrao && <p><button type="button" className="botao" onClick={() => setAjustes(AJUSTES_PADRAO)}>Voltar ao modelo publicado</button></p>}
 
       <h2>Placares digitados</h2>
