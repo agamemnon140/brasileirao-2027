@@ -239,3 +239,23 @@ test('escudos: todo nome de clube leva escudo, bandeira ou inicial; endereços s
     assert.ok(!usados[e.url], `${t} e ${usados[e.url]} com o mesmo escudo`); usados[e.url] = t;
   }
 });
+
+test('pedidos de 05/12 (noite): classificação atual, potes, histórico, últimas temporadas e Série D de 2028', () => {
+  const a = tela({ comp: 'A', secao: 'classificacao' });
+  assert.ok(a.includes('Nenhum jogo de 2027 com placar') && a.includes('Flamengo') && a.includes('GP'), 'Série A: tabela zerada');
+  const d = tela({ comp: 'D', secao: 'classificacao' });
+  assert.ok(d.includes('Grupo A1') && d.includes('Manaus'), 'Série D: um grupo por tabela');
+  const lib = tela({ comp: 'LIB', secao: 'classificacao' });
+  for (const x of ['Pote 1', 'Pote 4', 'os 4 que passam da Fase 3', 'Palmeiras', 'Quem entra em cada fase']) assert.ok(lib.includes(x), 'Libertadores: ' + x);
+  assert.ok(tela({ comp: 'SULA', secao: 'classificacao' }).includes('Ordem para os potes'), 'Sul-Americana: ordem para os potes');
+  assert.ok(tela({ comp: 'CB', secao: 'classificacao' }).includes('5ª fase'), 'Copa do Brasil: fases de entrada');
+  const h = tela({ comp: 'A', secao: 'historico' });
+  assert.ok(h.includes('Série A de 2026') && h.includes('Flamengo') && h.includes('Campeão'), 'Histórico da Série A');
+  assert.ok(tela({ comp: 'LIB', secao: 'historico' }).includes('Campeão'), 'Histórico da Libertadores');
+  assert.ok(tela({ comp: 'A1', secao: 'historico' }).includes('Paulistão A1 de 2026'), 'Histórico do Paulistão');
+  const c = tela({ area: 'clube', favorito: 'Corinthians' });
+  assert.ok(c.includes('Últimas temporadas') && c.includes('2021') && c.includes('Campeão'), 'Clube: últimas temporadas (Corinthians campeão da Copa do Brasil de 2025)');
+  assert.ok(c.includes('mais provável'), 'Clube: leitura da posição');
+  const y = tela({ area: '2028', ano2028: { serie: 'D' } });
+  for (const x of ['Como as 96 vagas se dividem', 'Classificados duas vezes', 'Na linha de corte do ranking', 'Água Santa']) assert.ok(y.includes(x), '2028, Série D: ' + x);
+});

@@ -4,6 +4,8 @@ import { useMemo, useState } from 'react';
 import { ENTRADAS, PUBLICADA, EVOLUCAO, COMPETICOES } from './dados.js';
 import { colunasDe, valorDe, comNumeros } from '../engine/projecao.mjs';
 import { umaTemporada, chancesDoClube } from '../engine/competicoes.mjs';
+import { HistoricoSecao, temHistorico } from './historico.jsx';
+import { chanceNacional2028 } from './areas.jsx';
 import { pct, num1, comSinal, dataBR, diaBR, hojeISO, curto, seloDoClube, paisDoClube, Nome, useOrdem, ThOrd, DICA_ORDEM, Chance, Delta, Troca, EscolherClube, Barras, FaixaPontos, eixoDePontos, Escada, MiniPosicoes, CADEIA } from './pecas.jsx';
 
 const ord = n => `${n}º`;
@@ -46,6 +48,8 @@ function Projecao({ comp, proj, favorito }) {
   const iniciais = comp.formato === 'copaDoBrasil' ? CADEIA.copaDoBrasil.slice(0, CADEIA.copaDoBrasil.findIndex(([id]) => id === cols[0].id)).map(([id, r]) => ({ id, rotulo: `${r} fase`, curto: r })) : [];
   const entradaDe = l => { let k = -1; iniciais.forEach((c, i) => { if ((l.ev[c.id] ?? 0) >= 99.5) k = i; }); return k; };
   const maxIniciais = iniciais.map((c, i) => Math.max(25, ...proj.linhas.filter(l => entradaDe(l) < i).map(l => l.ev[c.id] || 0)));
+  // Estadual: a chance de jogar ao menos a Série D em 2028 (visão 2028). Só na tela.
+  const nac28 = comp.grupo === 'estadual';
   // Série D: todos os clubes pela chance de acesso, ou um grupo pela tabela dele. Copas
   // continentais: todos ou só os brasileiros.
   const linhas = useMemo(() => {
@@ -66,6 +70,7 @@ function Projecao({ comp, proj, favorito }) {
   const valorDaColuna = id => {
     if (id === 'clube') return l => l.time;
     if (iniciais.some(c => c.id === id)) return variando ? null : l => l.ev[id] || 0;
+    if (id === 'nac28') return variando ? null : l => chanceNacional2028(l.time);
     const k = id === 'pts' ? 0 : 1 + cols.findIndex(c => c.id === id), atual = id === 'pts' ? l => l.pts : l => valorDe(l, cols[k - 1]);
     if (k < 0 || (id !== 'pts' && k === 0)) return null;
     return variando ? l => { const a = anterior.times[l.time]; return a && a[k] !== null ? atual(l) - a[k] : -Infinity; } : atual;
@@ -95,7 +100,7 @@ function Projecao({ comp, proj, favorito }) {
       {!grafico && <div className="rolagem">
         <table className="projecao">
           <thead>
-            <tr><th className="pos" /><ThOrd id="clube" o={o} dir={1} className="clube">Clube</ThOrd>{!copa && <ThOrd id="pts" o={o} className="col-pts" title={comp.grupos ? 'Pontos esperados na fase de grupos' : 'Pontos esperados na fase de liga'}>Pts</ThOrd>}{iniciais.map(c => <ThOrd key={c.id} id={c.id} o={o} className="col-chance inicial" title={`Chega à ${c.rotulo}`}>{c.curto}</ThOrd>)}{cols.map(c => <ThOrd key={c.id} id={c.id} o={o} className="col-chance" title={c.rotulo}>{curto(c)}</ThOrd>)}</tr>
+            <tr><th className="pos" /><ThOrd id="clube" o={o} dir={1} className="clube">Clube</ThOrd>{!copa && <ThOrd id="pts" o={o} className="col-pts" title={comp.grupos ? 'Pontos esperados na fase de grupos' : 'Pontos esperados na fase de liga'}>Pts</ThOrd>}{iniciais.map(c => <ThOrd key={c.id} id={c.id} o={o} className="col-chance inicial" title={`Chega à ${c.rotulo}`}>{c.curto}</ThOrd>)}{cols.map(c => <ThOrd key={c.id} id={c.id} o={o} className="col-chance" title={c.rotulo}>{curto(c)}</ThOrd>)}{nac28 && <ThOrd id="nac28" o={o} className="col-chance col-total" title="Joga uma série nacional (A a D) em 2028">Nac. 28</ThOrd>}</tr>
           </thead>
           <tbody>
             {visiveis.map((l, i) => {
@@ -108,8 +113,8 @@ function Projecao({ comp, proj, favorito }) {
                   <td className="pos">{i + 1}</td>
                   <th scope="row" className="clube"><Nome t={l.time} />{comSelo && seloDoClube(l.time) && <span className="selo">{seloDoClube(l.time)}</span>}</th>
                   {ver === 'chances' || !a
-                    ? <>{!copa && <td className="pts" title={`${l.p10} a ${l.p90} pontos em 8 de cada 10 temporadas`}>{num1(l.pts)}</td>}{celIniciais}{cols.map((c, k) => <Chance key={c.id} v={valorDe(l, c)} max={maximos[k]} tom={c.tom} />)}</>
-                    : <>{!copa && <td className="pts">{comSinal(l.pts - a[0])}</td>}{celIniciais}{cols.map((c, k) => <Delta key={c.id} v={a[k + 1] === null ? null : valorDe(l, c) - a[k + 1]} bomSubir={c.tom !== 'ruim'} />)}</>}
+                    ? <>{!copa && <td className="pts" title={`${l.p10} a ${l.p90} pontos em 8 de cada 10 temporadas`}>{num1(l.pts)}</td>}{celIniciais}{cols.map((c, k) => <Chance key={c.id} v={valorDe(l, c)} max={maximos[k]} tom={c.tom} />)}{nac28 && <Chance v={chanceNacional2028(l.time)} />}</>
+                    : <>{!copa && <td className="pts">{comSinal(l.pts - a[0])}</td>}{celIniciais}{cols.map((c, k) => <Delta key={c.id} v={a[k + 1] === null ? null : valorDe(l, c) - a[k + 1]} bomSubir={c.tom !== 'ruim'} />)}{nac28 && <Delta v={null} />}</>}
                 </tr>
               );
             })}
@@ -117,7 +122,7 @@ function Projecao({ comp, proj, favorito }) {
         </table>
       </div>}
       {cortar && <p><button type="button" className="botao" onClick={() => setTudo(true)}>Mostrar os outros {ordenadas.length - LIMITE} clubes</button></p>}
-      {!grafico && <p className="estado">Chances em %. A cor compara os clubes dentro de cada coluna. {iniciais.length > 0 && `De ${iniciais[0].curto} a ${iniciais.at(-1).curto}: a chance de chegar a cada fase antes das oitavas; "entra" marca a fase em que o clube estreia (os da Série A, na 5ª). `}{o.ordem ? `Ordem por ${nomeDaOrdem}, ${o.ordem.col === 'clube' ? (o.ordem.dir > 0 ? 'de A a Z' : 'de Z a A') : o.ordem.dir < 0 ? 'do maior para o menor' : 'do menor para o maior'}.` : ordem} {DICA_ORDEM}</p>}
+      {!grafico && <p className="estado">Chances em %. A cor compara os clubes dentro de cada coluna. {iniciais.length > 0 && `De ${iniciais[0].curto} a ${iniciais.at(-1).curto}: a chance de chegar a cada fase antes das oitavas; "entra" marca a fase em que o clube estreia (os da Série A, na 5ª). `}{nac28 && 'Nac. 28: a chance de jogar ao menos a Série D em 2028 (pela série de 2027, pelo Paulistão e pelo ranking da CBF; detalhe na área 2028). '}{o.ordem ? `Ordem por ${nomeDaOrdem}, ${o.ordem.col === 'clube' ? (o.ordem.dir > 0 ? 'de A a Z' : 'de Z a A') : o.ordem.dir < 0 ? 'do maior para o menor' : 'do menor para o maior'}.` : ordem} {DICA_ORDEM}</p>}
 
       {nPos > 0 && (
         <details>
@@ -456,10 +461,109 @@ function Evolucao({ comp, proj, favorito }) {
 // ------------------------------------------------------------------ registro
 
 // `quando(comp)` diz se a seção existe naquela competição.
+// ------------------------------------------------------------------ classificação atual
+
+// A tabela com os jogos de 2027 que já têm placar. Antes da bola rolar, zerada e em ordem
+// alfabética. Desempate como no regulamento: pontos, vitórias, saldo, gols pró e, nas ligas da
+// CBF, o confronto direto quando o empate é de dois clubes. Cartões e sorteio ficam de fora:
+// empate que sobra fica em ordem alfabética.
+function tabelaAtual(times, jogos, cbf = false) {
+  const T = Object.fromEntries(times.map(t => [t, { time: t, P: 0, J: 0, V: 0, E: 0, D: 0, GP: 0, GC: 0 }]));
+  for (const g of jogos) {
+    const c = T[g.casa], f = T[g.fora];
+    if (!c || !f || g.gc === null || g.gf === null || g.gc === undefined || g.gf === undefined) continue;
+    c.J++; f.J++; c.GP += g.gc; c.GC += g.gf; f.GP += g.gf; f.GC += g.gc;
+    if (g.gc > g.gf) { c.V++; c.P += 3; f.D++; } else if (g.gc < g.gf) { f.V++; f.P += 3; c.D++; } else { c.E++; f.E++; c.P++; f.P++; }
+  }
+  const L = Object.values(T).sort((a, b) => b.P - a.P || b.V - a.V || b.GP - b.GC - (a.GP - a.GC) || b.GP - a.GP || a.time.localeCompare(b.time, 'pt-BR'));
+  if (cbf) { // confronto direto, só quando o empate nos quatro critérios é de dois clubes
+    const igual = (a, b) => a && b && a.P === b.P && a.V === b.V && a.GP - a.GC === b.GP - b.GC && a.GP === b.GP;
+    for (let i = 0; i + 1 < L.length; i++) {
+      const a = L[i], b = L[i + 1];
+      if (!igual(a, b) || igual(L[i - 1], a) || igual(b, L[i + 2]) || !a.J) continue;
+      let pa = 0, pb = 0, ga = 0, gb = 0;
+      for (const g of jogos) { if (g.gc === null || g.gc === undefined) continue; const [x, y, gx, gy] = g.casa === a.time && g.fora === b.time ? [a, b, g.gc, g.gf] : g.casa === b.time && g.fora === a.time ? [b, a, g.gc, g.gf] : [];
+        if (!x) continue; const ea = x === a ? gx : gy, eb = x === a ? gy : gx; ga += ea; gb += eb; if (ea > eb) pa += 3; else if (ea < eb) pb += 3; else { pa++; pb++; } }
+      if (pb > pa || (pb === pa && gb - ga > ga - gb)) { L[i] = b; L[i + 1] = a; }
+      i++;
+    }
+  }
+  return L;
+}
+// A zona de uma posição (sem o título, que é só o 1º): a cor da borda da linha.
+const zonaDe = (comp, p) => comp.zonas.find(z => z.id !== 'titulo' && p >= z.de && p <= z.ate);
+
+function TabelaAtual({ comp, linhas, favorito }) {
+  return (
+    <div className="rolagem"><table className="atual">
+      <thead><tr><th className="pos" /><th className="clube">Clube</th>{['P', 'J', 'V', 'E', 'D', 'GP', 'GC', 'SG'].map(c => <th key={c}>{c}</th>)}</tr></thead>
+      <tbody>{linhas.map((x, i) => { const z = zonaDe(comp, i + 1); return (
+        <tr key={x.time} className={`${x.time === favorito ? 'favorito' : ''}${z ? ` z-${z.tom}` : ''}`} title={z ? z.rotulo : undefined}>
+          <td className="pos">{i + 1}</td><th scope="row" className="clube"><Nome t={x.time} /></th>
+          <td><strong>{x.P}</strong></td><td>{x.J}</td><td>{x.V}</td><td>{x.E}</td><td>{x.D}</td><td>{x.GP}</td><td>{x.GC}</td><td>{x.GP - x.GC > 0 ? '+' : ''}{x.GP - x.GC}</td>
+        </tr>
+      ); })}</tbody>
+    </table></div>
+  );
+}
+
+// Potes do sorteio dos grupos de uma copa continental, como o motor monta (engine/copas.mjs,
+// montarPotes): quem entra direto, o campeão da edição anterior à frente e os demais pela
+// posição no ranking da Conmebol; quem não tem posição vai atrás, em ordem sorteada a cada
+// simulação; quem vem das fases anteriores fecha o último pote.
+function potesProvaveis(comp) {
+  const R = comp.potes.ordem, campeao = comp.potes.campeao, diretos = comp.entradas.grupos;
+  const peso = t => (t === campeao ? 0 : R[t] ?? Infinity);
+  return [...diretos].sort((a, b) => peso(a) - peso(b) || a.localeCompare(b, 'pt-BR'));
+}
+
+function Classificacao({ comp, favorito }) {
+  const jogos = ENTRADAS.resultados.filter(g => g.comp === comp.id), comPlacar = jogos.filter(g => g.gc !== null && g.gc !== undefined).length;
+  const aviso = <p className="estado">{comPlacar ? `${comPlacar} jogos com placar.` : 'Nenhum jogo de 2027 com placar ainda: a tabela está zerada, em ordem alfabética.'} As cores na borda marcam as zonas.</p>;
+  if (comp.tipo !== 'copa') {
+    if (comp.grupos) return (<>{aviso}<div className="cartoes">{comp.grupos.map(g => (
+      <div className="cartao" key={g.id}><h3>Grupo {g.id} <span className="apagado pequeno">{g.regiao}</span></h3><TabelaAtual comp={comp} linhas={tabelaAtual(g.times, jogos, comp.desempate === 'cbf')} favorito={favorito} /></div>
+    ))}</div></>);
+    return <>{aviso}<TabelaAtual comp={comp} linhas={tabelaAtual(comp.times, jogos, comp.desempate === 'cbf')} favorito={favorito} /></>;
+  }
+  // copas: quem entra em cada fase e, nas continentais, os potes dos grupos
+  const E = comp.entradas || {}, nomeFase = id => comp.fases?.find(f => f.id === id)?.nome || ({ fase1: 'Fase 1', fase2: 'Fase 2', fase3: 'Fase 3', grupos: 'Fase de grupos' })[id] || id;
+  const listas = Object.entries(E).map(([id, v]) => [id, Array.isArray(v) ? v : Object.values(v).flat()]);
+  const lista = L => <div className="lista-clubes">{L.map(t => <div key={t} className={t === favorito ? 'favorito' : ''}><Nome t={t} />{comp.potes?.ordem[t] ? <span className="apagado pequeno"> {comp.potes.ordem[t]}º</span> : null}</div>)}</div>;
+  let potes = null;
+  if (comp.potes && comp.formato === 'libertadores') {
+    const P = potesProvaveis(comp), nG = (P.length + 4) / 4;
+    potes = (<>
+      <h2>Potes prováveis do sorteio dos grupos</h2>
+      <p>O campeão de 2026 ({comp.potes.campeao}) à frente e os demais que entram direto pela posição no ranking da Conmebol ({comp.potes.fonte}, {dataBR(comp.potes.publicadoEm)}); ao lado do nome, a posição. Quem não tem posição entra atrás, em ordem sorteada; os quatro que passam da Fase 3 fecham o pote 4. Sem dois clubes do mesmo país no grupo, a não ser os que vêm da Fase 3.</p>
+      <div className="cartoes estreitos">{[0, 1, 2, 3].map(k => (
+        <div className="cartao" key={k}><h3>Pote {k + 1}</h3>{lista(P.slice(k * nG, k < 3 ? (k + 1) * nG : undefined))}{k === 3 && <p className="pequeno apagado" style={{ margin: '4px 0 0' }}>+ os 4 que passam da Fase 3</p>}</div>
+      ))}</div>
+    </>);
+  } else if (comp.potes) {
+    const P = potesProvaveis(comp);
+    potes = (<>
+      <h2>Ordem para os potes do sorteio dos grupos</h2>
+      <p>Os grupos têm 32 clubes: os {P.length} que entram direto, os 16 que passam da Fase 1 e os 4 terceiros colocados que descem da Libertadores, que fecham o pote 4. Os 28 primeiros enchem os potes pela posição no ranking da Conmebol ({dataBR(comp.potes.publicadoEm)}); quem passa da Fase 1 também entra por ela, então os potes só se fecham depois da Fase 1. Os que entram direto, na ordem do ranking:</p>
+      {lista(P)}
+    </>);
+  }
+  return (
+    <>
+      <p className="estado">{comPlacar ? `${comPlacar} jogos com placar.` : 'Nenhum jogo de 2027 com placar ainda.'}{comp.projetada ? ' Participantes projetados: a lista oficial ainda não saiu.' : ''}</p>
+      <h2>Quem entra em cada fase</h2>
+      <div className="cartoes estreitos">{listas.map(([id, L]) => <div className="cartao" key={id}><h3>{nomeFase(id)} <span className="apagado pequeno">{L.length} clubes</span></h3>{lista(L)}</div>)}</div>
+      {potes}
+    </>
+  );
+}
+
 export const SECOES = [
   { id: 'projecao', nome: 'Projeção', componente: Projecao },
+  { id: 'classificacao', nome: comp => (comp.tipo === 'copa' ? 'Fases e potes' : 'Classificação'), componente: Classificacao },
   { id: 'jogos', nome: 'Jogos', componente: Jogos },
   { id: 'matamata', nome: 'Mata-mata', componente: MataMata, quando: comp => comp.formato !== 'pontosCorridos' },
   { id: 'temporada', nome: 'Uma temporada', componente: Temporada },
-  { id: 'evolucao', nome: 'Evolução', componente: Evolucao }
+  { id: 'evolucao', nome: 'Evolução', componente: Evolucao },
+  { id: 'historico', nome: 'Histórico', componente: HistoricoSecao, quando: temHistorico }
 ];

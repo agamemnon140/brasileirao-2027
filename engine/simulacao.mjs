@@ -135,8 +135,30 @@ export function faseDeLiga({ n, jogos, fixos, at, df, gols, sigma, volta = 1, ba
 //   'sorteio'  direto ao sorteio (regulamento da FPF: sem confronto direto).
 // O sorteio é uma chave aleatória por time, tirada de um gerador À PARTE (`rndD`), para que
 // decidir um empate não desloque os placares sorteados do resto da simulação.
+// Critérios de desempate (cartões não são simulados; onde o regulamento os põe, vale o sorteio):
+//   'cbf'       CBF: pontos, vitórias, saldo, gols pró, confronto direto só entre dois clubes,
+//               sorteio
+//   'sorteio'   FPF (Paulistão) e campanha nos mata-matas da CBF: pontos, vitórias, saldo, gols
+//               pró, sorteio
+//   'conmebol'  Conmebol desde 2026 (Libertadores e Sul-Americana): pontos; entre os empatados,
+//               pontos, saldo e gols pró nos jogos entre eles; saldo e gols pró da fase; sorteio.
+//               Vitórias não contam. Entre clubes de grupos diferentes não há jogos entre eles,
+//               e sobram pontos, saldo e gols.
 export function ordenar(T, quem, criterio, chave) {
   const { n, P, V, SG, GP, hp, hg } = T;
+  if (criterio === 'conmebol') {
+    const base = quem.slice().sort((a, b) => P[b] - P[a] || chave[a] - chave[b]), out = [];
+    for (let i = 0; i < base.length;) {
+      let j = i; while (j < base.length && P[base[j]] === P[base[i]]) j++;
+      const S = base.slice(i, j);
+      if (S.length > 1) {
+        const k = new Map(S.map(a => { let p = 0, sg = 0, gp = 0; for (const b of S) if (b !== a) { p += hp[a * n + b]; sg += hg[a * n + b] - hg[b * n + a]; gp += hg[a * n + b]; } return [a, [p, sg, gp]]; }));
+        S.sort((a, b) => k.get(b)[0] - k.get(a)[0] || k.get(b)[1] - k.get(a)[1] || k.get(b)[2] - k.get(a)[2] || SG[b] - SG[a] || GP[b] - GP[a] || chave[a] - chave[b]);
+      }
+      out.push(...S); i = j;
+    }
+    return out;
+  }
   const ord = quem.slice().sort((a, b) => P[b] - P[a] || V[b] - V[a] || SG[b] - SG[a] || GP[b] - GP[a] || chave[a] - chave[b]);
   if (criterio === 'cbf') {
     const igual = (a, b) => P[a] === P[b] && V[a] === V[b] && SG[a] === SG[b] && GP[a] === GP[b];

@@ -209,7 +209,7 @@ function abrir(prep, rnd, rndD, registrar) {
 const RODIZIO_4 = turnoEReturno([0, 1, 2, 3]); // seis rodadas, todo par em cada casa
 
 // Fase de grupos de quatro, turno e returno: sorteia os grupos, joga as seis rodadas e
-// devolve a ordem de cada grupo. Desempate: pontos, vitórias, saldo, gols pró e sorteio.
+// devolve a ordem de cada grupo. Desempate da Conmebol desde 2026 (ver `ordenar`).
 function faseDeGrupos(S, clubes, isentos, passos, nomeDaFase) {
   const { prep, n, at, df, gols, rnd, rndD } = S, livre = new Set(isentos);
   const paisDe = i => prep.pais[i], isento = i => livre.has(i);
@@ -224,7 +224,7 @@ function faseDeGrupos(S, clubes, isentos, passos, nomeDaFase) {
       if (reg) reg.push({ c, f, r, gc, gf, real: false, grupo: g });
     }
   }
-  const ordens = grupos.map(g => ordenar(T, g, 'sorteio', chave));
+  const ordens = grupos.map(g => ordenar(T, g, 'conmebol', chave));
   for (let g = 0; g < ordens.length; g++) for (let p = 0; p < 4; p++) { const i = ordens[g][p]; S.pos[i] = p; S.pts[i] = T.P[i]; for (let q = p + 1; q < 4; q++) S.cruz.push({ fase: nomeDaFase, melhor: i, pior: ordens[g][q] }); }
   if (S.det) { S.det.liga = reg; S.det.grupos = ordens.map((o, g) => ({ nome: `Grupo ${String.fromCharCode(65 + g)}`, linhas: o.map(i => ({ i, P: T.P[i], J: T.J[i], V: T.V[i], SG: T.SG[i], GP: T.GP[i] })) })); }
   return { T, chave, ordens };
@@ -297,7 +297,7 @@ function libertadores(prep, rnd, rndD, registrar, soAteOsGrupos = false) {
   const desce = { grupos: f3.map(c => c.perdedor), playoff: ordens.map(o => o[2]) };
   ev.sula = desce.grupos.concat(desce.playoff);
   if (!soAteOsGrupos) {
-    const lideres = ordenar(T, ordens.map(o => o[0]), 'sorteio', chave), vices = ordenar(T, ordens.map(o => o[1]), 'sorteio', chave), semente = new Int16Array(n);
+    const lideres = ordenar(T, ordens.map(o => o[0]), 'conmebol', chave), vices = ordenar(T, ordens.map(o => o[1]), 'conmebol', chave), semente = new Int16Array(n);
     lideres.concat(vices).forEach((i, k) => { semente[i] = k; });
     mataMataContinental(S, lideres, vices, semente);
   }
@@ -322,7 +322,7 @@ function sulAmericana(prep, rnd, rndD, registrar) {
   const daLib = L.desce.grupos.map(i => m[i]);
   ev.grupos = E.grupos.concat(venc, daLib);
   const { T, chave, ordens } = faseDeGrupos(S, ev.grupos, daLib, prep.s.grupos, 'grupos');
-  const lideres = ordenar(T, ordens.map(o => o[0]), 'sorteio', chave), vices = ordens.map(o => o[1]), terceiros = embaralhar(L.desce.playoff.map(i => m[i]), rndD);
+  const lideres = ordenar(T, ordens.map(o => o[0]), 'conmebol', chave), vices = ordens.map(o => o[1]), terceiros = embaralhar(L.desce.playoff.map(i => m[i]), rndD);
   ev.playoff = vices.concat(terceiros);
   S.passar(prep.s.playoff);
   // no playoff, quem decide em casa sai de sorteio: o regulamento de 2027 não foi publicado

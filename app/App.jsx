@@ -108,7 +108,7 @@ export default function App({ inicial = {} }) {
           </nav>
           {secoes.length > 0 && (
             <nav className="secoes" aria-label="Seções">
-              {secoes.map(s => <button key={s.id} type="button" aria-current={s.id === atual.id ? 'page' : undefined} onClick={() => setSecao(s.id)}>{s.nome}</button>)}
+              {secoes.map(s => <button key={s.id} type="button" aria-current={s.id === atual.id ? 'page' : undefined} onClick={() => setSecao(s.id)}>{typeof s.nome === 'function' ? s.nome(comp) : s.nome}</button>)}
             </nav>
           )}
         </>

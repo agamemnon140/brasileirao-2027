@@ -1227,6 +1227,61 @@ Pedido do dono: buscar o escudo de cada clube e usá-lo para ilustrar o app.
 - **2028 por estado: total.** Coluna "Total" (Séries A a D), com o de 2027 entre parênteses, e
   ordenável. A lista de clubes no detalhe do estado ganhou o escudo.
 
+### Série D de 2028, classificação atual, histórico (05/12, noite)
+
+- **Por que o Água Santa tinha 33% de Série D em 2028.** Só pelo ranking: não joga a Série D
+  de 2027 nem o A1 (o estado de SP só olha o Paulistão A1 simulado e a Copa Paulista), e tem 559
+  pontos de 2023 a 2026 sem somar nada em 2027. O ranking fica com 21,2 vagas em média (19 a 24)
+  porque uns 17 clubes por temporada ganham a vaga do estado e também chegam à 3ª fase da Série D
+  de 2027: a vaga da 3ª fase não é usada e sobra para o ranking. A linha de corte do ranking
+  cai em 559 pontos em 81% das temporadas, onde empatam o Água Santa, o Operário-MT (os mesmos
+  559) e os eliminados na fase de grupos da Série D de 2027 que vinham com 304 (todo eliminado
+  nos grupos soma o mesmo). **Erro corrigido:** o empate exato era decidido pela ordem da lista
+  (o Água Santa sempre na frente do Operário-MT: 33% e 13% pelo ranking). Agora é sorteado a
+  cada temporada, com gerador próprio: 53% e 44%. O critério da CBF para empate no ranking não
+  foi achado; se aparecer, entra no lugar do sorteio.
+- **Visão 2028, Série D:** cartões com as 96 vagas por caminho (média e faixa de 8 em 10),
+  quantos se classificam duas vezes e a chance de cada clube, a linha de corte do ranking em
+  pontos e os clubes na fila do corte (chance de entrar e de ficar fora). O motor ganhou os
+  contadores (`serieDVagas`, `dupla`, `rnc` em `ano2028.serieD`).
+- **Classificação atual** em cada competição (seção nova, a segunda): a tabela com os jogos de
+  2027 que já têm placar, zerada e em ordem alfabética antes da bola rolar; Série D um grupo por
+  tabela; nas copas ("Fases e potes"), quem entra em cada fase e, na Libertadores, os potes
+  prováveis do sorteio dos grupos como o motor os monta (campeão à frente, ranking da Conmebol,
+  quem vem da Fase 3 no pote 4); na Sul-Americana, a ordem para os potes (eles só fecham depois
+  da Fase 1). Copa do Brasil: sem potes no modelo (decisão de 03/12, sorteio simulado sem potes).
+- **Chance da posição exata:** nas barras de posição (cartão do clube, detalhe da visão 2028 e
+  vista "Posições") o mouse ou o dedo sobre uma barra mostra a chance daquela posição.
+- **Histórico** (seção nova em cada competição) e **Últimas temporadas** (cartão no clube), de
+  `data/2027/historico.json`, gerado por `scripts/fontes/historico.mjs` sem ler a rede: Séries A
+  a D de 2021 a 2026 com a colocação geral (a do ranking refeito ano a ano), pontos e gols da fase
+  de liga e quem subiu e caiu; Copa do Brasil pela fase alcançada; Libertadores e Sul-Americana
+  de 2022 a 2026 pelos jogos da Wikipédia (campeão pela final; a da Sul-Americana de 2025, nos
+  pênaltis, pela lista do script); Paulistão A1 e A2 de 2022 a 2026. O arquivo (131 KB) só é
+  baixado quando uma dessas telas abre.
+
+### Desempate por competição e a vaga nacional no Paulistão (05/12, noite)
+
+Pergunta do dono: os critérios de desempate, fora o fair play, valem em todas as competições?
+Conferido com os regulamentos de 2026 (os de 2027 ainda não saíram):
+
+| Competição | Regulamento | No motor |
+|---|---|---|
+| Séries A a D (ligas e grupos), quadrangulares da C | pontos, vitórias, saldo, gols pró, confronto direto (só entre dois clubes), cartões, sorteio | igual, sem cartões (vira sorteio) |
+| Paulistão A1 e A2 | pontos, vitórias, saldo, gols pró, cartões, sorteio | igual, sem cartões |
+| Libertadores e Sul-Americana, grupos | desde 2026: pontos; entre os empatados, pontos, saldo e gols nos jogos entre eles; saldo e gols da fase; cartões; sorteio | **corrigido em 05/12**: o motor usava pontos, vitórias, saldo, gols (o critério da CBF). Agora `ordenar(..., 'conmebol')` |
+| Mata-mata (todas) | agregado e pênaltis; sem gol fora | igual (pênaltis 50%) |
+| Campanha nos mata-matas da Série D | pontos, vitórias, saldo, gols pró | igual |
+
+Efeito da correção na Libertadores e na Sul-Americana: até 1 ponto (Flamengo campeão 15,5% →
+15,4%; Vasco na Sul-Americana 5,9% → 6,4%). As duas ganharam linha nova no arquivo de
+previsões. A tabela "Classificação" da tela também aplica o confronto direto da CBF.
+
+**Paulistão: chance de série nacional em 2028.** Coluna "Nac. 28" na tabela de chances do A1 e
+da A2: a chance de jogar ao menos a Série D em 2028 (série de 2027, Paulistão simulado, 3ª fase
+da Série D e ranking), da visão 2028. A Copa Paulista de 2027 não é simulada (vale a de 2026),
+então o clube da A2 sem série nacional e sem pontos no ranking fica com zero.
+
 ## Ordem do trabalho
 
 1. Feito em 03/12: este registro e a sonda de fontes.
