@@ -1,0 +1,788 @@
+{
+ "nSims": 2000,
+ "anos": [
+  2022,
+  2023,
+  2024,
+  2025,
+  2026
+ ],
+ "series": {
+  "A": {
+   "clubes": 100,
+   "ligas": 5,
+   "formas": {
+    "solto 15 (no ar)": {
+     "cobertura80": 0.92,
+     "nominal80": 0.8121850000000004,
+     "cobertura50": 0.66,
+     "nominal50": 0.5212500000000005,
+     "desvioPrevisto": 15.248452741016045,
+     "erroReal": 11.715441903957359,
+     "favoritos": {
+      "n": 20,
+      "anunciado": 1.7144999999999995,
+      "ocorrido": 1,
+      "intervalo": [
+       0,
+       4
+      ]
+     },
+     "favoritoNaMelhorZona": {
+      "n": 5,
+      "anunciado": 0.7605000000000001,
+      "ocorrido": 3
+     },
+     "brier": 0.1276139137499999,
+     "difBrier": null,
+     "s1": false,
+     "s2": true,
+     "s3": "referência",
+     "serve": false
+    },
+    "preso 0,95": {
+     "cobertura80": 0.84,
+     "nominal80": 0.8145649999999995,
+     "cobertura50": 0.53,
+     "nominal50": 0.5252950000000002,
+     "desvioPrevisto": 11.81842005885304,
+     "erroReal": 11.655392842478543,
+     "favoritos": {
+      "n": 20,
+      "anunciado": 0.9864999999999998,
+      "ocorrido": 1,
+      "intervalo": [
+       0,
+       3
+      ]
+     },
+     "favoritoNaMelhorZona": {
+      "n": 5,
+      "anunciado": 1.165,
+      "ocorrido": 3
+     },
+     "brier": 0.12497729500000009,
+     "difBrier": {
+      "media": -0.0026366187499999973,
+      "lo": -0.008721721874999998,
+      "hi": 0.0029617156250000055
+     },
+     "s1": true,
+     "s2": true,
+     "s3": "igual",
+     "serve": true
+    },
+    "preso 0,90": {
+     "cobertura80": 0.75,
+     "nominal80": 0.8165949999999998,
+     "cobertura50": 0.44,
+     "nominal50": 0.5308350000000003,
+     "desvioPrevisto": 9.903487726806143,
+     "erroReal": 11.612064021740492,
+     "favoritos": {
+      "n": 20,
+      "anunciado": 0.5850000000000001,
+      "ocorrido": 1,
+      "intervalo": [
+       0,
+       2
+      ]
+     },
+     "favoritoNaMelhorZona": {
+      "n": 5,
+      "anunciado": 1.439,
+      "ocorrido": 3
+     },
+     "brier": 0.12450116124999992,
+     "difBrier": {
+      "media": -0.0031127525000000027,
+      "lo": -0.012642971875000002,
+      "hi": 0.006127561875
+     },
+     "s1": true,
+     "s2": true,
+     "s3": "igual",
+     "serve": true
+    },
+    "drift 10": {
+     "cobertura80": 0.91,
+     "nominal80": 0.8133399999999996,
+     "cobertura50": 0.56,
+     "nominal50": 0.5233450000000003,
+     "desvioPrevisto": 13.264875630212297,
+     "erroReal": 11.669883654732809,
+     "favoritos": {
+      "n": 20,
+      "anunciado": 1.137,
+      "ocorrido": 1,
+      "intervalo": [
+       0,
+       3
+      ]
+     },
+     "favoritoNaMelhorZona": {
+      "n": 5,
+      "anunciado": 1.0314999999999999,
+      "ocorrido": 3
+     },
+     "brier": 0.12560819875000007,
+     "difBrier": {
+      "media": -0.0020057149999999995,
+      "lo": -0.006386818125000006,
+      "hi": 0.0021942237500000004
+     },
+     "s1": false,
+     "s2": true,
+     "s3": "igual",
+     "serve": false
+    },
+    "drift 5": {
+     "cobertura80": 0.76,
+     "nominal80": 0.8185150000000001,
+     "cobertura50": 0.44,
+     "nominal50": 0.5303149999999998,
+     "desvioPrevisto": 9.87946571442505,
+     "erroReal": 11.600912558824843,
+     "favoritos": {
+      "n": 20,
+      "anunciado": 0.5485000000000002,
+      "ocorrido": 1,
+      "intervalo": [
+       0,
+       2
+      ]
+     },
+     "favoritoNaMelhorZona": {
+      "n": 5,
+      "anunciado": 1.589,
+      "ocorrido": 3
+     },
+     "brier": 0.12458967125,
+     "difBrier": {
+      "media": -0.003024242499999996,
+      "lo": -0.013282648125000011,
+      "hi": 0.006952970000000003
+     },
+     "s1": true,
+     "s2": true,
+     "s3": "igual",
+     "serve": true
+    },
+    "sem drift": {
+     "cobertura80": 0.58,
+     "nominal80": 0.8240850000000005,
+     "cobertura50": 0.33,
+     "nominal50": 0.5418050000000001,
+     "desvioPrevisto": 7.640401409939141,
+     "erroReal": 11.584307760716651,
+     "favoritos": {
+      "n": 20,
+      "anunciado": 0.22550000000000003,
+      "ocorrido": 1,
+      "intervalo": [
+       0,
+       1
+      ]
+     },
+     "favoritoNaMelhorZona": {
+      "n": 5,
+      "anunciado": 2.0969999999999995,
+      "ocorrido": 3
+     },
+     "brier": 0.1274867687499999,
+     "difBrier": {
+      "media": -0.00012714500000000065,
+      "lo": -0.014514784999999999,
+      "hi": 0.014213350625
+     },
+     "s1": false,
+     "s2": true,
+     "s3": "igual",
+     "serve": false
+    }
+   }
+  },
+  "B": {
+   "clubes": 100,
+   "ligas": 5,
+   "formas": {
+    "solto 15 (no ar)": {
+     "cobertura80": 0.93,
+     "nominal80": 0.8135799999999995,
+     "cobertura50": 0.69,
+     "nominal50": 0.52043,
+     "desvioPrevisto": 14.612387808722438,
+     "erroReal": 10.818717462227212,
+     "favoritos": {
+      "n": 20,
+      "anunciado": 2.2705,
+      "ocorrido": 1,
+      "intervalo": [
+       0,
+       5
+      ]
+     },
+     "favoritoNaMelhorZona": {
+      "n": 5,
+      "anunciado": 2.0535,
+      "ocorrido": 3
+     },
+     "brier": 0.14535693636363634,
+     "difBrier": null,
+     "s1": false,
+     "s2": true,
+     "s3": "referência",
+     "serve": false
+    },
+    "preso 0,95": {
+     "cobertura80": 0.82,
+     "nominal80": 0.8159400000000002,
+     "cobertura50": 0.51,
+     "nominal50": 0.5266000000000001,
+     "desvioPrevisto": 11.354411212387902,
+     "erroReal": 10.76334873633666,
+     "favoritos": {
+      "n": 20,
+      "anunciado": 1.6570000000000003,
+      "ocorrido": 1,
+      "intervalo": [
+       0,
+       4
+      ]
+     },
+     "favoritoNaMelhorZona": {
+      "n": 5,
+      "anunciado": 2.681,
+      "ocorrido": 3
+     },
+     "brier": 0.1429484568181818,
+     "difBrier": {
+      "media": -0.002408479545454552,
+      "lo": -0.007469005605381171,
+      "hi": 0.0024602139534883683
+     },
+     "s1": true,
+     "s2": true,
+     "s3": "igual",
+     "serve": true
+    },
+    "preso 0,90": {
+     "cobertura80": 0.76,
+     "nominal80": 0.81841,
+     "cobertura50": 0.46,
+     "nominal50": 0.532995,
+     "desvioPrevisto": 9.618510862264493,
+     "erroReal": 10.726660887363783,
+     "favoritos": {
+      "n": 20,
+      "anunciado": 1.3790000000000002,
+      "ocorrido": 1,
+      "intervalo": [
+       0,
+       3
+      ]
+     },
+     "favoritoNaMelhorZona": {
+      "n": 5,
+      "anunciado": 3.0629999999999997,
+      "ocorrido": 3
+     },
+     "brier": 0.1431162159090909,
+     "difBrier": {
+      "media": -0.0022407204545454593,
+      "lo": -0.009840080681818186,
+      "hi": 0.005587388248847916
+     },
+     "s1": true,
+     "s2": true,
+     "s3": "igual",
+     "serve": true
+    },
+    "drift 10": {
+     "cobertura80": 0.91,
+     "nominal80": 0.81357,
+     "cobertura50": 0.58,
+     "nominal50": 0.5248999999999999,
+     "desvioPrevisto": 12.656310757780082,
+     "erroReal": 10.712051297604022,
+     "favoritos": {
+      "n": 20,
+      "anunciado": 1.872,
+      "ocorrido": 1,
+      "intervalo": [
+       0,
+       4
+      ]
+     },
+     "favoritoNaMelhorZona": {
+      "n": 5,
+      "anunciado": 2.4605,
+      "ocorrido": 3
+     },
+     "brier": 0.14264242045454545,
+     "difBrier": {
+      "media": -0.002714515909090912,
+      "lo": -0.006237078409090911,
+      "hi": 0.0005619602272727267
+     },
+     "s1": false,
+     "s2": true,
+     "s3": "igual",
+     "serve": false
+    },
+    "drift 5": {
+     "cobertura80": 0.74,
+     "nominal80": 0.8199000000000005,
+     "cobertura50": 0.48,
+     "nominal50": 0.5335100000000002,
+     "desvioPrevisto": 9.536157846061485,
+     "erroReal": 10.723226824748227,
+     "favoritos": {
+      "n": 20,
+      "anunciado": 1.3145000000000002,
+      "ocorrido": 1,
+      "intervalo": [
+       0,
+       3
+      ]
+     },
+     "favoritoNaMelhorZona": {
+      "n": 5,
+      "anunciado": 3.1775,
+      "ocorrido": 3
+     },
+     "brier": 0.14274480681818183,
+     "difBrier": {
+      "media": -0.0026121295454545495,
+      "lo": -0.01100261444444445,
+      "hi": 0.005870006756756754
+     },
+     "s1": true,
+     "s2": true,
+     "s3": "igual",
+     "serve": true
+    },
+    "sem drift": {
+     "cobertura80": 0.64,
+     "nominal80": 0.8217200000000001,
+     "cobertura50": 0.4,
+     "nominal50": 0.5439,
+     "desvioPrevisto": 7.556764456763227,
+     "erroReal": 10.69182449093699,
+     "favoritos": {
+      "n": 20,
+      "anunciado": 0.9295,
+      "ocorrido": 1,
+      "intervalo": [
+       0,
+       3
+      ]
+     },
+     "favoritoNaMelhorZona": {
+      "n": 5,
+      "anunciado": 3.5735,
+      "ocorrido": 3
+     },
+     "brier": 0.14454530681818187,
+     "difBrier": {
+      "media": -0.0008116295454545494,
+      "lo": -0.01260009069767443,
+      "hi": 0.011689263824884789
+     },
+     "s1": false,
+     "s2": true,
+     "s3": "igual",
+     "serve": false
+    }
+   }
+  },
+  "C": {
+   "clubes": 100,
+   "ligas": 5,
+   "formas": {
+    "solto 15 (no ar)": {
+     "cobertura80": 0.89,
+     "nominal80": 0.82202,
+     "cobertura50": 0.65,
+     "nominal50": 0.539585,
+     "desvioPrevisto": 7.668593151126222,
+     "erroReal": 6.250578699808522,
+     "favoritos": {
+      "n": 20,
+      "anunciado": 2.5949999999999998,
+      "ocorrido": 3,
+      "intervalo": [
+       0,
+       5
+      ]
+     },
+     "favoritoNaMelhorZona": {
+      "n": 5,
+      "anunciado": 2.822,
+      "ocorrido": 4
+     },
+     "brier": 0.18858414999999987,
+     "difBrier": null,
+     "s1": true,
+     "s2": true,
+     "s3": "referência",
+     "serve": true
+    },
+    "preso 0,95": {
+     "cobertura80": 0.87,
+     "nominal80": 0.8268500000000002,
+     "cobertura50": 0.57,
+     "nominal50": 0.5420699999999999,
+     "desvioPrevisto": 6.910573775201302,
+     "erroReal": 6.225790319108089,
+     "favoritos": {
+      "n": 20,
+      "anunciado": 2.4515,
+      "ocorrido": 3,
+      "intervalo": [
+       0,
+       5
+      ]
+     },
+     "favoritoNaMelhorZona": {
+      "n": 5,
+      "anunciado": 2.9945,
+      "ocorrido": 4
+     },
+     "brier": 0.18698696000000015,
+     "difBrier": {
+      "media": -0.001597190000000002,
+      "lo": -0.003555357500000002,
+      "hi": 0.00039981875000000354
+     },
+     "s1": true,
+     "s2": true,
+     "s3": "igual",
+     "serve": true
+    },
+    "preso 0,90": {
+     "cobertura80": 0.87,
+     "nominal80": 0.8249249999999999,
+     "cobertura50": 0.52,
+     "nominal50": 0.54472,
+     "desvioPrevisto": 6.392115872111518,
+     "erroReal": 6.220684823835717,
+     "favoritos": {
+      "n": 20,
+      "anunciado": 2.3695,
+      "ocorrido": 3,
+      "intervalo": [
+       0,
+       5
+      ]
+     },
+     "favoritoNaMelhorZona": {
+      "n": 5,
+      "anunciado": 3.0934999999999997,
+      "ocorrido": 4
+     },
+     "brier": 0.18698369249999985,
+     "difBrier": {
+      "media": -0.0016004575000000034,
+      "lo": -0.004415512500000005,
+      "hi": 0.001209196249999998
+     },
+     "s1": true,
+     "s2": true,
+     "s3": "igual",
+     "serve": true
+    },
+    "drift 10": {
+     "cobertura80": 0.87,
+     "nominal80": 0.8268300000000004,
+     "cobertura50": 0.56,
+     "nominal50": 0.5434799999999999,
+     "desvioPrevisto": 6.779087991205006,
+     "erroReal": 6.227070017873574,
+     "favoritos": {
+      "n": 20,
+      "anunciado": 2.3985,
+      "ocorrido": 3,
+      "intervalo": [
+       0,
+       5
+      ]
+     },
+     "favoritoNaMelhorZona": {
+      "n": 5,
+      "anunciado": 3.0229999999999997,
+      "ocorrido": 4
+     },
+     "brier": 0.18770323750000004,
+     "difBrier": {
+      "media": -0.0008809124999999988,
+      "lo": -0.0034497225,
+      "hi": 0.0016216962500000024
+     },
+     "s1": true,
+     "s2": true,
+     "s3": "igual",
+     "serve": true
+    },
+    "drift 5": {
+     "cobertura80": 0.82,
+     "nominal80": 0.8283650000000005,
+     "cobertura50": 0.5,
+     "nominal50": 0.553155,
+     "desvioPrevisto": 5.837101821323661,
+     "erroReal": 6.235490143324741,
+     "favoritos": {
+      "n": 20,
+      "anunciado": 2.2019999999999995,
+      "ocorrido": 3,
+      "intervalo": [
+       0,
+       5
+      ]
+     },
+     "favoritoNaMelhorZona": {
+      "n": 5,
+      "anunciado": 3.2740000000000005,
+      "ocorrido": 4
+     },
+     "brier": 0.18854134000000006,
+     "difBrier": {
+      "media": -0.000042810000000000974,
+      "lo": -0.0040925262500000024,
+      "hi": 0.004181520000000003
+     },
+     "s1": true,
+     "s2": true,
+     "s3": "igual",
+     "serve": true
+    },
+    "sem drift": {
+     "cobertura80": 0.79,
+     "nominal80": 0.8300599999999996,
+     "cobertura50": 0.49,
+     "nominal50": 0.5567350000000001,
+     "desvioPrevisto": 5.439439796523167,
+     "erroReal": 6.187721284931958,
+     "favoritos": {
+      "n": 20,
+      "anunciado": 2.0875,
+      "ocorrido": 3,
+      "intervalo": [
+       0,
+       4
+      ]
+     },
+     "favoritoNaMelhorZona": {
+      "n": 5,
+      "anunciado": 3.312,
+      "ocorrido": 4
+     },
+     "brier": 0.18537576499999994,
+     "difBrier": {
+      "media": -0.0032083850000000002,
+      "lo": -0.0076043150000000125,
+      "hi": 0.0013512050000000022
+     },
+     "s1": true,
+     "s2": true,
+     "s3": "igual",
+     "serve": true
+    }
+   }
+  },
+  "D": {
+   "clubes": 352,
+   "ligas": 48,
+   "formas": {
+    "solto 15 (no ar)": {
+     "cobertura80": 0.7954545454545454,
+     "nominal80": 0.8303309659090917,
+     "cobertura50": 0.5482954545454546,
+     "nominal50": 0.5542613636363641,
+     "desvioPrevisto": 5.6622719413360905,
+     "erroReal": 6.074022231160392,
+     "favoritos": {
+      "n": 48,
+      "anunciado": 14.700999999999995,
+      "ocorrido": 14,
+      "intervalo": [
+       10,
+       20
+      ]
+     },
+     "favoritoNaMelhorZona": {
+      "n": 48,
+      "anunciado": 33.29900000000001,
+      "ocorrido": 34
+     },
+     "brier": 0.23157903267045443,
+     "difBrier": null,
+     "s1": true,
+     "s2": true,
+     "s3": "referência",
+     "serve": true
+    },
+    "preso 0,95": {
+     "cobertura80": 0.7613636363636364,
+     "nominal80": 0.8327159090909084,
+     "cobertura50": 0.5340909090909091,
+     "nominal50": 0.5586363636363638,
+     "desvioPrevisto": 5.33795197755007,
+     "erroReal": 6.064613988795707,
+     "favoritos": {
+      "n": 48,
+      "anunciado": 14.159499999999998,
+      "ocorrido": 14,
+      "intervalo": [
+       9,
+       19
+      ]
+     },
+     "favoritoNaMelhorZona": {
+      "n": 48,
+      "anunciado": 33.84049999999999,
+      "ocorrido": 34
+     },
+     "brier": 0.22993991903409078,
+     "difBrier": {
+      "media": -0.0016391136363636393,
+      "lo": -0.0034904169034090924,
+      "hi": 0.00029832954545453826
+     },
+     "s1": false,
+     "s2": true,
+     "s3": "igual",
+     "serve": false
+    },
+    "preso 0,90": {
+     "cobertura80": 0.7244318181818182,
+     "nominal80": 0.8331079545454544,
+     "cobertura50": 0.5170454545454546,
+     "nominal50": 0.5591576704545452,
+     "desvioPrevisto": 5.088120507934836,
+     "erroReal": 6.073995884387075,
+     "favoritos": {
+      "n": 48,
+      "anunciado": 13.764999999999995,
+      "ocorrido": 14,
+      "intervalo": [
+       9,
+       19
+      ]
+     },
+     "favoritoNaMelhorZona": {
+      "n": 48,
+      "anunciado": 34.23499999999999,
+      "ocorrido": 34
+     },
+     "brier": 0.23041831250000017,
+     "difBrier": {
+      "media": -0.001160720170454547,
+      "lo": -0.003474037642045458,
+      "hi": 0.0011751214488636363
+     },
+     "s1": false,
+     "s2": true,
+     "s3": "igual",
+     "serve": false
+    },
+    "drift 10": {
+     "cobertura80": 0.7301136363636364,
+     "nominal80": 0.8324900568181828,
+     "cobertura50": 0.5170454545454546,
+     "nominal50": 0.5597556818181821,
+     "desvioPrevisto": 5.130230654758393,
+     "erroReal": 6.066064127353013,
+     "favoritos": {
+      "n": 48,
+      "anunciado": 13.687499999999998,
+      "ocorrido": 14,
+      "intervalo": [
+       9,
+       19
+      ]
+     },
+     "favoritoNaMelhorZona": {
+      "n": 48,
+      "anunciado": 34.31249999999999,
+      "ocorrido": 34
+     },
+     "brier": 0.23054277982954538,
+     "difBrier": {
+      "media": -0.0010362528409090903,
+      "lo": -0.0031826441761363703,
+      "hi": 0.0013159019886363644
+     },
+     "s1": false,
+     "s2": true,
+     "s3": "igual",
+     "serve": false
+    },
+    "drift 5": {
+     "cobertura80": 0.6931818181818182,
+     "nominal80": 0.8355426136363634,
+     "cobertura50": 0.4744318181818182,
+     "nominal50": 0.5648636363636359,
+     "desvioPrevisto": 4.65022793864903,
+     "erroReal": 6.068853582991583,
+     "favoritos": {
+      "n": 48,
+      "anunciado": 12.735000000000003,
+      "ocorrido": 14,
+      "intervalo": [
+       8,
+       18
+      ]
+     },
+     "favoritoNaMelhorZona": {
+      "n": 48,
+      "anunciado": 35.26500000000001,
+      "ocorrido": 34
+     },
+     "brier": 0.2300528835227272,
+     "difBrier": {
+      "media": -0.0015261491477272732,
+      "lo": -0.004847683948863635,
+      "hi": 0.0018488188920454522
+     },
+     "s1": false,
+     "s2": true,
+     "s3": "igual",
+     "serve": false
+    },
+    "sem drift": {
+     "cobertura80": 0.6761363636363636,
+     "nominal80": 0.837034090909091,
+     "cobertura50": 0.4744318181818182,
+     "nominal50": 0.5686775568181823,
+     "desvioPrevisto": 4.468928848217,
+     "erroReal": 6.060098887734366,
+     "favoritos": {
+      "n": 48,
+      "anunciado": 12.504,
+      "ocorrido": 14,
+      "intervalo": [
+       8,
+       17
+      ]
+     },
+     "favoritoNaMelhorZona": {
+      "n": 48,
+      "anunciado": 35.49600000000001,
+      "ocorrido": 34
+     },
+     "brier": 0.22980038068181818,
+     "difBrier": {
+      "media": -0.0017786519886363657,
+      "lo": -0.005547879261363636,
+      "hi": 0.002159877130681818
+     },
+     "s1": false,
+     "s2": true,
+     "s3": "igual",
+     "serve": false
+    }
+   }
+  }
+ }
+}

@@ -35,3 +35,18 @@ test('o aviso da tela sobre os pontos antes da 1ª rodada sai destes números', 
   const a17 = R.pontos.filter(x => x.serie === 'A' && x.pos === 17);
   assert.equal(a17.filter(x => x.real >= x.novo[0] && x.real <= x.novo[2]).length, 1, 'o 17º real da Série A caiu dentro da faixa simulada em 1 de 5 anos');
 });
+
+test('horizonte nas quatro séries (eval/horizonte_series.mjs): o que a tela e o registro dizem do solto, do preso e do drift zero', () => {
+  const H = JSON.parse(fs.readFileSync(fileURLToPath(new URL('../eval/out/horizonte_series.json', import.meta.url)), 'utf8')).series, f = (s, n) => H[s].formas[n], pc = x => Math.round(x * 100);
+  assert.deepEqual(['A', 'B', 'C', 'D'].map(s => H[s].clubes), [100, 100, 100, 352]);
+  // Séries A e B: o solto abre demais e o preso de 0,95 acerta a faixa
+  assert.deepEqual(['A', 'B'].map(s => [pc(f(s, 'solto 15 (no ar)').cobertura80), pc(f(s, 'preso 0,95').cobertura80)]), [[92, 84], [93, 82]]);
+  for (const s of ['A', 'B']) assert.ok(!f(s, 'solto 15 (no ar)').s1 && f(s, 'preso 0,95').serve && !f(s, 'sem drift').s1, s);
+  // Série C: todas dentro da folga; Série D: só o solto
+  assert.ok(Object.values(H.C.formas).every(x => x.serve));
+  assert.deepEqual(Object.entries(H.D.formas).filter(([, x]) => x.serve).map(([n]) => n), ['solto 15 (no ar)']);
+  assert.deepEqual([pc(f('D', 'solto 15 (no ar)').cobertura80), pc(f('D', 'preso 0,95').cobertura80), pc(f('D', 'sem drift').cobertura80)], [80, 76, 68]);
+  // sem drift fecha demais em A, B e D; nenhuma forma muda o Brier de zona além do acaso
+  assert.deepEqual(['A', 'B', 'D'].map(s => pc(f(s, 'sem drift').cobertura80)), [58, 64, 68]);
+  for (const s of 'ABCD') for (const [n, x] of Object.entries(H[s].formas)) assert.ok(n === 'solto 15 (no ar)' || x.s3 === 'igual', `${s} ${n}: ${x.s3}`);
+});

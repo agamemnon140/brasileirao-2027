@@ -127,7 +127,7 @@ test('clube, 2028 e ajustes', () => {
   assert.ok(nor.includes('joga a Série D de 2028') && nor.includes('Copa do Brasil de 2028'), 'clube sem série nacional: a chance de entrar na Série D de 2028');
   assert.ok(tela({ area: 'clube', favorito: 'Flamengo' }).includes('Libertadores de 2028'));
   const aj = tela({ area: 'ajustes' }); ver(aj, 'ajustes');
-  for (const x of ['Súmula', 'Gramado', 'Canarinho', 'Gramado é o padrão', 'Do aparelho', 'Conservador', 'Clube favorito', 'Nenhum placar digitado', '20.000 temporadas', 'Solta', 'Presa à força de partida', 'conteve 92% com a solta e 84% com a presa', 'A presa ainda não é a publicada']) assert.ok(aj.includes(x), x);
+  for (const x of ['Súmula', 'Gramado', 'Canarinho', 'Gramado é o padrão', 'Do aparelho', 'Conservador', 'Clube favorito', 'Nenhum placar digitado', '20.000 temporadas', 'Solta', 'Presa à força de partida', 'conteve 92% com a solta e 84% com a presa', 'na D é a solta que acerta', 'A presa ainda não é a publicada']) assert.ok(aj.includes(x), x);
 });
 
 test('o que a tela ganhou em 04/12: sigla do estado, ordenar pelo cabeçalho, o 16º, escolha por série e o detalhe de 2028', () => {

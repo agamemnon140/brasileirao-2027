@@ -545,6 +545,10 @@ favoritos, potes e a tela".
   (71,0%) e o nível de 0,20 (71,4%).
 - **Partida.** Memória de dois ou três anos e estilo herdado não passam: nenhum intervalo
   exclui o zero e 2026 piora em todos.
+- **As quatro séries, 2022–2026** (`node eval/horizonte_series.mjs`, régua S no cabeçalho).
+  Antes da 1ª rodada, a faixa de 80% do solto contém 92% na A, 93% na B, 89% na C e 80% na D;
+  a do preso de 0,95, 84%, 82%, 87% e 76%; sem drift, 58%, 64%, 79% e 68%. O preso serve à A e
+  à B, a C aceita qualquer forma e a D só o solto.
 
 ## Ressalvas
 

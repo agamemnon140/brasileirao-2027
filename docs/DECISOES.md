@@ -576,6 +576,7 @@ substitui o sorteio simulado, fase a fase.
 1. Drift: em aberto, agora com a medida de 20 temporadas (seção "Queda dos favoritos, potes e
    a tela"). Fica o 15 solto, que falha de longe e acerta de perto, ou entra a volta de 0,95,
    que acerta de longe e passa 1 pp do limite numa faixa de perto? A tela deixa testar as duas.
+   Pela medida por série, a volta caberia nas Séries A e B (talvez na C) e não na D.
 2. Respondida em 04/12/2026 pela medida: memória de dois ou três anos e estilo herdado não
    passam na régua. A regra de um ano fica.
 3. Fazer a porteira de mata-mata antes de a Copa do Brasil começar?
@@ -662,6 +663,44 @@ tira boa parte do excesso de longe (a faixa de 80% passa a conter 84% em vez de 
 anunciadas entre os quatro primeiros, 6 em vez de 9, contra 2) ao custo de 1 pp numa faixa de
 perto. Ainda sobra excesso: quem quiser fechar mais tem a volta de 0,90, que acerta H1 a H3 no
 alvo e falha mais em H4.
+
+### As quatro séries antes da 1ª rodada, e o drift zero
+
+Duas perguntas do dono depois da leitura acima: se o preso funciona melhor também nas Séries
+B, C e D, e como fica o drift zero. Só há cinco temporadas com as quatro séries (2022 a 2026),
+no replay da porteira; `node eval/horizonte_series.mjs`, com a régua S escrita no cabeçalho
+antes de rodar: S1, a faixa p10–p90 dos pontos contém o resultado tantas vezes quanto o
+próprio modelo diz (o nominal passa de 80% porque os pontos são inteiros), com folga de 8
+pontos em A, B e C e de 6 na D; S2, os favoritos na zona ruim dentro do intervalo de 90%; S3,
+Brier de zona contra o solto. Na Série C é a primeira fase; na D, a fase de grupos.
+
+| Série (clubes) | Solto 15: faixa contém · nominal | Preso 0,95 | Sem drift | Desvio previsto dos pontos: solto · preso · sem drift (erro real) |
+|---|---|---|---|---|
+| A (100) | 92% · 81% | 84% | 58% | 15,2 · 11,8 · 7,6 (11,7) |
+| B (100) | 93% · 81% | 82% | 64% | 14,6 · 11,4 · 7,6 (10,8) |
+| C (100) | 89% · 82% | 87% | 79% | 7,7 · 6,9 · 5,4 (6,3) |
+| D (352) | 80% · 83% | 76% | 68% | 5,7 · 5,3 · 4,5 (6,1) |
+
+- **Séries A e B:** o solto falha em S1 e o preso de 0,95 passa, com o desvio previsto quase
+  igual ao erro real. A Série A de 2022–2026 repete o que as 20 temporadas mostraram.
+- **Série C:** todas as formas ficam dentro da folga. O solto abre um pouco demais (7,7
+  contra 6,3) e o preso chega mais perto.
+- **Série D:** é o contrário. O solto já está no ponto, até um pouco fechado (5,7 contra
+  6,1), e qualquer forma mais fechada falha em S1. A força de partida de um clube da Série D
+  diz pouco sobre ele; ali o espalhamento do drift faz falta.
+- **Sem drift:** fecha demais em A, B e D. Dentro da temporada (estudo de 03/12) é a pior
+  forma: o que ele anuncia com 75% acontece 66%, e o que anuncia com 2% acontece 4,7%;
+  calibração de 2,9 pp contra 0,9 do drift 15, e pior nas quatro séries. O único ponto a
+  favor é a ponta dos favoritos da Série A (2,2 quedas anunciadas contra 2; 5,9 títulos
+  contra 6).
+- **S2 e S3:** os favoritos caem dentro do intervalo em todas as formas e séries (são 20 por
+  série, pouco para separar), e nenhuma forma muda o Brier de zona além do acaso; a
+  estimativa pontual favorece o preso de 0,95 nas quatro (−0,0026, −0,0024, −0,0016, −0,0016).
+
+**O que isso muda na recomendação.** A volta de 0,95 fica para as Séries A e B; na C tanto
+faz (o preso é um pouco melhor); **a Série D fica com o drift solto**. As copas continuam sem
+régua. O motor hoje tem uma `volta` só para todas as competições: separar por competição é
+uma linha por competição em `definicoes.json` e outra no motor, e só entra com a decisão.
 
 ### Força de partida: mais anos de memória e o estilo herdado (Parte P)
 

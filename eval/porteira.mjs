@@ -45,6 +45,7 @@ import { novaCampanha, faseDeLiga, ordenar, chaves } from '../engine/simulacao.m
 import { mulberry32 } from '../engine/rng.mjs';
 import { CFG_MODELO } from '../engine/config.mjs';
 
+export { zonasDe };
 export const N_SIMS = 2000, PASSO = 2, FINAL = { ...DESENHO, sp: true, spA: true }, TODOS = [...ANOS_ESCOLHA, ANO_CONFIRMA];
 const APP_2026 = { A: { total: 2.50, pesoCasa: 0.652 }, B: { total: 2.20, pesoCasa: 0.583 }, C: { total: 2.20, pesoCasa: 0.583 }, D: { total: 2.65, pesoCasa: 0.604 } };
 const B = carregarBrasil(), P = carregarPaulistao(), treino = ano => ANOS_ESCOLHA.filter(a => a !== ano);
@@ -61,15 +62,25 @@ const mlDe = l => ({ mc: l.total * l.pesoCasa, mf: l.total * (1 - l.pesoCasa) })
 
 // Simula o resto de uma fase de liga nS vezes e devolve a contagem de posição de cada time e,
 // se pedido, os pontos de quem ficou em cada posição.
-export function simular({ n, jogos, fixos, at0, df0, gols, rodadaReal, criterio, seed, guardarPontos, sigma = CFG_MODELO.drift, volta = 1 }) {
+// `porClube`: guarda também os pontos de cada clube em cada simulação (não muda os sorteios).
+export function simular({ n, jogos, fixos, at0, df0, gols, rodadaReal, criterio, seed, guardarPontos, porClube = false, sigma = CFG_MODELO.drift, volta = 1 }) {
   const rnd = mulberry32(seed), rndD = mulberry32((seed ^ 0x5bd1e995) >>> 0), todos = Array.from({ length: n }, (_, i) => i);
-  const posF = new Int32Array(n * n), pts = guardarPontos ? Array.from({ length: n }, () => []) : null;
+  const posF = new Int32Array(n * n), pts = guardarPontos ? Array.from({ length: n }, () => []) : null, ptsClube = porClube ? Array.from({ length: n }, () => new Int16Array(N_SIMS)) : null;
   for (let s = 0; s < N_SIMS; s++) {
     const T = faseDeLiga({ n, jogos, fixos, at: Float64Array.from(at0), df: Float64Array.from(df0), gols, sigma, volta, rodadaReal, rnd, T: novaCampanha(n) });
     const ord = ordenar(T, todos, criterio, chaves(n, rndD));
     for (let p = 0; p < n; p++) { posF[ord[p] * n + p]++; if (pts) pts[p].push(T.P[ord[p]]); }
+    if (ptsClube) for (let i = 0; i < n; i++) ptsClube[i][s] = T.P[i];
   }
-  return { posF, pts };
+  return { posF, pts, ptsClube };
+}
+
+// Resumo dos pontos simulados de um clube: média, desvio, quantis e a fração das simulações que
+// cai dentro das próprias faixas (com pontos inteiros, a faixa p10–p90 contém mais de 80%).
+function resumoDe(v) {
+  const s = Int16Array.from(v).sort(), N = s.length, q = x => s[Math.min(N - 1, Math.floor(N * x))], media = s.reduce((a, b) => a + b, 0) / N;
+  const p10 = q(0.1), p25 = q(0.25), p50 = q(0.5), p75 = q(0.75), p90 = q(0.9), dentro = (a, b) => { let k = 0; for (let i = 0; i < N; i++) if (s[i] >= a && s[i] <= b) k++; return k / N; };
+  return { media, dp: Math.sqrt(s.reduce((a, b) => a + (b - media) ** 2, 0) / N), p10, p25, p50, p75, p90, nominal80: dentro(p10, p90), nominal50: dentro(p25, p75) };
 }
 
 // `variantes`: outras formas de drift para o motor NOVO, { nome: (totalDeRodadas, rodadaDoCorte)
@@ -77,7 +88,9 @@ export function simular({ n, jogos, fixos, at0, df0, gols, rodadaReal, criterio,
 // variante.
 // Uma variante devolve o sigma (número ou função da rodada) ou { sigma, volta }.
 const formaDe = v => (v !== null && typeof v === 'object' ? v : { sigma: v });
-export function rodarAno(ano, variantes = {}) {
+// `soAntes`: só o corte de antes da 1ª rodada de cada liga, e devolve também, por clube, os
+// pontos previstos em cada forma e os pontos reais (`clubes`).
+export function rodarAno(ano, variantes = {}, { soAntes = false } = {}) {
   const fit = fitDe(treino(ano), FINAL);
   const jogos = [...B.jogos.filter(g => g.ano === ano).map(g => ({ ...g, ord: 1 })), ...P.jogos.filter(g => g.ano === ano).map(g => ({ ...g, ord: 0 }))].sort((a, b) => a.data.localeCompare(b.data) || a.ord - b.ord);
   const clubes = [...new Set(jogos.flatMap(g => [g.casa, g.fora]))];
@@ -92,10 +105,10 @@ export function rodarAno(ano, variantes = {}) {
   const eventos = [];
   for (const [chave, js] of Object.entries(ligas)) {
     const serie = chave[0], times = [...new Set(js.flatMap(g => [g.casa, g.fora]))], maxR = Math.max(...js.map(g => g.rodada));
-    for (let r = 0; r < maxR; r += PASSO) eventos.push({ chave, serie, times, js, maxR, r, data: js.filter(g => g.rodada > r).reduce((m, g) => (g.data < m ? g.data : m), '9999') });
+    for (let r = 0; r < (soAntes ? 1 : maxR); r += PASSO) eventos.push({ chave, serie, times, js, maxR, r, data: js.filter(g => g.rodada > r).reduce((m, g) => (g.data < m ? g.data : m), '9999') });
   }
   eventos.sort((a, b) => a.data.localeCompare(b.data));
-  const out = [], pontos = [];
+  const out = [], pontos = [], porClube = [];
   let k = 0;
   // força do motor velho: uma por liga, todos iguais, aprendendo só com os jogos da liga
   const velha = Object.fromEntries(Object.entries(ligas).map(([chave, js]) => [chave, { forca: forcaSimetrica(Object.fromEntries([...new Set(js.flatMap(g => [g.casa, g.fora]))].map(c => [c, 0]))), k: 0 }]));
@@ -110,12 +123,13 @@ export function rodarAno(ano, variantes = {}) {
     const { times, js, serie, r, maxR } = ev, n = times.length, idx = Object.fromEntries(times.map((t, i) => [t, i]));
     const tab = [...js].sort((a, b) => a.rodada - b.rodada || a.data.localeCompare(b.data)), jg = tab.map(g => ({ c: idx[g.casa], f: idx[g.fora], r: g.rodada }));
     const fixos = tab.map(g => (g.data < ev.data ? [g.gc, g.gf] : null)), seed = (ano * 1000 + r) ^ (chave => { let h = 0; for (const ch of chave) h = (h * 31 + ch.charCodeAt(0)) | 0; return h; })(ev.chave);
-    const novo = simular({ n, jogos: jg, fixos, at0: times.map(t => forca.atk[t] / K[serie].Ka), df0: times.map(t => forca.def[t] / K[serie].Kd), gols: mlDe(LIGA[serie]), rodadaReal: r, criterio: 'cbf', seed, guardarPontos: r === 0 });
+    const novo = simular({ n, jogos: jg, fixos, at0: times.map(t => forca.atk[t] / K[serie].Ka), df0: times.map(t => forca.def[t] / K[serie].Kd), gols: mlDe(LIGA[serie]), rodadaReal: r, criterio: 'cbf', seed, guardarPontos: r === 0, porClube: soAntes });
     const velho = simular({ n, jogos: jg, fixos, at0: times.map(t => v.forca.atk[t]), df0: times.map(t => v.forca.def[t]), gols: mlDe(APP_2026[serie]), rodadaReal: r, criterio: 'sorteio', seed, guardarPontos: r === 0 });
-    const outras = Object.fromEntries(Object.entries(variantes).map(([nome, f]) => [nome, simular({ n, jogos: jg, fixos, at0: times.map(t => forca.atk[t] / K[serie].Ka), df0: times.map(t => forca.def[t] / K[serie].Kd), gols: mlDe(LIGA[serie]), rodadaReal: r, criterio: 'cbf', seed, guardarPontos: r === 0, ...formaDe(f(maxR, r)) })]));
+    const outras = Object.fromEntries(Object.entries(variantes).map(([nome, f]) => [nome, simular({ n, jogos: jg, fixos, at0: times.map(t => forca.atk[t] / K[serie].Ka), df0: times.map(t => forca.def[t] / K[serie].Kd), gols: mlDe(LIGA[serie]), rodadaReal: r, criterio: 'cbf', seed, guardarPontos: r === 0, porClube: soAntes, ...formaDe(f(maxR, r)) })]));
     // o que aconteceu: a tabela final da fase de liga
     const T = novaCampanha(n); for (const g of tab) { const c = idx[g.casa], f = idx[g.fora]; T.J[c]++; T.J[f]++; T.GP[c] += g.gc; T.GP[f] += g.gf; T.SG[c] += g.gc - g.gf; T.SG[f] += g.gf - g.gc; if (g.gc > g.gf) { T.P[c] += 3; T.V[c]++; } else if (g.gc < g.gf) { T.P[f] += 3; T.V[f]++; } else { T.P[c]++; T.P[f]++; } }
     const real = ordenar(T, times.map((_, i) => i), 'sorteio', times.map((_, i) => i)), posReal = new Array(n); real.forEach((i, p) => { posReal[i] = p + 1; });
+    if (soAntes) for (let i = 0; i < n; i++) porClube.push({ ano, serie, liga: ev.chave, clube: `${ano}|${serie}|${times[i]}`, time: times[i], n, rodadas: maxR, real: T.P[i], posReal: posReal[i], novo: resumoDe(novo.ptsClube[i]), ...Object.fromEntries(Object.entries(outras).map(([nome, o]) => [nome, resumoDe(o.ptsClube[i])])) });
     for (const [zona, de, ate2] of zonasDe(serie, ano, n)) for (let i = 0; i < n; i++) {
       const soma = pf => { let s = 0; for (let p = de - 1; p < ate2; p++) s += pf[i * n + p]; return s / N_SIMS; };
       out.push({ ano, serie, r, quarto: Math.min(3, Math.floor(4 * r / maxR)), zona, clube: `${ano}|${serie}|${times[i]}`, time: times[i], novo: soma(novo.posF), velho: soma(velho.posF), ...Object.fromEntries(Object.entries(outras).map(([nome, o]) => [nome, soma(o.posF)])), y: posReal[i] >= de && posReal[i] <= ate2 ? 1 : 0 });
@@ -126,7 +140,7 @@ export function rodarAno(ano, variantes = {}) {
       pontos.push({ ano, serie, pos: p, real: T.P[real[p - 1]], novo: tres(novo.pts[p - 1]), velho: tres(velho.pts[p - 1]), ...Object.fromEntries(Object.entries(outras).map(([nome, o]) => [nome, tres(o.pts[p - 1])])) });
     }
   }
-  return { out, pontos };
+  return { out, pontos, clubes: porClube };
 }
 
 // ---------------------------------------------------------------------- métricas
