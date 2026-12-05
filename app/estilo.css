@@ -282,3 +282,55 @@ tr.detalhe > td { white-space: normal; text-align: left; padding: 4px 12px 16px;
 @media (prefers-reduced-motion: no-preference) {
   .chance, .barras .trilho i, .serie28 .linha > .trilho i { transition: background-color 0.2s, width 0.25s; }
 }
+
+/* Faixa de pontos (p10–p90 e temporada do meio) num eixo comum, com as linhas de corte. */
+.fp { display: grid; gap: 2px; margin: 8px 0; font-size: 0.875rem; }
+.fp-cab, .fp-linha { display: grid; grid-template-columns: minmax(8.5em, 34%) 1fr 3.6em; gap: 8px; align-items: center; }
+.fp-uma .fp-cab, .fp-uma .fp-linha { grid-template-columns: 1fr 3.6em; }
+.fp-eixo { position: relative; height: 3.5em; border-bottom: 1px solid var(--regua); }
+.fp-marca { position: absolute; bottom: 0; transform: translateX(-50%); font-size: 0.6875rem; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+.fp-rotulo { position: absolute; top: 0; transform: translateX(-50%); font-size: 0.6875rem; font-weight: 650; white-space: nowrap; color: var(--tinta-2); }
+.fp-rotulo.bom { color: var(--bom-hi); } .fp-rotulo.ruim { color: var(--ruim-hi); }
+.fp-linha { min-height: 30px; border-bottom: 1px solid var(--trilho); }
+.fp-linha.favorito .fp-nome { box-shadow: inset 4px 0 0 var(--marca); padding-left: 8px; }
+.fp-nome { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fp-trilho { position: relative; height: 22px; }
+.fp-corte { position: absolute; top: 0; bottom: 0; border-left: 1px dashed var(--neutro-hi); opacity: 0.8; z-index: 1; }
+.fp-corte.bom { border-left-color: var(--bom-hi); } .fp-corte.ruim { border-left-color: var(--ruim-hi); }
+.fp-banda { position: absolute; top: 6px; height: 10px; border-radius: 5px; background: color-mix(in oklab, var(--tinta) 28%, var(--superficie)); }
+.fp-linha.favorito .fp-banda { background: var(--marca); }
+.fp-meio { z-index: 2; position: absolute; top: 2px; width: 4px; height: 18px; margin-left: -2px; border-radius: 2px; background: var(--tinta); }
+.fp-num { text-align: right; font-variant-numeric: tabular-nums; font-size: 0.8125rem; color: var(--tinta-2); }
+
+/* Até onde vai, nas copas: barras uma dentro da outra, mais escura quanto mais longe. */
+.esc { display: grid; gap: 2px; margin: 8px 0; font-size: 0.875rem; }
+.esc-legenda { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 0.6875rem; color: var(--tinta-2); margin-bottom: 4px; }
+.esc-legenda span { display: inline-flex; align-items: center; gap: 4px; }
+.esc-legenda i, .esc-trilho i { background: color-mix(in oklab, var(--bom-hi) calc(var(--f) * 1%), var(--bom-lo)); }
+.esc-legenda i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; }
+.esc-linha { display: grid; grid-template-columns: minmax(8.5em, 34%) 1fr 3em; gap: 8px; align-items: center; min-height: 30px; border-bottom: 1px solid var(--trilho); }
+.esc-uma .esc-linha { grid-template-columns: 1fr 3em; }
+.esc-linha.favorito .esc-nome { box-shadow: inset 4px 0 0 var(--marca); padding-left: 8px; }
+.esc-nome { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.esc-trilho { position: relative; height: 16px; background: var(--trilho); border-radius: 4px; overflow: hidden; }
+.esc-trilho i { position: absolute; left: 0; top: 0; bottom: 0; border-right: 1px solid var(--superficie); }
+.esc-num { text-align: right; font-variant-numeric: tabular-nums; font-size: 0.8125rem; }
+
+/* Posições em miniatura. */
+.mp { display: grid; gap: 2px; margin: 8px 0; font-size: 0.875rem; }
+.mp-linha { display: grid; grid-template-columns: minmax(8.5em, 34%) 1fr 2.4em; gap: 8px; align-items: center; min-height: 34px; border-bottom: 1px solid var(--trilho); }
+.mp-linha.favorito .mp-nome { box-shadow: inset 4px 0 0 var(--marca); padding-left: 8px; }
+.mp-nome { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.posicoes.mini { height: 26px; gap: 1px; }
+.mp-num { text-align: right; font-variant-numeric: tabular-nums; font-size: 0.8125rem; color: var(--tinta-2); }
+@media (max-width: 520px) {
+  .fp-cab, .fp-linha, .esc-linha, .mp-linha { grid-template-columns: 7.6em 1fr 3.2em; gap: 6px; }
+  .fp-uma .fp-cab, .fp-uma .fp-linha, .esc-uma .esc-linha { grid-template-columns: 1fr 3.2em; }
+  .fp-nome .uf, .esc-nome .uf, .mp-nome .uf { display: none; }
+}
+
+/* Rodadas da liga com jogo de copa logo depois: turno em cima, returno embaixo. */
+.rodadas-copa { display: grid; grid-template-columns: repeat(19, 1fr); gap: 2px; margin: 4px 0; }
+.rodadas-copa i { display: grid; place-items: center; aspect-ratio: 1; min-height: 16px; border-radius: 3px; font-style: normal; font-size: 0.625rem; font-variant-numeric: tabular-nums; color: var(--tinta-2);
+  background: color-mix(in oklab, var(--neutro-hi) calc(var(--f) * 1%), var(--neutro-lo)); }
+.rodadas-copa i.forte { color: var(--sobre-hi); font-weight: 650; }

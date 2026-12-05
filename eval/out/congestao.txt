@@ -1,0 +1,7 @@
+Uma copa mexe com o campeonato? Série A 2022–2026, 3800 jogos-clube; janela de 4 dias
+Resíduo médio geral (pontos feitos − esperados): -0.003
+
+copa (qualquer) 1–4 dias antes: -0.024 pts/jogo [-0.115; +0.070] · 903 jogos marcados em 93 clubes-ano · por ano +0.016 -0.015 -0.139 +0.014 -0.010 · mesmo sinal 3/5 · não existe pela régua
+copa (qualquer) 1–4 dias depois: -0.102 pts/jogo [-0.193; -0.007] · 899 jogos marcados em 94 clubes-ano · por ano +0.005 -0.100 -0.235 -0.086 -0.124 · mesmo sinal 4/5 · EXISTE, RELEVANTE
+Libertadores/Sul-Americana 1–4 dias antes: -0.069 pts/jogo [-0.183; +0.038] · 549 jogos marcados em 70 clubes-ano · por ano -0.089 -0.115 -0.134 +0.003 -0.024 · mesmo sinal 4/5 · não existe pela régua
+Libertadores/Sul-Americana 1–4 dias depois: -0.105 pts/jogo [-0.228; +0.021] · 547 jogos marcados em 70 clubes-ano · por ano -0.081 -0.034 -0.158 -0.076 -0.175 · mesmo sinal 5/5 · não existe pela régua

@@ -1,0 +1,13 @@
+Porteira do "time sem objetivo" (m 1.23, últimas 8 rodadas): 11780 previsões de zona das Séries A e B, 2022–2026, 2000 simulações por corte.
+
+Séries A e B, todos os cortes: 11780 previsões · calibração 0.73 → 0.58 pp · Brier 0.0839 → 0.0839 (+0.0000 [−0.0002; +0.0002])
+Série A: 7600 previsões · calibração 0.76 → 0.81 pp · Brier 0.0789 → 0.0789 (+0.0000 [−0.0002; +0.0002])
+Série B: 4180 previsões · calibração 1.62 → 1.64 pp · Brier 0.0929 → 0.0930 (+0.0000 [−0.0003; +0.0004])
+1º quarto: 3100 previsões · calibração 1.07 → 1.35 pp · Brier 0.1218 → 0.1217 (−0.0001 [−0.0004; +0.0003])
+2º quarto: 3100 previsões · calibração 1.43 → 1.04 pp · Brier 0.0942 → 0.0945 (+0.0002 [−0.0001; +0.0006])
+3º quarto: 3100 previsões · calibração 1.42 → 1.19 pp · Brier 0.0705 → 0.0704 (−0.0000 [−0.0003; +0.0003])
+4º quarto: 2480 previsões · calibração 1.00 → 1.36 pp · Brier 0.0404 → 0.0403 (−0.0000 [−0.0005; +0.0004])
+só os cortes das últimas 8 rodadas: 2480 previsões · calibração 1.00 → 1.36 pp · Brier 0.0404 → 0.0403 (−0.0000 [−0.0005; +0.0004])
+
+G1 (calibração agregada não sobe mais de 0,5 pp): passa · G2 (nenhum quarto sobe mais de 1,0 pp): passa · G3 (Brier não piora): passa
+→ PASSA: o ajuste entra ligado, como decidido.

@@ -4,6 +4,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
+import fs from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { build } from 'vite';
 
@@ -45,7 +46,9 @@ test('projeção: todos os clubes, as colunas da competição, "<1" no lugar de 
   assert.ok(!/ 0,0 | 100 /.test(a.split('Em que posição')[0].split('Queda')[1] || ''), 'nenhuma chance aparece como 0 ou 100');
   assert.ok(app.renderizar({ comp: 'A', favorito: 'Bahia' }).includes('class="favorito"'));
   const a1 = tela({ comp: 'A1' });
-  assert.ok(a1.includes('Variação desde') && a1.includes('Tabela oficial, nenhum jogo disputado') && a1.includes('Série A') && a1.includes('sem série'), 'Paulistão: variação, tabela oficial e a série nacional ao lado do clube');
+  for (const v of ['Chances', 'Pontos', 'Posições']) assert.ok(a.includes(v), `vista ${v} na Série A`);
+  assert.ok(tela({ comp: 'LIB' }).includes('Até onde vai') && tela({ comp: 'D' }).includes('Até onde vai'), 'vista "até onde vai" nas copas e na Série D');
+  assert.ok(a1.includes('Variação') && a1.includes('Tabela oficial, nenhum jogo disputado') && a1.includes('Série A') && a1.includes('sem série'), 'Paulistão: variação, tabela oficial e a série nacional ao lado do clube');
   assert.ok(a1.includes('rende menos dentro do estadual'));
 });
 
@@ -127,7 +130,7 @@ test('clube, 2028 e ajustes', () => {
   assert.ok(nor.includes('joga a Série D de 2028') && nor.includes('Copa do Brasil de 2028'), 'clube sem série nacional: a chance de entrar na Série D de 2028');
   assert.ok(tela({ area: 'clube', favorito: 'Flamengo' }).includes('Libertadores de 2028'));
   const aj = tela({ area: 'ajustes' }); ver(aj, 'ajustes');
-  for (const x of ['Súmula', 'Gramado', 'Canarinho', 'Gramado é o padrão', 'Do aparelho', 'Conservador', 'Clube favorito', 'Nenhum placar digitado', '20.000 temporadas', 'Publicada', 'Solta em tudo', 'Presa em tudo', 'conteve 92% com a solta e 84% com a presa', 'na D é a solta que acerta', 'é presa nas Séries A, B e C e solta na Série D, nas copas e no Paulistão', 'nenhuma forma previu melhor que a solta quem chega a cada fase', 'O Paulistão não tem medida']) assert.ok(aj.includes(x), x);
+  for (const x of ['Súmula', 'Gramado', 'Canarinho', 'Gramado é o padrão', 'Do aparelho', 'Conservador', 'Clube favorito', 'Nenhum placar digitado', '20.000 temporadas', 'Publicada', 'Solta em tudo', 'Presa em tudo', 'conteve 92% com a solta e 84% com a presa', 'na D é a solta que acerta', 'A publicada segue o clube: presa para os clubes das Séries A, B e C em qualquer competição e para os estrangeiros das copas continentais, solta para os demais (Série D e sem série)', 'regra adotada em 05/12, sem medida que a escolha', 'nenhuma forma previu melhor que a solta quem chega a cada fase, nem a que segue o clube', 'O Paulistão não tem medida', 'a incerteza de cada clube']) assert.ok(aj.includes(x), x);
 });
 
 test('o que a tela ganhou em 04/12: sigla do estado, ordenar pelo cabeçalho, o 16º, escolha por série e o detalhe de 2028', () => {
@@ -144,7 +147,10 @@ test('o que a tela ganhou em 04/12: sigla do estado, ordenar pelo cabeçalho, o 
   assert.ok(ta.includes('Para não cair: o 16º, último a se salvar, faz') && !ta.includes('primeiro a cair'));
   assert.deepEqual(app.PUBLICADA.competicoes.A.cortes.map(c => c.pos), [1, 4, 5, 11, 16]);
   assert.ok(ta.includes('com a incerteza presa à força de partida, que é a publicada nesta série') && ta.includes('é puxada de volta à força de partida'));
-  assert.ok(tela({ comp: 'D' }).includes('na Série D é a forma que acerta a largura das faixas de pontos') && !tela({ comp: 'CB' }).includes('puxada de volta'));
+  assert.ok(tela({ comp: 'D' }).includes('na Série D é a forma que acerta a largura das faixas de pontos') && !tela({ comp: 'D' }).includes('a forma é do clube'));
+  // copas e Paulistão (05/12): a forma é do clube, rotulada como premissa, com o que foi e o que não foi medido
+  for (const [id, x] of [['CB', 'nas copas, a regra não previu melhor nem pior que deixar todos soltos'], ['CB', 'para os demais (Série D e sem série) cresce sem limite'], ['LIB', 'os estrangeiros tratados como clubes de primeira divisão'], ['LIB', 'Aqui a escolha pesa: com o estrangeiro preso como o brasileiro'], ['SULA', 'ficou em 61% na Libertadores e 46% na Sul-Americana'], ['SULA', 'com o brasileiro preso e o estrangeiro solto seria 46% e 35%'], ['A1', 'no Paulistão não há medida']]) { const t = tela({ comp: id }); assert.ok(t.includes('Premissa de 05/12/2026, a forma é do clube') && t.includes(x), `${id}: ${x}`); }
+  assert.ok(!tela({ comp: 'A1' }).includes('cresce a cada rodada futura, sem limite.'), 'o Paulistão já não é todo solto'); assert.ok(!tela({ comp: 'CB' }).includes('Aqui a escolha pesa'), 'o aviso é das copas continentais');
   assert.ok(tela({ comp: 'A', ajustes: { preset: 'conservador', drift: 15, volta: 1 } }).includes('modelo alterado nos Ajustes') && !tela({ comp: 'A', ajustes: { preset: 'conservador', drift: 15, volta: null } }).includes('E se.'));
   assert.ok(tela({ comp: 'B' }).includes('Para não cair: o 16º') && tela({ comp: 'C' }).includes('Para não cair: o 22º') && tela({ comp: 'A1' }).includes('Para não cair: o 14º'));
   // Clube: primeiro a série, depois o clube; no começo do ano, a força é um número só
@@ -185,3 +191,28 @@ test('premissa dos estaduais na área 2028: a frase acompanha o que já entrou d
   assert.equal(app.PUBLICADA.ano2028.estaduais.encerrados.length + app.PUBLICADA.ano2028.estaduais.emAndamento.length + app.PUBLICADA.ano2028.estaduais.participantes.length + app.PUBLICADA.ano2028.estaduais.repetem2026.length, 26);
 });
 
+
+test('clube: faixa de pontos, até onde vai nas copas e o cartão de cansaço e motivação com o que foi medido', () => {
+  const pal = tela({ area: 'clube', favorito: 'Palmeiras' }), l = app.PUBLICADA.competicoes.A.linhas.find(x => x.time === 'Palmeiras');
+  assert.ok(pal.includes(`de ${l.p10} a ${l.p90} em 8 de cada 10 temporadas; ${l.p50} na do meio`), 'faixa de pontos do clube');
+  assert.ok(pal.includes('Salva 42') && pal.includes('Título 77'), 'linhas do que costuma bastar');
+  const f2 = v => (v < 0 ? '−' : '+') + Math.abs(v).toFixed(2).replace('.', ','), ler = f => JSON.parse(fs.readFileSync(path.join(RAIZ, 'eval', 'out', f), 'utf8'));
+  // motivação: a regra decidida em novembro, a frequência simulada e a conferência na base longa (eval/motivacao.mjs)
+  const M = ler('motivacao.json').regraDeNovembro.morto;
+  assert.ok(pal.includes('Cansaço e motivação') && pal.includes(`Sem objetivo no fim: ${Math.round(l.semObj.temporadas)}% das temporadas`) && pal.includes('divididos por 1,23'));
+  assert.ok(pal.includes(`${f2(M.A.media)} ponto por jogo, com intervalo de ${f2(M.A.lo)} a ${f2(M.A.hi)}`), `conferência: ${f2(M.A.media)} [${f2(M.A.lo)}; ${f2(M.A.hi)}]`);
+  assert.ok(M.A.hi < 0 && M.B.hi < 0 && ler('motivacao.json').regraDeNovembro.advMorto.A.lo > 0, 'na base longa o efeito existe dos dois lados do confronto');
+  assert.ok(!pal.includes('não desconta motivação') && !pal.includes('não rendeu menos'), 'a leitura errada de 05/12 saiu da tela');
+  // cansaço: as rodadas com copa nos 4 dias seguintes, pelo calendário e pela chance de o clube estar na fase
+  const C = ler('congestao.json').efeitos;
+  assert.equal(f2(C.depois.media), '−0,10'); assert.ok(C.depois.existe && C.depois.relevante && !C.antes.existe, 'calendário: o jogo de copa seguinte passou no limite, o anterior não');
+  assert.ok(pal.includes('0,10 ponto a menos por jogo') && pal.includes('não está no modelo') && pal.includes('Antes de jogo de copa:'));
+  const R = app.rodadasAntesDeCopa('A', 'Palmeiras'), r9 = R.find(x => x.rodada === 9), r1 = R.find(x => x.rodada === 1);
+  assert.equal(R.length, 38); assert.equal(r9.data, '2027-04-04'); assert.ok(r9.p > 99 && r9.perto[0].comp === 'LIB' && r9.perto[0].data === '2027-04-07', '9ª rodada: domingo antes da 1ª rodada dos grupos da Libertadores');
+  assert.equal(r1.p, 0, '1ª rodada: nenhuma data de copa do Palmeiras nos 4 dias seguintes');
+  // clube de Série C: sem ajuste e sem a faixa do calendário
+  const pon = tela({ area: 'clube', favorito: 'Ponte Preta' });
+  assert.ok(pon.includes('não desconta o time sem objetivo') && !pon.includes('Antes de jogo de copa:'));
+  // ajustes: a chave
+  assert.ok(tela({ area: 'ajustes' }).includes('Time sem objetivo nas rodadas finais'));
+});

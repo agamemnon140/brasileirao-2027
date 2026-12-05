@@ -4,6 +4,25 @@
   {
    "id": "A",
    "volta": 0.95,
+   "semObjetivo": {
+    "m": 1.23,
+    "ultimas": 8,
+    "cortes": [
+     1,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16
+    ]
+   },
    "nome": "Série A",
    "grupo": "nacional",
    "tipo": "liga",
@@ -64,9 +83,52 @@
    },
    "premissas": [
     "A tabela de 2027 ainda não saiu: os 380 jogos são conhecidos (todo par joga em cada casa), a ordem das rodadas é provisória.",
-    "Vagas continentais pela regra de 2026: 1º a 4º na fase de grupos da Libertadores, 5º na fase preliminar, os seis seguintes na Sul-Americana. A linha muda com os campeões das copas."
+    "Vagas continentais pela regra de 2026: 1º a 4º na fase de grupos da Libertadores, 5º na fase preliminar, os seis seguintes na Sul-Americana. A linha muda com os campeões das copas.",
+    "Time sem objetivo: nas últimas 8 rodadas, quem já está decidido em todos os cortes (título, cada linha continental ainda possível, do 4º ao 9º e do 11º ao 15º, e a queda) tem os gols esperados divididos por 1,23 contra quem ainda briga, e o adversário tem os dele multiplicados por 1,23. Na prática é o já rebaixado e o já campeão."
    ],
    "ano": 2027,
+   "datas": {
+    "rodadas": [
+     "2027-01-27",
+     "2027-02-03",
+     "2027-02-10",
+     "2027-02-17",
+     "2027-03-10",
+     "2027-03-14",
+     "2027-03-21",
+     "2027-04-01",
+     "2027-04-04",
+     "2027-04-11",
+     "2027-04-18",
+     "2027-04-25",
+     "2027-05-02",
+     "2027-05-09",
+     "2027-05-16",
+     "2027-05-23",
+     "2027-05-30",
+     "2027-06-06",
+     "2027-06-17",
+     "2027-07-28",
+     "2027-08-01",
+     "2027-08-04",
+     "2027-08-08",
+     "2027-08-15",
+     "2027-08-25",
+     "2027-09-01",
+     "2027-09-05",
+     "2027-09-12",
+     "2027-09-19",
+     "2027-10-07",
+     "2027-10-10",
+     "2027-10-17",
+     "2027-10-24",
+     "2027-10-27",
+     "2027-11-03",
+     "2027-11-21",
+     "2027-11-28",
+     "2027-12-01"
+    ]
+   },
    "times": [
     "Flamengo",
     "Palmeiras",
@@ -94,6 +156,16 @@
   {
    "id": "B",
    "volta": 0.95,
+   "semObjetivo": {
+    "m": 1.23,
+    "ultimas": 8,
+    "cortes": [
+     1,
+     2,
+     6,
+     16
+    ]
+   },
    "nome": "Série B",
    "grupo": "nacional",
    "tipo": "liga",
@@ -140,9 +212,58 @@
    },
    "premissas": [
     "A tabela de 2027 ainda não saiu: a ordem das rodadas é provisória.",
+    "Time sem objetivo: nas últimas 8 rodadas, quem já está decidido em todos os cortes (título, acesso direto, playoff e queda) tem os gols esperados divididos por 1,23 contra quem ainda briga, e o adversário tem os dele multiplicados por 1,23.",
     "Formato de 2026: sobem os dois primeiros e os vencedores de 3º × 6º e 4º × 5º, em ida e volta, com a volta na casa do melhor colocado. O calendário de 2027 reserva 23 e 27/11 para o playoff; o regulamento de 2027 não saiu."
    ],
    "ano": 2027,
+   "datas": {
+    "rodadas": [
+     "2027-03-20",
+     "2027-03-30",
+     "2027-04-03",
+     "2027-04-10",
+     "2027-04-17",
+     "2027-04-24",
+     "2027-05-01",
+     "2027-05-08",
+     "2027-05-15",
+     "2027-05-22",
+     "2027-05-29",
+     "2027-06-05",
+     "2027-06-15",
+     "2027-07-27",
+     "2027-07-31",
+     "2027-08-03",
+     "2027-08-07",
+     "2027-08-14",
+     "2027-08-21",
+     "2027-08-28",
+     "2027-08-31",
+     "2027-09-04",
+     "2027-09-11",
+     "2027-09-14",
+     "2027-09-18",
+     "2027-09-21",
+     "2027-09-25",
+     "2027-10-02",
+     "2027-10-05",
+     "2027-10-09",
+     "2027-10-12",
+     "2027-10-16",
+     "2027-10-19",
+     "2027-10-23",
+     "2027-10-30",
+     "2027-11-06",
+     "2027-11-13",
+     "2027-11-20"
+    ],
+    "fases": {
+     "playoff": [
+      "2027-11-23",
+      "2027-11-27"
+     ]
+    }
+   },
    "times": [
     "Botafogo",
     "Internacional",
@@ -211,6 +332,45 @@
     "Segunda fase como em 2026: os oito primeiros em dois quadrangulares (1º, 4º, 5º, 8º e 2º, 3º, 6º, 7º), sobem os dois primeiros de cada grupo, os líderes fazem a final. Caem dois. A CBF disse que o formato se mantém; o regulamento de 2027 não saiu."
    ],
    "ano": 2027,
+   "datas": {
+    "rodadas": [
+     "2027-04-04",
+     "2027-04-11",
+     "2027-04-18",
+     "2027-04-25",
+     "2027-05-02",
+     "2027-05-09",
+     "2027-05-16",
+     "2027-05-23",
+     "2027-05-30",
+     "2027-06-06",
+     "2027-06-13",
+     "2027-06-18",
+     "2027-07-11",
+     "2027-07-18",
+     "2027-07-24",
+     "2027-08-01",
+     "2027-08-04",
+     "2027-08-08",
+     "2027-08-15",
+     "2027-08-22",
+     "2027-08-29",
+     "2027-09-05",
+     "2027-09-12",
+     "2027-09-19",
+     "2027-09-26",
+     "2027-10-03",
+     "2027-10-10",
+     "2027-10-13",
+     "2027-10-17"
+    ],
+    "fases": {
+     "final": [
+      "2027-10-24",
+      "2027-10-31"
+     ]
+    }
+   },
    "times": [
     "Avaí",
     "Londrina",
@@ -473,6 +633,50 @@
      ]
     }
    ],
+   "datas": {
+    "rodadas": [
+     "2027-04-04",
+     "2027-04-11",
+     "2027-04-18",
+     "2027-04-25",
+     "2027-05-02",
+     "2027-05-09",
+     "2027-05-16",
+     "2027-05-23",
+     "2027-05-30",
+     "2027-06-06"
+    ],
+    "fases": {
+     "fase2": [
+      "2027-06-13",
+      "2027-06-18"
+     ],
+     "fase3": [
+      "2027-07-11",
+      "2027-07-18"
+     ],
+     "oitavas": [
+      "2027-07-24",
+      "2027-08-01"
+     ],
+     "quartas": [
+      "2027-08-08",
+      "2027-08-15"
+     ],
+     "semi": [
+      "2027-08-22",
+      "2027-08-29"
+     ],
+     "acesso": [
+      "2027-08-25",
+      "2027-09-01"
+     ],
+     "final": [
+      "2027-09-05",
+      "2027-09-12"
+     ]
+    }
+   },
    "times": [
     "Manaus",
     "Manauara",
@@ -609,7 +813,7 @@
      "nome": "2ª fase",
      "jogos": "unico",
      "datas": [
-      "2027-01-20"
+      "2027-01-27"
      ]
     },
     {
@@ -617,7 +821,7 @@
      "nome": "3ª fase",
      "jogos": "unico",
      "datas": [
-      "2027-02-10"
+      "2027-02-03"
      ]
     },
     {
@@ -625,7 +829,7 @@
      "nome": "4ª fase",
      "jogos": "unico",
      "datas": [
-      "2027-03-03"
+      "2027-02-10"
      ]
     },
     {
@@ -633,8 +837,8 @@
      "nome": "5ª fase",
      "jogos": "idaVolta",
      "datas": [
-      "2027-04-21",
-      "2027-05-12"
+      "2027-02-24",
+      "2027-03-03"
      ]
     },
     {
@@ -642,8 +846,8 @@
      "nome": "Oitavas",
      "jogos": "idaVolta",
      "datas": [
-      "2027-07-28",
-      "2027-08-04"
+      "2027-05-12",
+      "2027-06-02"
      ]
     },
     {
@@ -651,8 +855,8 @@
      "nome": "Quartas",
      "jogos": "idaVolta",
      "datas": [
-      "2027-08-28",
-      "2027-09-04"
+      "2027-08-22",
+      "2027-08-29"
      ]
     },
     {
@@ -660,8 +864,8 @@
      "nome": "Semifinal",
      "jogos": "idaVolta",
      "datas": [
-      "2027-10-30",
-      "2027-11-06"
+      "2027-10-31",
+      "2027-11-07"
      ]
     },
     {
@@ -678,7 +882,7 @@
     "Os 128 participantes são os que o app de 2026 projeta: os 20 da Série A, os seis campeões (Copa do Nordeste, Copa Norte, Copa Centro-Oeste, Copa Sul-Sudeste, Série C e Série D, com a vaga passando ao seguinte quando o campeão está na Série A) e 102 vagas dos estados. Seis vagas de estado dependem de copas estaduais sem campeão nos dados e entram como clube sem nome.",
     "Fases de 2027 deduzidas do tamanho da copa: 36 clubes na 1ª fase, 66 entram na 2ª, os seis campeões na 3ª e a Série A na 5ª. Quem joga a 1ª ou a 2ª fase sai do ranking da CBF projetado pelo app de 2026; o ranking oficial sai em dezembro.",
     "Todo confronto sai de sorteio a cada simulação, sem potes e sem restrição. Jogo único com mando sorteado nas quatro primeiras fases, ida e volta da 5ª fase à semifinal, final em jogo único e campo neutro; empate vai aos pênaltis, 50% para cada lado.",
-    "As datas de cada fase entre a primeira e a final são aproximadas e não entram na conta: a incerteza cresce por data de jogo, não pelo calendário."
+    "Datas de cada fase: as datas-base do calendário da CBF de 2027 (na 5ª fase e nas oitavas, as da 1ª janela). Não mudam o tamanho da incerteza, que cresce por data de jogo e não pelo calendário; servem para alinhar a forma do clube com as outras competições na visão de 2028."
    ],
    "ano": 2027,
    "entradas": {
@@ -1032,8 +1236,8 @@
      "nome": "Quartas",
      "jogos": "idaVolta",
      "datas": [
-      "2027-09-15",
-      "2027-09-22"
+      "2027-09-08",
+      "2027-09-15"
      ]
     },
     {
@@ -1041,8 +1245,8 @@
      "nome": "Semifinal",
      "jogos": "idaVolta",
      "datas": [
-      "2027-10-20",
-      "2027-10-27"
+      "2027-10-13",
+      "2027-10-20"
      ]
     },
     {
@@ -1060,7 +1264,7 @@
     "Clube estrangeiro vale pelo país e pela altitude da casa, não pela campanha: é o que passou no backtest. Todos os clubes de um país têm a mesma força.",
     "Sorteios a cada simulação, com os potes prováveis: nos grupos, o Palmeiras (campeão de 2026) e os sete mais bem colocados no ranking da Conmebol formam o pote 1, os oito seguintes o pote 2 e assim por diante; quem vem da Fase 3 fecha o pote 4. Nas Fases 1 e 2, a metade mais bem colocada é cabeça de chave e decide em casa. O ranking é o de dezembro de 2025, o último publicado: o que vale para o sorteio sai em dezembro de 2026. Vaga sem nome e clube fora dos 50 primeiros entram atrás dos outros, em ordem sorteada.",
     "Final em jogo único e campo neutro, sem altitude. Empate em mata-mata vai aos pênaltis, 50% para cada lado.",
-    "Datas das quartas e das semifinais aproximadas."
+    "Datas-base do calendário da CBF de 2027; a da Fase 1, que não tem brasileiro, é aproximada."
    ],
    "ano": 2027,
    "gols": {
@@ -1644,8 +1848,8 @@
      "nome": "Quartas",
      "jogos": "idaVolta",
      "datas": [
-      "2027-09-15",
-      "2027-09-22"
+      "2027-09-08",
+      "2027-09-15"
      ]
     },
     {
@@ -1653,8 +1857,8 @@
      "nome": "Semifinal",
      "jogos": "idaVolta",
      "datas": [
-      "2027-10-20",
-      "2027-10-27"
+      "2027-10-13",
+      "2027-10-20"
      ]
     },
     {
@@ -1671,7 +1875,7 @@
     "Brasileiros nos grupos: Red Bull Bragantino, Vasco, Atlético-MG, São Paulo, Corinthians e Coritiba. Os outros oito países jogam a Fase 1 entre si, em jogo único; quase todos ainda entram como vaga do país.",
     "Quem cai da Libertadores entra aqui: os quatro eliminados da Fase 3 vão aos grupos e os oito terceiros de grupo enfrentam os vices no playoff. A Libertadores é simulada junto para dizer quem desce; por isso todo clube dela aparece na lista.",
     "Clube estrangeiro vale pelo país e pela altitude da casa. Sorteios a cada simulação, com os potes prováveis: os 28 que chegam aos grupos pela própria Sul-Americana entram em ordem do ranking da Conmebol de dezembro de 2025 (o último publicado), oito por pote, e os quatro que descem da Fase 3 da Libertadores fecham o pote 4. Vaga sem nome e clube fora dos 50 primeiros entram atrás dos outros, em ordem sorteada. Sem repetir país nos grupos (quem vem da Libertadores é isento). No playoff, quem decide em casa sai de sorteio.",
-    "Final em jogo único e campo neutro. Datas das quartas e das semifinais aproximadas."
+    "Final em jogo único e campo neutro. Datas-base do calendário da CBF de 2027; a da Fase 1, que não tem brasileiro, é aproximada."
    ],
    "ano": 2027,
    "gols": {

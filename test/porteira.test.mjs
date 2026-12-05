@@ -64,5 +64,15 @@ test('drift nas copas (eval/copas_horizonte.mjs): nenhuma forma é melhor que a 
   assert.equal(K.ruido.veredito, 'igual'); assert.ok(Math.abs(K.ruido.replica.media) < 0.0001 && Math.abs(F['drift 30'].k1.media) > 10 * Math.abs(K.ruido.replica.media));
   assert.ok(Math.abs(F['preso 0,95'].k1.media) < 0.0003 && F['preso 0,95'].k1.hi >= 0, 'o preso de 0,95 não se distingue do solto');
   // a até duas datas, nenhuma forma difere
-  assert.ok(Object.values(F).every(x => !x.k3 || Math.abs(x.k3.media) <= 0.00025));
+  assert.ok(Object.entries(F).every(([n, x]) => !x.k3 || Math.abs(x.k3.media) <= (n.includes('réplica') ? 0.0005 : 0.00025)), 'com os mesmos sorteios, até 0,00025; a réplica, com outra semente, é só ruído de sorteio');
+  // 05/12: a forma que vai ao ar (a volta é do clube, com o estrangeiro preso) não se distingue da solta, na régua de
+  // 04/12; a primeira versão da regra, com o estrangeiro solto, também não
+  const pc = F['por clube (no ar)'], ps = F['por clube, estrangeiro solto'];
+  for (const x of [pc, ps]) { assert.equal(x.vereditoK1, 'igual'); assert.ok(x.serve && x.k2 && Math.abs(x.k1.media) < 0.0003 && x.k1.lo < 0 && x.k1.hi >= 0); }
+  assert.deepEqual(Object.keys(F).slice(0, 3), ['solto 15 (até 05/12)', 'por clube (no ar)', 'por clube, estrangeiro solto']);
+  // na Copa do Brasil não há estrangeiro: as duas formas "por clube" dão o mesmo número
+  assert.deepEqual(K.porCopa['por clube (no ar)'].CB, K.porCopa['por clube, estrangeiro solto'].CB);
+  // ao lado, o que pesou na decisão: brasileiro preso e estrangeiro solto anuncia MENOS títulos de brasileiros na
+  // Libertadores (ocorreram 5 em 5) do que todos soltos; com o estrangeiro preso, mais
+  const L = K.brasileirosNaLibertadores; assert.ok(L['por clube, estrangeiro solto'] < L['solto 15 (até 05/12)'] && L['solto 15 (até 05/12)'] < L['por clube (no ar)'] && L['por clube (no ar)'] < 5);
 });

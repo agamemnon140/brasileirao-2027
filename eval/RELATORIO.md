@@ -556,6 +556,16 @@ favoritos, potes e a tela".
   [+0,0003; +0,0027]); o preso de 0,95 não se distingue (−0,0001 [−0,0003; +0,0000]). A
   primeira rodada, com 4.000 simulações e sorteios não comuns, deu um falso "melhor": o
   registro conta o que houve.
+  Refeito em 05/12 com duas mudanças. Primeira: as formas "por clube", da regra "a forma é do
+  clube" (preso de 0,95 para quem estava nas Séries A, B ou C no ano, solto para os demais):
+  a que foi ao ar prende também o estrangeiro, e a primeira versão o soltava. Segunda: a
+  correção de uma data errada na base (a volta das oitavas da Sul-Americana de 2023 trazia o
+  ano de 2022, e o corte SULA16 daquele ano usava a força do começo do ano). Os números mudam
+  na quarta casa: solto 0,0987; por clube no ar −0,0001 [−0,0003; +0,0000], igual; por clube
+  com o estrangeiro solto +0,0000 [−0,0001; +0,0001], igual; drift 30 +0,0013 [+0,0001;
+  +0,0026], pior; preso de 0,95 −0,0001 [−0,0003; +0,0000]. A forma no ar serve e não é melhor
+  que a solta. Ao lado: ela anuncia 3,5 títulos de brasileiros em cinco Libertadores
+  (ocorreram 5), contra 3,3 do solto e 3,1 da versão com o estrangeiro solto.
 
 ## Ressalvas
 
@@ -593,3 +603,14 @@ node eval/consolidado.mjs         # seção 7, tudo junto e os parâmetros para 
 
 Saídas em `eval/out/`. Coleta: mudar `scripts/coleta/pedido.json` num ramo `eval/**` dispara o
 workflow, que grava em `data/`.
+
+## 9. Rodadas finais e calendário (05/12/2026)
+
+Registro completo em `docs/DECISOES.md`, seções de 05/12.
+
+```
+node eval/motivacao.mjs       # o time sem objetivo na base longa da Série A (a regra de novembro: −0,23 [−0,46; −0,01])
+node eval/sem_objetivo.mjs    # porteira do ajuste "sem objetivo" (m 1,23) nas zonas de 2022–2026: passa, sem mudança detectável
+node eval/congestao.mjs       # o jogo do Brasileiro perto de um jogo de copa (−0,10 ponto antes de copa, no limite; fora do modelo)
+python3 -I scripts/fontes/calendario_cbf.py <PDF da CBF> data/2027/fontes/calendario_cbf.json
+```

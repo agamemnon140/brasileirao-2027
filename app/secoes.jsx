@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react';
 import { ENTRADAS, PUBLICADA, EVOLUCAO, COMPETICOES } from './dados.js';
 import { colunasDe, valorDe, comNumeros } from '../engine/projecao.mjs';
 import { umaTemporada, chancesDoClube } from '../engine/competicoes.mjs';
-import { pct, num1, comSinal, dataBR, diaBR, hojeISO, curto, seloDoClube, paisDoClube, Nome, useOrdem, ThOrd, DICA_ORDEM, Chance, Delta, Troca, EscolherClube, Barras } from './pecas.jsx';
+import { pct, num1, comSinal, dataBR, diaBR, hojeISO, curto, seloDoClube, paisDoClube, Nome, useOrdem, ThOrd, DICA_ORDEM, Chance, Delta, Troca, EscolherClube, Barras, FaixaPontos, eixoDePontos, Escada, MiniPosicoes, CADEIA } from './pecas.jsx';
 
 const ord = n => `${n}º`;
 const noComp = (comp, t) => (t && comp.times.includes(t) ? t : null);
@@ -37,7 +37,7 @@ function Matriz({ comp, linhas, favorito }) {
 }
 
 function Projecao({ comp, proj, favorito }) {
-  const cols = colunasDe(comp), [ver, setVer] = useState('chances'), [grupo, setGrupo] = useState('todos'), [quem, setQuem] = useState('todos'), [tudo, setTudo] = useState(false);
+  const cols = colunasDe(comp), [verEscolhida, setVer] = useState('chances'), [grupo, setGrupo] = useState('todos'), [quem, setQuem] = useState('todos'), [tudo, setTudo] = useState(false);
   const pontos = EVOLUCAO[comp.id] || [], anterior = pontos.length > 1 ? pontos.at(-2) : null;
   const copa = comp.tipo === 'copa', continental = !!comp.altitude, comSelo = comp.tipo !== 'liga', nPos = proj.linhas[0].posF.length;
   // Série D: todos os clubes pela chance de acesso, ou um grupo pela tabela dele. Copas
@@ -50,7 +50,13 @@ function Projecao({ comp, proj, favorito }) {
     return L;
   }, [proj, comp, grupo, quem]);
   // Ordenar por qualquer coluna (por queda, por exemplo). Na visão de variação, a ordem é a da variação.
-  const o = useOrdem(), variando = ver === 'variacao' && !!anterior;
+  // Vistas: a tabela de chances; a faixa de pontos e as posições (ligas e fases de grupos com
+  // pontos); até onde vai (copas e Série D); a variação desde a projeção anterior.
+  const temPontos = !copa && proj.linhas.some(l => l.p90 > 0), temPosicoes = !copa && nPos > 0, temCaminho = !!CADEIA[comp.formato];
+  const vistas = [['chances', 'Chances'], ...(temPontos ? [['pontos', 'Pontos']] : []), ...(temCaminho ? [['caminho', 'Até onde vai']] : []), ...(temPosicoes && !comp.grupos ? [['posicoes', 'Posições']] : []), ...(anterior ? [['variacao', 'Variação']] : [])];
+  const eixo = useMemo(() => (temPontos ? eixoDePontos(proj.linhas.filter(l => l.p90 > 0)) : null), [proj, temPontos]);
+  const ver = vistas.some(v => v[0] === verEscolhida) ? verEscolhida : 'chances';
+  const o = useOrdem(), variando = ver === 'variacao' && !!anterior, grafico = ['pontos', 'caminho', 'posicoes'].includes(ver);
   const valorDaColuna = id => {
     if (id === 'clube') return l => l.time;
     const k = id === 'pts' ? 0 : 1 + cols.findIndex(c => c.id === id), atual = id === 'pts' ? l => l.pts : l => valorDe(l, cols[k - 1]);
@@ -66,7 +72,7 @@ function Projecao({ comp, proj, favorito }) {
   return (
     <>
       <div className="ferramentas">
-        {anterior && <Troca rotulo="O que mostrar" valor={ver} onChange={setVer} opcoes={[['chances', 'Chances'], ['variacao', `Variação desde ${dataBR(anterior.quando).slice(0, 5)}`]]} />}
+        {vistas.length > 1 && <Troca rotulo="O que mostrar" valor={ver} onChange={setVer} opcoes={vistas} />}
         {comp.grupos && (
           <select aria-label="Grupo" value={grupo} onChange={e => setGrupo(e.target.value)}>
             <option value="todos">Todos os grupos</option>
@@ -76,7 +82,10 @@ function Projecao({ comp, proj, favorito }) {
         {continental && <Troca rotulo="Quais clubes" valor={quem} onChange={setQuem} opcoes={[['todos', 'Todos'], ['br', 'Brasileiros']]} />}
       </div>
       {ver === 'variacao' && anterior && <p className="estado">Pontos percentuais a mais ou a menos do que em {dataBR(anterior.quando)}. {anterior.partida.includes('paulistao-2027') ? 'A previsão anterior é a do paulistao-2027, com a semente antiga: a diferença é sobretudo a troca do modelo.' : ''}</p>}
-      <div className="rolagem">
+      {ver === 'pontos' && <><FaixaPontos linhas={visiveis} comp={comp} cortes={comp.grupos ? [] : proj.cortes} eixo={eixo} favorito={favorito} /><p className="estado">Pontos {comp.grupos ? 'no grupo' : 'na fase de liga'}: a barra vai do que o clube faz numa temporada fraca ao que faz numa boa (8 de cada 10 temporadas ficam dentro); o traço é a temporada do meio.{!comp.grupos && proj.cortes.length ? ' As linhas tracejadas são os pontos que costumam bastar para cada zona (o clube da borda, na temporada do meio).' : ''} {o.ordem ? 'Na ordem escolhida na tabela de chances.' : ordem}</p></>}
+      {ver === 'caminho' && <><Escada linhas={visiveis.filter(l => CADEIA[comp.formato].some(([id]) => (l.ev[id] || 0) > 0) || comp.grupos)} comp={comp} favorito={favorito} /><p className="estado">Cada barra é a chance de chegar à fase: a mais clara é a primeira fase depois da entrada do clube, a mais escura é o título (o número à direita). {o.ordem ? 'Na ordem escolhida na tabela de chances.' : ordem}</p></>}
+      {ver === 'posicoes' && <><MiniPosicoes linhas={visiveis} comp={comp} favorito={favorito} /><p className="estado">Uma barra por posição, na cor da zona; à direita, a posição na temporada do meio. {o.ordem ? 'Na ordem escolhida na tabela de chances.' : ordem}</p></>}
+      {!grafico && <div className="rolagem">
         <table className="projecao">
           <thead>
             <tr><th className="pos" /><ThOrd id="clube" o={o} dir={1} className="clube">Clube</ThOrd>{!copa && <ThOrd id="pts" o={o} className="col-pts" title={comp.grupos ? 'Pontos esperados na fase de grupos' : 'Pontos esperados na fase de liga'}>Pts</ThOrd>}{cols.map(c => <ThOrd key={c.id} id={c.id} o={o} className="col-chance" title={c.rotulo}>{curto(c)}</ThOrd>)}</tr>
@@ -96,9 +105,9 @@ function Projecao({ comp, proj, favorito }) {
             })}
           </tbody>
         </table>
-      </div>
+      </div>}
       {cortar && <p><button type="button" className="botao" onClick={() => setTudo(true)}>Mostrar os outros {ordenadas.length - LIMITE} clubes</button></p>}
-      <p className="estado">Chances em %. A cor compara os clubes dentro de cada coluna. {o.ordem ? `Ordem por ${nomeDaOrdem}, ${o.ordem.col === 'clube' ? (o.ordem.dir > 0 ? 'de A a Z' : 'de Z a A') : o.ordem.dir < 0 ? 'do maior para o menor' : 'do menor para o maior'}.` : ordem} {DICA_ORDEM}</p>
+      {!grafico && <p className="estado">Chances em %. A cor compara os clubes dentro de cada coluna. {o.ordem ? `Ordem por ${nomeDaOrdem}, ${o.ordem.col === 'clube' ? (o.ordem.dir > 0 ? 'de A a Z' : 'de Z a A') : o.ordem.dir < 0 ? 'do maior para o menor' : 'do menor para o maior'}.` : ordem} {DICA_ORDEM}</p>}
 
       {nPos > 0 && (
         <details>
@@ -132,7 +141,10 @@ function Projecao({ comp, proj, favorito }) {
             <li>Força de cada clube: uma só para todas as competições. Parte de uma regra sobre a série e a campanha de 2026 e muda a cada jogo de 2027, de qualquer competição.</li>
             <li>{num1(comp.gols.total).replace(',0', '')} gols por jogo entre iguais, {Math.round(comp.gols.pesoCasa * 1000) / 10}% deles do mandante{comp.gols.descontoSerieA ? '; o clube de Série A rende menos dentro do estadual, e isso vale só aqui' : ''}{continental ? `; a cada quilômetro que o visitante sobe acima de ${comp.altitude.piso.toLocaleString('pt-BR')} m, os gols do mandante crescem ${Math.round((Math.exp(comp.altitude.porKm) - 1) * 100)}% e os dele caem na mesma proporção` : ''}.</li>
             {copa && <li>A incerteza sobre a força de cada clube cresce a cada data de jogo da copa, do mesmo tamanho que cresce a cada rodada das ligas: a final é sorteada com mais dúvida sobre cada clube do que a primeira fase.</li>}
-            {!copa && <li>{comp.volta < 1 ? 'A incerteza sobre a força de cada clube cresce a cada rodada futura e é puxada de volta à força de partida (5% do desvio por rodada): para de crescer por volta do meio do campeonato.' : `A incerteza sobre a força de cada clube cresce a cada rodada futura, sem limite${comp.grupos ? ': na Série D é a forma que acerta a largura das faixas de pontos' : ''}.`}</li>}
+            {(copa || comp.tipo === 'estadual') && <li>Premissa de 05/12/2026, a forma é do clube: {continental
+              ? 'a incerteza de todos os clubes desta copa é puxada de volta à força de partida (5% do desvio por data) e para de crescer: os brasileiros como na Série A, e os estrangeiros tratados como clubes de primeira divisão'
+              : `para os clubes das Séries A, B e C essa incerteza é puxada de volta à força de partida (5% do desvio por ${copa ? 'data' : 'rodada'}) e para de crescer, como na liga deles; para os demais (Série D e sem série) cresce sem limite`}. Nas ligas isso foi medido; {copa ? 'nas copas, a regra não previu melhor nem pior que deixar todos soltos' : 'no Paulistão não há medida'}.{continental ? ' Aqui a escolha pesa: com o estrangeiro preso como o brasileiro, a soma das chances de título dos brasileiros na projeção de 05/12 ficou em 61% na Libertadores e 46% na Sul-Americana; com todos soltos era 55% e 43%, e com o brasileiro preso e o estrangeiro solto seria 46% e 35%.' : ''}</li>}
+            {!copa && comp.tipo !== 'estadual' && <li>{comp.volta < 1 ? 'A incerteza sobre a força de cada clube cresce a cada rodada futura e é puxada de volta à força de partida (5% do desvio por rodada): para de crescer por volta do meio do campeonato.' : `A incerteza sobre a força de cada clube cresce a cada rodada futura, sem limite${comp.grupos ? ': na Série D é a forma que acerta a largura das faixas de pontos' : ''}.`}</li>}
             <li>{proj.nS.toLocaleString('pt-BR')} temporadas sorteadas{proj.mandoSorteado ? ', com o mando sorteado em cada uma' : ''}{copa ? ', com os confrontos sorteados de novo em cada uma' : ''}.</li>
           </ul>
         </div>
@@ -374,7 +386,8 @@ function Temporada({ comp, estado, eSe, favorito, inicial }) {
         <details>
           <summary>Os {T.jogos.length} jogos {T.grupos ? 'dos grupos' : 'da fase de liga'}, rodada a rodada</summary>
           <div className="dentro">
-            {rodadas.map(r => <p key={r} className="pequeno"><strong>Rodada {r}.</strong> {T.jogos.filter(j => j.rodada === r).map(j => `${j.casa} ${j.gc} × ${j.gf} ${j.fora}`).join('; ')}.</p>)}
+            {rodadas.map(r => <p key={r} className="pequeno"><strong>Rodada {r}.</strong> {T.jogos.filter(j => j.rodada === r).map(j => `${j.casa} ${j.gc} × ${j.gf} ${j.fora}${j.semObjetivo ? ` (${j.semObjetivo} sem objetivo)` : ''}`).join('; ')}.</p>)}
+            {T.jogos.some(j => j.semObjetivo) && <p className="pequeno apagado">Sem objetivo: nesta temporada o clube chegou ao jogo já decidido em tudo, contra quem ainda brigava, e o modelo descontou os gols esperados dele.</p>}
             {T.mandoSorteado && <p className="pequeno apagado">O mando de cada jogo foi sorteado: a tabela oficial ainda não saiu.</p>}
           </div>
         </details>

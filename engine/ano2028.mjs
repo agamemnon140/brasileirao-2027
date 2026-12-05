@@ -3,8 +3,10 @@
 // As sete competições nacionais e continentais e o Paulistão A1 são sorteados juntos, uma
 // temporada de cada por vez, e a cada temporada as regras de vaga são aplicadas ao conjunto:
 // quem joga cada série em 2028, quem vai à Libertadores, à Sul-Americana e à Copa do Brasil
-// e como fica o Ranking Nacional de Clubes. As competições são sorteadas em separado (um
-// clube não leva a sua fase boa de uma para a outra); o que se junta são os resultados.
+// e como fica o Ranking Nacional de Clubes. Os jogos de cada competição são sorteados em
+// separado, mas a FORMA é do clube (engine/forma.mjs, regra de 05/12/2026): cada clube tem um
+// caminho só de forma no ano, e o que ele ganha ou perde num período do calendário vale para
+// todas as competições que ele joga naquele período.
 //
 // PREMISSAS, todas rotuladas na tela (docs/DECISOES.md, "Visão de 2028"):
 //   1. As regras de 2027 valem para 2028.
@@ -13,10 +15,13 @@
 //   3. Ranking Nacional: a CBF publica o total e não o ano a ano. Os pontos de 2021, que
 //      saem da janela de 2027 para 2028, são estimados por uma reta entre os dois números
 //      conhecidos de cada clube (o RNC 2026 e a soma de 2021 a 2025).
+//   4. A forma é do clube: um sorteio só por clube, lido por todas as competições dele nas
+//      datas-base do calendário da CBF. Regra empírica, sem medida própria.
 import { CFG_MODELO } from './config.mjs';
 import { mulberry32 } from './rng.mjs';
 import { preparar, temporada } from './competicoes.mjs';
 import { estadoDe, cfgDe, AJUSTES_PADRAO } from './projecao.mjs';
+import { ligarSorteioUnico, diaDe } from './forma.mjs';
 
 export const N_SIMS_2028 = 20000, SEMENTE_2028 = 2028;
 export const UFS = ['AC', 'AL', 'AM', 'AP', 'BA', 'CE', 'DF', 'ES', 'GO', 'MA', 'MG', 'MS', 'MT', 'PA', 'PB', 'PE', 'PI', 'PR', 'RJ', 'RN', 'RO', 'RR', 'RS', 'SC', 'SE', 'SP', 'TO'];
@@ -97,7 +102,9 @@ const PONTOS_D = [[1, 1], [2, 2], [3, 4], [5, 6], [7, 8], [9, 16], [17, 32]].map
 const PONTOS_C = { campeao: pontosDaSerie('C', 1), vice: pontosDaSerie('C', 2), sobe: media('C', 3, 4), quadrangular: media('C', 5, 8) };
 
 // entradas: as de data/2027, mais `base2028` (data/2027/base2028.json).
-export function projetar2028(entradas, { nS = N_SIMS_2028, seed = SEMENTE_2028, ajustes = AJUSTES_PADRAO } = {}) {
+// `sorteioUnico: false` sorteia a forma de cada competição em separado, como até 05/12/2026
+// (para comparar; o publicado é com o sorteio único).
+export function projetar2028(entradas, { nS = N_SIMS_2028, seed = SEMENTE_2028, ajustes = AJUSTES_PADRAO, sorteioUnico = true } = {}) {
   const base = entradas.base2028, cfg = cfgDe(ajustes), estado = estadoDe(entradas, { ajustes });
   const U = universo(entradas.clubes, base), n = U.lista.length, C = Object.fromEntries(entradas.competicoes.map(c => [c.id, c]));
   const P = {}, M = {};
@@ -108,6 +115,10 @@ export function projetar2028(entradas, { nS = N_SIMS_2028, seed = SEMENTE_2028, 
   const ufI = U.lista.map(c => UFS.indexOf(c.uf)), cota = UFS.map(u => base.serieD.cotas[u]);
   const copaPaulista = base.serieD.copaPaulista.map(t => U.porNome.get(t)).filter(i => i !== undefined);
   const rnd = mulberry32(seed), rndD = mulberry32((seed ^ 0x5bd1e995) >>> 0);
+  // O sorteio único da forma: parte do primeiro dia do ano ou, com a temporada em curso, do
+  // último jogo com placar (o que veio antes já está na força de cada clube).
+  const inicio = Math.max(diaDe(`${C.A.ano}-01-01`), ...entradas.resultados.filter(g => g.gc !== null && g.gf !== null && g.data).map(g => diaDe(g.data)));
+  const forma = sorteioUnico ? ligarSorteioUnico(P, { ehClube: t => !entradas.clubes[t].vaga, inicio, seed }) : null;
   // Final da Copa do Brasil de 2026 ainda sem resultado: cada temporada sorteia o campeão, que
   // leva a diferença entre título e vice com o peso de 2026 (4). Gerador próprio, para o
   // sorteio não deslocar os outros.
@@ -131,6 +142,7 @@ export function projetar2028(entradas, { nS = N_SIMS_2028, seed = SEMENTE_2028, 
   const NAC = 1, SOBE = 2, DENTRO = 4, A28 = 8, C2 = 16, PEGO = 32;
 
   for (let s = 0; s < nS; s++) {
+    if (forma) forma.novoAno();
     const R = {}; for (const id of ['A', 'B', 'C', 'D', 'CB', 'LIB', 'SULA', 'A1']) R[id] = temporada(P[id], rnd, rndD);
     const u = (id, lista) => lista.map(i => M[id][i]);
     marca.fill(0); pts.fill(0); for (const k of 'ABCD') naUF[k].fill(0);

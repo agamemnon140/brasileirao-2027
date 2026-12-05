@@ -17,6 +17,7 @@ import { rhoDePartida, forcaSimetrica, normalizadores, replay } from './forca.mj
 import { novaCampanha, faseDeLiga, ordenar, chaves, confronto, probsDoJogo } from './simulacao.mjs';
 import { turnoEReturno, turnoUnico, sortearMandos } from './sorteio.mjs';
 import { COPAS, prepararCopa, serieD } from './copas.mjs';
+import { diaDe, voltaDasSeries, voltasDe } from './forma.mjs';
 
 // ------------------------------------------------------------------------ contexto
 
@@ -61,7 +62,8 @@ export function montarEstado({ clubes, P, comps, resultados = [], extras = [], c
     K[comp.id] = normalizadores(comp.times, forca); porId[comp.id] = comp;
   }
   const jogos = [...resultados.filter(g => g.gc !== null && g.gf !== null && porId[g.comp]).sort((a, b) => ordemDe(a).localeCompare(ordemDe(b))), ...extras];
-  const estado = { partida, serie, forca, K, clubes, comps: porId };
+  // voltaDaSerie: a volta do drift de cada série (a forma é do clube: engine/forma.mjs)
+  const estado = { partida, serie, forca, K, clubes, comps: porId, voltaDaSerie: voltaDasSeries(comps) };
   estado.previsoes = replay(jogos, forca, g => contextoDoJogo(porId[g.comp], estado, g.casa, g.fora, g), { alpha: cfg.alphas[cfg.defaultAlpha] });
   return estado;
 }
@@ -71,8 +73,11 @@ export function montarEstado({ clubes, P, comps, resultados = [], extras = [], c
 // Tudo o que uma simulação da competição precisa, em índices. A força entra normalizada
 // pelos K da competição (média 1 entre os participantes na partida), que é a escala em que
 // o drift do motor de 2026 foi desenhado; os gols esperados compensam a normalização.
-// A volta do drift que vale numa competição: a do ajuste, se houver; senão a da competição.
-export const voltaDe = (comp, cfg = CFG_MODELO) => cfg.volta ?? comp.volta ?? 1;
+// A volta do drift é do clube (engine/forma.mjs): numa liga nacional é a mesma para todos (um
+// número); no estadual, um vetor, porque há clubes de séries diferentes.
+export { voltasDe };
+// O ajuste "sem objetivo" que vale numa competição: o dela, a menos que o ajuste da tela desligue.
+export const semObjDe = (comp, cfg = CFG_MODELO) => (cfg.semObj === false ? null : comp.semObjetivo || null);
 
 export function preparar(comp, estado, cfg = CFG_MODELO, reais = []) {
   if (comp.tipo === 'copa') {
@@ -110,7 +115,18 @@ export function preparar(comp, estado, cfg = CFG_MODELO, reais = []) {
   for (const j of jogos || pares) { porTime[j.c ?? j.a]++; porTime[j.f ?? j.b]++; }
   const rodadas = Math.max(...(jogos || pares).map(j => j.r));
   const grupos = comp.grupos ? comp.grupos.map(g => g.times.map(t => idx[t])) : null;
-  return { comp, times, n, idx, todos: times.map((_, i) => i), at0, df0, gols, jogos, pares, fixos, rodadaReal, rodadas, maxJogos: Math.max(...porTime), sigma: cfg.drift, volta: voltaDe(comp, cfg), grupos, nPos: grupos ? grupos[0].length : n };
+  // Datas dos passos de drift, para o sorteio único (engine/forma.mjs): o dia de cada rodada
+  // (da tabela oficial, quando há; senão das datas-base do calendário) e o da última data de
+  // cada fase de mata-mata com drift (Série D; semifinal e playoff de acesso são um passo só).
+  const diaDaRodada = [], F = comp.datas?.fases || {}, ultimo = l => (l && l.length ? diaDe(l[l.length - 1]) : undefined);
+  (comp.datas?.rodadas || []).forEach((d, k) => { if (d) diaDaRodada[k + 1] = diaDe(d); });
+  if (comp.tabela) for (const j of comp.tabela) if (j.data) diaDaRodada[j.rodada] = Math.max(diaDaRodada[j.rodada] ?? 0, diaDe(j.data));
+  const diaDaFase = Object.fromEntries(Object.keys(F).map(k => [k, ultimo(F[k])]));
+  if (F.semi && F.acesso) diaDaFase.semi = Math.max(ultimo(F.semi), ultimo(F.acesso));
+  return { comp, times, n, idx, todos: times.map((_, i) => i), at0, df0, gols, jogos, pares, fixos, rodadaReal, rodadas, maxJogos: Math.max(...porTime), sigma: cfg.drift, volta: voltasDe(times, estado, cfg), grupos, nPos: grupos ? grupos[0].length : n,
+    diaDaRodada, diaDaFase, dias: [...diaDaRodada, ...Object.values(diaDaFase)].filter(d => d !== undefined),
+    // só com turno e returno em pontos corridos: rodadas = jogos por time, e a ordem dos jogos é a das rodadas
+    semObj: jogos && !grupos && semObjDe(comp, cfg) ? { ...semObjDe(comp, cfg), rodadas } : null };
 }
 
 // ------------------------------------------------------------------------- formatos
@@ -138,7 +154,7 @@ const FORMATOS = {
     const T2 = novaCampanha(n), ch2 = chaves(n, S.rndD);
     const jogos = grupos.flatMap((g, gi) => turnoEReturno(g).map(j => ({ c: j.casa, f: j.fora, r: S.rodadas + j.rodada, grupo: gi }))).sort((a, b) => a.r - b.r);
     const reg = S.det ? [] : null;
-    faseDeLiga({ n, jogos, fixos: null, at: S.at, df: S.df, gols: S.gols, sigma: S.sigma, volta: S.volta, base: S.base, rodadaReal: S.rodadaReal, rnd: S.rnd, T: T2, registro: reg });
+    faseDeLiga({ n, jogos, fixos: null, at: S.at, df: S.df, gols: S.gols, sigma: S.sigma, volta: S.volta, base: S.base, rodadaReal: S.rodadaReal, rnd: S.rnd, T: T2, registro: reg, dias: S.prep.diaDaRodada, cur: S.cur });
     const final2 = grupos.map(g => ordenar(T2, g, 'cbf', ch2));
     // a final: decide em casa quem somou mais pontos nas duas fases; no empate, a 1ª fase
     const [x, y] = [final2[0][0], final2[1][0]], tot = i => S.T.P[i] + T2.P[i], pos = i => ord.indexOf(i);
@@ -197,11 +213,13 @@ export function temporada(prep, rnd, rndD, registrar = false) {
     jogos = mandos.map(([c, f], k) => ({ c, f, r: prep.pares[k].r }));
   }
   const base = { at0: prep.at0, df0: prep.df0 }; // para onde o drift volta, quando volta (cfg.volta < 1)
-  faseDeLiga({ n, jogos, fixos: prep.fixos, at, df, gols: prep.gols, sigma: prep.sigma, volta: prep.volta, base, rodadaReal: prep.rodadaReal, rnd, T, registro: det?.liga });
+  const so = prep.semObj ? { ...prep.semObj, fl: new Uint8Array(n), conta: new Uint8Array(n), contra: new Uint8Array(n) } : null;
+  const cur = prep.unico ? prep.unico.abrir() : null; // o sorteio único, na simulação conjunta do ano
+  faseDeLiga({ n, jogos, fixos: prep.fixos, at, df, gols: prep.gols, sigma: prep.sigma, volta: prep.volta, base, rodadaReal: prep.rodadaReal, rnd, T, registro: det?.liga, so, dias: prep.diaDaRodada, cur });
   const ord = ordenar(T, prep.todos, comp.desempate, chave), ptsLiga = Int16Array.from(T.P);
   const liga = det ? ord.map(i => ({ i, P: T.P[i], J: T.J[i], V: T.V[i], SG: T.SG[i], GP: T.GP[i] })) : null;
-  const r = FORMATOS[comp.formato]({ comp, prep, n, at, df, T, ord, chave, rnd, rndD, det, gols: prep.gols, sigma: prep.sigma, volta: prep.volta, base, rodadaReal: prep.rodadaReal, rodadas: prep.rodadas });
-  return { ord, pos: r.pos || null, ptsLiga, ev: r.ev, cruz: r.cruz, geral: r.geral || null, detalhe: det && { ...det, classificacao: prep.grupos ? [] : liga } };
+  const r = FORMATOS[comp.formato]({ comp, prep, n, at, df, T, ord, chave, rnd, rndD, det, gols: prep.gols, sigma: prep.sigma, volta: prep.volta, base, rodadaReal: prep.rodadaReal, rodadas: prep.rodadas, cur });
+  return { ord, pos: r.pos || null, ptsLiga, ev: r.ev, cruz: r.cruz, geral: r.geral || null, so, detalhe: det && { ...det, classificacao: prep.grupos ? [] : liga } };
 }
 
 // ---------------------------------------------------------------------- Monte Carlo
@@ -216,8 +234,10 @@ export function simMC(comp, estado, { nS, seed = 2027, reais = [], cfg = CFG_MOD
   const prep = preparar(comp, estado, cfg, reais), { n, times } = prep, nPos = prep.nPos, tam = 3 * prep.maxJogos + 1;
   const rnd = mulberry32(seed), rndD = mulberry32((seed ^ 0x5bd1e995) >>> 0);
   const posF = new Int32Array(n * nPos), hist = new Int32Array(n * tam), histPos = new Int32Array(nPos * tam), soma = new Float64Array(n), vezes = new Int32Array(n), ev = {}, adv = {};
+  const soT = new Int32Array(n), soJ = new Int32Array(n), soC = new Int32Array(n); // sem objetivo: temporadas com ao menos um jogo, jogos, jogos contra
   for (let s = 0; s < nS; s++) {
     const R = temporada(prep, rnd, rndD);
+    if (R.so) for (let i = 0; i < n; i++) { if (R.so.conta[i]) soT[i]++; soJ[i] += R.so.conta[i]; soC[i] += R.so.contra[i]; }
     // posição na tabela: a da liga, ou a do grupo (Série D, copas continentais; −1 = não jogou a fase)
     if (R.pos) { for (let i = 0; i < n; i++) { const q = R.pos[i]; if (q < 0) continue; const p = R.ptsLiga[i]; posF[i * nPos + q]++; hist[i * tam + p]++; histPos[q * tam + p]++; soma[i] += p; vezes[i]++; } }
     else if (R.ord) { for (let pos = 0; pos < n; pos++) { const i = R.ord[pos], p = R.ptsLiga[i]; posF[i * n + pos]++; hist[i * tam + p]++; histPos[pos * tam + p]++; soma[i] += p; vezes[i]++; } }
@@ -231,6 +251,7 @@ export function simMC(comp, estado, { nS, seed = 2027, reais = [], cfg = CFG_MOD
       time: t, pts: v ? soma[i] / v : 0, p10: v ? pctl(hist, i * tam, tam, v, 0.1) : 0, p50: v ? pctl(hist, i * tam, tam, v, 0.5) : 0, p90: v ? pctl(hist, i * tam, tam, v, 0.9) : 0, posF: pf,
       zonas: Object.fromEntries(comp.zonas.map(z => [z.id, pf.slice(z.de - 1, z.ate).reduce((a, b) => a + b, 0)])),
       ev: Object.fromEntries(Object.entries(ev).map(([k, c]) => [k, pc(c[i])])),
+      ...(prep.semObj ? { semObj: { temporadas: pc(soT[i]), jogos: soJ[i] / nS, contra: soC[i] / nS } } : {}),
       adv: Object.fromEntries(Object.entries(adv).map(([fase, m]) => [fase, times.map((o, j) => [o, pc(m[i * n + j])]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1])]))
     };
   });
@@ -244,7 +265,7 @@ export function simMC(comp, estado, { nS, seed = 2027, reais = [], cfg = CFG_MOD
 // Uma temporada só, com a semente dada, em nomes (para a tela).
 export function umaTemporada(comp, estado, seed, { reais = [], cfg = CFG_MODELO } = {}) {
   const prep = preparar(comp, estado, cfg, reais), R = temporada(prep, mulberry32(seed), mulberry32((seed ^ 0x5bd1e995) >>> 0), true), t = prep.times, d = R.detalhe;
-  const jogo = j => ({ casa: t[j.c], fora: t[j.f], rodada: j.r, gc: j.gc, gf: j.gf, real: j.real });
+  const jogo = j => ({ casa: t[j.c], fora: t[j.f], rodada: j.r, gc: j.gc, gf: j.gf, real: j.real, ...(j.so ? { semObjetivo: t[j.so === 1 ? j.c : j.f] } : {}) });
   const conf = c => ({ fase: c.fase, melhor: t[c.melhor], pior: t[c.pior], jogos: c.jogos.map(jogo), penaltis: c.penaltis, vencedor: t[c.vencedor] });
   const linha = l => ({ time: t[l.i], P: l.P, J: l.J, V: l.V, SG: l.SG, GP: l.GP });
   const fases = d.fases.map(f => (f.fase === 'quadrangulares'
