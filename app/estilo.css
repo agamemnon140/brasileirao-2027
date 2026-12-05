@@ -117,6 +117,13 @@ tr.favorito th.clube { box-shadow: inset 4px 0 0 var(--marca); padding-left: 10p
 tr.corte td, tr.corte th { border-bottom: 2px solid var(--tinta); }
 .chance { background: color-mix(in oklab, var(--hi) calc(var(--f) * 1%), var(--lo)); border-left: 2px solid var(--superficie); min-width: 3em; }
 /* Copa do Brasil, fases antes das oitavas: traço antes da fase em que o clube entra; "entra" nela. */
+/* Classificação atual: a borda esquerda na cor da zona. */
+table.atual td, table.atual th { padding: 6px 5px; }
+table.atual tr.z-bom td.pos { box-shadow: inset 3px 0 0 var(--bom-hi); }
+table.atual tr.z-ruim td.pos { box-shadow: inset 3px 0 0 var(--ruim-hi); }
+table.atual tr.z-neutro td.pos { box-shadow: inset 3px 0 0 var(--neutro-hi); }
+.lista-clubes { display: grid; gap: 3px; font-size: 0.875rem; }
+.lista-clubes .favorito { font-weight: 750; }
 td.col-total, th.col-total { border-left: 2px solid var(--regua); }
 td.antes, td.entra { color: var(--tinta-2); text-align: center; font-size: 0.75rem; border-left: 2px solid var(--superficie); background: var(--neutro-lo); }
 th.inicial, td.antes, td.entra { min-width: 2.6em; }

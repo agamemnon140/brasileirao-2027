@@ -456,8 +456,92 @@ function Evolucao({ comp, proj, favorito }) {
 // ------------------------------------------------------------------ registro
 
 // `quando(comp)` diz se a seção existe naquela competição.
+// ------------------------------------------------------------------ classificação atual
+
+// A tabela com os jogos de 2027 que já têm placar. Antes da bola rolar, zerada e em ordem
+// alfabética. Desempate: pontos, vitórias, saldo, gols pró (o confronto direto e o sorteio, que
+// a simulação usa, ficam de fora: com a tabela parcial não fazem sentido).
+function tabelaAtual(times, jogos) {
+  const T = Object.fromEntries(times.map(t => [t, { time: t, P: 0, J: 0, V: 0, E: 0, D: 0, GP: 0, GC: 0 }]));
+  for (const g of jogos) {
+    const c = T[g.casa], f = T[g.fora];
+    if (!c || !f || g.gc === null || g.gf === null || g.gc === undefined || g.gf === undefined) continue;
+    c.J++; f.J++; c.GP += g.gc; c.GC += g.gf; f.GP += g.gf; f.GC += g.gc;
+    if (g.gc > g.gf) { c.V++; c.P += 3; f.D++; } else if (g.gc < g.gf) { f.V++; f.P += 3; c.D++; } else { c.E++; f.E++; c.P++; f.P++; }
+  }
+  return Object.values(T).sort((a, b) => b.P - a.P || b.V - a.V || b.GP - b.GC - (a.GP - a.GC) || b.GP - a.GP || a.time.localeCompare(b.time, 'pt-BR'));
+}
+// A zona de uma posição (sem o título, que é só o 1º): a cor da borda da linha.
+const zonaDe = (comp, p) => comp.zonas.find(z => z.id !== 'titulo' && p >= z.de && p <= z.ate);
+
+function TabelaAtual({ comp, linhas, favorito }) {
+  return (
+    <div className="rolagem"><table className="atual">
+      <thead><tr><th className="pos" /><th className="clube">Clube</th>{['P', 'J', 'V', 'E', 'D', 'GP', 'GC', 'SG'].map(c => <th key={c}>{c}</th>)}</tr></thead>
+      <tbody>{linhas.map((x, i) => { const z = zonaDe(comp, i + 1); return (
+        <tr key={x.time} className={`${x.time === favorito ? 'favorito' : ''}${z ? ` z-${z.tom}` : ''}`} title={z ? z.rotulo : undefined}>
+          <td className="pos">{i + 1}</td><th scope="row" className="clube"><Nome t={x.time} /></th>
+          <td><strong>{x.P}</strong></td><td>{x.J}</td><td>{x.V}</td><td>{x.E}</td><td>{x.D}</td><td>{x.GP}</td><td>{x.GC}</td><td>{x.GP - x.GC > 0 ? '+' : ''}{x.GP - x.GC}</td>
+        </tr>
+      ); })}</tbody>
+    </table></div>
+  );
+}
+
+// Potes do sorteio dos grupos de uma copa continental, como o motor monta (engine/copas.mjs,
+// montarPotes): quem entra direto, o campeão da edição anterior à frente e os demais pela
+// posição no ranking da Conmebol; quem não tem posição vai atrás, em ordem sorteada a cada
+// simulação; quem vem das fases anteriores fecha o último pote.
+function potesProvaveis(comp) {
+  const R = comp.potes.ordem, campeao = comp.potes.campeao, diretos = comp.entradas.grupos;
+  const peso = t => (t === campeao ? 0 : R[t] ?? Infinity);
+  return [...diretos].sort((a, b) => peso(a) - peso(b) || a.localeCompare(b, 'pt-BR'));
+}
+
+function Classificacao({ comp, favorito }) {
+  const jogos = ENTRADAS.resultados.filter(g => g.comp === comp.id), comPlacar = jogos.filter(g => g.gc !== null && g.gc !== undefined).length;
+  const aviso = <p className="estado">{comPlacar ? `${comPlacar} jogos com placar.` : 'Nenhum jogo de 2027 com placar ainda: a tabela está zerada, em ordem alfabética.'} As cores na borda marcam as zonas.</p>;
+  if (comp.tipo !== 'copa') {
+    if (comp.grupos) return (<>{aviso}<div className="cartoes">{comp.grupos.map(g => (
+      <div className="cartao" key={g.id}><h3>Grupo {g.id} <span className="apagado pequeno">{g.regiao}</span></h3><TabelaAtual comp={comp} linhas={tabelaAtual(g.times, jogos)} favorito={favorito} /></div>
+    ))}</div></>);
+    return <>{aviso}<TabelaAtual comp={comp} linhas={tabelaAtual(comp.times, jogos)} favorito={favorito} /></>;
+  }
+  // copas: quem entra em cada fase e, nas continentais, os potes dos grupos
+  const E = comp.entradas || {}, nomeFase = id => comp.fases?.find(f => f.id === id)?.nome || ({ fase1: 'Fase 1', fase2: 'Fase 2', fase3: 'Fase 3', grupos: 'Fase de grupos' })[id] || id;
+  const listas = Object.entries(E).map(([id, v]) => [id, Array.isArray(v) ? v : Object.values(v).flat()]);
+  const lista = L => <div className="lista-clubes">{L.map(t => <div key={t} className={t === favorito ? 'favorito' : ''}><Nome t={t} />{comp.potes?.ordem[t] ? <span className="apagado pequeno"> {comp.potes.ordem[t]}º</span> : null}</div>)}</div>;
+  let potes = null;
+  if (comp.potes && comp.formato === 'libertadores') {
+    const P = potesProvaveis(comp), nG = (P.length + 4) / 4;
+    potes = (<>
+      <h2>Potes prováveis do sorteio dos grupos</h2>
+      <p>O campeão de 2026 ({comp.potes.campeao}) à frente e os demais que entram direto pela posição no ranking da Conmebol ({comp.potes.fonte}, {dataBR(comp.potes.publicadoEm)}); ao lado do nome, a posição. Quem não tem posição entra atrás, em ordem sorteada; os quatro que passam da Fase 3 fecham o pote 4. Sem dois clubes do mesmo país no grupo, a não ser os que vêm da Fase 3.</p>
+      <div className="cartoes estreitos">{[0, 1, 2, 3].map(k => (
+        <div className="cartao" key={k}><h3>Pote {k + 1}</h3>{lista(P.slice(k * nG, k < 3 ? (k + 1) * nG : undefined))}{k === 3 && <p className="pequeno apagado" style={{ margin: '4px 0 0' }}>+ os 4 que passam da Fase 3</p>}</div>
+      ))}</div>
+    </>);
+  } else if (comp.potes) {
+    const P = potesProvaveis(comp);
+    potes = (<>
+      <h2>Ordem para os potes do sorteio dos grupos</h2>
+      <p>Os grupos têm 32 clubes: os {P.length} que entram direto, os 16 que passam da Fase 1 e os 4 terceiros colocados que descem da Libertadores, que fecham o pote 4. Os 28 primeiros enchem os potes pela posição no ranking da Conmebol ({dataBR(comp.potes.publicadoEm)}); quem passa da Fase 1 também entra por ela, então os potes só se fecham depois da Fase 1. Os que entram direto, na ordem do ranking:</p>
+      {lista(P)}
+    </>);
+  }
+  return (
+    <>
+      <p className="estado">{comPlacar ? `${comPlacar} jogos com placar.` : 'Nenhum jogo de 2027 com placar ainda.'}{comp.projetada ? ' Participantes projetados: a lista oficial ainda não saiu.' : ''}</p>
+      <h2>Quem entra em cada fase</h2>
+      <div className="cartoes estreitos">{listas.map(([id, L]) => <div className="cartao" key={id}><h3>{nomeFase(id)} <span className="apagado pequeno">{L.length} clubes</span></h3>{lista(L)}</div>)}</div>
+      {potes}
+    </>
+  );
+}
+
 export const SECOES = [
   { id: 'projecao', nome: 'Projeção', componente: Projecao },
+  { id: 'classificacao', nome: comp => (comp.tipo === 'copa' ? 'Fases e potes' : 'Classificação'), componente: Classificacao },
   { id: 'jogos', nome: 'Jogos', componente: Jogos },
   { id: 'matamata', nome: 'Mata-mata', componente: MataMata, quando: comp => comp.formato !== 'pontosCorridos' },
   { id: 'temporada', nome: 'Uma temporada', componente: Temporada },
