@@ -918,7 +918,8 @@ copa (time poupado). Para um clube de copa, 10 a 15 jogos assim por ano, 1 a 1,5
 temporada. Mas passa no limite, foi uma de quatro marcas medidas, e com janela de 3 dias não
 passa (−0,050 [−0,159; +0,056]); com 5 dias dá −0,095 [−0,187; −0,001], 5/5. Não entra no
 motor por ora: o teste que decide é a régua R1 (prever melhor os jogos de 2026 com o ajuste
-treinado em 2022–2025), e ele só faz sentido com as datas de 2027, que ainda não existem.
+treinado em 2022–2025), que dá para rodar já com as datas de 2022–2026; usar o ajuste nas
+projeções de 2027 pede o calendário de 2027, que ainda não existe.
 
 ## Ordem do trabalho
 
