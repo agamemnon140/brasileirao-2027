@@ -1031,6 +1031,114 @@ média. O efeito medido nessas rodadas (−0,10 ponto por jogo, no limite) conti
 modelo; a régua R1 desse ajuste (decisão 11) ainda não rodou. O relógio comum para um drift só
 por clube também passa a ter de onde tirar as datas; não foi feito.
 
+### A forma é do clube: a regra empírica de 05/12 (engine/forma.mjs)
+
+O parágrafo "O que o motor faz hoje", acima, descreve o motor até a manhã de 05/12. À tarde o
+dono trocou a bateria de testes que um relógio de calendário pediria por uma regra empírica
+("parece muito teste para pouco tempo. podemos assumir uma regra empírica?") e aprovou a
+proposta ("ficaria basicamente um sorteio só certo? se sim pode avançar"). **É premissa,
+rotulada na tela; não saiu de medida.**
+
+1. **A forma é do clube.** A volta do drift deixa de ser da competição e passa a ser a da
+   série do clube: presa (0,95) para os clubes das Séries A, B e C em qualquer competição;
+   solta para os da D, os sem série, os estrangeiros e as vagas sem nome. Nas ligas nacionais
+   nada muda (todo clube de uma liga é da série). Mudam as copas e o Paulistão, onde todos eram
+   soltos.
+2. **O sorteio é do clube.** Na simulação conjunta do ano (a visão de 2028), cada clube tem um
+   caminho só de forma: um passeio para o ataque e um para a defesa, dia a dia. Cada competição
+   lê dele o ruído do seu passo de drift: o que o clube ganhou ou perdeu entre a data do passo
+   anterior daquela competição e a data deste, dividido pela raiz dos dias. As datas são as
+   datas-base do calendário da CBF (rodada a rodada nas ligas; a última data de cada fase nas
+   copas e no mata-mata da Série D; a tabela oficial no Paulistão A1). O caminho parte de
+   01/01/2027 ou, com a temporada em curso, do último jogo com placar.
+
+**Por que não foi preciso medir o drift de novo.** O relógio de cada competição não mudou: um
+passo de 0,12 por rodada nas ligas e por data de jogo nas copas, com a volta de cada clube. O
+calendário só alinha os sorteios. O ruído lido do caminho é um sorteio normal como o de antes,
+e passos de períodos que não se sobrepõem são independentes; por isso a chance de cada
+competição, olhada sozinha, é a mesma com ou sem o sorteio único. Conferido: Séries A, B, C e
+D saem **iguais número por número** às de antes; nos testes, a correlação entre passos tem o
+valor da sobreposição dos períodos (`test/forma.test.mjs`). Só ganha caminho o clube com passos
+em duas ou mais competições (141 na simulação conjunta); os demais sorteiam como sempre. A
+Libertadores que a Sul-Americana simula por dentro, para saber quem desce, lê o mesmo caminho.
+
+**O que muda nos números** (20.000 temporadas; antes → depois).
+
+| | Antes | Depois | Observação |
+|---|---|---|---|
+| Séries A, B, C e D | | iguais | número por número |
+| Copa do Brasil, título do Flamengo | 12,8% | 13,6% | Série A somada: 95,0% → 96,1% |
+| Libertadores, título do Flamengo | 12,7% | 11,7% | brasileiros somados: **55,4% → 46,0%** |
+| Sul-Americana, título de brasileiros | 42,8% | **35,0%** | |
+| Paulistão A1, título do Palmeiras | 22,7% | 23,5% | maior mudança: 1,4 pp |
+| Paulistão A2, título de clubes de B e C | 36,5% | 33,8% | |
+| 2028, Flamengo na Libertadores | 82,5% | 79,9% | só a regra 1, com sorteio em separado: 82,6% |
+| 2028, Palmeiras na Libertadores | 73,3% | 70,6% | só a regra 1: 72,4% |
+| 2028, Cruzeiro na Libertadores | 70,2% | 67,2% | só a regra 1: 69,5% |
+
+O sorteio único tira de 2 a 3 pontos da vaga de Libertadores dos favoritos: os caminhos até a
+vaga (Brasileiro, Copa do Brasil, título continental) agora andam juntos, e um ano ruim é ruim
+em todos. Do meio da tabela para baixo a chance quase não muda. Quanto as competições passaram
+a andar juntas, em 8.000 temporadas (correlação média, por clube da Série A, entre temporadas):
+pontos no Brasileiro × fases na Copa do Brasil 0,19; × fases na Libertadores 0,28; × pontos no
+Paulistão 0,10; Copa do Brasil × Libertadores 0,12. Com sorteio em separado, zero. **O tamanho
+dessas relações é consequência da regra, não foi medido contra a realidade.**
+
+**O efeito que a proposta não trazia: brasileiro preso, estrangeiro solto.** Num mata-mata
+longo, o clube solto chega às fases finais com mais dispersão do que o preso, e quem sobrevive
+entre os soltos é quem derivou para cima. Onde o preso é muito mais forte (Série A na Copa do
+Brasil), ele ganha; onde as forças são próximas (brasileiros e argentinos na Libertadores), o
+solto ganha. A regra como aprovada passa 9 pontos do título da Libertadores e 8 do da
+Sul-Americana para os estrangeiros. A alternativa é tratar o estrangeiro como clube de primeira
+divisão, preso como um de Série A (chave `voltaDoEstrangeiro` em `engine/config.mjs`, hoje 1):
+
+| Título de brasileiros | Antes (todos soltos) | Como aprovado (estrangeiro solto) | Estrangeiro preso |
+|---|---|---|---|
+| Libertadores | 55,4% | 46,0% | 61,5% |
+| Flamengo na Libertadores | 12,7% | 11,7% | 15,4% |
+| Sul-Americana | 42,8% | 35,0% | 45,6% |
+
+O que a medida diz, com a régua K de 04/12 e a forma nova no teste das copas: nada que separe
+as três (todas "igual"). Ao lado: em cinco Libertadores os brasileiros ganharam cinco; o
+modelo anunciava 3,3 com todos soltos, anuncia 3,1 com a regra aprovada e 3,5 com todos presos,
+e só na Libertadores o preso de 0,95 encosta em "melhor" (−0,0004 [−0,0007; −0,0000]). Na
+Sul-Americana o preso tem a estimativa pontual do outro lado (+0,0001), quatro vezes menor.
+**Fica como aprovado até o dono decidir**; a recomendação do Claude é prender o estrangeiro,
+porque a diferença entre brasileiros e estrangeiros na mesma copa deveria vir da força medida,
+não de um efeito lateral de uma regra feita para as ligas brasileiras.
+
+**O teste das copas, refeito** (`node eval/copas_horizonte.mjs`, mesma régua K). Entrou a
+forma "por clube (no ar)": preso de 0,95 para quem estava nas Séries A, B ou C no ano, solto
+para os demais. E saiu um erro da base: a volta das oitavas da Sul-Americana de 2023, Defensa y
+Justicia × Emelec, jogada em 08/08/2023, está na Wikipédia com o ano de 2022. Na rodada de
+04/12 isso fez o corte SULA16 de 2023 usar a força do começo do ano e trocar o mando da volta
+nesse confronto, igual para todas as formas. Corrigido dentro do estudo (os outros estudos leem
+a base como está: é um jogo em 1.560). Os números da tabela de 04/12 mudam na quarta casa e a
+leitura é a mesma:
+
+| Forma | K1: Brier a 4+ datas, contra o solto | Títulos dos favoritos: anunciado · ocorrido | Brasileiros campeões da Libertadores (ocorreram 5) |
+|---|---|---|---|
+| solto 15 (no ar até 05/12) | 0,0987 | 5,0 · 5 | 3,3 |
+| **por clube (no ar)** | +0,0000 [−0,0001; +0,0001] igual | 5,0 · 5 | 3,1 |
+| preso 0,95 | −0,0001 [−0,0003; +0,0000] igual | 5,2 · 5 | 3,5 |
+| preso 0,90 | −0,0002 [−0,0005; +0,0001] igual | 5,3 · 5 | 3,6 |
+| drift 30 | +0,0013 [+0,0001; +0,0026] **pior** | 3,8 · 5 | 2,5 |
+| drift 10 | −0,0001 [−0,0005; +0,0002] igual | 5,4 · 5 | 3,6 |
+| drift 5 | −0,0001 [−0,0007; +0,0005] igual | 5,7 · 5 | 3,8 |
+| sem drift | −0,0001 [−0,0008; +0,0006] igual | 5,9 · 5 | 3,9 |
+| solto 15, réplica com outra semente | −0,0000 [−0,0002; +0,0001] | 5,0 · 5 | 3,3 |
+
+Pela régua, a forma que vai ao ar **serve** (não é pior em K1, passa em K2) e não é melhor que
+a solta: a régua não a escolhe nem a veta. O Paulistão continua sem medida.
+
+**O que ficou de fora, de propósito.** O relógio de calendário (drift por dia, igual em todas
+as competições) não foi adotado: pediria medir de novo o tamanho do drift nas ligas (réguas H e
+S) e nas copas (K). Na Copa do Brasil valem as datas da 1ª janela para todos os clubes. A
+Fase 1 da Libertadores e a da Sul-Americana, sem brasileiros, não estão no calendário da CBF e
+seguem com data aproximada. As projeções de cada competição em separado (a tela Competições e o
+"e se") não usam o sorteio único: ali ele não muda nada. `projetar2028(..., { sorteioUnico:
+false })` refaz a conta de antes, para comparar.
+
 ### Tela de 05/12
 
 - **Projeção** ganhou vistas além da tabela de chances: **Pontos** (de p10 a p90 de cada clube
@@ -1047,6 +1155,9 @@ por clube também passa a ter de onde tirar as datas; não foi feito.
   clube nos 4 dias seguintes.
 - **Uma temporada**: o jogo em que o ajuste agiu leva a marca "(clube sem objetivo)".
 - **Ajustes**: chave "Time sem objetivo nas rodadas finais".
+- **Premissas** das copas, do Paulistão e da visão de 2028: "a forma é do clube", com o que
+  foi e o que não foi medido; nas copas continentais, o quanto pesa o estrangeiro solto ou
+  preso. Em Ajustes, a "Publicada" da incerteza passa a dizer que segue o clube.
 
 ### Escudos (05/12/2026)
 
@@ -1095,8 +1206,10 @@ Pedido do dono: buscar o escudo de cada clube e usá-lo para ilustrar o app.
    Feitos em 04/12 (`eval/longa.mjs`, Série A de 2007 a 2026): o horizonte longo do drift e a
    forma que volta; memória de mais de um ano e ataque e defesa herdados (não passam).
    Feito em 04/12: o drift nas quatro séries antes da 1ª rodada (`eval/horizonte_series.mjs`)
-   e nas copas (`eval/copas_horizonte.mjs`). Faltam: a parte do sorteio na porteira de
-   mata-mata, "poupar jogadores", xG (sem fonte legível).
+   e nas copas (`eval/copas_horizonte.mjs`). Feito em 05/12: a forma por clube no teste das
+   copas (serve, igual à solta). Faltam: a parte do sorteio na porteira de mata-mata, "poupar
+   jogadores", xG (sem fonte legível). **Decisão em aberto com o dono (05/12): estrangeiro
+   solto, como aprovado, ou preso.**
 5. Feito em 03/12: navegação nova e as três direções de cor, no app; Gramado é o padrão.
 6. Ingestão: API da CBF, Conmebol, Paulistão por duas fontes; ligar o porteiro ao gatilho
    diário. A projeção e o arquivo de previsões pela Action já existem (workflow "Publicar").

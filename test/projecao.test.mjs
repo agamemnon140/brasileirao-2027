@@ -5,8 +5,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { lerEntradas, impressoes, lerPrevisoes, evolucaoDe } from '../scripts/projecao.mjs';
-import { projetarCompeticao, composicao2028, colunasDe, valorDe, variacao, normalizarRegistro, comNumeros, N_SIMS, AJUSTES_PADRAO, cfgDe, mesmoModelo, VOLTAS } from '../engine/projecao.mjs';
-import { voltaDe, semObjDe } from '../engine/competicoes.mjs';
+import { projetarCompeticao, composicao2028, colunasDe, valorDe, variacao, normalizarRegistro, comNumeros, N_SIMS, AJUSTES_PADRAO, cfgDe, mesmoModelo, VOLTAS, estadoDe } from '../engine/projecao.mjs';
+import { voltasDe, semObjDe } from '../engine/competicoes.mjs';
 import { faseDeLiga, novaCampanha, semObjetivo } from '../engine/simulacao.mjs';
 import { mulberry32 } from '../engine/rng.mjs';
 
@@ -38,10 +38,13 @@ test('arquivo de previsões: começa nas duas linhas do paulistao-2027, só cres
 test('evolucao.json está em dia e a linha antiga do Paulistão é lida no formato de hoje', () => {
   assert.equal(txt('data/2027/evolucao.json'), JSON.stringify(evolucaoDe(previsoes, E)) + '\n');
   const ev = JSON.parse(txt('data/2027/evolucao.json')).competicoes;
-  assert.equal(ev.A1.length, 2); assert.ok(ev.A1[0].partida.includes('paulistao-2027'));
+  // Paulistão: a de 14/11 (semente antiga), a do fechamento e a de 05/12 (a volta é do clube)
+  assert.equal(ev.A1.length, 3); assert.ok(ev.A1[0].partida.includes('paulistao-2027'));
   const cols = colunasDe(comps.find(c => c.id === 'A1')), i = 1 + cols.findIndex(c => c.id === 'titulo');
   assert.equal(ev.A1[0].times.Palmeiras[i], 30.47, 'título do Palmeiras na projeção de 14/11');
-  assert.equal(ev.A1[1].times.Palmeiras[i], proj.competicoes.A1.linhas.find(l => l.time === 'Palmeiras').ev.titulo);
+  assert.equal(ev.A1[2].times.Palmeiras[i], proj.competicoes.A1.linhas.find(l => l.time === 'Palmeiras').ev.titulo);
+  assert.deepEqual(previsoes.filter(x => x.competicao === 'A1').map(x => x.config?.volta ?? null), [null, null, 'por clube']);
+  for (const id of ['CB', 'LIB', 'SULA', 'A2']) assert.equal(previsoes.filter(x => x.competicao === id).at(-1).config.volta, 'por clube', id);
   // Série A: a primeira previsão (incerteza solta) e a de 04/12, com a incerteza presa
   // e a de 05/12, com o ajuste do time sem objetivo (decisão 5)
   assert.equal(ev.A.length, 3);
@@ -55,7 +58,7 @@ test('variação desde a previsão anterior: pontos percentuais por coluna', () 
   const comp = comps.find(c => c.id === 'A1'), cols = colunasDe(comp), ant = normalizarRegistro(previsoes.filter(x => x.competicao === 'A1').at(-2));
   const v = variacao(proj.competicoes.A1, ant, cols), pal = proj.competicoes.A1.linhas.find(l => l.time === 'Palmeiras');
   assert.equal(v.desde, ant.quando);
-  assert.equal(v.porTime.Palmeiras.titulo, +(pal.ev.titulo - 30.47).toFixed(2));
+  assert.equal(v.porTime.Palmeiras.titulo, +(pal.ev.titulo - ant.times.Palmeiras.ev.titulo).toFixed(2));
   assert.equal(v.porTime.Palmeiras.classificado, +(valorDe(pal, cols[0]) - ant.times.Palmeiras.zonas.classificado).toFixed(2));
   assert.equal(variacao(proj.competicoes.A, null, colunasDe(comps[0])), null);
 });
@@ -72,13 +75,25 @@ test('2028: clube das Séries A a C soma 100% entre as séries; as séries fecha
   assert.equal(c.series.A[0], 'Flamengo');
 });
 
-test('incerteza por competição (decisão de 04/12): presa nas Séries A, B e C, solta no resto; o ajuste da tela vale para todas', () => {
+test('incerteza (decisões de 04/12 e 05/12): a volta é do clube, presa para quem é das Séries A, B e C e solta para os demais; o ajuste da tela vale para todos', () => {
   assert.deepEqual(AJUSTES_PADRAO, { preset: 'conservador', drift: 15, volta: null, semObj: true }); assert.deepEqual(VOLTAS, [null, 1, 0.95]);
   assert.equal(cfgDe().volta, null); assert.equal(cfgDe({ preset: 'base', drift: 30, volta: 0.95 }).volta, 0.95); assert.equal(cfgDe({ preset: 'base', drift: 30 }).volta, null, 'ajuste guardado sem o campo');
   assert.ok(mesmoModelo({ preset: 'conservador', drift: 15 }) && mesmoModelo(AJUSTES_PADRAO) && !mesmoModelo({ ...AJUSTES_PADRAO, volta: 0.95 }) && !mesmoModelo({ ...AJUSTES_PADRAO, volta: 1 }) && !mesmoModelo({ ...AJUSTES_PADRAO, drift: 0 }));
   const E = lerEntradas(), C = Object.fromEntries(E.competicoes.map(c => [c.id, c])), cfg = cfgDe();
-  assert.deepEqual(Object.keys(C).map(id => [id, voltaDe(C[id], cfg)]), [['A', 0.95], ['B', 0.95], ['C', 0.95], ['D', 1], ['CB', 1], ['LIB', 1], ['SULA', 1], ['A1', 1], ['A2', 1]]);
-  assert.equal(voltaDe(C.A, cfgDe({ ...AJUSTES_PADRAO, volta: 1 })), 1); assert.equal(voltaDe(C.D, cfgDe({ ...AJUSTES_PADRAO, volta: 0.95 })), 0.95);
+  // nas ligas nacionais todos os clubes são da série: um número só, o de 04/12
+  const estado = estadoDe(E), v = (id, c = cfg) => voltasDe(C[id].times, estado, c);
+  assert.deepEqual(estado.voltaDaSerie, { A: 0.95, B: 0.95, C: 0.95, D: 1 });
+  assert.deepEqual(['A', 'B', 'C', 'D'].map(id => v(id)), [0.95, 0.95, 0.95, 1]);
+  // copas e estaduais misturam séries: cada clube leva a da sua (05/12); sem série, estrangeiro e vaga ficam soltos
+  for (const id of ['CB', 'LIB', 'SULA', 'A1', 'A2']) {
+    const w = v(id); assert.ok(w instanceof Float64Array, id);
+    C[id].times.forEach((t, i) => assert.equal(w[i], ['A', 'B', 'C'].includes(E.clubes[t].serie) ? 0.95 : 1, `${id}: ${t}`));
+  }
+  const noA1 = t => v('A1')[C.A1.times.indexOf(t)], semSerie = C.A1.times.find(t => !E.clubes[t].serie), daD = C.A1.times.find(t => E.clubes[t].serie === 'D');
+  assert.equal(noA1('Palmeiras'), 0.95); assert.equal(noA1(semSerie), 1); assert.equal(noA1(daD), 1);
+  assert.equal(v('LIB')[C.LIB.times.indexOf('Flamengo')], 0.95); assert.equal(v('LIB')[C.LIB.times.indexOf('Boca Juniors')], 1);
+  // o ajuste da tela vale para todos os clubes, em qualquer competição
+  for (const id of Object.keys(C)) { assert.equal(v(id, cfgDe({ ...AJUSTES_PADRAO, volta: 1 })), 1, id); assert.equal(v(id, cfgDe({ ...AJUSTES_PADRAO, volta: 0.95 })), 0.95, id); }
   const P = JSON.parse(fs.readFileSync(fileURLToPath(new URL('../data/2027/projecao.json', import.meta.url)), 'utf8'));
   assert.equal(P.ajustes.volta, null, 'a publicada usa a de cada competição');
   // Série A: a publicada (presa) contra a solta, que valeu até 04/12
@@ -93,8 +108,10 @@ test('incerteza por competição (decisão de 04/12): presa nas Séries A, B e C
   assert.ok(Math.abs(l(presa, 'São Paulo').zonas.rebaixado - l(solta, 'São Paulo').zonas.rebaixado) < 2.5);
   // o último a se salvar sobe para perto do que os campeonatos reais mostram (41 a 44 pontos nos últimos cinco anos)
   const c16 = r => r.cortes.find(c => c.zona === 'rebaixado'); assert.equal(c16(solta).pos, 16); assert.ok(c16(presa).p50 > c16(solta).p50);
-  // Série D e copas: a publicada é a solta, e o ajuste "solta em tudo" não muda nada nelas
-  assert.deepEqual(projetarCompeticao(E, 'A1', { nS: 500 }).linhas.map(x => x.pts), projetarCompeticao(E, 'A1', { nS: 500, ajustes: { ...AJUSTES_PADRAO, volta: 1 } }).linhas.map(x => x.pts));
+  // Série D: a publicada é a solta, e o ajuste "solta em tudo" não muda nada nela
+  assert.deepEqual(projetarCompeticao(E, 'D', { nS: 300 }).linhas.map(x => x.pts), projetarCompeticao(E, 'D', { nS: 300, ajustes: { ...AJUSTES_PADRAO, volta: 1 } }).linhas.map(x => x.pts));
+  // Paulistão: desde 05/12 a publicada prende os clubes de Série A, B e C; "solta em tudo" já não é igual a ela
+  assert.notDeepEqual(projetarCompeticao(E, 'A1', { nS: 500 }).linhas.map(x => x.pts), projetarCompeticao(E, 'A1', { nS: 500, ajustes: { ...AJUSTES_PADRAO, volta: 1 } }).linhas.map(x => x.pts));
 });
 
 test('time sem objetivo (decisão 5): a regra do app de 2026, só nas Séries A e B, com chave nos ajustes', () => {

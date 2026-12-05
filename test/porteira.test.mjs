@@ -64,5 +64,10 @@ test('drift nas copas (eval/copas_horizonte.mjs): nenhuma forma é melhor que a 
   assert.equal(K.ruido.veredito, 'igual'); assert.ok(Math.abs(K.ruido.replica.media) < 0.0001 && Math.abs(F['drift 30'].k1.media) > 10 * Math.abs(K.ruido.replica.media));
   assert.ok(Math.abs(F['preso 0,95'].k1.media) < 0.0003 && F['preso 0,95'].k1.hi >= 0, 'o preso de 0,95 não se distingue do solto');
   // a até duas datas, nenhuma forma difere
-  assert.ok(Object.values(F).every(x => !x.k3 || Math.abs(x.k3.media) <= 0.00025));
+  assert.ok(Object.entries(F).every(([n, x]) => !x.k3 || Math.abs(x.k3.media) <= (n.includes('réplica') ? 0.0005 : 0.00025)), 'com os mesmos sorteios, até 0,00025; a réplica, com outra semente, é só ruído de sorteio');
+  // 05/12: a forma que vai ao ar (a volta é do clube) não se distingue da solta, na régua de 04/12
+  const pc = F['por clube (no ar)']; assert.equal(pc.vereditoK1, 'igual'); assert.ok(pc.serve && pc.k2 && Math.abs(pc.k1.media) < 0.0001 && pc.k1.lo < 0 && pc.k1.hi > 0);
+  assert.deepEqual(Object.keys(F).slice(0, 2), ['solto 15 (até 05/12)', 'por clube (no ar)']);
+  // ao lado, e contra a regra como aprovada: brasileiro preso e estrangeiro solto anuncia MENOS títulos de brasileiros na Libertadores (ocorreram 5 em 5) do que soltar ou prender todos
+  const L = K.brasileirosNaLibertadores; assert.ok(L['por clube (no ar)'] < L['solto 15 (até 05/12)'] && L['solto 15 (até 05/12)'] < L['preso 0,95'] && L['preso 0,95'] < 5);
 });

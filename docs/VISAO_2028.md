@@ -33,10 +33,13 @@ e as datas estão em `docs/ESTADUAIS_2027.md`.
 ## Como é calculado (`engine/ano2028.mjs`)
 
 Séries A a D, Copa do Brasil, Libertadores, Sul-Americana e Paulistão A1 são sorteados
-juntos, 20 mil vezes, e a cada temporada as regras de vaga são aplicadas ao conjunto. As
-competições continuam sorteadas em separado (o clube não leva a fase boa de uma para a
-outra); o que se junta são os resultados. O bloco sai em `projecao.json`, campo `ano2028`,
-junto com a projeção (mais cerca de 35 segundos na Action).
+juntos, 20 mil vezes, e a cada temporada as regras de vaga são aplicadas ao conjunto. Os
+jogos de cada competição são sorteados em separado, mas desde 05/12/2026 a forma é do clube
+(`engine/forma.mjs`): cada clube tem um caminho só de forma no ano, pelas datas-base do
+calendário da CBF, e a fase boa ou ruim dele vale para todas as competições que joga na mesma
+época. É premissa (regra empírica, sem medida própria); o registro está em
+`docs/DECISOES.md`, "A forma é do clube". O bloco sai em `projecao.json`, campo `ano2028`,
+junto com a projeção (mais cerca de 40 segundos na Action).
 
 | O quê | Regra | De onde veio |
 |---|---|---|

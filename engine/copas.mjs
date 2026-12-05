@@ -15,12 +15,17 @@
 //              número das ligas. Contar o drift pelo calendário (uma rodada da Série A a cada
 //              oito dias) foi testado e deixa as copas mais abertas; não foi adotado, porque
 //              seria uma premissa nova sem medida (docs/DECISOES.md).
+//              A volta do drift é do clube (engine/forma.mjs): quem é das Séries A, B e C
+//              entra preso, como na sua liga; os demais (Série D, sem série, estrangeiros,
+//              vagas) entram soltos. Na simulação conjunta do ano, o ruído de cada passo vem
+//              do caminho de forma do clube, o mesmo que as outras competições dele leem.
 //   potes      nas copas continentais, quando a competição traz `potes` (a posição dos clubes
 //              no ranking da Conmebol): os grupos saem de quatro potes e as fases preliminares
 //              têm cabeças de chave, como no sorteio de verdade. Sem `potes`, tudo ao acaso.
 //   altitude   nas copas continentais, a subida do visitante acima de 1.500 m (decisão 10).
 import { boxMuller, poissonRandom } from './core.mjs';
 import { novaCampanha, somarJogo, lambdas, ordenar, chaves, confronto, driftDe } from './simulacao.mjs';
+import { diaDe, voltaDoClube } from './forma.mjs';
 import { embaralhar, turnoEReturno } from './sorteio.mjs';
 
 // ------------------------------------------------------------------------ relógio
@@ -29,19 +34,31 @@ import { embaralhar, turnoEReturno } from './sorteio.mjs';
 // rodada de liga. Fase de grupos: um passo antes de cada rodada. Mata-mata: os passos das
 // datas da fase (um no jogo único, dois na ida e volta) entram juntos, antes da ida.
 // Com volta < 1 o desvio volta à força de partida: de cada passo de k datas sobra volta^k do
-// desvio acumulado (em ln) e o ruído das k datas entra somado. Cada passo é { s, f }.
-function relogio(fases, sigmaElo, volta = 1) {
+// desvio acumulado (em ln) e o ruído das k datas entra somado.
+// `voltas`: as voltas que existem entre os clubes da copa (a classe 0, a classe 1...). Cada
+// passo é { s, f, c, ate }: `c[k]` é o { s, f } da classe k, `s` e `f` repetem os da classe 0,
+// e `ate` é o dia da última data do passo (para o sorteio único).
+function relogio(fases, sigmaElo, voltas = [1]) {
   const sAD = sigmaElo * 0.008;
-  const passo = k => { const f = volta ** k; return { s: volta === 1 ? sAD * Math.sqrt(k) : sAD * Math.sqrt((1 - f * f) / (1 - volta * volta)), f }; };
-  return Object.fromEntries(fases.map(f => [f.id, f.jogos === 'grupos' ? f.datas.map(() => passo(1)) : passo(f.datas.length)]));
+  const um = (k, v) => { const f = v ** k; return { s: v === 1 ? sAD * Math.sqrt(k) : sAD * Math.sqrt((1 - f * f) / (1 - v * v)), f }; };
+  const passo = (k, data) => { const c = voltas.map(v => um(k, v)); return { ...c[0], c, ate: data ? diaDe(data) : undefined }; };
+  return Object.fromEntries(fases.map(f => [f.id, f.jogos === 'grupos' ? f.datas.map(d => passo(1, d)) : passo(f.datas.length, f.datas[f.datas.length - 1])]));
 }
 
 // `passo` é { s, f } (ou só o desvio s, sem volta). at0 e df0: a força de partida.
-export function driftLog(n, at, df, passo, rnd, at0 = null, df0 = null) {
-  const s = typeof passo === 'number' ? passo : passo.s, f = typeof passo === 'number' ? 1 : passo.f;
-  if (!(s > 0)) return;
-  if (f === 1) { for (let i = 0; i < n; i++) { at[i] *= Math.exp(s * boxMuller(rnd)); df[i] *= Math.exp(s * boxMuller(rnd)); } return; }
-  for (let i = 0; i < n; i++) { at[i] = at0[i] * Math.exp(f * Math.log(at[i] / at0[i]) + s * boxMuller(rnd)); df[i] = df0[i] * Math.exp(f * Math.log(df[i] / df0[i]) + s * boxMuller(rnd)); }
+// `classe[i]`: a classe de volta do clube i, quando o passo traz mais de uma (`passo.c`).
+// `cur`: o cursor do sorteio único; quem tem caminho próprio lê dele o ruído.
+export function driftLog(n, at, df, passo, rnd, at0 = null, df0 = null, classe = null, cur = null) {
+  const P = typeof passo === 'number' ? { s: passo, f: 1 } : passo;
+  if (!(P.s > 0)) return;
+  const c = classe && P.c ? P.c : null, u = cur && cur.passo(P.ate) ? cur : null;
+  for (let i = 0; i < n; i++) {
+    const q = c ? c[classe[i]] : P;
+    let za, zd;
+    if (u && u.gl[i] >= 0) { za = u.za(i); zd = u.zd(i); } else { za = boxMuller(rnd); zd = boxMuller(rnd); }
+    if (q.f === 1) { at[i] *= Math.exp(q.s * za); df[i] *= Math.exp(q.s * zd); }
+    else { at[i] = at0[i] * Math.exp(q.f * Math.log(at[i] / at0[i]) + q.s * za); df[i] = df0[i] * Math.exp(q.f * Math.log(df[i] / df0[i]) + q.s * zd); }
+  }
 }
 
 // ------------------------------------------------------------------------ sorteios
@@ -152,8 +169,11 @@ export function prepararCopa(comp, estado, cfg) {
   const A = comp.altitude || null, casasDe = t => (A && C[t].vaga && C[t].pais ? A.casas[C[t].pais] : null);
   const alt0 = Float64Array.from(times, t => C[t].alt ?? (casasDe(t) ? mediana(casasDe(t)) : 0));
   const vagas = times.map((t, i) => [i, casasDe(t)]).filter(x => x[1]);
+  // a volta é do clube: as classes de volta desta copa (a maior primeiro; 1 = solto) e a de cada clube
+  const vs = times.map(t => voltaDoClube(estado, t, cfg)), voltas = [...new Set(vs)].sort((a, b) => b - a), s = relogio(comp.fases, cfg.drift, voltas);
   const prep = { comp, times, n, idx, todos: times.map((_, i) => i), at0, df0, base, neutro, E, pais, alt0, vagas, altitude: A,
-    gols: A ? golsComAltitude(alt0, base, A.porKm, A.piso) : base, s: relogio(comp.fases, cfg.drift, cfg.volta ?? comp.volta ?? 1),
+    gols: A ? golsComAltitude(alt0, base, A.porKm, A.piso) : base, s, voltas, classe: voltas.length > 1 ? Uint8Array.from(vs, v => voltas.indexOf(v)) : null,
+    dias: Object.values(s).flat().map(x => x.ate).filter(d => d !== undefined),
     jogos: [], pares: null, fixos: null, rodadaReal: 0, rodadas: 0, maxJogos: comp.fases.some(f => f.jogos === 'grupos') ? 6 : 0, nPos: comp.fases.some(f => f.jogos === 'grupos') ? 4 : 0, sigma: cfg.drift,
     // potes: posição de cada clube no ranking da Conmebol e o campeão da edição anterior
     rank: comp.potes ? Float64Array.from(times, t => comp.potes.ordem[t] ?? SEM_RANKING) : null, campeao: comp.potes?.campeao ? idx[comp.potes.campeao] : -1 };
@@ -174,14 +194,14 @@ function abrir(prep, rnd, rndD, registrar) {
   const { n } = prep, at = Float64Array.from(prep.at0), df = Float64Array.from(prep.df0), alt = Float64Array.from(prep.alt0);
   for (const [i, cand] of prep.vagas) alt[i] = cand[Math.floor(rndD() * cand.length)];
   const A = prep.altitude, gols = A ? golsComAltitude(alt, prep.base, A.porKm, A.piso) : prep.base;
-  const S = { prep, n, at, df, alt, gols, rnd, rndD, ev: {}, cruz: [], det: registrar ? { liga: [], fases: [], grupos: null } : null };
+  const S = { prep, n, at, df, alt, gols, rnd, rndD, ev: {}, cruz: [], det: registrar ? { liga: [], fases: [], grupos: null } : null, cur: prep.unico ? prep.unico.abrir() : null };
   // um confronto: `a` é quem manda o jogo único ou decide em casa
   S.jogar = (a, b, tipo, fase) => {
     const c = confronto({ melhor: a, pior: b, tipo: tipo === 'idaVolta' ? 'idaVolta' : 'unico', at, df, gols: tipo === 'neutro' ? prep.neutro : gols, rnd, registro: S.det?.fases, fase });
     S.cruz.push(c);
     return c;
   };
-  S.passar = passo => driftLog(n, at, df, passo, rnd, prep.at0, prep.df0);
+  S.passar = passo => driftLog(n, at, df, passo, rnd, prep.at0, prep.df0, prep.classe, S.cur);
   return S;
 }
 
@@ -331,13 +351,15 @@ export const COPAS = { copaDoBrasil, libertadores, sulAmericana };
 // confrontos (test/copas.test.mjs refaz a parte da chave).
 const CRUZ_8 = [[0, 5], [1, 4], [2, 7], [3, 6]];
 export function serieD(S) {
-  const { T, chave, prep, n, at, df, gols, rnd, sigma, volta = 1, base, det } = S, pos = new Int16Array(n).fill(-1);
+  const { T, chave, prep, n, at, df, gols, rnd, sigma, volta = 1, base, det, cur = null } = S, pos = new Int16Array(n).fill(-1), dia = prep.diaDaFase || {};
+  // o drift de uma fase (duas datas); no sorteio único, o passo vai até a última data da fase
+  const passar = ate => { if (sigma > 0) driftDe(n, at, df, sigma, rnd, 2, volta, base?.at0, base?.df0, cur && cur.passo(ate) ? cur : null); };
   const ordens = prep.grupos.map(g => ordenar(T, g, 'cbf', chave));
   ordens.forEach(o => o.forEach((i, p) => { pos[i] = p; }));
   if (det) det.grupos = ordens.map((o, g) => ({ nome: `Grupo ${prep.comp.grupos[g].id}`, linhas: o.map(i => ({ i, P: T.P[i], J: T.J[i], V: T.V[i], SG: T.SG[i], GP: T.GP[i] })) }));
   const ev = {}, cruz = [];
   // cada fase são duas rodadas: o drift das duas entra antes da ida
-  const fase = (nome, pares) => { if (sigma > 0) driftDe(n, at, df, sigma, rnd, 2, volta, base?.at0, base?.df0); return pares.map(([m, p]) => { const c = confronto({ melhor: m, pior: p, tipo: 'idaVolta', at, df, gols, rnd, T, registro: det?.fases, fase: nome }); cruz.push(c); return c; }); };
+  const fase = (nome, pares) => { passar(dia[nome]); return pares.map(([m, p]) => { const c = confronto({ melhor: m, pior: p, tipo: 'idaVolta', at, df, gols, rnd, T, registro: det?.fases, fase: nome }); cruz.push(c); return c; }); };
   const campanha = (a, b) => (ordenar(T, [a, b], 'sorteio', chave)[0] === a ? [a, b] : [b, a]);
   const cruzar = (lista, nome) => { const pares = []; for (let b = 0; b < lista.length; b += 8) for (const [x, y] of CRUZ_8) pares.push(campanha(lista[b + x].vencedor, lista[b + y].vencedor)); return fase(nome, pares); };
   const f2pares = [];
@@ -354,7 +376,7 @@ export function serieD(S) {
   ev.semi = qf.map(c => c.vencedor);
   const par = (x, y) => campanha(x, y);
   // semifinais e playoff de acesso são da mesma data: um drift só para os oito
-  if (sigma > 0) driftDe(n, at, df, sigma, rnd, 2, volta, base?.at0, base?.df0);
+  passar(dia.semi);
   const jogar = (nome, [m, p]) => { const c = confronto({ melhor: m, pior: p, tipo: 'idaVolta', at, df, gols, rnd, T, registro: det?.fases, fase: nome }); cruz.push(c); return c; };
   const semis = [jogar('semi', par(qf[0].vencedor, qf[1].vencedor)), jogar('semi', par(qf[2].vencedor, qf[3].vencedor))];
   const acesso = [jogar('acesso', par(qf[0].perdedor, qf[1].perdedor)), jogar('acesso', par(qf[2].perdedor, qf[3].perdedor))];
