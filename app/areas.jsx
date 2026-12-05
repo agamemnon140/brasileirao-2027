@@ -187,17 +187,22 @@ const VIA_D = [['caiu', 'cai da Série C'], ['estadual', 'vaga do estado'], ['fa
 const viaPrincipal = (x, vias) => vias.reduce((m, v) => (x[v[0]] > x[m[0]] ? v : m))[1];
 const NOME_UF = { AC: 'Acre', AL: 'Alagoas', AM: 'Amazonas', AP: 'Amapá', BA: 'Bahia', CE: 'Ceará', DF: 'Distrito Federal', ES: 'Espírito Santo', GO: 'Goiás', MA: 'Maranhão', MG: 'Minas Gerais', MS: 'Mato Grosso do Sul', MT: 'Mato Grosso', PA: 'Pará', PB: 'Paraíba', PE: 'Pernambuco', PI: 'Piauí', PR: 'Paraná', RJ: 'Rio de Janeiro', RN: 'Rio Grande do Norte', RO: 'Rondônia', RR: 'Roraima', RS: 'Rio Grande do Sul', SC: 'Santa Catarina', SE: 'Sergipe', SP: 'São Paulo', TO: 'Tocantins' };
 const ufDe = t => ENTRADAS.clubes[t]?.uf || null;
+// Filtro por estado da área 2028: '' mostra todos.
+const doEstado = (uf, x) => !uf || (x.uf || ufDe(x.time)) === uf;
 const serieD28 = (t, uf) => Y.serieD.find(x => x.time === t && (!uf || x.uf === uf));
-// Chance de o clube jogar uma série nacional (A a D) em 2028: a tabela do Paulistão mostra.
-export const chanceNacional2028 = t => { const c = C2028.clubes[t], d = serieD28(t, ENTRADAS.clubes[t]?.uf)?.p ?? c?.D ?? 0; return Math.min(100, (c ? c.A + c.B + c.C : 0) + d); };
+// Chance de o clube ganhar a vaga da Série D de 2028 pelo estadual (a classificação do Paulistão
+// e a Copa Paulista), sem contar subir da Série D, a 3ª fase dela nem o ranking: a tabela do
+// Paulistão mostra (pedido do dono, 05/12). Clube das Séries A a C de 2027 não disputa a vaga
+// do estado: null.
+export const vagaPeloEstadual2028 = t => (['A', 'B', 'C'].includes(ENTRADAS.clubes[t]?.serie) ? null : serieD28(t, ENTRADAS.clubes[t]?.uf)?.estadual ?? 0);
 
 // As 96 vagas da Série D de 2028 por caminho, quem se classifica duas vezes (estado e 3ª fase:
 // a vaga da 3ª fase sobra e vai para o ranking) e a linha de corte do ranking.
-function VagasD({ favorito }) {
+function VagasD({ favorito, uf = '' }) {
   const V = Y.serieDVagas;
   if (!V) return null;
   const faixa = x => (x.p10 === x.p90 ? `${x.p10}` : `${x.p10} a ${x.p90}`);
-  const duplas = Y.serieD.filter(x => x.dupla >= 5).sort((a, b) => b.dupla - a.dupla), fila = V.naFila.filter(x => x.entra < 99.5 && x.entra + x.fica >= 5);
+  const duplas = Y.serieD.filter(x => x.dupla >= 5 && doEstado(uf, x)).sort((a, b) => b.dupla - a.dupla), fila = V.naFila.filter(x => x.entra < 99.5 && x.entra + x.fica >= 5 && doEstado(uf, x));
   return (
     <div className="cartoes">
       <div className="cartao">
@@ -293,11 +298,11 @@ function DetalheSeries({ t }) {
   );
 }
 
-function Series28({ favorito, inicial, abertoInicial }) {
+function Series28({ favorito, inicial, abertoInicial, uf = '' }) {
   const [serie, setSerie] = useState(inicial || 'A'), [aberto, abrir] = useAberto(abertoInicial);
   // quem tem menos de 1% de chance na série fica fora da lista (são dezenas de clubes da Série D na lista da C)
-  const todos = C2028.series[serie], lista = todos.filter(t => C2028.clubes[t][serie] >= 1), esperados = C2028.esperado[serie];
-  const d = Y.serieD.filter(x => x.p >= 1);
+  const todos = C2028.series[serie].filter(t => doEstado(uf, { time: t })), lista = todos.filter(t => C2028.clubes[t][serie] >= 1), esperados = C2028.esperado[serie];
+  const d = Y.serieD.filter(x => x.p >= 1 && doEstado(uf, x));
   return (
     <>
       <div className="ferramentas"><Troca rotulo="Série de 2028" valor={serie} onChange={setSerie} opcoes={[...'ABCD'].map(s => [s, `Série ${s}`])} /></div>
@@ -315,13 +320,13 @@ function Series28({ favorito, inicial, abertoInicial }) {
       ) : (
         <>
           <p>As 96 vagas, na ordem do regulamento de 2027: os dois que caem da Série C, 64 vagas das federações pela classificação dos estaduais, quem chegou à 3ª fase da Série D de 2027 sem subir e, para completar, os mais bem colocados no ranking da CBF. Ao lado de cada clube, o caminho mais provável. {DICA_DETALHE}</p>
-          <VagasD favorito={favorito} />
+          <VagasD favorito={favorito} uf={uf} />
           <Corte itens={d} limite={60}>{L => <div>{L.map(x => { const k = `${x.time}|${x.uf}`; return (
             <Linha28 key={k} nome={x.time} uf={x.uf} favorito={favorito} p={x.p} tom={x.caiu > 50 ? 'cai' : 'fica'} de={viaPrincipal(x, VIA_D)} aberta={aberto === k} onAbrir={() => abrir(k)}>
               {aberto === k && (C2028.clubes[x.time] && ufDe(x.time) === x.uf ? <DetalheSeries t={x.time} /> : <><h4>Como o {x.time} entra na Série D de 2028</h4><Barras linhas={[...VIA_D.map(([v, r]) => [r, x[v], 'neutro']).filter(y => y[1] >= 0.05), ['não joga a Série D', 100 - x.p, 'ruim']].filter(y => y[1] >= 0.05)} /><p className="pequeno apagado">Clube fora das quatro séries de 2027: a vaga depende do estadual, da copa estadual e do ranking.{x.rnc ? ` No ranking de 2028: ${x.rncP[0] === x.rncP[1] ? x.rnc : `${x.rncP[0]} a ${x.rncP[1]}`} pontos; a linha de corte fica em ${Y.serieDVagas?.corte.p50 ?? '?'}.` : ''}</p></>)}
             </Linha28>
           ); })}</div>}</Corte>
-          {Y.serieD.length > d.length && <p className="pequeno apagado">Mais {Y.serieD.length - d.length} clubes têm menos de 1% de chance e não aparecem.</p>}
+          {Y.serieD.filter(x => doEstado(uf, x)).length > d.length && <p className="pequeno apagado">Mais {Y.serieD.filter(x => doEstado(uf, x)).length - d.length} clubes têm menos de 1% de chance e não aparecem.</p>}
           <p className="estado">Soma das chances: {num1(Y.serieD.reduce((a, x) => a + x.p, 0) / 100)} clubes, mais {num1(Y.semDono.serieD)} vaga sem dono (copa estadual sem campeão nos dados). As vagas das federações supõem que os estaduais de 2027 repetem os de 2026; em São Paulo vale o Paulistão simulado.</p>
         </>
       )}
@@ -363,10 +368,10 @@ function DetalheEstado({ e }) {
   );
 }
 
-function Estados28({ abertoInicial }) {
+function Estados28({ abertoInicial, uf = '' }) {
   const o = useOrdem(), [aberto, abrir] = useAberto(abertoInicial);
   const total = e => e.A + e.B + e.C + e.D, total27 = e => [...'ABCD'].reduce((a, s) => a + e.em2027[s], 0);
-  const base = [...Y.estados].sort((a, b) => total(b) - total(a));
+  const base = [...Y.estados].filter(e => !uf || e.uf === uf).sort((a, b) => total(b) - total(a));
   const linhas = o.aplicar(base, id => (id === 'uf' ? e => e.uf : id === 'total' ? total : 'ABCD'.includes(id) ? e => e[id] : null));
   return (
     <>
@@ -420,10 +425,10 @@ function DetalheCopas({ t, uf }) {
   );
 }
 
-function Copas28({ favorito, inicial, abertoInicial }) {
-  const [copa, setCopa] = useState(inicial || 'lib'), cb = Y.copaDoBrasil.filter(x => x.p >= 1), [aberto, abrir] = useAberto(abertoInicial);
+function Copas28({ favorito, inicial, abertoInicial, uf = '' }) {
+  const [copa, setCopa] = useState(inicial || 'lib'), cb = Y.copaDoBrasil.filter(x => x.p >= 1 && doEstado(uf, x)), [aberto, abrir] = useAberto(abertoInicial);
   const oL = useOrdem(), oC = useOrdem();
-  const lib = oL.aplicar(Y.libertadores.filter(x => x.p >= 1), id => (id === 'clube' ? x => x.time : ['p', 'grupos', 'pre'].includes(id) ? x => x[id] : null));
+  const lib = oL.aplicar(Y.libertadores.filter(x => x.p >= 1 && doEstado(uf, x)), id => (id === 'clube' ? x => x.time : ['p', 'grupos', 'pre'].includes(id) ? x => x[id] : null));
   const cbOrd = oC.aplicar(cb, id => (id === 'clube' ? x => x.time : ['p', 'serieA', 'campeao', 'estadual', 'fase2'].includes(id) ? x => x[id] : null));
   const fav = t => (t === favorito ? 'favorito' : '');
   return (
@@ -449,7 +454,7 @@ function Copas28({ favorito, inicial, abertoInicial }) {
         <>
           <h2>Brasileiros na Sul-Americana de 2028</h2>
           <p>Os seis mais bem colocados do Brasileiro de 2027 que não foram à Libertadores. {DICA_DETALHE}</p>
-          <div>{Y.sulAmericana.filter(x => x.p >= 1).map(x => <Linha28 key={x.time} nome={x.time} favorito={favorito} p={x.p} tom="fica" de="" aberta={aberto === x.time} onAbrir={() => abrir(x.time)}>{aberto === x.time && <DetalheCopas t={x.time} />}</Linha28>)}</div>
+          <div>{Y.sulAmericana.filter(x => x.p >= 1 && doEstado(uf, x)).map(x => <Linha28 key={x.time} nome={x.time} favorito={favorito} p={x.p} tom="fica" de="" aberta={aberto === x.time} onAbrir={() => abrir(x.time)}>{aberto === x.time && <DetalheCopas t={x.time} />}</Linha28>)}</div>
         </>
       )}
       {copa === 'cb' && (
@@ -514,16 +519,16 @@ function DetalheRanking({ i }) {
   );
 }
 
-function Ranking28({ favorito, abertoInicial }) {
+function Ranking28({ favorito, abertoInicial, uf = '' }) {
   const B = Y.rankingBase, F = B && B.finalDaCopa2026, [aberto, abrir] = useAberto(abertoInicial);
   return (
     <>
       <h2>Ranking Nacional de Clubes de 2028</h2>
       <p>O ranking que a CBF publica em dezembro de 2027 e que decide vagas e fases de entrada em 2028: soma os pontos de 2023 a 2027, com peso maior para o ano mais recente. Os de 2027 saem das temporadas sorteadas. Toque num clube para ver a faixa de pontos.</p>
-      <Corte itens={Y.ranking} limite={60}>{L => (
+      <Corte itens={Y.ranking.map((x, i) => ({ ...x, i })).filter(x => doEstado(uf, x))} limite={60}>{L => (
         <div className="rolagem"><table>
           <thead><tr><th className="pos" /><th className="clube">Clube</th><th>Pontos</th><th title="Posição em 8 de cada 10 temporadas sorteadas">Posição</th></tr></thead>
-          <tbody>{L.map((x, i) => { const k = `${x.time}|${x.uf}`; return (
+          <tbody>{L.map(x => { const k = `${x.time}|${x.uf}`, i = x.i; return (
             <LinhaQueAbre key={k} className={x.time === favorito ? 'favorito' : ''} aberta={aberto === k} onAbrir={() => abrir(k)} colunas={4} antes={<td className="pos">{i + 1}</td>}
               nome={<><Nome t={x.time} uf={x.uf} />{x.serie && <span className="selo">Série {x.serie}</span>}</>}
               celulas={<><td>{x.pts.toLocaleString('pt-BR')}</td><td>{x.p10 === x.p90 ? `${x.p10}º` : `${x.p10}º a ${x.p90}º`}</td></>}>
@@ -539,15 +544,23 @@ function Ranking28({ favorito, abertoInicial }) {
 }
 
 export function Ano2028({ favorito, inicial = {} }) {
-  const [aba, setAba] = useState(inicial.aba || 'series');
+  const [aba, setAba] = useState(inicial.aba || 'series'), [uf, setUf] = useState(inicial.uf || '');
+  const ufs = Y.estados.map(e => e.uf).sort((a, b) => NOME_UF[a].localeCompare(NOME_UF[b], 'pt-BR'));
   return (
     <>
-      <div className="ferramentas"><Troca rotulo="Visão de 2028" valor={aba} onChange={setAba} opcoes={ABAS_2028} /></div>
+      <div className="ferramentas">
+        <Troca rotulo="Visão de 2028" valor={aba} onChange={setAba} opcoes={ABAS_2028} />
+        <select aria-label="Estado" value={uf} onChange={e => setUf(e.target.value)}>
+          <option value="">Todos os estados</option>
+          {ufs.map(u => <option key={u} value={u}>{NOME_UF[u]}</option>)}
+        </select>
+      </div>
+      {uf && <p className="estado">Só os clubes de {NOME_UF[uf]}. As somas e médias de cada tela continuam sendo do país todo.</p>}
       <div className="aviso"><p><strong>Premissas de 2028.</strong> Valem as regras de 2027. {fraseDosEstaduais(Y.estaduais)} Série D e copas de 2027 ainda são lista e sorteio projetados. A forma é do clube: um sorteio só por clube para todas as competições dele, pelas datas do calendário da CBF (regra de 05/12/2026, sem medida própria).</p></div>
-      {aba === 'series' && <Series28 favorito={favorito} inicial={inicial.serie} abertoInicial={inicial.aberto} />}
-      {aba === 'estados' && <Estados28 abertoInicial={inicial.aberto} />}
-      {aba === 'copas' && <Copas28 favorito={favorito} inicial={inicial.copa} abertoInicial={inicial.aberto} />}
-      {aba === 'ranking' && <Ranking28 favorito={favorito} abertoInicial={inicial.aberto} />}
+      {aba === 'series' && <Series28 favorito={favorito} inicial={inicial.serie} abertoInicial={inicial.aberto} uf={uf} />}
+      {aba === 'estados' && <Estados28 key={uf} abertoInicial={uf || inicial.aberto} uf={uf} />}
+      {aba === 'copas' && <Copas28 favorito={favorito} inicial={inicial.copa} abertoInicial={inicial.aberto} uf={uf} />}
+      {aba === 'ranking' && <Ranking28 favorito={favorito} abertoInicial={inicial.aberto} uf={uf} />}
       <p className="estado">{Y.nS.toLocaleString('pt-BR')} temporadas sorteadas com as sete competições e o Paulistão juntos; as regras de vaga são aplicadas a cada uma. Em cada temporada, a fase boa ou ruim de um clube vale para todas as competições que ele joga na mesma época.</p>
     </>
   );

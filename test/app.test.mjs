@@ -259,3 +259,12 @@ test('pedidos de 05/12 (noite): classificação atual, potes, histórico, últim
   const y = tela({ area: '2028', ano2028: { serie: 'D' } });
   for (const x of ['Como as 96 vagas se dividem', 'Classificados duas vezes', 'Na linha de corte do ranking', 'Água Santa']) assert.ok(y.includes(x), '2028, Série D: ' + x);
 });
+
+test('filtro por estado na área 2028 e a vaga pelo estadual no Paulistão', () => {
+  const sp = tela({ area: '2028', ano2028: { serie: 'D', uf: 'SP' } }), todos = tela({ area: '2028', ano2028: { serie: 'D' } });
+  assert.ok(sp.includes('Só os clubes de São Paulo') && sp.includes('Água Santa') && !sp.includes('Manauara'), '2028, Série D, SP');
+  assert.ok(todos.includes('Manauara'), '2028, Série D, todos');
+  assert.ok(!tela({ area: '2028', ano2028: { aba: 'ranking', uf: 'AC' } }).includes('Flamengo'), 'ranking filtrado');
+  const a1 = tela({ comp: 'A1' });
+  assert.ok(a1.includes('Vaga D') && a1.includes('pelo estadual'), 'Paulistão: coluna da vaga pelo estadual');
+});

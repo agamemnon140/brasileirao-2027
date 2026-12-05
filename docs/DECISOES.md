@@ -1282,6 +1282,24 @@ da A2: a chance de jogar ao menos a Série D em 2028 (série de 2027, Paulistão
 da Série D e ranking), da visão 2028. A Copa Paulista de 2027 não é simulada (vale a de 2026),
 então o clube da A2 sem série nacional e sem pontos no ranking fica com zero.
 
+### Filtro por estado, vaga pelo estadual e o cartão de jogo no celular (05/12, noite)
+
+- **Área 2028: filtro por estado.** Um seletor ao lado das abas mostra só os clubes do estado
+  escolhido em Séries (incluindo os cartões da Série D), Estados (abre o estado), Copas e
+  Ranking (com a posição no país). As somas e médias continuam sendo do país todo.
+- **Paulistão: "Vaga D" no lugar de "Nac. 28".** Pedido do dono: só a vaga da Série D de 2028
+  pelo estadual (as três primeiras do Paulistão entre quem não está nas Séries A a C, a da Copa
+  Paulista, que repete a de 2026, e a quarta de novo pelo Paulistão), sem subir da Série D, a 3ª
+  fase dela ou o ranking. Clube das Séries A a C de 2027 aparece com um ponto. No A1: Noroeste
+  69%, Juventus 66%, Portuguesa-SP e Primavera-SP 60%, Capivariano 57%; na A2, São José-SP 89%
+  (Copa Paulista).
+- **Erro no cartão de jogo (print do dono, celular).** Com escudo e sigla, nome longo alargava a
+  grade do cartão além da tela e a página inteira corria para o lado. A grade passou a encolher
+  o nome (`minmax(0, 1fr)`) e, até 520 px, o cartão põe os dois nomes numa linha e o placar
+  embaixo, sem a sigla do estado. Conferido num navegador sem tela, em todas as telas do app, a
+  375 px e a 360 px: nenhuma passa da largura da tela. A 320 px sobravam a escolha de ano do
+  histórico e cartões estreitos, que agora rolam por dentro.
+
 ## Ordem do trabalho
 
 1. Feito em 03/12: este registro e a sonda de fontes.
