@@ -1169,6 +1169,39 @@ false })` refaz a conta de antes, para comparar.
   foi e o que não foi medido; nas copas continentais, o quanto pesa o estrangeiro solto ou
   preso. Em Ajustes, a "Publicada" da incerteza passa a dizer que segue o clube.
 
+### Escudos (05/12/2026)
+
+Pedido do dono: buscar o escudo de cada clube e usá-lo para ilustrar o app.
+
+- **Onde aparece.** Antes de todo nome de clube (tabelas, jogos, mata-mata, Uma temporada,
+  Clube, 2028), porque o escudo entrou no `Nome`, que todas as telas usam. No cartão de jogo o
+  do visitante fica depois do nome; no título da tela do clube, maior.
+- **De onde vem.** O app guarda só o endereço, em `data/2027/escudos.json`, gerado por
+  `scripts/coleta/escudos.mjs` (workflow "Coletar dados", com `"escudos": true` no pedido). A
+  imagem não é copiada para o repositório nem para o pacote.
+  - Clube brasileiro: o campo `url_escudo` da API da CBF (o coletor de jogos o descartava), lido
+    na edição mais recente em que o clube jogou entre 2021 e 2026. 227 clubes. O id vem de
+    `clubes.json`; quem não tem (estreante, clube que só aparece na visão de 2028) é ligado pelo
+    nome e pela UF nos jogos da CBF, com três ligações à mão (os dois Democratas de MG; o Galo
+    Maringá não é o Maringá) e a regra de que um id já dado a um clube não vale para outro (os
+    dois Rio Brancos do ES).
+  - Estrangeiro, e brasileiro que não jogou competição da CBF desde 2021: o logotipo do clube no
+    Wikidata (P154), servido pelo Wikimedia Commons, com filtro de país, de clube de futebol e,
+    no brasileiro, de estado. 28 clubes.
+  - Sem escudo: a bandeira do país (estrangeiro e vaga de país, imagem do Commons, porque a
+    bandeira em emoji não aparece no Windows) ou a inicial num círculo. Ficam sem escudo 19
+    brasileiros (estreantes da Série D e da A2) e 16 estrangeiros, a maioria porque o logotipo
+    não é livre e não está no Commons.
+- **Conferência.** A Action não alcança `conteudo.cbf.com.br` (a conexão expira), então os
+  endereços da CBF ficam marcados `conferido: false`. Conferidos no navegador do dono em 05/12:
+  227 de 227 abrem, de outra origem e sem referenciador; o do Brasil de Pelotas pelo id antigo
+  (o id da SAF ainda não tem imagem), que o app tenta quando o primeiro falha (`reserva`). Os do
+  Commons a Action confere.
+- **Visual.** O da CBF é JPG de fundo branco: no tema claro o branco some (`multiply`); no escuro
+  vira uma plaquinha de cantos redondos. O do Commons é PNG transparente e ganha um contorno
+  claro no escuro. Sem rede, a imagem não carrega e fica a inicial; o service worker não guarda
+  imagens de fora.
+
 ## Ordem do trabalho
 
 1. Feito em 03/12: este registro e a sonda de fontes.

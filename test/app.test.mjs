@@ -77,7 +77,7 @@ test('Série D e copas: aviso de projeção sobre projeção em todas as seçõe
   for (const id of ['A', 'B', 'C', 'A1', 'A2']) assert.ok(!tela({ comp: id }).includes('Projeção sobre projeção'), id);
   const d = tela({ comp: 'D' });
   for (const x of ['Todos os grupos', 'Grupo A1', 'Top 4', 'Oit.', 'Quar.', 'Acesso', 'Ordem pela chance de acesso', 'Em que posição do grupo cada um termina', 'Passa do grupo: o 4º faz', 'Antes da tabela oficial', 'app de 2026']) assert.ok(d.includes(x), 'D: ' + x);
-  const dj = tela({ comp: 'D', secao: 'jogos', favorito: 'Portuguesa-SP' }), linhasDj = app.renderizar({ comp: 'D', secao: 'jogos', favorito: 'Portuguesa-SP' }).match(/<th scope="row" class="clube"><span class="nome-clube"><span class="n">[^<]+/g).map(x => x.split('>').at(-1));
+  const dj = tela({ comp: 'D', secao: 'jogos', favorito: 'Portuguesa-SP' }), linhasDj = app.renderizar({ comp: 'D', secao: 'jogos', favorito: 'Portuguesa-SP' }).match(/<th scope="row" class="clube"><span class="nome-clube">(?:<img[^>]*>|<span class="escudo[^"]*"[^>]*><\/span>)<span class="n">[^<]+/g).map(x => x.split('>').at(-1));
   assert.ok(dj.includes('Portuguesa-SP contra') && dj.includes('os grupos são projetados'));
   assert.deepEqual(linhasDj.sort(), app.COMPETICOES.find(c => c.id === 'D').grupos.find(g => g.times.includes('Portuguesa-SP')).times.filter(t => t !== 'Portuguesa-SP').sort(), 'Série D, jogos: só os cinco adversários do grupo');
   const dm = tela({ comp: 'D', secao: 'matamata' });
@@ -215,4 +215,21 @@ test('clube: faixa de pontos, até onde vai nas copas e o cartão de cansaço e 
   assert.ok(pon.includes('não desconta o time sem objetivo') && !pon.includes('Antes de jogo de copa:'));
   // ajustes: a chave
   assert.ok(tela({ area: 'ajustes' }).includes('Time sem objetivo nas rodadas finais'));
+});
+
+test('escudos: todo nome de clube leva escudo, bandeira ou inicial; endereços só da CBF e do Commons, um por clube', () => {
+  for (const comp of comNumeros) {
+    const html = app.renderizar({ comp: comp.id, secao: 'projecao' });
+    const nomes = html.match(/<span class="nome-clube[^"]*">.{0,400}?<span class="n">/g) || [];
+    assert.ok(nomes.length >= Math.min(comp.times.length, 40), `${comp.id}: nomes na tela`);
+    for (const n of nomes) assert.match(n, /^<span class="nome-clube[^"]*">(<img class="escudo (cbf|wikidata|bandeira)"[^>]*src="https:\/\/[^"]+"[^>]*>|<span class="escudo sem" aria-hidden="true" data-s=".">)/, `${comp.id}: ${n.slice(0, 160)}`);
+  }
+  const html = app.renderizar({ comp: 'A', secao: 'projecao' });
+  assert.ok(html.includes('src="https://conteudo.cbf.com.br/clubes/20016/escudo.jpg"'), 'Flamengo pelo endereço da CBF');
+  assert.ok(app.renderizar({ comp: 'LIB', secao: 'projecao' }).includes('Flag_of_Argentina.svg'), 'vaga de país com a bandeira');
+  const usados = {};
+  for (const [t, e] of Object.entries(app.ESCUDOS)) {
+    assert.match(e.url, e.fonte === 'cbf' ? /^https:\/\/conteudo\.cbf\.com\.br\/clubes\/\d+\/escudo\.jpg$/ : /^https:\/\/[a-z.]*wikimedia\.org\//, t);
+    assert.ok(!usados[e.url], `${t} e ${usados[e.url]} com o mesmo escudo`); usados[e.url] = t;
+  }
 });

@@ -176,7 +176,7 @@ function Jogo({ j, comp, eSe, rotuloComp }) {
           {real ? <><span className="real">{j.placar[0]}</span><span>×</span><span className="real">{j.placar[1]}</span></>
             : <><input type="number" inputMode="numeric" min="0" max="19" value={gc} onChange={e => mudar(e.target.value, gf)} aria-label={`Gols do ${j.casa}`} /><span>×</span><input type="number" inputMode="numeric" min="0" max="19" value={gf} onChange={e => mudar(gc, e.target.value)} aria-label={`Gols do ${j.fora}`} /></>}
         </span>
-        <span className="fora"><Nome t={j.fora} /></span>
+        <span className="fora"><Nome t={j.fora} escudoDepois /></span>
       </div>
       {!real && !digitado && <Tres pH={j.pH} pD={j.pD} pA={j.pA} />}
     </div>
