@@ -130,7 +130,7 @@ test('clube, 2028 e ajustes', () => {
   assert.ok(nor.includes('joga a Série D de 2028') && nor.includes('Copa do Brasil de 2028'), 'clube sem série nacional: a chance de entrar na Série D de 2028');
   assert.ok(tela({ area: 'clube', favorito: 'Flamengo' }).includes('Libertadores de 2028'));
   const aj = tela({ area: 'ajustes' }); ver(aj, 'ajustes');
-  for (const x of ['Súmula', 'Gramado', 'Canarinho', 'Gramado é o padrão', 'Do aparelho', 'Conservador', 'Clube favorito', 'Nenhum placar digitado', '20.000 temporadas', 'Publicada', 'Solta em tudo', 'Presa em tudo', 'conteve 92% com a solta e 84% com a presa', 'na D é a solta que acerta', 'é presa nas Séries A, B e C e solta na Série D, nas copas e no Paulistão', 'nenhuma forma previu melhor que a solta quem chega a cada fase', 'O Paulistão não tem medida']) assert.ok(aj.includes(x), x);
+  for (const x of ['Súmula', 'Gramado', 'Canarinho', 'Gramado é o padrão', 'Do aparelho', 'Conservador', 'Clube favorito', 'Nenhum placar digitado', '20.000 temporadas', 'Publicada', 'Solta em tudo', 'Presa em tudo', 'conteve 92% com a solta e 84% com a presa', 'na D é a solta que acerta', 'A publicada segue o clube: presa para os clubes das Séries A, B e C em qualquer competição, solta para os demais', 'regra adotada em 05/12, sem medida que a escolha', 'nenhuma forma previu melhor que a solta quem chega a cada fase, nem a que segue o clube', 'O Paulistão não tem medida', 'a incerteza de cada clube']) assert.ok(aj.includes(x), x);
 });
 
 test('o que a tela ganhou em 04/12: sigla do estado, ordenar pelo cabeçalho, o 16º, escolha por série e o detalhe de 2028', () => {
@@ -147,7 +147,10 @@ test('o que a tela ganhou em 04/12: sigla do estado, ordenar pelo cabeçalho, o 
   assert.ok(ta.includes('Para não cair: o 16º, último a se salvar, faz') && !ta.includes('primeiro a cair'));
   assert.deepEqual(app.PUBLICADA.competicoes.A.cortes.map(c => c.pos), [1, 4, 5, 11, 16]);
   assert.ok(ta.includes('com a incerteza presa à força de partida, que é a publicada nesta série') && ta.includes('é puxada de volta à força de partida'));
-  assert.ok(tela({ comp: 'D' }).includes('na Série D é a forma que acerta a largura das faixas de pontos') && !tela({ comp: 'CB' }).includes('puxada de volta'));
+  assert.ok(tela({ comp: 'D' }).includes('na Série D é a forma que acerta a largura das faixas de pontos') && !tela({ comp: 'D' }).includes('a forma é do clube'));
+  // copas e Paulistão (05/12): a forma é do clube, rotulada como premissa, com o que foi e o que não foi medido
+  for (const [id, x] of [['CB', 'nas copas, a regra não previu melhor nem pior que deixar todos soltos'], ['LIB', '(Série D, sem série e estrangeiros)'], ['LIB', 'Aqui a escolha pesa: com o brasileiro preso e o estrangeiro solto'], ['SULA', 'com todos presos seria 61% e 46%'], ['A1', 'no Paulistão não há medida']]) { const t = tela({ comp: id }); assert.ok(t.includes('Premissa de 05/12/2026, a forma é do clube') && t.includes(x), `${id}: ${x}`); }
+  assert.ok(!tela({ comp: 'A1' }).includes('cresce a cada rodada futura, sem limite.'), 'o Paulistão já não é todo solto'); assert.ok(!tela({ comp: 'CB' }).includes('Aqui a escolha pesa'), 'o aviso é das copas continentais');
   assert.ok(tela({ comp: 'A', ajustes: { preset: 'conservador', drift: 15, volta: 1 } }).includes('modelo alterado nos Ajustes') && !tela({ comp: 'A', ajustes: { preset: 'conservador', drift: 15, volta: null } }).includes('E se.'));
   assert.ok(tela({ comp: 'B' }).includes('Para não cair: o 16º') && tela({ comp: 'C' }).includes('Para não cair: o 22º') && tela({ comp: 'A1' }).includes('Para não cair: o 14º'));
   // Clube: primeiro a série, depois o clube; no começo do ano, a força é um número só

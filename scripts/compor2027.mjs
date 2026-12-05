@@ -287,10 +287,33 @@ export function gerar() {
   for (const [t, pais] of rkC.ranking) { const c = clubes[t]; if (c && (c.pais || 'BRA') !== pais) throw new Error(`compor: ${t} é de ${c.pais || 'BRA'} aqui e de ${pais} no ranking da Conmebol`); }
   const extras = { D: { grupos: gruposD }, CB: { entradas: entradasCB }, LIB: { gols: golsCont, altitude, entradas: entradasLIB, potes: potesDe(timesLIB, rkC.campeaoDaLibertadores) }, SULA: { gols: golsCont, altitude, entradas: entradasSULA, potes: potesDe([...timesSULA, ...timesLIB]) } };
   const tabelas = { A1: tabA1.rodadas.flatMap(r => r.jogos.map(([casa, fora]) => ({ casa, fora, rodada: r.rodada, data: r.data }))) };
+  // Datas-base do calendário da CBF (fontes/calendario_cbf.json), para o sorteio único da forma
+  // (engine/forma.mjs): o dia de cada rodada das ligas e de cada fase com data própria, e as
+  // datas das fases das copas. Na Copa do Brasil valem as da 1ª janela; fase que o calendário
+  // da CBF não traz (as que não têm brasileiro) fica com a data provisória da definição.
+  const cal = ler('data/2027/fontes/calendario_cbf.json');
+  const rod = (serie, de, ate) => Array.from({ length: ate - de + 1 }, (_, k) => { const d = cal.ligas[serie].rodadas[de + k]; if (!d) throw new Error(`compor: o calendário não traz a data ${de + k} da Série ${serie}`); return d; });
+  const total = (serie, n) => { const q = Object.keys(cal.ligas[serie].rodadas).length; if (q !== n) throw new Error(`compor: a Série ${serie} tem ${q} datas no calendário; o formato pede ${n}`); };
+  const nA = times.A.length, nB = times.B.length, nC = times.C.length, rD = 2 * (gruposD[0].times.length - 1);
+  total('A', 2 * (nA - 1)); total('B', 2 * (nB - 1) + 2); total('C', nC - 1 + 6 + 2); total('D', rD + 14);
+  const marcaD = o => cal.ligas.D.marcas.find(m => m['o que'] === o)?.data, dD = k => cal.ligas.D.rodadas[rD + k];
+  if (marcaD('Play-Off ida') !== dD(10) || marcaD('Play-Off vol') !== dD(12)) throw new Error('compor: as datas do playoff de acesso da Série D não são a 10ª e a 12ª do mata-mata');
+  const datasDasLigas = {
+    A: { rodadas: rod('A', 1, 2 * (nA - 1)) },
+    B: { rodadas: rod('B', 1, 2 * (nB - 1)), fases: { playoff: rod('B', 2 * nB - 1, 2 * nB) } },
+    C: { rodadas: rod('C', 1, nC + 5), fases: { final: rod('C', nC + 6, nC + 7) } }, // 1ª fase e quadrangulares em sequência
+    D: { rodadas: rod('D', 1, rD), fases: { fase2: rod('D', rD + 1, rD + 2), fase3: rod('D', rD + 3, rD + 4), oitavas: rod('D', rD + 5, rD + 6), quartas: rod('D', rD + 7, rD + 8), semi: [dD(9), dD(11)], acesso: [dD(10), dD(12)], final: rod('D', rD + 13, rD + 14) } }
+  };
+  const fasesComCalendario = (id, fases) => fases.map(f => {
+    const datas = cal.copas[id].filter(e => e.fase === f.id && (e.janela ?? 1) === 1).map(e => e.data);
+    if (!datas.length) return f;
+    if (datas.length !== f.datas.length) throw new Error(`compor: ${id} ${f.id} tem ${datas.length} data(s) no calendário e ${f.datas.length} na definição`);
+    return { ...f, datas };
+  });
   const competicoes = defs.map(d => {
     if (d.aguardando) return d;
     const gols = d.tipo === 'estadual' ? { ...d.gols, descontoSerieA: P.descontoSerieANoPaulistao } : d.gols || extras[d.id].gols;
-    return { ...d, ano: 2027, gols, ...(extras[d.id] || {}), times: times[d.id], tabela: tabelas[d.id] || null };
+    return { ...d, ano: 2027, gols, ...(extras[d.id] || {}), ...(datasDasLigas[d.id] ? { datas: datasDasLigas[d.id] } : {}), ...(cal.copas[d.id] && Array.isArray(d.fases) ? { fases: fasesComCalendario(d.id, d.fases) } : {}), times: times[d.id], tabela: tabelas[d.id] || null };
   });
   // Base da visão de 2028 com os nomes daqui: as filas e ordens de 2026 vêm do app de 2026
   // (fontes/base_2028.json); os pontos do ranking, ano a ano, dos jogos da CBF

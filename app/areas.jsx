@@ -497,12 +497,12 @@ export function Ano2028({ favorito, inicial = {} }) {
   return (
     <>
       <div className="ferramentas"><Troca rotulo="Visão de 2028" valor={aba} onChange={setAba} opcoes={ABAS_2028} /></div>
-      <div className="aviso"><p><strong>Premissas de 2028.</strong> Valem as regras de 2027. {fraseDosEstaduais(Y.estaduais)} Série D e copas de 2027 ainda são lista e sorteio projetados.</p></div>
+      <div className="aviso"><p><strong>Premissas de 2028.</strong> Valem as regras de 2027. {fraseDosEstaduais(Y.estaduais)} Série D e copas de 2027 ainda são lista e sorteio projetados. A forma é do clube: um sorteio só por clube para todas as competições dele, pelas datas do calendário da CBF (regra de 05/12/2026, sem medida própria).</p></div>
       {aba === 'series' && <Series28 favorito={favorito} inicial={inicial.serie} abertoInicial={inicial.aberto} />}
       {aba === 'estados' && <Estados28 abertoInicial={inicial.aberto} />}
       {aba === 'copas' && <Copas28 favorito={favorito} inicial={inicial.copa} abertoInicial={inicial.aberto} />}
       {aba === 'ranking' && <Ranking28 favorito={favorito} abertoInicial={inicial.aberto} />}
-      <p className="estado">{Y.nS.toLocaleString('pt-BR')} temporadas sorteadas com as sete competições e o Paulistão juntos; as regras de vaga são aplicadas a cada uma.</p>
+      <p className="estado">{Y.nS.toLocaleString('pt-BR')} temporadas sorteadas com as sete competições e o Paulistão juntos; as regras de vaga são aplicadas a cada uma. Em cada temporada, a fase boa ou ruim de um clube vale para todas as competições que ele joga na mesma época.</p>
     </>
   );
 }
@@ -543,15 +543,15 @@ export function Ajustes({ tema, setTema, direcao, setDirecao, favorito, setFavor
       <div className="campo">
         <span className="rotulo">Até onde essa incerteza vai</span>
         <Troca rotulo="Volta da incerteza" valor={ajustes.volta === 1 ? 'solta' : ajustes.volta === 0.95 ? 'presa' : 'pub'} onChange={v => setAjustes({ ...ajustes, volta: { pub: null, solta: 1, presa: 0.95 }[v] })} opcoes={[['pub', 'Publicada'], ['solta', 'Solta em tudo'], ['presa', 'Presa em tudo']]} />
-        <p className="pequeno apagado">Solta: a dúvida sobre cada clube cresce sem limite até a última rodada. Presa: a cada rodada some 5% do desvio acumulado, e a dúvida para de crescer por volta do meio do campeonato. A publicada, decidida em 04/12/2026, é presa nas Séries A, B e C e solta na Série D, nas copas e no Paulistão.</p>
-        <p className="pequeno apagado">O que foi medido antes da 1ª rodada. Em 20 temporadas da Série A (2007 a 2026), a faixa de pontos que deveria conter 80% dos clubes conteve 92% com a solta e 84% com a presa, e as quedas anunciadas entre os quatro primeiros do ano anterior foram 9 e 6, contra 2 que aconteceram. Em 2022 a 2026: na Série B, 93% e 82%; na C as duas ficam dentro da folga; na D é a solta que acerta (80%, contra 76%). Dentro da temporada, a presa passa 1 ponto percentual do limite combinado numa das faixas de conferência (chances de 70% a 80%): foi adotada sabendo disso. Nas copas (Copa do Brasil, Libertadores e Sul-Americana de 2022 a 2026, a partir da fase com 32 clubes), nenhuma forma previu melhor que a solta quem chega a cada fase, e dobrar o drift piora: ficam soltas. O Paulistão não tem medida.</p>
+        <p className="pequeno apagado">Solta: a dúvida sobre cada clube cresce sem limite até a última rodada. Presa: a cada rodada some 5% do desvio acumulado, e a dúvida para de crescer por volta do meio do campeonato. A publicada segue o clube: presa para os clubes das Séries A, B e C em qualquer competição, solta para os demais (Série D, sem série e estrangeiros). Nas ligas foi medida, em 04/12/2026; levar a do clube para as copas e para o Paulistão é regra adotada em 05/12, sem medida que a escolha.</p>
+        <p className="pequeno apagado">O que foi medido antes da 1ª rodada. Em 20 temporadas da Série A (2007 a 2026), a faixa de pontos que deveria conter 80% dos clubes conteve 92% com a solta e 84% com a presa, e as quedas anunciadas entre os quatro primeiros do ano anterior foram 9 e 6, contra 2 que aconteceram. Em 2022 a 2026: na Série B, 93% e 82%; na C as duas ficam dentro da folga; na D é a solta que acerta (80%, contra 76%). Dentro da temporada, a presa passa 1 ponto percentual do limite combinado numa das faixas de conferência (chances de 70% a 80%): foi adotada sabendo disso. Nas copas (Copa do Brasil, Libertadores e Sul-Americana de 2022 a 2026, a partir da fase com 32 clubes), nenhuma forma previu melhor que a solta quem chega a cada fase, nem a que segue o clube, e dobrar o drift piora. O Paulistão não tem medida.</p>
       </div>
       <div className="campo">
         <span className="rotulo">Time sem objetivo nas rodadas finais</span>
         <Troca rotulo="Time sem objetivo" valor={ajustes.semObj === false ? 'nao' : 'sim'} onChange={v => setAjustes({ ...ajustes, semObj: v === 'sim' })} opcoes={[['sim', 'Ligado (publicada)'], ['nao', 'Desligado']]} />
         <p className="pequeno apagado">Nas últimas 8 rodadas das Séries A e B, quem já está decidido em todos os cortes da tabela tem os gols esperados divididos por 1,23 contra quem ainda briga, e o adversário tem os dele multiplicados. Medido jogo a jogo em novembro: Série A de 2006 a 2025, 0,23 ponto a menos por jogo para o time sem objetivo; Série B, 0,19; cinco ligas europeias, 0,14. Nas chances de zona de 2022 a 2026, ligar ou desligar não muda o erro do modelo.</p>
       </div>
-      <p className="pequeno apagado">A projeção publicada usa Conservador, 15, a incerteza de cada competição e o ajuste do time sem objetivo. Mudar qualquer um refaz as chances da competição aberta no seu aparelho, com 10.000 temporadas; Clube e 2028 continuam com a publicada.</p>
+      <p className="pequeno apagado">A projeção publicada usa Conservador, 15, a incerteza de cada clube e o ajuste do time sem objetivo. Mudar qualquer um refaz as chances da competição aberta no seu aparelho, com 10.000 temporadas; Clube e 2028 continuam com a publicada.</p>
       {!padrao && <p><button type="button" className="botao" onClick={() => setAjustes(AJUSTES_PADRAO)}>Voltar ao modelo publicado</button></p>}
 
       <h2>Placares digitados</h2>

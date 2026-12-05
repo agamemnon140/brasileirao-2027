@@ -9,8 +9,8 @@ import { montarEstado, simMC, jogosComChances, EVENTOS } from './competicoes.mjs
 export const N_SIMS = 20000, N_SIMS_NAVEGADOR = 10000, SEMENTE_RNG = 2027;
 
 // Ajustes que a tela expõe (decisão 5): preset de aprendizado, drift e a volta do drift à força
-// de partida. `volta: null` é o publicado (a de cada competição); 1 solta todas e 0,95 prende
-// todas. Tudo o mais é fixo.
+// de partida. `volta: null` é o publicado (a de cada clube: engine/forma.mjs); 1 solta todos e
+// 0,95 prende todos. Tudo o mais é fixo.
 export const AJUSTES_PADRAO = { preset: CFG_MODELO.defaultAlpha, drift: CFG_MODELO.drift, volta: CFG_MODELO.volta, semObj: true };
 export const VOLTAS = [null, 1, 0.95];
 export const mesmoModelo = (a, b = AJUSTES_PADRAO) => a.preset === b.preset && a.drift === b.drift && (a.volta ?? null) === (b.volta ?? null) && (a.semObj !== false) === (b.semObj !== false);
@@ -96,7 +96,7 @@ export function registroDe(comp, r, { quando, impressao, ajustes = AJUSTES_PADRA
   return {
     v: 2, quando, competicao: comp.id, ano: comp.ano,
     tipo: r.jogosRealizados ? 'rodada' : comp.tabela ? 'tabela' : 'pre-tabela', jogosRealizados: r.jogosRealizados, tabelaOficial: !!comp.tabela,
-    config: { partida: 'regra do fechamento de 03/12/2026', gols: comp.gols, preset: ajustes.preset, drift: ajustes.drift, volta: ajustes.volta ?? comp.volta ?? 1, ...(comp.semObjetivo ? { semObjetivo: ajustes.semObj === false ? null : comp.semObjetivo } : {}), ...(comp.potes ? { potes: comp.potes.fonte } : {}), formato: comp.formato, fases: comp.fases || null, premissas: comp.premissas },
+    config: { partida: 'regra do fechamento de 03/12/2026', gols: comp.gols, preset: ajustes.preset, drift: ajustes.drift, volta: ajustes.volta ?? (comp.tipo === 'liga' ? comp.volta ?? 1 : 'por clube'), ...(comp.semObjetivo ? { semObjetivo: ajustes.semObj === false ? null : comp.semObjetivo } : {}), ...(comp.potes ? { potes: comp.potes.fonte } : {}), formato: comp.formato, fases: comp.fases || null, premissas: comp.premissas },
     nS: r.nS, rng: `mulberry32(${r.seed})`, entradas: impressao,
     times: Object.fromEntries(r.linhas.map(l => [l.time, { pts: l.pts, zonas: l.zonas, ev: l.ev, posF: l.posF }]))
   };

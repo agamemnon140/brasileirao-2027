@@ -556,6 +556,14 @@ favoritos, potes e a tela".
   [+0,0003; +0,0027]); o preso de 0,95 não se distingue (−0,0001 [−0,0003; +0,0000]). A
   primeira rodada, com 4.000 simulações e sorteios não comuns, deu um falso "melhor": o
   registro conta o que houve.
+  Refeito em 05/12 com duas mudanças: a forma "por clube" (preso de 0,95 para quem estava nas
+  Séries A, B ou C no ano, solto para os demais), que é a que foi ao ar com a regra "a forma é
+  do clube", e a correção de uma data errada na base (a volta das oitavas da Sul-Americana de
+  2023 trazia o ano de 2022, e o corte SULA16 daquele ano usava a força do começo do ano). Os
+  números mudam na quarta casa: solto 0,0987; por clube +0,0000 [−0,0001; +0,0001], igual;
+  drift 30 +0,0013 [+0,0001; +0,0026], pior; preso de 0,95 −0,0001 [−0,0003; +0,0000]. A forma
+  por clube serve e não é melhor que a solta. Ao lado: ela anuncia 3,1 títulos de brasileiros
+  em cinco Libertadores (ocorreram 5), contra 3,3 do solto e 3,5 do preso.
 
 ## Ressalvas
 

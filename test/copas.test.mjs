@@ -62,13 +62,19 @@ test('drift das copas: multiplica a força, um passo por data de jogo como nas l
   const p = preparar(C.LIB, estado), s = p.s, sAD = CFG_MODELO.drift * 0.008;
   perto(s.fase1.s, sAD * Math.SQRT2, 'ida e volta: dois passos'); perto(s.final.s, sAD, 'jogo único: um passo');
   assert.deepEqual(s.grupos.map(x => x.s), Array(6).fill(sAD), 'grupos: um passo por rodada');
-  assert.ok(Object.values(s).flat().every(x => x.f === 1), 'sem volta, nada do desvio é desfeito');
+  // a volta é do clube: duas classes na Libertadores, a solta (estrangeiros e vagas) e a presa (os brasileiros, todos de Série A)
+  assert.deepEqual(p.voltas, [1, 0.95]);
+  C.LIB.times.forEach((t, i) => assert.equal(p.classe[i], clubes[t].serie === 'A' ? 1 : 0, t));
+  assert.ok(Object.values(s).flat().every(x => x.f === 1 && x.c[0].f === 1 && x.c[0].s === x.s), 'classe solta: nada do desvio é desfeito');
+  perto(s.final.c[1].f, 0.95, 'classe presa, uma data'); perto(s.fase1.c[1].f, 0.9025, 'classe presa, duas datas'); perto(s.fase1.c[1].s, sAD * Math.sqrt(1 + 0.9025), 'classe presa: o ruído das duas datas');
+  assert.ok(Object.values(s).flat().every(x => Number.isInteger(x.ate)) && s.fase1.ate < s.fase2.ate && s.grupos[5].ate < s.oitavas.ate, 'cada passo sabe o dia em que termina, em ordem');
   // somando as variâncias, a final da Libertadores leva 19 datas de jogo; a da Copa do Brasil, 13
   const var_ = x => Object.values(x).flat().reduce((a, v) => a + v.s * v.s, 0) / (sAD * sAD);
   perto(var_(s), 19, 'Libertadores'); perto(var_(preparar(C.CB, estado).s), 13, 'Copa do Brasil'); perto(var_(preparar(C.SULA, estado).s), 16, 'Sul-Americana');
   const zero = preparar(C.LIB, estado, { ...CFG_MODELO, drift: 0 }); assert.equal(zero.s.final.s, 0);
   // drift que volta: de cada passo sobra φ^k do desvio, e o desvio acumulado para de crescer em sAD/√(1−φ²)
-  const v = preparar(C.LIB, estado, { ...CFG_MODELO, volta: 0.9 }).s;
+  const pv = preparar(C.LIB, estado, { ...CFG_MODELO, volta: 0.9 }), v = pv.s;
+  assert.deepEqual(pv.voltas, [0.9]); assert.equal(pv.classe, null, 'com o ajuste da tela, a mesma volta para todos');
   perto(v.final.f, 0.9, 'uma data'); perto(v.fase1.f, 0.81, 'duas datas'); perto(v.fase1.s, sAD * Math.sqrt(1 + 0.81), 'o ruído das duas datas');
   const a0 = new Float64Array(4000).fill(0.4), d0 = new Float64Array(4000).fill(2.5), a = Float64Array.from(a0), d = Float64Array.from(d0), r = mulberry32(7);
   for (let k = 0; k < 200; k++) driftLog(4000, a, d, { s: sAD, f: 0.9 }, r, a0, d0);

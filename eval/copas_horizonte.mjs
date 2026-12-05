@@ -29,8 +29,13 @@
 // alimentam): é a simplificação deste estudo. Clube estrangeiro: o degrau do país de
 // data/2027/parametros.json (ajustado com 2022–2026 inteiros) e a altitude da casa.
 //
-// FORMAS: drift 15 solto (o que as copas têm no ar), preso de 0,95 e de 0,90, drift 30, 10 e 5
-// e sem drift. Mesmos sorteios para todas as formas em cada corte.
+// FORMAS: drift 15 solto (o que as copas tinham no ar até 05/12/2026), preso de 0,95 e de 0,90,
+// drift 30, 10 e 5 e sem drift. Mesmos sorteios para todas as formas em cada corte.
+// Em 05/12/2026 entrou a forma "por clube", a que vai ao ar com a regra "a forma é do clube"
+// (engine/forma.mjs): drift 15, preso de 0,95 para o clube que no ano estava na Série A, B ou
+// C e solto para os demais (Série D, sem série, estrangeiros). A régua é a mesma, escrita em
+// 04/12; a referência continua sendo o solto. O que se esperava antes de rodar: "igual", porque
+// a forma fica entre o solto e o preso de 0,95, que já tinham saído iguais.
 //
 // RÉGUA K, escrita antes de rodar (é do Claude; o dono decide o que fazer com o resultado).
 // O que já tinha sido visto: só a sensibilidade das chances de 2027 ao drift (título do
@@ -92,8 +97,14 @@ import { mulberry32 } from '../engine/rng.mjs';
 const RAIZ = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PAR = JSON.parse(fs.readFileSync(path.join(RAIZ, 'data/2027/parametros.json'), 'utf8'));
 const B = carregarBrasil(), P = carregarPaulistao(), D = carregarContinentais();
+// Um jogo da base tem o ano da data errado na fonte (Wikipédia): Defensa y Justicia × Emelec, a
+// volta das oitavas da Sul-Americana de 2023, jogada em 08/08/2023, aparece como 2022. Achado em
+// 05/12/2026. Na rodada de 04/12 isso fez o corte SULA16 de 2023 usar a força do começo do ano
+// e trocar o mando da volta nesse confronto; valia igual para todas as formas. Corrigido aqui
+// (os outros estudos leem a base como está: é um jogo em 1.560).
+for (const g of D.jogos) if (Number(g.data.slice(0, 4)) !== g.ano) g.data = `${g.ano}${g.data.slice(4)}`;
 const N_SIMS = 20000;
-const FORMAS = { 'solto 15 (no ar)': { sigma: 15, volta: 1 }, 'preso 0,95': { sigma: 15, volta: 0.95 }, 'preso 0,90': { sigma: 15, volta: 0.90 }, 'drift 30': { sigma: 30, volta: 1 }, 'drift 10': { sigma: 10, volta: 1 }, 'drift 5': { sigma: 5, volta: 1 }, 'sem drift': { sigma: 0, volta: 1 } };
+const FORMAS = { 'solto 15 (até 05/12)': { sigma: 15, volta: 1 }, 'por clube (no ar)': { sigma: 15, volta: 'clube' }, 'preso 0,95': { sigma: 15, volta: 0.95 }, 'preso 0,90': { sigma: 15, volta: 0.90 }, 'drift 30': { sigma: 30, volta: 1 }, 'drift 10': { sigma: 10, volta: 1 }, 'drift 5': { sigma: 5, volta: 1 }, 'sem drift': { sigma: 0, volta: 1 } };
 const REPLICA = 'solto 15 (réplica)';
 FORMAS[REPLICA] = { sigma: 15, volta: 1, outraSemente: true };
 const NOMES = Object.keys(FORMAS), BASE = NOMES[0];
@@ -177,11 +188,13 @@ const RODIZIO_4 = turnoEReturno([0, 1, 2, 3]);
 // venceu o grupo e quantas foi campeão.
 // Gols por inversão: um sorteio por gol esperado, para que as formas usem os mesmos números.
 const poissonInv = (l, u) => { let k = 0, q = Math.exp(-l), acc = q; while (u > acc && k < 40) { k++; q *= l / k; acc += q; } return k; };
-function simular({ n, at0, df0, gols, neutro, fases, forma, seed, continental: cont }) {
+// `presa[i]`: 1 se o clube i é de Série A, B ou C no ano (só a forma "por clube" usa).
+function simular({ n, at0, df0, gols, neutro, fases, forma, seed, continental: cont, presa }) {
   const sd = forma.outraSemente ? (seed * 7919 + 13) >>> 0 : seed;
   // três geradores: placares (rndJ), drift (rndN) e sorteios de chave e desempate (rndD)
-  const rndJ = mulberry32(sd), rndN = mulberry32((sd ^ 0x9e3779b9) >>> 0), rndD = mulberry32((sd ^ 0x5bd1e995) >>> 0), sAD = forma.sigma * 0.008, v = forma.volta;
-  const passo = k => { const f = v ** k; return { s: v === 1 ? sAD * Math.sqrt(k) : sAD * Math.sqrt((1 - f * f) / (1 - v * v)), f }; };
+  const rndJ = mulberry32(sd), rndN = mulberry32((sd ^ 0x9e3779b9) >>> 0), rndD = mulberry32((sd ^ 0x5bd1e995) >>> 0), sAD = forma.sigma * 0.008, porClube = forma.volta === 'clube', v = porClube ? 1 : forma.volta, classe = porClube ? presa : null;
+  const um = (k, v) => { const f = v ** k; return { s: v === 1 ? sAD * Math.sqrt(k) : sAD * Math.sqrt((1 - f * f) / (1 - v * v)), f }; };
+  const passo = k => (porClube ? { ...um(k, 1), c: [um(k, 1), um(k, 0.95)] } : um(k, v));
   const chegou = fases.map(() => new Int32Array(n)), lider = new Int32Array(n), titulo = new Int32Array(n);
   for (let s = 0; s < N_SIMS; s++) {
     const at = Float64Array.from(at0), df = Float64Array.from(df0);
@@ -201,7 +214,7 @@ function simular({ n, at0, df0, gols, neutro, fases, forma, seed, continental: c
         const T = novaCampanha(n), chave = chaves(n, rndD);
         for (const g of F.grupos) for (const i of g) chegou[p][i]++;
         for (let r = 1; r <= 6; r++) {
-          driftLog(n, at, df, passo(1), rndN, at0, df0);
+          driftLog(n, at, df, passo(1), rndN, at0, df0, classe);
           for (const g of F.grupos) for (const j of RODIZIO_4) { if (j.rodada !== r) continue; const c = g[j.casa], f = g[j.fora], [gc, gf] = placar(c, f, gols); somarJogo(T, c, f, gc, gf); }
         }
         const ordens = F.grupos.map(g => ordenar(T, g, 'sorteio', chave));
@@ -215,7 +228,7 @@ function simular({ n, at0, df0, gols, neutro, fases, forma, seed, continental: c
       else if (lideres) { const d = embaralhar(vices, rndD); pares = lideres.map((l, k) => [l, d[k]]); lideres = null; }
       else pares = sortearPares(vivos, rndD).map(([a, b]) => (cont || rndD() < 0.5 ? [a, b] : [b, a]));
       for (const [a, b] of pares) { chegou[p][a]++; chegou[p][b]++; }
-      driftLog(n, at, df, passo(DATAS[F.tipo]), rndN, at0, df0);
+      driftLog(n, at, df, passo(DATAS[F.tipo]), rndN, at0, df0, classe);
       vivos = pares.map(([a, b]) => confronto(a, b, F.tipo));
     }
     if (vivos && vivos.length === 1) titulo[vivos[0]]++;
@@ -230,12 +243,12 @@ for (const ano of TODOS) {
   const motor = motorDoAno(ano), mp = mapaBR(ano), doAno = [];
   // Copa do Brasil
   { const C = copaDoBrasil(ano), ordem = ['fase32', 'oitavas', 'quartas', 'semi', 'final'];
-    for (const [nome, de] of [['CB32', 0], ['CB16', 1]]) doAno.push({ copa: 'CB', corte: nome, ano, data: C.fases[ordem[de]].reduce((m, c) => (c.data < m ? c.data : m), '9999'), ids: ordem.slice(de), real: C, forcaDe: (f, c) => [f.atk[c], f.def[c]], pais: () => 'BRA',
+    for (const [nome, de] of [['CB32', 0], ['CB16', 1]]) doAno.push({ copa: 'CB', corte: nome, ano, data: C.fases[ordem[de]].reduce((m, c) => (c.data < m ? c.data : m), '9999'), ids: ordem.slice(de), real: C, forcaDe: (f, c) => [f.atk[c], f.def[c]], pais: () => 'BRA', serie: c => B.divisao(c, ano),
       gols: () => ({ mc: PAR.copaDoBrasil.total * PAR.copaDoBrasil.pesoCasaAdotado, mf: PAR.copaDoBrasil.total * (1 - PAR.copaDoBrasil.pesoCasaAdotado) }), neutro: { mc: PAR.copaDoBrasil.total / 2, mf: PAR.copaDoBrasil.total / 2 } }); }
   // Libertadores e Sul-Americana
   for (const copa of ['lib', 'sula']) {
     const C = continental(copa, ano), T = PAR.continentais, base = { mc: T.total * T.pesoCasa, mf: T.total * (1 - T.pesoCasa) }, COPA = copa.toUpperCase();
-    const comum = { copa: COPA, ano, real: C, continental: true, pais: c => D.clubes[ano][c].pais, neutro: { mc: T.total / 2, mf: T.total / 2 },
+    const comum = { copa: COPA, ano, real: C, continental: true, pais: c => D.clubes[ano][c].pais, serie: c => (mp[c] ? B.divisao(mp[c], ano) : null), neutro: { mc: T.total / 2, mf: T.total / 2 },
       forcaDe: (f, c) => (mp[c] ? [f.atk[mp[c]], f.def[mp[c]]] : [Math.exp(T.pais[D.clubes[ano][c].pais]), Math.exp(-T.pais[D.clubes[ano][c].pais])]),
       gols: clubes => golsComAltitude(Float64Array.from(clubes, c => casaDe(ano, c)), base, T.altitudePorKm, T.pisoDaAltitude) };
     doAno.push({ ...comum, corte: COPA + 'g', data: C.primeiroJogoDosGrupos, ids: copa === 'lib' ? ['grupos', 'oitavas', 'quartas', 'semi', 'final'] : ['grupos'] });
@@ -248,8 +261,8 @@ for (const ano of TODOS) {
     const fc = clubes.map(c => X.forcaDe(forca, c));
     if (fc.some(x => !(x[0] > 0 && x[1] > 0))) throw new Error(`${X.corte} ${ano}: clube sem força: ${clubes.filter((c, i) => !(fc[i][0] > 0))}`);
     const fases = X.ids.map((id, p) => (id === 'grupos' ? { id, tipo: 'grupos', grupos: R.grupos.map(g => g.map(c => idx[c])) } : { id, tipo: R.fases[id][0].tipo, pares: p === 0 ? R.fases[id].map(c => [idx[c.melhor], idx[c.pior]]) : null }));
-    const seed = (ano * 100 + cortes.length) ^ 0x2c0a5;
-    const sims = Object.fromEntries(NOMES.map(nome => [nome, simular({ n, at0: fc.map(x => x[0]), df0: fc.map(x => x[1]), gols: X.gols(clubes), neutro: X.neutro, fases, forma: FORMAS[nome], seed, continental: !!X.continental })]));
+    const seed = (ano * 100 + cortes.length) ^ 0x2c0a5, presa = Uint8Array.from(clubes, c => (['A', 'B', 'C'].includes(X.serie(c)) ? 1 : 0));
+    const sims = Object.fromEntries(NOMES.map(nome => [nome, simular({ n, at0: fc.map(x => x[0]), df0: fc.map(x => x[1]), gols: X.gols(clubes), neutro: X.neutro, fases, forma: FORMAS[nome], seed, continental: !!X.continental, presa })]));
     // eventos: chegar a cada fase seguinte (datas até lá) e ser campeão; na Sul-Americana dos grupos, vencer o grupo
     let datas = 0;
     const base = (c, i) => ({ copa: X.copa, corte: X.corte, ano, clube: `${X.corte}|${ano}|${c}`, time: c, br: X.pais(c) === 'BRA', copaAno: `${X.copa}|${ano}` });
@@ -261,7 +274,7 @@ for (const ano of TODOS) {
       if (prox) { const dentro = clubesDe(R.fases[prox]); clubes.forEach((c, i) => eventos.push({ ...base(c, i), evento: prox, datas, y: dentro.has(c) ? 1 : 0, ...por(S => S.chegou[p + 1][i] / N_SIMS) })); }
       else clubes.forEach((c, i) => eventos.push({ ...base(c, i), evento: 'título', datas, y: R.campeao === c ? 1 : 0, ...por(S => S.titulo[i] / N_SIMS) }));
     }
-    cortes.push({ corte: X.corte, ano, data: X.data, clubes: n });
+    cortes.push({ corte: X.corte, ano, data: X.data, clubes: n, presos: presa.reduce((a, b) => a + b, 0) });
     console.error(`${ano} ${X.corte} (${X.data}): ${n} clubes (${((Date.now() - t0) / 1000).toFixed(0)} s)`);
   }
 }
