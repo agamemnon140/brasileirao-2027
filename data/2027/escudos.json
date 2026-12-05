@@ -1,13 +1,49 @@
 {
  "_obs": "Gerado por `node scripts/coleta/escudos.mjs` (workflow \"Coletar dados\"); não editar. Só o endereço publicado pela fonte, conferido no dia: a imagem não é copiada. Clube sem escudo aqui aparece no app com a inicial.",
- "lidoEm": "2026-12-05T18:46:01.677Z",
+ "lidoEm": "2026-12-05T18:59:59.579Z",
  "escudos": {
+  "ABC": {
+   "url": "https://conteudo.cbf.com.br/clubes/20042/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2026, id 20042 (Abc F. C.)",
+   "conferido": false
+  },
+  "ABECAT": {
+   "url": "https://conteudo.cbf.com.br/clubes/63665/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2026, id 63665 (AGRO ESPORTE SAF)",
+   "conferido": false
+  },
+  "Água Santa": {
+   "url": "https://conteudo.cbf.com.br/clubes/31399/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2026, id 31399 (Água Santa)",
+   "conferido": false
+  },
+  "Águia de Marabá": {
+   "url": "https://conteudo.cbf.com.br/clubes/20782/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2026, id 20782 (Aguia de Maraba)",
+   "conferido": false
+  },
+  "Aimoré": {
+   "url": "https://conteudo.cbf.com.br/clubes/32945/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2023, id 32945 (Aimoré)",
+   "conferido": false
+  },
   "Alianza Lima": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Escudo_Alianza_Lima.svg/120px-Escudo_Alianza_Lima.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
    "fonte": "wikidata",
    "ref": "Q572957 (Club Alianza Lima), Escudo Alianza Lima.svg",
    "tipo": "image/png",
    "bytes": 8811
+  },
+  "Altos": {
+   "url": "https://conteudo.cbf.com.br/clubes/53914/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2026, id 53914 (Altos)",
+   "conferido": false
   },
   "Always Ready": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Club_Always_Ready_logo.svg/120px-Club_Always_Ready_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
@@ -16,12 +52,69 @@
    "tipo": "image/png",
    "bytes": 6436
   },
+  "Amazonas": {
+   "url": "https://conteudo.cbf.com.br/clubes/64052/escudo.jpg",
+   "reserva": [
+    "https://conteudo.cbf.com.br/clubes/57591/escudo.jpg"
+   ],
+   "fonte": "cbf",
+   "ref": "C 2026, id 64052 (Amazonas SAF)",
+   "conferido": false
+  },
+  "América de Propriá": {
+   "url": "https://conteudo.cbf.com.br/clubes/20151/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "CB 2026, id 20151 (América de Propriá)",
+   "conferido": false
+  },
+  "América-MG": {
+   "url": "https://conteudo.cbf.com.br/clubes/59897/escudo.jpg",
+   "reserva": [
+    "https://conteudo.cbf.com.br/clubes/20047/escudo.jpg"
+   ],
+   "fonte": "cbf",
+   "ref": "B 2026, id 59897 (América)",
+   "conferido": false
+  },
+  "América-RJ": {
+   "url": "https://conteudo.cbf.com.br/clubes/20046/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2026, id 20046 (América)",
+   "conferido": false
+  },
+  "América-RN": {
+   "url": "https://conteudo.cbf.com.br/clubes/62025/escudo.jpg",
+   "reserva": [
+    "https://conteudo.cbf.com.br/clubes/20030/escudo.jpg"
+   ],
+   "fonte": "cbf",
+   "ref": "D 2026, id 62025 (America F.c. Saf)",
+   "conferido": false
+  },
   "Anapolina": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/AA_Anapolina-06.svg/120px-AA_Anapolina-06.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
    "fonte": "wikidata",
    "ref": "Q2662962 (Associação Atlética Anapolina), AA Anapolina-06.svg",
    "tipo": "image/png",
    "bytes": 14557
+  },
+  "Anápolis": {
+   "url": "https://conteudo.cbf.com.br/clubes/20164/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "C 2026, id 20164 (Anápolis)",
+   "conferido": false
+  },
+  "Aparecidense": {
+   "url": "https://conteudo.cbf.com.br/clubes/21889/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2026, id 21889 (Aparecidense)",
+   "conferido": false
+  },
+  "Araguaína": {
+   "url": "https://conteudo.cbf.com.br/clubes/21745/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2026, id 21745 (Araguaina Futebol E Regatas)",
+   "conferido": false
   },
   "Argentinos Juniors": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Escudo_de_la_Asociaci%C3%B3n_Atl%C3%A9tica_Argentinos_Juniors.svg/120px-Escudo_de_la_Asociaci%C3%B3n_Atl%C3%A9tica_Argentinos_Juniors.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
@@ -30,12 +123,105 @@
    "tipo": "image/png",
    "bytes": 14149
   },
+  "ASA": {
+   "url": "https://conteudo.cbf.com.br/clubes/20108/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2026, id 20108 (Asa)",
+   "conferido": false
+  },
+  "Athletic": {
+   "url": "https://conteudo.cbf.com.br/clubes/59896/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "B 2026, id 59896 (Athletic SAF)",
+   "conferido": false
+  },
+  "Athletico-PR": {
+   "url": "https://conteudo.cbf.com.br/clubes/20052/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "A 2026, id 20052 (Athletico Paranaense)",
+   "conferido": false
+  },
+  "Atlético": {
+   "url": "https://conteudo.cbf.com.br/clubes/35316/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2026, id 35316 (Fc Atlético Cearense)",
+   "conferido": false
+  },
   "Atlético Nacional": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Atletico_Nacional_Logo.svg/120px-Atletico_Nacional_Logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
    "fonte": "wikidata",
    "ref": "Q332605 (Corporación Deportiva Club Atlético Nacional), Atletico Nacional Logo.svg",
    "tipo": "image/png",
    "bytes": 10101
+  },
+  "Atlético-BA": {
+   "url": "https://conteudo.cbf.com.br/clubes/20236/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2026, id 20236 (Atlético de Alagoinhas)",
+   "conferido": false
+  },
+  "Atlético-GO": {
+   "url": "https://conteudo.cbf.com.br/clubes/62261/escudo.jpg",
+   "reserva": [
+    "https://conteudo.cbf.com.br/clubes/20093/escudo.jpg"
+   ],
+   "fonte": "cbf",
+   "ref": "B 2026, id 62261 (Atlético Goianiense Saf)",
+   "conferido": false
+  },
+  "Atlético-MG": {
+   "url": "https://conteudo.cbf.com.br/clubes/62194/escudo.jpg",
+   "reserva": [
+    "https://conteudo.cbf.com.br/clubes/20003/escudo.jpg"
+   ],
+   "fonte": "cbf",
+   "ref": "A 2026, id 62194 (Atlético Mineiro)",
+   "conferido": false
+  },
+  "Audax Rio": {
+   "url": "https://conteudo.cbf.com.br/clubes/21927/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2024, id 21927 (GPA AUDAX RIO)",
+   "conferido": false
+  },
+  "Avaí": {
+   "url": "https://conteudo.cbf.com.br/clubes/20058/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "B 2026, id 20058 (Avaí)",
+   "conferido": false
+  },
+  "Avenida": {
+   "url": "https://conteudo.cbf.com.br/clubes/32973/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2024, id 32973 (Avenida)",
+   "conferido": false
+  },
+  "Azuriz": {
+   "url": "https://conteudo.cbf.com.br/clubes/56804/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2026, id 56804 (Azuriz)",
+   "conferido": false
+  },
+  "Bahia": {
+   "url": "https://conteudo.cbf.com.br/clubes/61377/escudo.jpg",
+   "reserva": [
+    "https://conteudo.cbf.com.br/clubes/20006/escudo.jpg"
+   ],
+   "fonte": "cbf",
+   "ref": "A 2026, id 61377 (Bahia)",
+   "conferido": false
+  },
+  "Bahia de Feira": {
+   "url": "https://conteudo.cbf.com.br/clubes/21878/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2023, id 21878 (Bahia de Feira)",
+   "conferido": false
+  },
+  "Bangu": {
+   "url": "https://conteudo.cbf.com.br/clubes/20026/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2021, id 20026 (Bangu)",
+   "conferido": false
   },
   "Barcelona-ECU": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Barcelona_Sporting_Club_%28Guayaquil%2C_Ecuador%29_logo.svg/120px-Barcelona_Sporting_Club_%28Guayaquil%2C_Ecuador%29_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
@@ -44,12 +230,51 @@
    "tipo": "image/png",
    "bytes": 13853
   },
+  "Barcelona-RO": {
+   "url": "https://conteudo.cbf.com.br/clubes/54918/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "CB 2025, id 54918 (Barcelona)",
+   "conferido": false
+  },
+  "Baré": {
+   "url": "https://conteudo.cbf.com.br/clubes/20261/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "CB 2026, id 20261 (Bare)",
+   "conferido": false
+  },
+  "Barra-SC": {
+   "url": "https://conteudo.cbf.com.br/clubes/40387/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "C 2026, id 40387 (Barra Futebol Clube)",
+   "conferido": false
+  },
   "Belgrano": {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Belgrano_ac_logo.svg/120px-Belgrano_ac_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Escudo_del_Club_Atl%C3%A9tico_Belgrano.svg/120px-Escudo_del_Club_Atl%C3%A9tico_Belgrano.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
    "fonte": "wikidata",
-   "ref": "Q2400665 (Belgrano Athletic Club), Belgrano ac logo.svg",
+   "ref": "Q59962 (Club Atlético Belgrano), Escudo del Club Atlético Belgrano.svg",
    "tipo": "image/png",
-   "bytes": 7527
+   "bytes": 17824
+  },
+  "Betim": {
+   "url": "https://conteudo.cbf.com.br/clubes/34709/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2026, id 34709 (Betim Futebol)",
+   "conferido": false
+  },
+  "Blumenau": {
+   "url": "https://conteudo.cbf.com.br/clubes/63571/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2026, id 63571 (Blumenau)",
+   "conferido": false
+  },
+  "Boavista": {
+   "url": "https://conteudo.cbf.com.br/clubes/63010/escudo.jpg",
+   "reserva": [
+    "https://conteudo.cbf.com.br/clubes/21752/escudo.jpg"
+   ],
+   "fonte": "cbf",
+   "ref": "CB 2026, id 63010 (Boavista SAF)",
+   "conferido": false
   },
   "Boca Juniors": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Boca_Juniors_logo18.svg/120px-Boca_Juniors_logo18.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
@@ -65,12 +290,144 @@
    "tipo": "image/png",
    "bytes": 14301
   },
+  "Botafogo": {
+   "url": "https://conteudo.cbf.com.br/clubes/60175/escudo.jpg",
+   "reserva": [
+    "https://conteudo.cbf.com.br/clubes/20004/escudo.jpg"
+   ],
+   "fonte": "cbf",
+   "ref": "A 2026, id 60175 (Botafogo)",
+   "conferido": false
+  },
+  "Botafogo-PB": {
+   "url": "https://conteudo.cbf.com.br/clubes/63524/escudo.jpg",
+   "reserva": [
+    "https://conteudo.cbf.com.br/clubes/20063/escudo.jpg"
+   ],
+   "fonte": "cbf",
+   "ref": "C 2026, id 63524 (Botafogo Pb Saf)",
+   "conferido": false
+  },
+  "Botafogo-SP": {
+   "url": "https://conteudo.cbf.com.br/clubes/56654/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "B 2026, id 56654 (Botafogo)",
+   "conferido": false
+  },
+  "Bragantino-PA": {
+   "url": "https://conteudo.cbf.com.br/clubes/35938/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "CB 2026, id 35938 (Bragantino)",
+   "conferido": false
+  },
+  "Brasil-RS": {
+   "url": "https://conteudo.cbf.com.br/clubes/64810/escudo.jpg",
+   "reserva": [
+    "https://conteudo.cbf.com.br/clubes/20090/escudo.jpg"
+   ],
+   "fonte": "cbf",
+   "ref": "D 2026, id 64810 (Gremio Esportivo Brasil SAF)",
+   "conferido": false
+  },
+  "Brasiliense": {
+   "url": "https://conteudo.cbf.com.br/clubes/62652/escudo.jpg",
+   "reserva": [
+    "https://conteudo.cbf.com.br/clubes/20446/escudo.jpg"
+   ],
+   "fonte": "cbf",
+   "ref": "D 2026, id 62652 (Brasiliense)",
+   "conferido": false
+  },
+  "Brusque": {
+   "url": "https://conteudo.cbf.com.br/clubes/63843/escudo.jpg",
+   "reserva": [
+    "https://conteudo.cbf.com.br/clubes/20233/escudo.jpg"
+   ],
+   "fonte": "cbf",
+   "ref": "C 2026, id 63843 (Brusque)",
+   "conferido": false
+  },
+  "Caldense": {
+   "url": "https://conteudo.cbf.com.br/clubes/20103/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "CB 2023, id 20103 (Caldense)",
+   "conferido": false
+  },
+  "Camboriú": {
+   "url": "https://conteudo.cbf.com.br/clubes/37936/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2023, id 37936 (Camboriu Futebol Clube)",
+   "conferido": false
+  },
+  "Cametá": {
+   "url": "https://conteudo.cbf.com.br/clubes/21856/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2024, id 21856 (Cametá)",
+   "conferido": false
+  },
+  "Campinense": {
+   "url": "https://conteudo.cbf.com.br/clubes/20060/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2023, id 20060 (Campinense)",
+   "conferido": false
+  },
+  "Capital": {
+   "url": "https://conteudo.cbf.com.br/clubes/37743/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2026, id 37743 (Capital)",
+   "conferido": false
+  },
+  "Capital-TO": {
+   "url": "https://conteudo.cbf.com.br/clubes/38081/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "CB 2026, id 38081 (Capital Futebol Clube)",
+   "conferido": false
+  },
   "Capivariano": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Capivariano_FC.png/120px-Capivariano_FC.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
    "fonte": "wikidata",
    "ref": "Q5036028 (Capivariano Futebol Clube), Capivariano FC.png",
    "tipo": "image/png",
    "bytes": 17744
+  },
+  "Castanhal": {
+   "url": "https://conteudo.cbf.com.br/clubes/35949/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "CB 2026, id 35949 (Castanhal)",
+   "conferido": false
+  },
+  "Caucaia": {
+   "url": "https://conteudo.cbf.com.br/clubes/21806/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2023, id 21806 (Caucaia)",
+   "conferido": false
+  },
+  "Caxias": {
+   "url": "https://conteudo.cbf.com.br/clubes/20062/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "C 2026, id 20062 (Caxias)",
+   "conferido": false
+  },
+  "Ceará": {
+   "url": "https://conteudo.cbf.com.br/clubes/20031/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "B 2026, id 20031 (Ceará)",
+   "conferido": false
+  },
+  "Ceilândia": {
+   "url": "https://conteudo.cbf.com.br/clubes/63519/escudo.jpg",
+   "reserva": [
+    "https://conteudo.cbf.com.br/clubes/20418/escudo.jpg"
+   ],
+   "fonte": "cbf",
+   "ref": "D 2026, id 63519 (Ceilândia Saf)",
+   "conferido": false
+  },
+  "Central": {
+   "url": "https://conteudo.cbf.com.br/clubes/20112/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2026, id 20112 (Central de Caruaru)",
+   "conferido": false
   },
   "Cerro Porteño": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Escudo_del_Club_Cerro_Porte%C3%B1o.svg/120px-Escudo_del_Club_Cerro_Porte%C3%B1o.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
@@ -79,12 +436,210 @@
    "tipo": "image/png",
    "bytes": 12721
   },
+  "Chapecoense": {
+   "url": "https://conteudo.cbf.com.br/clubes/20086/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "A 2026, id 20086 (Chapecoense)",
+   "conferido": false
+  },
+  "Cianorte": {
+   "url": "https://conteudo.cbf.com.br/clubes/20816/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2026, id 20816 (Leão do Vale - Cianorte)",
+   "conferido": false
+  },
+  "Concórdia": {
+   "url": "https://conteudo.cbf.com.br/clubes/21988/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "CB 2025, id 21988 (Concordia Atletico Clube)",
+   "conferido": false
+  },
+  "Confiança": {
+   "url": "https://conteudo.cbf.com.br/clubes/64368/escudo.jpg",
+   "reserva": [
+    "https://conteudo.cbf.com.br/clubes/20067/escudo.jpg"
+   ],
+   "fonte": "cbf",
+   "ref": "C 2026, id 64368 (Confiança)",
+   "conferido": false
+  },
+  "Cordino": {
+   "url": "https://conteudo.cbf.com.br/clubes/32776/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2023, id 32776 (Cordino)",
+   "conferido": false
+  },
+  "Corinthians": {
+   "url": "https://conteudo.cbf.com.br/clubes/20001/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "A 2026, id 20001 (Corinthians)",
+   "conferido": false
+  },
+  "Coritiba": {
+   "url": "https://conteudo.cbf.com.br/clubes/61590/escudo.jpg",
+   "reserva": [
+    "https://conteudo.cbf.com.br/clubes/20025/escudo.jpg"
+   ],
+   "fonte": "cbf",
+   "ref": "A 2026, id 61590 (Coritiba SAF)",
+   "conferido": false
+  },
+  "CRAC": {
+   "url": "https://conteudo.cbf.com.br/clubes/64669/escudo.jpg",
+   "reserva": [
+    "https://conteudo.cbf.com.br/clubes/20811/escudo.jpg"
+   ],
+   "fonte": "cbf",
+   "ref": "D 2026, id 64669 (CRAC)",
+   "conferido": false
+  },
+  "CRB": {
+   "url": "https://conteudo.cbf.com.br/clubes/20032/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "B 2026, id 20032 (CRB)",
+   "conferido": false
+  },
+  "Criciúma": {
+   "url": "https://conteudo.cbf.com.br/clubes/20019/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "B 2026, id 20019 (Criciúma)",
+   "conferido": false
+  },
+  "Cruzeiro": {
+   "url": "https://conteudo.cbf.com.br/clubes/59849/escudo.jpg",
+   "reserva": [
+    "https://conteudo.cbf.com.br/clubes/20021/escudo.jpg"
+   ],
+   "fonte": "cbf",
+   "ref": "A 2026, id 59849 (Cruzeiro)",
+   "conferido": false
+  },
+  "Cruzeiro-AL": {
+   "url": "https://conteudo.cbf.com.br/clubes/57403/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2023, id 57403 (Cruzeiro)",
+   "conferido": false
+  },
+  "CSA": {
+   "url": "https://conteudo.cbf.com.br/clubes/20045/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2026, id 20045 (Csa)",
+   "conferido": false
+  },
+  "CSE": {
+   "url": "https://conteudo.cbf.com.br/clubes/35522/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2026, id 35522 (Cse)",
+   "conferido": false
+  },
+  "Cuiabá": {
+   "url": "https://conteudo.cbf.com.br/clubes/20800/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "B 2026, id 20800 (Cuiabá)",
+   "conferido": false
+  },
+  "Decisão": {
+   "url": "https://conteudo.cbf.com.br/clubes/35768/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2026, id 35768 (Decisão)",
+   "conferido": false
+  },
+  "Democrata GV": {
+   "url": "https://conteudo.cbf.com.br/clubes/20432/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2026, id 20432 (EC Democrata)",
+   "conferido": false
+  },
+  "Democrata SL": {
+   "url": "https://conteudo.cbf.com.br/clubes/20393/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2024, id 20393 (Democrata Fc)",
+   "conferido": false
+  },
+  "Desportiva Ferroviária": {
+   "url": "https://conteudo.cbf.com.br/clubes/35409/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "CB 2026, id 35409 (Desportiva Ferroviária)",
+   "conferido": false
+  },
+  "Dourados": {
+   "url": "https://conteudo.cbf.com.br/clubes/58827/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "CB 2025, id 58827 (Dourados A.c.)",
+   "conferido": false
+  },
   "Estudiantes": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Estudiantes_de_la_Plata_crest_%282025%29.svg/120px-Estudiantes_de_la_Plata_crest_%282025%29.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
    "fonte": "wikidata",
    "ref": "Q214940 (Club Estudiantes de La Plata), Estudiantes de la Plata crest (2025).svg",
    "tipo": "image/png",
    "bytes": 3214
+  },
+  "Falcon": {
+   "url": "https://conteudo.cbf.com.br/clubes/58978/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2023, id 58978 (Falcon Futebol Clube)",
+   "conferido": false
+  },
+  "FC Cascavel": {
+   "url": "https://conteudo.cbf.com.br/clubes/21922/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2026, id 21922 (CASCAVEL)",
+   "conferido": false
+  },
+  "Ferroviária": {
+   "url": "https://conteudo.cbf.com.br/clubes/20038/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "C 2026, id 20038 (Ferroviária)",
+   "conferido": false
+  },
+  "Ferroviário": {
+   "url": "https://conteudo.cbf.com.br/clubes/20091/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2026, id 20091 (Ferroviário)",
+   "conferido": false
+  },
+  "Figueirense": {
+   "url": "https://conteudo.cbf.com.br/clubes/59879/escudo.jpg",
+   "reserva": [
+    "https://conteudo.cbf.com.br/clubes/20040/escudo.jpg"
+   ],
+   "fonte": "cbf",
+   "ref": "C 2026, id 59879 (Figueirense)",
+   "conferido": false
+  },
+  "Flamengo": {
+   "url": "https://conteudo.cbf.com.br/clubes/20016/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "A 2026, id 20016 (Flamengo)",
+   "conferido": false
+  },
+  "Floresta": {
+   "url": "https://conteudo.cbf.com.br/clubes/35322/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "C 2026, id 35322 (Floresta)",
+   "conferido": false
+  },
+  "Fluminense": {
+   "url": "https://conteudo.cbf.com.br/clubes/20014/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "A 2026, id 20014 (Fluminense)",
+   "conferido": false
+  },
+  "Fluminense-PI": {
+   "url": "https://conteudo.cbf.com.br/clubes/35775/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2026, id 35775 (Fluminense)",
+   "conferido": false
+  },
+  "Fortaleza": {
+   "url": "https://conteudo.cbf.com.br/clubes/63238/escudo.jpg",
+   "reserva": [
+    "https://conteudo.cbf.com.br/clubes/20048/escudo.jpg"
+   ],
+   "fonte": "cbf",
+   "ref": "B 2026, id 63238 (Fortaleza SAF)",
+   "conferido": false
   },
   "Galícia": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Gal%C3%ADcia_Esporte_Clube_logo.svg/120px-Gal%C3%ADcia_Esporte_Clube_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
@@ -100,6 +655,126 @@
    "tipo": "image/png",
    "bytes": 6668
   },
+  "Galvez": {
+   "url": "https://conteudo.cbf.com.br/clubes/32816/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2026, id 32816 (Galvez)",
+   "conferido": false
+  },
+  "Gama": {
+   "url": "https://conteudo.cbf.com.br/clubes/20098/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2026, id 20098 (Gama)",
+   "conferido": false
+  },
+  "GAS": {
+   "url": "https://conteudo.cbf.com.br/clubes/20353/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2026, id 20353 (Sampaio)",
+   "conferido": false
+  },
+  "Globo": {
+   "url": "https://conteudo.cbf.com.br/clubes/40377/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2023, id 40377 (Globo)",
+   "conferido": false
+  },
+  "Goianésia": {
+   "url": "https://conteudo.cbf.com.br/clubes/21890/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2025, id 21890 (Goianesia)",
+   "conferido": false
+  },
+  "Goiânia": {
+   "url": "https://conteudo.cbf.com.br/clubes/20059/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2025, id 20059 (Goiania)",
+   "conferido": false
+  },
+  "Goiás": {
+   "url": "https://conteudo.cbf.com.br/clubes/20028/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "B 2026, id 20028 (Goiás)",
+   "conferido": false
+  },
+  "Goiatuba": {
+   "url": "https://conteudo.cbf.com.br/clubes/20101/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2026, id 20101 (Goiatuba)",
+   "conferido": false
+  },
+  "Grêmio": {
+   "url": "https://conteudo.cbf.com.br/clubes/20013/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "A 2026, id 20013 (Grêmio)",
+   "conferido": false
+  },
+  "Guaporé": {
+   "url": "https://conteudo.cbf.com.br/clubes/53757/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2026, id 53757 (Guaporé F.c.)",
+   "conferido": false
+  },
+  "Guarani": {
+   "url": "https://conteudo.cbf.com.br/clubes/20024/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "C 2026, id 20024 (Guarani)",
+   "conferido": false
+  },
+  "Guarany de Bagé": {
+   "url": "https://conteudo.cbf.com.br/clubes/20225/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2026, id 20225 (Guarany FC)",
+   "conferido": false
+  },
+  "Hercílio Luz": {
+   "url": "https://conteudo.cbf.com.br/clubes/61080/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2024, id 61080 (Hercílio Luz)",
+   "conferido": false
+  },
+  "Horizonte": {
+   "url": "https://conteudo.cbf.com.br/clubes/21768/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2025, id 21768 (Horizonte)",
+   "conferido": false
+  },
+  "Humaitá": {
+   "url": "https://conteudo.cbf.com.br/clubes/54133/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2026, id 54133 (Humaitá)",
+   "conferido": false
+  },
+  "IAPE": {
+   "url": "https://conteudo.cbf.com.br/clubes/21894/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2026, id 21894 (Iape)",
+   "conferido": false
+  },
+  "Iguatu": {
+   "url": "https://conteudo.cbf.com.br/clubes/35361/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2026, id 35361 (Iguatu)",
+   "conferido": false
+  },
+  "Imperatriz": {
+   "url": "https://conteudo.cbf.com.br/clubes/20372/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2026, id 20372 (Imperatriz)",
+   "conferido": false
+  },
+  "Independência": {
+   "url": "https://conteudo.cbf.com.br/clubes/20380/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2026, id 20380 (Independência)",
+   "conferido": false
+  },
+  "Independente-AP": {
+   "url": "https://conteudo.cbf.com.br/clubes/21010/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "CB 2026, id 21010 (Independente)",
+   "conferido": false
+  },
   "Independiente del Valle": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Club_de_Alto_Rendimiento_Especializado_Independiente_del_Valle_logo.svg/120px-Club_de_Alto_Rendimiento_Especializado_Independiente_del_Valle_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
    "fonte": "wikidata",
@@ -112,7 +787,107 @@
    "fonte": "wikidata",
    "ref": "Q2454482 (Club Sportivo Independiente Rivadavia), Escudo del Club Independiente Rivadavia.svg",
    "tipo": "image/png",
-   "bytes": 18698
+   "bytes": 18681
+  },
+  "Inhumas": {
+   "url": "https://conteudo.cbf.com.br/clubes/37539/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2026, id 37539 (Inhumas E. C.)",
+   "conferido": false
+  },
+  "Instituto": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Escudo_Instituto_ACC_optimizado_165.svg/120px-Escudo_Instituto_ACC_optimizado_165.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+   "fonte": "wikidata",
+   "ref": "Q1421829 (Instituto Atlético Central Córdoba), Escudo Instituto ACC optimizado 165.svg",
+   "tipo": "image/png",
+   "bytes": 7797
+  },
+  "Inter de Limeira": {
+   "url": "https://conteudo.cbf.com.br/clubes/20107/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "C 2026, id 20107 (Inter de Limeira)",
+   "conferido": false
+  },
+  "Internacional": {
+   "url": "https://conteudo.cbf.com.br/clubes/20011/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "A 2026, id 20011 (Internacional)",
+   "conferido": false
+  },
+  "Interporto": {
+   "url": "https://conteudo.cbf.com.br/clubes/20990/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2023, id 20990 (Interporto)",
+   "conferido": false
+  },
+  "Ipatinga": {
+   "url": "https://conteudo.cbf.com.br/clubes/62222/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2024, id 62222 (Ipatinga SAF)",
+   "conferido": false
+  },
+  "Itabaiana": {
+   "url": "https://conteudo.cbf.com.br/clubes/20057/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "C 2026, id 20057 (Itabaiana)",
+   "conferido": false
+  },
+  "Itabirito": {
+   "url": "https://conteudo.cbf.com.br/clubes/60368/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2025, id 60368 (Itabirito Saf)",
+   "conferido": false
+  },
+  "Itabuna": {
+   "url": "https://conteudo.cbf.com.br/clubes/20089/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2024, id 20089 (Itabuna)",
+   "conferido": false
+  },
+  "Ituano": {
+   "url": "https://conteudo.cbf.com.br/clubes/64742/escudo.jpg",
+   "reserva": [
+    "https://conteudo.cbf.com.br/clubes/20281/escudo.jpg"
+   ],
+   "fonte": "cbf",
+   "ref": "C 2026, id 64742 (ITUANO FC SAF)",
+   "conferido": false
+  },
+  "Ivinhema": {
+   "url": "https://conteudo.cbf.com.br/clubes/21817/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2026, id 21817 (Ivinhema Futebol Clube)",
+   "conferido": false
+  },
+  "Jacuipense": {
+   "url": "https://conteudo.cbf.com.br/clubes/35152/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2026, id 35152 (Jacuipense)",
+   "conferido": false
+  },
+  "Jequié": {
+   "url": "https://conteudo.cbf.com.br/clubes/35129/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2025, id 35129 (Jequié)",
+   "conferido": false
+  },
+  "Ji-Paraná": {
+   "url": "https://conteudo.cbf.com.br/clubes/20293/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "CB 2026, id 20293 (Ji-paraná)",
+   "conferido": false
+  },
+  "Joinville": {
+   "url": "https://conteudo.cbf.com.br/clubes/20076/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2026, id 20076 (Joinville)",
+   "conferido": false
+  },
+  "Juazeirense": {
+   "url": "https://conteudo.cbf.com.br/clubes/35212/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2026, id 35212 (Juazeirense)",
+   "conferido": false
   },
   "Junior": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Junior_Barranquilla_logo.svg/120px-Junior_Barranquilla_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
@@ -121,12 +896,30 @@
    "tipo": "image/png",
    "bytes": 8007
   },
+  "Juventude": {
+   "url": "https://conteudo.cbf.com.br/clubes/20027/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "B 2026, id 20027 (Juventude)",
+   "conferido": false
+  },
   "Juventus": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/CA_Juventus_logo.svg/120px-CA_Juventus_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
    "fonte": "wikidata",
    "ref": "Q660764 (Clube Atlético Juventus), CA Juventus logo.svg",
    "tipo": "image/png",
    "bytes": 8439
+  },
+  "Lagarto": {
+   "url": "https://conteudo.cbf.com.br/clubes/35680/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2026, id 35680 (Lagarto F.C.)",
+   "conferido": false
+  },
+  "Laguna": {
+   "url": "https://conteudo.cbf.com.br/clubes/60415/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2026, id 60415 (Laguna)",
+   "conferido": false
   },
   "Lanús": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Escudo_de_Lan%C3%BAs_%28sin_estrellas%29.svg/120px-Escudo_de_Lan%C3%BAs_%28sin_estrellas%29.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
@@ -135,12 +928,252 @@
    "tipo": "image/png",
    "bytes": 10522
   },
+  "Londrina": {
+   "url": "https://conteudo.cbf.com.br/clubes/62726/escudo.jpg",
+   "reserva": [
+    "https://conteudo.cbf.com.br/clubes/20069/escudo.jpg"
+   ],
+   "fonte": "cbf",
+   "ref": "B 2026, id 62726 (Londrina SAF)",
+   "conferido": false
+  },
+  "Luverdense": {
+   "url": "https://conteudo.cbf.com.br/clubes/21725/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2026, id 21725 (Luverdense)",
+   "conferido": false
+  },
+  "Madureira": {
+   "url": "https://conteudo.cbf.com.br/clubes/20249/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2026, id 20249 (Madureira)",
+   "conferido": false
+  },
+  "Maguary": {
+   "url": "https://conteudo.cbf.com.br/clubes/59116/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2026, id 59116 (Maguary)",
+   "conferido": false
+  },
+  "Manauara": {
+   "url": "https://conteudo.cbf.com.br/clubes/59102/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2026, id 59102 (Manauara)",
+   "conferido": false
+  },
+  "Manaus": {
+   "url": "https://conteudo.cbf.com.br/clubes/52844/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2026, id 52844 (Manaus)",
+   "conferido": false
+  },
+  "Maracanã": {
+   "url": "https://conteudo.cbf.com.br/clubes/35330/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2026, id 35330 (Maracana)",
+   "conferido": false
+  },
+  "Maranhão": {
+   "url": "https://conteudo.cbf.com.br/clubes/20043/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "C 2026, id 20043 (Maranhão)",
+   "conferido": false
+  },
+  "Marcílio Dias": {
+   "url": "https://conteudo.cbf.com.br/clubes/20207/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2026, id 20207 (Marcílio Dias)",
+   "conferido": false
+  },
+  "Maricá": {
+   "url": "https://conteudo.cbf.com.br/clubes/32036/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2026, id 32036 (Maricá)",
+   "conferido": false
+  },
+  "Marília": {
+   "url": "https://conteudo.cbf.com.br/clubes/20383/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "CB 2023, id 20383 (Marilia)",
+   "conferido": false
+  },
+  "Maringá": {
+   "url": "https://conteudo.cbf.com.br/clubes/21918/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "C 2026, id 21918 (Maringá FC SAF)",
+   "conferido": false
+  },
   "Melgar": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/FBC_Melgar_de_Arequipa.svg/120px-FBC_Melgar_de_Arequipa.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
    "fonte": "wikidata",
    "ref": "Q602542 (Foot Ball Club Melgar), FBC Melgar de Arequipa.svg",
    "tipo": "image/png",
-   "bytes": 12732
+   "bytes": 12709
+  },
+  "Mirassol": {
+   "url": "https://conteudo.cbf.com.br/clubes/20385/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "A 2026, id 20385 (Mirassol)",
+   "conferido": false
+  },
+  "Mixto": {
+   "url": "https://conteudo.cbf.com.br/clubes/20064/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2026, id 20064 (Mixto)",
+   "conferido": false
+  },
+  "Monte Azul": {
+   "url": "https://conteudo.cbf.com.br/clubes/31539/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2025, id 31539 (Monte Azul)",
+   "conferido": false
+  },
+  "Monte Roraima": {
+   "url": "https://conteudo.cbf.com.br/clubes/62190/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2026, id 62190 (Monte Roraima)",
+   "conferido": false
+  },
+  "Moto Club": {
+   "url": "https://conteudo.cbf.com.br/clubes/20029/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2026, id 20029 (Moto Club)",
+   "conferido": false
+  },
+  "Murici": {
+   "url": "https://conteudo.cbf.com.br/clubes/21850/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "CB 2024, id 21850 (Murici)",
+   "conferido": false
+  },
+  "Nacional de Patos": {
+   "url": "https://conteudo.cbf.com.br/clubes/20419/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2023, id 20419 (Nacional)",
+   "conferido": false
+  },
+  "Nacional-AM": {
+   "url": "https://conteudo.cbf.com.br/clubes/20050/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2026, id 20050 (Nacional)",
+   "conferido": false
+  },
+  "Náutico": {
+   "url": "https://conteudo.cbf.com.br/clubes/20023/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "B 2026, id 20023 (Náutico)",
+   "conferido": false
+  },
+  "Noroeste": {
+   "url": "https://conteudo.cbf.com.br/clubes/20082/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2026, id 20082 (Noroeste)",
+   "conferido": false
+  },
+  "Nova Iguaçu": {
+   "url": "https://conteudo.cbf.com.br/clubes/64287/escudo.jpg",
+   "reserva": [
+    "https://conteudo.cbf.com.br/clubes/21751/escudo.jpg"
+   ],
+   "fonte": "cbf",
+   "ref": "D 2026, id 64287 (Nova Iguaçu Saf)",
+   "conferido": false
+  },
+  "Nova Mutum": {
+   "url": "https://conteudo.cbf.com.br/clubes/57118/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "CB 2023, id 57118 (Nova Mutum Ec)",
+   "conferido": false
+  },
+  "Nova Venécia": {
+   "url": "https://conteudo.cbf.com.br/clubes/62299/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "CB 2024, id 62299 (Nova Venecia - Saf)",
+   "conferido": false
+  },
+  "Novo Hamburgo": {
+   "url": "https://conteudo.cbf.com.br/clubes/20104/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2024, id 20104 (Novo Hamburgo)",
+   "conferido": false
+  },
+  "Novorizontino": {
+   "url": "https://conteudo.cbf.com.br/clubes/31514/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "B 2026, id 31514 (Gremio Novorizontino - Saf)",
+   "conferido": false
+  },
+  "Olaria": {
+   "url": "https://conteudo.cbf.com.br/clubes/20054/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "CB 2025, id 20054 (Olaria)",
+   "conferido": false
+  },
+  "Operário-MS": {
+   "url": "https://conteudo.cbf.com.br/clubes/20041/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2026, id 20041 (Operário)",
+   "conferido": false
+  },
+  "Operário-MT": {
+   "url": "https://conteudo.cbf.com.br/clubes/35079/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2026, id 35079 (Operário)",
+   "conferido": false
+  },
+  "Operário-PR": {
+   "url": "https://conteudo.cbf.com.br/clubes/20106/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "B 2026, id 20106 (Operário)",
+   "conferido": false
+  },
+  "Oratório": {
+   "url": "https://conteudo.cbf.com.br/clubes/21829/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2026, id 21829 (Oratório)",
+   "conferido": false
+  },
+  "Osasco Sporting": {
+   "url": "https://conteudo.cbf.com.br/clubes/21853/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2022, id 21853 (Osasco Sporting)",
+   "conferido": false
+  },
+  "Pacajus": {
+   "url": "https://conteudo.cbf.com.br/clubes/55306/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2023, id 55306 (Pacajus)",
+   "conferido": false
+  },
+  "Palmeiras": {
+   "url": "https://conteudo.cbf.com.br/clubes/20002/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "A 2026, id 20002 (Palmeiras)",
+   "conferido": false
+  },
+  "Pantanal": {
+   "url": "https://conteudo.cbf.com.br/clubes/63954/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "CB 2026, id 63954 (Pantanal SAF)",
+   "conferido": false
+  },
+  "Parnahyba": {
+   "url": "https://conteudo.cbf.com.br/clubes/20429/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2026, id 20429 (Parnahyba)",
+   "conferido": false
+  },
+  "Patrocinense": {
+   "url": "https://conteudo.cbf.com.br/clubes/34146/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2024, id 34146 (Ca Patrocinense)",
+   "conferido": false
+  },
+  "Paysandu": {
+   "url": "https://conteudo.cbf.com.br/clubes/20017/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "C 2026, id 20017 (Paysandu)",
+   "conferido": false
   },
   "Peñarol": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Escudo_del_Club_Atl%C3%A9tico_Pe%C3%B1arol.svg/120px-Escudo_del_Club_Atl%C3%A9tico_Pe%C3%B1arol.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
@@ -149,6 +1182,24 @@
    "tipo": "image/png",
    "bytes": 4313
   },
+  "Penedense": {
+   "url": "https://conteudo.cbf.com.br/clubes/35556/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "CB 2026, id 35556 (Penedense)",
+   "conferido": false
+  },
+  "Petrolina": {
+   "url": "https://conteudo.cbf.com.br/clubes/21797/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2024, id 21797 (Petrolina)",
+   "conferido": false
+  },
+  "Piauí": {
+   "url": "https://conteudo.cbf.com.br/clubes/20111/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2026, id 20111 (Piauí)",
+   "conferido": false
+  },
   "Platense": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Escudo_del_Club_Alt%C3%A9tico_Platense._%281970s_created_logo%29.svg/120px-Escudo_del_Club_Alt%C3%A9tico_Platense._%281970s_created_logo%29.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
    "fonte": "wikidata",
@@ -156,12 +1207,340 @@
    "tipo": "image/png",
    "bytes": 8808
   },
+  "Ponte Preta": {
+   "url": "https://conteudo.cbf.com.br/clubes/20037/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "B 2026, id 20037 (Ponte Preta)",
+   "conferido": false
+  },
+  "Porto Velho": {
+   "url": "https://conteudo.cbf.com.br/clubes/56220/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2026, id 56220 (Gazin Porto Velho)",
+   "conferido": false
+  },
+  "Porto Vitória": {
+   "url": "https://conteudo.cbf.com.br/clubes/53162/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "CB 2026, id 53162 (Porto Vitória F. C.)",
+   "conferido": false
+  },
+  "Porto-BA": {
+   "url": "https://conteudo.cbf.com.br/clubes/62328/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2026, id 62328 (Porto Sport Club)",
+   "conferido": false
+  },
+  "Portuguesa Santista": {
+   "url": "https://conteudo.cbf.com.br/clubes/20282/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "CB 2024, id 20282 (Portuguesa Santista)",
+   "conferido": false
+  },
+  "Portuguesa-RJ": {
+   "url": "https://conteudo.cbf.com.br/clubes/20805/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2026, id 20805 (Portuguesa)",
+   "conferido": false
+  },
+  "Portuguesa-SP": {
+   "url": "https://conteudo.cbf.com.br/clubes/63521/escudo.jpg",
+   "reserva": [
+    "https://conteudo.cbf.com.br/clubes/20009/escudo.jpg"
+   ],
+   "fonte": "cbf",
+   "ref": "D 2026, id 63521 (Portuguesa SAF)",
+   "conferido": false
+  },
+  "Potiguar de Mossoró": {
+   "url": "https://conteudo.cbf.com.br/clubes/21836/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2024, id 21836 (Potiguar)",
+   "conferido": false
+  },
+  "Pouso Alegre": {
+   "url": "https://conteudo.cbf.com.br/clubes/63322/escudo.jpg",
+   "reserva": [
+    "https://conteudo.cbf.com.br/clubes/34519/escudo.jpg"
+   ],
+   "fonte": "cbf",
+   "ref": "D 2026, id 63322 (Pouso Alegre Saf)",
+   "conferido": false
+  },
+  "Primavera": {
+   "url": "https://conteudo.cbf.com.br/clubes/59905/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2026, id 59905 (Primavera Atlético Clube)",
+   "conferido": false
+  },
+  "Primavera-SP": {
+   "url": "https://conteudo.cbf.com.br/clubes/61926/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "CB 2026, id 61926 (Primavera)",
+   "conferido": false
+  },
+  "Princesa do Solimões": {
+   "url": "https://conteudo.cbf.com.br/clubes/20428/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2024, id 20428 (Princesa do Solimões)",
+   "conferido": false
+  },
+  "Real Ariquemes": {
+   "url": "https://conteudo.cbf.com.br/clubes/35668/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2023, id 35668 (Real Ariquemes)",
+   "conferido": false
+  },
+  "Real Brasília": {
+   "url": "https://conteudo.cbf.com.br/clubes/20263/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2024, id 20263 (Real Brasília)",
+   "conferido": false
+  },
+  "Real Noroeste": {
+   "url": "https://conteudo.cbf.com.br/clubes/21942/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2026, id 21942 (Real Noroeste Capixaba F. C.)",
+   "conferido": false
+  },
+  "Red Bull Bragantino": {
+   "url": "https://conteudo.cbf.com.br/clubes/20007/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "A 2026, id 20007 (Red Bull Bragantino)",
+   "conferido": false
+  },
+  "Remo": {
+   "url": "https://conteudo.cbf.com.br/clubes/20022/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "A 2026, id 20022 (Remo)",
+   "conferido": false
+  },
+  "Resende": {
+   "url": "https://conteudo.cbf.com.br/clubes/21881/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2023, id 21881 (Resende)",
+   "conferido": false
+  },
+  "Retrô": {
+   "url": "https://conteudo.cbf.com.br/clubes/55531/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2026, id 55531 (Retrô)",
+   "conferido": false
+  },
+  "Rio Branco de Venda Nova": {
+   "url": "https://conteudo.cbf.com.br/clubes/35461/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "CB 2025, id 35461 (Rio Branco FC)",
+   "conferido": false
+  },
+  "Rio Branco-AC": {
+   "url": "https://conteudo.cbf.com.br/clubes/20258/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2024, id 20258 (Rio Branco)",
+   "conferido": false
+  },
+  "Rio Branco-ES": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Logo_Rio_Branco.svg/120px-Logo_Rio_Branco.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+   "fonte": "wikidata",
+   "ref": "Q2508289 (Rio Branco Atlético Clube), Logo Rio Branco.svg",
+   "tipo": "image/png",
+   "bytes": 6113
+  },
+  "River": {
+   "url": "https://conteudo.cbf.com.br/clubes/20077/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2024, id 20077 (River)",
+   "conferido": false
+  },
   "Rosario Central": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/RosarioCentral.png/120px-RosarioCentral.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
    "fonte": "wikidata",
    "ref": "Q318307 (Club Atlético Rosario Central), RosarioCentral.png",
    "tipo": "image/png",
    "bytes": 10229
+  },
+  "Sampaio Corrêa": {
+   "url": "https://conteudo.cbf.com.br/clubes/20056/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2026, id 20056 (Sampaio Corrêa)",
+   "conferido": false
+  },
+  "Sampaio Corrêa-RJ": {
+   "url": "https://conteudo.cbf.com.br/clubes/32387/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2026, id 32387 (Sampaio Correa)",
+   "conferido": false
+  },
+  "Santa Catarina": {
+   "url": "https://conteudo.cbf.com.br/clubes/39727/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2026, id 39727 (Santa Catarina Clube)",
+   "conferido": false
+  },
+  "Santa Cruz": {
+   "url": "https://conteudo.cbf.com.br/clubes/20039/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "C 2026, id 20039 (Santa Cruz)",
+   "conferido": false
+  },
+  "Santa Cruz-RN": {
+   "url": "https://conteudo.cbf.com.br/clubes/35622/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2025, id 35622 (Santa Cruz de Natal)",
+   "conferido": false
+  },
+  "Santo André": {
+   "url": "https://conteudo.cbf.com.br/clubes/20121/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2024, id 20121 (Santo André)",
+   "conferido": false
+  },
+  "Santos": {
+   "url": "https://conteudo.cbf.com.br/clubes/20008/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "A 2026, id 20008 (Santos FC)",
+   "conferido": false
+  },
+  "São Bernardo": {
+   "url": "https://conteudo.cbf.com.br/clubes/31790/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "B 2026, id 31790 (São Bernardo SAF)",
+   "conferido": false
+  },
+  "São Francisco": {
+   "url": "https://conteudo.cbf.com.br/clubes/32811/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2023, id 32811 (Sao Francisco)",
+   "conferido": false
+  },
+  "São José-RS": {
+   "url": "https://conteudo.cbf.com.br/clubes/20319/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2026, id 20319 (São José)",
+   "conferido": false
+  },
+  "São José-SP": {
+   "url": "https://conteudo.cbf.com.br/clubes/61505/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2024, id 61505 (São José EC SAF)",
+   "conferido": false
+  },
+  "São Joseense": {
+   "url": "https://conteudo.cbf.com.br/clubes/54488/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2026, id 54488 (Sãojoseense)",
+   "conferido": false
+  },
+  "São Luiz-RS": {
+   "url": "https://conteudo.cbf.com.br/clubes/33061/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2026, id 33061 (São Luiz)",
+   "conferido": false
+  },
+  "São Paulo": {
+   "url": "https://conteudo.cbf.com.br/clubes/20005/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "A 2026, id 20005 (São Paulo)",
+   "conferido": false
+  },
+  "São Raimundo-RR": {
+   "url": "https://conteudo.cbf.com.br/clubes/21638/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2026, id 21638 (São Raimundo)",
+   "conferido": false
+  },
+  "Sergipe": {
+   "url": "https://conteudo.cbf.com.br/clubes/20034/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2026, id 20034 (Sergipe)",
+   "conferido": false
+  },
+  "Serra": {
+   "url": "https://conteudo.cbf.com.br/clubes/20298/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2024, id 20298 (Serra F. C.)",
+   "conferido": false
+  },
+  "Serra Branca": {
+   "url": "https://conteudo.cbf.com.br/clubes/37846/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2026, id 37846 (SERRA BRANCA ESPORTE CLUBE - SAF)",
+   "conferido": false
+  },
+  "Sousa": {
+   "url": "https://conteudo.cbf.com.br/clubes/20390/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2026, id 20390 (Sousa)",
+   "conferido": false
+  },
+  "Sport": {
+   "url": "https://conteudo.cbf.com.br/clubes/20010/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "B 2026, id 20010 (Sport Recife)",
+   "conferido": false
+  },
+  "Tirol": {
+   "url": "https://conteudo.cbf.com.br/clubes/62217/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2026, id 62217 (Tirol - SAF)",
+   "conferido": false
+  },
+  "Tocantinópolis": {
+   "url": "https://conteudo.cbf.com.br/clubes/20288/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2026, id 20288 (Tocantinopolis)",
+   "conferido": false
+  },
+  "Tombense": {
+   "url": "https://conteudo.cbf.com.br/clubes/34027/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2026, id 34027 (Tombense)",
+   "conferido": false
+  },
+  "Trem": {
+   "url": "https://conteudo.cbf.com.br/clubes/20810/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2026, id 20810 (Trem)",
+   "conferido": false
+  },
+  "Treze": {
+   "url": "https://conteudo.cbf.com.br/clubes/20071/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2026, id 20071 (Treze)",
+   "conferido": false
+  },
+  "Tuna Luso": {
+   "url": "https://conteudo.cbf.com.br/clubes/20100/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2026, id 20100 (Tuna Luso)",
+   "conferido": false
+  },
+  "Tuntum": {
+   "url": "https://conteudo.cbf.com.br/clubes/32758/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "CB 2023, id 32758 (Tuntum)",
+   "conferido": false
+  },
+  "Uberlândia": {
+   "url": "https://conteudo.cbf.com.br/clubes/64223/escudo.jpg",
+   "reserva": [
+    "https://conteudo.cbf.com.br/clubes/20087/escudo.jpg"
+   ],
+   "fonte": "cbf",
+   "ref": "D 2026, id 64223 (Uberlândia Saf)",
+   "conferido": false
+  },
+  "União Araguainense": {
+   "url": "https://conteudo.cbf.com.br/clubes/20389/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2025, id 20389 (União Atlético Clube)",
+   "conferido": false
+  },
+  "União-MT": {
+   "url": "https://conteudo.cbf.com.br/clubes/20287/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2026, id 20287 (União)",
+   "conferido": false
   },
   "Universidad Católica-ECU": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/UCat%C3%B3lica.png/120px-UCat%C3%B3lica.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
@@ -177,299 +1556,145 @@
    "tipo": "image/png",
    "bytes": 7262
   },
+  "URT": {
+   "url": "https://conteudo.cbf.com.br/clubes/20359/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2022, id 20359 (Urt)",
+   "conferido": false
+  },
+  "Vasco": {
+   "url": "https://conteudo.cbf.com.br/clubes/60646/escudo.jpg",
+   "reserva": [
+    "https://conteudo.cbf.com.br/clubes/20012/escudo.jpg"
+   ],
+   "fonte": "cbf",
+   "ref": "A 2026, id 60646 (Vasco da Gama Saf)",
+   "conferido": false
+  },
+  "Vasco-AC": {
+   "url": "https://conteudo.cbf.com.br/clubes/20292/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "CB 2026, id 20292 (Vasco da Gama)",
+   "conferido": false
+  },
   "Vélez Sarsfield": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Escudo_del_Club_Atl%C3%A9tico_V%C3%A9lez_Sarsfield.svg/120px-Escudo_del_Club_Atl%C3%A9tico_V%C3%A9lez_Sarsfield.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
    "fonte": "wikidata",
    "ref": "Q215163 (Club Atlético Vélez Sársfield), Escudo del Club Atlético Vélez Sarsfield.svg",
    "tipo": "image/png",
    "bytes": 10797
+  },
+  "Velo Clube": {
+   "url": "https://conteudo.cbf.com.br/clubes/31535/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2026, id 31535 (Velo Clube)",
+   "conferido": false
+  },
+  "Vila Nova": {
+   "url": "https://conteudo.cbf.com.br/clubes/20079/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "B 2026, id 20079 (Vila Nova)",
+   "conferido": false
+  },
+  "Villa Nova": {
+   "url": "https://conteudo.cbf.com.br/clubes/20083/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "CB 2024, id 20083 (Villa Nova A.c.)",
+   "conferido": false
+  },
+  "Vitória": {
+   "url": "https://conteudo.cbf.com.br/clubes/20018/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "A 2026, id 20018 (Vitória)",
+   "conferido": false
+  },
+  "Vitória-ES": {
+   "url": "https://conteudo.cbf.com.br/clubes/20081/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2026, id 20081 (Vitoria F. C.)",
+   "conferido": false
+  },
+  "Volta Redonda": {
+   "url": "https://conteudo.cbf.com.br/clubes/20065/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "C 2026, id 20065 (Voltaço)",
+   "conferido": false
+  },
+  "Votuporanguense": {
+   "url": "https://conteudo.cbf.com.br/clubes/31683/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "CB 2025, id 31683 (Votuporanguense)",
+   "conferido": false
+  },
+  "XV de Piracicaba": {
+   "url": "https://conteudo.cbf.com.br/clubes/20072/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "D 2026, id 20072 (XV de Piracicaba)",
+   "conferido": false
+  },
+  "Ypiranga-RS": {
+   "url": "https://conteudo.cbf.com.br/clubes/20379/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "C 2026, id 20379 (Ypiranga)",
+   "conferido": false
   }
  },
  "sem": {
-  "ABC": "cbf: https://conteudo.cbf.com.br/clubes/20042/escudo.jpg não respondeu com imagem (fetch failed)",
-  "ABECAT": "cbf: https://conteudo.cbf.com.br/clubes/63665/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Água Santa": "cbf: https://conteudo.cbf.com.br/clubes/31399/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Águia de Marabá": "cbf: https://conteudo.cbf.com.br/clubes/20782/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Aimoré": "cbf: https://conteudo.cbf.com.br/clubes/32945/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Altos": "cbf: https://conteudo.cbf.com.br/clubes/53914/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Amazonas": "cbf: https://conteudo.cbf.com.br/clubes/64052/escudo.jpg não respondeu com imagem (fetch failed)",
-  "América de Propriá": "cbf: https://conteudo.cbf.com.br/clubes/20151/escudo.jpg não respondeu com imagem (fetch failed)",
-  "América-MG": "cbf: https://conteudo.cbf.com.br/clubes/59897/escudo.jpg não respondeu com imagem (fetch failed)",
-  "América-RJ": "cbf: https://conteudo.cbf.com.br/clubes/20046/escudo.jpg não respondeu com imagem (fetch failed)",
-  "América-RN": "cbf: https://conteudo.cbf.com.br/clubes/62025/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Anápolis": "cbf: https://conteudo.cbf.com.br/clubes/20164/escudo.jpg não respondeu com imagem (fetch failed)",
   "Andraus": "nenhum clube de BRA na busca por Andraus",
-  "Aparecidense": "cbf: https://conteudo.cbf.com.br/clubes/21889/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Araguaína": "cbf: https://conteudo.cbf.com.br/clubes/21745/escudo.jpg não respondeu com imagem (fetch failed)",
-  "ASA": "cbf: https://conteudo.cbf.com.br/clubes/20108/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Athletic": "cbf: https://conteudo.cbf.com.br/clubes/59896/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Athletico-PR": "cbf: https://conteudo.cbf.com.br/clubes/20052/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Atlético": "cbf: https://conteudo.cbf.com.br/clubes/35316/escudo.jpg não respondeu com imagem (fetch failed)",
   "Atlético Piauiense": "Q131743681 Clube Atlético Piauiense: sem logotipo ou fora de PI",
-  "Atlético-BA": "cbf: https://conteudo.cbf.com.br/clubes/20236/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Atlético-GO": "cbf: https://conteudo.cbf.com.br/clubes/62261/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Atlético-MG": "cbf: https://conteudo.cbf.com.br/clubes/62194/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Audax Rio": "cbf: https://conteudo.cbf.com.br/clubes/21927/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Avaí": "cbf: https://conteudo.cbf.com.br/clubes/20058/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Avenida": "cbf: https://conteudo.cbf.com.br/clubes/32973/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Azuriz": "cbf: https://conteudo.cbf.com.br/clubes/56804/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Bahia": "cbf: https://conteudo.cbf.com.br/clubes/61377/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Bahia de Feira": "cbf: https://conteudo.cbf.com.br/clubes/21878/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Bangu": "cbf: https://conteudo.cbf.com.br/clubes/20026/escudo.jpg não respondeu com imagem (fetch failed)",
   "Barcelona-BA": "nenhum clube de BRA na busca por Barcelona",
-  "Barcelona-RO": "cbf: https://conteudo.cbf.com.br/clubes/54918/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Baré": "cbf: https://conteudo.cbf.com.br/clubes/20261/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Barra-SC": "cbf: https://conteudo.cbf.com.br/clubes/40387/escudo.jpg não respondeu com imagem (fetch failed)",
   "Bataguassu": "nenhum clube de BRA na busca por Bataguassu",
-  "Betim": "cbf: https://conteudo.cbf.com.br/clubes/34709/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Blumenau": "cbf: https://conteudo.cbf.com.br/clubes/63571/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Boavista": "cbf: https://conteudo.cbf.com.br/clubes/63010/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Botafogo": "cbf: https://conteudo.cbf.com.br/clubes/60175/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Botafogo-PB": "cbf: https://conteudo.cbf.com.br/clubes/63524/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Botafogo-SP": "cbf: https://conteudo.cbf.com.br/clubes/56654/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Bragantino-PA": "cbf: https://conteudo.cbf.com.br/clubes/35938/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Brasil-RS": "cbf: https://conteudo.cbf.com.br/clubes/64810/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Brasiliense": "cbf: https://conteudo.cbf.com.br/clubes/62652/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Brusque": "cbf: https://conteudo.cbf.com.br/clubes/63843/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Caldense": "cbf: https://conteudo.cbf.com.br/clubes/20103/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Camboriú": "cbf: https://conteudo.cbf.com.br/clubes/37936/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Cametá": "cbf: https://conteudo.cbf.com.br/clubes/21856/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Campinense": "cbf: https://conteudo.cbf.com.br/clubes/20060/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Capital": "cbf: https://conteudo.cbf.com.br/clubes/37743/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Capital-TO": "cbf: https://conteudo.cbf.com.br/clubes/38081/escudo.jpg não respondeu com imagem (fetch failed)",
   "Capitão Poço": "Q108305484 Capitão Poço Esporte Clube: sem logotipo ou fora de PA",
   "Carabobo": "Q1035297 Carabobo Fútbol Club; Q29665611 Carabobo Fútbol Club: sem logotipo ou fora de VEN",
   "Carlos Renaux": "Q2980317 Clube Atlético Carlos Renaux: sem logotipo ou fora de SC",
-  "Castanhal": "cbf: https://conteudo.cbf.com.br/clubes/35949/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Caucaia": "cbf: https://conteudo.cbf.com.br/clubes/21806/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Caxias": "cbf: https://conteudo.cbf.com.br/clubes/20062/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Ceará": "cbf: https://conteudo.cbf.com.br/clubes/20031/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Ceilândia": "cbf: https://conteudo.cbf.com.br/clubes/63519/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Central": "cbf: https://conteudo.cbf.com.br/clubes/20112/escudo.jpg não respondeu com imagem (fetch failed)",
   "Centro Oeste": "Q114045942 Centro Oeste Futebol Clube: sem logotipo ou fora de GO",
-  "Chapecoense": "cbf: https://conteudo.cbf.com.br/clubes/20086/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Cianorte": "cbf: https://conteudo.cbf.com.br/clubes/20816/escudo.jpg não respondeu com imagem (fetch failed)",
   "Colo-Colo": "Q207373 Club Social y Deportivo Colo-Colo; Q5147797 Club Social y Deportivo Colo-Colo B: sem logotipo ou fora de CHI",
-  "Concórdia": "cbf: https://conteudo.cbf.com.br/clubes/21988/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Confiança": "cbf: https://conteudo.cbf.com.br/clubes/64368/escudo.jpg não respondeu com imagem (fetch failed)",
   "Coquimbo Unido": "Q2407595 Club de Deportes Coquimbo Unido: sem logotipo ou fora de CHI",
-  "Cordino": "cbf: https://conteudo.cbf.com.br/clubes/32776/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Corinthians": "cbf: https://conteudo.cbf.com.br/clubes/20001/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Coritiba": "cbf: https://conteudo.cbf.com.br/clubes/61590/escudo.jpg não respondeu com imagem (fetch failed)",
   "Corumbaense": "Q2998149 Corumbaense Futebol Clube: sem logotipo ou fora de MS",
   "Coruripe": "Q2868223 Associação Atlética Coruripe: sem logotipo ou fora de AL",
   "Costa Rica": "nenhum clube de BRA na busca por Costa Rica",
-  "CRAC": "cbf: https://conteudo.cbf.com.br/clubes/64669/escudo.jpg não respondeu com imagem (fetch failed)",
-  "CRB": "cbf: https://conteudo.cbf.com.br/clubes/20032/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Criciúma": "cbf: https://conteudo.cbf.com.br/clubes/20019/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Cruzeiro": "cbf: https://conteudo.cbf.com.br/clubes/59849/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Cruzeiro-AL": "cbf: https://conteudo.cbf.com.br/clubes/57403/escudo.jpg não respondeu com imagem (fetch failed)",
-  "CSA": "cbf: https://conteudo.cbf.com.br/clubes/20045/escudo.jpg não respondeu com imagem (fetch failed)",
-  "CSE": "cbf: https://conteudo.cbf.com.br/clubes/35522/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Cuiabá": "cbf: https://conteudo.cbf.com.br/clubes/20800/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Decisão": "cbf: https://conteudo.cbf.com.br/clubes/35768/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Democrata GV": "cbf: https://conteudo.cbf.com.br/clubes/20432/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Democrata SL": "cbf: https://conteudo.cbf.com.br/clubes/20393/escudo.jpg não respondeu com imagem (fetch failed)",
   "Deportivo La Guaira": "Q628860 Real Esppor Club; Q25413227 Deportivo La Guaira Fútbol Club; Q27961390 Deportivo La Guaira B: sem logotipo ou fora de VEN",
   "Deportivo Táchira": "Q178378 Deportivo Táchira Fútbol Club; Q29657907 Deportivo Táchira Fútbol Club; Q8354898 Deportivo Táchira \"B\": sem logotipo ou fora de VEN",
   "Desportiva Aracaju": "nada na busca por Desportiva Aracaju",
-  "Desportiva Ferroviária": "cbf: https://conteudo.cbf.com.br/clubes/35409/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Dourados": "cbf: https://conteudo.cbf.com.br/clubes/58827/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Falcon": "cbf: https://conteudo.cbf.com.br/clubes/58978/escudo.jpg não respondeu com imagem (fetch failed)",
-  "FC Cascavel": "cbf: https://conteudo.cbf.com.br/clubes/21922/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Ferroviária": "cbf: https://conteudo.cbf.com.br/clubes/20038/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Ferroviário": "cbf: https://conteudo.cbf.com.br/clubes/20091/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Figueirense": "cbf: https://conteudo.cbf.com.br/clubes/59879/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Flamengo": "cbf: https://conteudo.cbf.com.br/clubes/20016/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Floresta": "cbf: https://conteudo.cbf.com.br/clubes/35322/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Fluminense": "cbf: https://conteudo.cbf.com.br/clubes/20014/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Fluminense-PI": "cbf: https://conteudo.cbf.com.br/clubes/35775/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Fortaleza": "cbf: https://conteudo.cbf.com.br/clubes/63238/escudo.jpg não respondeu com imagem (fetch failed)",
   "Foz do Iguaçu": "Q7208003 Auritânia Foz do Iguaçu Futebol Clube: sem logotipo ou fora de PR",
-  "Galvez": "cbf: https://conteudo.cbf.com.br/clubes/32816/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Gama": "cbf: https://conteudo.cbf.com.br/clubes/20098/escudo.jpg não respondeu com imagem (fetch failed)",
-  "GAS": "cbf: https://conteudo.cbf.com.br/clubes/20353/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Globo": "cbf: https://conteudo.cbf.com.br/clubes/40377/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Goianésia": "cbf: https://conteudo.cbf.com.br/clubes/21890/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Goiânia": "cbf: https://conteudo.cbf.com.br/clubes/20059/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Goiás": "cbf: https://conteudo.cbf.com.br/clubes/20028/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Goiatuba": "cbf: https://conteudo.cbf.com.br/clubes/20101/escudo.jpg não respondeu com imagem (fetch failed)",
   "Gramadense": "nada na busca por Gramadense",
-  "Grêmio": "cbf: https://conteudo.cbf.com.br/clubes/20013/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Guaporé": "cbf: https://conteudo.cbf.com.br/clubes/53757/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Guarani": "cbf: https://conteudo.cbf.com.br/clubes/20024/escudo.jpg não respondeu com imagem (fetch failed)",
   "Guaraní-PAR": "Q605044 Club Guaraní; Q126079191 Club Guaraní de Fram; Q106668187 Club Guaraní: sem logotipo ou fora de PAR",
-  "Guarany de Bagé": "cbf: https://conteudo.cbf.com.br/clubes/20225/escudo.jpg não respondeu com imagem (fetch failed)",
   "Guarany-SE": "Q2565016 Guarany Sporting Club; Q1976519 Guarany Futebol Clube; Q7579330 Sport Club Guarany; Q3118768 Guarany Atlético Clube; Q5613938 Guarany Futebol Clube (Camaquã): sem logotipo ou fora de SE",
   "Guayaquil City": "Q5136217 Guayaquil City F.C.; Q105823321 Guayaquil City Fútbol Club Femenino: sem logotipo ou fora de ECU",
   "Gurupi": "Q4152511 Gurupi Esporte Clube: sem logotipo ou fora de TO",
-  "Hercílio Luz": "cbf: https://conteudo.cbf.com.br/clubes/61080/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Horizonte": "cbf: https://conteudo.cbf.com.br/clubes/21768/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Humaitá": "cbf: https://conteudo.cbf.com.br/clubes/54133/escudo.jpg não respondeu com imagem (fetch failed)",
-  "IAPE": "cbf: https://conteudo.cbf.com.br/clubes/21894/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Iguatu": "cbf: https://conteudo.cbf.com.br/clubes/35361/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Imperatriz": "cbf: https://conteudo.cbf.com.br/clubes/20372/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Independência": "cbf: https://conteudo.cbf.com.br/clubes/20380/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Independente-AP": "cbf: https://conteudo.cbf.com.br/clubes/21010/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Inhumas": "cbf: https://conteudo.cbf.com.br/clubes/37539/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Instituto": "https://www.wikidata.org/w/api.php?action=wbsearchentities&format=json&type=item&limit=12&language=pt&search=Instituto%20Atl%C3%A9tico%20Central%20C%C3%B3rdoba: HTTP 429",
-  "Inter de Limeira": "cbf: https://conteudo.cbf.com.br/clubes/20107/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Internacional": "cbf: https://conteudo.cbf.com.br/clubes/20011/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Interporto": "cbf: https://conteudo.cbf.com.br/clubes/20990/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Ipatinga": "cbf: https://conteudo.cbf.com.br/clubes/62222/escudo.jpg não respondeu com imagem (fetch failed)",
   "Iporá": "Q10303505 Iporá Esporte Clube: sem logotipo ou fora de GO",
-  "Itabaiana": "cbf: https://conteudo.cbf.com.br/clubes/20057/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Itabirito": "cbf: https://conteudo.cbf.com.br/clubes/60368/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Itabuna": "cbf: https://conteudo.cbf.com.br/clubes/20089/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Ituano": "cbf: https://conteudo.cbf.com.br/clubes/64742/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Ivinhema": "cbf: https://conteudo.cbf.com.br/clubes/21817/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Jacuipense": "cbf: https://conteudo.cbf.com.br/clubes/35152/escudo.jpg não respondeu com imagem (fetch failed)",
   "Jaguar": "nenhum clube de BRA na busca por Jaguar",
   "Jataiense": "nada na busca por Jataiense",
-  "Jequié": "cbf: https://conteudo.cbf.com.br/clubes/35129/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Ji-Paraná": "cbf: https://conteudo.cbf.com.br/clubes/20293/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Joinville": "cbf: https://conteudo.cbf.com.br/clubes/20076/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Juazeirense": "cbf: https://conteudo.cbf.com.br/clubes/35212/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Juventude": "cbf: https://conteudo.cbf.com.br/clubes/20027/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Lagarto": "cbf: https://conteudo.cbf.com.br/clubes/35680/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Laguna": "cbf: https://conteudo.cbf.com.br/clubes/60415/escudo.jpg não respondeu com imagem (fetch failed)",
   "Libertad-ECU": "nenhum clube de ECU na busca por Libertad Fútbol Club Loja / Libertad",
   "Linense": "Q5136479 Clube Atlético Linense: sem logotipo ou fora de SP",
-  "Londrina": "cbf: https://conteudo.cbf.com.br/clubes/62726/escudo.jpg não respondeu com imagem (fetch failed)",
   "Luminense": "nenhum clube de BRA na busca por Luminense",
-  "Luverdense": "cbf: https://conteudo.cbf.com.br/clubes/21725/escudo.jpg não respondeu com imagem (fetch failed)",
   "Macará": "Q249636 Club Social y Deportivo Macará: sem logotipo ou fora de ECU",
-  "Madureira": "cbf: https://conteudo.cbf.com.br/clubes/20249/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Maguary": "cbf: https://conteudo.cbf.com.br/clubes/59116/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Manauara": "cbf: https://conteudo.cbf.com.br/clubes/59102/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Manaus": "cbf: https://conteudo.cbf.com.br/clubes/52844/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Maracanã": "cbf: https://conteudo.cbf.com.br/clubes/35330/escudo.jpg não respondeu com imagem (fetch failed)",
   "Maranguape": "Q3287445 Maranguape Futebol Clube; Q10324919 Maranguape Sport Club: sem logotipo ou fora de CE",
-  "Maranhão": "cbf: https://conteudo.cbf.com.br/clubes/20043/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Marcílio Dias": "cbf: https://conteudo.cbf.com.br/clubes/20207/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Maricá": "cbf: https://conteudo.cbf.com.br/clubes/32036/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Marília": "cbf: https://conteudo.cbf.com.br/clubes/20383/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Maringá": "cbf: https://conteudo.cbf.com.br/clubes/21918/escudo.jpg não respondeu com imagem (fetch failed)",
   "Metropolitanos": "Q6012105 Metropolitanos Fútbol Club; Q52092167 Metropolitanos Fútbol Club B: sem logotipo ou fora de VEN",
-  "Mirassol": "cbf: https://conteudo.cbf.com.br/clubes/20385/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Mixto": "cbf: https://conteudo.cbf.com.br/clubes/20064/escudo.jpg não respondeu com imagem (fetch failed)",
   "Monsoon": "nenhum clube de BRA na busca por Monsoon",
-  "Monte Azul": "cbf: https://conteudo.cbf.com.br/clubes/31539/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Monte Roraima": "cbf: https://conteudo.cbf.com.br/clubes/62190/escudo.jpg não respondeu com imagem (fetch failed)",
   "Montevideo City Torque": "Q48646 Montevideo City Torque: sem logotipo ou fora de URU",
-  "Moto Club": "cbf: https://conteudo.cbf.com.br/clubes/20029/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Murici": "cbf: https://conteudo.cbf.com.br/clubes/21850/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Nacional de Patos": "cbf: https://conteudo.cbf.com.br/clubes/20419/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Nacional-AM": "cbf: https://conteudo.cbf.com.br/clubes/20050/escudo.jpg não respondeu com imagem (fetch failed)",
   "Nacional-PAR": "nenhum clube de PAR na busca por Club Nacional Asunción / Nacional",
-  "Náutico": "cbf: https://conteudo.cbf.com.br/clubes/20023/escudo.jpg não respondeu com imagem (fetch failed)",
   "Naviraiense": "Q2421932 Clube Esportivo Naviraiense: sem logotipo ou fora de MS",
-  "Noroeste": "cbf: https://conteudo.cbf.com.br/clubes/20082/escudo.jpg não respondeu com imagem (fetch failed)",
   "North": "nenhum clube de BRA na busca por North",
-  "Nova Iguaçu": "cbf: https://conteudo.cbf.com.br/clubes/64287/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Nova Mutum": "cbf: https://conteudo.cbf.com.br/clubes/57118/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Nova Venécia": "cbf: https://conteudo.cbf.com.br/clubes/62299/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Novo Hamburgo": "cbf: https://conteudo.cbf.com.br/clubes/20104/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Novorizontino": "cbf: https://conteudo.cbf.com.br/clubes/31514/escudo.jpg não respondeu com imagem (fetch failed)",
   "Oeirense": "nenhum clube de BRA na busca por Oeirense",
-  "Olaria": "cbf: https://conteudo.cbf.com.br/clubes/20054/escudo.jpg não respondeu com imagem (fetch failed)",
   "Olimpia": "Q604589 Club Olimpia; Q114904668 Club Olimpia (futebol feminino); Q5774508 Club Olimpia (baloncesto); Q5774506 Club Olimpia (Itá); Q130101125 Club Olimpia: sem logotipo ou fora de PAR",
-  "Operário-MS": "cbf: https://conteudo.cbf.com.br/clubes/20041/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Operário-MT": "cbf: https://conteudo.cbf.com.br/clubes/35079/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Operário-PR": "cbf: https://conteudo.cbf.com.br/clubes/20106/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Oratório": "cbf: https://conteudo.cbf.com.br/clubes/21829/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Osasco Sporting": "cbf: https://conteudo.cbf.com.br/clubes/21853/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Pacajus": "cbf: https://conteudo.cbf.com.br/clubes/55306/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Palmeiras": "cbf: https://conteudo.cbf.com.br/clubes/20002/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Pantanal": "cbf: https://conteudo.cbf.com.br/clubes/63954/escudo.jpg não respondeu com imagem (fetch failed)",
   "Parintins": "nenhum clube de BRA na busca por Parintins",
-  "Parnahyba": "cbf: https://conteudo.cbf.com.br/clubes/20429/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Patrocinense": "cbf: https://conteudo.cbf.com.br/clubes/34146/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Paysandu": "cbf: https://conteudo.cbf.com.br/clubes/20017/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Penedense": "cbf: https://conteudo.cbf.com.br/clubes/35556/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Petrolina": "cbf: https://conteudo.cbf.com.br/clubes/21797/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Piauí": "cbf: https://conteudo.cbf.com.br/clubes/20111/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Ponte Preta": "cbf: https://conteudo.cbf.com.br/clubes/20037/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Porto Velho": "cbf: https://conteudo.cbf.com.br/clubes/56220/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Porto Vitória": "cbf: https://conteudo.cbf.com.br/clubes/53162/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Porto-BA": "cbf: https://conteudo.cbf.com.br/clubes/62328/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Portuguesa Santista": "cbf: https://conteudo.cbf.com.br/clubes/20282/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Portuguesa-RJ": "cbf: https://conteudo.cbf.com.br/clubes/20805/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Portuguesa-SP": "cbf: https://conteudo.cbf.com.br/clubes/63521/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Potiguar de Mossoró": "cbf: https://conteudo.cbf.com.br/clubes/21836/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Pouso Alegre": "cbf: https://conteudo.cbf.com.br/clubes/63322/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Primavera": "cbf: https://conteudo.cbf.com.br/clubes/59905/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Primavera-SP": "cbf: https://conteudo.cbf.com.br/clubes/61926/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Princesa do Solimões": "cbf: https://conteudo.cbf.com.br/clubes/20428/escudo.jpg não respondeu com imagem (fetch failed)",
   "QFC": "nenhum clube de BRA na busca por QFC",
   "Quixadá": "Q785141 Quixadá Futebol Clube: sem logotipo ou fora de CE",
-  "Real Ariquemes": "cbf: https://conteudo.cbf.com.br/clubes/35668/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Real Brasília": "cbf: https://conteudo.cbf.com.br/clubes/20263/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Real Noroeste": "cbf: https://conteudo.cbf.com.br/clubes/21942/escudo.jpg não respondeu com imagem (fetch failed)",
   "Recoleta": "nenhum clube de PAR na busca por Recoleta",
-  "Red Bull Bragantino": "cbf: https://conteudo.cbf.com.br/clubes/20007/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Remo": "cbf: https://conteudo.cbf.com.br/clubes/20022/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Resende": "cbf: https://conteudo.cbf.com.br/clubes/21881/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Retrô": "cbf: https://conteudo.cbf.com.br/clubes/55531/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Rio Branco de Venda Nova": "cbf: https://conteudo.cbf.com.br/clubes/35461/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Rio Branco-AC": "cbf: https://conteudo.cbf.com.br/clubes/20258/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Rio Branco-ES": "cbf: https://conteudo.cbf.com.br/clubes/35461/escudo.jpg não respondeu com imagem (fetch failed)",
-  "River": "cbf: https://conteudo.cbf.com.br/clubes/20077/escudo.jpg não respondeu com imagem (fetch failed)",
   "Rondoniense": "Q25430908 Rondoniense Social Clube: sem logotipo ou fora de RO",
   "Samambaia": "Q10367202 Samambaia Futebol Clube: sem logotipo ou fora de DF",
-  "Sampaio Corrêa": "cbf: https://conteudo.cbf.com.br/clubes/20056/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Sampaio Corrêa-RJ": "cbf: https://conteudo.cbf.com.br/clubes/32387/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Santa Catarina": "cbf: https://conteudo.cbf.com.br/clubes/39727/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Santa Cruz": "cbf: https://conteudo.cbf.com.br/clubes/20039/escudo.jpg não respondeu com imagem (fetch failed)",
   "Santa Cruz-AC": "Q508440 Santa Cruz Futebol Clube: sem logotipo ou fora de AC",
-  "Santa Cruz-RN": "cbf: https://conteudo.cbf.com.br/clubes/35622/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Santo André": "cbf: https://conteudo.cbf.com.br/clubes/20121/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Santos": "cbf: https://conteudo.cbf.com.br/clubes/20008/escudo.jpg não respondeu com imagem (fetch failed)",
   "Santos-AP": "Q80955 Santos Futebol Clube: sem logotipo ou fora de AP",
-  "São Bernardo": "cbf: https://conteudo.cbf.com.br/clubes/31790/escudo.jpg não respondeu com imagem (fetch failed)",
-  "São Francisco": "cbf: https://conteudo.cbf.com.br/clubes/32811/escudo.jpg não respondeu com imagem (fetch failed)",
   "São José-AP": "Q749603 São José Esporte Clube: sem logotipo ou fora de AP",
-  "São José-RS": "cbf: https://conteudo.cbf.com.br/clubes/20319/escudo.jpg não respondeu com imagem (fetch failed)",
-  "São José-SP": "cbf: https://conteudo.cbf.com.br/clubes/61505/escudo.jpg não respondeu com imagem (fetch failed)",
-  "São Joseense": "cbf: https://conteudo.cbf.com.br/clubes/54488/escudo.jpg não respondeu com imagem (fetch failed)",
-  "São Luiz-RS": "cbf: https://conteudo.cbf.com.br/clubes/33061/escudo.jpg não respondeu com imagem (fetch failed)",
-  "São Paulo": "cbf: https://conteudo.cbf.com.br/clubes/20005/escudo.jpg não respondeu com imagem (fetch failed)",
-  "São Raimundo-RR": "cbf: https://conteudo.cbf.com.br/clubes/21638/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Sergipe": "cbf: https://conteudo.cbf.com.br/clubes/20034/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Serra": "cbf: https://conteudo.cbf.com.br/clubes/20298/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Serra Branca": "cbf: https://conteudo.cbf.com.br/clubes/37846/escudo.jpg não respondeu com imagem (fetch failed)",
   "Sertãozinho": "Q2422440 Sertãozinho Futebol Clube; Q3392447 Sertãozinho Hóquei Clube; Q18484525 Sertãozinho Futsal Clube: sem logotipo ou fora de SP",
   "Sobradinho": "Q652528 Sobradinho Esporte Clube: sem logotipo ou fora de DF",
-  "Sousa": "cbf: https://conteudo.cbf.com.br/clubes/20390/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Sport": "cbf: https://conteudo.cbf.com.br/clubes/20010/escudo.jpg não respondeu com imagem (fetch failed)",
   "Sport Huancayo": "Q602987 Club Social y Deportivo Sport Huancayo: sem logotipo ou fora de PER",
   "Sport Sinop": "nada na busca por Sport Sinop",
   "Sportivo Trinidense": "Q2980011 Club Sportivo Trinidense: sem logotipo ou fora de PAR",
   "Taubaté": "Q20716754 Handebol Taubaté: sem logotipo ou fora de SP",
-  "Tirol": "cbf: https://conteudo.cbf.com.br/clubes/62217/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Tocantinópolis": "cbf: https://conteudo.cbf.com.br/clubes/20288/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Tombense": "cbf: https://conteudo.cbf.com.br/clubes/34027/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Trem": "cbf: https://conteudo.cbf.com.br/clubes/20810/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Treze": "cbf: https://conteudo.cbf.com.br/clubes/20071/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Tuna Luso": "cbf: https://conteudo.cbf.com.br/clubes/20100/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Tuntum": "cbf: https://conteudo.cbf.com.br/clubes/32758/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Uberlândia": "cbf: https://conteudo.cbf.com.br/clubes/64223/escudo.jpg não respondeu com imagem (fetch failed)",
-  "União Araguainense": "cbf: https://conteudo.cbf.com.br/clubes/20389/escudo.jpg não respondeu com imagem (fetch failed)",
   "União São João": "Q2329137 União São João Esporte Clube: sem logotipo ou fora de SP",
-  "União-MT": "cbf: https://conteudo.cbf.com.br/clubes/20287/escudo.jpg não respondeu com imagem (fetch failed)",
-  "URT": "cbf: https://conteudo.cbf.com.br/clubes/20359/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Vasco": "cbf: https://conteudo.cbf.com.br/clubes/60646/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Vasco-AC": "cbf: https://conteudo.cbf.com.br/clubes/20292/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Velo Clube": "cbf: https://conteudo.cbf.com.br/clubes/31535/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Vila Nova": "cbf: https://conteudo.cbf.com.br/clubes/20079/escudo.jpg não respondeu com imagem (fetch failed)",
   "Vilavelhense": "Q3558380 Vilavelhense Futebol Clube: sem logotipo ou fora de ES",
-  "Villa Nova": "cbf: https://conteudo.cbf.com.br/clubes/20083/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Vitória": "cbf: https://conteudo.cbf.com.br/clubes/20018/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Vitória das Tabocas": "nada na busca por Vitória das Tabocas",
-  "Vitória-ES": "cbf: https://conteudo.cbf.com.br/clubes/20081/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Volta Redonda": "cbf: https://conteudo.cbf.com.br/clubes/20065/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Votuporanguense": "cbf: https://conteudo.cbf.com.br/clubes/31683/escudo.jpg não respondeu com imagem (fetch failed)",
-  "XV de Piracicaba": "cbf: https://conteudo.cbf.com.br/clubes/20072/escudo.jpg não respondeu com imagem (fetch failed)",
-  "Ypiranga-RS": "cbf: https://conteudo.cbf.com.br/clubes/20379/escudo.jpg não respondeu com imagem (fetch failed)"
+  "Vitória das Tabocas": "nada na busca por Vitória das Tabocas"
  }
 }
