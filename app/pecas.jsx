@@ -33,7 +33,8 @@ export const seloDoClube = t => { if (paisDoClube(t)) return null; const s = ser
 
 // Escudo do clube: o endereço publicado pela CBF (brasileiros) ou pelo Wikimedia Commons
 // (estrangeiros e alguns brasileiros), em data/2027/escudos.json; a imagem não fica no app.
-// Em ordem: o escudo, a `reserva` (o mesmo escudo com o id antigo do clube na CBF), a bandeira
+// Em ordem: o escudo, a `reserva` (o da CBF, quando o primeiro é do Commons, e o mesmo escudo
+// com o id antigo do clube na CBF), a bandeira
 // do país (estrangeiro sem escudo, vaga de país) e, sem nada disso ou sem rede, a inicial num
 // círculo. A bandeira é imagem do Commons: a bandeira em emoji não aparece no Windows.
 const PAIS_EN = { ARG: 'Argentina', BOL: 'Bolivia', CHI: 'Chile', COL: 'Colombia', ECU: 'Ecuador', PAR: 'Paraguay', PER: 'Peru', URU: 'Uruguay', VEN: 'Venezuela' };
@@ -41,7 +42,7 @@ const bandeira = p => `https://commons.wikimedia.org/wiki/Special:FilePath/Flag_
 const inicial = t => (t.match(/\p{L}|\d/u) || ['?'])[0].toUpperCase();
 export function Escudo({ t }) {
   const e = ESCUDOS[t], c = ENTRADAS.clubes[t], [i, setI] = useState(0);
-  const fontes = [...(e ? [e.url, ...(e.reserva || [])].map(src => [src, e.fonte]) : []), ...(c?.pais && PAIS_EN[c.pais] ? [[bandeira(c.pais), 'bandeira']] : [])];
+  const fontes = [...(e ? [[e.url, e.fonte], ...(e.reserva || []).map(src => [src, 'cbf'])] : []), ...(c?.pais && PAIS_EN[c.pais] ? [[bandeira(c.pais), 'bandeira']] : [])];
   if (i < fontes.length) return <img className={`escudo ${fontes[i][1]}`} src={fontes[i][0]} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" draggable="false" onError={() => setI(i + 1)} />;
   // a letra vai pelo CSS (attr), para não entrar no texto do nome ao copiar ou ler em voz alta
   return <span className="escudo sem" aria-hidden="true" data-s={c?.vaga ? '?' : inicial(t)} />;
