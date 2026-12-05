@@ -128,6 +128,11 @@ export function projetar2028(entradas, { nS = N_SIMS_2028, seed = SEMENTE_2028, 
 
   // contadores
   const z = () => new Int32Array(n), serie = { A: z(), B: z(), C: z() }, d28 = { caiu: z(), estadual: z(), fase3: z(), ranking: z() };
+  // Série D de 2028, por temporada: quantas vagas cada caminho preencheu; quem se classificaria
+  // duas vezes (pela federação e pela 3ª fase da Série D de 2027: a vaga da 3ª fase não é usada e
+  // sobra para o ranking); e a linha de corte do ranking (os pontos do último que entra por ele).
+  const dupla = z(), viaEst = new Uint8Array(n), MAXV = 97, histVia = { caiu: new Int32Array(MAXV), estadual: new Int32Array(MAXV), fase3: new Int32Array(MAXV), ranking: new Int32Array(MAXV), dupla: new Int32Array(MAXV) };
+  const cortes = new Float64Array(nS), naoChegou = z(); // naoChegou: livre para o ranking e ficou de fora
   const lib = { grupos: z(), pre: z(), titulo: z(), copa: z(), brasileiro: z() }, sula = z(), cb = { serieA: z(), campeao: z(), estadual: z(), fase2: z() };
   const porUF = { A: new Float64Array(27), B: new Float64Array(27), C: new Float64Array(27), D: new Float64Array(27) };
   // quantos clubes cada estado tem em cada série, temporada a temporada: `naUF` conta a temporada
@@ -139,13 +144,18 @@ export function projetar2028(entradas, { nS = N_SIMS_2028, seed = SEMENTE_2028, 
   let semDonoD = 0, semDonoCB = 0, semDonoC = 0; const semDonoDUF = new Float64Array(27);
   const ufVagaD = C.D.times.map(t => UFS.indexOf(entradas.clubes[t].uf));
   const pts = new Float64Array(n), rnc = new Float64Array(n), marca = new Uint8Array(n), ordemRnc = Array.from({ length: n }, (_, i) => i);
+  // Empate exato no ranking (Água Santa e Operário-MT têm os mesmos 559 pontos de 2023 a 2026 e
+  // nenhum ponto em 2027): sorteio a cada temporada, com gerador próprio. Antes valia a ordem da
+  // lista, e o primeiro da lista levava a vaga em todas as temporadas. O critério da CBF para
+  // empate no ranking não foi achado (05/12/2026).
+  const rndE = mulberry32((seed ^ 0x7a5e11e5) >>> 0), desempate = new Float64Array(n);
   const NAC = 1, SOBE = 2, DENTRO = 4, A28 = 8, C2 = 16, PEGO = 32;
 
   for (let s = 0; s < nS; s++) {
     if (forma) forma.novoAno();
     const R = {}; for (const id of ['A', 'B', 'C', 'D', 'CB', 'LIB', 'SULA', 'A1']) R[id] = temporada(P[id], rnd, rndD);
     const u = (id, lista) => lista.map(i => M[id][i]);
-    marca.fill(0); pts.fill(0); for (const k of 'ABCD') naUF[k].fill(0);
+    marca.fill(0); pts.fill(0); viaEst.fill(0); for (const k of 'ABCD') naUF[k].fill(0);
 
     // --- séries de 2028 e pontos de 2027 no ranking
     const oA = u('A', R.A.ord), oB = u('B', R.B.ord), oC = u('C', R.C.ord);
@@ -173,13 +183,15 @@ export function projetar2028(entradas, { nS = N_SIMS_2028, seed = SEMENTE_2028, 
     }
     for (let i = 0; i < n; i++) rnc[i] = U.lista[i].carry + 5 * pts[i];
     if (F) rnc[finalistas[rndF() < F.finalistas[0].pTitulo ? 0 : 1]] += 4 * F.pontosAMaisDoCampeao;
-    ordemRnc.sort((a, b) => rnc[b] - rnc[a] || a - b);
+    for (let i = 0; i < n; i++) desempate[i] = rndE();
+    ordemRnc.sort((a, b) => rnc[b] - rnc[a] || desempate[a] - desempate[b]);
     for (let p = 0; p < n; p++) { const i = ordemRnc[p]; somaPts[i] += rnc[i]; somaPos[i] += p + 1; histPos[i * NPOS + Math.min(p, NPOS - 1)]++; histPts[i * NFX + Math.min(NFX - 1, Math.floor(rnc[i] / PASSO))]++; }
 
     // --- Série D de 2028: rebaixados da C, vagas das federações, 3ª fase da Série D, ranking
     const paulistao = u('A1', R.A1.geral);
     let total = 0;
-    const entra = (i, via) => { marca[i] |= DENTRO; d28[via][i]++; naUF.D[ufI[i]]++; total++; };
+    const nVia = { caiu: 0, estadual: 0, fase3: 0, ranking: 0, dupla: 0 };
+    const entra = (i, via) => { marca[i] |= DENTRO; d28[via][i]++; naUF.D[ufI[i]]++; total++; nVia[via]++; if (via === 'estadual') viaEst[i] = 1; };
     const livre = i => i >= 0 && !(marca[i] & (NAC | SOBE | DENTRO));
     for (const i of caiC) { marca[i] &= ~NAC; entra(i, 'caiu'); }
     for (let k = 0; k < 27; k++) {
@@ -195,8 +207,12 @@ export function projetar2028(entradas, { nS = N_SIMS_2028, seed = SEMENTE_2028, 
       }
       if (dados < cota[k]) { const f = cota[k] - dados; semDonoD += f; semDonoDUF[k] += f; naUF.D[k] += f; total += f; }
     }
-    { const subiu = new Set(R.D.ev.acesso); for (const j of R.D.ev.fase3) { if (subiu.has(j)) continue; const i = M.D[j]; if (i >= 0 && livre(i)) entra(i, 'fase3'); } }
-    for (let p = 0; p < n && total < 96; p++) { const i = ordemRnc[p]; if (livre(i)) entra(i, 'ranking'); }
+    { const subiu = new Set(R.D.ev.acesso); for (const j of R.D.ev.fase3) { if (subiu.has(j)) continue; const i = M.D[j]; if (i >= 0 && livre(i)) entra(i, 'fase3'); else if (i >= 0 && viaEst[i]) { dupla[i]++; nVia.dupla++; } } }
+    let p = 0, ultimo = -1;
+    for (; p < n && total < 96; p++) { const i = ordemRnc[p]; if (livre(i)) { entra(i, 'ranking'); ultimo = i; } }
+    cortes[s] = ultimo >= 0 ? rnc[ultimo] : 0;
+    for (; p < n; p++) { const i = ordemRnc[p]; if (livre(i) && U.lista[i].uf) naoChegou[i]++; }
+    for (const k of Object.keys(histVia)) histVia[k][Math.min(MAXV - 1, nVia[k])]++;
 
     // --- Libertadores e Sul-Americana de 2028
     const V = vagasContinentais({ ordemA: oA, naSerieA: i => !!(marca[i] & A28), campeoes: [M.LIB[R.LIB.ev.titulo[0]], M.SULA[R.SULA.ev.titulo[0]]],
@@ -228,6 +244,10 @@ export function projetar2028(entradas, { nS = N_SIMS_2028, seed = SEMENTE_2028, 
 
   // --- resultado, em percentuais
   const pc = v => +(v / nS * 100).toFixed(2), nome = i => U.lista[i].nome, uf = i => U.lista[i].uf, todos = Array.from({ length: n }, (_, i) => i);
+  // histograma de contagens por temporada → média, p10, p90
+  const resumoHist = h => { let acc = 0, soma = 0, p10 = null, p90 = null; for (let k = 0; k < h.length; k++) { soma += k * h[k]; acc += h[k]; if (p10 === null && acc >= nS * 0.1) p10 = k; if (p90 === null && acc >= nS * 0.9) p90 = k; } return { media: +(soma / nS).toFixed(1), p10, p90 }; };
+  // pontos do ranking do clube no quantil q, arredondados
+  const pctlPts = (i, q) => { let acc = 0; const alvo = nS * q; for (let f = 0; f < NFX; f++) { acc += histPts[i * NFX + f]; if (acc >= alvo) return f * PASSO + PASSO / 2; } return NFX * PASSO; };
   const pctl = (i, q) => { let acc = 0; const alvo = nS * q; for (let p = 0; p < NPOS; p++) { acc += histPos[i * NPOS + p]; if (acc >= alvo) return p + 1; } return NPOS; };
   // pontos do clube no quantil q (o meio da faixa de PASSO pontos)
   const qPts = (i, q) => { let acc = 0; const alvo = nS * q; for (let f = 0; f < NFX; f++) { acc += histPts[i * NFX + f]; if (acc >= alvo) return f * PASSO + PASSO / 2; } return NFX * PASSO; };
@@ -237,7 +257,12 @@ export function projetar2028(entradas, { nS = N_SIMS_2028, seed = SEMENTE_2028, 
   const em27 = Object.fromEntries(['A', 'B', 'C', 'D'].map(s => [s, UFS.map(x => Object.values(entradas.clubes).filter(c => c.serie === s && c.uf === x).length)]));
   return {
     nS, seed,
-    serieD: todos.filter(i => dTotal(i) > 0).sort((a, b) => dTotal(b) - dTotal(a) || somaPts[b] - somaPts[a]).map(i => ({ time: nome(i), uf: uf(i), p: pc(dTotal(i)), caiu: pc(d28.caiu[i]), estadual: pc(d28.estadual[i]), fase3: pc(d28.fase3[i]), ranking: pc(d28.ranking[i]) })),
+    serieD: todos.filter(i => dTotal(i) > 0).sort((a, b) => dTotal(b) - dTotal(a) || somaPts[b] - somaPts[a]).map(i => ({ time: nome(i), uf: uf(i), p: pc(dTotal(i)), caiu: pc(d28.caiu[i]), estadual: pc(d28.estadual[i]), fase3: pc(d28.fase3[i]), ranking: pc(d28.ranking[i]), dupla: pc(dupla[i]), rnc: Math.round(somaPts[i] / nS), rncP: [pctlPts(i, 0.1), pctlPts(i, 0.9)] })),
+    // as 96 vagas da Série D de 2028 por caminho: média e faixa de 8 em 10 temporadas; a linha de
+    // corte do ranking em pontos; e quem ficou na fila do ranking sem vaga (os mais perto do corte)
+    serieDVagas: { ...Object.fromEntries(Object.entries(histVia).map(([k, h]) => [k, resumoHist(h)])), semDono: +(semDonoD / nS).toFixed(2),
+      corte: (() => { const c = Array.from(cortes).sort((a, b) => a - b), q = x => Math.round(c[Math.min(nS - 1, Math.floor(x * nS))]); return { p10: q(0.1), p50: q(0.5), p90: q(0.9) }; })(),
+      naFila: todos.filter(i => naoChegou[i] > 0 && dTotal(i) > 0).sort((a, b) => dTotal(b) - dTotal(a)).slice(0, 30).map(i => ({ time: nome(i), uf: uf(i), entra: pc(d28.ranking[i]), fica: pc(naoChegou[i]) })) },
     semDono: { serieC: +(semDonoC / nS).toFixed(2), serieD: +(semDonoD / nS).toFixed(2), copaDoBrasil: +(semDonoCB / nS).toFixed(2) },
     estados: UFS.map((x, k) => ({ uf: x, A: +(porUF.A[k] / nS).toFixed(2), B: +(porUF.B[k] / nS).toFixed(2), C: +(porUF.C[k] / nS).toFixed(2), D: +(porUF.D[k] / nS).toFixed(2), semDonoD: +(semDonoDUF[k] / nS).toFixed(2),
       dist: { A: distUF('A', k), B: distUF('B', k), C: distUF('C', k), D: distUF('D', k) },

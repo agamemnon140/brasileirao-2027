@@ -186,6 +186,44 @@ const viaPrincipal = (x, vias) => vias.reduce((m, v) => (x[v[0]] > x[m[0]] ? v :
 const NOME_UF = { AC: 'Acre', AL: 'Alagoas', AM: 'Amazonas', AP: 'Amapá', BA: 'Bahia', CE: 'Ceará', DF: 'Distrito Federal', ES: 'Espírito Santo', GO: 'Goiás', MA: 'Maranhão', MG: 'Minas Gerais', MS: 'Mato Grosso do Sul', MT: 'Mato Grosso', PA: 'Pará', PB: 'Paraíba', PE: 'Pernambuco', PI: 'Piauí', PR: 'Paraná', RJ: 'Rio de Janeiro', RN: 'Rio Grande do Norte', RO: 'Rondônia', RR: 'Roraima', RS: 'Rio Grande do Sul', SC: 'Santa Catarina', SE: 'Sergipe', SP: 'São Paulo', TO: 'Tocantins' };
 const ufDe = t => ENTRADAS.clubes[t]?.uf || null;
 const serieD28 = (t, uf) => Y.serieD.find(x => x.time === t && (!uf || x.uf === uf));
+
+// As 96 vagas da Série D de 2028 por caminho, quem se classifica duas vezes (estado e 3ª fase:
+// a vaga da 3ª fase sobra e vai para o ranking) e a linha de corte do ranking.
+function VagasD({ favorito }) {
+  const V = Y.serieDVagas;
+  if (!V) return null;
+  const faixa = x => (x.p10 === x.p90 ? `${x.p10}` : `${x.p10} a ${x.p90}`);
+  const duplas = Y.serieD.filter(x => x.dupla >= 5).sort((a, b) => b.dupla - a.dupla), fila = V.naFila.filter(x => x.entra < 99.5 && x.entra + x.fica >= 5);
+  return (
+    <div className="cartoes">
+      <div className="cartao">
+        <h3>Como as 96 vagas se dividem</h3>
+        <table className="pecas"><tbody>
+          {[['caem da Série C', V.caiu], ['vagas dos estados', V.estadual], ['3ª fase da Série D de 2027, sem subir', V.fase3], ['ranking da CBF', V.ranking]].map(([r, x]) => <tr key={r}><th scope="row" className="clube" style={{ fontWeight: 500 }}>{r}</th><td>{num1(x.media)}</td><td className="apagado pequeno">{faixa(x)}</td></tr>)}
+          <tr><th scope="row" className="clube" style={{ fontWeight: 500 }}>sem dono nos dados</th><td>{num1(V.semDono)}</td><td /></tr>
+        </tbody></table>
+        <p className="pequeno apagado" style={{ margin: '6px 0 0' }}>Média das temporadas sorteadas e, ao lado, a faixa de 8 em cada 10. Na ordem do regulamento: quem já entrou por um caminho não ocupa a vaga de outro.</p>
+      </div>
+      <div className="cartao">
+        <h3>Classificados duas vezes</h3>
+        <div className="metricas"><div className="metrica"><b>{num1(V.dupla.media)}</b><span>por temporada ({faixa(V.dupla)})</span></div><div className="metrica"><b>{V.corte.p50}</b><span>pontos: linha de corte do ranking{V.corte.p10 !== V.corte.p90 ? ` (${V.corte.p10} a ${V.corte.p90})` : ''}</span></div></div>
+        <p className="pequeno apagado">Clube que ganha a vaga do estado e também chega à 3ª fase da Série D de 2027 sem subir: a vaga da 3ª fase não é usada e sobra para o ranking. É por isso que o ranking fica com umas {Math.round(V.ranking.media)} vagas, e não 4.</p>
+        {duplas.length > 0 && <Barras linhas={duplas.slice(0, 12).map(x => [x.time, x.dupla, 'neutro', <Nome t={x.time} uf={x.uf} />])} />}
+        {duplas.length > 12 && <p className="pequeno apagado" style={{ marginBottom: 0 }}>Mais {duplas.length - 12} clubes com 5% ou mais.</p>}
+      </div>
+      {fila.length > 0 && (
+        <div className="cartao">
+          <h3>Na linha de corte do ranking</h3>
+          <p className="pequeno apagado">Clubes que dependem do ranking, perto do corte: a chance de entrar por ele e a de ficar na fila. Os pontos do ranking de 2028 somam 5 vezes os de 2027 a 4, 3, 2 e 1 vez os de 2026 a 2023; empate exato é sorteado (o critério da CBF não foi achado).</p>
+          <div className="rolagem"><table className="projecao">
+            <thead><tr><th className="clube">Clube</th><th className="col-chance">Entra</th><th className="col-chance">Fica fora</th><th className="col-pts">Pontos</th></tr></thead>
+            <tbody>{fila.map(x => { const d = serieD28(x.time, x.uf); return <tr key={x.time + x.uf} className={x.time === favorito ? 'favorito' : ''}><th scope="row" className="clube"><Nome t={x.time} uf={x.uf} /></th><Chance v={x.entra} tom="neutro" /><Chance v={x.fica} tom="ruim" /><td className="pts">{d ? (d.rncP[0] === d.rncP[1] ? d.rnc : `${d.rncP[0]}–${d.rncP[1]}`) : ''}</td></tr>; })}</tbody>
+          </table></div>
+        </div>
+      )}
+    </div>
+  );
+}
 // um aberto por vez em cada lista
 const useAberto = (inicial = null) => { const [aberto, setAberto] = useState(inicial); return [aberto, k => setAberto(a => (a === k ? null : k))]; };
 const DICA_DETALHE = 'Toque numa linha para abrir o detalhe.';
@@ -239,7 +277,7 @@ function DetalheSeries({ t }) {
       <h4>Onde o {t} joga em 2028</h4>
       <Barras linhas={[...series, ...(fora >= 0.5 ? [['sem série nacional', fora, 'neutro']] : [])]} />
       {c && c.caminhos.length > series.length && <><h4>Por qual caminho</h4><Barras linhas={c.caminhos.map(([r, v]) => [r, v, r.startsWith('cai') ? 'ruim' : r.startsWith('permanece') || r.startsWith('não sobe') ? 'neutro' : ''])} /></>}
-      {d && <><h4>Como entra na Série D</h4><Barras linhas={VIA_D.map(([k, r]) => [r, d[k], 'neutro']).filter(x => x[1] >= 0.05)} /></>}
+      {d && <><h4>Como entra na Série D</h4><Barras linhas={VIA_D.map(([k, r]) => [r, d[k], 'neutro']).filter(x => x[1] >= 0.05)} />{(d.dupla >= 0.5 || d.ranking > 0) && <p className="pequeno apagado">{d.dupla >= 0.5 ? `Classifica-se duas vezes (estado e 3ª fase) em ${pct(d.dupla)}% das temporadas. ` : ''}{d.ranking > 0 ? `No ranking de 2028: ${d.rncP[0] === d.rncP[1] ? d.rnc : `${d.rncP[0]} a ${d.rncP[1]}`} pontos; a linha de corte fica em ${Y.serieDVagas?.corte.p50 ?? '?'}.` : ''}</p>}</>}
       {comp && l && comp.tipo === 'liga' && !comp.grupos && (
         <>
           <h4>Posição na {comp.nome} de 2027</h4>
@@ -273,9 +311,10 @@ function Series28({ favorito, inicial, abertoInicial }) {
       ) : (
         <>
           <p>As 96 vagas, na ordem do regulamento de 2027: os dois que caem da Série C, 64 vagas das federações pela classificação dos estaduais, quem chegou à 3ª fase da Série D de 2027 sem subir e, para completar, os mais bem colocados no ranking da CBF. Ao lado de cada clube, o caminho mais provável. {DICA_DETALHE}</p>
+          <VagasD favorito={favorito} />
           <Corte itens={d} limite={60}>{L => <div>{L.map(x => { const k = `${x.time}|${x.uf}`; return (
             <Linha28 key={k} nome={x.time} uf={x.uf} favorito={favorito} p={x.p} tom={x.caiu > 50 ? 'cai' : 'fica'} de={viaPrincipal(x, VIA_D)} aberta={aberto === k} onAbrir={() => abrir(k)}>
-              {aberto === k && (C2028.clubes[x.time] && ufDe(x.time) === x.uf ? <DetalheSeries t={x.time} /> : <><h4>Como o {x.time} entra na Série D de 2028</h4><Barras linhas={[...VIA_D.map(([v, r]) => [r, x[v], 'neutro']).filter(y => y[1] >= 0.05), ['não joga a Série D', 100 - x.p, 'ruim']].filter(y => y[1] >= 0.05)} /><p className="pequeno apagado">Clube fora das quatro séries de 2027: a vaga depende do estadual, da copa estadual e do ranking.</p></>)}
+              {aberto === k && (C2028.clubes[x.time] && ufDe(x.time) === x.uf ? <DetalheSeries t={x.time} /> : <><h4>Como o {x.time} entra na Série D de 2028</h4><Barras linhas={[...VIA_D.map(([v, r]) => [r, x[v], 'neutro']).filter(y => y[1] >= 0.05), ['não joga a Série D', 100 - x.p, 'ruim']].filter(y => y[1] >= 0.05)} /><p className="pequeno apagado">Clube fora das quatro séries de 2027: a vaga depende do estadual, da copa estadual e do ranking.{x.rnc ? ` No ranking de 2028: ${x.rncP[0] === x.rncP[1] ? x.rnc : `${x.rncP[0]} a ${x.rncP[1]}`} pontos; a linha de corte fica em ${Y.serieDVagas?.corte.p50 ?? '?'}.` : ''}</p></>)}
             </Linha28>
           ); })}</div>}</Corte>
           {Y.serieD.length > d.length && <p className="pequeno apagado">Mais {Y.serieD.length - d.length} clubes têm menos de 1% de chance e não aparecem.</p>}
