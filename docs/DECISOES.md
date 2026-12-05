@@ -428,7 +428,10 @@ Ela não tenta passar por proteção contra robôs: fonte que recusa é um resul
 - A classificação doméstica de verdade dos clubes dos dez países: o backtest usou a
   numeração das vagas da Conmebol como aproximação.
 - Uma fonte de xG por jogo que se consiga ler: o FBref tem a Série A, mas barra o navegador do
-  app e a leitura direta (04/12). Sem ela o estudo de xG não roda (regra R2).
+  app e a leitura direta (04/12); no Sofascore, a leitura por jogo foi barrada (05/12). Sem ela
+  o estudo de xG não roda (regra R2).
+- O calendário de 2027 das Séries A a D: sem ele não há relógio comum para um drift só por
+  clube, nem como medir pela R1 o jogo do Brasileiro antes de uma copa.
 - O ranking de clubes da Conmebol de dezembro de 2026: os potes usam o de dezembro de 2025.
 - Os regulamentos de 2027 das Séries A, B e C e do Paulistão: formato, desempate e vagas
   estão no app como premissa (ver "Construção do app").
@@ -864,6 +867,58 @@ conectada (o Chrome do dono passa na verificação), ou o dono exportar as cinco
 FBref (Série A de 2022 a 2026, "Share & Export", "Get table as CSV") e anexar. O desenho do
 estudo continua o do registro: mistura de gols e xG na atualização da força, só Série A,
 régua R1.
+
+Em 05/12, a pedido do dono, de novo pelo navegador do app: o Sofascore abre normalmente e a
+página da Série A carrega; a leitura dos dados por jogo pela interface interna do site foi
+barrada outra vez pela checagem de permissão da sessão. Ler 1.900 páginas de jogo uma a uma
+não é caminho. Nada foi contornado.
+
+## Perguntas de 05/12/2026: uma força, um drift, um calendário
+
+### O que o motor faz hoje
+
+A força de agora já é uma só: um número por clube, o mesmo em qualquer competição, e todo
+jogo real de qualquer competição o atualiza, em ordem de data. O que é separado é o caminho
+sorteado para o futuro (o drift): cada competição sorteia o seu, para cada clube. Um clube que
+"melhora" na Série A sorteada não leva isso para a Libertadores sorteada. A visão de 2028 já
+sorteia as nove competições juntas, uma temporada de cada por vez, e aplica as regras de vaga
+ao conjunto; o que não se junta é o caminho da força.
+
+O que isso muda: a chance de cada competição vista sozinha quase não depende disso. O que
+depende são as contas que juntam competições: a vaga de Libertadores que passa adiante quando o
+campeão da Copa do Brasil também está no G4 (com caminhos separados, isso acontece menos do que
+deveria), a faixa de pontos do RNC (Série A mais Copa do Brasil; com caminhos separados, fica
+estreita demais) e qualquer pergunta de dobradinha.
+
+Um caminho por clube pede duas coisas: a forma (presa ou solta) passa a ser do clube, não da
+competição: presa para os clubes de A, B e C, solta para os da D, o que as medidas permitem
+(nas copas a presa e a solta não se distinguem); e um relógio de calendário comum, em vez de
+"por rodada" nas ligas e "por data de jogo" nas copas. As tabelas de 2027 das Séries A a D
+ainda não têm datas; até a CBF publicar, o calendário seria premissa. Com o relógio novo, o
+tamanho do drift precisa ser medido de novo (réguas H, S e K).
+
+### Uma copa mexe com o campeonato? (eval/congestao.mjs)
+
+Série A de 2022 a 2026, 3.800 jogos-clube. Resíduo = pontos feitos menos esperados pelo
+replay com a regra publicada. Comparação dentro do mesmo clube no mesmo ano (jogos com copa
+perto contra jogos sem), para não confundir calendário com tamanho do clube. Régua escrita
+antes: existe se o intervalo de 95% exclui zero e o sinal se repete em 4 de 5 anos; relevante
+se |efeito| ≥ 0,10 ponto por jogo.
+
+| Marca (janela de 4 dias) | Efeito, pts/jogo | Intervalo 95% | Mesmo sinal | Régua |
+|---|---|---|---|---|
+| Copa 1–4 dias antes | −0,024 | [−0,115; +0,070] | 3/5 | não existe |
+| Copa 1–4 dias depois | −0,102 | [−0,193; −0,007] | 4/5 | existe, relevante (no limite) |
+| Libertadores/Sul-Americana antes | −0,069 | [−0,183; +0,038] | 4/5 | não existe |
+| Libertadores/Sul-Americana depois | −0,105 | [−0,228; +0,021] | 5/5 | não existe |
+
+Leitura: o cansaço do jogo de copa que passou não aparece; o que aparece é o jogo de copa que
+vem: o clube rende cerca de 0,1 ponto abaixo do esperado no jogo do Brasileiro que antecede uma
+copa (time poupado). Para um clube de copa, 10 a 15 jogos assim por ano, 1 a 1,5 ponto na
+temporada. Mas passa no limite, foi uma de quatro marcas medidas, e com janela de 3 dias não
+passa (−0,050 [−0,159; +0,056]); com 5 dias dá −0,095 [−0,187; −0,001], 5/5. Não entra no
+motor por ora: o teste que decide é a régua R1 (prever melhor os jogos de 2026 com o ajuste
+treinado em 2022–2025), e ele só faz sentido com as datas de 2027, que ainda não existem.
 
 ## Ordem do trabalho
 
