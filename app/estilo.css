@@ -222,11 +222,14 @@ h2 .uf { font-size: 0.8125rem; }
 img.escudo.bandeira { padding: 0.18em 0.05em; box-sizing: border-box; }
 .escudo[data-s]::before { content: attr(data-s); }
 h2 .escudo { width: 1.6em; height: 1.6em; margin-right: 4px; }
-/* O da CBF é JPG de fundo branco: no claro o branco some (multiply); no escuro vira uma
-   plaquinha de cantos redondos. O do Commons é PNG transparente: no escuro ganha o contorno. */
+/* O da CBF é JPG de fundo branco: no claro o branco some (multiply); no escuro não há como
+   tirar o fundo sem apagar o branco do próprio escudo, então ele vira uma plaquinha de cantos
+   redondos, um pouco apagada para não brilhar no fundo escuro. Sempre que o Commons tem o escudo
+   sem fundo, é ele que aparece (scripts/coleta/escudos.mjs). O do Commons é PNG transparente:
+   no escuro ganha um contorno claro. */
 img.escudo.cbf { mix-blend-mode: multiply; }
-:root[data-tema='escuro'] img.escudo.cbf { mix-blend-mode: normal; border-radius: 4px; }
-:root[data-tema='escuro'] img.escudo.wikidata { filter: drop-shadow(0 0 0.6px rgb(255 255 255 / 0.85)); }
+:root[data-tema='escuro'] img.escudo.cbf { mix-blend-mode: normal; border-radius: 4px; filter: brightness(0.86); }
+:root[data-tema='escuro'] img.escudo:is(.wikidata, .wikipedia) { filter: drop-shadow(0 0 0.6px rgb(255 255 255 / 0.85)); }
 /* cabeçalho que ordena */
 .ord { background: none; border: 0; padding: 0; margin: 0; font: inherit; color: inherit; letter-spacing: inherit; display: inline-flex; align-items: baseline; gap: 1px; }
 .ord .seta { font-size: 0.75em; line-height: 1; }

@@ -231,17 +231,33 @@ async function doWikidata(pedidos, ufs) {
 
 // ---------- Commons para os brasileiros ----------
 
-// Uma consulta só: todo clube de futebol do Brasil no Wikidata com logotipo, com o estado (pela
-// sigla ISO, BR-XX, de algum lugar acima da cidade ou da sede) e os nomes em português e inglês.
-const SPARQL = `SELECT ?c ?logo ?rank ?fim ?iso (GROUP_CONCAT(DISTINCT ?n; separator="|") AS ?nomes) WHERE {
-  ?c wdt:P17 wd:Q155 ; wdt:P31 ?tipo ; p:P154 ?st .
+// Uma consulta só: todo clube de futebol do Brasil no Wikidata, com o logotipo (se tiver), o
+// artigo na Wikipédia em português (se tiver), o estado (pela sigla ISO, BR-XX, de algum lugar
+// acima da cidade ou da sede) e os nomes em português e inglês. Uns 2.800 clubes, 25 s.
+const SPARQL = `SELECT ?c ?logo ?rank ?fim ?iso ?artigo (GROUP_CONCAT(DISTINCT ?n; separator="|") AS ?nomes) WHERE {
+  ?c wdt:P17 wd:Q155 ; wdt:P31 ?tipo .
   VALUES ?tipo { ${[...CLUBE_WD].map(q => 'wd:' + q).join(' ')} }
-  ?st ps:P154 ?logo ; wikibase:rank ?rank .
-  FILTER(?rank != wikibase:DeprecatedRank)
-  OPTIONAL { ?st pq:P582 ?fim }
+  OPTIONAL { ?c p:P154 ?st . ?st ps:P154 ?logo ; wikibase:rank ?rank . FILTER(?rank != wikibase:DeprecatedRank) OPTIONAL { ?st pq:P582 ?fim } }
+  OPTIONAL { ?artigo schema:about ?c ; schema:isPartOf <https://pt.wikipedia.org/> }
   OPTIONAL { ?c (wdt:P131|wdt:P159)/wdt:P131* ?e . ?e wdt:P300 ?iso . FILTER(STRSTARTS(?iso, "BR-")) }
   OPTIONAL { { ?c rdfs:label ?n } UNION { ?c skos:altLabel ?n } FILTER(LANG(?n) IN ("pt", "pt-br", "en")) }
-} GROUP BY ?c ?logo ?rank ?fim ?iso`;
+} GROUP BY ?c ?logo ?rank ?fim ?iso ?artigo`;
+
+// A imagem do topo do artigo da Wikipédia em português (o escudo, nos artigos de clube), em
+// miniatura de 120 px. { título pedido: { url, arq } }, só PNG e SVG.
+async function imagensDosArtigos(titulos) {
+  const out = {};
+  for (let i = 0; i < titulos.length; i += 40) {
+    const lote = titulos.slice(i, i + 40);
+    const r = await json(`https://pt.wikipedia.org/w/api.php?action=query&prop=pageimages&piprop=thumbnail|name&pithumbsize=120&format=json&redirects=1&titles=${encodeURIComponent(lote.join('|'))}`, { 'User-Agent': UA });
+    const final = Object.fromEntries(lote.map(t => [t, t]));
+    for (const x of [...(r.query?.normalized || []), ...(r.query?.redirects || [])]) for (const t of lote) if (final[t] === x.from) final[t] = x.to;
+    const pag = Object.fromEntries(Object.values(r.query?.pages || {}).map(p => [p.title, p]));
+    for (const t of lote) { const p = pag[final[t]]; if (p?.thumbnail?.source && SEM_FUNDO.test(p.pageimage || '')) out[t] = { url: p.thumbnail.source, arq: p.pageimage }; }
+    await dormir(400);
+  }
+  return out;
+}
 
 // Conferidos a olho em 05/12, lado a lado com o escudo da CBF no navegador: onde o do Commons é
 // de outro clube ou outro desenho, fica o da CBF. Nome do app → o que se viu.
@@ -264,14 +280,15 @@ async function commonsBrasil(pedidos) {
   const r = await json(`https://query.wikidata.org/sparql?format=json&query=${encodeURIComponent(SPARQL)}`, { 'User-Agent': UA, Accept: 'application/sparql-results+json' });
   const Q = {};
   for (const b of r.results.bindings) {
-    const id = b.c.value.split('/').pop(), q = (Q[id] ||= { id, logos: [], ufs: new Set(), nomes: new Set() });
-    q.logos.push({ arq: decodeURIComponent(b.logo.value.split('/').pop()), pref: b.rank.value.endsWith('PreferredRank'), fim: !!b.fim });
+    const id = b.c.value.split('/').pop(), q = (Q[id] ||= { id, logos: [], ufs: new Set(), nomes: new Set(), artigo: null });
+    if (b.logo) q.logos.push({ arq: decodeURIComponent(b.logo.value.split('/').pop()), pref: b.rank.value.endsWith('PreferredRank'), fim: !!b.fim });
+    if (b.artigo) q.artigo = decodeURIComponent(b.artigo.value.split('/wiki/').pop()).replace(/_/g, ' ');
     if (b.iso) q.ufs.add(b.iso.value.slice(3));
     for (const n of (b.nomes?.value || '').split('|')) if (n) q.nomes.add(normNome(n));
   }
   const todos = Object.values(Q);
-  console.log(`Wikidata: ${todos.length} clubes brasileiros com logotipo, ${todos.filter(q => q.ufs.size).length} com estado.`);
-  const out = {}, ligacoes = [];
+  console.log(`Wikidata: ${todos.length} clubes brasileiros, ${todos.filter(q => q.logos.length).length} com logotipo, ${todos.filter(q => q.ufs.size).length} com estado.`);
+  const out = {}, ligacoes = [], semLogo = {};
   for (const [t, p] of Object.entries(pedidos)) {
     if (SEM_COMMONS[t]) continue;
     const apelido = Object.entries(MANUAL.apelidos).find(([, v]) => v === t);
@@ -284,10 +301,18 @@ async function commonsBrasil(pedidos) {
     }
     if (cand.length !== 1) { if (cand.length > 1) ligacoes.push(`${t} (${p.uf}): ${cand.length} candidatos, nenhum usado (${cand.map(q => q.id).join(', ')})`); continue; }
     const q = cand[0], logo = q.logos.find(l => l.pref) || q.logos.find(l => !l.fim) || q.logos[0];
-    if (!SEM_FUNDO.test(logo.arq)) { ligacoes.push(`${t} (${p.uf}): ${q.id} tem ${logo.arq}, que não é PNG nem SVG`); continue; }
-    out[t] = { url: `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(logo.arq)}?width=120`, ref: `${q.id} (${como}), ${logo.arq}` };
+    // Sem logotipo PNG ou SVG no Wikidata: a imagem do artigo na Wikipédia (o escudo, quase
+    // sempre; às vezes um arquivo só da Wikipédia em português, usado lá como uso justo).
+    if (!logo || !SEM_FUNDO.test(logo.arq)) { if (q.artigo) semLogo[t] = { q, como }; else if (logo) ligacoes.push(`${t} (${p.uf}): ${q.id} tem ${logo.arq}, que não é PNG nem SVG, e não tem artigo`); continue; }
+    out[t] = { url: `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(logo.arq)}?width=120`, fonte: 'wikidata', ref: `${q.id} (${como}), ${logo.arq}` };
   }
-  if (ligacoes.length) console.log(`Commons, não ligados:\n  ${ligacoes.join('\n  ')}`);
+  const imgs = await imagensDosArtigos([...new Set(Object.values(semLogo).map(x => x.q.artigo))]);
+  for (const [t, { q, como }] of Object.entries(semLogo)) {
+    const im = imgs[q.artigo];
+    if (im) out[t] = { url: im.url, fonte: 'wikipedia', ref: `${q.id} (${como}), artigo "${q.artigo}", ${im.arq}` };
+    else ligacoes.push(`${t}: ${q.id} sem logotipo e sem escudo PNG ou SVG no artigo "${q.artigo}"`);
+  }
+  if (ligacoes.length) console.log(`Commons e Wikipédia, não ligados:\n  ${ligacoes.join('\n  ')}`);
   return out;
 }
 
@@ -330,7 +355,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
       if (!cbfDele) continue;
       let c = await conferir(e.url);
       for (let k = 1; k <= 3 && !c.ok && /HTTP 429/.test(c.motivo); k++) { await dormir(8000 * k); c = await conferir(e.url); }
-      if (c.ok) escudos[t] = { url: c.final, reserva: [cbfDele.url, ...(cbfDele.reserva || [])], fonte: 'wikidata', ref: e.ref, cbf: cbfDele.ref, tipo: c.tipo, bytes: c.bytes };
+      if (c.ok) escudos[t] = { url: c.final, reserva: [cbfDele.url, ...(cbfDele.reserva || [])], fonte: e.fonte, ref: e.ref, cbf: cbfDele.ref, tipo: c.tipo, bytes: c.bytes };
       else console.log(`  Commons de ${t} não respondeu (${c.motivo}); fica o da CBF`);
       await dormir(700);
     }
@@ -346,6 +371,6 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const porFonte = Object.values(escudos).reduce((a, e) => ({ ...a, [e.fonte]: (a[e.fonte] || 0) + 1 }), {});
   console.log(`Escudos: ${Object.keys(escudos).length} (${Object.entries(porFonte).map(([f, n]) => `${f} ${n}`).join(', ')}). Sem: ${Object.keys(sem).length}.`);
   for (const [t, m] of Object.entries(ord(sem))) console.log(`  sem ${t}: ${m}`);
-  for (const [t, e] of Object.entries(escudos).filter(([, e]) => e.fonte === 'wikidata')) console.log(`  wikidata ${t}: ${e.ref}${e.cbf ? `  [CBF: ${e.cbf}]` : ''}`);
+  for (const [t, e] of Object.entries(escudos).filter(([, e]) => e.fonte !== 'cbf')) console.log(`  ${e.fonte} ${t}: ${e.ref}${e.cbf ? `  [CBF: ${e.cbf}]` : ''}`);
   if (Object.keys(escudos).length < 100) { console.error('::error::menos de 100 escudos: a fonte mudou?'); process.exit(1); }
 }

@@ -222,7 +222,7 @@ test('escudos: todo nome de clube leva escudo, bandeira ou inicial; endereços s
     const html = app.renderizar({ comp: comp.id, secao: 'projecao' });
     const nomes = html.match(/<span class="nome-clube[^"]*">.{0,400}?<span class="n">/g) || [];
     assert.ok(nomes.length >= Math.min(comp.times.length, 40), `${comp.id}: nomes na tela`);
-    for (const n of nomes) assert.match(n, /^<span class="nome-clube[^"]*">(<img class="escudo (cbf|wikidata|bandeira)"[^>]*src="https:\/\/[^"]+"[^>]*>|<span class="escudo sem" aria-hidden="true" data-s=".">)/, `${comp.id}: ${n.slice(0, 160)}`);
+    for (const n of nomes) assert.match(n, /^<span class="nome-clube[^"]*">(<img class="escudo (cbf|wikidata|wikipedia|bandeira)"[^>]*src="https:\/\/[^"]+"[^>]*>|<span class="escudo sem" aria-hidden="true" data-s=".">)/, `${comp.id}: ${n.slice(0, 160)}`);
   }
   const html = app.renderizar({ comp: 'A', secao: 'projecao' });
   assert.ok(html.includes('src="https://conteudo.cbf.com.br/clubes/20016/escudo.jpg"'), 'Flamengo pelo endereço da CBF');
@@ -230,6 +230,7 @@ test('escudos: todo nome de clube leva escudo, bandeira ou inicial; endereços s
   const usados = {};
   for (const [t, e] of Object.entries(app.ESCUDOS)) {
     assert.match(e.url, e.fonte === 'cbf' ? /^https:\/\/conteudo\.cbf\.com\.br\/clubes\/\d+\/escudo\.jpg$/ : /^https:\/\/[a-z.]*wikimedia\.org\//, t);
+    for (const r of e.reserva || []) assert.match(r, /^https:\/\/conteudo\.cbf\.com\.br\/clubes\/\d+\/escudo\.jpg$/, `${t}: reserva`);
     assert.ok(!usados[e.url], `${t} e ${usados[e.url]} com o mesmo escudo`); usados[e.url] = t;
   }
 });
