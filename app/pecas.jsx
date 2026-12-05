@@ -124,3 +124,93 @@ export function Barras({ linhas, max = 100 }) {
     </div>
   );
 }
+
+// ------------------------------------------------------------------ gráficos das chances
+
+// Eixo comum de pontos para uma competição: do menor p10 ao maior p90, de 5 em 5.
+export function eixoDePontos(linhas) {
+  const lo = Math.floor(Math.min(...linhas.map(l => l.p10)) / 5) * 5, hi = Math.ceil(Math.max(...linhas.map(l => l.p90)) / 5) * 5;
+  return [lo, Math.max(hi, lo + 5)];
+}
+// As linhas de "quantos pontos bastam" (o p50 do clube da borda de cada zona), com rótulo.
+// Rótulos que se encostam são omitidos, nesta ordem de preferência: título, a primeira zona
+// boa, a queda, as demais. A linha continua desenhada.
+function linhasDeCorte(comp, cortes, eixo) {
+  const [lo, hi] = eixo, x = v => ((v - lo) / (hi - lo)) * 100;
+  const L = cortes.map(c => { const z = comp.zonas.find(y => y.id === c.zona); return { x: x(c.p50), v: c.p50, tom: z.tom, rotulo: z.tom === 'ruim' ? 'Salva' : CURTO[z.id] || z.rotulo, id: z.id }; })
+    .filter(l => l.x >= 0 && l.x <= 100);
+  // dois andares de rótulos: cada um vai ao primeiro andar em que não encosta em outro
+  const prio = l => (l.id === 'titulo' ? 0 : l.tom === 'bom' ? 1 : l.tom === 'ruim' ? 2 : 3), andar = new Map(), andares = [[], []];
+  for (const l of [...L].sort((a, b) => prio(a) - prio(b))) { const k = andares.findIndex(A => A.every(x => Math.abs(x - l.x) >= 22)); if (k >= 0) { andares[k].push(l.x); andar.set(l, k); } }
+  return L.map(l => ({ ...l, comRotulo: andar.has(l), andar: andar.get(l) ?? 0 }));
+}
+
+// Faixa de pontos: de p10 a p90 (8 de cada 10 temporadas), com a temporada do meio (p50), num
+// eixo comum, e as linhas do que costuma bastar para cada zona. `uma`: o cartão de um clube.
+export function FaixaPontos({ linhas, comp, cortes = [], eixo, favorito, uma = false }) {
+  const [lo, hi] = eixo, x = v => `${((Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo)) * 100}%`, C = linhasDeCorte(comp, cortes, eixo);
+  const marcas = []; for (let v = Math.ceil(lo / 10) * 10; v <= hi; v += 10) marcas.push(v);
+  const riscos = C.map(c => <i key={c.id} className={`fp-corte ${c.tom}`} style={{ left: `${c.x}%` }} />);
+  return (
+    <div className={`fp${uma ? ' fp-uma' : ''}`}>
+      <div className="fp-cab" aria-hidden="true">
+        {!uma && <span />}
+        <div className="fp-eixo">
+          {marcas.map(v => <span key={v} className="fp-marca" style={{ left: x(v) }}>{v}</span>)}
+          {C.filter(c => c.comRotulo).map(c => <span key={c.id} className={`fp-rotulo ${c.tom}`} style={{ left: `${c.x}%`, top: c.andar ? '1.25em' : 0 }}>{c.rotulo} {c.v}</span>)}
+        </div>
+        {!uma && <span />}
+      </div>
+      {linhas.map(l => (
+        <div key={l.time} className={`fp-linha${l.time === favorito ? ' favorito' : ''}`} role="img" aria-label={`${l.time}: de ${l.p10} a ${l.p90} pontos em 8 de cada 10 temporadas; ${l.p50} na temporada do meio`}>
+          {!uma && <span className="fp-nome"><Nome t={l.time} /></span>}
+          <div className="fp-trilho"><i className="fp-banda" style={{ left: x(l.p10), width: `calc(${x(l.p90)} - ${x(l.p10)})` }} />{riscos}<b className="fp-meio" style={{ left: x(l.p50) }} /></div>
+          <span className="fp-num">{l.p10}–{l.p90}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+// Até onde o clube vai numa copa: barras uma dentro da outra, a de cada fase do tamanho da
+// chance de chegar a ela; quanto mais escura, mais longe. Começa na fase em que o clube entra.
+export const CADEIA = {
+  copaDoBrasil: [['fase2', '2ª'], ['fase3', '3ª'], ['fase4', '4ª'], ['fase5', '5ª'], ['oitavas', 'Oitavas'], ['quartas', 'Quartas'], ['semi', 'Semi'], ['final', 'Final'], ['titulo', 'Título']],
+  libertadores: [['fase2', 'Fase 2'], ['fase3', 'Fase 3'], ['grupos', 'Grupos'], ['oitavas', 'Oitavas'], ['quartas', 'Quartas'], ['semi', 'Semi'], ['final', 'Final'], ['titulo', 'Título']],
+  sulAmericana: [['grupos', 'Grupos'], ['oitavas', 'Oitavas'], ['quartas', 'Quartas'], ['semi', 'Semi'], ['final', 'Final'], ['titulo', 'Título']],
+  serieD: [['fase2', '2ª fase'], ['fase3', '3ª fase'], ['oitavas', 'Oitavas'], ['quartas', 'Quartas'], ['semi', 'Semi'], ['final', 'Final'], ['titulo', 'Título']]
+};
+// As fases depois da entrada: a entrada é a última fase com chance de 100% (o clube de Série A
+// entra na 5ª fase da Copa do Brasil; as anteriores ficam em zero para ele).
+const fasesDe = (formato, l) => { const C = CADEIA[formato]; let k = -1; C.forEach(([id], i) => { if ((l.ev[id] ?? 0) >= 99.5) k = i; }); return C.slice(k + 1); };
+export function Escada({ linhas, comp, favorito, uma = false }) {
+  const C = CADEIA[comp.formato], tom = k => Math.round(18 + (82 * (k + 1)) / C.length), leg = uma && linhas[0] ? fasesDe(comp.formato, linhas[0]) : C;
+  return (
+    <div className={`esc${uma ? ' esc-uma' : ''}`}>
+      <div className="esc-legenda" aria-hidden="true">{leg.map(([id, r]) => <span key={id}><i style={{ '--f': tom(C.findIndex(c => c[0] === id)) }} />{r}</span>)}</div>
+      {linhas.map(l => { const F = fasesDe(comp.formato, l); return (
+        <div key={l.time} className={`esc-linha${l.time === favorito ? ' favorito' : ''}`} role="img" aria-label={`${l.time}: ${F.map(([id, r]) => `${r} ${pct(l.ev[id] || 0)}%`).join(', ')}`}>
+          {!uma && <span className="esc-nome"><Nome t={l.time} /></span>}
+          <div className="esc-trilho">{F.map(([id]) => { const k = C.findIndex(c => c[0] === id); return <i key={id} style={{ width: `${Math.min(100, l.ev[id] || 0)}%`, '--f': tom(k) }} title={`${C[k][1]}: ${pct(l.ev[id] || 0)}%`} />; })}</div>
+          <span className="esc-num" title="Chance de título">{pct(l.ev.titulo || 0)}%</span>
+        </div>
+      ); })}
+    </div>
+  );
+}
+
+// Em que posição termina, em miniatura: uma barra por posição, na cor da zona.
+export function MiniPosicoes({ linhas, comp, favorito }) {
+  const tom = p => comp.zonas.find(z => z.id !== 'titulo' && p >= z.de && p <= z.ate)?.tom || 'neutro';
+  return (
+    <div className="mp">
+      {linhas.map(l => { const max = Math.max(...l.posF), tot = l.posF.reduce((a, b) => a + b, 0); let acc = 0, m = l.posF.length; for (let i = 0; i < l.posF.length; i++) { acc += l.posF[i]; if (acc >= tot / 2) { m = i + 1; break; } } return (
+        <div key={l.time} className={`mp-linha${l.time === favorito ? ' favorito' : ''}`} role="img" aria-label={`${l.time}: na temporada do meio, ${m}º`}>
+          <span className="mp-nome"><Nome t={l.time} /></span>
+          <div className="posicoes mini">{l.posF.map((v, i) => <i key={i} className={tom(i + 1)} style={{ height: `${Math.max(4, (v / max) * 100)}%` }} title={`${i + 1}º: ${pct(v)}%`} />)}</div>
+          <span className="mp-num">{m}º</span>
+        </div>
+      ); })}
+    </div>
+  );
+}

@@ -921,6 +921,47 @@ motor por ora: o teste que decide é a régua R1 (prever melhor os jogos de 2026
 treinado em 2022–2025), que dá para rodar já com as datas de 2022–2026; usar o ajuste nas
 projeções de 2027 pede o calendário de 2027, que ainda não existe.
 
+### O clube sem objetivo rende menos? (eval/motivacao.mjs)
+
+Pedido do dono em 05/12: ver na página do clube se ele está "cansado ou desmotivado na série
+porque não tem mais pelo que jogar". Antes de pôr na tela, a medida. Série A de 2007 a 2026,
+15.198 jogos-clube; resíduo contra o replay da base longa (força de partida "base"). Régua
+escrita antes: existe se, dentro do clube-ano (A) e nas rodadas 29 a 38 entre clubes (B), o
+intervalo de 95% exclui zero com o mesmo sinal, repetido em 2007–2016 e em 2017–2026; relevante
+se |efeito| ≥ 0,10 ponto por jogo.
+
+- Sem objetivo pela conta matemática (salvo e sem como chegar ao G6): só 1,1% dos jogos, quase
+  todos na última rodada; +0,085 [−0,097; +0,273] em A. Não existe pela régua, e a amostra é
+  pequena demais para dizer algo.
+- Sem objetivo na prática (definição escrita depois de ver a primeira, antes de medir com ela:
+  menos de 2% de cair e de chegar ao G6, pelo resto do campeonato sorteado com a força do dia):
+  4,3% dos jogos, 17% a 33% dos clubes nas últimas cinco rodadas. **−0,023 [−0,113; +0,068]** em
+  A, −0,052 [−0,155; +0,048] em B; 2007–2016 −0,08 e 2017–2026 +0,02. Não existe pela régua, e o
+  intervalo já exclui um efeito maior que 0,11 ponto por jogo.
+- O adversário sem objetivo: +0,03 [−0,07; +0,13]. Também não.
+
+Leitura: o "jogo sem objetivo" não aparece no placar da Série A. O modelo não desconta
+motivação, e a tela diz isso.
+
+### Tela de 05/12
+
+- **Projeção** ganhou vistas além da tabela de chances: **Pontos** (de p10 a p90 de cada clube
+  num eixo comum, com o traço da temporada do meio e as linhas tracejadas do que costuma bastar
+  para cada zona), **Posições** (uma barra por posição, na cor da zona, e a posição da
+  temporada do meio) e, nas copas e na Série D, **Até onde vai** (uma barra por fase, uma dentro
+  da outra, mais escura quanto mais longe; o número é o título). A vista segue a ordem escolhida
+  na tabela.
+- **Clube**: a faixa de pontos em cada liga, com as linhas das zonas; o "até onde vai" em cada
+  copa, a partir da fase em que o clube entra; e o cartão **Cansaço e motivação**: se o clube
+  tem pelo que jogar na sua série pelas chances de agora (objetivo = zona boa, título ou acesso,
+  e zona de queda; "sem objetivo na prática" quando tudo fica abaixo de 2%, a mesma definição
+  medida), o que se mediu sobre motivação e sobre o jogo de copa logo depois, e que o modelo
+  não desconta nenhum dos dois. As rodadas com copa perto entram quando o calendário de 2027
+  estiver no app.
+- O calendário de 2027 da CBF (publicado em 09/10/2026, em PDF) não pôde ser baixado daqui: a
+  rede da sessão recusa o endereço, a leitura pela ferramenta de páginas embaralha o quadro, e
+  pôr a coleta no workflow foi barrado pela checagem de permissão. Falta o dono anexar o PDF.
+
 ## Ordem do trabalho
 
 1. Feito em 03/12: este registro e a sonda de fontes.

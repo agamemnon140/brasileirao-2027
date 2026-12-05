@@ -4,6 +4,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
+import fs from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { build } from 'vite';
 
@@ -45,7 +46,9 @@ test('projeção: todos os clubes, as colunas da competição, "<1" no lugar de 
   assert.ok(!/ 0,0 | 100 /.test(a.split('Em que posição')[0].split('Queda')[1] || ''), 'nenhuma chance aparece como 0 ou 100');
   assert.ok(app.renderizar({ comp: 'A', favorito: 'Bahia' }).includes('class="favorito"'));
   const a1 = tela({ comp: 'A1' });
-  assert.ok(a1.includes('Variação desde') && a1.includes('Tabela oficial, nenhum jogo disputado') && a1.includes('Série A') && a1.includes('sem série'), 'Paulistão: variação, tabela oficial e a série nacional ao lado do clube');
+  for (const v of ['Chances', 'Pontos', 'Posições']) assert.ok(a.includes(v), `vista ${v} na Série A`);
+  assert.ok(tela({ comp: 'LIB' }).includes('Até onde vai') && tela({ comp: 'D' }).includes('Até onde vai'), 'vista "até onde vai" nas copas e na Série D');
+  assert.ok(a1.includes('Variação') && a1.includes('Tabela oficial, nenhum jogo disputado') && a1.includes('Série A') && a1.includes('sem série'), 'Paulistão: variação, tabela oficial e a série nacional ao lado do clube');
   assert.ok(a1.includes('rende menos dentro do estadual'));
 });
 
@@ -185,3 +188,18 @@ test('premissa dos estaduais na área 2028: a frase acompanha o que já entrou d
   assert.equal(app.PUBLICADA.ano2028.estaduais.encerrados.length + app.PUBLICADA.ano2028.estaduais.emAndamento.length + app.PUBLICADA.ano2028.estaduais.participantes.length + app.PUBLICADA.ano2028.estaduais.repetem2026.length, 26);
 });
 
+
+test('clube: faixa de pontos, até onde vai nas copas e o cartão de cansaço e motivação com o que foi medido', () => {
+  const pal = tela({ area: 'clube', favorito: 'Palmeiras' }), l = app.PUBLICADA.competicoes.A.linhas.find(x => x.time === 'Palmeiras');
+  assert.ok(pal.includes(`de ${l.p10} a ${l.p90} em 8 de cada 10 temporadas; ${l.p50} na do meio`), 'faixa de pontos do clube');
+  assert.ok(pal.includes('Salva 42') && pal.includes('Título 77'), 'linhas do que costuma bastar');
+  assert.ok(pal.includes('Cansaço e motivação') && pal.includes('Tem pelo que jogar'));
+  // os números do cartão são os medidos (eval/motivacao.json e eval/congestao.json)
+  const M = JSON.parse(fs.readFileSync(fileURLToPath(new URL('../eval/out/motivacao.json', import.meta.url)), 'utf8')).efeitos.pratica.A;
+  const C = JSON.parse(fs.readFileSync(fileURLToPath(new URL('../eval/out/congestao.json', import.meta.url)), 'utf8')).efeitos;
+  const f2 = v => (v < 0 ? '−' : '+') + Math.abs(v).toFixed(2).replace('.', ',');
+  assert.ok(pal.includes(`${f2(M.media)} ponto por jogo, com intervalo de ${f2(M.lo)} a ${f2(M.hi)}`), `motivação: ${f2(M.media)} [${f2(M.lo)}; ${f2(M.hi)}]`);
+  assert.ok(!(M.lo > 0 || M.hi < 0), 'motivação: o intervalo contém o zero, como a tela diz');
+  assert.equal(f2(C.depois.media), '−0,10'); assert.ok(C.depois.existe && C.depois.relevante && !C.antes.existe, 'calendário: o jogo de copa seguinte passou no limite, o anterior não');
+  assert.ok(pal.includes('0,10 ponto a menos por jogo') && pal.includes('não entrou no modelo'));
+});

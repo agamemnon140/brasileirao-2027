@@ -3,7 +3,8 @@
 import { useState } from 'react';
 import { ENTRADAS, PUBLICADA, COMPETICOES } from './dados.js';
 import { colunasDe, valorDe, comNumeros, composicao2028, AJUSTES_PADRAO, mesmoModelo } from '../engine/projecao.mjs';
-import { pct, num1, num2, dataHoraBR, diaBR, curto, Nome, useOrdem, ThOrd, DICA_ORDEM, Troca, EscolherClubePorSerie, Barras, Chance } from './pecas.jsx';
+import { pct, num1, num2, dataHoraBR, diaBR, curto, Nome, useOrdem, ThOrd, DICA_ORDEM, Troca, EscolherClubePorSerie, Barras, Chance, FaixaPontos, eixoDePontos, Escada, CADEIA } from './pecas.jsx';
+import { EVENTOS } from '../engine/competicoes.mjs';
 
 const ord = n => `${n}º`, ordF = n => `${n}ª`, mil = v => Math.round(v).toLocaleString('pt-BR');
 const C2028 = composicao2028(ENTRADAS, PUBLICADA);
@@ -21,6 +22,32 @@ function Posicoes({ comp, linha }) {
         {linha.posF.map((v, i) => <i key={i} className={tom(i + 1)} style={{ height: `${Math.max(3, v / max * 100)}%` }} title={`${ord(i + 1)}: ${num1(v)}%`} />)}
       </div>
       <div className="posicoes-eixo"><span>1º</span><span>{ord(n)}</span></div>
+    </div>
+  );
+}
+
+// Cansaço e motivação: pelo que o clube joga na sua série (as chances de agora) e o que se
+// mediu sobre os dois efeitos (eval/motivacao.mjs e eval/congestao.mjs). O modelo não desconta
+// nenhum dos dois; a tela diz isso.
+export const SEM_OBJETIVO = 2; // % abaixo do qual a zona não conta como objetivo (a definição medida)
+export function objetivosDe(comp, l) {
+  const bons = [...comp.zonas.filter(z => z.tom === 'bom').map(z => [curto(z), l.zonas[z.id] ?? 0, 'bom']),
+    ...(EVENTOS[comp.formato] || []).filter(e => e[2] === 'bom' && !comp.zonas.some(z => z.id === e[0]) && ['titulo', 'acesso'].includes(e[0])).map(e => [e[1], l.ev[e[0]] ?? 0, 'bom'])];
+  const ruins = comp.zonas.filter(z => z.tom === 'ruim').map(z => [curto(z), l.zonas[z.id] ?? 0, 'ruim']);
+  return { bons, ruins, sem: [...bons, ...ruins].every(([, v]) => v < SEM_OBJETIVO) };
+}
+function CansacoEMotivacao({ favorito, serie, copas }) {
+  const comp = serie && COMPETICOES.find(x => x.id === serie), l = comp && linhaDe(comp.id, favorito);
+  if (!l) return null;
+  const O = objetivosDe(comp, l), vale = O.bons.filter(([, v]) => v >= SEM_OBJETIVO);
+  return (
+    <div className="cartao">
+      <h3>Cansaço e motivação</h3>
+      <p style={{ marginTop: 0 }}><strong>{O.sem ? 'Sem objetivo na prática' : 'Tem pelo que jogar'}</strong> na {comp.nome}, pelas chances de agora: {O.sem
+        ? `menos de ${SEM_OBJETIVO}% de chance de ${[...O.bons, ...O.ruins].map(([r]) => r.toLowerCase()).join(', ')}.`
+        : `${vale.length ? vale.map(([r, v]) => `${r} ${pct(v)}%`).join(', ') : 'nenhuma zona de cima'}${O.ruins.length ? `; ${O.ruins.map(([r, v]) => `${r.toLowerCase()} ${pct(v)}%`).join(', ')}` : ''}.`}</p>
+      <p className="pequeno apagado">Desmotivado? Em 20 anos de Série A (2007 a 2026), o clube que entrou na reta final sem objetivo na prática (menos de {SEM_OBJETIVO}% de cair e de chegar ao G6) não rendeu menos do que o modelo esperava: −0,02 ponto por jogo, com intervalo de −0,11 a +0,07. O modelo não desconta motivação.</p>
+      <p className="pequeno apagado" style={{ marginBottom: 0 }}>Cansado? {copas.length ? `O ${favorito} joga também ${copas.map(x => x.nome).join(' e ')}. ` : ''}Na Série A de 2022 a 2026, o clube fez 0,10 ponto a menos por jogo no Brasileiro quando tinha jogo de copa nos 4 dias seguintes (o time poupado); o jogo de copa dos dias anteriores não pesou. A primeira medida passou no limite e não entrou no modelo. As rodadas com copa perto aparecem aqui quando o calendário de 2027 entrar no app.</p>
     </div>
   );
 }
@@ -80,11 +107,14 @@ export function Clube({ favorito, setFavorito, abrir }) {
               {x.tipo !== 'copa' && <div className="metrica"><b>{num1(l.pts)}</b><span>{x.grupos ? 'pontos no grupo' : 'pontos'}</span></div>}
               {cols.map(col => <div className="metrica" key={col.id}><b>{pct(valorDe(l, col))}%</b><span>{curto(col)}</span></div>)}
             </div>
-            {x.tipo === 'liga' && !x.grupos && <><Posicoes comp={x} linha={l} /><p className="pequeno apagado" style={{ margin: '4px 0 0' }}>Em que posição termina: de {l.p10} a {l.p90} pontos em 8 de cada 10 temporadas.</p></>}
+            {x.tipo === 'liga' && !x.grupos && <><Posicoes comp={x} linha={l} /><p className="pequeno apagado" style={{ margin: '4px 0 0' }}>Em que posição termina.</p></>}
+            {x.tipo !== 'copa' && l.p90 > 0 && <><FaixaPontos linhas={[l]} comp={x} cortes={x.grupos ? [] : PUBLICADA.competicoes[x.id].cortes} eixo={eixoDePontos(PUBLICADA.competicoes[x.id].linhas.filter(y => y.p90 > 0))} favorito={favorito} uma /><p className="pequeno apagado" style={{ margin: '4px 0 0' }}>Pontos{x.grupos ? ' no grupo' : ''}: de {l.p10} a {l.p90} em 8 de cada 10 temporadas; {l.p50} na do meio.{!x.grupos && PUBLICADA.competicoes[x.id].cortes.length ? ' As linhas são os pontos que costumam bastar para cada zona.' : ''}</p></>}
+            {CADEIA[x.formato] && <Escada linhas={[l]} comp={x} favorito={favorito} uma />}
             {x.depende && !entraDireto(x) && <p className="pequeno apagado">Só nas temporadas em que o {favorito} cai da Libertadores: eliminado na Fase 3 ou terceiro do grupo.</p>}
             <p style={{ marginBottom: 0 }}><button type="button" className="texto" onClick={() => abrir(x.id)}>Abrir {x.nome}</button></p>
           </div>
         ); })}
+        <CansacoEMotivacao favorito={favorito} serie={c.serie} copas={comps.filter(x => x.tipo === 'copa')} />
         {(c28 || y28.d || y28.cb) && (
           <div className="cartao">
             <h3>Onde joga em 2028</h3>

@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react';
 import { ENTRADAS, PUBLICADA, EVOLUCAO, COMPETICOES } from './dados.js';
 import { colunasDe, valorDe, comNumeros } from '../engine/projecao.mjs';
 import { umaTemporada, chancesDoClube } from '../engine/competicoes.mjs';
-import { pct, num1, comSinal, dataBR, diaBR, hojeISO, curto, seloDoClube, paisDoClube, Nome, useOrdem, ThOrd, DICA_ORDEM, Chance, Delta, Troca, EscolherClube, Barras } from './pecas.jsx';
+import { pct, num1, comSinal, dataBR, diaBR, hojeISO, curto, seloDoClube, paisDoClube, Nome, useOrdem, ThOrd, DICA_ORDEM, Chance, Delta, Troca, EscolherClube, Barras, FaixaPontos, eixoDePontos, Escada, MiniPosicoes, CADEIA } from './pecas.jsx';
 
 const ord = n => `${n}º`;
 const noComp = (comp, t) => (t && comp.times.includes(t) ? t : null);
@@ -37,7 +37,7 @@ function Matriz({ comp, linhas, favorito }) {
 }
 
 function Projecao({ comp, proj, favorito }) {
-  const cols = colunasDe(comp), [ver, setVer] = useState('chances'), [grupo, setGrupo] = useState('todos'), [quem, setQuem] = useState('todos'), [tudo, setTudo] = useState(false);
+  const cols = colunasDe(comp), [verEscolhida, setVer] = useState('chances'), [grupo, setGrupo] = useState('todos'), [quem, setQuem] = useState('todos'), [tudo, setTudo] = useState(false);
   const pontos = EVOLUCAO[comp.id] || [], anterior = pontos.length > 1 ? pontos.at(-2) : null;
   const copa = comp.tipo === 'copa', continental = !!comp.altitude, comSelo = comp.tipo !== 'liga', nPos = proj.linhas[0].posF.length;
   // Série D: todos os clubes pela chance de acesso, ou um grupo pela tabela dele. Copas
@@ -50,7 +50,13 @@ function Projecao({ comp, proj, favorito }) {
     return L;
   }, [proj, comp, grupo, quem]);
   // Ordenar por qualquer coluna (por queda, por exemplo). Na visão de variação, a ordem é a da variação.
-  const o = useOrdem(), variando = ver === 'variacao' && !!anterior;
+  // Vistas: a tabela de chances; a faixa de pontos e as posições (ligas e fases de grupos com
+  // pontos); até onde vai (copas e Série D); a variação desde a projeção anterior.
+  const temPontos = !copa && proj.linhas.some(l => l.p90 > 0), temPosicoes = !copa && nPos > 0, temCaminho = !!CADEIA[comp.formato];
+  const vistas = [['chances', 'Chances'], ...(temPontos ? [['pontos', 'Pontos']] : []), ...(temCaminho ? [['caminho', 'Até onde vai']] : []), ...(temPosicoes && !comp.grupos ? [['posicoes', 'Posições']] : []), ...(anterior ? [['variacao', 'Variação']] : [])];
+  const eixo = useMemo(() => (temPontos ? eixoDePontos(proj.linhas.filter(l => l.p90 > 0)) : null), [proj, temPontos]);
+  const ver = vistas.some(v => v[0] === verEscolhida) ? verEscolhida : 'chances';
+  const o = useOrdem(), variando = ver === 'variacao' && !!anterior, grafico = ['pontos', 'caminho', 'posicoes'].includes(ver);
   const valorDaColuna = id => {
     if (id === 'clube') return l => l.time;
     const k = id === 'pts' ? 0 : 1 + cols.findIndex(c => c.id === id), atual = id === 'pts' ? l => l.pts : l => valorDe(l, cols[k - 1]);
@@ -66,7 +72,7 @@ function Projecao({ comp, proj, favorito }) {
   return (
     <>
       <div className="ferramentas">
-        {anterior && <Troca rotulo="O que mostrar" valor={ver} onChange={setVer} opcoes={[['chances', 'Chances'], ['variacao', `Variação desde ${dataBR(anterior.quando).slice(0, 5)}`]]} />}
+        {vistas.length > 1 && <Troca rotulo="O que mostrar" valor={ver} onChange={setVer} opcoes={vistas} />}
         {comp.grupos && (
           <select aria-label="Grupo" value={grupo} onChange={e => setGrupo(e.target.value)}>
             <option value="todos">Todos os grupos</option>
@@ -76,7 +82,10 @@ function Projecao({ comp, proj, favorito }) {
         {continental && <Troca rotulo="Quais clubes" valor={quem} onChange={setQuem} opcoes={[['todos', 'Todos'], ['br', 'Brasileiros']]} />}
       </div>
       {ver === 'variacao' && anterior && <p className="estado">Pontos percentuais a mais ou a menos do que em {dataBR(anterior.quando)}. {anterior.partida.includes('paulistao-2027') ? 'A previsão anterior é a do paulistao-2027, com a semente antiga: a diferença é sobretudo a troca do modelo.' : ''}</p>}
-      <div className="rolagem">
+      {ver === 'pontos' && <><FaixaPontos linhas={visiveis} comp={comp} cortes={comp.grupos ? [] : proj.cortes} eixo={eixo} favorito={favorito} /><p className="estado">Pontos {comp.grupos ? 'no grupo' : 'na fase de liga'}: a barra vai do que o clube faz numa temporada fraca ao que faz numa boa (8 de cada 10 temporadas ficam dentro); o traço é a temporada do meio.{!comp.grupos && proj.cortes.length ? ' As linhas tracejadas são os pontos que costumam bastar para cada zona (o clube da borda, na temporada do meio).' : ''} {o.ordem ? 'Na ordem escolhida na tabela de chances.' : ordem}</p></>}
+      {ver === 'caminho' && <><Escada linhas={visiveis.filter(l => CADEIA[comp.formato].some(([id]) => (l.ev[id] || 0) > 0) || comp.grupos)} comp={comp} favorito={favorito} /><p className="estado">Cada barra é a chance de chegar à fase: a mais clara é a primeira fase depois da entrada do clube, a mais escura é o título (o número à direita). {o.ordem ? 'Na ordem escolhida na tabela de chances.' : ordem}</p></>}
+      {ver === 'posicoes' && <><MiniPosicoes linhas={visiveis} comp={comp} favorito={favorito} /><p className="estado">Uma barra por posição, na cor da zona; à direita, a posição na temporada do meio. {o.ordem ? 'Na ordem escolhida na tabela de chances.' : ordem}</p></>}
+      {!grafico && <div className="rolagem">
         <table className="projecao">
           <thead>
             <tr><th className="pos" /><ThOrd id="clube" o={o} dir={1} className="clube">Clube</ThOrd>{!copa && <ThOrd id="pts" o={o} className="col-pts" title={comp.grupos ? 'Pontos esperados na fase de grupos' : 'Pontos esperados na fase de liga'}>Pts</ThOrd>}{cols.map(c => <ThOrd key={c.id} id={c.id} o={o} className="col-chance" title={c.rotulo}>{curto(c)}</ThOrd>)}</tr>
@@ -96,9 +105,9 @@ function Projecao({ comp, proj, favorito }) {
             })}
           </tbody>
         </table>
-      </div>
+      </div>}
       {cortar && <p><button type="button" className="botao" onClick={() => setTudo(true)}>Mostrar os outros {ordenadas.length - LIMITE} clubes</button></p>}
-      <p className="estado">Chances em %. A cor compara os clubes dentro de cada coluna. {o.ordem ? `Ordem por ${nomeDaOrdem}, ${o.ordem.col === 'clube' ? (o.ordem.dir > 0 ? 'de A a Z' : 'de Z a A') : o.ordem.dir < 0 ? 'do maior para o menor' : 'do menor para o maior'}.` : ordem} {DICA_ORDEM}</p>
+      {!grafico && <p className="estado">Chances em %. A cor compara os clubes dentro de cada coluna. {o.ordem ? `Ordem por ${nomeDaOrdem}, ${o.ordem.col === 'clube' ? (o.ordem.dir > 0 ? 'de A a Z' : 'de Z a A') : o.ordem.dir < 0 ? 'do maior para o menor' : 'do menor para o maior'}.` : ordem} {DICA_ORDEM}</p>}
 
       {nPos > 0 && (
         <details>
