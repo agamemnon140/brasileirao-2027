@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react';
 import { ENTRADAS, PUBLICADA, EVOLUCAO, COMPETICOES } from './dados.js';
 import { colunasDe, valorDe, comNumeros } from '../engine/projecao.mjs';
 import { umaTemporada, chancesDoClube } from '../engine/competicoes.mjs';
+import { HistoricoSecao, temHistorico } from './historico.jsx';
 import { pct, num1, comSinal, dataBR, diaBR, hojeISO, curto, seloDoClube, paisDoClube, Nome, useOrdem, ThOrd, DICA_ORDEM, Chance, Delta, Troca, EscolherClube, Barras, FaixaPontos, eixoDePontos, Escada, MiniPosicoes, CADEIA } from './pecas.jsx';
 
 const ord = n => `${n}º`;
@@ -545,5 +546,6 @@ export const SECOES = [
   { id: 'jogos', nome: 'Jogos', componente: Jogos },
   { id: 'matamata', nome: 'Mata-mata', componente: MataMata, quando: comp => comp.formato !== 'pontosCorridos' },
   { id: 'temporada', nome: 'Uma temporada', componente: Temporada },
-  { id: 'evolucao', nome: 'Evolução', componente: Evolucao }
+  { id: 'evolucao', nome: 'Evolução', componente: Evolucao },
+  { id: 'historico', nome: 'Histórico', componente: HistoricoSecao, quando: temHistorico }
 ];

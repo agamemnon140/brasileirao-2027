@@ -2,6 +2,7 @@
 // (docs/DECISOES.md, 15 e 20).
 import { useState } from 'react';
 import { ENTRADAS, PUBLICADA, COMPETICOES, CALENDARIO } from './dados.js';
+import { UltimasTemporadas } from './historico.jsx';
 import { colunasDe, valorDe, comNumeros, composicao2028, AJUSTES_PADRAO, mesmoModelo } from '../engine/projecao.mjs';
 import { pct, num1, num2, dataHoraBR, diaBR, curto, Nome, Escudo, useOrdem, ThOrd, DICA_ORDEM, Troca, EscolherClubePorSerie, Barras, Chance, FaixaPontos, eixoDePontos, Escada, CADEIA, usePosicaoSob } from './pecas.jsx';
 
@@ -152,6 +153,7 @@ export function Clube({ favorito, setFavorito, abrir }) {
             {y28.pos >= 0 && <p className="pequeno apagado" style={{ marginBottom: 0 }}>Ranking da CBF de 2028: entre {Y.ranking[y28.pos].p10}º e {Y.ranking[y28.pos].p90}º, com {mil(Y.ranking[y28.pos].q[1])} a {mil(Y.ranking[y28.pos].q[5])} pontos. Premissas e detalhe na área 2028.</p>}
           </div>
         )}
+        <UltimasTemporadas t={favorito} />
       </div>
       {comps.length === 0 && <p className="vazio">O {favorito} só joga competições que ainda não têm números.</p>}
 

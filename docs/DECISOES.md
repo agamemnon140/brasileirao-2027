@@ -1227,6 +1227,39 @@ Pedido do dono: buscar o escudo de cada clube e usá-lo para ilustrar o app.
 - **2028 por estado: total.** Coluna "Total" (Séries A a D), com o de 2027 entre parênteses, e
   ordenável. A lista de clubes no detalhe do estado ganhou o escudo.
 
+### Série D de 2028, classificação atual, histórico (05/12, noite)
+
+- **Por que o Água Santa tinha 33% de Série D em 2028.** Só pelo ranking: não joga a Série D
+  de 2027 nem o A1 (o estado de SP só olha o Paulistão A1 simulado e a Copa Paulista), e tem 559
+  pontos de 2023 a 2026 sem somar nada em 2027. O ranking fica com 21,2 vagas em média (19 a 24)
+  porque uns 17 clubes por temporada ganham a vaga do estado e também chegam à 3ª fase da Série D
+  de 2027: a vaga da 3ª fase não é usada e sobra para o ranking. A linha de corte do ranking
+  cai em 559 pontos em 81% das temporadas, onde empatam o Água Santa, o Operário-MT (os mesmos
+  559) e os eliminados na fase de grupos da Série D de 2027 que vinham com 304 (todo eliminado
+  nos grupos soma o mesmo). **Erro corrigido:** o empate exato era decidido pela ordem da lista
+  (o Água Santa sempre na frente do Operário-MT: 33% e 13% pelo ranking). Agora é sorteado a
+  cada temporada, com gerador próprio: 53% e 44%. O critério da CBF para empate no ranking não
+  foi achado; se aparecer, entra no lugar do sorteio.
+- **Visão 2028, Série D:** cartões com as 96 vagas por caminho (média e faixa de 8 em 10),
+  quantos se classificam duas vezes e a chance de cada clube, a linha de corte do ranking em
+  pontos e os clubes na fila do corte (chance de entrar e de ficar fora). O motor ganhou os
+  contadores (`serieDVagas`, `dupla`, `rnc` em `ano2028.serieD`).
+- **Classificação atual** em cada competição (seção nova, a segunda): a tabela com os jogos de
+  2027 que já têm placar, zerada e em ordem alfabética antes da bola rolar; Série D um grupo por
+  tabela; nas copas ("Fases e potes"), quem entra em cada fase e, na Libertadores, os potes
+  prováveis do sorteio dos grupos como o motor os monta (campeão à frente, ranking da Conmebol,
+  quem vem da Fase 3 no pote 4); na Sul-Americana, a ordem para os potes (eles só fecham depois
+  da Fase 1). Copa do Brasil: sem potes no modelo (decisão de 03/12, sorteio simulado sem potes).
+- **Chance da posição exata:** nas barras de posição (cartão do clube, detalhe da visão 2028 e
+  vista "Posições") o mouse ou o dedo sobre uma barra mostra a chance daquela posição.
+- **Histórico** (seção nova em cada competição) e **Últimas temporadas** (cartão no clube), de
+  `data/2027/historico.json`, gerado por `scripts/fontes/historico.mjs` sem ler a rede: Séries A
+  a D de 2021 a 2026 com a colocação geral (a do ranking refeito ano a ano), pontos e gols da fase
+  de liga e quem subiu e caiu; Copa do Brasil pela fase alcançada; Libertadores e Sul-Americana
+  de 2022 a 2026 pelos jogos da Wikipédia (campeão pela final; a da Sul-Americana de 2025, nos
+  pênaltis, pela lista do script); Paulistão A1 e A2 de 2022 a 2026. O arquivo (131 KB) só é
+  baixado quando uma dessas telas abre.
+
 ## Ordem do trabalho
 
 1. Feito em 03/12: este registro e a sonda de fontes.

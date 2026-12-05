@@ -122,6 +122,8 @@ table.atual td, table.atual th { padding: 6px 5px; }
 table.atual tr.z-bom td.pos { box-shadow: inset 3px 0 0 var(--bom-hi); }
 table.atual tr.z-ruim td.pos { box-shadow: inset 3px 0 0 var(--ruim-hi); }
 table.atual tr.z-neutro td.pos { box-shadow: inset 3px 0 0 var(--neutro-hi); }
+.cartao.largo { grid-column: 1 / -1; }
+table.temporadas td, table.temporadas th { text-align: left; white-space: nowrap; }
 .lista-clubes { display: grid; gap: 3px; font-size: 0.875rem; }
 .lista-clubes .favorito { font-weight: 750; }
 td.col-total, th.col-total { border-left: 2px solid var(--regua); }
