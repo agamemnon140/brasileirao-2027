@@ -42,7 +42,7 @@ const BUSCA = {
   'Libertad-ECU': 'Libertad Fútbol Club Loja', 'Barcelona-ECU': 'Barcelona Sporting Club', 'Guaraní-PAR': 'Club Guaraní', 'Always Ready': 'Club Always Ready',
   'Melgar': 'FBC Melgar', 'Atlético Nacional': 'Atlético Nacional Medellín', 'Bolívar': 'Club Bolívar',
   'Olimpia': 'Club Olimpia', 'Universitario': 'Club Universitario de Deportes', 'Instituto': 'Instituto Atlético Central Córdoba',
-  'Estudiantes': 'Estudiantes de La Plata', 'Metropolitanos': 'Metropolitanos Fútbol Club', 'Carabobo': 'Carabobo Fútbol Club',
+  'Estudiantes': 'Estudiantes de La Plata', 'Belgrano': 'Club Atlético Belgrano', 'Metropolitanos': 'Metropolitanos Fútbol Club', 'Carabobo': 'Carabobo Fútbol Club',
   'Macará': 'Club Social y Deportivo Macará', 'Sportivo Trinidense': 'Sportivo Trinidense', 'Independiente Rivadavia': 'Independiente Rivadavia Mendoza',
   'Juventus': 'Clube Atlético Juventus',
 };
@@ -86,30 +86,36 @@ export function ligarPorNome(t, uf, br) {
   return contido.length === 1 ? { id: contido[0], como: `palavras de "${br.nomes[contido[0]]}"` } : null;
 }
 
-// Para cada id raiz, a aparição mais recente: { idBruto, comp, ano, idCampeonato, rodada }.
+// Para cada id raiz, a aparição mais recente: { idBruto, comp, ano, idCampeonato, rodada }, e
+// `antigos`: os outros ids do mesmo clube, do mais recente para o mais antigo. O clube que vira
+// SAF ganha id novo, e o id novo pode ainda não ter imagem (Brasil de Pelotas, 2026).
 function aparicoes(br) {
-  const out = {};
+  const out = {}, visto = {};
   for (const comp of [...SERIES, 'CB']) for (let ano = 2021; ano <= 2026; ano++) {
     const arq = path.join(RAIZ, 'data', 'cbf', comp, `${ano}.json`);
     if (!fs.existsSync(arq)) continue;
     const j = JSON.parse(fs.readFileSync(arq, 'utf8'));
     for (const g of j.jogos) for (const lado of [g.mandante, g.visitante]) {
       const raiz = br.raiz(String(lado.id)), a = out[raiz], r = g.rodada_pedida;
+      ((visto[raiz] ||= {})[String(lado.id)] = Math.max(visto[raiz][String(lado.id)] || 0, ano));
       // mais recente vence; no mesmo ano, a liga vence a copa e a rodada menor vence (menos leituras)
       if (!a || ano > a.ano || (ano === a.ano && ((a.comp === 'CB' && comp !== 'CB') || (a.comp === comp && r < a.rodada))))
         out[raiz] = { idBruto: String(lado.id), comp, ano, idCampeonato: j.id_campeonato, rodada: r };
     }
   }
+  for (const [raiz, a] of Object.entries(out)) a.antigos = Object.entries(visto[raiz]).filter(([id]) => id !== a.idBruto).sort((x, y) => y[1] - x[1]).map(([id]) => id);
   return out;
 }
 
 export function plano() {
-  const br = carregarBrasil(), ap = aparicoes(br), cbf = {}, wikidata = {}, ufs = {}, ligacoes = [];
-  for (const [t, a] of Object.entries(alvos())) {
+  const br = carregarBrasil(), ap = aparicoes(br), cbf = {}, wikidata = {}, ufs = {}, ligacoes = [], todos = alvos();
+  // o id que clubes.json já dá a um clube não vale para outro pelo nome (há dois Rio Brancos no ES)
+  const usados = new Set(Object.values(todos).filter(a => a.cbf).map(a => br.raiz(String(a.cbf))));
+  for (const [t, a] of Object.entries(todos)) {
     ufs[t] = a.uf;
     if (a.pais) { wikidata[t] = a.pais; continue; }
     let id = a.cbf ? br.raiz(String(a.cbf)) : null, como = 'clubes.json';
-    if (!id) { const l = ligarPorNome(t, a.uf, br); if (l) { id = l.id; como = l.como; } }
+    if (!id) { const l = ligarPorNome(t, a.uf, br); if (l && !usados.has(l.id)) { id = l.id; como = l.como; usados.add(id); } else if (l) ligacoes.push(`${t} (${a.uf}) NÃO ligado a ${br.nomes[l.id]} [${l.id}]: o id já é de outro clube`); }
     if (id && ap[id]) { cbf[t] = { ...ap[id], nomeCbf: br.nomes[id] }; if (como !== 'clubes.json') ligacoes.push(`${t} (${a.uf}) → ${br.nomes[id]} [${id}], ${como}`); }
     else wikidata[t] = 'BRA';
   }
@@ -118,11 +124,12 @@ export function plano() {
 
 // ---------- leitura ----------
 
-async function json(url, headers, tentativas = 4) {
+async function json(url, headers, tentativas = 5) {
   let erro;
   for (let t = 1; t <= tentativas; t++) {
     try {
       const r = await fetch(url, { headers, signal: AbortSignal.timeout(60000) });
+      if (r.status === 429) { erro = new Error('HTTP 429'); await dormir(1000 * Math.min(60, Number(r.headers.get('retry-after')) || 10 * t)); continue; }
       if (!r.ok) throw new Error('HTTP ' + r.status);
       return await r.json();
     } catch (e) { erro = e; await dormir(1200 * t); }
@@ -137,7 +144,7 @@ async function conferir(url) {
     const tipo = r.headers.get('content-type') || '', corpo = r.ok ? await r.arrayBuffer() : null;
     if (!r.ok || !tipo.startsWith('image/') || !corpo || corpo.byteLength < 100) return { ok: false, motivo: `HTTP ${r.status} ${tipo} ${corpo ? corpo.byteLength : 0} B` };
     return { ok: true, final: r.url, tipo, bytes: corpo.byteLength };
-  } catch (e) { return { ok: false, motivo: e.message }; }
+  } catch (e) { return { ok: false, rede: true, motivo: `${e.message}${e.cause ? ` (${e.cause.code || e.cause.message})` : ''}` }; }
 }
 
 // O campo do escudo no objeto do clube: o primeiro url_* ou *escudo* que pareça imagem.
@@ -161,7 +168,9 @@ async function daCbf(pedidos) {
     if (!mostrou && Object.values(lados)[0]) { const o = Object.values(lados)[0]; console.log(`CBF, campos do clube: ${Object.keys(o).join(', ')}`); mostrou = true; }
     for (const t of ts) {
       const p = pedidos[t], o = lados[p.idBruto], url = urlDoEscudo(o);
-      if (url) out[t] = { url, fonte: 'cbf', ref: `${p.comp} ${p.ano}, id ${p.idBruto} (${o.nome})` };
+      // reserva: o mesmo endereço com os ids antigos do clube, quando o endereço segue o padrão
+      const reserva = url && url.includes(`/${p.idBruto}/`) ? p.antigos.map(id => url.replace(`/${p.idBruto}/`, `/${id}/`)) : [];
+      if (url) out[t] = { url, ...(reserva.length ? { reserva } : {}), fonte: 'cbf', ref: `${p.comp} ${p.ano}, id ${p.idBruto} (${o.nome})` };
       else falhas[t] = o ? `sem campo de escudo (${Object.keys(o).join(',')})` : `id ${p.idBruto} fora da rodada ${r}`;
     }
     await dormir(200);
@@ -200,7 +209,7 @@ async function doWikidata(pedidos, ufs) {
       for (const termo of termos) for (const lang of ['pt', 'es']) {
         const s = await json(`${WD}?action=wbsearchentities&format=json&type=item&limit=12&language=${lang}&search=${encodeURIComponent(termo)}`, { 'User-Agent': UA });
         (s.search || []).forEach(x => ids.add(x.id));
-        await dormir(150);
+        await dormir(400);
       }
       if (!ids.size) { falhas[t] = `nada na busca por ${termos.join(' / ')}`; continue; }
       const ents = await entidades([...ids]);
@@ -211,7 +220,7 @@ async function doWikidata(pedidos, ufs) {
       const logos = valores(comLogo, 'P154'), escolhido = logos.find(x => x.rank === 'preferred') || logos.filter(x => !x.fim).pop() || logos.pop();
       out[t] = { url: `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(escolhido.v)}?width=120`, fonte: 'wikidata', ref: `${comLogo.id} (${rotulo(comLogo)}), ${escolhido.v}` };
     } catch (e) { falhas[t] = e.message; }
-    await dormir(200);
+    await dormir(400);
   }
   return { out, falhas };
 }
@@ -227,12 +236,16 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   console.log(`CBF: ${Object.keys(cbf.out).length} endereços, ${Object.keys(cbf.falhas).length} sem.`);
   const wd = await doWikidata(pl.wikidata, pl.ufs);
   console.log(`Lidos: CBF ${Object.keys(cbf.out).length}, Wikidata ${Object.keys(wd.out).length}. Conferindo as imagens…`);
-  const escudos = {}, sem = { ...cbf.falhas, ...wd.falhas }, fila = Object.entries({ ...cbf.out, ...wd.out });
+  const escudos = {}, naoConferidos = [], sem = { ...cbf.falhas, ...wd.falhas }, fila = Object.entries({ ...cbf.out, ...wd.out });
   // seis de cada vez: são uns 300 endereços, e um servidor lento não pode prender o resto
   await Promise.all(Array.from({ length: 6 }, async () => {
     for (let x = fila.shift(); x; x = fila.shift()) {
       const [t, e] = x, c = await conferir(e.url);
-      if (c.ok) escudos[t] = { url: e.fonte === 'wikidata' ? c.final : e.url, fonte: e.fonte, ref: e.ref, tipo: c.tipo, bytes: c.bytes };
+      if (c.ok) escudos[t] = { ...e, url: e.fonte === 'wikidata' ? c.final : e.url, tipo: c.tipo, bytes: c.bytes };
+      // A Action não consegue abrir conteudo.cbf.com.br (falha de rede, não resposta: a cadeia do
+      // certificado vem incompleta e o Node não a completa, o navegador sim). O endereço fica,
+      // marcado; o app mostra a inicial se a imagem não carregar.
+      else if (c.rede && e.fonte === 'cbf') { escudos[t] = { ...e, conferido: false }; naoConferidos.push(c.motivo); }
       else sem[t] = `${e.fonte}: ${e.url} não respondeu com imagem (${c.motivo})`;
     }
   }));
@@ -243,6 +256,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     escudos: ord(escudos), sem: ord(sem)
   };
   fs.writeFileSync(path.join(RAIZ, 'data/2027/escudos.json'), JSON.stringify(saida, null, 1) + '\n');
+  if (naoConferidos.length) console.log(`CBF: ${naoConferidos.length} endereços não conferidos por falha de rede; motivos: ${[...new Set(naoConferidos)].join(' | ')}`);
   const porFonte = Object.values(escudos).reduce((a, e) => ({ ...a, [e.fonte]: (a[e.fonte] || 0) + 1 }), {});
   console.log(`Escudos: ${Object.keys(escudos).length} (${Object.entries(porFonte).map(([f, n]) => `${f} ${n}`).join(', ')}). Sem: ${Object.keys(sem).length}.`);
   for (const [t, m] of Object.entries(ord(sem))) console.log(`  sem ${t}: ${m}`);
