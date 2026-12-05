@@ -550,6 +550,13 @@ favoritos, potes e a tela".
   a do preso de 0,95, 84%, 82%, 87% e 76%; sem drift, 58%, 64%, 79% e 68%. O preso serve à A e
   à B, a C aceita qualquer forma e a D só o solto.
 
+- **As copas, 2022–2026** (`node eval/copas_horizonte.mjs`, régua K no cabeçalho). 30 cortes
+  na véspera da fase com 32 clubes, dos grupos e das oitavas; 2.320 eventos a quatro datas ou
+  mais. Nenhuma forma de drift é melhor que o solto de 15; o drift 30 é pior (+0,0014
+  [+0,0003; +0,0027]); o preso de 0,95 não se distingue (−0,0001 [−0,0003; +0,0000]). A
+  primeira rodada, com 4.000 simulações e sorteios não comuns, deu um falso "melhor": o
+  registro conta o que houve.
+
 ## Ressalvas
 
 - O intervalo reamostra jogos, não clubes. Erros do mesmo clube andam juntos, então os

@@ -52,3 +52,17 @@ test('horizonte nas quatro séries (eval/horizonte_series.mjs): o que a tela e o
   assert.deepEqual(['A', 'B', 'D'].map(s => pc(f(s, 'sem drift').cobertura80)), [58, 64, 68]);
   for (const s of 'ABCD') for (const [n, x] of Object.entries(H[s].formas)) assert.ok(n === 'solto 15 (no ar)' || x.s3 === 'igual', `${s} ${n}: ${x.s3}`);
 });
+
+test('drift nas copas (eval/copas_horizonte.mjs): nenhuma forma é melhor que a solta, o drift 30 é pior e o ruído está abaixo do que se lê', () => {
+  const K = JSON.parse(fs.readFileSync(fileURLToPath(new URL('../eval/out/copas_horizonte.json', import.meta.url)), 'utf8')), F = K.formas;
+  assert.equal(K.cortes.length, 30); assert.equal(K.eventos, 2720); assert.equal(K.nSims, 20000);
+  assert.deepEqual(Object.entries(F).filter(([, x]) => x.vereditoK1 === 'melhor').map(([n]) => n), []);
+  assert.deepEqual(Object.entries(F).filter(([, x]) => x.vereditoK1 === 'pior').map(([n]) => n), ['drift 30']);
+  assert.ok(Object.values(F).every(x => x.k2), 'os favoritos caem no intervalo em todas as formas');
+  assert.deepEqual(Object.entries(F).filter(([, x]) => !x.serve).map(([n]) => n), ['drift 30']);
+  // a réplica do solto, com outra semente, não difere dele: é o tamanho do ruído
+  assert.equal(K.ruido.veredito, 'igual'); assert.ok(Math.abs(K.ruido.replica.media) < 0.0001 && Math.abs(F['drift 30'].k1.media) > 10 * Math.abs(K.ruido.replica.media));
+  assert.ok(Math.abs(F['preso 0,95'].k1.media) < 0.0003 && F['preso 0,95'].k1.hi >= 0, 'o preso de 0,95 não se distingue do solto');
+  // a até duas datas, nenhuma forma difere
+  assert.ok(Object.values(F).every(x => !x.k3 || Math.abs(x.k3.media) <= 0.00025));
+});

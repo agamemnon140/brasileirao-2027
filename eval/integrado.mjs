@@ -35,7 +35,7 @@ const BR = { Palmeiras: [/palmeiras/, 'SP'], 'Athletico Paranaense': [/athletico
   Internacional: [/internacional/, 'RS'], 'São Paulo': [/^sao paulo/, 'SP'], 'Cuiabá': [/cuiaba/, 'MT'], Botafogo: [/^botafogo/, 'RJ'], 'Goiás': [/^goias/, 'GO'], 'Grêmio': [/^gremio$/, 'RS'], Cruzeiro: [/cruzeiro/, 'MG'],
   Bahia: [/bahia/, 'BA'], 'Vasco da Gama': [/vasco/, 'RJ'], 'Vitória': [/^vitoria/, 'BA'], Mirassol: [/mirassol/, 'SP'] };
 const memoMapa = {};
-function mapaBR(ano) {
+export function mapaBR(ano) {
   if (memoMapa[ano]) return memoMapa[ano];
   const cand = [...new Set([ano, ano - 1].flatMap(a => Object.keys(B.serieDe[a]).filter(c => ['A', 'B'].includes(B.serieDe[a][c]))))], m = {};
   for (const [k, c] of Object.entries(D.clubes[ano])) {

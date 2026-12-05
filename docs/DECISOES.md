@@ -574,11 +574,13 @@ substitui o sorteio simulado, fase a fase.
 **Perguntas ao dono.**
 
 1. Drift: respondida em 04/12/2026. Fica o 15, com a volta de 0,95 nas Séries A, B e C e
-   solto na D (seção "Queda dos favoritos, potes e a tela"). Para as copas, o dono pediu o
-   teste antes de decidir.
+   solto na D (seção "Queda dos favoritos, potes e a tela"). Nas copas, o teste pedido pelo
+   dono não achou forma melhor que a solta: ficam como estão, salvo decisão em contrário.
 2. Respondida em 04/12/2026 pela medida: memória de dois ou três anos e estilo herdado não
    passam na régua. A regra de um ano fica.
-3. Fazer a porteira de mata-mata antes de a Copa do Brasil começar?
+3. A porteira de mata-mata: a parte do drift foi feita em 04/12 (`eval/copas_horizonte.mjs`).
+   Falta a parte do sorteio (potes e vantagens das primeiras fases), que só cabe quando a
+   chave oficial entrar.
 
 ## Queda dos favoritos, potes e a tela (04/12/2026)
 
@@ -732,8 +734,58 @@ testar as copas também. O que mudou:
   "publicada" e agora quer dizer "solta em tudo".
 - **Os avisos da tela** foram refeitos com o que foi medido na forma publicada de cada série.
 - **Sabendo de quê:** dentro da temporada, a presa passa 1 ponto percentual do limite que a
-  régua H4 tinha fixado para a faixa de 70–80%. Copas e Paulistão não têm medida; o teste das
-  copas vem a seguir.
+  régua H4 tinha fixado para a faixa de 70–80%. O Paulistão não tem medida; as copas foram
+  testadas em seguida (abaixo) e ficam soltas.
+
+### As copas: o drift de longe (porteira de mata-mata, parte do drift)
+
+Pedido do dono junto com a decisão acima: "dá para testar as copas também?".
+`node eval/copas_horizonte.mjs`, com a régua K no cabeçalho antes de rodar. Copa do Brasil,
+Libertadores e Sul-Americana de 2022 a 2026, 30 cortes: na véspera da fase com 32 clubes e das
+oitavas (Copa do Brasil), da fase de grupos e das oitavas (as duas continentais). A fase do
+corte usa os confrontos e os grupos reais; as seguintes são sorteadas, como no motor. São
+2.720 eventos de "chega à fase tal" e "é campeão", 2.320 deles a quatro datas de jogo ou mais.
+Cortes antes disso ficaram de fora: ali o sorteio real tem potes e vantagens que o motor ainda
+sorteia ao acaso, e o erro disso se confundiria com o do drift.
+
+| Forma | K1: Brier a 4+ datas, contra o solto | Títulos dos favoritos: anunciado · ocorrido | Brasileiros campeões da Libertadores a partir dos grupos (ocorreram 5) |
+|---|---|---|---|
+| solto 15 (no ar) | 0,0983 | 4,8 · 5 | 3,3 |
+| preso 0,95 | −0,0001 [−0,0003; +0,0000] igual | 5,0 · 5 | 3,5 |
+| preso 0,90 | −0,0002 [−0,0005; +0,0001] igual | 5,1 · 5 | 3,6 |
+| drift 30 | +0,0014 [+0,0003; +0,0027] **pior** | 3,7 · 5 | 2,5 |
+| drift 10 | −0,0002 [−0,0005; +0,0002] igual | 5,2 · 5 | 3,6 |
+| drift 5 | −0,0002 [−0,0008; +0,0004] igual | 5,5 · 5 | 3,8 |
+| sem drift | −0,0001 [−0,0008; +0,0006] igual | 5,7 · 5 | 3,9 |
+| solto 15, réplica com outra semente | +0,0000 [−0,0001; +0,0002] | 4,8 · 5 | 3,3 |
+
+**Leitura pela régua.** Nenhuma forma é melhor que o solto; o drift 30 é pior (o estrago está
+na Libertadores, +0,0033). Sem "melhor" em K1, não há motivo medido para trocar o que as copas
+têm no ar: **ficam com o drift 15 solto.** O preso de 0,95 não se distingue do solto (só na
+Libertadores encosta: −0,0003 [−0,0007; −0,0000]); adotá-lo nas copas por uniformidade não
+teria a medida contra, nem a favor.
+
+Ao lado: a mais de dez datas do corte, toda forma mais fechada tem estimativa pontual melhor
+(preso 0,95 −0,0003, sem drift −0,0008), sem fechar o intervalo. Os brasileiros campeões da
+Libertadores saem subestimados em todas (3,3 a 3,9 anunciados, 5 ocorridos); com cinco
+edições, isso não separa as formas.
+
+**O que este teste não vê.** O horizonte das copas a partir da fase com 32 clubes é de 7 a 13
+datas, contra 38 de uma liga: é pouco para o solto e o preso se afastarem. As chances de
+dezembro, de antes do sorteio, olham mais longe (até 19 datas na Libertadores) e ali as formas
+diferem mais (título do Flamengo na Libertadores: 12,7% solto, 15,4% preso), mas não há como
+conferir esse trecho sem os potes e as vantagens do sorteio real. Os jogos continentais não
+alimentaram a força dos brasileiros neste estudo (no motor de 2027 alimentam).
+
+**A primeira rodada estava errada, e por quê.** Com 4.000 simulações, o controle (K3) acusou
+"melhor" a até duas datas para preso de 0,95, preso de 0,90 e drift 10, sem ordem com o tamanho
+do drift, e o K1 dava os três como melhores (−0,0006 [−0,0009; −0,0003] para o preso de 0,95).
+Era ruído de Monte Carlo: os sorteios não eram comuns às formas (o Poisson do motor gasta um
+número variável de sorteios por gol), e duas rodadas da mesma forma já diferiam nessa ordem.
+Refeito com 20.000 simulações e sorteios comuns de verdade, e com o controle trocado por uma
+réplica do solto com outra semente, que agora difere em 0,0000. O K3 original também estava
+mal escrito (o passo de drift da fase do corte entra antes do confronto, então alguma diferença
+a uma ou duas datas é esperada). K1, K2 e a leitura não mudaram entre as rodadas.
 
 ### Força de partida: mais anos de memória e o estilo herdado (Parte P)
 
@@ -826,7 +878,9 @@ régua R1.
    (`eval/porteira.mjs`) e o drift alternativo (`eval/drift.mjs`: nenhuma forma passa).
    Feitos em 04/12 (`eval/longa.mjs`, Série A de 2007 a 2026): o horizonte longo do drift e a
    forma que volta; memória de mais de um ano e ataque e defesa herdados (não passam).
-   Faltam: porteira de mata-mata para as copas, "poupar jogadores", xG (sem fonte legível).
+   Feito em 04/12: o drift nas quatro séries antes da 1ª rodada (`eval/horizonte_series.mjs`)
+   e nas copas (`eval/copas_horizonte.mjs`). Faltam: a parte do sorteio na porteira de
+   mata-mata, "poupar jogadores", xG (sem fonte legível).
 5. Feito em 03/12: navegação nova e as três direções de cor, no app; Gramado é o padrão.
 6. Ingestão: API da CBF, Conmebol, Paulistão por duas fontes; ligar o porteiro ao gatilho
    diário. A projeção e o arquivo de previsões pela Action já existem (workflow "Publicar").
