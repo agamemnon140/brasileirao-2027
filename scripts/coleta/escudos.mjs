@@ -244,7 +244,14 @@ const SPARQL = `SELECT ?c ?logo ?rank ?fim ?iso (GROUP_CONCAT(DISTINCT ?n; separ
 } GROUP BY ?c ?logo ?rank ?fim ?iso`;
 
 // Ligação conferida a olho, lado a lado com o escudo da CBF, que fica valendo: nome do app → motivo.
-const SEM_COMMONS = {};
+const SEM_COMMONS = {
+  'Sport': 'o item do Wikidata traz o escudo do América-PE',
+  'América-MG': 'casou com o América de Teófilo Otoni',
+};
+// Dois candidatos com o mesmo nome no estado: o item certo, escolhido a mão.
+const ITEM_WD = { 'São Paulo': 'Q38568', 'Brasil-RS': 'Q2739373' };
+// Só PNG e SVG (servido como PNG): JPG e GIF do Commons costumam ser foto ou ter fundo.
+const SEM_FUNDO = /\.(svg|png)$/i;
 
 // { nome do app: { url, ref } } para os brasileiros que têm escudo da CBF.
 async function commonsBrasil(pedidos) {
@@ -264,13 +271,14 @@ async function commonsBrasil(pedidos) {
     const apelido = Object.entries(MANUAL.apelidos).find(([, v]) => v === t);
     const alvos = [...new Set([tiraUf(t, p.uf), t, p.nomeCbf, apelido && apelido[0].split('|')[0]].filter(Boolean).map(normNome).filter(Boolean))];
     const doEstado = todos.filter(q => q.ufs.has(p.uf));
-    let cand = doEstado.filter(q => alvos.some(a => q.nomes.has(a))), como = 'nome';
-    if (!cand.length) {
+    let cand = ITEM_WD[t] ? [Q[ITEM_WD[t]]].filter(Boolean) : doEstado.filter(q => alvos.some(a => q.nomes.has(a))), como = ITEM_WD[t] ? 'manual' : 'nome';
+    if (!cand.length && !ITEM_WD[t]) {
       const palavras = s => s.split(' ').filter(Boolean), dentro = (a, b) => palavras(a).every(x => palavras(b).includes(x));
       cand = doEstado.filter(q => [...q.nomes].some(n => alvos.some(a => dentro(a, n) || dentro(n, a)))); como = 'palavras';
     }
     if (cand.length !== 1) { if (cand.length > 1) ligacoes.push(`${t} (${p.uf}): ${cand.length} candidatos, nenhum usado (${cand.map(q => q.id).join(', ')})`); continue; }
     const q = cand[0], logo = q.logos.find(l => l.pref) || q.logos.find(l => !l.fim) || q.logos[0];
+    if (!SEM_FUNDO.test(logo.arq)) { ligacoes.push(`${t} (${p.uf}): ${q.id} tem ${logo.arq}, que não é PNG nem SVG`); continue; }
     out[t] = { url: `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(logo.arq)}?width=120`, ref: `${q.id} (${como}), ${logo.arq}` };
   }
   if (ligacoes.length) console.log(`Commons, não ligados:\n  ${ligacoes.join('\n  ')}`);
@@ -309,14 +317,16 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   }));
   // O do Commons na frente do da CBF, que vira reserva. Conferido aqui (o Commons a Action alcança).
   const filaBr = Object.entries(br);
-  await Promise.all(Array.from({ length: 4 }, async () => {
+  // um de cada vez: com quatro em paralelo o Commons recusou mais da metade (HTTP 429)
+  await Promise.all(Array.from({ length: 1 }, async () => {
     for (let x = filaBr.shift(); x; x = filaBr.shift()) {
       const [t, e] = x, cbfDele = escudos[t];
       if (!cbfDele) continue;
-      const c = await conferir(e.url);
+      let c = await conferir(e.url);
+      for (let k = 1; k <= 3 && !c.ok && /HTTP 429/.test(c.motivo); k++) { await dormir(8000 * k); c = await conferir(e.url); }
       if (c.ok) escudos[t] = { url: c.final, reserva: [cbfDele.url, ...(cbfDele.reserva || [])], fonte: 'wikidata', ref: e.ref, cbf: cbfDele.ref, tipo: c.tipo, bytes: c.bytes };
       else console.log(`  Commons de ${t} não respondeu (${c.motivo}); fica o da CBF`);
-      await dormir(150);
+      await dormir(700);
     }
   }));
   const ord = o => Object.fromEntries(Object.entries(o).sort(([a], [b]) => a.localeCompare(b, 'pt-BR')));

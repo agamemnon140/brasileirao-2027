@@ -40,6 +40,12 @@ function Projecao({ comp, proj, favorito }) {
   const cols = colunasDe(comp), [verEscolhida, setVer] = useState('chances'), [grupo, setGrupo] = useState('todos'), [quem, setQuem] = useState('todos'), [tudo, setTudo] = useState(false);
   const pontos = EVOLUCAO[comp.id] || [], anterior = pontos.length > 1 ? pontos.at(-2) : null;
   const copa = comp.tipo === 'copa', continental = !!comp.altitude, comSelo = comp.tipo !== 'liga', nPos = proj.linhas[0].posF.length;
+  // Copa do Brasil: as fases antes das oitavas, para ver até onde vai quem entra cedo. Só na
+  // tela: as colunas da competição (e a evolução, que as guarda por posição) não mudam. Antes
+  // da fase de entrada do clube a célula fica com um traço; na fase de entrada, "entra".
+  const iniciais = comp.formato === 'copaDoBrasil' ? CADEIA.copaDoBrasil.slice(0, CADEIA.copaDoBrasil.findIndex(([id]) => id === cols[0].id)).map(([id, r]) => ({ id, rotulo: `${r} fase`, curto: r })) : [];
+  const entradaDe = l => { let k = -1; iniciais.forEach((c, i) => { if ((l.ev[c.id] ?? 0) >= 99.5) k = i; }); return k; };
+  const maxIniciais = iniciais.map((c, i) => Math.max(25, ...proj.linhas.filter(l => entradaDe(l) < i).map(l => l.ev[c.id] || 0)));
   // Série D: todos os clubes pela chance de acesso, ou um grupo pela tabela dele. Copas
   // continentais: todos ou só os brasileiros.
   const linhas = useMemo(() => {
@@ -59,6 +65,7 @@ function Projecao({ comp, proj, favorito }) {
   const o = useOrdem(), variando = ver === 'variacao' && !!anterior, grafico = ['pontos', 'caminho', 'posicoes'].includes(ver);
   const valorDaColuna = id => {
     if (id === 'clube') return l => l.time;
+    if (iniciais.some(c => c.id === id)) return variando ? null : l => l.ev[id] || 0;
     const k = id === 'pts' ? 0 : 1 + cols.findIndex(c => c.id === id), atual = id === 'pts' ? l => l.pts : l => valorDe(l, cols[k - 1]);
     if (k < 0 || (id !== 'pts' && k === 0)) return null;
     return variando ? l => { const a = anterior.times[l.time]; return a && a[k] !== null ? atual(l) - a[k] : -Infinity; } : atual;
@@ -83,23 +90,26 @@ function Projecao({ comp, proj, favorito }) {
       </div>
       {ver === 'variacao' && anterior && <p className="estado">Pontos percentuais a mais ou a menos do que em {dataBR(anterior.quando)}. {anterior.partida.includes('paulistao-2027') ? 'A previsão anterior é a do paulistao-2027, com a semente antiga: a diferença é sobretudo a troca do modelo.' : ''}</p>}
       {ver === 'pontos' && <><FaixaPontos linhas={visiveis} comp={comp} cortes={comp.grupos ? [] : proj.cortes} eixo={eixo} favorito={favorito} /><p className="estado">Pontos {comp.grupos ? 'no grupo' : 'na fase de liga'}: a barra vai do que o clube faz numa temporada fraca ao que faz numa boa (8 de cada 10 temporadas ficam dentro); o traço é a temporada do meio.{!comp.grupos && proj.cortes.length ? ' As linhas tracejadas são os pontos que costumam bastar para cada zona (o clube da borda, na temporada do meio).' : ''} {o.ordem ? 'Na ordem escolhida na tabela de chances.' : ordem}</p></>}
-      {ver === 'caminho' && <><Escada linhas={visiveis.filter(l => CADEIA[comp.formato].some(([id]) => (l.ev[id] || 0) > 0) || comp.grupos)} comp={comp} favorito={favorito} /><p className="estado">Cada barra é a chance de chegar à fase: a mais clara é a primeira fase depois da entrada do clube, a mais escura é o título (o número à direita). {o.ordem ? 'Na ordem escolhida na tabela de chances.' : ordem}</p></>}
+      {ver === 'caminho' && <><Escada linhas={visiveis.filter(l => CADEIA[comp.formato].some(([id]) => (l.ev[id] || 0) > 0) || comp.grupos)} comp={comp} favorito={favorito} /><p className="estado">Cada barra é a chance de chegar à fase, medida a partir da direita: a mais clara é a primeira fase depois da entrada do clube, a mais escura, na ponta, é o título (o número ao lado). {o.ordem ? 'Na ordem escolhida na tabela de chances.' : ordem}</p></>}
       {ver === 'posicoes' && <><MiniPosicoes linhas={visiveis} comp={comp} favorito={favorito} /><p className="estado">Uma barra por posição, na cor da zona; à direita, a posição na temporada do meio. {o.ordem ? 'Na ordem escolhida na tabela de chances.' : ordem}</p></>}
       {!grafico && <div className="rolagem">
         <table className="projecao">
           <thead>
-            <tr><th className="pos" /><ThOrd id="clube" o={o} dir={1} className="clube">Clube</ThOrd>{!copa && <ThOrd id="pts" o={o} className="col-pts" title={comp.grupos ? 'Pontos esperados na fase de grupos' : 'Pontos esperados na fase de liga'}>Pts</ThOrd>}{cols.map(c => <ThOrd key={c.id} id={c.id} o={o} className="col-chance" title={c.rotulo}>{curto(c)}</ThOrd>)}</tr>
+            <tr><th className="pos" /><ThOrd id="clube" o={o} dir={1} className="clube">Clube</ThOrd>{!copa && <ThOrd id="pts" o={o} className="col-pts" title={comp.grupos ? 'Pontos esperados na fase de grupos' : 'Pontos esperados na fase de liga'}>Pts</ThOrd>}{iniciais.map(c => <ThOrd key={c.id} id={c.id} o={o} className="col-chance inicial" title={`Chega à ${c.rotulo}`}>{c.curto}</ThOrd>)}{cols.map(c => <ThOrd key={c.id} id={c.id} o={o} className="col-chance" title={c.rotulo}>{curto(c)}</ThOrd>)}</tr>
           </thead>
           <tbody>
             {visiveis.map((l, i) => {
-              const a = anterior?.times[l.time];
+              const a = anterior?.times[l.time], ent = entradaDe(l);
+              const celIniciais = ver === 'chances' || !a
+                ? iniciais.map((c, k) => (k < ent ? <td key={c.id} className="antes" title={`Entra na ${iniciais[ent].rotulo}`}>–</td> : k === ent ? <td key={c.id} className="entra" title="Fase em que entra">entra</td> : <Chance key={c.id} v={l.ev[c.id] || 0} max={maxIniciais[k]} />))
+                : iniciais.map(c => <Delta key={c.id} v={null} />);
               return (
                 <tr key={l.time} className={l.time === favorito ? 'favorito' : ''}>
                   <td className="pos">{i + 1}</td>
                   <th scope="row" className="clube"><Nome t={l.time} />{comSelo && seloDoClube(l.time) && <span className="selo">{seloDoClube(l.time)}</span>}</th>
                   {ver === 'chances' || !a
-                    ? <>{!copa && <td className="pts" title={`${l.p10} a ${l.p90} pontos em 8 de cada 10 temporadas`}>{num1(l.pts)}</td>}{cols.map((c, k) => <Chance key={c.id} v={valorDe(l, c)} max={maximos[k]} tom={c.tom} />)}</>
-                    : <>{!copa && <td className="pts">{comSinal(l.pts - a[0])}</td>}{cols.map((c, k) => <Delta key={c.id} v={a[k + 1] === null ? null : valorDe(l, c) - a[k + 1]} bomSubir={c.tom !== 'ruim'} />)}</>}
+                    ? <>{!copa && <td className="pts" title={`${l.p10} a ${l.p90} pontos em 8 de cada 10 temporadas`}>{num1(l.pts)}</td>}{celIniciais}{cols.map((c, k) => <Chance key={c.id} v={valorDe(l, c)} max={maximos[k]} tom={c.tom} />)}</>
+                    : <>{!copa && <td className="pts">{comSinal(l.pts - a[0])}</td>}{celIniciais}{cols.map((c, k) => <Delta key={c.id} v={a[k + 1] === null ? null : valorDe(l, c) - a[k + 1]} bomSubir={c.tom !== 'ruim'} />)}</>}
                 </tr>
               );
             })}
@@ -107,7 +117,7 @@ function Projecao({ comp, proj, favorito }) {
         </table>
       </div>}
       {cortar && <p><button type="button" className="botao" onClick={() => setTudo(true)}>Mostrar os outros {ordenadas.length - LIMITE} clubes</button></p>}
-      {!grafico && <p className="estado">Chances em %. A cor compara os clubes dentro de cada coluna. {o.ordem ? `Ordem por ${nomeDaOrdem}, ${o.ordem.col === 'clube' ? (o.ordem.dir > 0 ? 'de A a Z' : 'de Z a A') : o.ordem.dir < 0 ? 'do maior para o menor' : 'do menor para o maior'}.` : ordem} {DICA_ORDEM}</p>}
+      {!grafico && <p className="estado">Chances em %. A cor compara os clubes dentro de cada coluna. {iniciais.length > 0 && `De ${iniciais[0].curto} a ${iniciais.at(-1).curto}: a chance de chegar a cada fase antes das oitavas; "entra" marca a fase em que o clube estreia (os da Série A, na 5ª). `}{o.ordem ? `Ordem por ${nomeDaOrdem}, ${o.ordem.col === 'clube' ? (o.ordem.dir > 0 ? 'de A a Z' : 'de Z a A') : o.ordem.dir < 0 ? 'do maior para o menor' : 'do menor para o maior'}.` : ordem} {DICA_ORDEM}</p>}
 
       {nPos > 0 && (
         <details>

@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { ENTRADAS, PUBLICADA, COMPETICOES, CALENDARIO } from './dados.js';
 import { colunasDe, valorDe, comNumeros, composicao2028, AJUSTES_PADRAO, mesmoModelo } from '../engine/projecao.mjs';
-import { pct, num1, num2, dataHoraBR, diaBR, curto, Nome, useOrdem, ThOrd, DICA_ORDEM, Troca, EscolherClubePorSerie, Barras, Chance, FaixaPontos, eixoDePontos, Escada, CADEIA } from './pecas.jsx';
+import { pct, num1, num2, dataHoraBR, diaBR, curto, Nome, Escudo, useOrdem, ThOrd, DICA_ORDEM, Troca, EscolherClubePorSerie, Barras, Chance, FaixaPontos, eixoDePontos, Escada, CADEIA } from './pecas.jsx';
 
 const ord = n => `${n}º`, ordF = n => `${n}ª`, mil = v => Math.round(v).toLocaleString('pt-BR');
 const C2028 = composicao2028(ENTRADAS, PUBLICADA);
@@ -11,16 +11,18 @@ const linhaDe = (id, t) => PUBLICADA.competicoes[id]?.linhas.find(y => y.time ==
 
 // ------------------------------------------------------------------ Clube
 
-// Em que posição o clube termina a liga de 2027: uma barra por posição, na cor da zona.
+// Em que posição o clube termina a liga de 2027: uma barra por posição, na cor da zona. Do
+// último ao primeiro, da esquerda para a direita: na tela do clube, o melhor fica à direita,
+// como na faixa de pontos e no "até onde vai" das copas (pedido do dono, 05/12).
 function Posicoes({ comp, linha }) {
   const max = Math.max(...linha.posF), tom = p => comp.zonas.find(z => z.id !== 'titulo' && p >= z.de && p <= z.ate)?.tom || 'neutro', n = linha.posF.length;
   const maisProvavel = linha.posF.indexOf(max) + 1;
   return (
     <div className="posicoes-caixa">
       <div className="posicoes" role="img" aria-label={`Posição do ${linha.time} na ${comp.nome} de 2027: a mais provável é a ${ordF(maisProvavel)}, com ${num1(max)}%`}>
-        {linha.posF.map((v, i) => <i key={i} className={tom(i + 1)} style={{ height: `${Math.max(3, v / max * 100)}%` }} title={`${ord(i + 1)}: ${num1(v)}%`} />)}
+        {linha.posF.map((v, i) => [v, i + 1]).reverse().map(([v, p]) => <i key={p} className={tom(p)} style={{ height: `${Math.max(3, v / max * 100)}%` }} title={`${ord(p)}: ${num1(v)}%`} />)}
       </div>
-      <div className="posicoes-eixo"><span>1º</span><span>{ord(n)}</span></div>
+      <div className="posicoes-eixo"><span>{ord(n)}</span><span>1º</span></div>
     </div>
   );
 }
@@ -308,7 +310,7 @@ function DetalheEstado({ e }) {
           <h4>Os clubes do estado e a chance em cada série</h4>
           <div className="rolagem"><table className="projecao">
             <thead><tr><th className="clube">Clube</th>{[...'ABCD'].map(s => <th key={s} className="col-chance">{s}</th>)}</tr></thead>
-            <tbody>{clubes.slice(0, 30).map(x => <tr key={x.t}><th scope="row" className="clube">{x.t}</th>{[...'ABCD'].map(s => (x[s] > 0 ? <Chance key={s} v={x[s]} tom={s === 'A' ? 'bom' : 'neutro'} /> : <td key={s} className="apagado">·</td>))}</tr>)}</tbody>
+            <tbody>{clubes.slice(0, 30).map(x => <tr key={x.t}><th scope="row" className="clube"><span className="nome-clube"><Escudo t={x.t} key={x.t} /><span className="n">{x.t}</span></span></th>{[...'ABCD'].map(s => (x[s] > 0 ? <Chance key={s} v={x[s]} tom={s === 'A' ? 'bom' : 'neutro'} /> : <td key={s} className="apagado">·</td>))}</tr>)}</tbody>
           </table></div>
           {clubes.length > 30 && <p className="pequeno apagado">Mais {clubes.length - 30} clubes com pelo menos 1% de chance em alguma série.</p>}
         </>
@@ -320,18 +322,19 @@ function DetalheEstado({ e }) {
 
 function Estados28({ abertoInicial }) {
   const o = useOrdem(), [aberto, abrir] = useAberto(abertoInicial);
-  const base = [...Y.estados].sort((a, b) => b.A + b.B + b.C + b.D - (a.A + a.B + a.C + a.D));
-  const linhas = o.aplicar(base, id => (id === 'uf' ? e => e.uf : 'ABCD'.includes(id) ? e => e[id] : null));
+  const total = e => e.A + e.B + e.C + e.D, total27 = e => [...'ABCD'].reduce((a, s) => a + e.em2027[s], 0);
+  const base = [...Y.estados].sort((a, b) => total(b) - total(a));
+  const linhas = o.aplicar(base, id => (id === 'uf' ? e => e.uf : id === 'total' ? total : 'ABCD'.includes(id) ? e => e[id] : null));
   return (
     <>
       <h2>Clubes de cada estado em 2028</h2>
-      <p>Quantos clubes cada estado deve ter em cada série, na média das temporadas sorteadas. Entre parênteses, quantos tem em 2027. Toque num estado para ver a chance de cada número de clubes.</p>
+      <p>Quantos clubes cada estado deve ter em cada série, na média das temporadas sorteadas, e no total das quatro. Entre parênteses, quantos tem em 2027. Toque num estado para ver a chance de cada número de clubes.</p>
       <div className="rolagem">
         <table>
-          <thead><tr><ThOrd id="uf" o={o} dir={1} className="clube">Estado</ThOrd>{[...'ABCD'].map(s => <ThOrd key={s} id={s} o={o}>Série {s}</ThOrd>)}</tr></thead>
+          <thead><tr><ThOrd id="uf" o={o} dir={1} className="clube">Estado</ThOrd>{[...'ABCD'].map(s => <ThOrd key={s} id={s} o={o}>Série {s}</ThOrd>)}<ThOrd id="total" o={o} className="col-total" title="Séries A a D">Total</ThOrd></tr></thead>
           <tbody>{linhas.map(e => (
-            <LinhaQueAbre key={e.uf} aberta={aberto === e.uf} onAbrir={() => abrir(e.uf)} colunas={5} nome={e.uf}
-              celulas={[...'ABCD'].map(s => <td key={s}>{num1(e[s])} <span className="apagado pequeno">({e.em2027[s]})</span></td>)}>
+            <LinhaQueAbre key={e.uf} aberta={aberto === e.uf} onAbrir={() => abrir(e.uf)} colunas={6} nome={e.uf}
+              celulas={<>{[...'ABCD'].map(s => <td key={s}>{num1(e[s])} <span className="apagado pequeno">({e.em2027[s]})</span></td>)}<td className="col-total"><strong>{num1(total(e))}</strong> <span className="apagado pequeno">({total27(e)})</span></td></>}>
               {aberto === e.uf && <DetalheEstado e={e} />}
             </LinhaQueAbre>
           ))}</tbody>
