@@ -188,6 +188,8 @@ const viaPrincipal = (x, vias) => vias.reduce((m, v) => (x[v[0]] > x[m[0]] ? v :
 const NOME_UF = { AC: 'Acre', AL: 'Alagoas', AM: 'Amazonas', AP: 'Amapá', BA: 'Bahia', CE: 'Ceará', DF: 'Distrito Federal', ES: 'Espírito Santo', GO: 'Goiás', MA: 'Maranhão', MG: 'Minas Gerais', MS: 'Mato Grosso do Sul', MT: 'Mato Grosso', PA: 'Pará', PB: 'Paraíba', PE: 'Pernambuco', PI: 'Piauí', PR: 'Paraná', RJ: 'Rio de Janeiro', RN: 'Rio Grande do Norte', RO: 'Rondônia', RR: 'Roraima', RS: 'Rio Grande do Sul', SC: 'Santa Catarina', SE: 'Sergipe', SP: 'São Paulo', TO: 'Tocantins' };
 const ufDe = t => ENTRADAS.clubes[t]?.uf || null;
 const serieD28 = (t, uf) => Y.serieD.find(x => x.time === t && (!uf || x.uf === uf));
+// Chance de o clube jogar uma série nacional (A a D) em 2028: a tabela do Paulistão mostra.
+export const chanceNacional2028 = t => { const c = C2028.clubes[t], d = serieD28(t, ENTRADAS.clubes[t]?.uf)?.p ?? c?.D ?? 0; return Math.min(100, (c ? c.A + c.B + c.C : 0) + d); };
 
 // As 96 vagas da Série D de 2028 por caminho, quem se classifica duas vezes (estado e 3ª fase:
 // a vaga da 3ª fase sobra e vai para o ranking) e a linha de corte do ranking.

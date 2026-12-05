@@ -1260,6 +1260,28 @@ Pedido do dono: buscar o escudo de cada clube e usá-lo para ilustrar o app.
   pênaltis, pela lista do script); Paulistão A1 e A2 de 2022 a 2026. O arquivo (131 KB) só é
   baixado quando uma dessas telas abre.
 
+### Desempate por competição e a vaga nacional no Paulistão (05/12, noite)
+
+Pergunta do dono: os critérios de desempate, fora o fair play, valem em todas as competições?
+Conferido com os regulamentos de 2026 (os de 2027 ainda não saíram):
+
+| Competição | Regulamento | No motor |
+|---|---|---|
+| Séries A a D (ligas e grupos), quadrangulares da C | pontos, vitórias, saldo, gols pró, confronto direto (só entre dois clubes), cartões, sorteio | igual, sem cartões (vira sorteio) |
+| Paulistão A1 e A2 | pontos, vitórias, saldo, gols pró, cartões, sorteio | igual, sem cartões |
+| Libertadores e Sul-Americana, grupos | desde 2026: pontos; entre os empatados, pontos, saldo e gols nos jogos entre eles; saldo e gols da fase; cartões; sorteio | **corrigido em 05/12**: o motor usava pontos, vitórias, saldo, gols (o critério da CBF). Agora `ordenar(..., 'conmebol')` |
+| Mata-mata (todas) | agregado e pênaltis; sem gol fora | igual (pênaltis 50%) |
+| Campanha nos mata-matas da Série D | pontos, vitórias, saldo, gols pró | igual |
+
+Efeito da correção na Libertadores e na Sul-Americana: até 1 ponto (Flamengo campeão 15,5% →
+15,4%; Vasco na Sul-Americana 5,9% → 6,4%). As duas ganharam linha nova no arquivo de
+previsões. A tabela "Classificação" da tela também aplica o confronto direto da CBF.
+
+**Paulistão: chance de série nacional em 2028.** Coluna "Nac. 28" na tabela de chances do A1 e
+da A2: a chance de jogar ao menos a Série D em 2028 (série de 2027, Paulistão simulado, 3ª fase
+da Série D e ranking), da visão 2028. A Copa Paulista de 2027 não é simulada (vale a de 2026),
+então o clube da A2 sem série nacional e sem pontos no ranking fica com zero.
+
 ## Ordem do trabalho
 
 1. Feito em 03/12: este registro e a sonda de fontes.
