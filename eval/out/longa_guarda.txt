@@ -1,0 +1,31 @@
+2022–2025 (12512 previsões de zona)   70–80%: anunc → ocorr (erro)     ≥95%: anunc → ocorr (erro)     0,5–5%: anunc → ocorr   calibração   por quarto do campeonato      Brier
+  drift 15 (no ar)       75.12 → 76.03 (0.91; n=363)    99.00 → 97.71 (1.29; n=524)    2.33 → 1.73      0.89 pp     1.27 · 1.82 · 1.32 · 0.85     0.1022
+  drift 5                74.81 → 65.90 (8.92; n=390)    98.88 → 97.09 (1.79; n=653)    2.13 → 3.68      2.13 pp     3.00 · 3.14 · 2.61 · 0.89     0.1033
+  nível 0.15             74.98 → 68.94 (6.05; n=396)    98.91 → 97.52 (1.39; n=604)    2.16 → 3.56      1.66 pp     2.56 · 2.58 · 1.94 · 0.86     0.1029
+  nível 0.20             74.97 → 71.39 (3.58; n=388)    98.93 → 97.69 (1.24; n=562)    2.21 → 2.94      1.12 pp     1.90 · 1.45 · 1.91 · 1.12     0.1023
+  nível 0.10 + drift 5   74.87 → 68.49 (6.38; n=384)    98.91 → 97.39 (1.52; n=613)    2.19 → 3.52      1.85 pp     2.40 · 2.76 · 2.39 · 0.93     0.1028
+  nível 0.15 + drift 5   74.89 → 69.13 (5.76; n=392)    98.89 → 97.61 (1.28; n=585)    2.19 → 3.22      1.32 pp     1.77 · 1.93 · 1.92 · 1.11     0.1024
+  drift 15 que volta 0.90 74.85 → 69.77 (5.08; n=397)    98.91 → 97.29 (1.62; n=591)    2.17 → 3.33      1.45 pp     2.37 · 2.28 · 1.94 · 0.92     0.1026
+  drift 15 que volta 0.95 75.00 → 71.03 (3.97; n=390)    98.92 → 97.50 (1.42; n=561)    2.21 → 2.39      0.99 pp     1.25 · 1.77 · 1.77 · 1.06     0.1020
+
+2026 (3540 previsões de zona)   70–80%: anunc → ocorr (erro)     ≥95%: anunc → ocorr (erro)     0,5–5%: anunc → ocorr   calibração   por quarto do campeonato      Brier
+  drift 15 (no ar)       74.60 → 83.47 (8.88; n=121)    99.02 → 97.85 (1.17; n=186)    2.26 → 0.83      2.30 pp     4.24 · 3.46 · 2.96 · 1.65     0.0909
+  drift 5                75.21 → 79.84 (4.63; n=124)    98.97 → 97.85 (1.12; n=233)    2.27 → 3.54      1.16 pp     1.58 · 2.55 · 2.18 · 2.24     0.0883
+  nível 0.15             74.93 → 77.60 (2.67; n=125)    98.90 → 97.77 (1.13; n=224)    2.29 → 3.10      0.81 pp     1.65 · 1.71 · 2.33 · 1.53     0.0883
+  nível 0.20             74.64 → 80.87 (6.23; n=115)    98.94 → 98.54 (0.40; n=205)    2.32 → 2.60      1.15 pp     1.52 · 1.93 · 2.33 · 1.87     0.0888
+  nível 0.10 + drift 5   74.81 → 76.98 (2.17; n=126)    98.98 → 97.74 (1.24; n=221)    2.25 → 3.36      1.09 pp     1.76 · 2.34 · 2.04 · 1.87     0.0887
+  nível 0.15 + drift 5   74.66 → 80.65 (5.99; n=124)    99.00 → 98.56 (0.44; n=209)    2.32 → 2.94      1.19 pp     2.10 · 1.56 · 2.46 · 2.25     0.0888
+  drift 15 que volta 0.90 74.76 → 79.37 (4.60; n=126)    98.92 → 98.17 (0.75; n=218)    2.26 → 3.16      1.21 pp     2.57 · 1.60 · 2.32 · 1.85     0.0888
+  drift 15 que volta 0.95 74.65 → 80.91 (6.26; n=110)    98.99 → 98.51 (0.48; n=201)    2.27 → 1.43      1.11 pp     2.18 · 1.96 · 2.58 · 1.84     0.0895
+
+Leitura H4 (contra o drift 15):
+  drift 5                70–80% NÃO · D2 sim · D3 NÃO · D4 sim → não passa
+  nível 0.15             70–80% NÃO · D2 sim · D3 NÃO · D4 sim → não passa
+  nível 0.20             70–80% NÃO · D2 sim · D3 sim · D4 sim → não passa
+  nível 0.10 + drift 5   70–80% NÃO · D2 sim · D3 NÃO · D4 sim → não passa
+  nível 0.15 + drift 5   70–80% NÃO · D2 sim · D3 sim · D4 sim → não passa
+  drift 15 que volta 0.90 70–80% NÃO · D2 sim · D3 NÃO · D4 sim → não passa
+  drift 15 que volta 0.95 70–80% NÃO · D2 sim · D3 sim · D4 sim → não passa
+  Passam em H1 a H4: nenhuma.
+
+Ao lado. Por série, erro de calibração em 2022–2026 (pp): A: drift 15 1.17, drift 5 2.19, nível 0.15 1.92, nível 0.20 1.28, nível 0.10 + drift 5 1.85, nível 0.15 + drift 5 1.33, drift 15 que volta 0.90 1.62, drift 15 que volta 0.95 0.76 | B: drift 15 1.99, drift 5 1.80, nível 0.15 1.64, nível 0.20 1.62, nível 0.10 + drift 5 1.51, nível 0.15 + drift 5 1.69, drift 15 que volta 0.90 1.28, drift 15 que volta 0.95 1.62 | C: drift 15 2.21, drift 5 3.13, nível 0.15 2.84, nível 0.20 2.26, nível 0.10 + drift 5 3.11, nível 0.15 + drift 5 2.65, drift 15 que volta 0.90 2.84, drift 15 que volta 0.95 2.32 | D: drift 15 1.66, drift 5 1.56, nível 0.15 1.39, nível 0.20 1.57, nível 0.10 + drift 5 1.56, nível 0.15 + drift 5 1.69, drift 15 que volta 0.90 1.44, drift 15 que volta 0.95 1.44

@@ -184,19 +184,73 @@ ul.premissas li { margin: 4px 0; max-width: 70ch; }
 .direcao .nome small { display: block; font-weight: 500; color: var(--tinta-2); font-size: 0.75rem; }
 .campo { display: grid; gap: 4px; margin: 14px 0; }
 .campo > label, .campo > .rotulo { font-weight: 650; font-size: 0.875rem; }
-.serie28 { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--regua); }
-.serie28 .nome { font-weight: 650; }
-.serie28 .de { font-size: 0.75rem; color: var(--tinta-2); }
-.serie28 .p { font-variant-numeric: tabular-nums; font-weight: 750; font-stretch: 88%; font-size: 1.0625rem; text-align: right; }
-.serie28 .trilho { grid-column: 1 / -1; background: var(--trilho); height: 6px; border-radius: 3px; overflow: hidden; }
-.serie28 .trilho i { display: block; height: 100%; background: var(--bom-hi); }
-.serie28 .trilho i.sobe { background: var(--bom-hi); } .serie28 .trilho i.cai { background: var(--ruim-hi); } .serie28 .trilho i.fica { background: var(--neutro-hi); }
+.serie28 { border-bottom: 1px solid var(--regua); }
+.serie28 .linha { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: center; width: 100%; padding: 8px 0; background: none; border: 0; font: inherit; color: inherit; text-align: left; }
+.serie28 .linha:hover { background: var(--trilho); }
+.serie28.fav .linha { box-shadow: inset 4px 0 0 var(--marca); padding-left: 10px; }
+.serie28.aberta { border-bottom: 2px solid var(--tinta); }
+.serie28 .quem { min-width: 0; }
+.serie28 .linha .nome { font-weight: 650; }
+.serie28 .linha .de { font-size: 0.75rem; color: var(--tinta-2); }
+.serie28 .linha .p { font-variant-numeric: tabular-nums; font-weight: 750; font-stretch: 88%; font-size: 1.0625rem; text-align: right; }
+.serie28 .linha > .trilho { grid-column: 1 / -1; background: var(--trilho); height: 6px; border-radius: 3px; overflow: hidden; }
+.serie28 .linha > .trilho i { display: block; height: 100%; background: var(--bom-hi); }
+.serie28 .linha > .trilho i.sobe { background: var(--bom-hi); } .serie28 .linha > .trilho i.cai { background: var(--ruim-hi); } .serie28 .linha > .trilho i.fica { background: var(--neutro-hi); }
 .grafico { width: 100%; height: auto; display: block; background: var(--superficie); border: 1px solid var(--regua); border-radius: 10px; }
 .grafico text { fill: var(--tinta-2); font-size: 11px; font-family: inherit; }
 .grafico .eixo { stroke: var(--regua); stroke-width: 1; }
 .grafico .serie { stroke: var(--tinta); stroke-width: 2; fill: none; }
 .grafico circle { fill: var(--superficie); stroke: var(--tinta); stroke-width: 2; }
 .grafico .valor { fill: var(--tinta); font-weight: 700; font-size: 12px; }
+
+/* ------------------------------------------------------------------ nome, ordenação e detalhe */
+/* sigla do estado (ou do país) ao lado do nome: quando o nome não cabe, quem encolhe é ele */
+.nome-clube { display: inline-flex; align-items: baseline; gap: 4px; min-width: 0; max-width: 100%; vertical-align: bottom; }
+.nome-clube .n { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.uf { flex: none; font-size: 0.6875rem; font-weight: 500; color: var(--tinta-2); letter-spacing: 0.02em; }
+h2 .uf { font-size: 0.8125rem; }
+/* cabeçalho que ordena */
+.ord { background: none; border: 0; padding: 0; margin: 0; font: inherit; color: inherit; letter-spacing: inherit; display: inline-flex; align-items: baseline; gap: 1px; }
+.ord .seta { font-size: 0.75em; line-height: 1; }
+th.ordenada { color: var(--tinta); }
+th.ordenada .ord { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+th.sem-regua { border-bottom: 0; }
+th.grupo-col { text-align: center; border-bottom: 1px solid var(--regua); }
+/* linha que abre um detalhe */
+tr.abre { cursor: pointer; }
+tr.abre:hover th, tr.abre:hover td:not(.chance) { background: var(--trilho); }
+.abre-nome { background: none; border: 0; padding: 0; margin: 0; font: inherit; color: inherit; text-align: left; display: inline-flex; align-items: baseline; gap: 6px; max-width: 100%; min-width: 0; }
+.abre-nome::after { content: '+'; flex: none; color: var(--tinta-2); font-weight: 500; }
+.abre-nome[aria-expanded='true']::after { content: '−'; }
+tr.aberta th, tr.aberta td { border-bottom-color: transparent; }
+tr.detalhe > td { white-space: normal; text-align: left; padding: 4px 12px 16px; background: var(--fundo); border-bottom: 2px solid var(--tinta); font-stretch: 100%; }
+.detalhe h4 { margin: 14px 0 6px; font-size: 0.8125rem; font-weight: 650; color: var(--tinta-2); }
+.detalhe .barras { grid-template-columns: minmax(7em, 46%) 1fr 3em; }
+.detalhe .cartoes { margin: 8px 0; }
+.detalhe .metricas { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px 14px; }
+.detalhe .metrica b { font-size: 1.125rem; }
+.cartoes.estreitos { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
+.cartoes.estreitos .barras { grid-template-columns: minmax(5.2em, auto) 1fr 3em; }
+.serie28 .detalhe { padding: 0 0 14px; }
+/* posição na liga: uma barra por posição */
+.posicoes-caixa { margin: 8px 0 0; }
+.posicoes { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 2px; align-items: end; height: 52px; border-bottom: 1px solid var(--regua); }
+.posicoes i { display: block; background: var(--neutro-hi); border-radius: 2px 2px 0 0; min-height: 2px; }
+.posicoes i.bom { background: var(--bom-hi); } .posicoes i.ruim { background: var(--ruim-hi); }
+.posicoes-eixo { display: flex; justify-content: space-between; font-size: 0.6875rem; color: var(--tinta-2); }
+/* faixa de pontos no ranking */
+.faixas { display: grid; gap: 6px; margin: 6px 0; }
+.faixa { display: grid; grid-template-columns: minmax(7.5em, 34%) 1fr; gap: 10px; align-items: center; font-size: 0.8125rem; color: var(--tinta-2); }
+.faixa.foco { color: var(--tinta); font-weight: 650; }
+.faixa .quem { display: flex; gap: 5px; min-width: 0; align-items: baseline; }
+.faixa .lugar { flex: none; font-variant-numeric: tabular-nums; }
+.faixa .trilho { position: relative; height: 14px; }
+.faixa .trilho i { position: absolute; top: 50%; transform: translateY(-50%); display: block; }
+.faixa .fina { height: 2px; background: var(--tinta-2); }
+.faixa .grossa { height: 10px; border-radius: 3px; background: var(--neutro-hi); }
+.faixa.foco .grossa { background: var(--bom-hi); }
+.faixa .meio { width: 2px; height: 14px; background: var(--tinta); margin-left: -1px; }
+.faixa.escala .trilho { display: flex; justify-content: space-between; height: auto; font-size: 0.6875rem; font-variant-numeric: tabular-nums; }
 
 @media (min-width: 720px) {
   /* topo, navegação e conteúdo na mesma coluna de 980px */
@@ -219,7 +273,12 @@ ul.premissas li { margin: 4px 0; max-width: 70ch; }
   .projecao .col-chance { width: 2.75em; }
   .chance { min-width: 0; }
   .clube .selo { display: none; }
+  /* a seta da ordenação sobe para cima do rótulo: ao lado dele não cabe na coluna */
+  th.ordenada { position: relative; }
+  th.ordenada .ord .seta { position: absolute; top: -1px; right: 3px; font-size: 0.625rem; }
+  th.ordenada.clube .ord .seta { position: static; font-size: 0.75em; }
+  .detalhe .metricas { grid-template-columns: 1fr 1fr; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .chance, .barras .trilho i, .serie28 .trilho i { transition: background-color 0.2s, width 0.25s; }
+  .chance, .barras .trilho i, .serie28 .linha > .trilho i { transition: background-color 0.2s, width 0.25s; }
 }

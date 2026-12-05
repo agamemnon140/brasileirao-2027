@@ -1,0 +1,19 @@
+{
+  "_obs": "Editado à mão em 04/12/2026. Os 50 primeiros do Ranking de Clubes da Conmebol de 2026, publicado em 15/12/2025: é o último que existe. O de 2027, que vale para os sorteios de 2027, sai em dezembro de 2026; quando sair, trocar a lista e as datas. Serve só para montar os potes dos sorteios da Libertadores e da Sul-Americana. Os nomes são os do simulador para quem joga uma das duas copas em 2027; os outros ficam como a imprensa escreveu e não são usados.",
+  "fonte": "Ranking de Clubes da Conmebol de 2026",
+  "publicadoEm": "2025-12-15",
+  "fontes": ["https://diariodonordeste.verdesmares.com.br/opiniao/colunistas/alexandre-mota/conmebol-divulga-o-ranking-de-clubes-de-2026-veja-posicoes-de-ceara-e-fortaleza-1.3718866", "https://www.90min.com/pt-br/30-melhores-clubes-ranking-conmebol"],
+  "campeaoDaLibertadores": "Palmeiras",
+  "ranking": [
+    ["Palmeiras", "BRA"], ["Flamengo", "BRA"], ["River Plate", "ARG"], ["Boca Juniors", "ARG"], ["Peñarol", "URU"],
+    ["Atlético-MG", "BRA"], ["São Paulo", "BRA"], ["Nacional-URU", "URU"], ["Racing", "ARG"], ["LDU", "ECU"],
+    ["Fluminense", "BRA"], ["Athletico-PR", "BRA"], ["Internacional", "BRA"], ["Grêmio", "BRA"], ["Olimpia", "PAR"],
+    ["Independiente del Valle", "ECU"], ["Libertad", "PAR"], ["Estudiantes", "ARG"], ["Botafogo", "BRA"], ["Cerro Porteño", "PAR"],
+    ["Lanús", "ARG"], ["Corinthians", "BRA"], ["Bolívar", "BOL"], ["Independiente", "ARG"], ["Colo-Colo", "CHI"],
+    ["Vélez Sarsfield", "ARG"], ["Santos", "BRA"], ["Barcelona-ECU", "ECU"], ["Cruzeiro", "BRA"], ["Atlético Nacional", "COL"],
+    ["Fortaleza", "BRA"], ["Universitario", "PER"], ["Defensa y Justicia", "ARG"], ["Junior", "COL"], ["Universidad Católica-CHI", "CHI"],
+    ["América de Cali", "COL"], ["San Lorenzo", "ARG"], ["Sporting Cristal", "PER"], ["Universidad de Chile", "CHI"], ["Alianza Lima", "PER"],
+    ["The Strongest", "BOL"], ["Emelec", "ECU"], ["Red Bull Bragantino", "BRA"], ["Guaraní-PAR", "PAR"], ["Independiente Medellín", "COL"],
+    ["Talleres", "ARG"], ["Argentinos Juniors", "ARG"], ["Rosario Central", "ARG"], ["Melgar", "PER"], ["Deportivo Táchira", "VEN"]
+  ]
+}

@@ -112,8 +112,10 @@ mudou: a força de partida da Série D não usa a campanha do ano anterior.
 
 ## O que sai (20.000 temporadas)
 
-- **Libertadores de 2028**: Flamengo 72% (60% nos grupos), Palmeiras 63%, Cruzeiro 62%,
-  Fluminense 50%, Bahia 48%, Athletico-PR 44%, Santos 43%. Em média 7,8 brasileiros.
+- **Libertadores de 2028**: Flamengo 72% (59% nos grupos), Palmeiras 64%, Cruzeiro 62%,
+  Fluminense 50%, Bahia 49%, Athletico-PR 44%, Santos 43%. Em média 7,8 brasileiros. A vaga
+  do Flamengo vem pelo Brasileiro em 41% das temporadas, pela Copa do Brasil em 17% e como
+  campeão continental em 13%.
 - **Sul-Americana de 2028**: quase plana, com quinze clubes entre 30% e 33%.
 - **Série D de 2028**: 151 clubes com 1% ou mais. Das 96 vagas, 2 são de quem cai da Série
   C, 62,7 das federações, 8,8 da 3ª fase da Série D e 21,2 do ranking; 1,3 fica sem dono.
@@ -123,9 +125,27 @@ mudou: a força de partida da Série D não usa a campanha do ano anterior.
 - **Copa do Brasil de 2028**: 97 clubes com 99% ou mais. Vaga do Nordeste: Sport 43%,
   Vitória 26%, Fortaleza 22%, ABC 13% (os dois do meio só se caírem da Série A).
 - **Estados**: São Paulo passa de 7 para 6,2 clubes na Série A, em média; Pernambuco, de 0
-  para 0,5.
+  para 0,5. São Paulo na Série A de 2028: 4 clubes em 5% das temporadas, 5 em 21%, 6 em 35%,
+  7 em 28%, 8 em 10% e 9 em 1%.
 - **Ranking**: Flamengo (1º a 3º) e Palmeiras (1º a 4º); depois Cruzeiro, Atlético-MG,
-  Corinthians e Vasco, separados por menos de 70 pontos.
+  Corinthians e Vasco, separados por menos de 70 pontos. Flamengo: 10.440 pontos já contados
+  de 2023 a 2026 e de 14.125 a 16.445 no total, em 8 de cada 10 temporadas.
+
+## Detalhe por clube e por estado (04/12/2026)
+
+Toda linha da área 2028 abre um detalhe. O que o motor passou a guardar para isso:
+
+| Campo | Onde | O que é |
+|---|---|---|
+| `estados[].dist.{A,B,C,D}` | por estado e série | `{ de, p }`: em que percentual das temporadas o estado tem `de`, `de + 1`... clubes na série. As pontas com menos de 0,05% ficam fora; a tela esconde o que tem menos de 0,5% |
+| `ranking[].ja` | por clube | pontos já contados de 2023 a 2026, com os pesos de 2028 (sem a final da Copa do Brasil de 2026, enquanto ela não entra) |
+| `ranking[].q` | por clube | o total em sete quantis (5, 10, 25, 50, 75, 90 e 95%), em faixas de 10 pontos |
+| `ranking[].p50` | por clube | a posição da temporada do meio |
+| `libertadores[].via` | por clube | por onde vem a vaga: `titulo` (campeão da Libertadores ou da Sul-Americana de 2027), `copa` (campeão ou vice da Copa do Brasil) e `brasileiro`; somam a chance de ir |
+
+O detalhe das séries e das copas usa também a projeção de 2027 do clube (posição na liga e
+pontos). Nada disso mudou a conta: os totais de antes saem iguais, a menos do efeito dos
+potes nas copas continentais.
 
 ## Limites
 

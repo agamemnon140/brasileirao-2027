@@ -18,7 +18,7 @@ estaduais no segundo semestre (a Copa MS, por exemplo, vai de 28/10 a 06/12).
 
 | Quando | O que buscar | Como fica o arquivo |
 |---|---|---|
-| seg 04/01/2027 | Quem joga a 1ª divisão de cada um dos 26 estaduais fora de São Paulo. De passagem: a final da Copa do Brasil de 2026 e o RNC 2027 da CBF (ver "Ranking" abaixo). | estados em `participantes` |
+| seg 04/01/2027 | Quem joga a 1ª divisão de cada um dos 26 estaduais fora de São Paulo. De passagem: a final da Copa do Brasil de 2026, o RNC 2027 da CBF e o ranking da Conmebol de dezembro de 2026 (ver "Ranking" abaixo). | estados em `participantes` |
 | seg 08/02/2027 | Classificação parcial: quem já caiu (posição final) e quem segue vivo (ordem do momento). | estados em `em_andamento` |
 | seg 08/03/2027 | Classificação final dos estaduais encerrados até 07/03 e a fila de cada federação para a Série D de 2028. | estados em `encerrado` |
 | seg 05/04/2027 | Os estaduais que acabam depois (sem clube da Série A) e o que ficou pendente. | os que faltavam em `encerrado` |
@@ -133,7 +133,7 @@ D e Copa do Brasil de 2028 dos clubes mais afetados) e as pendências. O merge �
 
 ## Ranking
 
-Duas pendências do ranking fecham de passagem no primeiro momento (04/01/2027):
+Três pendências de ranking fecham de passagem no primeiro momento (04/01/2027):
 
 - **Final da Copa do Brasil de 2026** (Grêmio × Palmeiras, 06/12/2026). Pedir a coleta
   (`scripts/coleta/pedido.json` com `{"comp": "CB", "anos": "2026-2026"}` num ramo
@@ -144,3 +144,13 @@ Duas pendências do ranking fecham de passagem no primeiro momento (04/01/2027):
   Conferir os 20 primeiros e os clubes citados em `MANUAL` de
   `scripts/fontes/ranking_ano_a_ano.mjs` (uniões de id de 2026, colocação do playoff da
   Série D de 2026). Divergência não se corrige no escuro: registrar e avisar o dono.
+- **Ranking de clubes da Conmebol de 2027** (incluído em 04/12/2026). Os potes dos sorteios da
+  Libertadores e da Sul-Americana usam `data/2027/fontes/ranking_conmebol.json`, hoje com o
+  ranking de 15/12/2025. A Conmebol publica o novo em meados de dezembro de 2026, perto do
+  sorteio das fases preliminares. Trocar a lista (os 50 primeiros, com os nomes do simulador
+  para quem joga uma das duas copas em 2027), `publicadoEm`, `fonte` e `fontes`, e conferir
+  `campeaoDaLibertadores`. No mesmo passo, rever `fontes/continentais_participantes.json`: as
+  vagas que ainda estavam sem nome e as fases de entrada marcadas como premissa. Depois
+  `npm run compor`, `npm test` e `node scripts/projetar.mjs --gravar`. Se o sorteio dos grupos
+  já tiver saído, os grupos de verdade ainda não entram por aqui: isso é parte da ingestão das
+  copas e vai para as pendências.

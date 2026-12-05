@@ -107,7 +107,7 @@ export function preparar(comp, estado, cfg = CFG_MODELO, reais = []) {
   for (const j of jogos || pares) { porTime[j.c ?? j.a]++; porTime[j.f ?? j.b]++; }
   const rodadas = Math.max(...(jogos || pares).map(j => j.r));
   const grupos = comp.grupos ? comp.grupos.map(g => g.times.map(t => idx[t])) : null;
-  return { comp, times, n, idx, todos: times.map((_, i) => i), at0, df0, gols, jogos, pares, fixos, rodadaReal, rodadas, maxJogos: Math.max(...porTime), sigma: cfg.drift, grupos, nPos: grupos ? grupos[0].length : n };
+  return { comp, times, n, idx, todos: times.map((_, i) => i), at0, df0, gols, jogos, pares, fixos, rodadaReal, rodadas, maxJogos: Math.max(...porTime), sigma: cfg.drift, volta: cfg.volta ?? 1, grupos, nPos: grupos ? grupos[0].length : n };
 }
 
 // ------------------------------------------------------------------------- formatos
@@ -135,7 +135,7 @@ const FORMATOS = {
     const T2 = novaCampanha(n), ch2 = chaves(n, S.rndD);
     const jogos = grupos.flatMap((g, gi) => turnoEReturno(g).map(j => ({ c: j.casa, f: j.fora, r: S.rodadas + j.rodada, grupo: gi }))).sort((a, b) => a.r - b.r);
     const reg = S.det ? [] : null;
-    faseDeLiga({ n, jogos, fixos: null, at: S.at, df: S.df, gols: S.gols, sigma: S.sigma, rodadaReal: S.rodadaReal, rnd: S.rnd, T: T2, registro: reg });
+    faseDeLiga({ n, jogos, fixos: null, at: S.at, df: S.df, gols: S.gols, sigma: S.sigma, volta: S.volta, base: S.base, rodadaReal: S.rodadaReal, rnd: S.rnd, T: T2, registro: reg });
     const final2 = grupos.map(g => ordenar(T2, g, 'cbf', ch2));
     // a final: decide em casa quem somou mais pontos nas duas fases; no empate, a 1ª fase
     const [x, y] = [final2[0][0], final2[1][0]], tot = i => S.T.P[i] + T2.P[i], pos = i => ord.indexOf(i);
@@ -193,10 +193,11 @@ export function temporada(prep, rnd, rndD, registrar = false) {
     const mandos = sortearMandos(prep.todos, prep.pares.map(p => [p.a, p.b]), rnd);
     jogos = mandos.map(([c, f], k) => ({ c, f, r: prep.pares[k].r }));
   }
-  faseDeLiga({ n, jogos, fixos: prep.fixos, at, df, gols: prep.gols, sigma: prep.sigma, rodadaReal: prep.rodadaReal, rnd, T, registro: det?.liga });
+  const base = { at0: prep.at0, df0: prep.df0 }; // para onde o drift volta, quando volta (cfg.volta < 1)
+  faseDeLiga({ n, jogos, fixos: prep.fixos, at, df, gols: prep.gols, sigma: prep.sigma, volta: prep.volta, base, rodadaReal: prep.rodadaReal, rnd, T, registro: det?.liga });
   const ord = ordenar(T, prep.todos, comp.desempate, chave), ptsLiga = Int16Array.from(T.P);
   const liga = det ? ord.map(i => ({ i, P: T.P[i], J: T.J[i], V: T.V[i], SG: T.SG[i], GP: T.GP[i] })) : null;
-  const r = FORMATOS[comp.formato]({ comp, prep, n, at, df, T, ord, chave, rnd, rndD, det, gols: prep.gols, sigma: prep.sigma, rodadaReal: prep.rodadaReal, rodadas: prep.rodadas });
+  const r = FORMATOS[comp.formato]({ comp, prep, n, at, df, T, ord, chave, rnd, rndD, det, gols: prep.gols, sigma: prep.sigma, volta: prep.volta, base, rodadaReal: prep.rodadaReal, rodadas: prep.rodadas });
   return { ord, pos: r.pos || null, ptsLiga, ev: r.ev, cruz: r.cruz, geral: r.geral || null, detalhe: det && { ...det, classificacao: prep.grupos ? [] : liga } };
 }
 
@@ -206,7 +207,8 @@ const pctl = (h, base, tam, total, q) => { const alvo = Math.floor(total * q); l
 
 // N temporadas. Por time, em percentual: distribuição de posição na fase de liga, chance de
 // cada zona da tabela e de cada evento do formato, pontos (média e percentis) e adversários
-// prováveis em cada fase. `cortes`: os pontos de quem ficou na borda de cada zona.
+// prováveis em cada fase. `cortes`: os pontos de quem ficou na borda de cada zona; na zona
+// de queda, os do último que se salva (o 16º da Série A), que é a conta que o torcedor faz.
 export function simMC(comp, estado, { nS, seed = 2027, reais = [], cfg = CFG_MODELO } = {}) {
   const prep = preparar(comp, estado, cfg, reais), { n, times } = prep, nPos = prep.nPos, tam = 3 * prep.maxJogos + 1;
   const rnd = mulberry32(seed), rndD = mulberry32((seed ^ 0x5bd1e995) >>> 0);
@@ -232,7 +234,7 @@ export function simMC(comp, estado, { nS, seed = 2027, reais = [], cfg = CFG_MOD
   // ordem da lista: pontos esperados na fase de liga; nas copas, quem vai mais longe
   if (comp.tipo === 'copa') { const escada = EVENTOS[comp.formato].map(e => e[0]).filter(k => k !== 'sula').reverse(); linhas.sort((a, b) => { for (const k of escada) { const d = (b.ev[k] || 0) - (a.ev[k] || 0); if (d) return d; } return 0; }); }
   else linhas.sort((a, b) => b.pts - a.pts);
-  const cortes = comp.zonas.map(z => { const pos = z.tom === 'ruim' ? z.de : z.ate, b = (pos - 1) * tam, tt = total(histPos, b); return { zona: z.id, pos, p10: pctl(histPos, b, tam, tt, 0.1), p50: pctl(histPos, b, tam, tt, 0.5), p90: pctl(histPos, b, tam, tt, 0.9) }; });
+  const cortes = comp.zonas.map(z => { const pos = z.tom === 'ruim' ? z.de - 1 : z.ate, b = (pos - 1) * tam, tt = total(histPos, b); return { zona: z.id, pos, p10: pctl(histPos, b, tam, tt, 0.1), p50: pctl(histPos, b, tam, tt, 0.5), p90: pctl(histPos, b, tam, tt, 0.9) }; });
   return { id: comp.id, nS, seed, mandoSorteado: !prep.jogos, tabelaOficial: !!comp.tabela, jogosRealizados: prep.fixos ? prep.fixos.filter(Boolean).length : 0, linhas, cortes };
 }
 

@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react';
 import { ENTRADAS, PUBLICADA, EVOLUCAO, COMPETICOES } from './dados.js';
 import { colunasDe, valorDe, comNumeros } from '../engine/projecao.mjs';
 import { umaTemporada, chancesDoClube } from '../engine/competicoes.mjs';
-import { pct, num1, comSinal, dataBR, diaBR, hojeISO, curto, seloDoClube, paisDoClube, Chance, Delta, Troca, EscolherClube, Barras } from './pecas.jsx';
+import { pct, num1, comSinal, dataBR, diaBR, hojeISO, curto, seloDoClube, paisDoClube, Nome, useOrdem, ThOrd, DICA_ORDEM, Chance, Delta, Troca, EscolherClube, Barras } from './pecas.jsx';
 
 const ord = n => `${n}º`;
 const noComp = (comp, t) => (t && comp.times.includes(t) ? t : null);
@@ -23,7 +23,7 @@ function Matriz({ comp, linhas, favorito }) {
             const max = Math.max(...l.posF);
             return (
               <tr key={l.time} className={l.time === favorito ? 'favorito' : ''}>
-                <th scope="row" className="clube">{l.time}</th>
+                <th scope="row" className="clube"><Nome t={l.time} /></th>
                 {l.posF.map((v, i) => (
                   <td key={i} className={`chance ${tomDaPos(i + 1)}${v / max > 0.58 ? ' forte' : ''}`} style={{ '--f': Math.round(Math.min(1, v / Math.max(max, 12)) * 100), borderRight: fimDeZona.has(i + 1) || inicioDeQueda.has(i + 1) ? '2px solid var(--tinta)' : undefined }} title={`${l.time}, ${ord(i + 1)}: ${num1(v)}%`}>{v >= 1 ? Math.round(v) : ''}</td>
                 ))}
@@ -49,7 +49,16 @@ function Projecao({ comp, proj, favorito }) {
     if (continental && quem === 'br') L = L.filter(l => !paisDoClube(l.time));
     return L;
   }, [proj, comp, grupo, quem]);
-  const LIMITE = 40, cortar = !tudo && linhas.length > LIMITE + 8, visiveis = cortar ? linhas.slice(0, LIMITE) : linhas;
+  // Ordenar por qualquer coluna (por queda, por exemplo). Na visão de variação, a ordem é a da variação.
+  const o = useOrdem(), variando = ver === 'variacao' && !!anterior;
+  const valorDaColuna = id => {
+    if (id === 'clube') return l => l.time;
+    const k = id === 'pts' ? 0 : 1 + cols.findIndex(c => c.id === id), atual = id === 'pts' ? l => l.pts : l => valorDe(l, cols[k - 1]);
+    if (k < 0 || (id !== 'pts' && k === 0)) return null;
+    return variando ? l => { const a = anterior.times[l.time]; return a && a[k] !== null ? atual(l) - a[k] : -Infinity; } : atual;
+  };
+  const ordenadas = o.aplicar(linhas, valorDaColuna), nomeDaOrdem = o.ordem && (o.ordem.col === 'clube' ? 'nome' : o.ordem.col === 'pts' ? 'pontos esperados' : cols.find(c => c.id === o.ordem.col)?.rotulo.toLowerCase());
+  const LIMITE = 40, cortar = !tudo && ordenadas.length > LIMITE + 8, visiveis = cortar ? ordenadas.slice(0, LIMITE) : ordenadas;
   // A cor compara os clubes dentro da coluna, com um piso para a escala: numa coluna em que
   // todos têm chance parecida (Sul-Americana, playoff) ninguém fica com a cor cheia.
   const maximos = cols.map(c => Math.max(c.tom === 'neutro' ? 60 : 25, ...proj.linhas.map(l => valorDe(l, c))));
@@ -70,7 +79,7 @@ function Projecao({ comp, proj, favorito }) {
       <div className="rolagem">
         <table className="projecao">
           <thead>
-            <tr><th className="pos" /><th className="clube">Clube</th>{!copa && <th className="col-pts" title={comp.grupos ? 'Pontos esperados na fase de grupos' : 'Pontos esperados na fase de liga'}>Pts</th>}{cols.map(c => <th key={c.id} className="col-chance" title={c.rotulo}>{curto(c)}</th>)}</tr>
+            <tr><th className="pos" /><ThOrd id="clube" o={o} dir={1} className="clube">Clube</ThOrd>{!copa && <ThOrd id="pts" o={o} className="col-pts" title={comp.grupos ? 'Pontos esperados na fase de grupos' : 'Pontos esperados na fase de liga'}>Pts</ThOrd>}{cols.map(c => <ThOrd key={c.id} id={c.id} o={o} className="col-chance" title={c.rotulo}>{curto(c)}</ThOrd>)}</tr>
           </thead>
           <tbody>
             {visiveis.map((l, i) => {
@@ -78,7 +87,7 @@ function Projecao({ comp, proj, favorito }) {
               return (
                 <tr key={l.time} className={l.time === favorito ? 'favorito' : ''}>
                   <td className="pos">{i + 1}</td>
-                  <th scope="row" className="clube">{l.time}{comSelo && <span className="selo">{seloDoClube(l.time)}</span>}</th>
+                  <th scope="row" className="clube"><Nome t={l.time} />{comSelo && seloDoClube(l.time) && <span className="selo">{seloDoClube(l.time)}</span>}</th>
                   {ver === 'chances' || !a
                     ? <>{!copa && <td className="pts" title={`${l.p10} a ${l.p90} pontos em 8 de cada 10 temporadas`}>{num1(l.pts)}</td>}{cols.map((c, k) => <Chance key={c.id} v={valorDe(l, c)} max={maximos[k]} tom={c.tom} />)}</>
                     : <>{!copa && <td className="pts">{comSinal(l.pts - a[0])}</td>}{cols.map((c, k) => <Delta key={c.id} v={a[k + 1] === null ? null : valorDe(l, c) - a[k + 1]} bomSubir={c.tom !== 'ruim'} />)}</>}
@@ -88,8 +97,8 @@ function Projecao({ comp, proj, favorito }) {
           </tbody>
         </table>
       </div>
-      {cortar && <p><button type="button" className="botao" onClick={() => setTudo(true)}>Mostrar os outros {linhas.length - LIMITE} clubes</button></p>}
-      <p className="estado">Chances em %. A cor compara os clubes dentro de cada coluna. {ordem}</p>
+      {cortar && <p><button type="button" className="botao" onClick={() => setTudo(true)}>Mostrar os outros {ordenadas.length - LIMITE} clubes</button></p>}
+      <p className="estado">Chances em %. A cor compara os clubes dentro de cada coluna. {o.ordem ? `Ordem por ${nomeDaOrdem}, ${o.ordem.col === 'clube' ? (o.ordem.dir > 0 ? 'de A a Z' : 'de Z a A') : o.ordem.dir < 0 ? 'do maior para o menor' : 'do menor para o maior'}.` : ordem} {DICA_ORDEM}</p>
 
       {nPos > 0 && (
         <details>
@@ -106,10 +115,10 @@ function Projecao({ comp, proj, favorito }) {
           <div className="dentro">
             <ul className="premissas">
               {proj.cortes.filter(c => c.zona !== 'titulo' || comp.formato === 'pontosCorridos').map(c => { const z = comp.zonas.find(x => x.id === c.zona); return (
-                <li key={c.zona}>{z.tom === 'ruim' ? `Queda: o ${ord(c.pos)}, primeiro a cair, faz` : `${z.rotulo}: o ${ord(c.pos)} faz`} <strong>{c.p50} pontos</strong> na temporada do meio, e entre {c.p10} e {c.p90} em 8 de cada 10.</li>
+                <li key={c.zona}>{z.tom === 'ruim' ? `Para não cair: o ${ord(c.pos)}, último a se salvar, faz` : `${z.rotulo}: o ${ord(c.pos)} faz`} <strong>{c.p50} pontos</strong> na temporada do meio, e entre {c.p10} e {c.p90} em 8 de cada 10.</li>
               ); })}
             </ul>
-            {comp.tipo === 'liga' && !comp.grupos && !proj.jogosRealizados && <p className="pequeno apagado">Antes da 1ª rodada o modelo espalha os pontos mais do que os campeonatos reais: conferida com 2022 a 2026, o primeiro rebaixado sai de 2 a 6 pontos abaixo do que aconteceu, e o campeão, de 4 a 9 acima. As chances de cada zona não têm esse desvio.</p>}
+            {comp.tipo === 'liga' && !comp.grupos && !proj.jogosRealizados && <p className="pequeno apagado">Antes da 1ª rodada o modelo espalha os pontos mais do que os campeonatos reais: conferido com 2022 a 2026, o último a se salvar das Séries A e B sai de 3 a 4 pontos abaixo do que aconteceu, e o campeão das Séries A a C, de 4 a 9 acima. {comp.id === 'A' ? 'O excesso chega às pontas das chances: em 20 temporadas da Série A (2007 a 2026), o modelo anunciava 9 quedas entre os quatro primeiros do ano anterior e houve 2. A correção está medida e espera decisão: veja Ajustes, incerteza presa.' : 'No conjunto das zonas, as chances conferem com o que aconteceu.'}</p>}
           </div>
         </details>
       )}
@@ -147,12 +156,12 @@ function Jogo({ j, comp, eSe, rotuloComp }) {
     <div className={`jogo${digitado ? ' digitado' : ''}`}>
       <div className="meta"><span>{rotuloComp ? `${rotuloComp}, ` : ''}rodada {j.rodada}{j.data ? `, ${diaBR(j.data)}` : ''}</span><span>{digitado ? 'placar digitado por você' : real ? 'encerrado' : `gols esperados ${num1(j.lC)} a ${num1(j.lF)}`}</span></div>
       <div className="times">
-        <span>{j.casa}</span>
+        <span><Nome t={j.casa} /></span>
         <span className="placar">
           {real ? <><span className="real">{j.placar[0]}</span><span>×</span><span className="real">{j.placar[1]}</span></>
             : <><input type="number" inputMode="numeric" min="0" max="19" value={gc} onChange={e => mudar(e.target.value, gf)} aria-label={`Gols do ${j.casa}`} /><span>×</span><input type="number" inputMode="numeric" min="0" max="19" value={gf} onChange={e => mudar(gc, e.target.value)} aria-label={`Gols do ${j.fora}`} /></>}
         </span>
-        <span className="fora">{j.fora}</span>
+        <span className="fora"><Nome t={j.fora} /></span>
       </div>
       {!real && !digitado && <Tres pH={j.pH} pD={j.pD} pA={j.pA} />}
     </div>
@@ -165,6 +174,8 @@ function SemTabela({ comp, proj, estado, favorito }) {
   const [clube, setClube] = useState(noComp(comp, favorito) || proj.linhas[0].time), copa = comp.tipo === 'copa';
   const adversarios = useMemo(() => (comp.grupos ? comp.grupos.find(g => g.times.includes(clube)).times : comp.times).filter(t => t !== clube), [comp, clube]);
   const linhas = useMemo(() => chancesDoClube(comp, estado, clube, adversarios).sort((a, b) => a.casa[0] - b.casa[0]), [comp, estado, clube, adversarios]);
+  const o = useOrdem(), COLS = [['casa', 0, 'V', 'bom'], ['casa', 1, 'E', 'neutro'], ['casa', 2, 'D', 'ruim'], ['fora', 0, 'V', 'bom'], ['fora', 1, 'E', 'neutro'], ['fora', 2, 'D', 'ruim']];
+  const ordenadas = o.aplicar(linhas, id => (id === 'clube' ? l => l.t : (c => c && (l => l[c[0]][c[1]]))(COLS.find(c => c[0] + c[1] === id))));
   return (
     <>
       <div className="vazio">
@@ -176,17 +187,19 @@ function SemTabela({ comp, proj, estado, favorito }) {
       <div className="ferramentas"><EscolherClube valor={clube} onChange={setClube} clubes={[...comp.times].sort((a, b) => a.localeCompare(b, 'pt-BR'))} /></div>
       <div className="rolagem">
         <table>
-          <thead><tr><th className="clube">{clube} contra</th><th colSpan="3">em casa: V, E, D</th><th colSpan="3">fora: V, E, D</th></tr></thead>
+          <thead>
+            <tr><th className="sem-regua" /><th colSpan="3" className="grupo-col">em casa</th><th colSpan="3" className="grupo-col">fora</th></tr>
+            <tr><ThOrd id="clube" o={o} dir={1} className="clube">{clube} contra</ThOrd>{COLS.map(c => <ThOrd key={c[0] + c[1]} id={c[0] + c[1]} o={o} title={`${c[0] === 'casa' ? 'Em casa' : 'Fora'}: ${{ V: 'vitória', E: 'empate', D: 'derrota' }[c[2]]}`}>{c[2]}</ThOrd>)}</tr>
+          </thead>
           <tbody>
-            {linhas.map(l => (
-              <tr key={l.t}><th scope="row" className="clube">{l.t}</th>
-                <Chance v={l.casa[0]} tom="bom" /><Chance v={l.casa[1]} tom="neutro" /><Chance v={l.casa[2]} tom="ruim" />
-                <Chance v={l.fora[0]} tom="bom" /><Chance v={l.fora[1]} tom="neutro" /><Chance v={l.fora[2]} tom="ruim" /></tr>
+            {ordenadas.map(l => (
+              <tr key={l.t}><th scope="row" className="clube"><Nome t={l.t} /></th>
+                {COLS.map(c => <Chance key={c[0] + c[1]} v={l[c[0]][c[1]]} tom={c[3]} />)}</tr>
             ))}
           </tbody>
         </table>
       </div>
-      <p className="estado">Do adversário mais difícil para o mais fácil, pela chance de vitória em casa.</p>
+      <p className="estado">{o.ordem ? 'Na ordem da coluna escolhida.' : 'Do adversário mais difícil para o mais fácil, pela chance de vitória em casa.'} V, E e D: vitória, empate e derrota do {clube}. {DICA_ORDEM}</p>
     </>
   );
 }
@@ -266,7 +279,7 @@ function MataMata({ comp, proj, favorito }) {
             <h3>{nome}</h3>
             <div className="vaga">
               {/* quem já entra direto na fase (100%) fica fora da lista: ela mostra quem disputa a vaga */}
-              {[...proj.linhas].filter(x => (x[de][id] || 0) < 99.95).sort((a, b) => (b[de][id] || 0) - (a[de][id] || 0)).slice(0, 8).map(x => <div className="cand" key={x.time} style={x.time === favorito ? { fontWeight: 750 } : undefined}><span>{x.time}</span><span>{pct(x[de][id] || 0)}%</span></div>)}
+              {[...proj.linhas].filter(x => (x[de][id] || 0) < 99.95).sort((a, b) => (b[de][id] || 0) - (a[de][id] || 0)).slice(0, 8).map(x => <div className="cand" key={x.time} style={x.time === favorito ? { fontWeight: 750 } : undefined}><span><Nome t={x.time} /></span><span>{pct(x[de][id] || 0)}%</span></div>)}
             </div>
           </div>
         ))}
@@ -277,7 +290,7 @@ function MataMata({ comp, proj, favorito }) {
         {Object.entries(l.adv).map(([fase, lista]) => (
           <div className="cartao" key={fase}>
             <h3>{nomeDaFase(comp, fase)}</h3>
-            {lista.length ? <Barras linhas={lista.slice(0, 6).map(([t, v]) => [t, v, 'neutro'])} max={Math.max(lista[0][1], 1)} /> : <p className="apagado pequeno">Não chegou a esta fase em nenhuma temporada sorteada.</p>}
+            {lista.length ? <Barras linhas={lista.slice(0, 6).map(([t, v]) => [t, v, 'neutro', <Nome t={t} />])} max={Math.max(lista[0][1], 1)} /> : <p className="apagado pequeno">Não chegou a esta fase em nenhuma temporada sorteada.</p>}
           </div>
         ))}
       </div>
@@ -309,6 +322,7 @@ function Temporada({ comp, estado, eSe, favorito, inicial }) {
   const longo = T.fases.length > 8, blocos = [];
   if (longo) for (const f of T.fases) { const u = blocos.at(-1); if (u && u.fase === f.fase) u.itens.push(f); else blocos.push({ fase: f.fase, itens: [f] }); }
   const passam = comp.grupos ? comp.zonas[0].ate : 2;
+  const o = useOrdem(), classificacao = o.aplicar(T.classificacao.map((x, i) => ({ ...x, lugar: i + 1 })), id => (id === 'clube' ? x => x.time : ['P', 'J', 'V', 'SG', 'GP'].includes(id) ? x => x[id] : null));
   return (
     <>
       <p>Uma temporada sorteada, do primeiro jogo ao último. É um dos futuros possíveis, não o mais provável: as chances saem de {PUBLICADA.nS.toLocaleString('pt-BR')} destas.{comp.tipo === 'copa' ? ' Os confrontos desta temporada também foram sorteados.' : ''}</p>
@@ -324,7 +338,7 @@ function Temporada({ comp, estado, eSe, favorito, inicial }) {
         <div className="cartoes" key={i}>
           {f.grupos.map((g, k) => (
             <div className="cartao" key={k}><h3>Grupo {k === 0 ? 'B' : 'C'}</h3>
-              <table><tbody>{g.linhas.map((x, p) => <tr key={x.time} className={p === 1 ? 'corte' : ''}><td className="pos">{p + 1}</td><th scope="row" className="clube">{x.time}</th><td>{x.P}</td><td className="apagado">{x.SG > 0 ? '+' : ''}{x.SG}</td></tr>)}</tbody></table>
+              <table><tbody>{g.linhas.map((x, p) => <tr key={x.time} className={p === 1 ? 'corte' : ''}><td className="pos">{p + 1}</td><th scope="row" className="clube"><Nome t={x.time} /></th><td>{x.P}</td><td className="apagado">{x.SG > 0 ? '+' : ''}{x.SG}</td></tr>)}</tbody></table>
             </div>
           ))}
         </div>
@@ -335,7 +349,7 @@ function Temporada({ comp, estado, eSe, favorito, inicial }) {
           <div className="cartoes">
             {T.grupos.map(g => (
               <div className="cartao" key={g.nome}><h3>{g.nome}</h3>
-                <table><tbody>{g.linhas.map((x, p) => <tr key={x.time} className={`${x.time === favorito ? 'favorito' : ''}${p === passam - 1 ? ' corte' : ''}`}><td className="pos">{p + 1}</td><th scope="row" className="clube">{x.time}</th><td><strong>{x.P}</strong></td><td className="apagado">{x.SG > 0 ? '+' : ''}{x.SG}</td></tr>)}</tbody></table>
+                <table><tbody>{g.linhas.map((x, p) => <tr key={x.time} className={`${x.time === favorito ? 'favorito' : ''}${p === passam - 1 ? ' corte' : ''}`}><td className="pos">{p + 1}</td><th scope="row" className="clube"><Nome t={x.time} /></th><td><strong>{x.P}</strong></td><td className="apagado">{x.SG > 0 ? '+' : ''}{x.SG}</td></tr>)}</tbody></table>
               </div>
             ))}
           </div>
@@ -346,10 +360,11 @@ function Temporada({ comp, estado, eSe, favorito, inicial }) {
           <h2>Classificação da fase de liga</h2>
           <div className="rolagem">
             <table>
-              <thead><tr><th className="pos" /><th className="clube">Clube</th><th>P</th><th>J</th><th>V</th><th>SG</th><th>GP</th></tr></thead>
-              <tbody>{T.classificacao.map((x, i) => <tr key={x.time} className={`${x.time === favorito ? 'favorito' : ''}${fimBom.has(i + 1) || antesDaQueda.has(i + 1) ? ' corte' : ''}`}><td className="pos">{i + 1}</td><th scope="row" className="clube">{x.time}</th><td><strong>{x.P}</strong></td><td>{x.J}</td><td>{x.V}</td><td>{x.SG > 0 ? '+' : ''}{x.SG}</td><td>{x.GP}</td></tr>)}</tbody>
+              <thead><tr><th className="pos" /><ThOrd id="clube" o={o} dir={1} className="clube">Clube</ThOrd>{[['P', 'Pontos'], ['J', 'Jogos'], ['V', 'Vitórias'], ['SG', 'Saldo de gols'], ['GP', 'Gols marcados']].map(([id, nome]) => <ThOrd key={id} id={id} o={o} title={nome}>{id}</ThOrd>)}</tr></thead>
+              <tbody>{classificacao.map(x => <tr key={x.time} className={`${x.time === favorito ? 'favorito' : ''}${!o.ordem && (fimBom.has(x.lugar) || antesDaQueda.has(x.lugar)) ? ' corte' : ''}`}><td className="pos">{x.lugar}</td><th scope="row" className="clube"><Nome t={x.time} /></th><td><strong>{x.P}</strong></td><td>{x.J}</td><td>{x.V}</td><td>{x.SG > 0 ? '+' : ''}{x.SG}</td><td>{x.GP}</td></tr>)}</tbody>
             </table>
           </div>
+          {o.ordem && <p className="estado">Na ordem da coluna escolhida; o número à esquerda é a posição na classificação.</p>}
         </>
       )}
       {T.jogos.length > 0 && (

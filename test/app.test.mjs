@@ -74,7 +74,7 @@ test('Série D e copas: aviso de projeção sobre projeção em todas as seçõe
   for (const id of ['A', 'B', 'C', 'A1', 'A2']) assert.ok(!tela({ comp: id }).includes('Projeção sobre projeção'), id);
   const d = tela({ comp: 'D' });
   for (const x of ['Todos os grupos', 'Grupo A1', 'Top 4', 'Oit.', 'Quar.', 'Acesso', 'Ordem pela chance de acesso', 'Em que posição do grupo cada um termina', 'Passa do grupo: o 4º faz', 'Antes da tabela oficial', 'app de 2026']) assert.ok(d.includes(x), 'D: ' + x);
-  const dj = tela({ comp: 'D', secao: 'jogos', favorito: 'Portuguesa-SP' }), linhasDj = app.renderizar({ comp: 'D', secao: 'jogos', favorito: 'Portuguesa-SP' }).match(/<th scope="row" class="clube">[^<]+/g).map(x => x.split('>')[1]);
+  const dj = tela({ comp: 'D', secao: 'jogos', favorito: 'Portuguesa-SP' }), linhasDj = app.renderizar({ comp: 'D', secao: 'jogos', favorito: 'Portuguesa-SP' }).match(/<th scope="row" class="clube"><span class="nome-clube"><span class="n">[^<]+/g).map(x => x.split('>').at(-1));
   assert.ok(dj.includes('Portuguesa-SP contra') && dj.includes('os grupos são projetados'));
   assert.deepEqual(linhasDj.sort(), app.COMPETICOES.find(c => c.id === 'D').grupos.find(g => g.times.includes('Portuguesa-SP')).times.filter(t => t !== 'Portuguesa-SP').sort(), 'Série D, jogos: só os cinco adversários do grupo');
   const dm = tela({ comp: 'D', secao: 'matamata' });
@@ -127,7 +127,48 @@ test('clube, 2028 e ajustes', () => {
   assert.ok(nor.includes('joga a Série D de 2028') && nor.includes('Copa do Brasil de 2028'), 'clube sem série nacional: a chance de entrar na Série D de 2028');
   assert.ok(tela({ area: 'clube', favorito: 'Flamengo' }).includes('Libertadores de 2028'));
   const aj = tela({ area: 'ajustes' }); ver(aj, 'ajustes');
-  for (const x of ['Súmula', 'Gramado', 'Canarinho', 'Gramado é o padrão', 'Do aparelho', 'Conservador', 'Clube favorito', 'Nenhum placar digitado', '20.000 temporadas']) assert.ok(aj.includes(x), x);
+  for (const x of ['Súmula', 'Gramado', 'Canarinho', 'Gramado é o padrão', 'Do aparelho', 'Conservador', 'Clube favorito', 'Nenhum placar digitado', '20.000 temporadas', 'Solta', 'Presa à força de partida', 'conteve 92% com a solta e 84% com a presa', 'A presa ainda não é a publicada']) assert.ok(aj.includes(x), x);
+});
+
+test('o que a tela ganhou em 04/12: sigla do estado, ordenar pelo cabeçalho, o 16º, escolha por série e o detalhe de 2028', () => {
+  const a = app.renderizar({ comp: 'A' }), ta = texto(a);
+  // sigla do estado ao lado do nome; quem já a traz no nome fica sem
+  assert.ok(a.includes('<span class="n">Flamengo</span><span class="uf">RJ</span>') && a.includes('<span class="n">Athletico-PR</span></span>'), 'sigla do estado');
+  assert.ok(app.renderizar({ comp: 'LIB' }).includes('<span class="n">Boca Juniors</span><span class="uf" title="Argentina">ARG</span>'), 'sigla do país');
+  // todo cabeçalho da tabela de chances ordena
+  for (const c of ['Clube', 'Pts', 'Título', 'Lib.', 'Queda']) assert.ok(new RegExp(`<button type="button" class="ord">${c}</button>`).test(a), 'cabeçalho que ordena: ' + c);
+  assert.ok(ta.includes('Toque no título de uma coluna para ordenar por ela'));
+  for (const id of ['B', 'C', 'D', 'CB', 'LIB', 'SULA', 'A1', 'A2']) assert.ok(app.renderizar({ comp: id }).includes('class="ord"'), id + ': cabeçalho que ordena');
+  assert.ok(app.renderizar({ comp: 'CB', secao: 'jogos' }).includes('class="ord"') && app.renderizar({ comp: 'A', secao: 'temporada' }).includes('class="ord"'), 'as outras tabelas também ordenam');
+  // quantos pontos bastam: o último que se salva, não o primeiro que cai
+  assert.ok(ta.includes('Para não cair: o 16º, último a se salvar, faz') && !ta.includes('primeiro a cair'));
+  assert.deepEqual(app.PUBLICADA.competicoes.A.cortes.map(c => c.pos), [1, 4, 5, 11, 16]);
+  assert.ok(ta.includes('o modelo anunciava 9 quedas entre os quatro primeiros do ano anterior e houve 2'));
+  assert.ok(tela({ comp: 'B' }).includes('Para não cair: o 16º') && tela({ comp: 'C' }).includes('Para não cair: o 22º') && tela({ comp: 'A1' }).includes('Para não cair: o 14º'));
+  // Clube: primeiro a série, depois o clube; no começo do ano, a força é um número só
+  const vazio = app.renderizar({ area: 'clube' });
+  assert.ok(vazio.includes('aria-label="Série do clube"') && vazio.includes('Escolher entre 20 clubes') && vazio.includes('<option value="Flamengo">Flamengo (RJ)</option>') && !vazio.includes('<option value="Botafogo">'), 'a lista abre na Série A');
+  assert.ok(app.renderizar({ area: 'clube', favorito: 'Botafogo' }).includes('<option value="Botafogo" selected="">Botafogo (RJ)</option>'), 'com clube escolhido, a lista abre na série dele');
+  const sp = tela({ area: 'clube', favorito: 'São Paulo' });
+  assert.ok(sp.includes('No começo do ano a força é um número só') && sp.includes('marque 2% a menos e sofra 2% a mais'), 'São Paulo: um número, não ataque e defesa');
+  assert.ok(sp.includes('Em 2026, na Série A: 49 pontos em 38 jogos, 44 gols marcados (13º ataque) e 43 sofridos (3ª defesa) entre 20 clubes') && sp.includes('O modelo não herda esse perfil'), 'São Paulo: o que foi 2026');
+  assert.ok(!sp.includes('gols marcados −') && sp.includes('Em que posição termina'));
+  // 2028: toda linha abre um detalhe
+  const fla = tela({ area: '2028', ano2028: { aba: 'ranking', aberto: 'Flamengo|RJ' } }); ver(fla, 'ranking aberto');
+  for (const x of ['Flamengo: os pontos no ranking de 2028', 'já contados, de 2023 a 2026', 'o que 2027 acrescenta, já com o peso 5', 'Ao lado dos vizinhos de posição', 'Faixas que se cruzam']) assert.ok(fla.includes(x), 'ranking: ' + x);
+  const spE = tela({ area: '2028', ano2028: { aba: 'estados', aberto: 'SP' } }); ver(spE, 'estado aberto');
+  for (const x of ['São Paulo: quantos clubes em cada série de 2028', '6 clubes', '7 clubes', 'Em 2027 são 7', 'Os clubes do estado e a chance em cada série', 'Palmeiras', 'Guarani']) assert.ok(spE.includes(x), 'estado: ' + x);
+  const serA = tela({ area: '2028', ano2028: { aberto: 'Palmeiras' } }); ver(serA, 'série aberta');
+  for (const x of ['Onde o Palmeiras joga em 2028', 'Posição na Série A de 2027']) assert.ok(serA.includes(x), 'séries: ' + x);
+  assert.ok(!serA.includes('Por qual caminho'), 'na Série A o caminho repetiria as duas barras de cima');
+  const serB = tela({ area: '2028', ano2028: { serie: 'B', aberto: 'Botafogo' } }); ver(serB, 'série B aberta');
+  for (const x of ['Onde o Botafogo joga em 2028', 'Por qual caminho', 'sobe direto (1º ou 2º)', 'sobe pelo playoff', 'Posição na Série B de 2027']) assert.ok(serB.includes(x), 'séries: ' + x);
+  const cop = tela({ area: '2028', ano2028: { aba: 'copas', aberto: 'Flamengo' } }); ver(cop, 'copa aberta');
+  for (const x of ['Copas continentais de 2028', 'Por onde vem a vaga na Libertadores', 'pela posição no Brasileiro de 2027', 'Copa do Brasil de 2028']) assert.ok(cop.includes(x), 'copas: ' + x);
+  ver(tela({ area: '2028', ano2028: { aba: 'copas', copa: 'cb', aberto: 'Paysandu|PA' } }), 'Copa do Brasil aberta');
+  ver(tela({ area: '2028', ano2028: { serie: 'D', aberto: 'Noroeste|SP' } }), 'Série D aberta');
+  // Libertadores e Sul-Americana: a premissa dos potes está na tela
+  assert.ok(tela({ comp: 'LIB' }).includes('com os potes prováveis') && tela({ comp: 'SULA' }).includes('com os potes prováveis'));
 });
 
 test('premissa dos estaduais na área 2028: a frase acompanha o que já entrou de 2027', () => {

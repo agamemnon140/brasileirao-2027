@@ -109,7 +109,7 @@
       "premissas": [
         "Brasileiros: Palmeiras, Flamengo, Cruzeiro, Fluminense, Bahia e Grêmio nos grupos; Athletico-PR e Santos na Fase 2. Estrangeiros: os já classificados segundo a imprensa até 03/12; quem falta entra como vaga do país, e a fase de entrada de quem ainda está \"a definir\" é premissa.",
         "Clube estrangeiro vale pelo país e pela altitude da casa, não pela campanha: é o que passou no backtest. Todos os clubes de um país têm a mesma força.",
-        "Sorteios a cada simulação, sem potes: o ranking da Conmebol de dezembro ainda não saiu. Vale a regra de não repetir país na Fase 2 e nos grupos (quem vem das fases preliminares é isento). Nas oitavas, líder de grupo contra vice, com a volta na casa do líder; depois decide em casa a melhor campanha de grupos.",
+        "Sorteios a cada simulação, com os potes prováveis: nos grupos, o Palmeiras (campeão de 2026) e os sete mais bem colocados no ranking da Conmebol formam o pote 1, os oito seguintes o pote 2 e assim por diante; quem vem da Fase 3 fecha o pote 4. Nas Fases 1 e 2, a metade mais bem colocada é cabeça de chave e decide em casa. O ranking é o de dezembro de 2025, o último publicado: o que vale para o sorteio sai em dezembro de 2026. Vaga sem nome e clube fora dos 50 primeiros entram atrás dos outros, em ordem sorteada.",
         "Final em jogo único e campo neutro, sem altitude. Empate em mata-mata vai aos pênaltis, 50% para cada lado.",
         "Datas das quartas e das semifinais aproximadas."
       ]
@@ -134,7 +134,7 @@
       "premissas": [
         "Brasileiros nos grupos: Red Bull Bragantino, Vasco, Atlético-MG, São Paulo, Corinthians e Coritiba. Os outros oito países jogam a Fase 1 entre si, em jogo único; quase todos ainda entram como vaga do país.",
         "Quem cai da Libertadores entra aqui: os quatro eliminados da Fase 3 vão aos grupos e os oito terceiros de grupo enfrentam os vices no playoff. A Libertadores é simulada junto para dizer quem desce; por isso todo clube dela aparece na lista.",
-        "Clube estrangeiro vale pelo país e pela altitude da casa. Sorteios a cada simulação, sem potes, sem repetir país nos grupos (quem vem da Libertadores é isento). No playoff, quem decide em casa sai de sorteio.",
+        "Clube estrangeiro vale pelo país e pela altitude da casa. Sorteios a cada simulação, com os potes prováveis: os 28 que chegam aos grupos pela própria Sul-Americana entram em ordem do ranking da Conmebol de dezembro de 2025 (o último publicado), oito por pote, e os quatro que descem da Fase 3 da Libertadores fecham o pote 4. Vaga sem nome e clube fora dos 50 primeiros entram atrás dos outros, em ordem sorteada. Sem repetir país nos grupos (quem vem da Libertadores é isento). No playoff, quem decide em casa sai de sorteio.",
         "Final em jogo único e campo neutro. Datas das quartas e das semifinais aproximadas."
       ]
     },

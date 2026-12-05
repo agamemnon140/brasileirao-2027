@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { lerEntradas, impressoes, lerPrevisoes, evolucaoDe } from '../scripts/projecao.mjs';
-import { projetarCompeticao, composicao2028, colunasDe, valorDe, variacao, normalizarRegistro, comNumeros, N_SIMS } from '../engine/projecao.mjs';
+import { projetarCompeticao, composicao2028, colunasDe, valorDe, variacao, normalizarRegistro, comNumeros, N_SIMS, AJUSTES_PADRAO, cfgDe, mesmoModelo, VOLTAS } from '../engine/projecao.mjs';
 
 const txt = rel => fs.readFileSync(fileURLToPath(new URL('../' + rel, import.meta.url)), 'utf8');
 const E = lerEntradas(), proj = JSON.parse(txt('data/2027/projecao.json')), previsoes = lerPrevisoes(), comps = comNumeros(E.competicoes);
@@ -61,4 +61,21 @@ test('2028: clube das Séries A a C soma 100% entre as séries; as séries fecha
   assert.equal(c.clubes.Botafogo.de, 'B'); assert.ok(c.clubes.Botafogo.A > 40);
   assert.deepEqual(c.clubes.Flamengo.caminhos.map(x => x[0]), ['permanece na Série A', 'cai para a Série B']);
   assert.equal(c.series.A[0], 'Flamengo');
+});
+
+test('a incerteza presa é um ajuste da tela e não o modelo publicado; com ela, favorito cai menos e a faixa de pontos fecha', () => {
+  assert.deepEqual(AJUSTES_PADRAO, { preset: 'conservador', drift: 15, volta: 1 }); assert.deepEqual(VOLTAS, [1, 0.95]);
+  assert.equal(cfgDe().volta, 1); assert.equal(cfgDe({ preset: 'base', drift: 30, volta: 0.95 }).volta, 0.95); assert.equal(cfgDe({ preset: 'base', drift: 30 }).volta, 1, 'ajuste guardado antes de a opção existir');
+  assert.ok(mesmoModelo({ preset: 'conservador', drift: 15 }) && mesmoModelo(AJUSTES_PADRAO) && !mesmoModelo({ ...AJUSTES_PADRAO, volta: 0.95 }) && !mesmoModelo({ ...AJUSTES_PADRAO, drift: 0 }));
+  assert.equal(JSON.parse(fs.readFileSync(fileURLToPath(new URL('../data/2027/projecao.json', import.meta.url)), 'utf8')).ajustes.volta, 1, 'a publicada é a solta');
+  const E = lerEntradas(), solta = projetarCompeticao(E, 'A', { nS: 4000 }), presa = projetarCompeticao(E, 'A', { nS: 4000, ajustes: { ...AJUSTES_PADRAO, volta: 0.95 } });
+  const l = (r, t) => r.linhas.find(x => x.time === t);
+  for (const t of ['Flamengo', 'Palmeiras']) {
+    assert.ok(l(presa, t).zonas.rebaixado < 0.6 * l(solta, t).zonas.rebaixado, `${t}: queda ${l(solta, t).zonas.rebaixado} → ${l(presa, t).zonas.rebaixado}`);
+    assert.ok(l(presa, t).zonas.titulo > l(solta, t).zonas.titulo && l(presa, t).p90 - l(presa, t).p10 < l(solta, t).p90 - l(solta, t).p10, t);
+  }
+  // o meio da tabela quase não muda: quem está na média continua com a mesma chance de cair
+  assert.ok(Math.abs(l(presa, 'São Paulo').zonas.rebaixado - l(solta, 'São Paulo').zonas.rebaixado) < 2.5);
+  // o último a se salvar sobe para perto do que os campeonatos reais mostram (43 ou 44 pontos em quatro dos últimos cinco anos)
+  const c16 = r => r.cortes.find(c => c.zona === 'rebaixado'); assert.equal(c16(solta).pos, 16); assert.ok(c16(presa).p50 > c16(solta).p50);
 });

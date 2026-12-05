@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { montarEstado, simMC, umaTemporada, contextoDoJogo, preparar, chancesDoClube } from '../engine/competicoes.mjs';
-import { sortearPares, sortearGrupos, golsComAltitude, driftLog } from '../engine/copas.mjs';
+import { sortearPares, sortearGrupos, golsComAltitude, driftLog, montarPotes, sortearGruposComPotes, sortearComCabecas, SEM_RANKING } from '../engine/copas.mjs';
 import { CFG_MODELO } from '../engine/config.mjs';
 import { mulberry32 } from '../engine/rng.mjs';
 import { carregarBrasil } from '../eval/lib/dados.mjs';
@@ -60,12 +60,20 @@ test('drift das copas: multiplica a força, um passo por data de jogo como nas l
   const dp = v => { const l = Array.from(v, Math.log), m = l.reduce((a, b) => a + b, 0) / l.length; return Math.sqrt(l.reduce((a, b) => a + (b - m) ** 2, 0) / l.length); };
   assert.ok(Math.abs(dp(at) - 0.12) < 0.006 && Math.abs(dp(df) - 0.12) < 0.006, 'o mesmo desvio em ln, seja a força 0,4 ou 2,5');
   const p = preparar(C.LIB, estado), s = p.s, sAD = CFG_MODELO.drift * 0.008;
-  perto(s.fase1, sAD * Math.SQRT2, 'ida e volta: dois passos'); perto(s.final, sAD, 'jogo único: um passo');
-  assert.deepEqual(Array.from(s.grupos), Array(6).fill(sAD), 'grupos: um passo por rodada');
+  perto(s.fase1.s, sAD * Math.SQRT2, 'ida e volta: dois passos'); perto(s.final.s, sAD, 'jogo único: um passo');
+  assert.deepEqual(s.grupos.map(x => x.s), Array(6).fill(sAD), 'grupos: um passo por rodada');
+  assert.ok(Object.values(s).flat().every(x => x.f === 1), 'sem volta, nada do desvio é desfeito');
   // somando as variâncias, a final da Libertadores leva 19 datas de jogo; a da Copa do Brasil, 13
-  const var_ = x => Object.values(x).flat().reduce((a, v) => a + v * v, 0) / (sAD * sAD);
+  const var_ = x => Object.values(x).flat().reduce((a, v) => a + v.s * v.s, 0) / (sAD * sAD);
   perto(var_(s), 19, 'Libertadores'); perto(var_(preparar(C.CB, estado).s), 13, 'Copa do Brasil'); perto(var_(preparar(C.SULA, estado).s), 16, 'Sul-Americana');
-  const zero = preparar(C.LIB, estado, { ...CFG_MODELO, drift: 0 }); assert.equal(zero.s.final, 0);
+  const zero = preparar(C.LIB, estado, { ...CFG_MODELO, drift: 0 }); assert.equal(zero.s.final.s, 0);
+  // drift que volta: de cada passo sobra φ^k do desvio, e o desvio acumulado para de crescer em sAD/√(1−φ²)
+  const v = preparar(C.LIB, estado, { ...CFG_MODELO, volta: 0.9 }).s;
+  perto(v.final.f, 0.9, 'uma data'); perto(v.fase1.f, 0.81, 'duas datas'); perto(v.fase1.s, sAD * Math.sqrt(1 + 0.81), 'o ruído das duas datas');
+  const a0 = new Float64Array(4000).fill(0.4), d0 = new Float64Array(4000).fill(2.5), a = Float64Array.from(a0), d = Float64Array.from(d0), r = mulberry32(7);
+  for (let k = 0; k < 200; k++) driftLog(4000, a, d, { s: sAD, f: 0.9 }, r, a0, d0);
+  const lim = sAD / Math.sqrt(1 - 0.81);
+  assert.ok(Math.abs(dp(a) - lim) < 0.015 && Math.abs(dp(d) - lim) < 0.015, `depois de muitas rodadas o desvio fica em ${lim.toFixed(3)}, não cresce sem fim (deu ${dp(a).toFixed(3)})`);
 });
 
 test('Série D, uma temporada: grupos, cruzamento da 2ª fase, chave fixa, quartas pela campanha e seis acessos', () => {
@@ -186,4 +194,64 @@ test('força nas copas: Série A acima da Série D na Copa do Brasil, brasileiro
   const [o] = chancesDoClube(C.LIB, estado, 'Flamengo', ['Olimpia']); assert.ok(o.fora[0] > b.fora[0] && o.casa[0] < b.casa[0], 'fora da altitude, o paraguaio é mais forte em Assunção do que o boliviano seria');
   // placar real em copa ainda não entra: a simulação recusa em vez de ignorar
   assert.throws(() => simMC(C.CB, estado, { nS: 5, reais: [{ comp: 'CB', casa: 'ABECAT', fora: 'Baré', gc: 1, gf: 0 }] }), /chave oficial/);
+});
+
+test('potes: o campeão e os mais bem colocados no ranking em cima, quem vem da fase preliminar no último, um de cada pote por grupo', () => {
+  const r = mulberry32(11), diretos = Array.from({ length: 28 }, (_, i) => i), vindos = [28, 29, 30, 31];
+  // ranking: o clube i tem a posição i + 1, menos os seis últimos, que não têm; o campeão é o 20
+  const rank = Float64Array.from({ length: 32 }, (_, i) => (i < 22 ? i + 1 : SEM_RANKING));
+  const potes = montarPotes(diretos, vindos, rank, 20, r);
+  assert.deepEqual(potes.map(p => p.length), [8, 8, 8, 8]);
+  assert.deepEqual(potes[0], [20, 0, 1, 2, 3, 4, 5, 6], 'pote 1: o campeão e os sete primeiros do ranking');
+  assert.deepEqual(potes[1], [7, 8, 9, 10, 11, 12, 13, 14]);
+  assert.deepEqual([...potes[2]].sort((a, b) => a - b).slice(0, 6), [15, 16, 17, 18, 19, 21], 'pote 3: o resto do ranking e dois sem posição');
+  assert.deepEqual(potes[3].slice(4), vindos, 'quem vem da fase preliminar fecha o pote 4');
+  // os sem ranking mudam de ordem de um sorteio para o outro
+  const vistos = new Set(); for (let k = 0; k < 50; k++) vistos.add(montarPotes(diretos, vindos, rank, 20, r)[3].slice(0, 4).join());
+  assert.ok(vistos.size > 5);
+  assert.throws(() => montarPotes(diretos.slice(1), vindos, rank, 20, r), /não fecha/);
+  // grupos: um de cada pote, sem repetir país (os que vieram da fase preliminar são isentos)
+  const pais = i => (i === 20 || i < 3 || i === 7 || i === 22 ? 'BRA' : i < 6 || i === 8 || i === 15 || i === 23 || i === 24 ? 'ARG' : 'P' + (i % 8)), isento = i => i >= 28;
+  for (let k = 0; k < 300; k++) {
+    const p = montarPotes(diretos, vindos, rank, 20, r), g = sortearGruposComPotes(p, r, pais, isento);
+    assert.deepEqual(g.flat().sort((a, b) => a - b), [...diretos, ...vindos]);
+    for (const grupo of g) {
+      grupo.forEach((x, q) => assert.ok(p[q].includes(x), 'o clube da posição q do grupo vem do pote q'));
+      const fixos = grupo.filter(x => !isento(x)).map(pais); assert.equal(new Set(fixos).size, fixos.length, 'país repetido no grupo');
+    }
+  }
+  assert.throws(() => sortearGruposComPotes([[0, 1], [2]], r, pais, isento), /tamanhos diferentes/);
+  // cabeças de chave: cada uma enfrenta um dos outros e nunca outra cabeça
+  for (let k = 0; k < 100; k++) { const c = sortearComCabecas([0, 1, 2], [10, 11, 12], r, (a, b) => a === 0 && b === 10); assert.deepEqual(c.map(x => x[0]), [0, 1, 2]); assert.deepEqual(c.map(x => x[1]).sort(), [10, 11, 12]); assert.notEqual(c[0][1], 10); }
+});
+
+test('Libertadores e Sul-Americana de 2027 com os potes prováveis: Palmeiras e os do topo do ranking nunca se cruzam nos grupos', () => {
+  const L = C.LIB, pote1 = ['Palmeiras', 'Flamengo', 'Boca Juniors', 'Peñarol', 'Fluminense', 'Grêmio', 'Olimpia', 'Independiente del Valle'], pote2 = ['Bolívar', 'Colo-Colo', 'Cruzeiro', 'Atlético Nacional', 'Universitario', 'Junior', 'Alianza Lima', 'Argentinos Juniors'];
+  assert.equal(L.potes.campeao, 'Palmeiras'); assert.equal(L.potes.publicadoEm, '2025-12-15');
+  assert.deepEqual(Object.entries(L.potes.ordem).filter(([t]) => L.entradas.grupos.includes(t)).sort((a, b) => a[1] - b[1]).slice(0, 15).map(x => x[0]), ['Palmeiras', 'Flamengo', 'Boca Juniors', 'Peñarol', 'Fluminense', 'Grêmio', 'Olimpia', 'Independiente del Valle', 'Bolívar', 'Colo-Colo', 'Cruzeiro', 'Atlético Nacional', 'Universitario', 'Junior', 'Alianza Lima']);
+  assert.ok(Object.keys(L.potes.ordem).every(t => L.times.includes(t)) && Object.keys(C.SULA.potes.ordem).every(t => C.SULA.times.includes(t)), 'só quem joga a copa tem posição');
+  assert.equal(C.SULA.potes.campeao, undefined, 'o campeão da Sul-Americana vai à Libertadores: sem cabeça fixa');
+  for (let seed = 1; seed <= 120; seed++) {
+    const T = umaTemporada(L, estado, seed);
+    for (const g of T.grupos) {
+      const t = g.linhas.map(x => x.time);
+      assert.equal(t.filter(x => pote1.includes(x)).length, 1, `semente ${seed}, ${g.nome}: um clube do pote 1`);
+      assert.equal(t.filter(x => pote2.includes(x)).length, 1, `semente ${seed}, ${g.nome}: um clube do pote 2`);
+    }
+    // o Cruzeiro, no pote 2, não pode cair com os quatro brasileiros do pote 1: o cabeça dele é sempre estrangeiro
+    const doCruzeiro = T.grupos.find(g => g.linhas.some(x => x.time === 'Cruzeiro')).linhas.map(x => x.time);
+    assert.ok(doCruzeiro.some(x => ['Boca Juniors', 'Peñarol', 'Olimpia', 'Independiente del Valle'].includes(x)), `semente ${seed}: ${doCruzeiro}`);
+    // Fase 2: Athletico-PR e Santos são cabeças de chave e não se enfrentam
+    const f2 = T.fases.filter(f => f.fase === 'fase2');
+    assert.equal(f2.length, 8); assert.ok(!f2.some(f => [f.melhor, f.pior].includes('Athletico-PR') && [f.melhor, f.pior].includes('Santos')));
+    for (const f of f2) if (['Athletico-PR', 'Santos'].includes(f.pior)) assert.fail(`semente ${seed}: ${f.pior} deveria decidir em casa`);
+  }
+  // Sul-Americana: os quatro que descem da Fase 3 da Libertadores ficam no pote 4; os sete mais bem colocados entre os diretos não se cruzam
+  const topo = ['Atlético-MG', 'São Paulo', 'Estudiantes', 'Cerro Porteño', 'Lanús', 'Corinthians', 'Vélez Sarsfield'];
+  for (let seed = 1; seed <= 60; seed++) {
+    const T = umaTemporada(C.SULA, estado, seed), dentro = new Set(T.grupos.flatMap(g => g.linhas.map(x => x.time)));
+    // só valem os que chegaram aos grupos (Cerro Porteño joga a Fase 1)
+    const vivos = topo.filter(t => dentro.has(t));
+    for (const g of T.grupos) assert.ok(g.linhas.filter(x => vivos.includes(x.time)).length <= 1, `semente ${seed}, ${g.nome}`);
+  }
 });

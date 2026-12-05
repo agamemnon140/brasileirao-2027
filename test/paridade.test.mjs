@@ -34,8 +34,10 @@ function igual(obtido, esperado, caminho = '') {
 }
 
 test('config do modelo é a do original (menos os lambdas por série)', () => {
-  const { lambdas, ...resto } = N.cfg;
-  assert.deepEqual(CFG_MODELO, resto);
+  // `volta` é daqui (o drift que volta à força de partida): 1 é o passeio livre do original
+  const { lambdas, ...resto } = N.cfg, { volta, ...modelo } = CFG_MODELO;
+  assert.equal(volta, 1);
+  assert.deepEqual(modelo, resto);
 });
 
 test('poissonProb, suavLog, calcProbs', () => {

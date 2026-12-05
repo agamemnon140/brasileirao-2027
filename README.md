@@ -5,19 +5,20 @@ Libertadores, Sul-Americana e Paulistão, num app só. O plano, o que foi medido
 decidido estão em [`docs/DECISOES.md`](docs/DECISOES.md); os backtests, em
 [`eval/RELATORIO.md`](eval/RELATORIO.md).
 
-## Estado (03/12/2026)
+## Estado (04/12/2026)
 
 | Parte | Situação |
 |---|---|
 | Motor de 2027 (`engine/`) | Força única por clube, partida pela regra do fechamento, todo jogo de toda competição alimenta a força. Paridade com o laço de 2026 verificada |
 | Séries A, B e C; Paulistão A1 e A2 | Com números. O A1 já tem a tabela oficial; as outras estão em projeção pré-tabela |
 | Série D, Copa do Brasil, Libertadores, Sul-Americana | Com números, sobre lista e sorteio projetados: os participantes vêm do app de 2026 e da imprensa, e cada simulação sorteia os confrontos de novo. A tela avisa em todas as seções. Falta a chave oficial, quando sair |
-| Interface (`app/`) | Dois níveis de navegação, barra fixa (Clube, 2028, Ajustes), "e se" no aparelho, três direções de cor (Gramado é o padrão) |
+| Interface (`app/`) | Dois níveis de navegação, barra fixa (Clube, 2028, Ajustes), "e se" no aparelho, três direções de cor (Gramado é o padrão). Tabelas que ordenam pelo cabeçalho, sigla do estado ao lado do clube, detalhe por clube e por estado na área 2028 |
 | Projeção (`scripts/projetar.mjs`, workflow "Publicar") | Calculada fora do navegador; arquivo de previsões desde a primeira |
 | Ingestão de resultados de 2027 | Não feita. O porteiro (`scripts/porteiro.mjs`) já decide o que ler; falta ligar as fontes |
 | Porteira de calibração (`eval/porteira.mjs`) | Fecha: zonas não pioram em 2022–2026 |
 | Visão de 2028 (`engine/ano2028.mjs`, [`docs/VISAO_2028.md`](docs/VISAO_2028.md)) | Séries, estados, copas e ranking de 2028, com as regras de vaga aplicadas a cada temporada sorteada. Premissa: os estaduais de 2027 repetem 2026 (o Paulistão é simulado) até o resultado real entrar, nos momentos de [`docs/ESTADUAIS_2027.md`](docs/ESTADUAIS_2027.md). Ranking com os pontos de cada ano refeitos dos jogos e conferidos com o RNC 2026 da CBF (235 de 235 clubes) |
-| Drift alternativo (`eval/drift.mjs`) | Nenhuma forma passa na régua; fica o drift 15. As copas não têm régua ainda |
+| Drift alternativo (`eval/drift.mjs`, `eval/longa.mjs`) | Fica o drift 15, à espera do dono. Em 20 temporadas da Série A ele abre demais antes da 1ª rodada (faixa de 80% contém 92%; 9 quedas anunciadas entre os quatro primeiros do ano anterior, 2 ocorridas). A forma que volta à força de partida (0,95) tira boa parte disso (84% e 6 quedas) e passa 1 pp do limite numa faixa de dentro da temporada. Está no motor (`volta`, desligada) e em Ajustes. As copas não têm régua ainda |
+| Potes das copas continentais | Grupos e fases preliminares sorteados com os potes prováveis, pelo ranking da Conmebol de dezembro de 2025; trocar pelo de dezembro de 2026 quando sair |
 
 ## Rodar
 

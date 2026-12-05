@@ -143,7 +143,9 @@ export function carregarBrasil() {
     }
     const ids = Object.keys(t), mP = ids.reduce((a, i) => a + t[i].p / t[i].j, 0) / ids.length;
     const ord = [...ids].sort((a, b) => t[b].p / t[b].j - t[a].p / t[a].j || (t[b].gp - t[b].gs) - (t[a].gp - t[a].gs) || t[b].gp - t[a].gp);
-    ids.forEach(i => { (campanha[ano] ||= {})[i] = { serie: comp, grupo: js[0].grupo, j: t[i].j, ppj: t[i].p / t[i].j, dev: t[i].p / t[i].j - mP, pos: ord.indexOf(i) + 1, n: ids.length }; });
+    // ordem do ataque (mais gols por jogo) e da defesa (menos gols sofridos por jogo); empatados dividem a posição
+    const lugar = f => { const v = ids.map(f).sort((a, b) => a - b); return i => v.indexOf(f(i)) + 1; }, ataque = lugar(i => -t[i].gp / t[i].j), defesa = lugar(i => t[i].gs / t[i].j);
+    ids.forEach(i => { (campanha[ano] ||= {})[i] = { serie: comp, grupo: js[0].grupo, j: t[i].j, p: t[i].p, gp: t[i].gp, gs: t[i].gs, ataque: ataque(i), defesa: defesa(i), ppj: t[i].p / t[i].j, dev: t[i].p / t[i].j - mP, pos: ord.indexOf(i) + 1, n: ids.length }; });
   }
   const divisao = (clube, ano) => (serieDe[ano] && serieDe[ano][clube]) || 'N';
   // G12: entre os clubes que já jogaram Série A ou B no período, um por padrão

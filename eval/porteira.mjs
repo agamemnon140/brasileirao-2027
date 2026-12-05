@@ -61,19 +61,22 @@ const mlDe = l => ({ mc: l.total * l.pesoCasa, mf: l.total * (1 - l.pesoCasa) })
 
 // Simula o resto de uma fase de liga nS vezes e devolve a contagem de posição de cada time e,
 // se pedido, os pontos de quem ficou em cada posição.
-export function simular({ n, jogos, fixos, at0, df0, gols, rodadaReal, criterio, seed, guardarPontos, sigma = CFG_MODELO.drift }) {
+export function simular({ n, jogos, fixos, at0, df0, gols, rodadaReal, criterio, seed, guardarPontos, sigma = CFG_MODELO.drift, volta = 1 }) {
   const rnd = mulberry32(seed), rndD = mulberry32((seed ^ 0x5bd1e995) >>> 0), todos = Array.from({ length: n }, (_, i) => i);
   const posF = new Int32Array(n * n), pts = guardarPontos ? Array.from({ length: n }, () => []) : null;
   for (let s = 0; s < N_SIMS; s++) {
-    const T = faseDeLiga({ n, jogos, fixos, at: Float64Array.from(at0), df: Float64Array.from(df0), gols, sigma, rodadaReal, rnd, T: novaCampanha(n) });
+    const T = faseDeLiga({ n, jogos, fixos, at: Float64Array.from(at0), df: Float64Array.from(df0), gols, sigma, volta, rodadaReal, rnd, T: novaCampanha(n) });
     const ord = ordenar(T, todos, criterio, chaves(n, rndD));
     for (let p = 0; p < n; p++) { posF[ord[p] * n + p]++; if (pts) pts[p].push(T.P[ord[p]]); }
   }
   return { posF, pts };
 }
 
-// `variantes`: outras formas de drift para o motor NOVO, { nome: (totalDeRodadas) => sigma },
-// onde sigma é um número ou uma função da rodada. Cada previsão ganha um campo por variante.
+// `variantes`: outras formas de drift para o motor NOVO, { nome: (totalDeRodadas, rodadaDoCorte)
+// => sigma }, onde sigma é um número ou uma função da rodada. Cada previsão ganha um campo por
+// variante.
+// Uma variante devolve o sigma (número ou função da rodada) ou { sigma, volta }.
+const formaDe = v => (v !== null && typeof v === 'object' ? v : { sigma: v });
 export function rodarAno(ano, variantes = {}) {
   const fit = fitDe(treino(ano), FINAL);
   const jogos = [...B.jogos.filter(g => g.ano === ano).map(g => ({ ...g, ord: 1 })), ...P.jogos.filter(g => g.ano === ano).map(g => ({ ...g, ord: 0 }))].sort((a, b) => a.data.localeCompare(b.data) || a.ord - b.ord);
@@ -109,7 +112,7 @@ export function rodarAno(ano, variantes = {}) {
     const fixos = tab.map(g => (g.data < ev.data ? [g.gc, g.gf] : null)), seed = (ano * 1000 + r) ^ (chave => { let h = 0; for (const ch of chave) h = (h * 31 + ch.charCodeAt(0)) | 0; return h; })(ev.chave);
     const novo = simular({ n, jogos: jg, fixos, at0: times.map(t => forca.atk[t] / K[serie].Ka), df0: times.map(t => forca.def[t] / K[serie].Kd), gols: mlDe(LIGA[serie]), rodadaReal: r, criterio: 'cbf', seed, guardarPontos: r === 0 });
     const velho = simular({ n, jogos: jg, fixos, at0: times.map(t => v.forca.atk[t]), df0: times.map(t => v.forca.def[t]), gols: mlDe(APP_2026[serie]), rodadaReal: r, criterio: 'sorteio', seed, guardarPontos: r === 0 });
-    const outras = Object.fromEntries(Object.entries(variantes).map(([nome, f]) => [nome, simular({ n, jogos: jg, fixos, at0: times.map(t => forca.atk[t] / K[serie].Ka), df0: times.map(t => forca.def[t] / K[serie].Kd), gols: mlDe(LIGA[serie]), rodadaReal: r, criterio: 'cbf', seed, guardarPontos: r === 0, sigma: f(maxR) })]));
+    const outras = Object.fromEntries(Object.entries(variantes).map(([nome, f]) => [nome, simular({ n, jogos: jg, fixos, at0: times.map(t => forca.atk[t] / K[serie].Ka), df0: times.map(t => forca.def[t] / K[serie].Kd), gols: mlDe(LIGA[serie]), rodadaReal: r, criterio: 'cbf', seed, guardarPontos: r === 0, ...formaDe(f(maxR, r)) })]));
     // o que aconteceu: a tabela final da fase de liga
     const T = novaCampanha(n); for (const g of tab) { const c = idx[g.casa], f = idx[g.fora]; T.J[c]++; T.J[f]++; T.GP[c] += g.gc; T.GP[f] += g.gf; T.SG[c] += g.gc - g.gf; T.SG[f] += g.gf - g.gc; if (g.gc > g.gf) { T.P[c] += 3; T.V[c]++; } else if (g.gc < g.gf) { T.P[f] += 3; T.V[f]++; } else { T.P[c]++; T.P[f]++; } }
     const real = ordenar(T, times.map((_, i) => i), 'sorteio', times.map((_, i) => i)), posReal = new Array(n); real.forEach((i, p) => { posReal[i] = p + 1; });

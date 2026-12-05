@@ -27,8 +27,10 @@ test('o que o registro diz ao lado: Brier de zona melhora, mais ainda antes da 1
 
 test('o aviso da tela sobre os pontos antes da 1ª rodada sai destes números', () => {
   const dif = (serie, pos) => { const l = R.pontos.filter(x => x.serie === serie && x.pos === pos); return l.reduce((s, x) => s + x.novo[1] - x.real, 0) / l.length; };
-  const queda = [dif('A', 17), dif('B', 17), dif('C', 17)], campeao = [dif('A', 1), dif('B', 1), dif('C', 1)];
-  assert.ok(Math.min(...queda) > -6.05 && Math.max(...queda) < -1.95, `primeiro rebaixado: ${queda.map(x => x.toFixed(1))}`);
+  // a tela mostra o último que se salva (16º das Séries A e B): "de 3 a 4 pontos abaixo"
+  const salvo = [dif('A', 16), dif('B', 16)], campeao = [dif('A', 1), dif('B', 1), dif('C', 1)];
+  assert.ok(Math.min(...salvo) > -4.5 && Math.max(...salvo) < -2.95, `último a se salvar: ${salvo.map(x => x.toFixed(1))}`);
+  assert.deepEqual(R.pontos.filter(x => x.serie === 'A' && x.pos === 16).map(x => x.real), [41, 44, 44, 44, 44]);
   assert.ok(Math.min(...campeao) > 3.95 && Math.max(...campeao) < 9.05, `campeão: ${campeao.map(x => x.toFixed(1))}`);
   const a17 = R.pontos.filter(x => x.serie === 'A' && x.pos === 17);
   assert.equal(a17.filter(x => x.real >= x.novo[0] && x.real <= x.novo[2]).length, 1, 'o 17º real da Série A caiu dentro da faixa simulada em 1 de 5 anos');

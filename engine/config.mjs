@@ -6,6 +6,9 @@ export const CFG_MODELO = {
   targetRatio: 3.0,
   homeAdv: 100,
   drift: 15,
+  // quanto do desvio acumulado pelo drift sobra a cada rodada futura: 1 = tudo (passeio livre, o
+  // que foi medido e está no ar); menor que 1, o desvio volta à força de partida (eval/longa.mjs)
+  volta: 1,
   defaultAlpha: 'conservador',
   alphas: {
     conservador: { atk: 0.05, def: 0.08, kElo: 16, label: 'Conservador' },

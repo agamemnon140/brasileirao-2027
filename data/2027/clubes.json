@@ -9,7 +9,13 @@
     "serie": "A",
     "pos": 1,
     "de": 20,
-    "ppj": 2.1579
+    "ppj": 2.1579,
+    "j": 38,
+    "p": 82,
+    "gp": 76,
+    "gs": 33,
+    "ataque": 1,
+    "defesa": 2
    },
    "tipo": "ficou",
    "dev": 0.7895,
@@ -23,7 +29,13 @@
     "serie": "A",
     "pos": 2,
     "de": 20,
-    "ppj": 1.9737
+    "ppj": 1.9737,
+    "j": 38,
+    "p": 75,
+    "gp": 65,
+    "gs": 30,
+    "ataque": 2,
+    "defesa": 1
    },
    "tipo": "ficou",
    "dev": 0.6053,
@@ -37,7 +49,13 @@
     "serie": "A",
     "pos": 3,
     "de": 20,
-    "ppj": 1.8947
+    "ppj": 1.8947,
+    "j": 38,
+    "p": 72,
+    "gp": 63,
+    "gs": 52,
+    "ataque": 3,
+    "defesa": 12
    },
    "tipo": "ficou",
    "dev": 0.5263,
@@ -51,7 +69,13 @@
     "serie": "A",
     "pos": 4,
     "de": 20,
-    "ppj": 1.6579
+    "ppj": 1.6579,
+    "j": 38,
+    "p": 63,
+    "gp": 58,
+    "gs": 45,
+    "ataque": 4,
+    "defesa": 6
    },
    "tipo": "ficou",
    "dev": 0.2895,
@@ -65,7 +89,13 @@
     "serie": "A",
     "pos": 5,
     "de": 20,
-    "ppj": 1.5789
+    "ppj": 1.5789,
+    "j": 38,
+    "p": 60,
+    "gp": 54,
+    "gs": 48,
+    "ataque": 7,
+    "defesa": 8
    },
    "tipo": "ficou",
    "dev": 0.2105,
@@ -79,7 +109,13 @@
     "serie": "A",
     "pos": 6,
     "de": 20,
-    "ppj": 1.5263
+    "ppj": 1.5263,
+    "j": 38,
+    "p": 58,
+    "gp": 57,
+    "gs": 51,
+    "ataque": 6,
+    "defesa": 11
    },
    "tipo": "ficou",
    "dev": 0.1579,
@@ -93,7 +129,13 @@
     "serie": "A",
     "pos": 7,
     "de": 20,
-    "ppj": 1.4737
+    "ppj": 1.4737,
+    "j": 38,
+    "p": 56,
+    "gp": 58,
+    "gs": 53,
+    "ataque": 4,
+    "defesa": 15
    },
    "tipo": "ficou",
    "dev": 0.1053,
@@ -107,7 +149,13 @@
     "serie": "A",
     "pos": 8,
     "de": 20,
-    "ppj": 1.3947
+    "ppj": 1.3947,
+    "j": 38,
+    "p": 53,
+    "gp": 48,
+    "gs": 43,
+    "ataque": 9,
+    "defesa": 3
    },
    "tipo": "ficou",
    "dev": 0.0263,
@@ -121,7 +169,13 @@
     "serie": "A",
     "pos": 9,
     "de": 20,
-    "ppj": 1.3947
+    "ppj": 1.3947,
+    "j": 38,
+    "p": 53,
+    "gp": 52,
+    "gs": 52,
+    "ataque": 8,
+    "defesa": 12
    },
    "tipo": "ficou",
    "dev": 0.0263,
@@ -135,7 +189,13 @@
     "serie": "A",
     "pos": 10,
     "de": 20,
-    "ppj": 1.3684
+    "ppj": 1.3684,
+    "j": 38,
+    "p": 52,
+    "gp": 46,
+    "gs": 45,
+    "ataque": 12,
+    "defesa": 6
    },
    "tipo": "ficou",
    "dev": 0,
@@ -149,7 +209,13 @@
     "serie": "A",
     "pos": 11,
     "de": 20,
-    "ppj": 1.2895
+    "ppj": 1.2895,
+    "j": 38,
+    "p": 49,
+    "gp": 44,
+    "gs": 43,
+    "ataque": 13,
+    "defesa": 3
    },
    "tipo": "ficou",
    "dev": -0.0789,
@@ -163,7 +229,13 @@
     "serie": "A",
     "pos": 12,
     "de": 20,
-    "ppj": 1.2368
+    "ppj": 1.2368,
+    "j": 38,
+    "p": 47,
+    "gp": 47,
+    "gs": 44,
+    "ataque": 11,
+    "defesa": 5
    },
    "tipo": "ficou",
    "dev": -0.1316,
@@ -177,7 +249,13 @@
     "serie": "A",
     "pos": 13,
     "de": 20,
-    "ppj": 1.2368
+    "ppj": 1.2368,
+    "j": 38,
+    "p": 47,
+    "gp": 44,
+    "gs": 55,
+    "ataque": 13,
+    "defesa": 16
    },
    "tipo": "ficou",
    "dev": -0.1316,
@@ -191,7 +269,13 @@
     "serie": "A",
     "pos": 16,
     "de": 20,
-    "ppj": 1.1579
+    "ppj": 1.1579,
+    "j": 38,
+    "p": 44,
+    "gp": 44,
+    "gs": 60,
+    "ataque": 13,
+    "defesa": 17
    },
    "tipo": "ficou",
    "dev": -0.2105,
@@ -205,7 +289,13 @@
     "serie": "A",
     "pos": 14,
     "de": 20,
-    "ppj": 1.1579
+    "ppj": 1.1579,
+    "j": 38,
+    "p": 44,
+    "gp": 42,
+    "gs": 50,
+    "ataque": 17,
+    "defesa": 9
    },
    "tipo": "ficou",
    "dev": -0.2105,
@@ -219,7 +309,13 @@
     "serie": "A",
     "pos": 15,
     "de": 20,
-    "ppj": 1.1579
+    "ppj": 1.1579,
+    "j": 38,
+    "p": 44,
+    "gp": 42,
+    "gs": 50,
+    "ataque": 17,
+    "defesa": 9
    },
    "tipo": "ficou",
    "dev": -0.2105,
@@ -233,7 +329,13 @@
     "serie": "B",
     "pos": 1,
     "de": 20,
-    "ppj": 1.9211
+    "ppj": 1.9211,
+    "j": 38,
+    "p": 73,
+    "gp": 67,
+    "gs": 32,
+    "ataque": 1,
+    "defesa": 2
    },
    "tipo": "subiu",
    "dev": 0,
@@ -247,7 +349,13 @@
     "serie": "B",
     "pos": 2,
     "de": 20,
-    "ppj": 1.8684
+    "ppj": 1.8684,
+    "j": 38,
+    "p": 71,
+    "gp": 51,
+    "gs": 26,
+    "ataque": 6,
+    "defesa": 1
    },
    "tipo": "subiu",
    "dev": 0,
@@ -261,7 +369,13 @@
     "serie": "B",
     "pos": 3,
     "de": 20,
-    "ppj": 1.7368
+    "ppj": 1.7368,
+    "j": 38,
+    "p": 66,
+    "gp": 53,
+    "gs": 39,
+    "ataque": 4,
+    "defesa": 7
    },
    "tipo": "subiu",
    "dev": 0,
@@ -275,7 +389,13 @@
     "serie": "B",
     "pos": 4,
     "de": 20,
-    "ppj": 1.7105
+    "ppj": 1.7105,
+    "j": 38,
+    "p": 65,
+    "gp": 45,
+    "gs": 33,
+    "ataque": 11,
+    "defesa": 4
    },
    "tipo": "subiu",
    "dev": 0,
@@ -289,7 +409,13 @@
     "serie": "A",
     "pos": 17,
     "de": 20,
-    "ppj": 1.1316
+    "ppj": 1.1316,
+    "j": 38,
+    "p": 43,
+    "gp": 48,
+    "gs": 64,
+    "ataque": 9,
+    "defesa": 18
    },
    "tipo": "caiu",
    "dev": 0,
@@ -303,7 +429,13 @@
     "serie": "A",
     "pos": 18,
     "de": 20,
-    "ppj": 1.0789
+    "ppj": 1.0789,
+    "j": 38,
+    "p": 41,
+    "gp": 44,
+    "gs": 52,
+    "ataque": 13,
+    "defesa": 12
    },
    "tipo": "caiu",
    "dev": 0,
@@ -317,7 +449,13 @@
     "serie": "A",
     "pos": 19,
     "de": 20,
-    "ppj": 0.8421
+    "ppj": 0.8421,
+    "j": 38,
+    "p": 32,
+    "gp": 42,
+    "gs": 67,
+    "ataque": 17,
+    "defesa": 19
    },
    "tipo": "caiu",
    "dev": 0,
@@ -331,7 +469,13 @@
     "serie": "A",
     "pos": 20,
     "de": 20,
-    "ppj": 0.6579
+    "ppj": 0.6579,
+    "j": 38,
+    "p": 25,
+    "gp": 37,
+    "gs": 74,
+    "ataque": 20,
+    "defesa": 20
    },
    "tipo": "caiu",
    "dev": 0,
@@ -345,7 +489,13 @@
     "serie": "B",
     "pos": 5,
     "de": 20,
-    "ppj": 1.6316
+    "ppj": 1.6316,
+    "j": 38,
+    "p": 62,
+    "gp": 38,
+    "gs": 32,
+    "ataque": 16,
+    "defesa": 2
    },
    "tipo": "ficou",
    "dev": 0.2618,
@@ -359,7 +509,13 @@
     "serie": "B",
     "pos": 6,
     "de": 20,
-    "ppj": 1.6053
+    "ppj": 1.6053,
+    "j": 38,
+    "p": 61,
+    "gp": 46,
+    "gs": 35,
+    "ataque": 9,
+    "defesa": 6
    },
    "tipo": "ficou",
    "dev": 0.2355,
@@ -373,7 +529,13 @@
     "serie": "B",
     "pos": 7,
     "de": 20,
-    "ppj": 1.5526
+    "ppj": 1.5526,
+    "j": 38,
+    "p": 59,
+    "gp": 58,
+    "gs": 52,
+    "ataque": 2,
+    "defesa": 17
    },
    "tipo": "ficou",
    "dev": 0.1829,
@@ -387,7 +549,13 @@
     "serie": "B",
     "pos": 9,
     "de": 20,
-    "ppj": 1.5263
+    "ppj": 1.5263,
+    "j": 38,
+    "p": 58,
+    "gp": 39,
+    "gs": 44,
+    "ataque": 14,
+    "defesa": 10
    },
    "tipo": "ficou",
    "dev": 0.1566,
@@ -401,7 +569,13 @@
     "serie": "B",
     "pos": 8,
     "de": 20,
-    "ppj": 1.5263
+    "ppj": 1.5263,
+    "j": 38,
+    "p": 58,
+    "gp": 53,
+    "gs": 42,
+    "ataque": 4,
+    "defesa": 9
    },
    "tipo": "ficou",
    "dev": 0.1566,
@@ -415,7 +589,13 @@
     "serie": "B",
     "pos": 10,
     "de": 20,
-    "ppj": 1.5
+    "ppj": 1.5,
+    "j": 38,
+    "p": 57,
+    "gp": 51,
+    "gs": 50,
+    "ataque": 6,
+    "defesa": 15
    },
    "tipo": "ficou",
    "dev": 0.1303,
@@ -429,7 +609,13 @@
     "serie": "B",
     "pos": 11,
     "de": 20,
-    "ppj": 1.3947
+    "ppj": 1.3947,
+    "j": 38,
+    "p": 53,
+    "gp": 54,
+    "gs": 44,
+    "ataque": 3,
+    "defesa": 10
    },
    "tipo": "ficou",
    "dev": 0.025,
@@ -443,7 +629,13 @@
     "serie": "B",
     "pos": 12,
     "de": 20,
-    "ppj": 1.3421
+    "ppj": 1.3421,
+    "j": 38,
+    "p": 51,
+    "gp": 45,
+    "gs": 41,
+    "ataque": 11,
+    "defesa": 8
    },
    "tipo": "ficou",
    "dev": -0.0276,
@@ -457,7 +649,13 @@
     "serie": "B",
     "pos": 13,
     "de": 20,
-    "ppj": 1.2632
+    "ppj": 1.2632,
+    "j": 38,
+    "p": 48,
+    "gp": 46,
+    "gs": 46,
+    "ataque": 9,
+    "defesa": 12
    },
    "tipo": "ficou",
    "dev": -0.1066,
@@ -471,7 +669,13 @@
     "serie": "B",
     "pos": 14,
     "de": 20,
-    "ppj": 1.2368
+    "ppj": 1.2368,
+    "j": 38,
+    "p": 47,
+    "gp": 34,
+    "gs": 33,
+    "ataque": 18,
+    "defesa": 4
    },
    "tipo": "ficou",
    "dev": -0.1329,
@@ -485,7 +689,13 @@
     "serie": "B",
     "pos": 15,
     "de": 20,
-    "ppj": 1.2105
+    "ppj": 1.2105,
+    "j": 38,
+    "p": 46,
+    "gp": 41,
+    "gs": 51,
+    "ataque": 13,
+    "defesa": 16
    },
    "tipo": "ficou",
    "dev": -0.1592,
@@ -499,7 +709,13 @@
     "serie": "B",
     "pos": 16,
     "de": 20,
-    "ppj": 1.1579
+    "ppj": 1.1579,
+    "j": 38,
+    "p": 44,
+    "gp": 39,
+    "gs": 48,
+    "ataque": 14,
+    "defesa": 14
    },
    "tipo": "ficou",
    "dev": -0.2118,
@@ -513,7 +729,13 @@
     "serie": "C",
     "pos": 4,
     "de": 20,
-    "ppj": 1.5789
+    "ppj": 1.5789,
+    "j": 19,
+    "p": 30,
+    "gp": 32,
+    "gs": 30,
+    "ataque": 2,
+    "defesa": 20
    },
    "tipo": "subiu",
    "dev": 0,
@@ -527,7 +749,13 @@
     "serie": "C",
     "pos": 7,
     "de": 20,
-    "ppj": 1.5263
+    "ppj": 1.5263,
+    "j": 19,
+    "p": 29,
+    "gp": 20,
+    "gs": 15,
+    "ataque": 12,
+    "defesa": 1
    },
    "tipo": "subiu",
    "dev": 0,
@@ -541,7 +769,13 @@
     "serie": "C",
     "pos": 3,
     "de": 20,
-    "ppj": 1.5789
+    "ppj": 1.5789,
+    "j": 19,
+    "p": 30,
+    "gp": 22,
+    "gs": 15,
+    "ataque": 7,
+    "defesa": 1
    },
    "tipo": "subiu",
    "dev": 0,
@@ -555,7 +789,13 @@
     "serie": "C",
     "pos": 5,
     "de": 20,
-    "ppj": 1.5789
+    "ppj": 1.5789,
+    "j": 19,
+    "p": 30,
+    "gp": 22,
+    "gs": 20,
+    "ataque": 7,
+    "defesa": 6
    },
    "tipo": "subiu",
    "dev": 0,
@@ -569,7 +809,13 @@
     "serie": "B",
     "pos": 17,
     "de": 20,
-    "ppj": 1.1316
+    "ppj": 1.1316,
+    "j": 38,
+    "p": 43,
+    "gp": 37,
+    "gs": 47,
+    "ataque": 17,
+    "defesa": 13
    },
    "tipo": "caiu",
    "dev": 0,
@@ -583,7 +829,13 @@
     "serie": "B",
     "pos": 18,
     "de": 20,
-    "ppj": 0.9211
+    "ppj": 0.9211,
+    "j": 38,
+    "p": 35,
+    "gp": 47,
+    "gs": 59,
+    "ataque": 8,
+    "defesa": 19
    },
    "tipo": "caiu",
    "dev": 0,
@@ -597,7 +849,13 @@
     "serie": "B",
     "pos": 19,
     "de": 20,
-    "ppj": 0.7632
+    "ppj": 0.7632,
+    "j": 38,
+    "p": 29,
+    "gp": 27,
+    "gs": 57,
+    "ataque": 19,
+    "defesa": 18
    },
    "tipo": "caiu",
    "dev": 0,
@@ -611,7 +869,13 @@
     "serie": "B",
     "pos": 20,
     "de": 20,
-    "ppj": 0.3947
+    "ppj": 0.3947,
+    "j": 38,
+    "p": 15,
+    "gp": 21,
+    "gs": 81,
+    "ataque": 20,
+    "defesa": 20
    },
    "tipo": "caiu",
    "dev": 0,
@@ -625,7 +889,13 @@
     "serie": "C",
     "pos": 1,
     "de": 20,
-    "ppj": 1.7368
+    "ppj": 1.7368,
+    "j": 19,
+    "p": 33,
+    "gp": 28,
+    "gs": 19,
+    "ataque": 3,
+    "defesa": 5
    },
    "tipo": "ficou",
    "dev": 0.3711,
@@ -639,7 +909,13 @@
     "serie": "C",
     "pos": 2,
     "de": 20,
-    "ppj": 1.6842
+    "ppj": 1.6842,
+    "j": 19,
+    "p": 32,
+    "gp": 28,
+    "gs": 22,
+    "ataque": 3,
+    "defesa": 11
    },
    "tipo": "ficou",
    "dev": 0.3184,
@@ -653,7 +929,13 @@
     "serie": "C",
     "pos": 6,
     "de": 20,
-    "ppj": 1.5789
+    "ppj": 1.5789,
+    "j": 19,
+    "p": 30,
+    "gp": 22,
+    "gs": 20,
+    "ataque": 7,
+    "defesa": 6
    },
    "tipo": "ficou",
    "dev": 0.2132,
@@ -667,7 +949,13 @@
     "serie": "C",
     "pos": 9,
     "de": 20,
-    "ppj": 1.5263
+    "ppj": 1.5263,
+    "j": 19,
+    "p": 29,
+    "gp": 26,
+    "gs": 27,
+    "ataque": 6,
+    "defesa": 18
    },
    "tipo": "ficou",
    "dev": 0.1605,
@@ -681,7 +969,13 @@
     "serie": "C",
     "pos": 8,
     "de": 20,
-    "ppj": 1.5263
+    "ppj": 1.5263,
+    "j": 19,
+    "p": 29,
+    "gp": 27,
+    "gs": 24,
+    "ataque": 5,
+    "defesa": 15
    },
    "tipo": "ficou",
    "dev": 0.1605,
@@ -695,7 +989,13 @@
     "serie": "C",
     "pos": 10,
     "de": 20,
-    "ppj": 1.4737
+    "ppj": 1.4737,
+    "j": 19,
+    "p": 28,
+    "gp": 34,
+    "gs": 24,
+    "ataque": 1,
+    "defesa": 15
    },
    "tipo": "ficou",
    "dev": 0.1079,
@@ -709,7 +1009,13 @@
     "serie": "C",
     "pos": 11,
     "de": 20,
-    "ppj": 1.4737
+    "ppj": 1.4737,
+    "j": 19,
+    "p": 28,
+    "gp": 19,
+    "gs": 22,
+    "ataque": 13,
+    "defesa": 11
    },
    "tipo": "ficou",
    "dev": 0.1079,
@@ -723,7 +1029,13 @@
     "serie": "C",
     "pos": 12,
     "de": 20,
-    "ppj": 1.4211
+    "ppj": 1.4211,
+    "j": 19,
+    "p": 27,
+    "gp": 19,
+    "gs": 18,
+    "ataque": 13,
+    "defesa": 4
    },
    "tipo": "ficou",
    "dev": 0.0553,
@@ -737,7 +1049,13 @@
     "serie": "C",
     "pos": 13,
     "de": 20,
-    "ppj": 1.3684
+    "ppj": 1.3684,
+    "j": 19,
+    "p": 26,
+    "gp": 21,
+    "gs": 23,
+    "ataque": 10,
+    "defesa": 14
    },
    "tipo": "ficou",
    "dev": 0.0026,
@@ -751,7 +1069,13 @@
     "serie": "C",
     "pos": 14,
     "de": 20,
-    "ppj": 1.3158
+    "ppj": 1.3158,
+    "j": 19,
+    "p": 25,
+    "gp": 17,
+    "gs": 16,
+    "ataque": 16,
+    "defesa": 3
    },
    "tipo": "ficou",
    "dev": -0.05,
@@ -765,7 +1089,13 @@
     "serie": "C",
     "pos": 15,
     "de": 20,
-    "ppj": 1.1579
+    "ppj": 1.1579,
+    "j": 19,
+    "p": 22,
+    "gp": 18,
+    "gs": 21,
+    "ataque": 15,
+    "defesa": 9
    },
    "tipo": "ficou",
    "dev": -0.2079,
@@ -779,7 +1109,13 @@
     "serie": "C",
     "pos": 17,
     "de": 20,
-    "ppj": 1.1053
+    "ppj": 1.1053,
+    "j": 19,
+    "p": 21,
+    "gp": 13,
+    "gs": 25,
+    "ataque": 19,
+    "defesa": 17
    },
    "tipo": "ficou",
    "dev": -0.2605,
@@ -793,7 +1129,13 @@
     "serie": "C",
     "pos": 16,
     "de": 20,
-    "ppj": 1.1053
+    "ppj": 1.1053,
+    "j": 19,
+    "p": 21,
+    "gp": 21,
+    "gs": 21,
+    "ataque": 10,
+    "defesa": 9
    },
    "tipo": "ficou",
    "dev": -0.2605,
@@ -807,7 +1149,13 @@
     "serie": "C",
     "pos": 18,
     "de": 20,
-    "ppj": 1
+    "ppj": 1,
+    "j": 19,
+    "p": 19,
+    "gp": 17,
+    "gs": 22,
+    "ataque": 16,
+    "defesa": 11
    },
    "tipo": "ficou",
    "dev": -0.3658,
@@ -821,7 +1169,13 @@
     "serie": "D",
     "pos": 1,
     "de": 6,
-    "ppj": 2.6
+    "ppj": 2.6,
+    "j": 10,
+    "p": 26,
+    "gp": 23,
+    "gs": 6,
+    "ataque": 1,
+    "defesa": 1
    },
    "tipo": "subiu",
    "dev": 0,
@@ -835,7 +1189,13 @@
     "serie": "D",
     "pos": 3,
     "de": 6,
-    "ppj": 1.6
+    "ppj": 1.6,
+    "j": 10,
+    "p": 16,
+    "gp": 11,
+    "gs": 7,
+    "ataque": 4,
+    "defesa": 1
    },
    "tipo": "subiu",
    "dev": 0,
@@ -849,7 +1209,13 @@
     "serie": "D",
     "pos": 1,
     "de": 6,
-    "ppj": 2.3
+    "ppj": 2.3,
+    "j": 10,
+    "p": 23,
+    "gp": 15,
+    "gs": 6,
+    "ataque": 1,
+    "defesa": 3
    },
    "tipo": "subiu",
    "dev": 0,
@@ -863,7 +1229,13 @@
     "serie": "D",
     "pos": 1,
     "de": 6,
-    "ppj": 1.8
+    "ppj": 1.8,
+    "j": 10,
+    "p": 18,
+    "gp": 12,
+    "gs": 8,
+    "ataque": 1,
+    "defesa": 2
    },
    "tipo": "subiu",
    "dev": 0,
@@ -877,7 +1249,13 @@
     "serie": "D",
     "pos": 2,
     "de": 6,
-    "ppj": 1.9
+    "ppj": 1.9,
+    "j": 10,
+    "p": 19,
+    "gp": 13,
+    "gs": 7,
+    "ataque": 2,
+    "defesa": 2
    },
    "tipo": "subiu",
    "dev": 0,
@@ -891,7 +1269,13 @@
     "serie": "D",
     "pos": 2,
     "de": 6,
-    "ppj": 2
+    "ppj": 2,
+    "j": 10,
+    "p": 20,
+    "gp": 15,
+    "gs": 9,
+    "ataque": 1,
+    "defesa": 3
    },
    "tipo": "subiu",
    "dev": 0,
@@ -905,7 +1289,13 @@
     "serie": "D",
     "pos": 5,
     "de": 6,
-    "ppj": 1
+    "ppj": 1,
+    "j": 10,
+    "p": 10,
+    "gp": 8,
+    "gs": 13,
+    "ataque": 5,
+    "defesa": 4
    },
    "tipo": "ficou",
    "dev": -0.3333,
@@ -919,7 +1309,13 @@
     "serie": "D",
     "pos": 1,
     "de": 6,
-    "ppj": 2.2
+    "ppj": 2.2,
+    "j": 10,
+    "p": 22,
+    "gp": 13,
+    "gs": 5,
+    "ataque": 2,
+    "defesa": 1
    },
    "tipo": "ficou",
    "dev": 0.8667,
@@ -942,7 +1338,13 @@
     "serie": "D",
     "pos": 6,
     "de": 6,
-    "ppj": 0.5
+    "ppj": 0.5,
+    "j": 10,
+    "p": 5,
+    "gp": 8,
+    "gs": 17,
+    "ataque": 5,
+    "defesa": 6
    },
    "tipo": "ficou",
    "dev": -0.8333,
@@ -965,7 +1367,13 @@
     "serie": "D",
     "pos": 3,
     "de": 6,
-    "ppj": 1.3
+    "ppj": 1.3,
+    "j": 10,
+    "p": 13,
+    "gp": 10,
+    "gs": 7,
+    "ataque": 4,
+    "defesa": 2
    },
    "tipo": "ficou",
    "dev": -0.0333,
@@ -997,7 +1405,13 @@
     "serie": "D",
     "pos": 6,
     "de": 6,
-    "ppj": 0
+    "ppj": 0,
+    "j": 10,
+    "p": 0,
+    "gp": 4,
+    "gs": 50,
+    "ataque": 6,
+    "defesa": 6
    },
    "tipo": "ficou",
    "dev": -1.3833,
@@ -1011,7 +1425,13 @@
     "serie": "D",
     "pos": 1,
     "de": 6,
-    "ppj": 2.2
+    "ppj": 2.2,
+    "j": 10,
+    "p": 22,
+    "gp": 19,
+    "gs": 9,
+    "ataque": 3,
+    "defesa": 1
    },
    "tipo": "ficou",
    "dev": 0.8167,
@@ -1034,7 +1454,13 @@
     "serie": "D",
     "pos": 2,
     "de": 6,
-    "ppj": 1.8
+    "ppj": 1.8,
+    "j": 10,
+    "p": 18,
+    "gp": 33,
+    "gs": 9,
+    "ataque": 1,
+    "defesa": 1
    },
    "tipo": "ficou",
    "dev": 0.4167,
@@ -1057,7 +1483,13 @@
     "serie": "D",
     "pos": 4,
     "de": 6,
-    "ppj": 1.2
+    "ppj": 1.2,
+    "j": 10,
+    "p": 12,
+    "gp": 9,
+    "gs": 10,
+    "ataque": 5,
+    "defesa": 4
    },
    "tipo": "ficou",
    "dev": -0.1333,
@@ -1071,7 +1503,13 @@
     "serie": "D",
     "pos": 1,
     "de": 6,
-    "ppj": 2.3
+    "ppj": 2.3,
+    "j": 10,
+    "p": 23,
+    "gp": 16,
+    "gs": 6,
+    "ataque": 1,
+    "defesa": 1
    },
    "tipo": "ficou",
    "dev": 0.9667,
@@ -1094,7 +1532,13 @@
     "serie": "D",
     "pos": 5,
     "de": 6,
-    "ppj": 1.2
+    "ppj": 1.2,
+    "j": 10,
+    "p": 12,
+    "gp": 8,
+    "gs": 9,
+    "ataque": 5,
+    "defesa": 3
    },
    "tipo": "ficou",
    "dev": -0.1333,
@@ -1117,7 +1561,13 @@
     "serie": "D",
     "pos": 6,
     "de": 6,
-    "ppj": 0.9
+    "ppj": 0.9,
+    "j": 10,
+    "p": 9,
+    "gp": 9,
+    "gs": 12,
+    "ataque": 3,
+    "defesa": 5
    },
    "tipo": "ficou",
    "dev": -0.4333,
@@ -1140,7 +1590,13 @@
     "serie": "D",
     "pos": 4,
     "de": 6,
-    "ppj": 1.3
+    "ppj": 1.3,
+    "j": 10,
+    "p": 13,
+    "gp": 9,
+    "gs": 12,
+    "ataque": 3,
+    "defesa": 5
    },
    "tipo": "ficou",
    "dev": -0.0333,
@@ -1154,7 +1610,13 @@
     "serie": "D",
     "pos": 3,
     "de": 6,
-    "ppj": 1.2
+    "ppj": 1.2,
+    "j": 10,
+    "p": 12,
+    "gp": 10,
+    "gs": 9,
+    "ataque": 4,
+    "defesa": 3
    },
    "tipo": "ficou",
    "dev": -0.1333,
@@ -1168,7 +1630,13 @@
     "serie": "D",
     "pos": 2,
     "de": 6,
-    "ppj": 1.5
+    "ppj": 1.5,
+    "j": 10,
+    "p": 15,
+    "gp": 11,
+    "gs": 10,
+    "ataque": 3,
+    "defesa": 2
    },
    "tipo": "ficou",
    "dev": 0.15,
@@ -1182,7 +1650,13 @@
     "serie": "D",
     "pos": 5,
     "de": 6,
-    "ppj": 1.2
+    "ppj": 1.2,
+    "j": 10,
+    "p": 12,
+    "gp": 18,
+    "gs": 18,
+    "ataque": 3,
+    "defesa": 5
    },
    "tipo": "ficou",
    "dev": -0.1667,
@@ -1205,7 +1679,13 @@
     "serie": "D",
     "pos": 1,
     "de": 6,
-    "ppj": 2
+    "ppj": 2,
+    "j": 10,
+    "p": 20,
+    "gp": 19,
+    "gs": 13,
+    "ataque": 2,
+    "defesa": 3
    },
    "tipo": "ficou",
    "dev": 0.6333,
@@ -1237,7 +1717,13 @@
     "serie": "D",
     "pos": 2,
     "de": 6,
-    "ppj": 1.8
+    "ppj": 1.8,
+    "j": 10,
+    "p": 18,
+    "gp": 20,
+    "gs": 11,
+    "ataque": 1,
+    "defesa": 2
    },
    "tipo": "ficou",
    "dev": 0.4333,
@@ -1260,7 +1746,13 @@
     "serie": "D",
     "pos": 1,
     "de": 6,
-    "ppj": 2.1
+    "ppj": 2.1,
+    "j": 10,
+    "p": 21,
+    "gp": 15,
+    "gs": 7,
+    "ataque": 1,
+    "defesa": 1
    },
    "tipo": "ficou",
    "dev": 0.7667,
@@ -1274,7 +1766,13 @@
     "serie": "D",
     "pos": 6,
     "de": 6,
-    "ppj": 0.4
+    "ppj": 0.4,
+    "j": 10,
+    "p": 4,
+    "gp": 10,
+    "gs": 20,
+    "ataque": 5,
+    "defesa": 6
    },
    "tipo": "ficou",
    "dev": -0.9167,
@@ -1288,7 +1786,13 @@
     "serie": "D",
     "pos": 4,
     "de": 6,
-    "ppj": 1.3
+    "ppj": 1.3,
+    "j": 10,
+    "p": 13,
+    "gp": 12,
+    "gs": 6,
+    "ataque": 2,
+    "defesa": 1
    },
    "tipo": "ficou",
    "dev": -0.0167,
@@ -1302,7 +1806,13 @@
     "serie": "D",
     "pos": 3,
     "de": 6,
-    "ppj": 1.5
+    "ppj": 1.5,
+    "j": 10,
+    "p": 15,
+    "gp": 15,
+    "gs": 10,
+    "ataque": 4,
+    "defesa": 1
    },
    "tipo": "ficou",
    "dev": 0.1333,
@@ -1316,7 +1826,13 @@
     "serie": "D",
     "pos": 4,
     "de": 6,
-    "ppj": 1.3
+    "ppj": 1.3,
+    "j": 10,
+    "p": 13,
+    "gp": 14,
+    "gs": 17,
+    "ataque": 5,
+    "defesa": 4
    },
    "tipo": "ficou",
    "dev": -0.0667,
@@ -1330,7 +1846,13 @@
     "serie": "D",
     "pos": 2,
     "de": 6,
-    "ppj": 1.7
+    "ppj": 1.7,
+    "j": 10,
+    "p": 17,
+    "gp": 14,
+    "gs": 11,
+    "ataque": 2,
+    "defesa": 4
    },
    "tipo": "ficou",
    "dev": 0.3667,
@@ -1344,7 +1866,13 @@
     "serie": "D",
     "pos": 1,
     "de": 6,
-    "ppj": 2
+    "ppj": 2,
+    "j": 10,
+    "p": 20,
+    "gp": 14,
+    "gs": 7,
+    "ataque": 1,
+    "defesa": 3
    },
    "tipo": "ficou",
    "dev": 0.6833,
@@ -1367,7 +1895,13 @@
     "serie": "D",
     "pos": 2,
     "de": 6,
-    "ppj": 1.9
+    "ppj": 1.9,
+    "j": 10,
+    "p": 19,
+    "gp": 12,
+    "gs": 6,
+    "ataque": 2,
+    "defesa": 1
    },
    "tipo": "ficou",
    "dev": 0.5833,
@@ -1390,7 +1924,13 @@
     "serie": "D",
     "pos": 4,
     "de": 6,
-    "ppj": 1.1
+    "ppj": 1.1,
+    "j": 10,
+    "p": 11,
+    "gp": 9,
+    "gs": 15,
+    "ataque": 5,
+    "defesa": 6
    },
    "tipo": "ficou",
    "dev": -0.2333,
@@ -1404,7 +1944,13 @@
     "serie": "D",
     "pos": 3,
     "de": 6,
-    "ppj": 1.4
+    "ppj": 1.4,
+    "j": 10,
+    "p": 14,
+    "gp": 12,
+    "gs": 9,
+    "ataque": 3,
+    "defesa": 2
    },
    "tipo": "ficou",
    "dev": 0.0667,
@@ -1427,7 +1973,13 @@
     "serie": "D",
     "pos": 5,
     "de": 6,
-    "ppj": 1
+    "ppj": 1,
+    "j": 10,
+    "p": 10,
+    "gp": 4,
+    "gs": 11,
+    "ataque": 5,
+    "defesa": 5
    },
    "tipo": "ficou",
    "dev": -0.3667,
@@ -1441,7 +1993,13 @@
     "serie": "D",
     "pos": 2,
     "de": 6,
-    "ppj": 1.5
+    "ppj": 1.5,
+    "j": 10,
+    "p": 15,
+    "gp": 12,
+    "gs": 8,
+    "ataque": 5,
+    "defesa": 1
    },
    "tipo": "ficou",
    "dev": 0.1667,
@@ -1455,7 +2013,13 @@
     "serie": "D",
     "pos": 5,
     "de": 6,
-    "ppj": 1.2
+    "ppj": 1.2,
+    "j": 10,
+    "p": 12,
+    "gp": 13,
+    "gs": 15,
+    "ataque": 4,
+    "defesa": 4
    },
    "tipo": "ficou",
    "dev": -0.1333,
@@ -1469,7 +2033,13 @@
     "serie": "D",
     "pos": 2,
     "de": 6,
-    "ppj": 2.1
+    "ppj": 2.1,
+    "j": 10,
+    "p": 21,
+    "gp": 14,
+    "gs": 3,
+    "ataque": 2,
+    "defesa": 1
    },
    "tipo": "ficou",
    "dev": 0.7333,
@@ -1492,7 +2062,13 @@
     "serie": "D",
     "pos": 1,
     "de": 6,
-    "ppj": 2.1
+    "ppj": 2.1,
+    "j": 10,
+    "p": 21,
+    "gp": 25,
+    "gs": 8,
+    "ataque": 1,
+    "defesa": 2
    },
    "tipo": "ficou",
    "dev": 0.75,
@@ -1515,7 +2091,13 @@
     "serie": "D",
     "pos": 1,
     "de": 6,
-    "ppj": 1.7
+    "ppj": 1.7,
+    "j": 10,
+    "p": 17,
+    "gp": 18,
+    "gs": 14,
+    "ataque": 1,
+    "defesa": 3
    },
    "tipo": "ficou",
    "dev": 0.3667,
@@ -1529,7 +2111,13 @@
     "serie": "D",
     "pos": 6,
     "de": 6,
-    "ppj": 0.8
+    "ppj": 0.8,
+    "j": 10,
+    "p": 8,
+    "gp": 10,
+    "gs": 17,
+    "ataque": 6,
+    "defesa": 6
    },
    "tipo": "ficou",
    "dev": -0.5333,
@@ -1543,7 +2131,13 @@
     "serie": "D",
     "pos": 3,
     "de": 6,
-    "ppj": 1.3
+    "ppj": 1.3,
+    "j": 10,
+    "p": 13,
+    "gp": 8,
+    "gs": 5,
+    "ataque": 3,
+    "defesa": 2
    },
    "tipo": "ficou",
    "dev": -0.0667,
@@ -1557,7 +2151,13 @@
     "serie": "C",
     "pos": 19,
     "de": 20,
-    "ppj": 0.8947
+    "ppj": 0.8947,
+    "j": 19,
+    "p": 17,
+    "gp": 14,
+    "gs": 27,
+    "ataque": 18,
+    "defesa": 18
    },
    "tipo": "caiu",
    "dev": 0,
@@ -1571,7 +2171,13 @@
     "serie": "D",
     "pos": 4,
     "de": 6,
-    "ppj": 1.3
+    "ppj": 1.3,
+    "j": 10,
+    "p": 13,
+    "gp": 12,
+    "gs": 14,
+    "ataque": 2,
+    "defesa": 4
    },
    "tipo": "ficou",
    "dev": -0.05,
@@ -1585,7 +2191,13 @@
     "serie": "D",
     "pos": 2,
     "de": 6,
-    "ppj": 1.7
+    "ppj": 1.7,
+    "j": 10,
+    "p": 17,
+    "gp": 12,
+    "gs": 9,
+    "ataque": 2,
+    "defesa": 3
    },
    "tipo": "ficou",
    "dev": 0.35,
@@ -1608,7 +2220,13 @@
     "serie": "C",
     "pos": 20,
     "de": 20,
-    "ppj": 0.6842
+    "ppj": 0.6842,
+    "j": 19,
+    "p": 13,
+    "gp": 11,
+    "gs": 20,
+    "ataque": 20,
+    "defesa": 6
    },
    "tipo": "caiu",
    "dev": 0,
@@ -1622,7 +2240,13 @@
     "serie": "D",
     "pos": 3,
     "de": 6,
-    "ppj": 1.5
+    "ppj": 1.5,
+    "j": 10,
+    "p": 15,
+    "gp": 15,
+    "gs": 13,
+    "ataque": 2,
+    "defesa": 2
    },
    "tipo": "ficou",
    "dev": 0.1667,
@@ -1645,7 +2269,13 @@
     "serie": "D",
     "pos": 3,
     "de": 6,
-    "ppj": 1.4
+    "ppj": 1.4,
+    "j": 10,
+    "p": 14,
+    "gp": 11,
+    "gs": 10,
+    "ataque": 3,
+    "defesa": 2
    },
    "tipo": "ficou",
    "dev": 0.05,
@@ -1659,7 +2289,13 @@
     "serie": "D",
     "pos": 3,
     "de": 6,
-    "ppj": 1.3
+    "ppj": 1.3,
+    "j": 10,
+    "p": 13,
+    "gp": 7,
+    "gs": 7,
+    "ataque": 6,
+    "defesa": 1
    },
    "tipo": "ficou",
    "dev": -0.0333,
@@ -1673,7 +2309,13 @@
     "serie": "D",
     "pos": 4,
     "de": 6,
-    "ppj": 1.3
+    "ppj": 1.3,
+    "j": 10,
+    "p": 13,
+    "gp": 13,
+    "gs": 12,
+    "ataque": 2,
+    "defesa": 4
    },
    "tipo": "ficou",
    "dev": -0.05,
@@ -1687,7 +2329,13 @@
     "serie": "D",
     "pos": 3,
     "de": 6,
-    "ppj": 1.3
+    "ppj": 1.3,
+    "j": 10,
+    "p": 13,
+    "gp": 3,
+    "gs": 4,
+    "ataque": 6,
+    "defesa": 1
    },
    "tipo": "ficou",
    "dev": -0.0333,
@@ -1701,7 +2349,13 @@
     "serie": "D",
     "pos": 6,
     "de": 6,
-    "ppj": 0.9
+    "ppj": 0.9,
+    "j": 10,
+    "p": 9,
+    "gp": 7,
+    "gs": 11,
+    "ataque": 4,
+    "defesa": 5
    },
    "tipo": "ficou",
    "dev": -0.4333,
@@ -1742,7 +2396,13 @@
     "serie": "D",
     "pos": 6,
     "de": 6,
-    "ppj": 0.7
+    "ppj": 0.7,
+    "j": 10,
+    "p": 7,
+    "gp": 6,
+    "gs": 14,
+    "ataque": 6,
+    "defesa": 4
    },
    "tipo": "ficou",
    "dev": -0.6667,
@@ -1774,7 +2434,13 @@
     "serie": "D",
     "pos": 5,
     "de": 6,
-    "ppj": 1.1
+    "ppj": 1.1,
+    "j": 10,
+    "p": 11,
+    "gp": 11,
+    "gs": 16,
+    "ataque": 4,
+    "defesa": 5
    },
    "tipo": "ficou",
    "dev": -0.2667,
@@ -1788,7 +2454,13 @@
     "serie": "D",
     "pos": 2,
     "de": 6,
-    "ppj": 1.5
+    "ppj": 1.5,
+    "j": 10,
+    "p": 15,
+    "gp": 12,
+    "gs": 9,
+    "ataque": 1,
+    "defesa": 3
    },
    "tipo": "ficou",
    "dev": 0.1667,
@@ -1802,7 +2474,13 @@
     "serie": "D",
     "pos": 1,
     "de": 6,
-    "ppj": 1.7
+    "ppj": 1.7,
+    "j": 10,
+    "p": 17,
+    "gp": 13,
+    "gs": 6,
+    "ataque": 2,
+    "defesa": 1
    },
    "tipo": "ficou",
    "dev": 0.3667,
@@ -1825,7 +2503,13 @@
     "serie": "D",
     "pos": 1,
     "de": 6,
-    "ppj": 2.1
+    "ppj": 2.1,
+    "j": 10,
+    "p": 21,
+    "gp": 16,
+    "gs": 6,
+    "ataque": 1,
+    "defesa": 1
    },
    "tipo": "ficou",
    "dev": 0.7333,
@@ -1866,7 +2550,13 @@
     "serie": "D",
     "pos": 3,
     "de": 6,
-    "ppj": 1.4
+    "ppj": 1.4,
+    "j": 10,
+    "p": 14,
+    "gp": 14,
+    "gs": 9,
+    "ataque": 3,
+    "defesa": 3
    },
    "tipo": "ficou",
    "dev": 0.0333,
@@ -1880,7 +2570,13 @@
     "serie": "D",
     "pos": 5,
     "de": 6,
-    "ppj": 1.2
+    "ppj": 1.2,
+    "j": 10,
+    "p": 12,
+    "gp": 7,
+    "gs": 10,
+    "ataque": 6,
+    "defesa": 3
    },
    "tipo": "ficou",
    "dev": -0.1333,
@@ -1903,7 +2599,13 @@
     "serie": "D",
     "pos": 1,
     "de": 6,
-    "ppj": 1.7
+    "ppj": 1.7,
+    "j": 10,
+    "p": 17,
+    "gp": 14,
+    "gs": 9,
+    "ataque": 1,
+    "defesa": 2
    },
    "tipo": "ficou",
    "dev": 0.3667,
@@ -1917,7 +2619,13 @@
     "serie": "D",
     "pos": 3,
     "de": 6,
-    "ppj": 1.3
+    "ppj": 1.3,
+    "j": 10,
+    "p": 13,
+    "gp": 10,
+    "gs": 10,
+    "ataque": 3,
+    "defesa": 3
    },
    "tipo": "ficou",
    "dev": -0.0333,
@@ -1931,7 +2639,13 @@
     "serie": "D",
     "pos": 4,
     "de": 6,
-    "ppj": 1.5
+    "ppj": 1.5,
+    "j": 10,
+    "p": 15,
+    "gp": 11,
+    "gs": 9,
+    "ataque": 2,
+    "defesa": 4
    },
    "tipo": "ficou",
    "dev": 0.1,
@@ -1972,7 +2686,13 @@
     "serie": "D",
     "pos": 1,
     "de": 6,
-    "ppj": 1.9
+    "ppj": 1.9,
+    "j": 10,
+    "p": 19,
+    "gp": 15,
+    "gs": 9,
+    "ataque": 1,
+    "defesa": 4
    },
    "tipo": "ficou",
    "dev": 0.5,
@@ -1986,7 +2706,13 @@
     "serie": "D",
     "pos": 2,
     "de": 6,
-    "ppj": 1.6
+    "ppj": 1.6,
+    "j": 10,
+    "p": 16,
+    "gp": 9,
+    "gs": 5,
+    "ataque": 2,
+    "defesa": 2
    },
    "tipo": "ficou",
    "dev": 0.2667,
@@ -2000,7 +2726,13 @@
     "serie": "D",
     "pos": 2,
     "de": 6,
-    "ppj": 1.6
+    "ppj": 1.6,
+    "j": 10,
+    "p": 16,
+    "gp": 9,
+    "gs": 8,
+    "ataque": 4,
+    "defesa": 2
    },
    "tipo": "ficou",
    "dev": 0.2,
@@ -2014,7 +2746,13 @@
     "serie": "D",
     "pos": 3,
     "de": 6,
-    "ppj": 1.5
+    "ppj": 1.5,
+    "j": 10,
+    "p": 15,
+    "gp": 9,
+    "gs": 4,
+    "ataque": 4,
+    "defesa": 1
    },
    "tipo": "ficou",
    "dev": 0.1,
@@ -2028,7 +2766,13 @@
     "serie": "D",
     "pos": 4,
     "de": 6,
-    "ppj": 1.3
+    "ppj": 1.3,
+    "j": 10,
+    "p": 13,
+    "gp": 6,
+    "gs": 8,
+    "ataque": 5,
+    "defesa": 3
    },
    "tipo": "ficou",
    "dev": -0.0333,
@@ -2042,7 +2786,13 @@
     "serie": "D",
     "pos": 5,
     "de": 6,
-    "ppj": 1
+    "ppj": 1,
+    "j": 10,
+    "p": 10,
+    "gp": 9,
+    "gs": 12,
+    "ataque": 2,
+    "defesa": 6
    },
    "tipo": "ficou",
    "dev": -0.3333,
@@ -2056,7 +2806,13 @@
     "serie": "D",
     "pos": 6,
     "de": 6,
-    "ppj": 0.4
+    "ppj": 0.4,
+    "j": 10,
+    "p": 4,
+    "gp": 2,
+    "gs": 18,
+    "ataque": 6,
+    "defesa": 6
    },
    "tipo": "ficou",
    "dev": -1,
@@ -2081,7 +2837,13 @@
     "serie": "D",
     "pos": 2,
     "de": 6,
-    "ppj": 1.5
+    "ppj": 1.5,
+    "j": 10,
+    "p": 15,
+    "gp": 12,
+    "gs": 7,
+    "ataque": 2,
+    "defesa": 1
    },
    "tipo": null,
    "dev": 0,
@@ -2104,7 +2866,13 @@
     "serie": "D",
     "pos": 2,
     "de": 6,
-    "ppj": 1.7
+    "ppj": 1.7,
+    "j": 10,
+    "p": 17,
+    "gp": 16,
+    "gs": 8,
+    "ataque": 1,
+    "defesa": 2
    },
    "tipo": null,
    "dev": 0,
@@ -2208,7 +2976,13 @@
     "serie": "D",
     "pos": 5,
     "de": 6,
-    "ppj": 0.9
+    "ppj": 0.9,
+    "j": 10,
+    "p": 9,
+    "gp": 10,
+    "gs": 17,
+    "ataque": 5,
+    "defesa": 5
    },
    "tipo": null,
    "dev": 0,
@@ -2222,7 +2996,13 @@
     "serie": "D",
     "pos": 5,
     "de": 6,
-    "ppj": 1
+    "ppj": 1,
+    "j": 10,
+    "p": 10,
+    "gp": 14,
+    "gs": 31,
+    "ataque": 5,
+    "defesa": 5
    },
    "tipo": null,
    "dev": 0,
@@ -2254,7 +3034,13 @@
     "serie": "D",
     "pos": 6,
     "de": 6,
-    "ppj": 0.4
+    "ppj": 0.4,
+    "j": 10,
+    "p": 4,
+    "gp": 12,
+    "gs": 29,
+    "ataque": 6,
+    "defesa": 6
    },
    "tipo": null,
    "dev": 0,
@@ -2268,7 +3054,13 @@
     "serie": "D",
     "pos": 5,
     "de": 6,
-    "ppj": 1
+    "ppj": 1,
+    "j": 10,
+    "p": 10,
+    "gp": 9,
+    "gs": 21,
+    "ataque": 5,
+    "defesa": 6
    },
    "tipo": null,
    "dev": 0,
@@ -2309,7 +3101,13 @@
     "serie": "D",
     "pos": 3,
     "de": 6,
-    "ppj": 1.5
+    "ppj": 1.5,
+    "j": 10,
+    "p": 15,
+    "gp": 12,
+    "gs": 8,
+    "ataque": 4,
+    "defesa": 2
    },
    "tipo": null,
    "dev": 0,

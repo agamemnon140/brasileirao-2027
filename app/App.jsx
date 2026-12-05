@@ -3,7 +3,7 @@ import { ENTRADAS, PUBLICADA, COMPETICOES, GRUPOS } from './dados.js';
 import { SECOES } from './secoes.jsx';
 import { Clube, Ano2028, Ajustes } from './areas.jsx';
 import { dataBR, dataHoraBR } from './pecas.jsx';
-import { estadoDe, AJUSTES_PADRAO, N_SIMS_NAVEGADOR } from '../engine/projecao.mjs';
+import { estadoDe, AJUSTES_PADRAO, VOLTAS, mesmoModelo, N_SIMS_NAVEGADOR } from '../engine/projecao.mjs';
 // O endereço do worker já compilado: serve para criá-lo e para guardá-lo para uso sem rede.
 import urlDoWorker from './sim.worker.js?worker&url';
 export { urlDoWorker };
@@ -33,7 +33,7 @@ export default function App({ inicial = {} }) {
   // O que a pessoa escolheu em outra visita.
   useEffect(() => {
     const f = lerGuardado('br27-favorito', null); if (f && ENTRADAS.clubes[f]) setFav(f);
-    const a = lerGuardado('br27-ajustes', null); if (a && ['conservador', 'base', 'agressivo'].includes(a.preset) && [0, 15, 30].includes(a.drift)) setAj(a);
+    const a = lerGuardado('br27-ajustes', null); if (a && ['conservador', 'base', 'agressivo'].includes(a.preset) && [0, 15, 30].includes(a.drift) && VOLTAS.includes(a.volta ?? 1)) setAj({ preset: a.preset, drift: a.drift, volta: a.volta ?? 1 });
     const p = lerGuardado('br27-placares', null); if (p && typeof p === 'object') setPlacares(p);
     try { const t = localStorage.getItem('br27-tema'); if (t === 'claro' || t === 'escuro') setTemaEstado(t); const d = localStorage.getItem('br27-direcao'); if (d === 'sumula' || d === 'canarinho') setDirecaoEstado(d); } catch { /* idem */ }
   }, []);
@@ -59,7 +59,7 @@ export default function App({ inicial = {} }) {
   // "E se": placares digitados e ajustes do modelo. Com qualquer um dos dois, as chances da
   // competição aberta são refeitas no aparelho; sem nenhum, vale a projeção publicada.
   const extras = useMemo(() => Object.values(placares).sort((a, b) => (a.data || '9').localeCompare(b.data || '9') || a.rodada - b.rodada), [placares]);
-  const modeloMudou = ajustes.preset !== AJUSTES_PADRAO.preset || ajustes.drift !== AJUSTES_PADRAO.drift, eSeAtivo = extras.length > 0 || modeloMudou;
+  const modeloMudou = !mesmoModelo(ajustes), eSeAtivo = extras.length > 0 || modeloMudou;
   const estado = useMemo(() => estadoDe(ENTRADAS, { extras, ajustes }), [extras, ajustes]);
   const eSe = useMemo(() => ({
     placares, todosOsPlacares: [...ENTRADAS.resultados, ...extras],

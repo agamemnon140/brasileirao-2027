@@ -16,13 +16,24 @@ const lim = v => Math.max(0.3, Math.min(3, v));
 // Drift de uma rodada futura. Mesma sequência de sorteios do applyDrift do núcleo: por time,
 // um para o trilho de Elo (inerte no modo ATK/DEF, mantido para a sequência ser a do motor de
 // 2026), um para o ataque e um para a defesa.
-export function drift(n, at, df, sigmaElo, rnd) {
+// `volta` < 1 faz o desvio voltar à força de onde a projeção partiu (at0, df0): a cada rodada
+// sobra só essa fração do desvio acumulado, antes do ruído novo. Com volta = 1 é o passeio
+// livre de sempre, com os mesmos números.
+export function drift(n, at, df, sigmaElo, rnd, volta = 1, at0 = null, df0 = null) {
   const sAD = sigmaElo * 0.008;
   for (let i = 0; i < n; i++) {
     boxMuller(rnd);
-    at[i] = lim(at[i] + sAD * boxMuller(rnd));
-    df[i] = lim(df[i] + sAD * boxMuller(rnd));
+    if (volta === 1) { at[i] = lim(at[i] + sAD * boxMuller(rnd)); df[i] = lim(df[i] + sAD * boxMuller(rnd)); }
+    else { at[i] = lim(at0[i] + volta * (at[i] - at0[i]) + sAD * boxMuller(rnd)); df[i] = lim(df0[i] + volta * (df[i] - df0[i]) + sAD * boxMuller(rnd)); }
   }
+}
+
+// O drift de k rodadas de uma vez (as datas de uma fase de mata-mata entram juntas, antes da
+// ida): sobra volta^k do desvio e o ruído das k rodadas entra somado.
+export function driftDe(n, at, df, sigmaElo, rnd, k, volta = 1, at0 = null, df0 = null) {
+  if (volta === 1) return drift(n, at, df, sigmaElo * Math.sqrt(k), rnd);
+  const f = volta ** k;
+  return drift(n, at, df, sigmaElo * Math.sqrt((1 - f * f) / (1 - volta * volta)), rnd, f, at0, df0);
 }
 
 // Campanha de n times: pontos, vitórias, saldo, gols pró e o confronto direto (pontos e gols
@@ -57,13 +68,16 @@ export const probsDoJogo = (at, df, c, f, gols) => {
 //   sigma   drift por rodada FUTURA: entra uma vez antes dos jogos de cada rodada posterior
 //           à última rodada com placar real (`rodadaReal`), como no motor de 2026
 //           (um número, ou uma função da rodada para um drift que muda ao longo do campeonato)
+//   volta   fração do desvio que sobra a cada rodada (1 = passeio livre; ver `drift`)
+//   base    { at0, df0 }: a força para onde o desvio volta (padrão: a do começo desta fase)
 //   T       campanha onde somar (para fases que acumulam)
 //   registro  opcional: recebe {c, f, r, gc, gf, real} de cada jogo
-export function faseDeLiga({ n, jogos, fixos, at, df, gols, sigma, rodadaReal = 0, rnd, T, registro }) {
+export function faseDeLiga({ n, jogos, fixos, at, df, gols, sigma, volta = 1, base = null, rodadaReal = 0, rnd, T, registro }) {
   let ultimaComDrift = 0;
+  const at0 = volta === 1 ? null : base ? base.at0 : Float64Array.from(at), df0 = volta === 1 ? null : base ? base.df0 : Float64Array.from(df);
   for (let k = 0; k < jogos.length; k++) {
     const { c, f, r } = jogos[k];
-    if (r > ultimaComDrift && r > rodadaReal) { const sg = typeof sigma === 'function' ? sigma(r) : sigma; if (sg > 0) { ultimaComDrift = r; drift(n, at, df, sg, rnd); } }
+    if (r > ultimaComDrift && r > rodadaReal) { const sg = typeof sigma === 'function' ? sigma(r) : sigma; if (sg > 0) { ultimaComDrift = r; drift(n, at, df, sg, rnd, volta, at0, df0); } }
     let gc, gf;
     const fx = fixos && fixos[k];
     if (fx) { gc = fx[0]; gf = fx[1]; }

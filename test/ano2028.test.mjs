@@ -39,7 +39,7 @@ test('2028 fecha: 20, 20, 28 e 96 clubes nas séries, 128 na Copa do Brasil, sei
   perto(soma(R.sulAmericana), 6, 0.001, 'Sul-Americana');
   const lib = soma(R.libertadores); assert.ok(lib > 7.5 && lib < 8.4, 'Libertadores: ' + lib); perto(soma(R.libertadores, 'pre'), 2, 0.001, 'pré');
   perto(soma(R.copaDoBrasil) + R.semDono.copaDoBrasil, 128, 0.05, 'Copa do Brasil');
-  perto(soma(R.copaDoBrasil, 'serieA'), 20, 0.001, 'Série A'); perto(soma(R.copaDoBrasil, 'estadual') + R.semDono.copaDoBrasil, 102, 0.001, 'estados'); perto(soma(R.copaDoBrasil, 'fase2'), 66, 0.001, '2ª fase');
+  perto(soma(R.copaDoBrasil, 'serieA'), 20, 0.001, 'Série A'); perto(soma(R.copaDoBrasil, 'estadual') + R.semDono.copaDoBrasil, 102, 0.006, 'estados'); // as vagas sem dono saem arredondadas a 0,01 perto(soma(R.copaDoBrasil, 'fase2'), 66, 0.001, '2ª fase');
   // ninguém vai às duas copas continentais, e ninguém joga a Série D estando nas Séries A a C de 2028
   for (const x of R.libertadores) { const s = R.sulAmericana.find(y => y.time === x.time); assert.ok(x.p + (s ? s.p : 0) <= 100.01, x.time); }
 });
@@ -68,4 +68,29 @@ test('2028, o que a premissa "repete 2026" dá: campeões regionais, cotas dos e
   if (F) { assert.deepEqual(R.rankingBase.finalDaCopa2026, F); assert.equal(F.finalistas.length, 2); perto(F.finalistas[0].pTitulo + F.finalistas[1].pTitulo, 1, 1e-9, 'chances da final'); }
   else assert.equal(R.rankingBase.finalDaCopa2026, null);
   assert.deepEqual(projetar2028(E, { nS: 30, seed: 5 }), projetar2028(E, { nS: 30, seed: 5 }), 'mesma semente, mesmo resultado');
+});
+
+test('detalhe de 2028: a distribuição de clubes por estado, a faixa de pontos do ranking e o caminho até a Libertadores', () => {
+  // estados: as chances de cada número de clubes somam 100% e dão a média publicada
+  for (const e of R.estados) for (const s of 'ABCD') {
+    const d = e.dist[s], total = d.p.reduce((a, b) => a + b, 0), media = d.p.reduce((a, v, k) => a + v * (d.de + k), 0) / 100;
+    perto(total, 100, 0.2, `${e.uf} Série ${s}: soma`); perto(media, e[s], 0.03, `${e.uf} Série ${s}: média`);
+    assert.ok(d.de >= 0 && d.p.length >= 1 && d.p[0] > 0 && d.p.at(-1) > 0, `${e.uf} Série ${s}: pontas sem zero`);
+  }
+  const sp = R.estados.find(e => e.uf === 'SP'), ac = R.estados.find(e => e.uf === 'AC');
+  assert.ok(sp.dist.A.p.length >= 4 && sp.dist.A.de <= 6 && sp.dist.A.de + sp.dist.A.p.length - 1 >= 7, 'São Paulo: de 6 a 7 clubes na Série A estão na distribuição');
+  assert.deepEqual(ac.dist.A, { de: 0, p: [100] }, 'Acre: nenhum clube na Série A em todas as temporadas');
+  // ranking: sete quantis em ordem, nunca abaixo do que já está contado, e a média dentro da faixa
+  for (const x of R.ranking) {
+    assert.equal(x.q.length, 7); for (let k = 1; k < 7; k++) assert.ok(x.q[k] >= x.q[k - 1], x.time);
+    assert.ok(x.q[0] >= x.ja - 5 && x.pts >= x.q[0] - 5 && x.pts <= x.q[6] + 5 && x.p10 <= x.p50 && x.p50 <= x.p90, x.time);
+  }
+  const fla = R.ranking.find(x => x.time === 'Flamengo'), acre = R.ranking.find(x => x.ja > 0 && x.serie === null);
+  assert.ok(fla.q[5] - fla.q[1] > 1000 && fla.ja > 9000, 'Flamengo: a faixa de 2027 é larga e o que vem de trás é grande');
+  assert.ok(acre.q[6] - acre.q[0] < 1500, 'clube fora das séries de 2027: a faixa é estreita');
+  // Libertadores: os três caminhos somam a chance de ir
+  for (const x of R.libertadores) perto(x.via.titulo + x.via.copa + x.via.brasileiro, x.p, 0.03, x.time);
+  assert.ok(R.libertadores.find(x => x.time === 'Flamengo').via.brasileiro > R.libertadores.find(x => x.time === 'Flamengo').via.copa);
+  const v = vagasContinentais({ ordemA: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], naSerieA: () => true, campeoes: [3, -1], copa: [9, 0] });
+  assert.deepEqual(v.via, { titulo: [3], copa: [9, 0], brasileiro: [1, 2, 4, 5, 6] }); assert.deepEqual([...v.grupos].sort(), [1, 2, 3, 4, 5, 9]); assert.deepEqual(v.pre, [0, 6]);
 });
