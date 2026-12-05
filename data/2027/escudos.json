@@ -1,6 +1,6 @@
 {
  "_obs": "Gerado por `node scripts/coleta/escudos.mjs` (workflow \"Coletar dados\"); não editar. Só o endereço publicado pela fonte, conferido no dia: a imagem não é copiada. Clube sem escudo aqui aparece no app com a inicial.",
- "lidoEm": "2026-12-05T20:09:21.105Z",
+ "lidoEm": "2026-12-05T20:15:57.858Z",
  "escudos": {
   "ABC": {
    "url": "https://conteudo.cbf.com.br/clubes/20042/escudo.jpg",
@@ -62,37 +62,47 @@
    "conferido": false
   },
   "América de Propriá": {
-   "url": "https://conteudo.cbf.com.br/clubes/20151/escudo.jpg",
-   "fonte": "cbf",
-   "ref": "CB 2026, id 20151 (América de Propriá)",
-   "conferido": false
-  },
-  "América-MG": {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/America_FC_%28TO-MG%29.svg/120px-America_FC_%28TO-MG%29.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/America_FC.svg/120px-America_FC.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
    "reserva": [
-    "https://conteudo.cbf.com.br/clubes/59897/escudo.jpg",
-    "https://conteudo.cbf.com.br/clubes/20047/escudo.jpg"
+    "https://conteudo.cbf.com.br/clubes/20151/escudo.jpg"
    ],
    "fonte": "wikidata",
-   "ref": "Q1777174 (nome), America FC (TO-MG).svg",
-   "cbf": "B 2026, id 59897 (América)",
+   "ref": "Q56351930 (palavras), America FC.svg",
+   "cbf": "CB 2026, id 20151 (América de Propriá)",
    "tipo": "image/png",
-   "bytes": 12660
+   "bytes": 7963
   },
-  "América-RJ": {
-   "url": "https://conteudo.cbf.com.br/clubes/20046/escudo.jpg",
-   "fonte": "cbf",
-   "ref": "D 2026, id 20046 (América)",
-   "conferido": false
-  },
-  "América-RN": {
-   "url": "https://conteudo.cbf.com.br/clubes/62025/escudo.jpg",
+  "América-MG": {
+   "url": "https://conteudo.cbf.com.br/clubes/59897/escudo.jpg",
    "reserva": [
-    "https://conteudo.cbf.com.br/clubes/20030/escudo.jpg"
+    "https://conteudo.cbf.com.br/clubes/20047/escudo.jpg"
    ],
    "fonte": "cbf",
-   "ref": "D 2026, id 62025 (America F.c. Saf)",
+   "ref": "B 2026, id 59897 (América)",
    "conferido": false
+  },
+  "América-RJ": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/America_Football_Club_%28Rio_de_Janeiro%2C_Brazil%29_logo.svg/120px-America_Football_Club_%28Rio_de_Janeiro%2C_Brazil%29_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+   "reserva": [
+    "https://conteudo.cbf.com.br/clubes/20046/escudo.jpg"
+   ],
+   "fonte": "wikidata",
+   "ref": "Q463147 (nome), America Football Club (Rio de Janeiro, Brazil) logo.svg",
+   "cbf": "D 2026, id 20046 (América)",
+   "tipo": "image/png",
+   "bytes": 8668
+  },
+  "América-RN": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Am%C3%A9rica_Futebol_Clube_%28Natal%2C_Rio_Grande_do_Norte%29_logo.svg/120px-Am%C3%A9rica_Futebol_Clube_%28Natal%2C_Rio_Grande_do_Norte%29_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+   "reserva": [
+    "https://conteudo.cbf.com.br/clubes/62025/escudo.jpg",
+    "https://conteudo.cbf.com.br/clubes/20030/escudo.jpg"
+   ],
+   "fonte": "wikidata",
+   "ref": "Q482262 (nome), América Futebol Clube (Natal, Rio Grande do Norte) logo.svg",
+   "cbf": "D 2026, id 62025 (America F.c. Saf)",
+   "tipo": "image/png",
+   "bytes": 16743
   },
   "Anapolina": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/AA_Anapolina-06.svg/120px-AA_Anapolina-06.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
@@ -108,10 +118,15 @@
    "conferido": false
   },
   "Aparecidense": {
-   "url": "https://conteudo.cbf.com.br/clubes/21889/escudo.jpg",
-   "fonte": "cbf",
-   "ref": "D 2026, id 21889 (Aparecidense)",
-   "conferido": false
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Aparecidense2022.png/120px-Aparecidense2022.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+   "reserva": [
+    "https://conteudo.cbf.com.br/clubes/21889/escudo.jpg"
+   ],
+   "fonte": "wikidata",
+   "ref": "Q2337706 (nome), Aparecidense2022.png",
+   "cbf": "D 2026, id 21889 (Aparecidense)",
+   "tipo": "image/png",
+   "bytes": 22855
   },
   "Araguaína": {
    "url": "https://conteudo.cbf.com.br/clubes/21745/escudo.jpg",
@@ -145,10 +160,15 @@
    "conferido": false
   },
   "Atlético": {
-   "url": "https://conteudo.cbf.com.br/clubes/35316/escudo.jpg",
-   "fonte": "cbf",
-   "ref": "D 2026, id 35316 (Fc Atlético Cearense)",
-   "conferido": false
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Ferroviario.png/120px-Ferroviario.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+   "reserva": [
+    "https://conteudo.cbf.com.br/clubes/35316/escudo.jpg"
+   ],
+   "fonte": "wikidata",
+   "ref": "Q2667793 (palavras), Ferroviario.png",
+   "cbf": "D 2026, id 35316 (Fc Atlético Cearense)",
+   "tipo": "image/png",
+   "bytes": 7376
   },
   "Atlético Nacional": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Atletico_Nacional_Logo.svg/120px-Atletico_Nacional_Logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
@@ -158,10 +178,15 @@
    "bytes": 10101
   },
   "Atlético-BA": {
-   "url": "https://conteudo.cbf.com.br/clubes/20236/escudo.jpg",
-   "fonte": "cbf",
-   "ref": "D 2026, id 20236 (Atlético de Alagoinhas)",
-   "conferido": false
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/AA_Alagoinhas_-_BA.svg/120px-AA_Alagoinhas_-_BA.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+   "reserva": [
+    "https://conteudo.cbf.com.br/clubes/20236/escudo.jpg"
+   ],
+   "fonte": "wikidata",
+   "ref": "Q2067179 (nome), AA Alagoinhas - BA.svg",
+   "cbf": "D 2026, id 20236 (Atlético de Alagoinhas)",
+   "tipo": "image/png",
+   "bytes": 10434
   },
   "Atlético-GO": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Atl%C3%A9tico_Goianiense.svg/120px-Atl%C3%A9tico_Goianiense.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
@@ -188,10 +213,15 @@
    "bytes": 12585
   },
   "Audax Rio": {
-   "url": "https://conteudo.cbf.com.br/clubes/21927/escudo.jpg",
-   "fonte": "cbf",
-   "ref": "D 2024, id 21927 (GPA AUDAX RIO)",
-   "conferido": false
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/AudaxRioDeJaneiroEsporteClube.png/120px-AudaxRioDeJaneiroEsporteClube.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+   "reserva": [
+    "https://conteudo.cbf.com.br/clubes/21927/escudo.jpg"
+   ],
+   "fonte": "wikidata",
+   "ref": "Q1151202 (nome), AudaxRioDeJaneiroEsporteClube.png",
+   "cbf": "D 2024, id 21927 (GPA AUDAX RIO)",
+   "tipo": "image/png",
+   "bytes": 19782
   },
   "Avaí": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Ava%C3%AD_Futebol_Clube_logo.svg/120px-Ava%C3%AD_Futebol_Clube_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
@@ -229,16 +259,26 @@
    "bytes": 20139
   },
   "Bahia de Feira": {
-   "url": "https://conteudo.cbf.com.br/clubes/21878/escudo.jpg",
-   "fonte": "cbf",
-   "ref": "D 2023, id 21878 (Bahia de Feira)",
-   "conferido": false
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/AD_Bahia_de_Feira_-_BA.svg/120px-AD_Bahia_de_Feira_-_BA.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+   "reserva": [
+    "https://conteudo.cbf.com.br/clubes/21878/escudo.jpg"
+   ],
+   "fonte": "wikidata",
+   "ref": "Q3277738 (nome), AD Bahia de Feira - BA.svg",
+   "cbf": "D 2023, id 21878 (Bahia de Feira)",
+   "tipo": "image/png",
+   "bytes": 5368
   },
   "Bangu": {
-   "url": "https://conteudo.cbf.com.br/clubes/20026/escudo.jpg",
-   "fonte": "cbf",
-   "ref": "D 2021, id 20026 (Bangu)",
-   "conferido": false
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Bangu_Atletico_Clube.svg/120px-Bangu_Atletico_Clube.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+   "reserva": [
+    "https://conteudo.cbf.com.br/clubes/20026/escudo.jpg"
+   ],
+   "fonte": "wikidata",
+   "ref": "Q788363 (palavras), Bangu Atletico Clube.svg",
+   "cbf": "D 2021, id 20026 (Bangu)",
+   "tipo": "image/png",
+   "bytes": 15922
   },
   "Barcelona-ECU": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Barcelona_Sporting_Club_%28Guayaquil%2C_Ecuador%29_logo.svg/120px-Barcelona_Sporting_Club_%28Guayaquil%2C_Ecuador%29_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
@@ -254,10 +294,15 @@
    "conferido": false
   },
   "Baré": {
-   "url": "https://conteudo.cbf.com.br/clubes/20261/escudo.jpg",
-   "fonte": "cbf",
-   "ref": "CB 2026, id 20261 (Bare)",
-   "conferido": false
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Bar%C3%A9EC_logo.png/120px-Bar%C3%A9EC_logo.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+   "reserva": [
+    "https://conteudo.cbf.com.br/clubes/20261/escudo.jpg"
+   ],
+   "fonte": "wikidata",
+   "ref": "Q2077051 (nome), BaréEC logo.png",
+   "cbf": "CB 2026, id 20261 (Bare)",
+   "tipo": "image/png",
+   "bytes": 8316
   },
   "Barra-SC": {
    "url": "https://conteudo.cbf.com.br/clubes/40387/escudo.jpg",
@@ -279,19 +324,27 @@
    "conferido": false
   },
   "Blumenau": {
-   "url": "https://conteudo.cbf.com.br/clubes/63571/escudo.jpg",
-   "fonte": "cbf",
-   "ref": "D 2026, id 63571 (Blumenau)",
-   "conferido": false
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Blumenau_EC.svg/120px-Blumenau_EC.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+   "reserva": [
+    "https://conteudo.cbf.com.br/clubes/63571/escudo.jpg"
+   ],
+   "fonte": "wikidata",
+   "ref": "Q2907374 (nome), Blumenau EC.svg",
+   "cbf": "D 2026, id 63571 (Blumenau)",
+   "tipo": "image/png",
+   "bytes": 11109
   },
   "Boavista": {
-   "url": "https://conteudo.cbf.com.br/clubes/63010/escudo.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Boavista_Sport_Club_SAF_logo.png/120px-Boavista_Sport_Club_SAF_logo.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
    "reserva": [
+    "https://conteudo.cbf.com.br/clubes/63010/escudo.jpg",
     "https://conteudo.cbf.com.br/clubes/21752/escudo.jpg"
    ],
-   "fonte": "cbf",
-   "ref": "CB 2026, id 63010 (Boavista SAF)",
-   "conferido": false
+   "fonte": "wikidata",
+   "ref": "Q2656570 (nome), Boavista Sport Club SAF logo.png",
+   "cbf": "CB 2026, id 63010 (Boavista SAF)",
+   "tipo": "image/png",
+   "bytes": 14999
   },
   "Boca Juniors": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Boca_Juniors_logo18.svg/120px-Boca_Juniors_logo18.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
@@ -349,13 +402,16 @@
    "conferido": false
   },
   "Brasil-RS": {
-   "url": "https://conteudo.cbf.com.br/clubes/64810/escudo.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Clube_Esportivo_Bento_Gon%C3%A7alves_logo.svg/120px-Clube_Esportivo_Bento_Gon%C3%A7alves_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
    "reserva": [
+    "https://conteudo.cbf.com.br/clubes/64810/escudo.jpg",
     "https://conteudo.cbf.com.br/clubes/20090/escudo.jpg"
    ],
-   "fonte": "cbf",
-   "ref": "D 2026, id 64810 (Gremio Esportivo Brasil SAF)",
-   "conferido": false
+   "fonte": "wikidata",
+   "ref": "Q2739373 (manual), Clube Esportivo Bento Gonçalves logo.svg",
+   "cbf": "D 2026, id 64810 (Gremio Esportivo Brasil SAF)",
+   "tipo": "image/png",
+   "bytes": 10154
   },
   "Brasiliense": {
    "url": "https://conteudo.cbf.com.br/clubes/62652/escudo.jpg",
@@ -379,10 +435,15 @@
    "bytes": 10074
   },
   "Caldense": {
-   "url": "https://conteudo.cbf.com.br/clubes/20103/escudo.jpg",
-   "fonte": "cbf",
-   "ref": "CB 2023, id 20103 (Caldense)",
-   "conferido": false
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/AA_Caldense_-_MG.svg/120px-AA_Caldense_-_MG.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+   "reserva": [
+    "https://conteudo.cbf.com.br/clubes/20103/escudo.jpg"
+   ],
+   "fonte": "wikidata",
+   "ref": "Q683480 (palavras), AA Caldense - MG.svg",
+   "cbf": "CB 2023, id 20103 (Caldense)",
+   "tipo": "image/png",
+   "bytes": 17138
   },
   "Camboriú": {
    "url": "https://conteudo.cbf.com.br/clubes/37936/escudo.jpg",
@@ -397,10 +458,15 @@
    "conferido": false
   },
   "Campinense": {
-   "url": "https://conteudo.cbf.com.br/clubes/20060/escudo.jpg",
-   "fonte": "cbf",
-   "ref": "D 2023, id 20060 (Campinense)",
-   "conferido": false
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Campinense_Clube_logo.svg/120px-Campinense_Clube_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+   "reserva": [
+    "https://conteudo.cbf.com.br/clubes/20060/escudo.jpg"
+   ],
+   "fonte": "wikidata",
+   "ref": "Q1031192 (nome), Campinense Clube logo.svg",
+   "cbf": "D 2023, id 20060 (Campinense)",
+   "tipo": "image/png",
+   "bytes": 9254
   },
   "Capital": {
    "url": "https://conteudo.cbf.com.br/clubes/37743/escudo.jpg",
@@ -514,15 +580,10 @@
    "conferido": false
   },
   "Corinthians": {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Corinthians23022007_%28cropped%29.jpg/120px-Corinthians23022007_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
-   "reserva": [
-    "https://conteudo.cbf.com.br/clubes/20001/escudo.jpg"
-   ],
-   "fonte": "wikidata",
-   "ref": "Q35933 (nome), Corinthians23022007 (cropped).jpg",
-   "cbf": "A 2026, id 20001 (Corinthians)",
-   "tipo": "image/jpeg",
-   "bytes": 8522
+   "url": "https://conteudo.cbf.com.br/clubes/20001/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "A 2026, id 20001 (Corinthians)",
+   "conferido": false
   },
   "Coritiba": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/ECFC1.png/120px-ECFC1.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
@@ -581,10 +642,15 @@
    "conferido": false
   },
   "CSA": {
-   "url": "https://conteudo.cbf.com.br/clubes/20045/escudo.jpg",
-   "fonte": "cbf",
-   "ref": "D 2026, id 20045 (Csa)",
-   "conferido": false
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Centro_Sportivo_Alagoano_logo.png/120px-Centro_Sportivo_Alagoano_logo.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+   "reserva": [
+    "https://conteudo.cbf.com.br/clubes/20045/escudo.jpg"
+   ],
+   "fonte": "wikidata",
+   "ref": "Q928885 (nome), Centro Sportivo Alagoano logo.png",
+   "cbf": "D 2026, id 20045 (Csa)",
+   "tipo": "image/png",
+   "bytes": 23384
   },
   "CSE": {
    "url": "https://conteudo.cbf.com.br/clubes/35522/escudo.jpg",
@@ -654,10 +720,15 @@
    "conferido": false
   },
   "Ferroviário": {
-   "url": "https://conteudo.cbf.com.br/clubes/20091/escudo.jpg",
-   "fonte": "cbf",
-   "ref": "D 2026, id 20091 (Ferroviário)",
-   "conferido": false
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Ferroviario.png/120px-Ferroviario.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+   "reserva": [
+    "https://conteudo.cbf.com.br/clubes/20091/escudo.jpg"
+   ],
+   "fonte": "wikidata",
+   "ref": "Q2667793 (palavras), Ferroviario.png",
+   "cbf": "D 2026, id 20091 (Ferroviário)",
+   "tipo": "image/png",
+   "bytes": 7376
   },
   "Figueirense": {
    "url": "https://conteudo.cbf.com.br/clubes/59879/escudo.jpg",
@@ -681,15 +752,10 @@
    "conferido": false
   },
   "Fluminense": {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Fluminense_logo.gif/120px-Fluminense_logo.gif?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
-   "reserva": [
-    "https://conteudo.cbf.com.br/clubes/20014/escudo.jpg"
-   ],
-   "fonte": "wikidata",
-   "ref": "Q80987 (nome), Fluminense logo.gif",
-   "cbf": "A 2026, id 20014 (Fluminense)",
-   "tipo": "image/gif",
-   "bytes": 7066
+   "url": "https://conteudo.cbf.com.br/clubes/20014/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "A 2026, id 20014 (Fluminense)",
+   "conferido": false
   },
   "Fluminense-PI": {
    "url": "https://conteudo.cbf.com.br/clubes/35775/escudo.jpg",
@@ -748,16 +814,26 @@
    "conferido": false
   },
   "Goianésia": {
-   "url": "https://conteudo.cbf.com.br/clubes/21890/escudo.jpg",
-   "fonte": "cbf",
-   "ref": "D 2025, id 21890 (Goianesia)",
-   "conferido": false
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Escudo_Goian%C3%A9sia_EC.png/120px-Escudo_Goian%C3%A9sia_EC.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+   "reserva": [
+    "https://conteudo.cbf.com.br/clubes/21890/escudo.jpg"
+   ],
+   "fonte": "wikidata",
+   "ref": "Q5577626 (nome), Escudo Goianésia EC.png",
+   "cbf": "D 2025, id 21890 (Goianesia)",
+   "tipo": "image/png",
+   "bytes": 25651
   },
   "Goiânia": {
-   "url": "https://conteudo.cbf.com.br/clubes/20059/escudo.jpg",
-   "fonte": "cbf",
-   "ref": "D 2025, id 20059 (Goiania)",
-   "conferido": false
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Goiania_EC.svg/120px-Goiania_EC.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+   "reserva": [
+    "https://conteudo.cbf.com.br/clubes/20059/escudo.jpg"
+   ],
+   "fonte": "wikidata",
+   "ref": "Q1534448 (nome), Goiania EC.svg",
+   "cbf": "D 2025, id 20059 (Goiania)",
+   "tipo": "image/png",
+   "bytes": 11089
   },
   "Goiás": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Goi%C3%A1sLogo21.png/120px-Goi%C3%A1sLogo21.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
@@ -817,10 +893,15 @@
    "conferido": false
   },
   "Horizonte": {
-   "url": "https://conteudo.cbf.com.br/clubes/21768/escudo.jpg",
-   "fonte": "cbf",
-   "ref": "D 2025, id 21768 (Horizonte)",
-   "conferido": false
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Horizonte_Futebol_Clube.png/120px-Horizonte_Futebol_Clube.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+   "reserva": [
+    "https://conteudo.cbf.com.br/clubes/21768/escudo.jpg"
+   ],
+   "fonte": "wikidata",
+   "ref": "Q5903612 (nome), Horizonte Futebol Clube.png",
+   "cbf": "D 2025, id 21768 (Horizonte)",
+   "tipo": "image/png",
+   "bytes": 11774
   },
   "Humaitá": {
    "url": "https://conteudo.cbf.com.br/clubes/54133/escudo.jpg",
@@ -966,10 +1047,15 @@
    "conferido": false
   },
   "Joinville": {
-   "url": "https://conteudo.cbf.com.br/clubes/20076/escudo.jpg",
-   "fonte": "cbf",
-   "ref": "D 2026, id 20076 (Joinville)",
-   "conferido": false
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/America_FC_-_Joinville_-_SC.svg/120px-America_FC_-_Joinville_-_SC.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+   "reserva": [
+    "https://conteudo.cbf.com.br/clubes/20076/escudo.jpg"
+   ],
+   "fonte": "wikidata",
+   "ref": "Q2844820 (palavras), America FC - Joinville - SC.svg",
+   "cbf": "D 2026, id 20076 (Joinville)",
+   "tipo": "image/png",
+   "bytes": 10401
   },
   "Juazeirense": {
    "url": "https://conteudo.cbf.com.br/clubes/35212/escudo.jpg",
@@ -1026,16 +1112,26 @@
    "conferido": false
   },
   "Luverdense": {
-   "url": "https://conteudo.cbf.com.br/clubes/21725/escudo.jpg",
-   "fonte": "cbf",
-   "ref": "D 2026, id 21725 (Luverdense)",
-   "conferido": false
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Luverdense_%283_stars%29.png/120px-Luverdense_%283_stars%29.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+   "reserva": [
+    "https://conteudo.cbf.com.br/clubes/21725/escudo.jpg"
+   ],
+   "fonte": "wikidata",
+   "ref": "Q1029032 (nome), Luverdense (3 stars).png",
+   "cbf": "D 2026, id 21725 (Luverdense)",
+   "tipo": "image/png",
+   "bytes": 13157
   },
   "Madureira": {
-   "url": "https://conteudo.cbf.com.br/clubes/20249/escudo.jpg",
-   "fonte": "cbf",
-   "ref": "D 2026, id 20249 (Madureira)",
-   "conferido": false
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Madureira_EC_%28RJ%29.svg/120px-Madureira_EC_%28RJ%29.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+   "reserva": [
+    "https://conteudo.cbf.com.br/clubes/20249/escudo.jpg"
+   ],
+   "fonte": "wikidata",
+   "ref": "Q1581586 (nome), Madureira EC (RJ).svg",
+   "cbf": "D 2026, id 20249 (Madureira)",
+   "tipo": "image/png",
+   "bytes": 10921
   },
   "Maguary": {
    "url": "https://conteudo.cbf.com.br/clubes/59116/escudo.jpg",
@@ -1068,22 +1164,37 @@
    "conferido": false
   },
   "Marcílio Dias": {
-   "url": "https://conteudo.cbf.com.br/clubes/20207/escudo.jpg",
-   "fonte": "cbf",
-   "ref": "D 2026, id 20207 (Marcílio Dias)",
-   "conferido": false
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/ClubeN%C3%A1uticoMarc%C3%ADlioDias.png/120px-ClubeN%C3%A1uticoMarc%C3%ADlioDias.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+   "reserva": [
+    "https://conteudo.cbf.com.br/clubes/20207/escudo.jpg"
+   ],
+   "fonte": "wikidata",
+   "ref": "Q2980357 (palavras), ClubeNáuticoMarcílioDias.png",
+   "cbf": "D 2026, id 20207 (Marcílio Dias)",
+   "tipo": "image/png",
+   "bytes": 25041
   },
   "Maricá": {
-   "url": "https://conteudo.cbf.com.br/clubes/32036/escudo.jpg",
-   "fonte": "cbf",
-   "ref": "D 2026, id 32036 (Maricá)",
-   "conferido": false
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Maric%C3%A1_Futebol_Clube_logo.png/120px-Maric%C3%A1_Futebol_Clube_logo.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+   "reserva": [
+    "https://conteudo.cbf.com.br/clubes/32036/escudo.jpg"
+   ],
+   "fonte": "wikidata",
+   "ref": "Q30932303 (nome), Maricá Futebol Clube logo.png",
+   "cbf": "D 2026, id 32036 (Maricá)",
+   "tipo": "image/png",
+   "bytes": 7756
   },
   "Marília": {
-   "url": "https://conteudo.cbf.com.br/clubes/20383/escudo.jpg",
-   "fonte": "cbf",
-   "ref": "CB 2023, id 20383 (Marilia)",
-   "conferido": false
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Mar%C3%ADlia_Atl%C3%A9tico_Clube.svg/120px-Mar%C3%ADlia_Atl%C3%A9tico_Clube.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+   "reserva": [
+    "https://conteudo.cbf.com.br/clubes/20383/escudo.jpg"
+   ],
+   "fonte": "wikidata",
+   "ref": "Q1906646 (palavras), Marília Atlético Clube.svg",
+   "cbf": "CB 2023, id 20383 (Marilia)",
+   "tipo": "image/png",
+   "bytes": 11231
   },
   "Maringá": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Escudo_do_Maring%C3%A1_FC_2026.png/120px-Escudo_do_Maring%C3%A1_FC_2026.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
@@ -1115,10 +1226,15 @@
    "bytes": 18799
   },
   "Mixto": {
-   "url": "https://conteudo.cbf.com.br/clubes/20064/escudo.jpg",
-   "fonte": "cbf",
-   "ref": "D 2026, id 20064 (Mixto)",
-   "conferido": false
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Mixto_EC.svg/120px-Mixto_EC.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+   "reserva": [
+    "https://conteudo.cbf.com.br/clubes/20064/escudo.jpg"
+   ],
+   "fonte": "wikidata",
+   "ref": "Q2552673 (nome), Mixto EC.svg",
+   "cbf": "D 2026, id 20064 (Mixto)",
+   "tipo": "image/png",
+   "bytes": 2660
   },
   "Monte Azul": {
    "url": "https://conteudo.cbf.com.br/clubes/31539/escudo.jpg",
@@ -1127,10 +1243,15 @@
    "conferido": false
   },
   "Monte Roraima": {
-   "url": "https://conteudo.cbf.com.br/clubes/62190/escudo.jpg",
-   "fonte": "cbf",
-   "ref": "D 2026, id 62190 (Monte Roraima)",
-   "conferido": false
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/ARCRoraima_2018.png/120px-ARCRoraima_2018.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+   "reserva": [
+    "https://conteudo.cbf.com.br/clubes/62190/escudo.jpg"
+   ],
+   "fonte": "wikidata",
+   "ref": "Q2425710 (palavras), ARCRoraima 2018.png",
+   "cbf": "D 2026, id 62190 (Monte Roraima)",
+   "tipo": "image/png",
+   "bytes": 18427
   },
   "Moto Club": {
    "url": "https://conteudo.cbf.com.br/clubes/20029/escudo.jpg",
@@ -1139,10 +1260,15 @@
    "conferido": false
   },
   "Murici": {
-   "url": "https://conteudo.cbf.com.br/clubes/21850/escudo.jpg",
-   "fonte": "cbf",
-   "ref": "CB 2024, id 21850 (Murici)",
-   "conferido": false
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Murici_FC_%282017%29.png/120px-Murici_FC_%282017%29.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+   "reserva": [
+    "https://conteudo.cbf.com.br/clubes/21850/escudo.jpg"
+   ],
+   "fonte": "wikidata",
+   "ref": "Q3328098 (nome), Murici FC (2017).png",
+   "cbf": "CB 2024, id 21850 (Murici)",
+   "tipo": "image/png",
+   "bytes": 25226
   },
   "Nacional de Patos": {
    "url": "https://conteudo.cbf.com.br/clubes/20419/escudo.jpg",
@@ -1201,15 +1327,10 @@
    "conferido": false
   },
   "Novorizontino": {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Novorizontino.jpg/120px-Novorizontino.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
-   "reserva": [
-    "https://conteudo.cbf.com.br/clubes/31514/escudo.jpg"
-   ],
-   "fonte": "wikidata",
-   "ref": "Q10292312 (nome), Novorizontino.jpg",
-   "cbf": "B 2026, id 31514 (Gremio Novorizontino - Saf)",
-   "tipo": "image/jpeg",
-   "bytes": 10111
+   "url": "https://conteudo.cbf.com.br/clubes/31514/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "B 2026, id 31514 (Gremio Novorizontino - Saf)",
+   "conferido": false
   },
   "Olaria": {
    "url": "https://conteudo.cbf.com.br/clubes/20054/escudo.jpg",
@@ -1218,16 +1339,26 @@
    "conferido": false
   },
   "Operário-MS": {
-   "url": "https://conteudo.cbf.com.br/clubes/20041/escudo.jpg",
-   "fonte": "cbf",
-   "ref": "D 2026, id 20041 (Operário)",
-   "conferido": false
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Operario_Futebol_Clube-MS.svg/120px-Operario_Futebol_Clube-MS.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+   "reserva": [
+    "https://conteudo.cbf.com.br/clubes/20041/escudo.jpg"
+   ],
+   "fonte": "wikidata",
+   "ref": "Q671621 (nome), Operario Futebol Clube-MS.svg",
+   "cbf": "D 2026, id 20041 (Operário)",
+   "tipo": "image/png",
+   "bytes": 4595
   },
   "Operário-MT": {
-   "url": "https://conteudo.cbf.com.br/clubes/35079/escudo.jpg",
-   "fonte": "cbf",
-   "ref": "D 2026, id 35079 (Operário)",
-   "conferido": false
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Escudo_Oper%C3%A1rio_FC_MT.svg/120px-Escudo_Oper%C3%A1rio_FC_MT.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+   "reserva": [
+    "https://conteudo.cbf.com.br/clubes/35079/escudo.jpg"
+   ],
+   "fonte": "wikidata",
+   "ref": "Q3354098 (nome), Escudo Operário FC MT.svg",
+   "cbf": "D 2026, id 35079 (Operário)",
+   "tipo": "image/png",
+   "bytes": 9444
   },
   "Operário-PR": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Oper%C3%A1rio_Ferrovi%C3%A1rio_Esporte_Clube_logo.svg/120px-Oper%C3%A1rio_Ferrovi%C3%A1rio_Esporte_Clube_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
@@ -1276,10 +1407,15 @@
    "conferido": false
   },
   "Parnahyba": {
-   "url": "https://conteudo.cbf.com.br/clubes/20429/escudo.jpg",
-   "fonte": "cbf",
-   "ref": "D 2026, id 20429 (Parnahyba)",
-   "conferido": false
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Escudo_parnahyba.png/120px-Escudo_parnahyba.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+   "reserva": [
+    "https://conteudo.cbf.com.br/clubes/20429/escudo.jpg"
+   ],
+   "fonte": "wikidata",
+   "ref": "Q7139241 (palavras), Escudo parnahyba.png",
+   "cbf": "D 2026, id 20429 (Parnahyba)",
+   "tipo": "image/png",
+   "bytes": 23004
   },
   "Patrocinense": {
    "url": "https://conteudo.cbf.com.br/clubes/34146/escudo.jpg",
@@ -1337,10 +1473,15 @@
    "bytes": 12197
   },
   "Porto Velho": {
-   "url": "https://conteudo.cbf.com.br/clubes/56220/escudo.jpg",
-   "fonte": "cbf",
-   "ref": "D 2026, id 56220 (Gazin Porto Velho)",
-   "conferido": false
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Moto_Esporte_Clube_%28RO%29.png/120px-Moto_Esporte_Clube_%28RO%29.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+   "reserva": [
+    "https://conteudo.cbf.com.br/clubes/56220/escudo.jpg"
+   ],
+   "fonte": "wikidata",
+   "ref": "Q6917962 (palavras), Moto Esporte Clube (RO).png",
+   "cbf": "D 2026, id 56220 (Gazin Porto Velho)",
+   "tipo": "image/png",
+   "bytes": 23063
   },
   "Porto Vitória": {
    "url": "https://conteudo.cbf.com.br/clubes/53162/escudo.jpg",
@@ -1355,25 +1496,38 @@
    "conferido": false
   },
   "Portuguesa Santista": {
-   "url": "https://conteudo.cbf.com.br/clubes/20282/escudo.jpg",
-   "fonte": "cbf",
-   "ref": "CB 2024, id 20282 (Portuguesa Santista)",
-   "conferido": false
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/AA_Portuguesa_%28Santos%29.png/120px-AA_Portuguesa_%28Santos%29.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+   "reserva": [
+    "https://conteudo.cbf.com.br/clubes/20282/escudo.jpg"
+   ],
+   "fonte": "wikidata",
+   "ref": "Q2584065 (nome), AA Portuguesa (Santos).png",
+   "cbf": "CB 2024, id 20282 (Portuguesa Santista)",
+   "tipo": "image/png",
+   "bytes": 10714
   },
   "Portuguesa-RJ": {
-   "url": "https://conteudo.cbf.com.br/clubes/20805/escudo.jpg",
-   "fonte": "cbf",
-   "ref": "D 2026, id 20805 (Portuguesa)",
-   "conferido": false
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/AA_Portuguesa_%28RJ%29.png/120px-AA_Portuguesa_%28RJ%29.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+   "reserva": [
+    "https://conteudo.cbf.com.br/clubes/20805/escudo.jpg"
+   ],
+   "fonte": "wikidata",
+   "ref": "Q2341011 (palavras), AA Portuguesa (RJ).png",
+   "cbf": "D 2026, id 20805 (Portuguesa)",
+   "tipo": "image/png",
+   "bytes": 13940
   },
   "Portuguesa-SP": {
-   "url": "https://conteudo.cbf.com.br/clubes/63521/escudo.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Portuguesa_de_Desportos.png/120px-Portuguesa_de_Desportos.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
    "reserva": [
+    "https://conteudo.cbf.com.br/clubes/63521/escudo.jpg",
     "https://conteudo.cbf.com.br/clubes/20009/escudo.jpg"
    ],
-   "fonte": "cbf",
-   "ref": "D 2026, id 63521 (Portuguesa SAF)",
-   "conferido": false
+   "fonte": "wikidata",
+   "ref": "Q204675 (nome), Portuguesa de Desportos.png",
+   "cbf": "D 2026, id 63521 (Portuguesa SAF)",
+   "tipo": "image/png",
+   "bytes": 14082
   },
   "Potiguar de Mossoró": {
    "url": "https://conteudo.cbf.com.br/clubes/21836/escudo.jpg",
@@ -1415,10 +1569,15 @@
    "conferido": false
   },
   "Real Brasília": {
-   "url": "https://conteudo.cbf.com.br/clubes/20263/escudo.jpg",
-   "fonte": "cbf",
-   "ref": "D 2024, id 20263 (Real Brasília)",
-   "conferido": false
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/RealBras%C3%ADliaFC.svg/120px-RealBras%C3%ADliaFC.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+   "reserva": [
+    "https://conteudo.cbf.com.br/clubes/20263/escudo.jpg"
+   ],
+   "fonte": "wikidata",
+   "ref": "Q3058502 (nome), RealBrasíliaFC.svg",
+   "cbf": "D 2024, id 20263 (Real Brasília)",
+   "tipo": "image/png",
+   "bytes": 10294
   },
   "Real Noroeste": {
    "url": "https://conteudo.cbf.com.br/clubes/21942/escudo.jpg",
@@ -1439,10 +1598,15 @@
    "conferido": false
   },
   "Resende": {
-   "url": "https://conteudo.cbf.com.br/clubes/21881/escudo.jpg",
-   "fonte": "cbf",
-   "ref": "D 2023, id 21881 (Resende)",
-   "conferido": false
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Resende_FC_logo.png/120px-Resende_FC_logo.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+   "reserva": [
+    "https://conteudo.cbf.com.br/clubes/21881/escudo.jpg"
+   ],
+   "fonte": "wikidata",
+   "ref": "Q3933354 (nome), Resende FC logo.png",
+   "cbf": "D 2023, id 21881 (Resende)",
+   "tipo": "image/png",
+   "bytes": 16462
   },
   "Retrô": {
    "url": "https://conteudo.cbf.com.br/clubes/55531/escudo.jpg",
@@ -1451,16 +1615,26 @@
    "conferido": false
   },
   "Rio Branco de Venda Nova": {
-   "url": "https://conteudo.cbf.com.br/clubes/35461/escudo.jpg",
-   "fonte": "cbf",
-   "ref": "CB 2025, id 35461 (Rio Branco FC)",
-   "conferido": false
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Rio_Branco-VN.png/120px-Rio_Branco-VN.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+   "reserva": [
+    "https://conteudo.cbf.com.br/clubes/35461/escudo.jpg"
+   ],
+   "fonte": "wikidata",
+   "ref": "Q10361605 (nome), Rio Branco-VN.png",
+   "cbf": "CB 2025, id 35461 (Rio Branco FC)",
+   "tipo": "image/png",
+   "bytes": 13233
   },
   "Rio Branco-AC": {
-   "url": "https://conteudo.cbf.com.br/clubes/20258/escudo.jpg",
-   "fonte": "cbf",
-   "ref": "D 2024, id 20258 (Rio Branco)",
-   "conferido": false
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Escudorbfc.png/120px-Escudorbfc.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+   "reserva": [
+    "https://conteudo.cbf.com.br/clubes/20258/escudo.jpg"
+   ],
+   "fonte": "wikidata",
+   "ref": "Q2587703 (nome), Escudorbfc.png",
+   "cbf": "D 2024, id 20258 (Rio Branco)",
+   "tipo": "image/png",
+   "bytes": 15712
   },
   "Rio Branco-ES": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Logo_Rio_Branco.svg/120px-Logo_Rio_Branco.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
@@ -1470,10 +1644,15 @@
    "bytes": 6113
   },
   "River": {
-   "url": "https://conteudo.cbf.com.br/clubes/20077/escudo.jpg",
-   "fonte": "cbf",
-   "ref": "D 2024, id 20077 (River)",
-   "conferido": false
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/R_PIAUI.png/120px-R_PIAUI.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+   "reserva": [
+    "https://conteudo.cbf.com.br/clubes/20077/escudo.jpg"
+   ],
+   "fonte": "wikidata",
+   "ref": "Q3458836 (palavras), R PIAUI.png",
+   "cbf": "D 2024, id 20077 (River)",
+   "tipo": "image/png",
+   "bytes": 10288
   },
   "Rosario Central": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/RosarioCentral.png/120px-RosarioCentral.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
@@ -1483,10 +1662,15 @@
    "bytes": 10229
   },
   "Sampaio Corrêa": {
-   "url": "https://conteudo.cbf.com.br/clubes/20056/escudo.jpg",
-   "fonte": "cbf",
-   "ref": "D 2026, id 20056 (Sampaio Corrêa)",
-   "conferido": false
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Sampaio_Correa_Futebol_Clube_logo.svg/120px-Sampaio_Correa_Futebol_Clube_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+   "reserva": [
+    "https://conteudo.cbf.com.br/clubes/20056/escudo.jpg"
+   ],
+   "fonte": "wikidata",
+   "ref": "Q2453706 (nome), Sampaio Correa Futebol Clube logo.svg",
+   "cbf": "D 2026, id 20056 (Sampaio Corrêa)",
+   "tipo": "image/png",
+   "bytes": 11392
   },
   "Sampaio Corrêa-RJ": {
    "url": "https://conteudo.cbf.com.br/clubes/32387/escudo.jpg",
@@ -1512,10 +1696,15 @@
    "bytes": 8547
   },
   "Santa Cruz-RN": {
-   "url": "https://conteudo.cbf.com.br/clubes/35622/escudo.jpg",
-   "fonte": "cbf",
-   "ref": "D 2025, id 35622 (Santa Cruz de Natal)",
-   "conferido": false
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Santa_Cruz_de_Natal_2023_logo.svg/120px-Santa_Cruz_de_Natal_2023_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+   "reserva": [
+    "https://conteudo.cbf.com.br/clubes/35622/escudo.jpg"
+   ],
+   "fonte": "wikidata",
+   "ref": "Q10367800 (nome), Santa Cruz de Natal 2023 logo.svg",
+   "cbf": "D 2025, id 35622 (Santa Cruz de Natal)",
+   "tipo": "image/png",
+   "bytes": 9281
   },
   "Santo André": {
    "url": "https://conteudo.cbf.com.br/clubes/20121/escudo.jpg",
@@ -1547,16 +1736,26 @@
    "conferido": false
   },
   "São José-RS": {
-   "url": "https://conteudo.cbf.com.br/clubes/20319/escudo.jpg",
-   "fonte": "cbf",
-   "ref": "D 2026, id 20319 (São José)",
-   "conferido": false
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Esporte_Clube_S%C3%A3o_Jos%C3%A9_logo.png/120px-Esporte_Clube_S%C3%A3o_Jos%C3%A9_logo.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+   "reserva": [
+    "https://conteudo.cbf.com.br/clubes/20319/escudo.jpg"
+   ],
+   "fonte": "wikidata",
+   "ref": "Q2508225 (nome), Esporte Clube São José logo.png",
+   "cbf": "D 2026, id 20319 (São José)",
+   "tipo": "image/png",
+   "bytes": 20104
   },
   "São José-SP": {
-   "url": "https://conteudo.cbf.com.br/clubes/61505/escudo.jpg",
-   "fonte": "cbf",
-   "ref": "D 2024, id 61505 (São José EC SAF)",
-   "conferido": false
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/S%C3%A3o_Jos%C3%A9_simbolo.png/120px-S%C3%A3o_Jos%C3%A9_simbolo.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+   "reserva": [
+    "https://conteudo.cbf.com.br/clubes/61505/escudo.jpg"
+   ],
+   "fonte": "wikidata",
+   "ref": "Q749603 (nome), São José simbolo.png",
+   "cbf": "D 2024, id 61505 (São José EC SAF)",
+   "tipo": "image/png",
+   "bytes": 14370
   },
   "São Joseense": {
    "url": "https://conteudo.cbf.com.br/clubes/54488/escudo.jpg",
@@ -1571,10 +1770,15 @@
    "conferido": false
   },
   "São Paulo": {
-   "url": "https://conteudo.cbf.com.br/clubes/20005/escudo.jpg",
-   "fonte": "cbf",
-   "ref": "A 2026, id 20005 (São Paulo)",
-   "conferido": false
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/S%C3%A3o_Paulo_Futebol_Clube_logo_%282022%29.svg/120px-S%C3%A3o_Paulo_Futebol_Clube_logo_%282022%29.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+   "reserva": [
+    "https://conteudo.cbf.com.br/clubes/20005/escudo.jpg"
+   ],
+   "fonte": "wikidata",
+   "ref": "Q38568 (manual), São Paulo Futebol Clube logo (2022).svg",
+   "cbf": "A 2026, id 20005 (São Paulo)",
+   "tipo": "image/png",
+   "bytes": 4677
   },
   "São Raimundo-RR": {
    "url": "https://conteudo.cbf.com.br/clubes/21638/escudo.jpg",
@@ -1589,10 +1793,15 @@
    "conferido": false
   },
   "Serra": {
-   "url": "https://conteudo.cbf.com.br/clubes/20298/escudo.jpg",
-   "fonte": "cbf",
-   "ref": "D 2024, id 20298 (Serra F. C.)",
-   "conferido": false
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/SFC-512p.png/120px-SFC-512p.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+   "reserva": [
+    "https://conteudo.cbf.com.br/clubes/20298/escudo.jpg"
+   ],
+   "fonte": "wikidata",
+   "ref": "Q3487431 (palavras), SFC-512p.png",
+   "cbf": "D 2024, id 20298 (Serra F. C.)",
+   "tipo": "image/png",
+   "bytes": 8885
   },
   "Serra Branca": {
    "url": "https://conteudo.cbf.com.br/clubes/37846/escudo.jpg",
@@ -1607,15 +1816,10 @@
    "conferido": false
   },
   "Sport": {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/America_FC_%28PE%29.svg/120px-America_FC_%28PE%29.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
-   "reserva": [
-    "https://conteudo.cbf.com.br/clubes/20010/escudo.jpg"
-   ],
-   "fonte": "wikidata",
-   "ref": "Q4749632 (nome), America FC (PE).svg",
-   "cbf": "B 2026, id 20010 (Sport Recife)",
-   "tipo": "image/png",
-   "bytes": 9530
+   "url": "https://conteudo.cbf.com.br/clubes/20010/escudo.jpg",
+   "fonte": "cbf",
+   "ref": "B 2026, id 20010 (Sport Recife)",
+   "conferido": false
   },
   "Tirol": {
    "url": "https://conteudo.cbf.com.br/clubes/62217/escudo.jpg",
@@ -1624,34 +1828,59 @@
    "conferido": false
   },
   "Tocantinópolis": {
-   "url": "https://conteudo.cbf.com.br/clubes/20288/escudo.jpg",
-   "fonte": "cbf",
-   "ref": "D 2026, id 20288 (Tocantinopolis)",
-   "conferido": false
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Tocantinopolis_EC.svg/120px-Tocantinopolis_EC.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+   "reserva": [
+    "https://conteudo.cbf.com.br/clubes/20288/escudo.jpg"
+   ],
+   "fonte": "wikidata",
+   "ref": "Q7811956 (nome), Tocantinopolis EC.svg",
+   "cbf": "D 2026, id 20288 (Tocantinopolis)",
+   "tipo": "image/png",
+   "bytes": 14970
   },
   "Tombense": {
-   "url": "https://conteudo.cbf.com.br/clubes/34027/escudo.jpg",
-   "fonte": "cbf",
-   "ref": "D 2026, id 34027 (Tombense)",
-   "conferido": false
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Tombense_FC.svg/120px-Tombense_FC.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+   "reserva": [
+    "https://conteudo.cbf.com.br/clubes/34027/escudo.jpg"
+   ],
+   "fonte": "wikidata",
+   "ref": "Q1138634 (nome), Tombense FC.svg",
+   "cbf": "D 2026, id 34027 (Tombense)",
+   "tipo": "image/png",
+   "bytes": 2678
   },
   "Trem": {
-   "url": "https://conteudo.cbf.com.br/clubes/20810/escudo.jpg",
-   "fonte": "cbf",
-   "ref": "D 2026, id 20810 (Trem)",
-   "conferido": false
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Trem_Desportivo_Clube_%282022%29.png/120px-Trem_Desportivo_Clube_%282022%29.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+   "reserva": [
+    "https://conteudo.cbf.com.br/clubes/20810/escudo.jpg"
+   ],
+   "fonte": "wikidata",
+   "ref": "Q2588630 (palavras), Trem Desportivo Clube (2022).png",
+   "cbf": "D 2026, id 20810 (Trem)",
+   "tipo": "image/png",
+   "bytes": 21822
   },
   "Treze": {
-   "url": "https://conteudo.cbf.com.br/clubes/20071/escudo.jpg",
-   "fonte": "cbf",
-   "ref": "D 2026, id 20071 (Treze)",
-   "conferido": false
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Escudo_antigo_treze.PNG/120px-Escudo_antigo_treze.PNG?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+   "reserva": [
+    "https://conteudo.cbf.com.br/clubes/20071/escudo.jpg"
+   ],
+   "fonte": "wikidata",
+   "ref": "Q1387757 (nome), Escudo antigo treze.PNG",
+   "cbf": "D 2026, id 20071 (Treze)",
+   "tipo": "image/png",
+   "bytes": 5419
   },
   "Tuna Luso": {
-   "url": "https://conteudo.cbf.com.br/clubes/20100/escudo.jpg",
-   "fonte": "cbf",
-   "ref": "D 2026, id 20100 (Tuna Luso)",
-   "conferido": false
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Tuna_Luso_1903.svg/120px-Tuna_Luso_1903.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+   "reserva": [
+    "https://conteudo.cbf.com.br/clubes/20100/escudo.jpg"
+   ],
+   "fonte": "wikidata",
+   "ref": "Q3174125 (nome), Tuna Luso 1903.svg",
+   "cbf": "D 2026, id 20100 (Tuna Luso)",
+   "tipo": "image/png",
+   "bytes": 8071
   },
   "Tuntum": {
    "url": "https://conteudo.cbf.com.br/clubes/32758/escudo.jpg",
@@ -1740,10 +1969,15 @@
    "bytes": 9790
   },
   "Villa Nova": {
-   "url": "https://conteudo.cbf.com.br/clubes/20083/escudo.jpg",
-   "fonte": "cbf",
-   "ref": "CB 2024, id 20083 (Villa Nova A.c.)",
-   "conferido": false
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Villa_Nova_AC_%28Estr%29_-_MG.svg/120px-Villa_Nova_AC_%28Estr%29_-_MG.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+   "reserva": [
+    "https://conteudo.cbf.com.br/clubes/20083/escudo.jpg"
+   ],
+   "fonte": "wikidata",
+   "ref": "Q687712 (palavras), Villa Nova AC (Estr) - MG.svg",
+   "cbf": "CB 2024, id 20083 (Villa Nova A.c.)",
+   "tipo": "image/png",
+   "bytes": 10885
   },
   "Vitória": {
    "url": "https://conteudo.cbf.com.br/clubes/20018/escudo.jpg",
@@ -1770,10 +2004,15 @@
    "conferido": false
   },
   "XV de Piracicaba": {
-   "url": "https://conteudo.cbf.com.br/clubes/20072/escudo.jpg",
-   "fonte": "cbf",
-   "ref": "D 2026, id 20072 (XV de Piracicaba)",
-   "conferido": false
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Esporte_Clube_XV_de_Novembro_de_Piracicaba_logo.svg/120px-Esporte_Clube_XV_de_Novembro_de_Piracicaba_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+   "reserva": [
+    "https://conteudo.cbf.com.br/clubes/20072/escudo.jpg"
+   ],
+   "fonte": "wikidata",
+   "ref": "Q2631312 (nome), Esporte Clube XV de Novembro de Piracicaba logo.svg",
+   "cbf": "D 2026, id 20072 (XV de Piracicaba)",
+   "tipo": "image/png",
+   "bytes": 5720
   },
   "Ypiranga-RS": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Ypiranga_Futebol_Clube.png/120px-Ypiranga_Futebol_Clube.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
