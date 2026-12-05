@@ -1102,10 +1102,10 @@ O que a medida diz, com a régua K de 04/12 e a forma nova no teste das copas: n
 as três (todas "igual"). Ao lado: em cinco Libertadores os brasileiros ganharam cinco; o
 modelo anunciava 3,3 com todos soltos, anuncia 3,1 com a regra aprovada e 3,5 com todos presos,
 e só na Libertadores o preso de 0,95 encosta em "melhor" (−0,0004 [−0,0007; −0,0000]). Na
-Sul-Americana o preso tem a estimativa pontual do outro lado (+0,0001), quatro vezes menor. **Fica como
-aprovado até o dono decidir**; a recomendação do Claude é prender o estrangeiro, porque a
-diferença entre brasileiros e estrangeiros na mesma copa deveria vir da força medida, não de um
-efeito lateral de uma regra feita para as ligas brasileiras.
+Sul-Americana o preso tem a estimativa pontual do outro lado (+0,0001), quatro vezes menor.
+**Fica como aprovado até o dono decidir**; a recomendação do Claude é prender o estrangeiro,
+porque a diferença entre brasileiros e estrangeiros na mesma copa deveria vir da força medida,
+não de um efeito lateral de uma regra feita para as ligas brasileiras.
 
 **O teste das copas, refeito** (`node eval/copas_horizonte.mjs`, mesma régua K). Entrou a
 forma "por clube (no ar)": preso de 0,95 para quem estava nas Séries A, B ou C no ano, solto
@@ -1155,6 +1155,9 @@ false })` refaz a conta de antes, para comparar.
   clube nos 4 dias seguintes.
 - **Uma temporada**: o jogo em que o ajuste agiu leva a marca "(clube sem objetivo)".
 - **Ajustes**: chave "Time sem objetivo nas rodadas finais".
+- **Premissas** das copas, do Paulistão e da visão de 2028: "a forma é do clube", com o que
+  foi e o que não foi medido; nas copas continentais, o quanto pesa o estrangeiro solto ou
+  preso. Em Ajustes, a "Publicada" da incerteza passa a dizer que segue o clube.
 
 ## Ordem do trabalho
 
