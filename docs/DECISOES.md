@@ -733,8 +733,8 @@ sai 4,4 pontos abaixo do real na Série A e 3,2 na B.
 ### xG
 
 Não rodou de novo. Pelo navegador do app, o FBref (a fonte com xG por jogo numa página só por
-temporada) fica preso na verificação de robô da Cloudflare, mesmo depois de o dono marcar a
-caixa; a leitura direta da página também é recusada; e a consulta à interface interna do
+temporada) fica preso na verificação de robô da Cloudflare: a página chegou a "verificando" e
+voltou à caixa; a leitura direta da página também é recusada; e a consulta à interface interna do
 Sofascore foi barrada. Nada disso foi contornado. Caminhos que restam: a extensão do Chrome
 conectada (o Chrome do dono passa na verificação), ou o dono exportar as cinco tabelas do
 FBref (Série A de 2022 a 2026, "Share & Export", "Get table as CSV") e anexar. O desenho do
