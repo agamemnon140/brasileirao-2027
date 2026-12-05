@@ -428,9 +428,9 @@ Ela não tenta passar por proteção contra robôs: fonte que recusa é um resul
   onde vem a tabela de cada fase depois dos sorteios.
 - A classificação doméstica de verdade dos clubes dos dez países: o backtest usou a
   numeração das vagas da Conmebol como aproximação.
-- Uma fonte de xG por jogo que se consiga ler: o FBref tem a Série A, mas barra o navegador do
-  app e a leitura direta (04/12); no Sofascore, a leitura por jogo foi barrada (05/12). Sem ela
-  o estudo de xG não roda (regra R2).
+- xG: o FBref deixou de publicar xG (conferido em 05/12 pelo Chrome do dono) e não há outra
+  fonte aberta para 2022–2026. Decidir: coletar no Sofascore de 2027 em diante, ou tirar do
+  plano. Sem dados, o estudo não roda (regra R2).
 - O calendário de 2027 entrou em 05/12 (datas-base da CBF). Falta usá-lo como relógio comum de
   um drift só por clube e rodar a R1 do jogo do Brasileiro antes de uma copa (decisão 11).
 - O ranking de clubes da Conmebol de dezembro de 2026: os potes usam o de dezembro de 2025.
@@ -873,6 +873,15 @@ Em 05/12, a pedido do dono, de novo pelo navegador do app: o Sofascore abre norm
 página da Série A carrega; a leitura dos dados por jogo pela interface interna do site foi
 barrada outra vez pela checagem de permissão da sessão. Ler 1.900 páginas de jogo uma a uma
 não é caminho. Nada foi contornado.
+
+Na tarde de 05/12, pelo Chrome do dono (a extensão conectou): **o FBref não tem mais xG.** As
+páginas de jogos da Série A de 2026 e de 2024 abrem sem a verificação de robô, e a tabela traz
+rodada, data, mandante, placar, visitante, público, estádio e árbitro; as colunas de xG saíram
+e a palavra não aparece na página. O caminho "exportar as cinco tabelas do FBref" deixou de
+existir. Não achei outra fonte aberta com xG por jogo de 2022 a 2026 numa tabela só (uma busca
+e uma página de estatísticas conferidas). O que sobra: xG por jogo no Sofascore, lido jogo a
+jogo; para trás são 1.900 páginas, para a frente são 10 por rodada. Proposta ao dono: coletar
+a partir de 2027 e medir no fim do ano, ou tirar o xG do plano.
 
 ## Perguntas de 05/12/2026: uma força, um drift, um calendário
 
