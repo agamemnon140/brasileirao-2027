@@ -299,7 +299,10 @@ async function commonsBrasil(pedidos) {
       const palavras = s => s.split(' ').filter(Boolean), dentro = (a, b) => palavras(a).every(x => palavras(b).includes(x));
       cand = doEstado.filter(q => [...q.nomes].some(n => alvos.some(a => dentro(a, n) || dentro(n, a)))); como = 'palavras';
     }
-    if (cand.length !== 1) { if (cand.length > 1) ligacoes.push(`${t} (${p.uf}): ${cand.length} candidatos, nenhum usado (${cand.map(q => q.id).join(', ')})`); continue; }
+    // Mais de um com o mesmo nome no estado (o time feminino, o time B, o clube antigo): vale o
+    // item mais antigo do Wikidata, que costuma ser o do clube principal. Conferido a olho depois.
+    if (cand.length > 1) { cand.sort((a, b) => Number(a.id.slice(1)) - Number(b.id.slice(1))); ligacoes.push(`${t} (${p.uf}): ${cand.length} candidatos (${cand.map(q => q.id).join(', ')}), vale ${cand[0].id}`); como += ', o mais antigo'; cand = cand.slice(0, 1); }
+    if (cand.length !== 1) continue;
     const q = cand[0], logo = q.logos.find(l => l.pref) || q.logos.find(l => !l.fim) || q.logos[0];
     // Sem logotipo PNG ou SVG no Wikidata: a imagem do artigo na Wikipédia (o escudo, quase
     // sempre; às vezes um arquivo só da Wikipédia em português, usado lá como uso justo).
