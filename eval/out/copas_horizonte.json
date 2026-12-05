@@ -6,210 +6,240 @@
    "ano": 2022,
    "data": "2022-04-05",
    "clubes": 32,
-   "presos": 8
+   "presos": 8,
+   "estrangeiros": 24
   },
   {
    "corte": "SULAg",
    "ano": 2022,
    "data": "2022-04-05",
    "clubes": 32,
-   "presos": 7
+   "presos": 7,
+   "estrangeiros": 25
   },
   {
    "corte": "CB32",
    "ano": 2022,
    "data": "2022-04-19",
    "clubes": 32,
-   "presos": 26
+   "presos": 26,
+   "estrangeiros": 0
   },
   {
    "corte": "CB16",
    "ano": 2022,
    "data": "2022-06-22",
    "clubes": 16,
-   "presos": 16
+   "presos": 16,
+   "estrangeiros": 0
   },
   {
    "corte": "LIB16",
    "ano": 2022,
    "data": "2022-06-28",
    "clubes": 16,
-   "presos": 6
+   "presos": 6,
+   "estrangeiros": 10
   },
   {
    "corte": "SULA16",
    "ano": 2022,
    "data": "2022-06-28",
    "clubes": 16,
-   "presos": 5
+   "presos": 5,
+   "estrangeiros": 11
   },
   {
    "corte": "LIBg",
    "ano": 2023,
    "data": "2023-04-04",
    "clubes": 32,
-   "presos": 7
+   "presos": 7,
+   "estrangeiros": 25
   },
   {
    "corte": "SULAg",
    "ano": 2023,
    "data": "2023-04-04",
    "clubes": 32,
-   "presos": 7
+   "presos": 7,
+   "estrangeiros": 25
   },
   {
    "corte": "CB32",
    "ano": 2023,
    "data": "2023-04-11",
    "clubes": 32,
-   "presos": 28
+   "presos": 28,
+   "estrangeiros": 0
   },
   {
    "corte": "CB16",
    "ano": 2023,
    "data": "2023-05-16",
    "clubes": 16,
-   "presos": 16
+   "presos": 16,
+   "estrangeiros": 0
   },
   {
    "corte": "LIB16",
    "ano": 2023,
    "data": "2023-08-01",
    "clubes": 16,
-   "presos": 6
+   "presos": 6,
+   "estrangeiros": 10
   },
   {
    "corte": "SULA16",
    "ano": 2023,
    "data": "2023-08-01",
    "clubes": 16,
-   "presos": 7
+   "presos": 7,
+   "estrangeiros": 9
   },
   {
    "corte": "LIBg",
    "ano": 2024,
    "data": "2024-04-02",
    "clubes": 32,
-   "presos": 7
+   "presos": 7,
+   "estrangeiros": 25
   },
   {
    "corte": "SULAg",
    "ano": 2024,
    "data": "2024-04-02",
    "clubes": 32,
-   "presos": 7
+   "presos": 7,
+   "estrangeiros": 25
   },
   {
    "corte": "CB32",
    "ano": 2024,
    "data": "2024-04-30",
    "clubes": 32,
-   "presos": 29
+   "presos": 29,
+   "estrangeiros": 0
   },
   {
    "corte": "CB16",
    "ano": 2024,
    "data": "2024-07-30",
    "clubes": 16,
-   "presos": 16
+   "presos": 16,
+   "estrangeiros": 0
   },
   {
    "corte": "LIB16",
    "ano": 2024,
    "data": "2024-08-13",
    "clubes": 16,
-   "presos": 7
+   "presos": 7,
+   "estrangeiros": 9
   },
   {
    "corte": "SULA16",
    "ano": 2024,
    "data": "2024-08-13",
    "clubes": 16,
-   "presos": 5
+   "presos": 5,
+   "estrangeiros": 11
   },
   {
    "corte": "LIBg",
    "ano": 2025,
    "data": "2025-04-01",
    "clubes": 32,
-   "presos": 7
+   "presos": 7,
+   "estrangeiros": 25
   },
   {
    "corte": "SULAg",
    "ano": 2025,
    "data": "2025-04-01",
    "clubes": 32,
-   "presos": 7
+   "presos": 7,
+   "estrangeiros": 25
   },
   {
    "corte": "CB32",
    "ano": 2025,
    "data": "2025-04-29",
    "clubes": 32,
-   "presos": 29
+   "presos": 29,
+   "estrangeiros": 0
   },
   {
    "corte": "CB16",
    "ano": 2025,
    "data": "2025-07-29",
    "clubes": 16,
-   "presos": 16
+   "presos": 16,
+   "estrangeiros": 0
   },
   {
    "corte": "LIB16",
    "ano": 2025,
    "data": "2025-08-12",
    "clubes": 16,
-   "presos": 6
+   "presos": 6,
+   "estrangeiros": 10
   },
   {
    "corte": "SULA16",
    "ano": 2025,
    "data": "2025-08-12",
    "clubes": 16,
-   "presos": 2
+   "presos": 2,
+   "estrangeiros": 14
   },
   {
    "corte": "LIBg",
    "ano": 2026,
    "data": "2026-04-07",
    "clubes": 32,
-   "presos": 6
+   "presos": 6,
+   "estrangeiros": 26
   },
   {
    "corte": "SULAg",
    "ano": 2026,
    "data": "2026-04-07",
    "clubes": 32,
-   "presos": 7
+   "presos": 7,
+   "estrangeiros": 25
   },
   {
    "corte": "CB32",
    "ano": 2026,
    "data": "2026-04-21",
    "clubes": 32,
-   "presos": 31
+   "presos": 31,
+   "estrangeiros": 0
   },
   {
    "corte": "CB16",
    "ano": 2026,
    "data": "2026-08-01",
    "clubes": 16,
-   "presos": 16
+   "presos": 16,
+   "estrangeiros": 0
   },
   {
    "corte": "LIB16",
    "ano": 2026,
    "data": "2026-08-11",
    "clubes": 16,
-   "presos": 6
+   "presos": 6,
+   "estrangeiros": 10
   },
   {
    "corte": "SULA16",
    "ano": 2026,
    "data": "2026-08-11",
    "clubes": 16,
-   "presos": 6
+   "presos": 6,
+   "estrangeiros": 10
   }
  ],
  "eventos": 2720,
@@ -234,6 +264,33 @@
    "serve": true
   },
   "por clube (no ar)": {
+   "brierLonge": 0.09860533548275854,
+   "k1": {
+    "media": -0.00012600063577586265,
+    "lo": -0.00030111934406996715,
+    "hi": 0.00002463746466430965
+   },
+   "vereditoK1": "igual",
+   "favoritos": {
+    "n": 25,
+    "anunciado": 5.174449999999998,
+    "ocorrido": 5,
+    "intervalo": [
+     2,
+     9
+    ]
+   },
+   "k2": true,
+   "brierPerto": 0.1889458863125001,
+   "k3": {
+    "media": -0.000019632637500002007,
+    "lo": -0.00006727732499999762,
+    "hi": 0.00003129370624999569
+   },
+   "vereditoK3": "igual",
+   "serve": true
+  },
+  "por clube, estrangeiro solto": {
    "brierLonge": 0.09873295209698266,
    "k1": {
     "media": 0.0000016159784482754098,
@@ -458,6 +515,28 @@
     "hi": 0.00018764875854213763
    },
    "LIB": {
+    "media": -0.0003579231875000009,
+    "lo": -0.0007166970903558056,
+    "hi": -0.00004010826213592307
+   },
+   "SULA": {
+    "media": 0.00010536686249999897,
+    "lo": -0.00008059665364583457,
+    "hi": 0.0003037967273869351
+   },
+   "copasInteiras": {
+    "media": -0.00012600063577586262,
+    "lo": -0.00030759916526845694,
+    "hi": 0.00004296140507518827
+   }
+  },
+  "por clube, estrangeiro solto": {
+   "CB": {
+    "media": 0.00004292260795454541,
+    "lo": -0.00010336240460157073,
+    "hi": 0.00018764875854213763
+   },
+   "LIB": {
     "media": -0.00002601679326923159,
     "lo": -0.0001589366025641032,
     "hi": 0.00010891841634429237
@@ -633,6 +712,11 @@
    "n": 400,
    "formas": {
     "por clube (no ar)": {
+     "media": -0.000019632637500002007,
+     "lo": -0.00006727732499999762,
+     "hi": 0.00003129370624999569
+    },
+    "por clube, estrangeiro solto": {
      "media": -0.0000024948374999997966,
      "lo": -0.00003774042499999707,
      "hi": 0.00003437226875000038
@@ -678,6 +762,11 @@
    "n": 1120,
    "formas": {
     "por clube (no ar)": {
+     "media": 0.000014265830357141912,
+     "lo": -0.00009621898423423448,
+     "hi": 0.00012268390035906698
+    },
+    "por clube, estrangeiro solto": {
      "media": 0.000020473624999998436,
      "lo": -0.00005349486073674846,
      "hi": 0.00009471199415467547
@@ -723,6 +812,11 @@
    "n": 592,
    "formas": {
     "por clube (no ar)": {
+     "media": -0.0001809614949324321,
+     "lo": -0.000413983747892073,
+     "hi": 0.000040117398989898136
+    },
+    "por clube, estrangeiro solto": {
      "media": -0.00007933107263513401,
      "lo": -0.00022056442595673836,
      "hi": 0.00004412926271186366
@@ -768,6 +862,11 @@
    "n": 608,
    "formas": {
     "por clube (no ar)": {
+     "media": -0.00033087171052631665,
+     "lo": -0.0008207886491935509,
+     "hi": 0.0000622750940438861
+    },
+    "por clube, estrangeiro solto": {
      "media": 0.00004569507401315791,
      "lo": -0.0001486439469453371,
      "hi": 0.00025228559121621486
@@ -842,6 +941,36 @@
    }
   ],
   "por clube (no ar)": [
+   {
+    "de": 0,
+    "ate": 0.05,
+    "n": 386,
+    "anunciado": 0.016148704663212433,
+    "ocorrido": 0.007772020725388601
+   },
+   {
+    "de": 0.05,
+    "ate": 0.15,
+    "n": 142,
+    "anunciado": 0.08599929577464788,
+    "ocorrido": 0.11971830985915492
+   },
+   {
+    "de": 0.15,
+    "ate": 0.3,
+    "n": 31,
+    "anunciado": 0.2014032258064516,
+    "ocorrido": 0.16129032258064516
+   },
+   {
+    "de": 0.3,
+    "ate": 1.01,
+    "n": 1,
+    "anunciado": 0.3112,
+    "ocorrido": 0
+   }
+  ],
+  "por clube, estrangeiro solto": [
    {
     "de": 0,
     "ate": 0.05,
@@ -1084,7 +1213,8 @@
  },
  "brasileirosNaLibertadores": {
   "solto 15 (até 05/12)": 3.2793,
-  "por clube (no ar)": 3.0906500000000006,
+  "por clube (no ar)": 3.464600000000001,
+  "por clube, estrangeiro solto": 3.0906500000000006,
   "preso 0,95": 3.464600000000001,
   "preso 0,90": 3.5804000000000005,
   "drift 30": 2.5305499999999994,

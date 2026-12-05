@@ -3,11 +3,12 @@
 //
 // 1. A volta do drift é do clube, não da competição. O que as ligas mediram (04/12): presa
 //    (0,95) nas Séries A, B e C, solta na D. O clube leva a da sua série para qualquer
-//    competição: copas e estadual. Quem não tem série nacional (clube sem divisão, clube
-//    estrangeiro, vaga ainda sem nome) fica solto, como as copas já eram. O estrangeiro tem
-//    chave própria (`voltaDoEstrangeiro` em engine/config.mjs), porque a escolha pesa: preso
-//    o brasileiro e solto o estrangeiro, o título da Libertadores projetada passa de 55% para
-//    46% de brasileiros; presos os dois, vai a 61% (docs/DECISOES.md).
+//    competição: copas e estadual. O clube estrangeiro das copas continentais é tratado como
+//    clube de primeira divisão: preso, como um de Série A (`voltaDoEstrangeiro` em
+//    engine/config.mjs; decisão do dono em 05/12, porque a escolha pesa: preso o brasileiro e
+//    solto o estrangeiro, o título da Libertadores projetada passava de 55% para 46% de
+//    brasileiros; presos os dois, vai a 61%). Quem não tem série nacional (clube brasileiro
+//    sem divisão, vaga de estado ainda sem nome) fica solto, como a Série D.
 // 2. O sorteio é do clube. Na simulação conjunta do ano (engine/ano2028.mjs), cada clube tem um
 //    caminho só de forma: um passeio para o ataque e um para a defesa, dia a dia, no calendário.
 //    Cada competição lê dele o seu passo de drift: o que o clube ganhou ou perdeu entre a data
@@ -29,7 +30,8 @@ export const diaDe = iso => Math.round(Date.UTC(+iso.slice(0, 4), +iso.slice(5, 
 export const voltaDasSeries = comps => Object.fromEntries(comps.filter(c => c.tipo === 'liga').map(c => [c.id, c.volta ?? 1]));
 
 // A volta de um clube: a do ajuste da tela, se houver (1 solta todos, 0,95 prende todos);
-// senão a da série dele; clube estrangeiro, a de `cfg.voltaDoEstrangeiro`; sem série, solto.
+// senão a da série dele; clube estrangeiro (ou vaga de outro país), a de
+// `cfg.voltaDoEstrangeiro`; brasileiro sem série, solto.
 export const voltaDoClube = (estado, t, cfg) => cfg.volta ?? estado.voltaDaSerie?.[estado.serie[t]] ?? (estado.clubes?.[t]?.pais ? cfg.voltaDoEstrangeiro ?? 1 : 1);
 
 // As voltas dos clubes de uma competição: um número quando é a mesma para todos (toda liga

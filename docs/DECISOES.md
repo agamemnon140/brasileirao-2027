@@ -1040,8 +1040,9 @@ proposta ("ficaria basicamente um sorteio só certo? se sim pode avançar"). **�
 rotulada na tela; não saiu de medida.**
 
 1. **A forma é do clube.** A volta do drift deixa de ser da competição e passa a ser a da
-   série do clube: presa (0,95) para os clubes das Séries A, B e C em qualquer competição;
-   solta para os da D, os sem série, os estrangeiros e as vagas sem nome. Nas ligas nacionais
+   série do clube: presa (0,95) para os clubes das Séries A, B e C em qualquer competição e
+   para os estrangeiros das copas continentais (clubes de primeira divisão; decisão do dono,
+   abaixo); solta para os da D, os sem série e as vagas de estado sem nome. Nas ligas nacionais
    nada muda (todo clube de uma liga é da série). Mudam as copas e o Paulistão, onde todos eram
    soltos.
 2. **O sorteio é do clube.** Na simulação conjunta do ano (a visão de 2028), cada clube tem um
@@ -1062,64 +1063,73 @@ valor da sobreposição dos períodos (`test/forma.test.mjs`). Só ganha caminho
 em duas ou mais competições (141 na simulação conjunta); os demais sorteiam como sempre. A
 Libertadores que a Sul-Americana simula por dentro, para saber quem desce, lê o mesmo caminho.
 
-**O que muda nos números** (20.000 temporadas; antes → depois).
+**A primeira versão soltava o estrangeiro, e o dono mandou prender.** A proposta aprovada
+dizia "solta para os da D, sem série e estrangeiros". Feita assim, apareceu um efeito que a
+proposta não trazia: num mata-mata longo, o clube solto chega às fases finais com mais
+dispersão do que o preso, e quem sobrevive entre os soltos é quem derivou para cima. Onde o
+preso é muito mais forte (Série A na Copa do Brasil), ele ganha; onde as forças são próximas
+(brasileiros e argentinos na Libertadores), o solto ganha.
 
-| | Antes | Depois | Observação |
-|---|---|---|---|
-| Séries A, B, C e D | | iguais | número por número |
-| Copa do Brasil, título do Flamengo | 12,8% | 13,6% | Série A somada: 95,0% → 96,1% |
-| Libertadores, título do Flamengo | 12,7% | 11,7% | brasileiros somados: **55,4% → 46,0%** |
-| Sul-Americana, título de brasileiros | 42,8% | **35,0%** | |
-| Paulistão A1, título do Palmeiras | 22,7% | 23,5% | maior mudança: 1,4 pp |
-| Paulistão A2, título de clubes de B e C | 36,5% | 33,8% | |
-| 2028, Flamengo na Libertadores | 82,5% | 79,9% | só a regra 1, com sorteio em separado: 82,6% |
-| 2028, Palmeiras na Libertadores | 73,3% | 70,6% | só a regra 1: 72,4% |
-| 2028, Cruzeiro na Libertadores | 70,2% | 67,2% | só a regra 1: 69,5% |
-
-O sorteio único tira de 2 a 3 pontos da vaga de Libertadores dos favoritos: os caminhos até a
-vaga (Brasileiro, Copa do Brasil, título continental) agora andam juntos, e um ano ruim é ruim
-em todos. Do meio da tabela para baixo a chance quase não muda. Quanto as competições passaram
-a andar juntas, em 8.000 temporadas (correlação média, por clube da Série A, entre temporadas):
-pontos no Brasileiro × fases na Copa do Brasil 0,19; × fases na Libertadores 0,28; × pontos no
-Paulistão 0,10; Copa do Brasil × Libertadores 0,12. Com sorteio em separado, zero. **O tamanho
-dessas relações é consequência da regra, não foi medido contra a realidade.**
-
-**O efeito que a proposta não trazia: brasileiro preso, estrangeiro solto.** Num mata-mata
-longo, o clube solto chega às fases finais com mais dispersão do que o preso, e quem sobrevive
-entre os soltos é quem derivou para cima. Onde o preso é muito mais forte (Série A na Copa do
-Brasil), ele ganha; onde as forças são próximas (brasileiros e argentinos na Libertadores), o
-solto ganha. A regra como aprovada passa 9 pontos do título da Libertadores e 8 do da
-Sul-Americana para os estrangeiros. A alternativa é tratar o estrangeiro como clube de primeira
-divisão, preso como um de Série A (chave `voltaDoEstrangeiro` em `engine/config.mjs`, hoje 1):
-
-| Título de brasileiros | Antes (todos soltos) | Como aprovado (estrangeiro solto) | Estrangeiro preso |
+| Título de brasileiros | Antes (todos soltos) | 1ª versão (estrangeiro solto) | No ar (estrangeiro preso) |
 |---|---|---|---|
 | Libertadores | 55,4% | 46,0% | 61,5% |
 | Flamengo na Libertadores | 12,7% | 11,7% | 15,4% |
 | Sul-Americana | 42,8% | 35,0% | 45,6% |
 
-O que a medida diz, com a régua K de 04/12 e a forma nova no teste das copas: nada que separe
-as três (todas "igual"). Ao lado: em cinco Libertadores os brasileiros ganharam cinco; o
-modelo anunciava 3,3 com todos soltos, anuncia 3,1 com a regra aprovada e 3,5 com todos presos,
-e só na Libertadores o preso de 0,95 encosta em "melhor" (−0,0004 [−0,0007; −0,0000]). Na
-Sul-Americana o preso tem a estimativa pontual do outro lado (+0,0001), quatro vezes menor.
-**Fica como aprovado até o dono decidir**; a recomendação do Claude é prender o estrangeiro,
-porque a diferença entre brasileiros e estrangeiros na mesma copa deveria vir da força medida,
-não de um efeito lateral de uma regra feita para as ligas brasileiras.
+O que a medida diz, com a régua K de 04/12: nada que separe as três (todas "igual"). Ao lado:
+em cinco Libertadores os brasileiros ganharam cinco; o modelo anunciava 3,3 com todos soltos,
+3,1 com o estrangeiro solto e 3,5 com ele preso, e só na Libertadores a forma com o
+estrangeiro preso encosta em "melhor" (−0,0004 [−0,0007; −0,0000]); na Sul-Americana a
+estimativa pontual é do outro lado (+0,0001), quatro vezes menor. A recomendação do Claude foi
+prender: a diferença entre brasileiros e estrangeiros na mesma copa deveria vir da força
+medida, não de um efeito lateral de uma regra feita para as ligas brasileiras. **Decisão do
+dono (05/12, 16h06): "pode prender o estrangeiro".** A chave é `voltaDoEstrangeiro` em
+`engine/config.mjs` (0,95; com 1 volta a primeira versão). A primeira versão ficou num commit
+do PR 3 (`e2f8777`) e nunca foi publicada; as linhas dela saíram de `predictions.jsonl`.
 
-**O teste das copas, refeito** (`node eval/copas_horizonte.mjs`, mesma régua K). Entrou a
-forma "por clube (no ar)": preso de 0,95 para quem estava nas Séries A, B ou C no ano, solto
-para os demais. E saiu um erro da base: a volta das oitavas da Sul-Americana de 2023, Defensa y
-Justicia × Emelec, jogada em 08/08/2023, está na Wikipédia com o ano de 2022. Na rodada de
-04/12 isso fez o corte SULA16 de 2023 usar a força do começo do ano e trocar o mando da volta
-nesse confronto, igual para todas as formas. Corrigido dentro do estudo (os outros estudos leem
-a base como está: é um jogo em 1.560). Os números da tabela de 04/12 mudam na quarta casa e a
-leitura é a mesma:
+**O que muda nos números** (20.000 temporadas; antes → no ar).
+
+| | Antes | No ar | Observação |
+|---|---|---|---|
+| Séries A, B, C e D | | iguais | número por número |
+| Copa do Brasil, título do Flamengo | 12,8% | 13,6% | Série A somada: 95,0% → 96,1% |
+| Libertadores, título do Flamengo | 12,7% | 15,4% | brasileiros somados: 55,4% → 61,5% |
+| Libertadores, Flamengo na final | 21,1% | 25,7% | a maior mudança das copas |
+| Sul-Americana, título de brasileiros | 42,8% | 45,6% | |
+| Paulistão A1, título do Palmeiras | 22,7% | 23,5% | maior mudança: 1,4 pp |
+| Paulistão A2, título de clubes de B e C | 36,5% | 33,8% | |
+| 2028, Flamengo na Libertadores | 82,5% | 80,5% | só a regra 1, com sorteio em separado: 83,1% |
+| 2028, Palmeiras na Libertadores | 73,3% | 72,2% | só a regra 1: 74,9% |
+| 2028, Cruzeiro na Libertadores | 70,2% | 69,0% | só a regra 1: 71,2% |
+
+O sorteio único tira de 2 a 3 pontos da vaga de Libertadores dos favoritos: os caminhos até a
+vaga (Brasileiro, Copa do Brasil, título continental) agora andam juntos, e um ano ruim é ruim
+em todos. Do meio da tabela para baixo a chance quase não muda. Quanto as competições passaram
+a andar juntas, em 8.000 temporadas (correlação média, por clube da Série A, entre temporadas):
+pontos no Brasileiro × fases na Copa do Brasil 0,19; × fases na Libertadores 0,29; × pontos no
+Paulistão 0,10; Copa do Brasil × Libertadores 0,13. Com sorteio em separado, zero. **O tamanho
+dessas relações é consequência da regra, não foi medido contra a realidade.**
+
+No Paulistão A2 fica o mesmo efeito em ponto pequeno: os clubes de Séries B e C, presos,
+perdem 2,7 pontos de título para os soltos (Série D e sem série). Sem medida, como todo o
+Paulistão.
+
+**O teste das copas, refeito** (`node eval/copas_horizonte.mjs`, mesma régua K). Entraram duas
+formas: "por clube (no ar)", com preso de 0,95 para quem estava nas Séries A, B ou C no ano e
+para os estrangeiros, solto para os demais; e "por clube, estrangeiro solto", a primeira
+versão. Na Copa do Brasil as duas são a mesma; na Libertadores e na Sul-Americana a que está
+no ar coincide com o preso de 0,95. E saiu um erro da base: a volta das oitavas da
+Sul-Americana de 2023, Defensa y Justicia × Emelec, jogada em 08/08/2023, está na Wikipédia com
+o ano de 2022. Na rodada de 04/12 isso fez o corte SULA16 de 2023 usar a força do começo do
+ano e trocar o mando da volta nesse confronto, igual para todas as formas. Corrigido dentro do
+estudo (os outros estudos leem a base como está: é um jogo em 1.560). Os números da tabela de
+04/12 mudam na quarta casa e a leitura é a mesma:
 
 | Forma | K1: Brier a 4+ datas, contra o solto | Títulos dos favoritos: anunciado · ocorrido | Brasileiros campeões da Libertadores (ocorreram 5) |
 |---|---|---|---|
 | solto 15 (no ar até 05/12) | 0,0987 | 5,0 · 5 | 3,3 |
-| **por clube (no ar)** | +0,0000 [−0,0001; +0,0001] igual | 5,0 · 5 | 3,1 |
+| **por clube (no ar)** | −0,0001 [−0,0003; +0,0000] igual | 5,2 · 5 | 3,5 |
+| por clube, estrangeiro solto | +0,0000 [−0,0001; +0,0001] igual | 5,0 · 5 | 3,1 |
 | preso 0,95 | −0,0001 [−0,0003; +0,0000] igual | 5,2 · 5 | 3,5 |
 | preso 0,90 | −0,0002 [−0,0005; +0,0001] igual | 5,3 · 5 | 3,6 |
 | drift 30 | +0,0013 [+0,0001; +0,0026] **pior** | 3,8 · 5 | 2,5 |
@@ -1174,9 +1184,8 @@ false })` refaz a conta de antes, para comparar.
    forma que volta; memória de mais de um ano e ataque e defesa herdados (não passam).
    Feito em 04/12: o drift nas quatro séries antes da 1ª rodada (`eval/horizonte_series.mjs`)
    e nas copas (`eval/copas_horizonte.mjs`). Feito em 05/12: a forma por clube no teste das
-   copas (serve, igual à solta). Faltam: a parte do sorteio na porteira de mata-mata, "poupar
-   jogadores", xG (sem fonte legível). **Decisão em aberto com o dono (05/12): estrangeiro
-   solto, como aprovado, ou preso.**
+   copas (serve, igual à solta), com o estrangeiro preso por decisão do dono. Faltam: a parte
+   do sorteio na porteira de mata-mata, "poupar jogadores", xG (sem fonte legível).
 5. Feito em 03/12: navegação nova e as três direções de cor, no app; Gramado é o padrão.
 6. Ingestão: API da CBF, Conmebol, Paulistão por duas fontes; ligar o porteiro ao gatilho
    diário. A projeção e o arquivo de previsões pela Action já existem (workflow "Publicar").
