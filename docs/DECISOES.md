@@ -921,6 +921,19 @@ motor por ora: o teste que decide é a régua R1 (prever melhor os jogos de 2026
 treinado em 2022–2025), que dá para rodar já com as datas de 2022–2026; usar o ajuste nas
 projeções de 2027 pede o calendário de 2027, que ainda não existe.
 
+### Também em 05/12
+
+- PR 2 com merge na main (commit c116bbe). O passo de publicar no GitHub Pages falhou: o Pages
+  não está ligado no repositório. O dono pediu para ligar; daqui não há acesso a essa
+  configuração, e falta escolher "GitHub Actions" em Settings → Pages.
+- Clubes paulistas: o "degrau paulista" põe o clube de SP da Série C 0,097 de ρ acima dos
+  outros da C (cerca de +0,17 ponto por jogo) e o da Série B 0,016 abaixo (−0,03 ponto por
+  jogo, zero na prática). Nos campeonatos de 2021 a 2026, os paulistas da C fizeram +0,18 ±
+  0,10 ponto por jogo acima dos outros da C (18 campanhas; em 2022–2026, nas três situações:
+  ficou, caiu, subiu); os da B, −0,001 ± 0,076 (25 campanhas, sem G12 e rebaixados). A
+  conferência usa jogos que entraram no ajuste, então não é independente, mas mostra que o
+  número não é artefato.
+
 ### O clube sem objetivo rende menos? (eval/motivacao.mjs)
 
 Pedido do dono em 05/12: ver na página do clube se ele está "cansado ou desmotivado na série
