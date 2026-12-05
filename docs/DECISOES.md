@@ -1225,7 +1225,10 @@ Pedido do dono: buscar o escudo de cada clube e usá-lo para ilustrar o app.
   esquerda, ao 1º, à direita, como a faixa de pontos. A vista "Posições" das competições
   continua do 1º ao último.
 - **2028 por estado: total.** Coluna "Total" (Séries A a D), com o de 2027 entre parênteses, e
-  ordenável. A lista de clubes no detalhe do estado ganhou o escudo.
+  ordenável. A lista de clubes no detalhe do estado ganhou o escudo. Depois (05/12, noite), pedido do dono: o
+  detalhe do estado ganhou o cartão "Total (A a D)", com a chance de cada número de clubes no
+  total. É contado temporada a temporada no motor (`dist.T`), porque a distribuição do total não
+  sai da soma das quatro. São Paulo: 21 clubes em 44% das temporadas, de 19 a 23 em quase todas.
 
 ### Série D de 2028, classificação atual, histórico (05/12, noite)
 

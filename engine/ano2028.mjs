@@ -137,7 +137,7 @@ export function projetar2028(entradas, { nS = N_SIMS_2028, seed = SEMENTE_2028, 
   const porUF = { A: new Float64Array(27), B: new Float64Array(27), C: new Float64Array(27), D: new Float64Array(27) };
   // quantos clubes cada estado tem em cada série, temporada a temporada: `naUF` conta a temporada
   // em curso e `histUF` guarda em quantas temporadas saiu cada número
-  const MAXUF = 48, naUF = { A: new Int16Array(27), B: new Int16Array(27), C: new Int16Array(27), D: new Int16Array(27) }, histUF = { A: new Int32Array(27 * MAXUF), B: new Int32Array(27 * MAXUF), C: new Int32Array(27 * MAXUF), D: new Int32Array(27 * MAXUF) };
+  const MAXUF = 48, naUF = { A: new Int16Array(27), B: new Int16Array(27), C: new Int16Array(27), D: new Int16Array(27) }, histUF = { A: new Int32Array(27 * MAXUF), B: new Int32Array(27 * MAXUF), C: new Int32Array(27 * MAXUF), D: new Int32Array(27 * MAXUF), T: new Int32Array(27 * MAXUF) };
   const somaPts = new Float64Array(n), somaPos = new Float64Array(n), NPOS = 400, histPos = new Int32Array(n * NPOS);
   // pontos do ranking de cada clube em cada temporada, em faixas de PASSO pontos
   const PASSO = 10, NFX = 2400, histPts = new Int32Array(n * NFX);
@@ -240,6 +240,8 @@ export function projetar2028(entradas, { nS = N_SIMS_2028, seed = SEMENTE_2028, 
     pegos.sort((a, b) => rnc[b] - rnc[a] || a - b);
     pegos.forEach((i, k) => { cb.estadual[i]++; if (k < 66) cb.fase2[i]++; });
     for (const k of 'ABCD') for (let x = 0; x < 27; x++) { const q = naUF[k][x]; porUF[k][x] += q; histUF[k][x * MAXUF + Math.min(q, MAXUF - 1)]++; }
+    // o total das quatro séries, temporada a temporada (a distribuição do total não é a soma das quatro)
+    for (let x = 0; x < 27; x++) histUF.T[x * MAXUF + Math.min(naUF.A[x] + naUF.B[x] + naUF.C[x] + naUF.D[x], MAXUF - 1)]++;
   }
 
   // --- resultado, em percentuais
@@ -265,7 +267,7 @@ export function projetar2028(entradas, { nS = N_SIMS_2028, seed = SEMENTE_2028, 
       naFila: todos.filter(i => naoChegou[i] > 0 && dTotal(i) > 0).sort((a, b) => dTotal(b) - dTotal(a)).slice(0, 30).map(i => ({ time: nome(i), uf: uf(i), entra: pc(d28.ranking[i]), fica: pc(naoChegou[i]) })) },
     semDono: { serieC: +(semDonoC / nS).toFixed(2), serieD: +(semDonoD / nS).toFixed(2), copaDoBrasil: +(semDonoCB / nS).toFixed(2) },
     estados: UFS.map((x, k) => ({ uf: x, A: +(porUF.A[k] / nS).toFixed(2), B: +(porUF.B[k] / nS).toFixed(2), C: +(porUF.C[k] / nS).toFixed(2), D: +(porUF.D[k] / nS).toFixed(2), semDonoD: +(semDonoDUF[k] / nS).toFixed(2),
-      dist: { A: distUF('A', k), B: distUF('B', k), C: distUF('C', k), D: distUF('D', k) },
+      dist: { A: distUF('A', k), B: distUF('B', k), C: distUF('C', k), D: distUF('D', k), T: distUF('T', k) },
       em2027: { A: em27.A[k], B: em27.B[k], C: em27.C[k], D: em27.D[k] } })),
     libertadores: todos.filter(i => lib.grupos[i] + lib.pre[i] > 0).sort((a, b) => lib.grupos[b] + lib.pre[b] - lib.grupos[a] - lib.pre[a] || lib.grupos[b] - lib.grupos[a]).map(i => ({ time: nome(i), p: pc(lib.grupos[i] + lib.pre[i]), grupos: pc(lib.grupos[i]), pre: pc(lib.pre[i]), via: { titulo: pc(lib.titulo[i]), copa: pc(lib.copa[i]), brasileiro: pc(lib.brasileiro[i]) } })),
     sulAmericana: todos.filter(i => sula[i] > 0).sort((a, b) => sula[b] - sula[a]).map(i => ({ time: nome(i), p: pc(sula[i]) })),
