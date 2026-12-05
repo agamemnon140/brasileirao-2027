@@ -37,9 +37,9 @@ test('config do modelo é a do original (menos os lambdas por série)', () => {
   // `volta` é daqui (o drift que volta à força de partida): null deixa valer a de cada
   // competição; a paridade com o laço de 2026 é conferida com o passeio livre do original
   // `semObj` também é daqui: o app de 2026 no commit de referência é anterior ao ajuste (v4.98)
-  // `voltaDoEstrangeiro` é da regra "a forma é do clube" (05/12/2026): 1 = solto, como aprovado
+  // `voltaDoEstrangeiro` é da regra "a forma é do clube" (05/12/2026): 0,95 = preso, decisão do dono
   const { lambdas, ...resto } = N.cfg, { volta, semObj, voltaDoEstrangeiro, ...modelo } = CFG_MODELO;
-  assert.equal(volta, null); assert.equal(semObj, null); assert.equal(voltaDoEstrangeiro, 1);
+  assert.equal(volta, null); assert.equal(semObj, null); assert.equal(voltaDoEstrangeiro, 0.95);
   assert.deepEqual(modelo, resto);
 });
 

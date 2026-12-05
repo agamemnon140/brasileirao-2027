@@ -12,11 +12,12 @@ export const CFG_MODELO = {
   // Séries A, B e C; quem não tem o campo, ou não tem série, fica com 1) em qualquer competição
   // (regra de 05/12/2026: engine/forma.mjs). Um número aqui vale para todos (é o ajuste da tela).
   volta: null,
-  // A volta do clube estrangeiro, que não tem série: 1 = solto, como aprovado em 05/12/2026
-  // ("solta para os da D, sem série e estrangeiros"). É a chave da escolha registrada em
-  // docs/DECISOES.md, "A forma é do clube": com 0,95 o estrangeiro fica preso como um clube de
-  // Série A, e o título de brasileiros na Libertadores projetada sobe de 46% para 61%.
-  voltaDoEstrangeiro: 1,
+  // A volta do clube estrangeiro, que não tem série: 0,95 = preso, como um clube de Série A
+  // (é clube de primeira divisão do seu país). Decisão do dono em 05/12/2026, depois de ver o
+  // efeito da primeira versão da regra, que o deixava solto (1): a soma do título dos
+  // brasileiros na Libertadores projetada ia de 55% para 46%; preso, vai a 61%
+  // (docs/DECISOES.md, "A forma é do clube").
+  voltaDoEstrangeiro: 0.95,
   // Ajuste "time sem objetivo" nas rodadas finais (decisão 5: m 1,23). `null` = o de cada
   // competição (o campo `semObjetivo` em data/2027/definicoes.json: Séries A e B); `false`
   // desliga em todas (é o ajuste da tela).

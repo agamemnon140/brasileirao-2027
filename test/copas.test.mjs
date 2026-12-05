@@ -59,18 +59,26 @@ test('drift das copas: multiplica a força, um passo por data de jogo como nas l
   driftLog(4000, at, df, 0.12, mulberry32(1));
   const dp = v => { const l = Array.from(v, Math.log), m = l.reduce((a, b) => a + b, 0) / l.length; return Math.sqrt(l.reduce((a, b) => a + (b - m) ** 2, 0) / l.length); };
   assert.ok(Math.abs(dp(at) - 0.12) < 0.006 && Math.abs(dp(df) - 0.12) < 0.006, 'o mesmo desvio em ln, seja a força 0,4 ou 2,5');
-  const p = preparar(C.LIB, estado), s = p.s, sAD = CFG_MODELO.drift * 0.008;
+  // o relógio, com todos soltos (o ajuste "Solta em tudo"): um passo por data de jogo
+  const SOLTO = { ...CFG_MODELO, volta: 1 }, p = preparar(C.LIB, estado, SOLTO), s = p.s, sAD = CFG_MODELO.drift * 0.008;
   perto(s.fase1.s, sAD * Math.SQRT2, 'ida e volta: dois passos'); perto(s.final.s, sAD, 'jogo único: um passo');
   assert.deepEqual(s.grupos.map(x => x.s), Array(6).fill(sAD), 'grupos: um passo por rodada');
-  // a volta é do clube: duas classes na Libertadores, a solta (estrangeiros e vagas) e a presa (os brasileiros, todos de Série A)
-  assert.deepEqual(p.voltas, [1, 0.95]);
-  C.LIB.times.forEach((t, i) => assert.equal(p.classe[i], clubes[t].serie === 'A' ? 1 : 0, t));
-  assert.ok(Object.values(s).flat().every(x => x.f === 1 && x.c[0].f === 1 && x.c[0].s === x.s), 'classe solta: nada do desvio é desfeito');
-  perto(s.final.c[1].f, 0.95, 'classe presa, uma data'); perto(s.fase1.c[1].f, 0.9025, 'classe presa, duas datas'); perto(s.fase1.c[1].s, sAD * Math.sqrt(1 + 0.9025), 'classe presa: o ruído das duas datas');
+  assert.deepEqual(p.voltas, [1]); assert.equal(p.classe, null);
+  assert.ok(Object.values(s).flat().every(x => x.f === 1 && x.c[0].f === 1 && x.c[0].s === x.s), 'solto: nada do desvio é desfeito');
   assert.ok(Object.values(s).flat().every(x => Number.isInteger(x.ate)) && s.fase1.ate < s.fase2.ate && s.grupos[5].ate < s.oitavas.ate, 'cada passo sabe o dia em que termina, em ordem');
+  // a publicada: a volta é do clube. Libertadores e Sul-Americana, todos presos (brasileiros de Série A e
+  // estrangeiros, clubes de primeira divisão); Copa do Brasil, duas classes: a solta (Série D, sem série e
+  // vagas de estado) e a presa (Séries A, B e C)
+  const pl = preparar(C.LIB, estado); assert.deepEqual(pl.voltas, [0.95]); assert.equal(pl.classe, null); assert.deepEqual(preparar(C.SULA, estado).voltas, [0.95]);
+  perto(pl.s.final.f, 0.95, 'presa, uma data'); perto(pl.s.fase1.f, 0.9025, 'presa, duas datas'); perto(pl.s.fase1.s, sAD * Math.sqrt(1 + 0.9025), 'presa: o ruído das duas datas');
+  const pe = preparar(C.LIB, estado, { ...CFG_MODELO, voltaDoEstrangeiro: 1 }); assert.deepEqual(pe.voltas, [1, 0.95]);
+  C.LIB.times.forEach((t, i) => assert.equal(pe.classe[i], clubes[t].serie === 'A' ? 1 : 0, `com o estrangeiro solto, só o brasileiro fica preso: ${t}`));
+  const pc = preparar(C.CB, estado); assert.deepEqual(pc.voltas, [1, 0.95]);
+  C.CB.times.forEach((t, i) => assert.equal(pc.classe[i], ['A', 'B', 'C'].includes(clubes[t].serie) ? 1 : 0, t));
+  perto(pc.s.final.c[1].f, 0.95, 'classe presa, uma data'); perto(pc.s.fase5.c[1].f, 0.9025, 'classe presa, duas datas'); assert.equal(pc.s.fase5.c[0].f, 1);
   // somando as variâncias, a final da Libertadores leva 19 datas de jogo; a da Copa do Brasil, 13
   const var_ = x => Object.values(x).flat().reduce((a, v) => a + v.s * v.s, 0) / (sAD * sAD);
-  perto(var_(s), 19, 'Libertadores'); perto(var_(preparar(C.CB, estado).s), 13, 'Copa do Brasil'); perto(var_(preparar(C.SULA, estado).s), 16, 'Sul-Americana');
+  perto(var_(s), 19, 'Libertadores'); perto(var_(preparar(C.CB, estado, SOLTO).s), 13, 'Copa do Brasil'); perto(var_(preparar(C.SULA, estado, SOLTO).s), 16, 'Sul-Americana');
   const zero = preparar(C.LIB, estado, { ...CFG_MODELO, drift: 0 }); assert.equal(zero.s.final.s, 0);
   // drift que volta: de cada passo sobra φ^k do desvio, e o desvio acumulado para de crescer em sAD/√(1−φ²)
   const pv = preparar(C.LIB, estado, { ...CFG_MODELO, volta: 0.9 }), v = pv.s;

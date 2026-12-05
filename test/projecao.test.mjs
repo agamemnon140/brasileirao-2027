@@ -75,7 +75,7 @@ test('2028: clube das Séries A a C soma 100% entre as séries; as séries fecha
   assert.equal(c.series.A[0], 'Flamengo');
 });
 
-test('incerteza (decisões de 04/12 e 05/12): a volta é do clube, presa para quem é das Séries A, B e C e solta para os demais; o ajuste da tela vale para todos', () => {
+test('incerteza (decisões de 04/12 e 05/12): a volta é do clube, presa para quem é das Séries A, B e C e para os estrangeiros, solta para os demais; o ajuste da tela vale para todos', () => {
   assert.deepEqual(AJUSTES_PADRAO, { preset: 'conservador', drift: 15, volta: null, semObj: true }); assert.deepEqual(VOLTAS, [null, 1, 0.95]);
   assert.equal(cfgDe().volta, null); assert.equal(cfgDe({ preset: 'base', drift: 30, volta: 0.95 }).volta, 0.95); assert.equal(cfgDe({ preset: 'base', drift: 30 }).volta, null, 'ajuste guardado sem o campo');
   assert.ok(mesmoModelo({ preset: 'conservador', drift: 15 }) && mesmoModelo(AJUSTES_PADRAO) && !mesmoModelo({ ...AJUSTES_PADRAO, volta: 0.95 }) && !mesmoModelo({ ...AJUSTES_PADRAO, volta: 1 }) && !mesmoModelo({ ...AJUSTES_PADRAO, drift: 0 }));
@@ -84,14 +84,19 @@ test('incerteza (decisões de 04/12 e 05/12): a volta é do clube, presa para qu
   const estado = estadoDe(E), v = (id, c = cfg) => voltasDe(C[id].times, estado, c);
   assert.deepEqual(estado.voltaDaSerie, { A: 0.95, B: 0.95, C: 0.95, D: 1 });
   assert.deepEqual(['A', 'B', 'C', 'D'].map(id => v(id)), [0.95, 0.95, 0.95, 1]);
-  // copas e estaduais misturam séries: cada clube leva a da sua (05/12); sem série, estrangeiro e vaga ficam soltos
-  for (const id of ['CB', 'LIB', 'SULA', 'A1', 'A2']) {
+  // Copa do Brasil e estaduais misturam séries: cada clube leva a da sua (05/12); sem série e vaga de estado ficam soltos
+  for (const id of ['CB', 'A1', 'A2']) {
     const w = v(id); assert.ok(w instanceof Float64Array, id);
     C[id].times.forEach((t, i) => assert.equal(w[i], ['A', 'B', 'C'].includes(E.clubes[t].serie) ? 0.95 : 1, `${id}: ${t}`));
   }
   const noA1 = t => v('A1')[C.A1.times.indexOf(t)], semSerie = C.A1.times.find(t => !E.clubes[t].serie), daD = C.A1.times.find(t => E.clubes[t].serie === 'D');
   assert.equal(noA1('Palmeiras'), 0.95); assert.equal(noA1(semSerie), 1); assert.equal(noA1(daD), 1);
-  assert.equal(v('LIB')[C.LIB.times.indexOf('Flamengo')], 0.95); assert.equal(v('LIB')[C.LIB.times.indexOf('Boca Juniors')], 1);
+  // copas continentais: o estrangeiro é clube de primeira divisão e fica preso como o brasileiro de Série A
+  // (decisão do dono em 05/12); com a chave em 1 ele volta a ficar solto, como na primeira versão da regra
+  assert.equal(cfg.voltaDoEstrangeiro, 0.95); assert.equal(v('LIB'), 0.95); assert.equal(v('SULA'), 0.95);
+  const solto = v('LIB', { ...cfg, voltaDoEstrangeiro: 1 });
+  assert.equal(solto[C.LIB.times.indexOf('Flamengo')], 0.95); assert.equal(solto[C.LIB.times.indexOf('Boca Juniors')], 1);
+  assert.ok(C.LIB.times.some(t => E.clubes[t].vaga && E.clubes[t].pais), 'vaga de outro país também é estrangeiro');
   // o ajuste da tela vale para todos os clubes, em qualquer competição
   for (const id of Object.keys(C)) { assert.equal(v(id, cfgDe({ ...AJUSTES_PADRAO, volta: 1 })), 1, id); assert.equal(v(id, cfgDe({ ...AJUSTES_PADRAO, volta: 0.95 })), 0.95, id); }
   const P = JSON.parse(fs.readFileSync(fileURLToPath(new URL('../data/2027/projecao.json', import.meta.url)), 'utf8'));

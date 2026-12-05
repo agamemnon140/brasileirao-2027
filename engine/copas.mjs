@@ -16,8 +16,9 @@
 //              oito dias) foi testado e deixa as copas mais abertas; não foi adotado, porque
 //              seria uma premissa nova sem medida (docs/DECISOES.md).
 //              A volta do drift é do clube (engine/forma.mjs): quem é das Séries A, B e C
-//              entra preso, como na sua liga; os demais (Série D, sem série, estrangeiros,
-//              vagas) entram soltos. Na simulação conjunta do ano, o ruído de cada passo vem
+//              entra preso, como na sua liga, e o estrangeiro também (clube de primeira
+//              divisão); os demais (Série D, sem série, vagas de estado) entram soltos. Na
+//              simulação conjunta do ano, o ruído de cada passo vem
 //              do caminho de forma do clube, o mesmo que as outras competições dele leem.
 //   potes      nas copas continentais, quando a competição traz `potes` (a posição dos clubes
 //              no ranking da Conmebol): os grupos saem de quatro potes e as fases preliminares
