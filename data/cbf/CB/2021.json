@@ -1,0 +1,2941 @@
+{
+ "fonte": "https://www.cbf.com.br/api/cbf/jogos/campeonato/12485/rodada/<n>/fase",
+ "comp": "CB",
+ "ano": 2021,
+ "id_campeonato": "12485",
+ "lidoEm": "2026-12-03T23:34:03.094Z",
+ "rodadas": [
+  1,
+  2
+ ],
+ "jogos": [
+  {
+   "id_jogo": "817775",
+   "num_jogo": "35",
+   "rodada": "1",
+   "grupo": "GRUPO 01",
+   "mandante": {
+    "id": "20071",
+    "nome": "Treze",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20047",
+    "nome": "America",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Amigão - Campina Grande - PB",
+   "campeonato": "Copa do Brasil",
+   "data": " 18/03/2021",
+   "hora": "18:00",
+   "qtd_alteracoes_jogo": 2,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "817762",
+   "num_jogo": "22",
+   "rodada": "1",
+   "grupo": "GRUPO 02",
+   "mandante": {
+    "id": "56220",
+    "nome": "Gazin Porto Velho",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20091",
+    "nome": "Ferroviário",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Los Larios - Duque de Caxias - RJ",
+   "campeonato": "Copa do Brasil",
+   "data": " 25/03/2021",
+   "hora": "15:30",
+   "qtd_alteracoes_jogo": 6,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "817756",
+   "num_jogo": "16",
+   "rodada": "1",
+   "grupo": "GRUPO 03",
+   "mandante": {
+    "id": "20032",
+    "nome": "CRB",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20800",
+    "nome": "Cuiabá",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Etelvino Mendonça - Itabaiana - SE",
+   "campeonato": "Copa do Brasil",
+   "data": " 16/03/2021",
+   "hora": "19:15",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "817744",
+   "num_jogo": "4",
+   "rodada": "1",
+   "grupo": "GRUPO 04",
+   "mandante": {
+    "id": "20328",
+    "nome": "4 de Julho",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20067",
+    "nome": "Confiança",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Arena Ytacoatiara - Piripiri - PI",
+   "campeonato": "Copa do Brasil",
+   "data": " 10/03/2021",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "817749",
+   "num_jogo": "9",
+   "rodada": "1",
+   "grupo": "GRUPO 05",
+   "mandante": {
+    "id": "20029",
+    "nome": "Moto Club",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20004",
+    "nome": "Botafogo de Futebol E Regatas",
+    "gols": "5",
+    "panaltis": "0"
+   },
+   "local": "Castelão - Sao Luis - MA",
+   "campeonato": "Copa do Brasil",
+   "data": " 10/03/2021",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "817768",
+   "num_jogo": "28",
+   "rodada": "1",
+   "grupo": "GRUPO 06",
+   "mandante": {
+    "id": "35461",
+    "nome": "Rio Branco FC",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20042",
+    "nome": "Abc F. C.",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Olimpio Perim - Venda Nova do Imigrante - ES",
+   "campeonato": "Copa do Brasil",
+   "data": " 17/03/2021",
+   "hora": "15:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "817769",
+   "num_jogo": "29",
+   "rodada": "1",
+   "grupo": "GRUPO 07",
+   "mandante": {
+    "id": "20412",
+    "nome": "Guarany de Sobral",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20045",
+    "nome": "Csa",
+    "gols": "5",
+    "panaltis": "0"
+   },
+   "local": "Junco - Sobral - CE",
+   "campeonato": "Copa do Brasil",
+   "data": " 17/03/2021",
+   "hora": "15:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "817757",
+   "num_jogo": "17",
+   "rodada": "1",
+   "grupo": "GRUPO 08",
+   "mandante": {
+    "id": "20232",
+    "nome": "Esportivo",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20022",
+    "nome": "Remo",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Montanha dos Vinhedos - Bento Goncalves - RS",
+   "campeonato": "Copa do Brasil",
+   "data": " 17/03/2021",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "817742",
+   "num_jogo": "2",
+   "rodada": "1",
+   "grupo": "GRUPO 09",
+   "mandante": {
+    "id": "20060",
+    "nome": "Campinense",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20006",
+    "nome": "Esporte Clube Bahia",
+    "gols": "7",
+    "panaltis": "0"
+   },
+   "local": "Amigão - Campina Grande - PB",
+   "campeonato": "Copa do Brasil",
+   "data": " 09/03/2021",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "817776",
+   "num_jogo": "36",
+   "rodada": "1",
+   "grupo": "GRUPO 10",
+   "mandante": {
+    "id": "37549",
+    "nome": "Jaraguá",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "52844",
+    "nome": "Manaus",
+    "gols": "4",
+    "panaltis": "0"
+   },
+   "local": "Jânio Moraes - Nova Iguacu - RJ",
+   "campeonato": "Copa do Brasil",
+   "data": " 26/03/2021",
+   "hora": "15:30",
+   "qtd_alteracoes_jogo": 5,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "817753",
+   "num_jogo": "13",
+   "rodada": "1",
+   "grupo": "GRUPO 11",
+   "mandante": {
+    "id": "20098",
+    "nome": "Gama",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20037",
+    "nome": "Ponte Preta",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Serra do Lago - Luziania - GO",
+   "campeonato": "Copa do Brasil",
+   "data": " 10/03/2021",
+   "hora": "15:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "817774",
+   "num_jogo": "34",
+   "rodada": "1",
+   "grupo": "GRUPO 12",
+   "mandante": {
+    "id": "20383",
+    "nome": "Marilia",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20019",
+    "nome": "Criciúma",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Kleber Andrade - Cariacica - ES",
+   "campeonato": "Copa do Brasil",
+   "data": " 18/03/2021",
+   "hora": "15:30",
+   "qtd_alteracoes_jogo": 3,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "817754",
+   "num_jogo": "14",
+   "rodada": "1",
+   "grupo": "GRUPO 13",
+   "mandante": {
+    "id": "21752",
+    "nome": "Boavista",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20028",
+    "nome": "Goiás",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Elcyr Resende - Saquarema - RJ",
+   "campeonato": "Copa do Brasil",
+   "data": " 11/03/2021",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "817760",
+   "num_jogo": "20",
+   "rodada": "1",
+   "grupo": "GRUPO 14",
+   "mandante": {
+    "id": "20294",
+    "nome": "Picos",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20381",
+    "nome": "Atlético",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Helvídio Nunes - Picos - PI",
+   "campeonato": "Copa do Brasil",
+   "data": " 17/03/2021",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "817770",
+   "num_jogo": "30",
+   "rodada": "1",
+   "grupo": "GRUPO 15",
+   "mandante": {
+    "id": "56695",
+    "nome": "Palmas Ltda",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20058",
+    "nome": "Avaí",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Olímpico Regional - Cascavel - PR",
+   "campeonato": "Copa do Brasil",
+   "data": " 25/03/2021",
+   "hora": "15:30",
+   "qtd_alteracoes_jogo": 3,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "817777",
+   "num_jogo": "37",
+   "rodada": "1",
+   "grupo": "GRUPO 16",
+   "mandante": {
+    "id": "21922",
+    "nome": "Cascavel",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20040",
+    "nome": "Figueirense",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Olímpico Regional - Cascavel - PR",
+   "campeonato": "Copa do Brasil",
+   "data": " 18/03/2021",
+   "hora": "18:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "817748",
+   "num_jogo": "8",
+   "rodada": "1",
+   "grupo": "GRUPO 17",
+   "mandante": {
+    "id": "35212",
+    "nome": "Juazeirense",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20010",
+    "nome": "Sport Recife",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Adauto Moraes - Juazeiro - BA",
+   "campeonato": "Copa do Brasil",
+   "data": " 10/03/2021",
+   "hora": "19:15",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "817771",
+   "num_jogo": "31",
+   "rodada": "1",
+   "grupo": "GRUPO 18",
+   "mandante": {
+    "id": "35949",
+    "nome": "Castanhal",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20065",
+    "nome": "Voltaço",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "local": "Modelão - Castanhal - PA",
+   "campeonato": "Copa do Brasil",
+   "data": " 17/03/2021",
+   "hora": "15:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "817755",
+   "num_jogo": "15",
+   "rodada": "1",
+   "grupo": "GRUPO 19",
+   "mandante": {
+    "id": "21850",
+    "nome": "Murici",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20027",
+    "nome": "Juventude",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "local": "José Gomes da Costa - Murici - AL",
+   "campeonato": "Copa do Brasil",
+   "data": " 16/03/2021",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "817764",
+   "num_jogo": "24",
+   "rodada": "1",
+   "grupo": "GRUPO 20",
+   "mandante": {
+    "id": "20236",
+    "nome": "Atlético de Alagoinhas",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20079",
+    "nome": "Vila Nova",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "local": "Antônio Carneiro - Alagoinhas - BA",
+   "campeonato": "Copa do Brasil",
+   "data": " 17/03/2021",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "817766",
+   "num_jogo": "26",
+   "rodada": "1",
+   "grupo": "GRUPO 21",
+   "mandante": {
+    "id": "32816",
+    "nome": "Galvez",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20093",
+    "nome": "Atlético",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "local": "Arena Pantanal - Cuiaba - MT",
+   "campeonato": "Copa do Brasil",
+   "data": " 17/03/2021",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "817772",
+   "num_jogo": "32",
+   "rodada": "1",
+   "grupo": "GRUPO 22",
+   "mandante": {
+    "id": "20424",
+    "nome": "Santa Cruz",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20076",
+    "nome": "Joinville",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Estádio dos Plátanos - Santa Cruz do Sul - RS",
+   "campeonato": "Copa do Brasil",
+   "data": " 17/03/2021",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "817741",
+   "num_jogo": "1",
+   "rodada": "1",
+   "grupo": "GRUPO 23",
+   "mandante": {
+    "id": "21757",
+    "nome": "Aguia Negra",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20018",
+    "nome": "Vitória",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Ninho D´águia - Rio Brilhante - MS",
+   "campeonato": "Copa do Brasil",
+   "data": " 09/03/2021",
+   "hora": "19:15",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "817746",
+   "num_jogo": "6",
+   "rodada": "1",
+   "grupo": "GRUPO 24",
+   "mandante": {
+    "id": "20070",
+    "nome": "Rio Branco A. C.",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20056",
+    "nome": "Sampaio Corrêa",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Kleber Andrade - Cariacica - ES",
+   "campeonato": "Copa do Brasil",
+   "data": " 10/03/2021",
+   "hora": "18:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "817773",
+   "num_jogo": "33",
+   "rodada": "1",
+   "grupo": "GRUPO 25",
+   "mandante": {
+    "id": "21788",
+    "nome": "Salgueiro",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20001",
+    "nome": "Corinthians",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "local": "Cornélio de Barros - Salgueiro - PE",
+   "campeonato": "Copa do Brasil",
+   "data": " 17/03/2021",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "817765",
+   "num_jogo": "25",
+   "rodada": "1",
+   "grupo": "GRUPO 26",
+   "mandante": {
+    "id": "55531",
+    "nome": "Retrô",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20233",
+    "nome": "Brusque",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Arena Pernambuco - São Lourenço da Mata - PE",
+   "campeonato": "Copa do Brasil",
+   "data": " 17/03/2021",
+   "hora": "18:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "817761",
+   "num_jogo": "21",
+   "rodada": "1",
+   "grupo": "GRUPO 27",
+   "mandante": {
+    "id": "21890",
+    "nome": "Goianesia",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20032",
+    "nome": "CRB",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "local": "Giulite Coutinho - Mesquita - RJ",
+   "campeonato": "Copa do Brasil",
+   "data": " 27/03/2021",
+   "hora": "15:30",
+   "qtd_alteracoes_jogo": 3,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "817743",
+   "num_jogo": "3",
+   "rodada": "1",
+   "grupo": "GRUPO 28",
+   "mandante": {
+    "id": "20249",
+    "nome": "Madureira",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20017",
+    "nome": "Paysandu",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Aniceto Moscoso - Rio de Janeiro - RJ",
+   "campeonato": "Copa do Brasil",
+   "data": " 10/03/2021",
+   "hora": "15:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "817780",
+   "num_jogo": "40",
+   "rodada": "1",
+   "grupo": "GRUPO 29",
+   "mandante": {
+    "id": "20103",
+    "nome": "Caldense",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20012",
+    "nome": "Vasco da Gama",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Ronaldo Junqueira - Pocos de Caldas - MG",
+   "campeonato": "Copa do Brasil",
+   "data": " 18/03/2021",
+   "hora": "17:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "817763",
+   "num_jogo": "23",
+   "rodada": "1",
+   "grupo": "GRUPO 30",
+   "mandante": {
+    "id": "57118",
+    "nome": "Nova Mutum Ec",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "34027",
+    "nome": "Tombense",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Valdir Doilho Wons - Nova Mutum - MT",
+   "campeonato": "Copa do Brasil",
+   "data": " 17/03/2021",
+   "hora": "16:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "817747",
+   "num_jogo": "7",
+   "rodada": "1",
+   "grupo": "GRUPO 31",
+   "mandante": {
+    "id": "20816",
+    "nome": "Leão do Vale - Cianorte",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20015",
+    "nome": "Parana",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Albino Turbay - Cianorte - PR",
+   "campeonato": "Copa do Brasil",
+   "data": " 10/03/2021",
+   "hora": "18:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "817750",
+   "num_jogo": "10",
+   "rodada": "1",
+   "grupo": "GRUPO 32",
+   "mandante": {
+    "id": "20260",
+    "nome": "Ypiranga Clube",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20039",
+    "nome": "Santa Cruz",
+    "gols": "4",
+    "panaltis": "0"
+   },
+   "local": "Giulite Coutinho - Mesquita - RJ",
+   "campeonato": "Copa do Brasil",
+   "data": " 26/03/2021",
+   "hora": "15:30",
+   "qtd_alteracoes_jogo": 5,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "817767",
+   "num_jogo": "27",
+   "rodada": "1",
+   "grupo": "GRUPO 33",
+   "mandante": {
+    "id": "20062",
+    "nome": "Caxias",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20048",
+    "nome": "Fortaleza Esporte Clube",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Centenário - Caxias do Sul - RS",
+   "campeonato": "Copa do Brasil",
+   "data": " 17/03/2021",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "817779",
+   "num_jogo": "39",
+   "rodada": "1",
+   "grupo": "GRUPO 34",
+   "mandante": {
+    "id": "21892",
+    "nome": "Penarol",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20379",
+    "nome": "Ypiranga",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Arena da Amazônia - Manaus - AM",
+   "campeonato": "Copa do Brasil",
+   "data": " 18/03/2021",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "817758",
+   "num_jogo": "18",
+   "rodada": "1",
+   "grupo": "GRUPO 35",
+   "mandante": {
+    "id": "20385",
+    "nome": "Mirassol",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20007",
+    "nome": "Red Bull Bragantino",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "local": "Kleber Andrade - Cariacica - ES",
+   "campeonato": "Copa do Brasil",
+   "data": " 18/03/2021",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 3,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "817751",
+   "num_jogo": "11",
+   "rodada": "1",
+   "grupo": "GRUPO 36",
+   "mandante": {
+    "id": "20087",
+    "nome": "Uberlândia",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "21725",
+    "nome": "Luverdense",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Parque do Sabiá - Uberlandia - MG",
+   "campeonato": "Copa do Brasil",
+   "data": " 11/03/2021",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "817752",
+   "num_jogo": "12",
+   "rodada": "1",
+   "grupo": "GRUPO 37",
+   "mandante": {
+    "id": "21638",
+    "nome": "São Raimundo",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20021",
+    "nome": "Cruzeiro Esporte Clube",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Canarinho - Boa Vista - RR",
+   "campeonato": "Copa do Brasil",
+   "data": " 11/03/2021",
+   "hora": "19:15",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "817745",
+   "num_jogo": "5",
+   "rodada": "1",
+   "grupo": "GRUPO 38",
+   "mandante": {
+    "id": "20263",
+    "nome": "Real Brasília",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20030",
+    "nome": "América",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Serra do Lago - Luziania - GO",
+   "campeonato": "Copa do Brasil",
+   "data": " 11/03/2021",
+   "hora": "15:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "817778",
+   "num_jogo": "38",
+   "rodada": "1",
+   "grupo": "GRUPO 39",
+   "mandante": {
+    "id": "20287",
+    "nome": "União",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20025",
+    "nome": "Coritiba",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Luthero Lopes - Rondonopolis - MT",
+   "campeonato": "Copa do Brasil",
+   "data": " 18/03/2021",
+   "hora": "17:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "817759",
+   "num_jogo": "19",
+   "rodada": "1",
+   "grupo": "GRUPO 40",
+   "mandante": {
+    "id": "32770",
+    "nome": "Juventude Samas",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20106",
+    "nome": "Operário",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Pinheirão - Sao Mateus do Maranhao - MA",
+   "campeonato": "Copa do Brasil",
+   "data": " 17/03/2021",
+   "hora": "15:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "818720",
+   "num_jogo": "55",
+   "rodada": "1",
+   "grupo": "GRUPO 41",
+   "mandante": {
+    "id": "20047",
+    "nome": "America",
+    "gols": "1",
+    "panaltis": "3"
+   },
+   "visitante": {
+    "id": "20091",
+    "nome": "Ferroviário",
+    "gols": "1",
+    "panaltis": "2"
+   },
+   "local": "Independência - Belo Horizonte - MG",
+   "campeonato": "Copa do Brasil",
+   "data": " 14/04/2021",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "818724",
+   "num_jogo": "59",
+   "rodada": "1",
+   "grupo": "GRUPO 42",
+   "mandante": {
+    "id": "20328",
+    "nome": "4 de Julho",
+    "gols": "0",
+    "panaltis": "5"
+   },
+   "visitante": {
+    "id": "20800",
+    "nome": "Cuiabá",
+    "gols": "0",
+    "panaltis": "4"
+   },
+   "local": "Lindolfo Monteiro - Teresina - PI",
+   "campeonato": "Copa do Brasil",
+   "data": " 15/04/2021",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "818721",
+   "num_jogo": "56",
+   "rodada": "1",
+   "grupo": "GRUPO 43",
+   "mandante": {
+    "id": "20042",
+    "nome": "Abc F. C.",
+    "gols": "1",
+    "panaltis": "4"
+   },
+   "visitante": {
+    "id": "20004",
+    "nome": "Botafogo de Futebol E Regatas",
+    "gols": "1",
+    "panaltis": "1"
+   },
+   "local": "Frasqueirão - Natal - RN",
+   "campeonato": "Copa do Brasil",
+   "data": " 14/04/2021",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "818719",
+   "num_jogo": "54",
+   "rodada": "1",
+   "grupo": "GRUPO 44",
+   "mandante": {
+    "id": "20045",
+    "nome": "Csa",
+    "gols": "1",
+    "panaltis": "5"
+   },
+   "visitante": {
+    "id": "20022",
+    "nome": "Remo",
+    "gols": "1",
+    "panaltis": "6"
+   },
+   "local": "Rei Pelé - Maceio - AL",
+   "campeonato": "Copa do Brasil",
+   "data": " 13/04/2021",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "818713",
+   "num_jogo": "48",
+   "rodada": "1",
+   "grupo": "GRUPO 45",
+   "mandante": {
+    "id": "20006",
+    "nome": "Esporte Clube Bahia",
+    "gols": "4",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "52844",
+    "nome": "Manaus",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Pituaçu - Salvador - BA",
+   "campeonato": "Copa do Brasil",
+   "data": " 07/04/2021",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "818715",
+   "num_jogo": "50",
+   "rodada": "1",
+   "grupo": "GRUPO 46",
+   "mandante": {
+    "id": "20019",
+    "nome": "Criciúma",
+    "gols": "1",
+    "panaltis": "5"
+   },
+   "visitante": {
+    "id": "20037",
+    "nome": "Ponte Preta",
+    "gols": "1",
+    "panaltis": "4"
+   },
+   "local": "Heriberto Hulse - Criciuma - SC",
+   "campeonato": "Copa do Brasil",
+   "data": " 08/04/2021",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "818710",
+   "num_jogo": "45",
+   "rodada": "1",
+   "grupo": "GRUPO 47",
+   "mandante": {
+    "id": "20294",
+    "nome": "Picos",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "21752",
+    "nome": "Boavista",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Helvídio Nunes - Picos - PI",
+   "campeonato": "Copa do Brasil",
+   "data": " 07/04/2021",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "818723",
+   "num_jogo": "58",
+   "rodada": "1",
+   "grupo": "GRUPO 48",
+   "mandante": {
+    "id": "20058",
+    "nome": "Avaí",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "21922",
+    "nome": "Cascavel",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Ressacada - Florianopolis - SC",
+   "campeonato": "Copa do Brasil",
+   "data": " 15/04/2021",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "818711",
+   "num_jogo": "46",
+   "rodada": "1",
+   "grupo": "GRUPO 49",
+   "mandante": {
+    "id": "35212",
+    "nome": "Juazeirense",
+    "gols": "3",
+    "panaltis": "4"
+   },
+   "visitante": {
+    "id": "20065",
+    "nome": "Voltaço",
+    "gols": "3",
+    "panaltis": "2"
+   },
+   "local": "Adauto Moraes - Juazeiro - BA",
+   "campeonato": "Copa do Brasil",
+   "data": " 07/04/2021",
+   "hora": "16:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "818716",
+   "num_jogo": "51",
+   "rodada": "1",
+   "grupo": "GRUPO 50",
+   "mandante": {
+    "id": "20079",
+    "nome": "Vila Nova",
+    "gols": "1",
+    "panaltis": "4"
+   },
+   "visitante": {
+    "id": "20027",
+    "nome": "Juventude",
+    "gols": "1",
+    "panaltis": "3"
+   },
+   "local": "Onésio Brasileiro Alvarenga - Goiania - GO",
+   "campeonato": "Copa do Brasil",
+   "data": " 08/04/2021",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "818725",
+   "num_jogo": "60",
+   "rodada": "1",
+   "grupo": "GRUPO 51",
+   "mandante": {
+    "id": "20076",
+    "nome": "Joinville",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20093",
+    "nome": "Atlético",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Arena Joinville - Joinville - SC",
+   "campeonato": "Copa do Brasil",
+   "data": " 15/04/2021",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "818712",
+   "num_jogo": "47",
+   "rodada": "1",
+   "grupo": "GRUPO 52",
+   "mandante": {
+    "id": "20018",
+    "nome": "Vitória",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20070",
+    "nome": "Rio Branco A. C.",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Manoel Barradas - Salvador - BA",
+   "campeonato": "Copa do Brasil",
+   "data": " 07/04/2021",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "817889",
+   "num_jogo": "41",
+   "rodada": "1",
+   "grupo": "GRUPO 53",
+   "mandante": {
+    "id": "20001",
+    "nome": "Corinthians",
+    "gols": "1",
+    "panaltis": "5"
+   },
+   "visitante": {
+    "id": "55531",
+    "nome": "Retrô",
+    "gols": "1",
+    "panaltis": "3"
+   },
+   "local": "Elcyr Resende - Saquarema - RJ",
+   "campeonato": "Copa do Brasil",
+   "data": " 26/03/2021",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "818718",
+   "num_jogo": "53",
+   "rodada": "1",
+   "grupo": "GRUPO 54",
+   "mandante": {
+    "id": "20017",
+    "nome": "Paysandu",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20032",
+    "nome": "CRB",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Curuzu - Belem - PA",
+   "campeonato": "Copa do Brasil",
+   "data": " 13/04/2021",
+   "hora": "16:45",
+   "qtd_alteracoes_jogo": 2,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "818714",
+   "num_jogo": "49",
+   "rodada": "1",
+   "grupo": "GRUPO 55",
+   "mandante": {
+    "id": "34027",
+    "nome": "Tombense",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20012",
+    "nome": "Vasco da Gama",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Antônio Guimarães de Almeida - Tombos - MG",
+   "campeonato": "Copa do Brasil",
+   "data": " 07/04/2021",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "818717",
+   "num_jogo": "52",
+   "rodada": "1",
+   "grupo": "GRUPO 56",
+   "mandante": {
+    "id": "20816",
+    "nome": "Leão do Vale - Cianorte",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20039",
+    "nome": "Santa Cruz",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Albino Turbay - Cianorte - PR",
+   "campeonato": "Copa do Brasil",
+   "data": " 13/04/2021",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 2,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "818709",
+   "num_jogo": "44",
+   "rodada": "1",
+   "grupo": "GRUPO 57",
+   "mandante": {
+    "id": "20048",
+    "nome": "Fortaleza Esporte Clube",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20379",
+    "nome": "Ypiranga",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Arena Castelão - Fortaleza - CE",
+   "campeonato": "Copa do Brasil",
+   "data": " 06/04/2021",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "818707",
+   "num_jogo": "42",
+   "rodada": "1",
+   "grupo": "GRUPO 58",
+   "mandante": {
+    "id": "21725",
+    "nome": "Luverdense",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20007",
+    "nome": "Red Bull Bragantino",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Passo das Emas - Lucas do Rio Verde - MT",
+   "campeonato": "Copa do Brasil",
+   "data": " 01/04/2021",
+   "hora": "17:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "818722",
+   "num_jogo": "57",
+   "rodada": "1",
+   "grupo": "GRUPO 59",
+   "mandante": {
+    "id": "20030",
+    "nome": "América",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20021",
+    "nome": "Cruzeiro Esporte Clube",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Arena das Dunas - Natal - RN",
+   "campeonato": "Copa do Brasil",
+   "data": " 14/04/2021",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "818708",
+   "num_jogo": "43",
+   "rodada": "1",
+   "grupo": "GRUPO 60",
+   "mandante": {
+    "id": "20025",
+    "nome": "Coritiba",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20106",
+    "nome": "Operário",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Arena Joinville - Joinville - SC",
+   "campeonato": "Copa do Brasil",
+   "data": " 06/04/2021",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "819426",
+   "num_jogo": "61",
+   "rodada": "1",
+   "grupo": "GRUPO 61",
+   "mandante": {
+    "id": "20816",
+    "nome": "Leão do Vale - Cianorte",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20008",
+    "nome": "Santos FC",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Albino Turbay - Cianorte - PR",
+   "campeonato": "Copa do Brasil",
+   "data": " 01/06/2021",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "819427",
+   "num_jogo": "62",
+   "rodada": "1",
+   "grupo": "GRUPO 62",
+   "mandante": {
+    "id": "20079",
+    "nome": "Vila Nova",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20006",
+    "nome": "Esporte Clube Bahia",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Onésio Brasileiro Alvarenga - Goiania - GO",
+   "campeonato": "Copa do Brasil",
+   "data": " 01/06/2021",
+   "hora": "16:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "819428",
+   "num_jogo": "63",
+   "rodada": "1",
+   "grupo": "GRUPO 63",
+   "mandante": {
+    "id": "20032",
+    "nome": "CRB",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20002",
+    "nome": "Palmeiras",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Rei Pelé - Maceio - AL",
+   "campeonato": "Copa do Brasil",
+   "data": " 03/06/2021",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "819429",
+   "num_jogo": "64",
+   "rodada": "1",
+   "grupo": "GRUPO 64",
+   "mandante": {
+    "id": "20328",
+    "nome": "4 de Julho",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20005",
+    "nome": "São Paulo",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Albertão - Teresina - PI",
+   "campeonato": "Copa do Brasil",
+   "data": " 01/06/2021",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "819430",
+   "num_jogo": "65",
+   "rodada": "1",
+   "grupo": "GRUPO 65",
+   "mandante": {
+    "id": "20014",
+    "nome": "Fluminense",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20007",
+    "nome": "Red Bull Bragantino",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Maracanã - Rio de Janeiro - RJ",
+   "campeonato": "Copa do Brasil",
+   "data": " 02/06/2021",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "819431",
+   "num_jogo": "66",
+   "rodada": "1",
+   "grupo": "GRUPO 66",
+   "mandante": {
+    "id": "20048",
+    "nome": "Fortaleza Esporte Clube",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20031",
+    "nome": "Ceará",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Arena Castelão - Fortaleza - CE",
+   "campeonato": "Copa do Brasil",
+   "data": " 02/06/2021",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "819432",
+   "num_jogo": "67",
+   "rodada": "1",
+   "grupo": "GRUPO 67",
+   "mandante": {
+    "id": "20013",
+    "nome": "Grêmio",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20446",
+    "nome": "Brasiliense",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Arena do Grêmio - Porto Alegre - RS",
+   "campeonato": "Copa do Brasil",
+   "data": " 02/06/2021",
+   "hora": "16:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "819433",
+   "num_jogo": "68",
+   "rodada": "1",
+   "grupo": "GRUPO 68",
+   "mandante": {
+    "id": "20047",
+    "nome": "America",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20019",
+    "nome": "Criciúma",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Independência - Belo Horizonte - MG",
+   "campeonato": "Copa do Brasil",
+   "data": " 02/06/2021",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "819434",
+   "num_jogo": "69",
+   "rodada": "1",
+   "grupo": "GRUPO 69",
+   "mandante": {
+    "id": "20058",
+    "nome": "Avaí",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20052",
+    "nome": "Athletico Paranaense",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Ressacada - Florianopolis - SC",
+   "campeonato": "Copa do Brasil",
+   "data": " 03/06/2021",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "819435",
+   "num_jogo": "70",
+   "rodada": "1",
+   "grupo": "GRUPO 70",
+   "mandante": {
+    "id": "20022",
+    "nome": "Remo",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20003",
+    "nome": "Atlético Mineiro",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Baenão - Belem - PA",
+   "campeonato": "Copa do Brasil",
+   "data": " 02/06/2021",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "819436",
+   "num_jogo": "71",
+   "rodada": "1",
+   "grupo": "GRUPO 71",
+   "mandante": {
+    "id": "20001",
+    "nome": "Corinthians",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20093",
+    "nome": "Atlético",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Neo Química Arena - Sao Paulo - SP",
+   "campeonato": "Copa do Brasil",
+   "data": " 02/06/2021",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "819437",
+   "num_jogo": "72",
+   "rodada": "1",
+   "grupo": "GRUPO 72",
+   "mandante": {
+    "id": "20018",
+    "nome": "Vitória",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20011",
+    "nome": "Internacional",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Manoel Barradas - Salvador - BA",
+   "campeonato": "Copa do Brasil",
+   "data": " 03/06/2021",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "819438",
+   "num_jogo": "73",
+   "rodada": "1",
+   "grupo": "GRUPO 73",
+   "mandante": {
+    "id": "20021",
+    "nome": "Cruzeiro Esporte Clube",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "35212",
+    "nome": "Juazeirense",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Mineirão - Belo Horizonte - MG",
+   "campeonato": "Copa do Brasil",
+   "data": " 03/06/2021",
+   "hora": "16:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "819439",
+   "num_jogo": "74",
+   "rodada": "1",
+   "grupo": "GRUPO 74",
+   "mandante": {
+    "id": "20086",
+    "nome": "Chapecoense",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20042",
+    "nome": "Abc F. C.",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Arena Condá - Chapeco - SC",
+   "campeonato": "Copa do Brasil",
+   "data": " 02/06/2021",
+   "hora": "16:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "819440",
+   "num_jogo": "75",
+   "rodada": "1",
+   "grupo": "GRUPO 75",
+   "mandante": {
+    "id": "20025",
+    "nome": "Coritiba",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20016",
+    "nome": "Flamengo",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Couto Pereira - Curitiba - PR",
+   "campeonato": "Copa do Brasil",
+   "data": " 10/06/2021",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 2,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "819441",
+   "num_jogo": "76",
+   "rodada": "1",
+   "grupo": "GRUPO 76",
+   "mandante": {
+    "id": "21752",
+    "nome": "Boavista",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20012",
+    "nome": "Vasco da Gama",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Elcyr Resende - Saquarema - RJ",
+   "campeonato": "Copa do Brasil",
+   "data": " 01/06/2021",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "819971",
+   "num_jogo": "93",
+   "rodada": "1",
+   "grupo": "GRUPO 77",
+   "mandante": {
+    "id": "20005",
+    "nome": "São Paulo",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20012",
+    "nome": "Vasco da Gama",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Morumbi - Sao Paulo - SP",
+   "campeonato": "Copa do Brasil",
+   "data": " 28/07/2021",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "819972",
+   "num_jogo": "94",
+   "rodada": "1",
+   "grupo": "GRUPO 78",
+   "mandante": {
+    "id": "20019",
+    "nome": "Criciúma",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20014",
+    "nome": "Fluminense",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Heriberto Hulse - Criciuma - SC",
+   "campeonato": "Copa do Brasil",
+   "data": " 27/07/2021",
+   "hora": "19:15",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "819973",
+   "num_jogo": "95",
+   "rodada": "1",
+   "grupo": "GRUPO 79",
+   "mandante": {
+    "id": "20018",
+    "nome": "Vitória",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20013",
+    "nome": "Grêmio",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "local": "Manoel Barradas - Salvador - BA",
+   "campeonato": "Copa do Brasil",
+   "data": " 27/07/2021",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "819974",
+   "num_jogo": "96",
+   "rodada": "1",
+   "grupo": "GRUPO 80",
+   "mandante": {
+    "id": "20048",
+    "nome": "Fortaleza Esporte Clube",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20032",
+    "nome": "CRB",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Arena Castelão - Fortaleza - CE",
+   "campeonato": "Copa do Brasil",
+   "data": " 29/07/2021",
+   "hora": "16:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "819975",
+   "num_jogo": "97",
+   "rodada": "1",
+   "grupo": "GRUPO 81",
+   "mandante": {
+    "id": "20016",
+    "nome": "Flamengo",
+    "gols": "6",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20042",
+    "nome": "Abc F. C.",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Maracanã - Rio de Janeiro - RJ",
+   "campeonato": "Copa do Brasil",
+   "data": " 29/07/2021",
+   "hora": "20:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "819976",
+   "num_jogo": "98",
+   "rodada": "1",
+   "grupo": "GRUPO 82",
+   "mandante": {
+    "id": "20052",
+    "nome": "Athletico Paranaense",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20093",
+    "nome": "Atlético",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Arena da Baixada - Curitiba - PR",
+   "campeonato": "Copa do Brasil",
+   "data": " 28/07/2021",
+   "hora": "16:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "819977",
+   "num_jogo": "99",
+   "rodada": "1",
+   "grupo": "GRUPO 83",
+   "mandante": {
+    "id": "20003",
+    "nome": "Atlético Mineiro",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20006",
+    "nome": "Esporte Clube Bahia",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Mineirão - Belo Horizonte - MG",
+   "campeonato": "Copa do Brasil",
+   "data": " 28/07/2021",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "819978",
+   "num_jogo": "100",
+   "rodada": "1",
+   "grupo": "GRUPO 84",
+   "mandante": {
+    "id": "20008",
+    "nome": "Santos FC",
+    "gols": "4",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "35212",
+    "nome": "Juazeirense",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Vila Belmiro - Santos - SP",
+   "campeonato": "Copa do Brasil",
+   "data": " 28/07/2021",
+   "hora": "19:15",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "820049",
+   "num_jogo": "109",
+   "rodada": "1",
+   "grupo": "GRUPO 85",
+   "mandante": {
+    "id": "20052",
+    "nome": "Athletico Paranaense",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20008",
+    "nome": "Santos FC",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Arena da Baixada - Curitiba - PR",
+   "campeonato": "Copa do Brasil",
+   "data": " 25/08/2021",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "820050",
+   "num_jogo": "110",
+   "rodada": "1",
+   "grupo": "GRUPO 86",
+   "mandante": {
+    "id": "20013",
+    "nome": "Grêmio",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20016",
+    "nome": "Flamengo",
+    "gols": "4",
+    "panaltis": "0"
+   },
+   "local": "Arena do Grêmio - Porto Alegre - RS",
+   "campeonato": "Copa do Brasil",
+   "data": " 25/08/2021",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "820051",
+   "num_jogo": "111",
+   "rodada": "1",
+   "grupo": "GRUPO 87",
+   "mandante": {
+    "id": "20005",
+    "nome": "São Paulo",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20048",
+    "nome": "Fortaleza Esporte Clube",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Morumbi - Sao Paulo - SP",
+   "campeonato": "Copa do Brasil",
+   "data": " 25/08/2021",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "820052",
+   "num_jogo": "112",
+   "rodada": "1",
+   "grupo": "GRUPO 88",
+   "mandante": {
+    "id": "20014",
+    "nome": "Fluminense",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20003",
+    "nome": "Atlético Mineiro",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Nilton Santos - Rio de Janeiro - RJ",
+   "campeonato": "Copa do Brasil",
+   "data": " 26/08/2021",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "820322",
+   "num_jogo": "117",
+   "rodada": "1",
+   "grupo": "GRUPO 89",
+   "mandante": {
+    "id": "20052",
+    "nome": "Athletico Paranaense",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20016",
+    "nome": "Flamengo",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Arena da Baixada - Curitiba - PR",
+   "campeonato": "Copa do Brasil",
+   "data": " 20/10/2021",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "820323",
+   "num_jogo": "118",
+   "rodada": "1",
+   "grupo": "GRUPO 90",
+   "mandante": {
+    "id": "20003",
+    "nome": "Atlético Mineiro",
+    "gols": "4",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20048",
+    "nome": "Fortaleza Esporte Clube",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Mineirão - Belo Horizonte - MG",
+   "campeonato": "Copa do Brasil",
+   "data": " 20/10/2021",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "820516",
+   "num_jogo": "121",
+   "rodada": "1",
+   "grupo": "GRUPO 91",
+   "mandante": {
+    "id": "20003",
+    "nome": "Atlético Mineiro",
+    "gols": "4",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20052",
+    "nome": "Athletico Paranaense",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Mineirão - Belo Horizonte - MG",
+   "campeonato": "Copa do Brasil",
+   "data": " 12/12/2021",
+   "hora": "17:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 1
+  },
+  {
+   "id_jogo": "819442",
+   "num_jogo": "77",
+   "rodada": "2",
+   "grupo": "GRUPO 61",
+   "mandante": {
+    "id": "20008",
+    "nome": "Santos FC",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20816",
+    "nome": "Leão do Vale - Cianorte",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Vila Belmiro - Santos - SP",
+   "campeonato": "Copa do Brasil",
+   "data": " 08/06/2021",
+   "hora": "16:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "819443",
+   "num_jogo": "78",
+   "rodada": "2",
+   "grupo": "GRUPO 62",
+   "mandante": {
+    "id": "20006",
+    "nome": "Esporte Clube Bahia",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20079",
+    "nome": "Vila Nova",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Pituaçu - Salvador - BA",
+   "campeonato": "Copa do Brasil",
+   "data": " 09/06/2021",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "819444",
+   "num_jogo": "79",
+   "rodada": "2",
+   "grupo": "GRUPO 63",
+   "mandante": {
+    "id": "20002",
+    "nome": "Palmeiras",
+    "gols": "0",
+    "panaltis": "3"
+   },
+   "visitante": {
+    "id": "20032",
+    "nome": "CRB",
+    "gols": "1",
+    "panaltis": "4"
+   },
+   "local": "Nubank Parque  - Sao Paulo - SP",
+   "campeonato": "Copa do Brasil",
+   "data": " 09/06/2021",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "819445",
+   "num_jogo": "80",
+   "rodada": "2",
+   "grupo": "GRUPO 64",
+   "mandante": {
+    "id": "20005",
+    "nome": "São Paulo",
+    "gols": "9",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20328",
+    "nome": "4 de Julho",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Morumbi - Sao Paulo - SP",
+   "campeonato": "Copa do Brasil",
+   "data": " 08/06/2021",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "819446",
+   "num_jogo": "81",
+   "rodada": "2",
+   "grupo": "GRUPO 65",
+   "mandante": {
+    "id": "20007",
+    "nome": "Red Bull Bragantino",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20014",
+    "nome": "Fluminense",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Nabi Abi Chedid - Braganca Paulista - SP",
+   "campeonato": "Copa do Brasil",
+   "data": " 09/06/2021",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "819447",
+   "num_jogo": "82",
+   "rodada": "2",
+   "grupo": "GRUPO 66",
+   "mandante": {
+    "id": "20031",
+    "nome": "Ceará",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20048",
+    "nome": "Fortaleza Esporte Clube",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "local": "Arena Castelão - Fortaleza - CE",
+   "campeonato": "Copa do Brasil",
+   "data": " 10/06/2021",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "819448",
+   "num_jogo": "83",
+   "rodada": "2",
+   "grupo": "GRUPO 67",
+   "mandante": {
+    "id": "20446",
+    "nome": "Brasiliense",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20013",
+    "nome": "Grêmio",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Boca do Jacaré / Serejão - Brasilia - DF",
+   "campeonato": "Copa do Brasil",
+   "data": " 10/06/2021",
+   "hora": "15:30",
+   "qtd_alteracoes_jogo": 2,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "819449",
+   "num_jogo": "84",
+   "rodada": "2",
+   "grupo": "GRUPO 68",
+   "mandante": {
+    "id": "20019",
+    "nome": "Criciúma",
+    "gols": "2",
+    "panaltis": "3"
+   },
+   "visitante": {
+    "id": "20047",
+    "nome": "America",
+    "gols": "2",
+    "panaltis": "2"
+   },
+   "local": "Heriberto Hulse - Criciuma - SC",
+   "campeonato": "Copa do Brasil",
+   "data": " 09/06/2021",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "819450",
+   "num_jogo": "85",
+   "rodada": "2",
+   "grupo": "GRUPO 69",
+   "mandante": {
+    "id": "20052",
+    "nome": "Athletico Paranaense",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20058",
+    "nome": "Avaí",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Arena da Baixada - Curitiba - PR",
+   "campeonato": "Copa do Brasil",
+   "data": " 09/06/2021",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "819451",
+   "num_jogo": "86",
+   "rodada": "2",
+   "grupo": "GRUPO 70",
+   "mandante": {
+    "id": "20003",
+    "nome": "Atlético Mineiro",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20022",
+    "nome": "Remo",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Mineirão - Belo Horizonte - MG",
+   "campeonato": "Copa do Brasil",
+   "data": " 10/06/2021",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "819452",
+   "num_jogo": "87",
+   "rodada": "2",
+   "grupo": "GRUPO 71",
+   "mandante": {
+    "id": "20093",
+    "nome": "Atlético",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20001",
+    "nome": "Corinthians",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Antônio Accioly - Goiania - GO",
+   "campeonato": "Copa do Brasil",
+   "data": " 09/06/2021",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "819453",
+   "num_jogo": "88",
+   "rodada": "2",
+   "grupo": "GRUPO 72",
+   "mandante": {
+    "id": "20011",
+    "nome": "Internacional",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20018",
+    "nome": "Vitória",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "local": "Beira-Rio - Porto Alegre - RS",
+   "campeonato": "Copa do Brasil",
+   "data": " 10/06/2021",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "819454",
+   "num_jogo": "89",
+   "rodada": "2",
+   "grupo": "GRUPO 73",
+   "mandante": {
+    "id": "35212",
+    "nome": "Juazeirense",
+    "gols": "1",
+    "panaltis": "3"
+   },
+   "visitante": {
+    "id": "20021",
+    "nome": "Cruzeiro Esporte Clube",
+    "gols": "0",
+    "panaltis": "2"
+   },
+   "local": "Adauto Moraes - Juazeiro - BA",
+   "campeonato": "Copa do Brasil",
+   "data": " 09/06/2021",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "819455",
+   "num_jogo": "90",
+   "rodada": "2",
+   "grupo": "GRUPO 74",
+   "mandante": {
+    "id": "20042",
+    "nome": "Abc F. C.",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20086",
+    "nome": "Chapecoense",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Frasqueirão - Natal - RN",
+   "campeonato": "Copa do Brasil",
+   "data": " 09/06/2021",
+   "hora": "16:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "819456",
+   "num_jogo": "91",
+   "rodada": "2",
+   "grupo": "GRUPO 75",
+   "mandante": {
+    "id": "20016",
+    "nome": "Flamengo",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20025",
+    "nome": "Coritiba",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Maracanã - Rio de Janeiro - RJ",
+   "campeonato": "Copa do Brasil",
+   "data": " 16/06/2021",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "819457",
+   "num_jogo": "92",
+   "rodada": "2",
+   "grupo": "GRUPO 76",
+   "mandante": {
+    "id": "20012",
+    "nome": "Vasco da Gama",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "21752",
+    "nome": "Boavista",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "São Januário - Rio de Janeiro - RJ",
+   "campeonato": "Copa do Brasil",
+   "data": " 09/06/2021",
+   "hora": "16:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "819979",
+   "num_jogo": "101",
+   "rodada": "2",
+   "grupo": "GRUPO 77",
+   "mandante": {
+    "id": "20012",
+    "nome": "Vasco da Gama",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20005",
+    "nome": "São Paulo",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "São Januário - Rio de Janeiro - RJ",
+   "campeonato": "Copa do Brasil",
+   "data": " 04/08/2021",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "819980",
+   "num_jogo": "102",
+   "rodada": "2",
+   "grupo": "GRUPO 78",
+   "mandante": {
+    "id": "20014",
+    "nome": "Fluminense",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20019",
+    "nome": "Criciúma",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Maracanã - Rio de Janeiro - RJ",
+   "campeonato": "Copa do Brasil",
+   "data": " 31/07/2021",
+   "hora": "16:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "819981",
+   "num_jogo": "103",
+   "rodada": "2",
+   "grupo": "GRUPO 79",
+   "mandante": {
+    "id": "20013",
+    "nome": "Grêmio",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20018",
+    "nome": "Vitória",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Arena do Grêmio - Porto Alegre - RS",
+   "campeonato": "Copa do Brasil",
+   "data": " 03/08/2021",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "819982",
+   "num_jogo": "104",
+   "rodada": "2",
+   "grupo": "GRUPO 80",
+   "mandante": {
+    "id": "20032",
+    "nome": "CRB",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20048",
+    "nome": "Fortaleza Esporte Clube",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Rei Pelé - Maceio - AL",
+   "campeonato": "Copa do Brasil",
+   "data": " 04/08/2021",
+   "hora": "16:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "819983",
+   "num_jogo": "105",
+   "rodada": "2",
+   "grupo": "GRUPO 81",
+   "mandante": {
+    "id": "20042",
+    "nome": "Abc F. C.",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20016",
+    "nome": "Flamengo",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Arena das Dunas - Natal - RN",
+   "campeonato": "Copa do Brasil",
+   "data": " 05/08/2021",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "819984",
+   "num_jogo": "106",
+   "rodada": "2",
+   "grupo": "GRUPO 82",
+   "mandante": {
+    "id": "20093",
+    "nome": "Atlético",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20052",
+    "nome": "Athletico Paranaense",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Antônio Accioly - Goiania - GO",
+   "campeonato": "Copa do Brasil",
+   "data": " 04/08/2021",
+   "hora": "19:15",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "819985",
+   "num_jogo": "107",
+   "rodada": "2",
+   "grupo": "GRUPO 83",
+   "mandante": {
+    "id": "20006",
+    "nome": "Esporte Clube Bahia",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20003",
+    "nome": "Atlético Mineiro",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Jóia da Princesa - Feira de Santana - BA",
+   "campeonato": "Copa do Brasil",
+   "data": " 04/08/2021",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "819986",
+   "num_jogo": "108",
+   "rodada": "2",
+   "grupo": "GRUPO 84",
+   "mandante": {
+    "id": "35212",
+    "nome": "Juazeirense",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20008",
+    "nome": "Santos FC",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Adauto Moraes - Juazeiro - BA",
+   "campeonato": "Copa do Brasil",
+   "data": " 05/08/2021",
+   "hora": "19:15",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "820053",
+   "num_jogo": "113",
+   "rodada": "2",
+   "grupo": "GRUPO 85",
+   "mandante": {
+    "id": "20008",
+    "nome": "Santos FC",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20052",
+    "nome": "Athletico Paranaense",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Vila Belmiro - Santos - SP",
+   "campeonato": "Copa do Brasil",
+   "data": " 14/09/2021",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "820054",
+   "num_jogo": "114",
+   "rodada": "2",
+   "grupo": "GRUPO 86",
+   "mandante": {
+    "id": "20016",
+    "nome": "Flamengo",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20013",
+    "nome": "Grêmio",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Maracanã - Rio de Janeiro - RJ",
+   "campeonato": "Copa do Brasil",
+   "data": " 15/09/2021",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "820055",
+   "num_jogo": "115",
+   "rodada": "2",
+   "grupo": "GRUPO 87",
+   "mandante": {
+    "id": "20048",
+    "nome": "Fortaleza Esporte Clube",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20005",
+    "nome": "São Paulo",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "local": "Arena Castelão - Fortaleza - CE",
+   "campeonato": "Copa do Brasil",
+   "data": " 15/09/2021",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "820056",
+   "num_jogo": "116",
+   "rodada": "2",
+   "grupo": "GRUPO 88",
+   "mandante": {
+    "id": "20003",
+    "nome": "Atlético Mineiro",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20014",
+    "nome": "Fluminense",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "local": "Mineirão - Belo Horizonte - MG",
+   "campeonato": "Copa do Brasil",
+   "data": " 15/09/2021",
+   "hora": "19:00",
+   "qtd_alteracoes_jogo": 1,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "820324",
+   "num_jogo": "119",
+   "rodada": "2",
+   "grupo": "GRUPO 89",
+   "mandante": {
+    "id": "20016",
+    "nome": "Flamengo",
+    "gols": "0",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20052",
+    "nome": "Athletico Paranaense",
+    "gols": "3",
+    "panaltis": "0"
+   },
+   "local": "Maracanã - Rio de Janeiro - RJ",
+   "campeonato": "Copa do Brasil",
+   "data": " 27/10/2021",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "820325",
+   "num_jogo": "120",
+   "rodada": "2",
+   "grupo": "GRUPO 90",
+   "mandante": {
+    "id": "20048",
+    "nome": "Fortaleza Esporte Clube",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20003",
+    "nome": "Atlético Mineiro",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Arena Castelão - Fortaleza - CE",
+   "campeonato": "Copa do Brasil",
+   "data": " 27/10/2021",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  },
+  {
+   "id_jogo": "820517",
+   "num_jogo": "122",
+   "rodada": "2",
+   "grupo": "GRUPO 91",
+   "mandante": {
+    "id": "20052",
+    "nome": "Athletico Paranaense",
+    "gols": "1",
+    "panaltis": "0"
+   },
+   "visitante": {
+    "id": "20003",
+    "nome": "Atlético Mineiro",
+    "gols": "2",
+    "panaltis": "0"
+   },
+   "local": "Arena da Baixada - Curitiba - PR",
+   "campeonato": "Copa do Brasil",
+   "data": " 15/12/2021",
+   "hora": "21:30",
+   "qtd_alteracoes_jogo": 0,
+   "rodada_pedida": 2
+  }
+ ]
+}

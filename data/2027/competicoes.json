@@ -1,0 +1,2780 @@
+{
+ "_obs": "Gerado por `node scripts/compor2027.mjs` a partir de definicoes.json, dos jogos de 2026 e de fontes/; não editar.",
+ "competicoes": [
+  {
+   "id": "A",
+   "volta": 0.95,
+   "nome": "Série A",
+   "grupo": "nacional",
+   "tipo": "liga",
+   "formato": "pontosCorridos",
+   "turnos": 2,
+   "desempate": "cbf",
+   "gols": {
+    "total": 2.46,
+    "pesoCasa": 0.6
+   },
+   "zonas": [
+    {
+     "id": "titulo",
+     "rotulo": "Título",
+     "de": 1,
+     "ate": 1,
+     "tom": "bom"
+    },
+    {
+     "id": "libertadores",
+     "rotulo": "Libertadores",
+     "de": 1,
+     "ate": 4,
+     "tom": "bom"
+    },
+    {
+     "id": "pre",
+     "rotulo": "Pré-Lib.",
+     "de": 5,
+     "ate": 5,
+     "tom": "bom"
+    },
+    {
+     "id": "sula",
+     "rotulo": "Sul-Americana",
+     "de": 6,
+     "ate": 11,
+     "tom": "neutro"
+    },
+    {
+     "id": "rebaixado",
+     "rotulo": "Queda",
+     "de": 17,
+     "ate": 20,
+     "tom": "ruim"
+    }
+   ],
+   "colunas": [
+    "titulo",
+    "libertadores",
+    "pre",
+    "sula",
+    "rebaixado"
+   ],
+   "calendario": {
+    "inicio": "2027-01-27",
+    "fim": "2027-12-01"
+   },
+   "premissas": [
+    "A tabela de 2027 ainda não saiu: os 380 jogos são conhecidos (todo par joga em cada casa), a ordem das rodadas é provisória.",
+    "Vagas continentais pela regra de 2026: 1º a 4º na fase de grupos da Libertadores, 5º na fase preliminar, os seis seguintes na Sul-Americana. A linha muda com os campeões das copas."
+   ],
+   "ano": 2027,
+   "times": [
+    "Flamengo",
+    "Palmeiras",
+    "Cruzeiro",
+    "Fluminense",
+    "Bahia",
+    "Athletico-PR",
+    "Santos",
+    "Red Bull Bragantino",
+    "Vasco",
+    "Atlético-MG",
+    "São Paulo",
+    "Corinthians",
+    "Coritiba",
+    "Vitória",
+    "Grêmio",
+    "Mirassol",
+    "Novorizontino",
+    "Juventude",
+    "Vila Nova",
+    "Fortaleza"
+   ],
+   "tabela": null
+  },
+  {
+   "id": "B",
+   "volta": 0.95,
+   "nome": "Série B",
+   "grupo": "nacional",
+   "tipo": "liga",
+   "formato": "acessoComPlayoff",
+   "turnos": 2,
+   "desempate": "cbf",
+   "gols": {
+    "total": 2.13,
+    "pesoCasa": 0.6
+   },
+   "zonas": [
+    {
+     "id": "direto",
+     "rotulo": "Direto",
+     "de": 1,
+     "ate": 2,
+     "tom": "bom"
+    },
+    {
+     "id": "playoff",
+     "rotulo": "Playoff",
+     "de": 3,
+     "ate": 6,
+     "tom": "neutro"
+    },
+    {
+     "id": "rebaixado",
+     "rotulo": "Queda",
+     "de": 17,
+     "ate": 20,
+     "tom": "ruim"
+    }
+   ],
+   "colunas": [
+    "acesso",
+    "direto",
+    "playoff",
+    "titulo",
+    "rebaixado"
+   ],
+   "calendario": {
+    "inicio": "2027-03-20",
+    "fim": "2027-11-27"
+   },
+   "premissas": [
+    "A tabela de 2027 ainda não saiu: a ordem das rodadas é provisória.",
+    "Formato de 2026: sobem os dois primeiros e os vencedores de 3º × 6º e 4º × 5º, em ida e volta, com a volta na casa do melhor colocado. O calendário de 2027 reserva 23 e 27/11 para o playoff; o regulamento de 2027 não saiu."
+   ],
+   "ano": 2027,
+   "times": [
+    "Botafogo",
+    "Internacional",
+    "Remo",
+    "Chapecoense",
+    "Criciúma",
+    "Atlético-GO",
+    "CRB",
+    "Goiás",
+    "Sport",
+    "Operário-PR",
+    "São Bernardo",
+    "Botafogo-SP",
+    "Athletic",
+    "Cuiabá",
+    "Náutico",
+    "Ceará",
+    "Maringá",
+    "Santa Cruz",
+    "Ferroviária",
+    "Inter de Limeira"
+   ],
+   "tabela": null
+  },
+  {
+   "id": "C",
+   "volta": 0.95,
+   "nome": "Série C",
+   "grupo": "nacional",
+   "tipo": "liga",
+   "formato": "quadrangulares",
+   "turnos": 1,
+   "desempate": "cbf",
+   "gols": {
+    "total": 2.23,
+    "pesoCasa": 0.6
+   },
+   "zonas": [
+    {
+     "id": "classificado",
+     "rotulo": "Entre os 8",
+     "de": 1,
+     "ate": 8,
+     "tom": "bom"
+    },
+    {
+     "id": "rebaixado",
+     "rotulo": "Queda",
+     "de": 23,
+     "ate": 24,
+     "tom": "ruim"
+    }
+   ],
+   "colunas": [
+    "classificado",
+    "acesso",
+    "titulo",
+    "rebaixado"
+   ],
+   "calendario": {
+    "inicio": "2027-04-04",
+    "fim": "2027-10-31"
+   },
+   "premissas": [
+    "24 clubes em turno único de 23 rodadas; a tabela não saiu e o mando é sorteado a cada simulação.",
+    "Segunda fase como em 2026: os oito primeiros em dois quadrangulares (1º, 4º, 5º, 8º e 2º, 3º, 6º, 7º), sobem os dois primeiros de cada grupo, os líderes fazem a final. Caem dois. A CBF disse que o formato se mantém; o regulamento de 2027 não saiu."
+   ],
+   "ano": 2027,
+   "times": [
+    "Avaí",
+    "Londrina",
+    "América-MG",
+    "Ponte Preta",
+    "Botafogo-PB",
+    "Brusque",
+    "Floresta",
+    "Paysandu",
+    "Ypiranga-RS",
+    "Guarani",
+    "Figueirense",
+    "Maranhão",
+    "Amazonas",
+    "Caxias",
+    "Ituano",
+    "Volta Redonda",
+    "Barra-SC",
+    "Anápolis",
+    "Gama",
+    "ASA",
+    "ABC",
+    "Uberlândia",
+    "Goiatuba",
+    "Nacional-AM"
+   ],
+   "tabela": null
+  },
+  {
+   "id": "D",
+   "nome": "Série D",
+   "grupo": "nacional",
+   "tipo": "liga",
+   "formato": "serieD",
+   "turnos": 2,
+   "desempate": "cbf",
+   "gols": {
+    "total": 2.31,
+    "pesoCasa": 0.6
+   },
+   "zonas": [
+    {
+     "id": "avanca",
+     "rotulo": "Passa do grupo",
+     "de": 1,
+     "ate": 4,
+     "tom": "bom"
+    }
+   ],
+   "colunas": [
+    "avanca",
+    "oitavas",
+    "quartas",
+    "acesso",
+    "titulo"
+   ],
+   "calendario": {
+    "inicio": "2027-04-04",
+    "fim": "2027-09-12"
+   },
+   "projetada": "Os 96 clubes e os 16 grupos são a projeção do app de 2026, não a lista nem o sorteio da CBF, que saem perto de março.",
+   "premissas": [
+    "Os 96 clubes são os que o app de 2026 projeta pelo regulamento de vagas (estaduais, copas e ranking), com os jogos até 02/12/2026; uma vaga de Santa Catarina está em aberto e entra como clube sem nome. A CBF fecha a lista perto de março.",
+    "Os 16 grupos são os que o app de 2026 monta por geografia. O sorteio da CBF pode agrupar diferente; quando sair, troca.",
+    "Formato de 2026: grupos de seis em turno e returno, passam quatro; 2ª fase cruzada entre grupos vizinhos; 3ª fase e oitavas em chave fixa; quartas reordenadas pela campanha; sobem os quatro semifinalistas e os dois vencedores do playoff entre os eliminados das quartas. Tudo em ida e volta, com pênaltis no empate. O regulamento de 2027 não saiu.",
+    "A tabela não saiu: dentro de cada grupo todo par joga em cada casa e a ordem das rodadas é provisória."
+   ],
+   "ano": 2027,
+   "grupos": [
+    {
+     "id": "A1",
+     "regiao": "RR+AM+AP",
+     "times": [
+      "Manaus",
+      "Manauara",
+      "Santos-AP",
+      "GAS",
+      "Baré",
+      "São Raimundo-RR"
+     ]
+    },
+    {
+     "id": "A2",
+     "regiao": "AC+RO",
+     "times": [
+      "Santa Cruz-AC",
+      "Rio Branco-AC",
+      "Humaitá",
+      "Guaporé",
+      "Rondoniense",
+      "Porto Velho"
+     ]
+    },
+    {
+     "id": "A3",
+     "regiao": "DF+GO",
+     "times": [
+      "Sobradinho",
+      "Ceilândia",
+      "Capital",
+      "Anapolina",
+      "ABECAT",
+      "Jataiense"
+     ]
+    },
+    {
+     "id": "A4",
+     "regiao": "MS+MT+TO",
+     "times": [
+      "Operário-MS",
+      "Bataguassu",
+      "Ivinhema",
+      "Mixto",
+      "Luverdense",
+      "Tocantinópolis"
+     ]
+    },
+    {
+     "id": "A5",
+     "regiao": "PA+AP+TO",
+     "times": [
+      "São José-AP",
+      "Trem",
+      "Cametá",
+      "Castanhal",
+      "Águia de Marabá",
+      "União Araguainense"
+     ]
+    },
+    {
+     "id": "A6",
+     "regiao": "MA+CE+PA+PI",
+     "times": [
+      "Ferroviário",
+      "IAPE",
+      "Sampaio Corrêa",
+      "Imperatriz",
+      "Tuna Luso",
+      "Piauí"
+     ]
+    },
+    {
+     "id": "A7",
+     "regiao": "CE+PI",
+     "times": [
+      "Iguatu",
+      "Horizonte",
+      "Maracanã",
+      "Atlético Piauiense",
+      "Altos",
+      "Fluminense-PI"
+     ]
+    },
+    {
+     "id": "A8",
+     "regiao": "PB+RN+PE",
+     "times": [
+      "Campinense",
+      "Sousa",
+      "Serra Branca",
+      "Retrô",
+      "América-RN",
+      "Potiguar de Mossoró"
+     ]
+    },
+    {
+     "id": "A9",
+     "regiao": "AL+PE+PB+SE",
+     "times": [
+      "CSA",
+      "Murici",
+      "Treze",
+      "Decisão",
+      "Maguary",
+      "Itabaiana"
+     ]
+    },
+    {
+     "id": "A10",
+     "regiao": "BA+SE",
+     "times": [
+      "Jacuipense",
+      "Juazeirense",
+      "Jequié",
+      "Confiança",
+      "Sergipe",
+      "Desportiva Aracaju"
+     ]
+    },
+    {
+     "id": "A11",
+     "regiao": "PR+GO+DF",
+     "times": [
+      "Brasiliense",
+      "CRAC",
+      "Aparecidense",
+      "São Joseense",
+      "Azuriz",
+      "Foz do Iguaçu"
+     ]
+    },
+    {
+     "id": "A12",
+     "regiao": "MG+ES+RJ",
+     "times": [
+      "Porto Vitória",
+      "Rio Branco de Venda Nova",
+      "Pouso Alegre",
+      "North",
+      "URT",
+      "Madureira"
+     ]
+    },
+    {
+     "id": "A13",
+     "regiao": "SP+MG+RJ",
+     "times": [
+      "Betim",
+      "Tombense",
+      "Bangu",
+      "Portuguesa-SP",
+      "Capivariano",
+      "Primavera-SP"
+     ]
+    },
+    {
+     "id": "A14",
+     "regiao": "RJ+SP",
+     "times": [
+      "Boavista",
+      "Portuguesa-RJ",
+      "Nova Iguaçu",
+      "São José-SP",
+      "XV de Piracicaba",
+      "Velo Clube"
+     ]
+    },
+    {
+     "id": "A15",
+     "regiao": "RS+SC",
+     "times": [
+      "São Luiz-RS",
+      "Novo Hamburgo",
+      "Gramadense",
+      "Camboriú",
+      "Santa Catarina",
+      "Marcílio Dias"
+     ]
+    },
+    {
+     "id": "A16",
+     "regiao": "RS+PR+SC",
+     "times": [
+      "Cianorte",
+      "FC Cascavel",
+      "São José-RS",
+      "Brasil-RS",
+      "Guarany de Bagé",
+      "Vaga em aberto (SC)"
+     ]
+    }
+   ],
+   "times": [
+    "Manaus",
+    "Manauara",
+    "Santos-AP",
+    "GAS",
+    "Baré",
+    "São Raimundo-RR",
+    "Santa Cruz-AC",
+    "Rio Branco-AC",
+    "Humaitá",
+    "Guaporé",
+    "Rondoniense",
+    "Porto Velho",
+    "Sobradinho",
+    "Ceilândia",
+    "Capital",
+    "Anapolina",
+    "ABECAT",
+    "Jataiense",
+    "Operário-MS",
+    "Bataguassu",
+    "Ivinhema",
+    "Mixto",
+    "Luverdense",
+    "Tocantinópolis",
+    "São José-AP",
+    "Trem",
+    "Cametá",
+    "Castanhal",
+    "Águia de Marabá",
+    "União Araguainense",
+    "Ferroviário",
+    "IAPE",
+    "Sampaio Corrêa",
+    "Imperatriz",
+    "Tuna Luso",
+    "Piauí",
+    "Iguatu",
+    "Horizonte",
+    "Maracanã",
+    "Atlético Piauiense",
+    "Altos",
+    "Fluminense-PI",
+    "Campinense",
+    "Sousa",
+    "Serra Branca",
+    "Retrô",
+    "América-RN",
+    "Potiguar de Mossoró",
+    "CSA",
+    "Murici",
+    "Treze",
+    "Decisão",
+    "Maguary",
+    "Itabaiana",
+    "Jacuipense",
+    "Juazeirense",
+    "Jequié",
+    "Confiança",
+    "Sergipe",
+    "Desportiva Aracaju",
+    "Brasiliense",
+    "CRAC",
+    "Aparecidense",
+    "São Joseense",
+    "Azuriz",
+    "Foz do Iguaçu",
+    "Porto Vitória",
+    "Rio Branco de Venda Nova",
+    "Pouso Alegre",
+    "North",
+    "URT",
+    "Madureira",
+    "Betim",
+    "Tombense",
+    "Bangu",
+    "Portuguesa-SP",
+    "Capivariano",
+    "Primavera-SP",
+    "Boavista",
+    "Portuguesa-RJ",
+    "Nova Iguaçu",
+    "São José-SP",
+    "XV de Piracicaba",
+    "Velo Clube",
+    "São Luiz-RS",
+    "Novo Hamburgo",
+    "Gramadense",
+    "Camboriú",
+    "Santa Catarina",
+    "Marcílio Dias",
+    "Cianorte",
+    "FC Cascavel",
+    "São José-RS",
+    "Brasil-RS",
+    "Guarany de Bagé",
+    "Vaga em aberto (SC)"
+   ],
+   "tabela": null
+  },
+  {
+   "id": "CB",
+   "nome": "Copa do Brasil",
+   "grupo": "copas",
+   "tipo": "copa",
+   "formato": "copaDoBrasil",
+   "gols": {
+    "total": 2.1,
+    "pesoCasa": 0.6
+   },
+   "zonas": [],
+   "colunas": [
+    "oitavas",
+    "quartas",
+    "semi",
+    "final",
+    "titulo"
+   ],
+   "calendario": {
+    "inicio": "2027-01-06",
+    "fim": "2027-12-05"
+   },
+   "fases": [
+    {
+     "id": "fase1",
+     "nome": "1ª fase",
+     "jogos": "unico",
+     "datas": [
+      "2027-01-06"
+     ]
+    },
+    {
+     "id": "fase2",
+     "nome": "2ª fase",
+     "jogos": "unico",
+     "datas": [
+      "2027-01-20"
+     ]
+    },
+    {
+     "id": "fase3",
+     "nome": "3ª fase",
+     "jogos": "unico",
+     "datas": [
+      "2027-02-10"
+     ]
+    },
+    {
+     "id": "fase4",
+     "nome": "4ª fase",
+     "jogos": "unico",
+     "datas": [
+      "2027-03-03"
+     ]
+    },
+    {
+     "id": "fase5",
+     "nome": "5ª fase",
+     "jogos": "idaVolta",
+     "datas": [
+      "2027-04-21",
+      "2027-05-12"
+     ]
+    },
+    {
+     "id": "oitavas",
+     "nome": "Oitavas",
+     "jogos": "idaVolta",
+     "datas": [
+      "2027-07-28",
+      "2027-08-04"
+     ]
+    },
+    {
+     "id": "quartas",
+     "nome": "Quartas",
+     "jogos": "idaVolta",
+     "datas": [
+      "2027-08-28",
+      "2027-09-04"
+     ]
+    },
+    {
+     "id": "semi",
+     "nome": "Semifinal",
+     "jogos": "idaVolta",
+     "datas": [
+      "2027-10-30",
+      "2027-11-06"
+     ]
+    },
+    {
+     "id": "final",
+     "nome": "Final",
+     "jogos": "neutro",
+     "datas": [
+      "2027-12-05"
+     ]
+    }
+   ],
+   "projetada": "Participantes projetados pelo app de 2026 e confrontos sorteados a cada simulação; a lista e o sorteio da CBF ainda não saíram.",
+   "premissas": [
+    "Os 128 participantes são os que o app de 2026 projeta: os 20 da Série A, os seis campeões (Copa do Nordeste, Copa Norte, Copa Centro-Oeste, Copa Sul-Sudeste, Série C e Série D, com a vaga passando ao seguinte quando o campeão está na Série A) e 102 vagas dos estados. Seis vagas de estado dependem de copas estaduais sem campeão nos dados e entram como clube sem nome.",
+    "Fases de 2027 deduzidas do tamanho da copa: 36 clubes na 1ª fase, 66 entram na 2ª, os seis campeões na 3ª e a Série A na 5ª. Quem joga a 1ª ou a 2ª fase sai do ranking da CBF projetado pelo app de 2026; o ranking oficial sai em dezembro.",
+    "Todo confronto sai de sorteio a cada simulação, sem potes e sem restrição. Jogo único com mando sorteado nas quatro primeiras fases, ida e volta da 5ª fase à semifinal, final em jogo único e campo neutro; empate vai aos pênaltis, 50% para cada lado.",
+    "As datas de cada fase entre a primeira e a final são aproximadas e não entram na conta: a incerteza cresce por data de jogo, não pelo calendário."
+   ],
+   "ano": 2027,
+   "entradas": {
+    "fase1": [
+     "ABECAT",
+     "Anapolina",
+     "Atlético Piauiense",
+     "Bangu",
+     "Baré",
+     "Bataguassu",
+     "Cametá",
+     "Capitão Poço",
+     "Capivariano",
+     "Decisão",
+     "Guaporé",
+     "Gurupi",
+     "IAPE",
+     "Jequié",
+     "Ji-Paraná",
+     "North",
+     "Novo Hamburgo",
+     "Piauí",
+     "Porto-BA",
+     "Potiguar de Mossoró",
+     "Primavera-SP",
+     "Rondoniense",
+     "Santa Cruz-AC",
+     "Santos-AP",
+     "São José-AP",
+     "Serra",
+     "Sobradinho",
+     "Sport Sinop",
+     "União São João",
+     "URT",
+     "Vaga em aberto (CE, Taça Fares Lopes)",
+     "Vaga em aberto (MS, Copa MS)",
+     "Vaga em aberto (MT, Copa FMF)",
+     "Vaga em aberto (PB, Copa Paraíba)",
+     "Vaga em aberto (PR, Copa Paraná)",
+     "Vaga em aberto (SC, Copa Santa Catarina)"
+    ],
+    "fase2": [
+     "ABC",
+     "Amazonas",
+     "América-MG",
+     "América-RN",
+     "ASA",
+     "Atlético-GO",
+     "Azuriz",
+     "Barra-SC",
+     "Boavista",
+     "Botafogo",
+     "Botafogo-PB",
+     "Botafogo-SP",
+     "Castanhal",
+     "Caxias",
+     "Ceará",
+     "Ceilândia",
+     "Chapecoense",
+     "Confiança",
+     "CRB",
+     "Criciúma",
+     "CSA",
+     "CSE",
+     "Ferroviário",
+     "Floresta",
+     "Fluminense-PI",
+     "Galvez",
+     "Gama",
+     "GAS",
+     "Goiás",
+     "Guarani",
+     "Internacional",
+     "Itabaiana",
+     "Jacuipense",
+     "Juazeirense",
+     "Londrina",
+     "Luverdense",
+     "Madureira",
+     "Manauara",
+     "Manaus",
+     "Maranhão",
+     "Mixto",
+     "Nacional-AM",
+     "Náutico",
+     "Nova Iguaçu",
+     "Operário-MS",
+     "Operário-PR",
+     "Oratório",
+     "Porto Vitória",
+     "Portuguesa-SP",
+     "Pouso Alegre",
+     "Remo",
+     "Retrô",
+     "Rio Branco-AC",
+     "Sampaio Corrêa",
+     "Santa Cruz",
+     "São Joseense",
+     "São Luiz-RS",
+     "São Raimundo-RR",
+     "Sergipe",
+     "Sousa",
+     "Tocantinópolis",
+     "Tombense",
+     "União Araguainense",
+     "Vitória-ES",
+     "Volta Redonda",
+     "Ypiranga-RS"
+    ],
+    "fase3": [
+     "Anápolis",
+     "Avaí",
+     "Maringá",
+     "Paysandu",
+     "Sport",
+     "Uberlândia"
+    ],
+    "fase5": [
+     "Athletico-PR",
+     "Atlético-MG",
+     "Bahia",
+     "Corinthians",
+     "Coritiba",
+     "Cruzeiro",
+     "Flamengo",
+     "Fluminense",
+     "Fortaleza",
+     "Grêmio",
+     "Juventude",
+     "Mirassol",
+     "Novorizontino",
+     "Palmeiras",
+     "Red Bull Bragantino",
+     "Santos",
+     "São Paulo",
+     "Vasco",
+     "Vila Nova",
+     "Vitória"
+    ]
+   },
+   "times": [
+    "ABECAT",
+    "Anapolina",
+    "Atlético Piauiense",
+    "Bangu",
+    "Baré",
+    "Bataguassu",
+    "Cametá",
+    "Capitão Poço",
+    "Capivariano",
+    "Decisão",
+    "Guaporé",
+    "Gurupi",
+    "IAPE",
+    "Jequié",
+    "Ji-Paraná",
+    "North",
+    "Novo Hamburgo",
+    "Piauí",
+    "Porto-BA",
+    "Potiguar de Mossoró",
+    "Primavera-SP",
+    "Rondoniense",
+    "Santa Cruz-AC",
+    "Santos-AP",
+    "São José-AP",
+    "Serra",
+    "Sobradinho",
+    "Sport Sinop",
+    "União São João",
+    "URT",
+    "Vaga em aberto (CE, Taça Fares Lopes)",
+    "Vaga em aberto (MS, Copa MS)",
+    "Vaga em aberto (MT, Copa FMF)",
+    "Vaga em aberto (PB, Copa Paraíba)",
+    "Vaga em aberto (PR, Copa Paraná)",
+    "Vaga em aberto (SC, Copa Santa Catarina)",
+    "ABC",
+    "Amazonas",
+    "América-MG",
+    "América-RN",
+    "ASA",
+    "Atlético-GO",
+    "Azuriz",
+    "Barra-SC",
+    "Boavista",
+    "Botafogo",
+    "Botafogo-PB",
+    "Botafogo-SP",
+    "Castanhal",
+    "Caxias",
+    "Ceará",
+    "Ceilândia",
+    "Chapecoense",
+    "Confiança",
+    "CRB",
+    "Criciúma",
+    "CSA",
+    "CSE",
+    "Ferroviário",
+    "Floresta",
+    "Fluminense-PI",
+    "Galvez",
+    "Gama",
+    "GAS",
+    "Goiás",
+    "Guarani",
+    "Internacional",
+    "Itabaiana",
+    "Jacuipense",
+    "Juazeirense",
+    "Londrina",
+    "Luverdense",
+    "Madureira",
+    "Manauara",
+    "Manaus",
+    "Maranhão",
+    "Mixto",
+    "Nacional-AM",
+    "Náutico",
+    "Nova Iguaçu",
+    "Operário-MS",
+    "Operário-PR",
+    "Oratório",
+    "Porto Vitória",
+    "Portuguesa-SP",
+    "Pouso Alegre",
+    "Remo",
+    "Retrô",
+    "Rio Branco-AC",
+    "Sampaio Corrêa",
+    "Santa Cruz",
+    "São Joseense",
+    "São Luiz-RS",
+    "São Raimundo-RR",
+    "Sergipe",
+    "Sousa",
+    "Tocantinópolis",
+    "Tombense",
+    "União Araguainense",
+    "Vitória-ES",
+    "Volta Redonda",
+    "Ypiranga-RS",
+    "Anápolis",
+    "Avaí",
+    "Maringá",
+    "Paysandu",
+    "Sport",
+    "Uberlândia",
+    "Athletico-PR",
+    "Atlético-MG",
+    "Bahia",
+    "Corinthians",
+    "Coritiba",
+    "Cruzeiro",
+    "Flamengo",
+    "Fluminense",
+    "Fortaleza",
+    "Grêmio",
+    "Juventude",
+    "Mirassol",
+    "Novorizontino",
+    "Palmeiras",
+    "Red Bull Bragantino",
+    "Santos",
+    "São Paulo",
+    "Vasco",
+    "Vila Nova",
+    "Vitória"
+   ],
+   "tabela": null
+  },
+  {
+   "id": "LIB",
+   "nome": "Libertadores",
+   "grupo": "copas",
+   "tipo": "copa",
+   "formato": "libertadores",
+   "zonas": [
+    {
+     "id": "passa",
+     "rotulo": "Passa do grupo",
+     "de": 1,
+     "ate": 2,
+     "tom": "bom"
+    }
+   ],
+   "colunas": [
+    "oitavas",
+    "quartas",
+    "semi",
+    "final",
+    "titulo"
+   ],
+   "calendario": {
+    "inicio": "2027-02-03",
+    "fim": "2027-11-27"
+   },
+   "fases": [
+    {
+     "id": "fase1",
+     "nome": "Fase 1",
+     "jogos": "idaVolta",
+     "datas": [
+      "2027-02-03",
+      "2027-02-10"
+     ]
+    },
+    {
+     "id": "fase2",
+     "nome": "Fase 2",
+     "jogos": "idaVolta",
+     "datas": [
+      "2027-02-17",
+      "2027-02-24"
+     ]
+    },
+    {
+     "id": "fase3",
+     "nome": "Fase 3",
+     "jogos": "idaVolta",
+     "datas": [
+      "2027-03-03",
+      "2027-03-10"
+     ]
+    },
+    {
+     "id": "grupos",
+     "nome": "Grupos",
+     "jogos": "grupos",
+     "datas": [
+      "2027-04-07",
+      "2027-04-14",
+      "2027-04-28",
+      "2027-05-05",
+      "2027-05-19",
+      "2027-05-26"
+     ]
+    },
+    {
+     "id": "oitavas",
+     "nome": "Oitavas",
+     "jogos": "idaVolta",
+     "datas": [
+      "2027-08-11",
+      "2027-08-18"
+     ]
+    },
+    {
+     "id": "quartas",
+     "nome": "Quartas",
+     "jogos": "idaVolta",
+     "datas": [
+      "2027-09-15",
+      "2027-09-22"
+     ]
+    },
+    {
+     "id": "semi",
+     "nome": "Semifinal",
+     "jogos": "idaVolta",
+     "datas": [
+      "2027-10-20",
+      "2027-10-27"
+     ]
+    },
+    {
+     "id": "final",
+     "nome": "Final",
+     "jogos": "neutro",
+     "datas": [
+      "2027-11-27"
+     ]
+    }
+   ],
+   "projetada": "Participantes pelo que a imprensa publicou até 03/12/2026 e sorteios simulados; as listas e os sorteios da Conmebol ainda não saíram.",
+   "premissas": [
+    "Brasileiros: Palmeiras, Flamengo, Cruzeiro, Fluminense, Bahia e Grêmio nos grupos; Athletico-PR e Santos na Fase 2. Estrangeiros: os já classificados segundo a imprensa até 03/12; quem falta entra como vaga do país, e a fase de entrada de quem ainda está \"a definir\" é premissa.",
+    "Clube estrangeiro vale pelo país e pela altitude da casa, não pela campanha: é o que passou no backtest. Todos os clubes de um país têm a mesma força.",
+    "Sorteios a cada simulação, com os potes prováveis: nos grupos, o Palmeiras (campeão de 2026) e os sete mais bem colocados no ranking da Conmebol formam o pote 1, os oito seguintes o pote 2 e assim por diante; quem vem da Fase 3 fecha o pote 4. Nas Fases 1 e 2, a metade mais bem colocada é cabeça de chave e decide em casa. O ranking é o de dezembro de 2025, o último publicado: o que vale para o sorteio sai em dezembro de 2026. Vaga sem nome e clube fora dos 50 primeiros entram atrás dos outros, em ordem sorteada.",
+    "Final em jogo único e campo neutro, sem altitude. Empate em mata-mata vai aos pênaltis, 50% para cada lado.",
+    "Datas das quartas e das semifinais aproximadas."
+   ],
+   "ano": 2027,
+   "gols": {
+    "total": 2.25,
+    "pesoCasa": 0.563
+   },
+   "altitude": {
+    "porKm": 0.37,
+    "piso": 1500,
+    "casas": {
+     "URU": [
+      20,
+      20,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40
+     ],
+     "VEN": [
+      67,
+      67,
+      67,
+      187,
+      187,
+      187,
+      480,
+      480,
+      480,
+      480,
+      480,
+      480,
+      480,
+      830,
+      830,
+      830,
+      830,
+      900,
+      900,
+      900,
+      900,
+      900,
+      900,
+      900,
+      900,
+      900,
+      900,
+      900,
+      900,
+      900,
+      900,
+      900,
+      900,
+      1600,
+      1600
+     ],
+     "PER": [
+      5,
+      34,
+      34,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      2335,
+      2335,
+      2335,
+      2335,
+      3260,
+      3260,
+      3400,
+      3400,
+      3400,
+      3400,
+      3400,
+      3400
+     ],
+     "ECU": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      6,
+      6,
+      6,
+      6,
+      2550,
+      2580,
+      2580,
+      2580,
+      2750,
+      2800,
+      2800,
+      2800,
+      2800,
+      2800,
+      2800,
+      2800,
+      2800,
+      2800,
+      2800,
+      2800,
+      2800,
+      2800,
+      2800,
+      2800,
+      2800,
+      2800,
+      2800,
+      2800,
+      2800,
+      2800
+     ],
+     "BOL": [
+      300,
+      416,
+      416,
+      416,
+      416,
+      416,
+      416,
+      416,
+      1870,
+      2560,
+      2560,
+      2560,
+      2560,
+      2560,
+      2560,
+      2810,
+      2810,
+      3640,
+      3640,
+      3640,
+      3640,
+      3640,
+      3640,
+      3640,
+      3640,
+      3640,
+      3640,
+      3640,
+      3640,
+      3640,
+      3640,
+      3960,
+      3960,
+      3960,
+      4090,
+      4090
+     ],
+     "PAR": [
+      110,
+      110,
+      110,
+      110,
+      110,
+      110,
+      110,
+      110,
+      110,
+      110,
+      110,
+      110,
+      110,
+      110,
+      110,
+      110,
+      110,
+      110,
+      110,
+      110,
+      110,
+      110,
+      110,
+      110,
+      110,
+      110,
+      110,
+      110,
+      110,
+      110,
+      110,
+      110,
+      110,
+      110,
+      650
+     ],
+     "COL": [
+      5,
+      18,
+      18,
+      18,
+      170,
+      960,
+      1000,
+      1018,
+      1018,
+      1018,
+      1285,
+      1285,
+      1285,
+      1285,
+      1285,
+      1411,
+      1411,
+      1495,
+      1495,
+      1495,
+      1495,
+      1495,
+      1495,
+      1495,
+      1495,
+      1495,
+      1495,
+      2150,
+      2640,
+      2640,
+      2640,
+      2640,
+      2640,
+      2640,
+      2640,
+      2640
+     ],
+     "CHI": [
+      5,
+      5,
+      5,
+      10,
+      10,
+      15,
+      15,
+      15,
+      30,
+      30,
+      30,
+      40,
+      124,
+      124,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      550,
+      550,
+      550,
+      550,
+      550,
+      550,
+      550,
+      550,
+      550,
+      550,
+      550,
+      550,
+      550,
+      550,
+      2260,
+      2260
+     ],
+     "ARG": [
+      5,
+      5,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      15,
+      15,
+      15,
+      15,
+      15,
+      15,
+      20,
+      20,
+      20,
+      20,
+      20,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      187,
+      390,
+      390,
+      390,
+      390,
+      750,
+      750,
+      750
+     ]
+    }
+   },
+   "entradas": {
+    "fase1": [
+     "Bolívia, 4ª vaga",
+     "Equador, 4ª vaga",
+     "Paraguai, 4ª vaga",
+     "Sport Huancayo",
+     "Uruguai, 4ª vaga",
+     "Deportivo Táchira"
+    ],
+    "fase2": [
+     "Athletico-PR",
+     "Santos",
+     "Independiente Rivadavia",
+     "Bolívia, 3ª vaga",
+     "Coquimbo Unido",
+     "Chile, 4ª vaga",
+     "Colômbia, 3ª vaga",
+     "Colômbia, 4ª vaga",
+     "Universidad Católica-ECU",
+     "Recoleta",
+     "Melgar",
+     "Montevideo City Torque",
+     "Deportivo La Guaira"
+    ],
+    "grupos": [
+     "Palmeiras",
+     "Flamengo",
+     "Cruzeiro",
+     "Fluminense",
+     "Bahia",
+     "Grêmio",
+     "Boca Juniors",
+     "Belgrano",
+     "Rosario Central",
+     "Argentinos Juniors",
+     "Platense",
+     "Argentina, campeão do Clausura",
+     "Bolívar",
+     "Always Ready",
+     "Colo-Colo",
+     "Chile, 2ª vaga",
+     "Junior",
+     "Atlético Nacional",
+     "Independiente del Valle",
+     "Macará",
+     "Olimpia",
+     "Nacional-PAR",
+     "Alianza Lima",
+     "Universitario",
+     "Peñarol",
+     "Uruguai, 2ª vaga",
+     "Metropolitanos",
+     "Carabobo"
+    ]
+   },
+   "potes": {
+    "fonte": "Ranking de Clubes da Conmebol de 2026",
+    "publicadoEm": "2025-12-15",
+    "campeao": "Palmeiras",
+    "ordem": {
+     "Deportivo Táchira": 50,
+     "Athletico-PR": 12,
+     "Santos": 27,
+     "Melgar": 49,
+     "Palmeiras": 1,
+     "Flamengo": 2,
+     "Cruzeiro": 29,
+     "Fluminense": 11,
+     "Grêmio": 14,
+     "Boca Juniors": 4,
+     "Rosario Central": 48,
+     "Argentinos Juniors": 47,
+     "Bolívar": 23,
+     "Colo-Colo": 25,
+     "Junior": 34,
+     "Atlético Nacional": 30,
+     "Independiente del Valle": 16,
+     "Olimpia": 15,
+     "Alianza Lima": 40,
+     "Universitario": 32,
+     "Peñarol": 5
+    }
+   },
+   "times": [
+    "Bolívia, 4ª vaga",
+    "Equador, 4ª vaga",
+    "Paraguai, 4ª vaga",
+    "Sport Huancayo",
+    "Uruguai, 4ª vaga",
+    "Deportivo Táchira",
+    "Athletico-PR",
+    "Santos",
+    "Independiente Rivadavia",
+    "Bolívia, 3ª vaga",
+    "Coquimbo Unido",
+    "Chile, 4ª vaga",
+    "Colômbia, 3ª vaga",
+    "Colômbia, 4ª vaga",
+    "Universidad Católica-ECU",
+    "Recoleta",
+    "Melgar",
+    "Montevideo City Torque",
+    "Deportivo La Guaira",
+    "Palmeiras",
+    "Flamengo",
+    "Cruzeiro",
+    "Fluminense",
+    "Bahia",
+    "Grêmio",
+    "Boca Juniors",
+    "Belgrano",
+    "Rosario Central",
+    "Argentinos Juniors",
+    "Platense",
+    "Argentina, campeão do Clausura",
+    "Bolívar",
+    "Always Ready",
+    "Colo-Colo",
+    "Chile, 2ª vaga",
+    "Junior",
+    "Atlético Nacional",
+    "Independiente del Valle",
+    "Macará",
+    "Olimpia",
+    "Nacional-PAR",
+    "Alianza Lima",
+    "Universitario",
+    "Peñarol",
+    "Uruguai, 2ª vaga",
+    "Metropolitanos",
+    "Carabobo"
+   ],
+   "tabela": null
+  },
+  {
+   "id": "SULA",
+   "nome": "Sul-Americana",
+   "grupo": "copas",
+   "tipo": "copa",
+   "formato": "sulAmericana",
+   "depende": "LIB",
+   "zonas": [
+    {
+     "id": "lider",
+     "rotulo": "Líder do grupo",
+     "de": 1,
+     "ate": 1,
+     "tom": "bom"
+    }
+   ],
+   "colunas": [
+    "oitavas",
+    "quartas",
+    "semi",
+    "final",
+    "titulo"
+   ],
+   "calendario": {
+    "inicio": "2027-03-02",
+    "fim": "2027-11-20"
+   },
+   "fases": [
+    {
+     "id": "fase1",
+     "nome": "Fase 1",
+     "jogos": "unico",
+     "datas": [
+      "2027-03-03"
+     ]
+    },
+    {
+     "id": "grupos",
+     "nome": "Grupos",
+     "jogos": "grupos",
+     "datas": [
+      "2027-04-07",
+      "2027-04-14",
+      "2027-04-28",
+      "2027-05-05",
+      "2027-05-19",
+      "2027-05-26"
+     ]
+    },
+    {
+     "id": "playoff",
+     "nome": "Playoff",
+     "jogos": "idaVolta",
+     "datas": [
+      "2027-07-21",
+      "2027-07-28"
+     ]
+    },
+    {
+     "id": "oitavas",
+     "nome": "Oitavas",
+     "jogos": "idaVolta",
+     "datas": [
+      "2027-08-11",
+      "2027-08-18"
+     ]
+    },
+    {
+     "id": "quartas",
+     "nome": "Quartas",
+     "jogos": "idaVolta",
+     "datas": [
+      "2027-09-15",
+      "2027-09-22"
+     ]
+    },
+    {
+     "id": "semi",
+     "nome": "Semifinal",
+     "jogos": "idaVolta",
+     "datas": [
+      "2027-10-20",
+      "2027-10-27"
+     ]
+    },
+    {
+     "id": "final",
+     "nome": "Final",
+     "jogos": "neutro",
+     "datas": [
+      "2027-11-20"
+     ]
+    }
+   ],
+   "projetada": "Participantes pelo que a imprensa publicou até 03/12/2026 e sorteios simulados; as listas e os sorteios da Conmebol ainda não saíram.",
+   "premissas": [
+    "Brasileiros nos grupos: Red Bull Bragantino, Vasco, Atlético-MG, São Paulo, Corinthians e Coritiba. Os outros oito países jogam a Fase 1 entre si, em jogo único; quase todos ainda entram como vaga do país.",
+    "Quem cai da Libertadores entra aqui: os quatro eliminados da Fase 3 vão aos grupos e os oito terceiros de grupo enfrentam os vices no playoff. A Libertadores é simulada junto para dizer quem desce; por isso todo clube dela aparece na lista.",
+    "Clube estrangeiro vale pelo país e pela altitude da casa. Sorteios a cada simulação, com os potes prováveis: os 28 que chegam aos grupos pela própria Sul-Americana entram em ordem do ranking da Conmebol de dezembro de 2025 (o último publicado), oito por pote, e os quatro que descem da Fase 3 da Libertadores fecham o pote 4. Vaga sem nome e clube fora dos 50 primeiros entram atrás dos outros, em ordem sorteada. Sem repetir país nos grupos (quem vem da Libertadores é isento). No playoff, quem decide em casa sai de sorteio.",
+    "Final em jogo único e campo neutro. Datas das quartas e das semifinais aproximadas."
+   ],
+   "ano": 2027,
+   "gols": {
+    "total": 2.25,
+    "pesoCasa": 0.563
+   },
+   "altitude": {
+    "porKm": 0.37,
+    "piso": 1500,
+    "casas": {
+     "URU": [
+      20,
+      20,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40
+     ],
+     "VEN": [
+      67,
+      67,
+      67,
+      187,
+      187,
+      187,
+      480,
+      480,
+      480,
+      480,
+      480,
+      480,
+      480,
+      830,
+      830,
+      830,
+      830,
+      900,
+      900,
+      900,
+      900,
+      900,
+      900,
+      900,
+      900,
+      900,
+      900,
+      900,
+      900,
+      900,
+      900,
+      900,
+      900,
+      1600,
+      1600
+     ],
+     "PER": [
+      5,
+      34,
+      34,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      2335,
+      2335,
+      2335,
+      2335,
+      3260,
+      3260,
+      3400,
+      3400,
+      3400,
+      3400,
+      3400,
+      3400
+     ],
+     "ECU": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      6,
+      6,
+      6,
+      6,
+      2550,
+      2580,
+      2580,
+      2580,
+      2750,
+      2800,
+      2800,
+      2800,
+      2800,
+      2800,
+      2800,
+      2800,
+      2800,
+      2800,
+      2800,
+      2800,
+      2800,
+      2800,
+      2800,
+      2800,
+      2800,
+      2800,
+      2800,
+      2800,
+      2800,
+      2800
+     ],
+     "BOL": [
+      300,
+      416,
+      416,
+      416,
+      416,
+      416,
+      416,
+      416,
+      1870,
+      2560,
+      2560,
+      2560,
+      2560,
+      2560,
+      2560,
+      2810,
+      2810,
+      3640,
+      3640,
+      3640,
+      3640,
+      3640,
+      3640,
+      3640,
+      3640,
+      3640,
+      3640,
+      3640,
+      3640,
+      3640,
+      3640,
+      3960,
+      3960,
+      3960,
+      4090,
+      4090
+     ],
+     "PAR": [
+      110,
+      110,
+      110,
+      110,
+      110,
+      110,
+      110,
+      110,
+      110,
+      110,
+      110,
+      110,
+      110,
+      110,
+      110,
+      110,
+      110,
+      110,
+      110,
+      110,
+      110,
+      110,
+      110,
+      110,
+      110,
+      110,
+      110,
+      110,
+      110,
+      110,
+      110,
+      110,
+      110,
+      110,
+      650
+     ],
+     "COL": [
+      5,
+      18,
+      18,
+      18,
+      170,
+      960,
+      1000,
+      1018,
+      1018,
+      1018,
+      1285,
+      1285,
+      1285,
+      1285,
+      1285,
+      1411,
+      1411,
+      1495,
+      1495,
+      1495,
+      1495,
+      1495,
+      1495,
+      1495,
+      1495,
+      1495,
+      1495,
+      2150,
+      2640,
+      2640,
+      2640,
+      2640,
+      2640,
+      2640,
+      2640,
+      2640
+     ],
+     "CHI": [
+      5,
+      5,
+      5,
+      10,
+      10,
+      15,
+      15,
+      15,
+      30,
+      30,
+      30,
+      40,
+      124,
+      124,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      550,
+      550,
+      550,
+      550,
+      550,
+      550,
+      550,
+      550,
+      550,
+      550,
+      550,
+      550,
+      550,
+      550,
+      2260,
+      2260
+     ],
+     "ARG": [
+      5,
+      5,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      15,
+      15,
+      15,
+      15,
+      15,
+      15,
+      20,
+      20,
+      20,
+      20,
+      20,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      25,
+      26,
+      26,
+      26,
+      26,
+      26,
+      26,
+      187,
+      390,
+      390,
+      390,
+      390,
+      750,
+      750,
+      750
+     ]
+    }
+   },
+   "entradas": {
+    "fase1": {
+     "BOL": [
+      "Bolívia, 1ª vaga da Sul-Americana",
+      "Bolívia, 2ª vaga da Sul-Americana",
+      "Bolívia, 3ª vaga da Sul-Americana",
+      "Bolívia, 4ª vaga da Sul-Americana"
+     ],
+     "CHI": [
+      "Chile, 1ª vaga da Sul-Americana",
+      "Chile, 2ª vaga da Sul-Americana",
+      "Chile, 3ª vaga da Sul-Americana",
+      "Chile, 4ª vaga da Sul-Americana"
+     ],
+     "COL": [
+      "Colômbia, 1ª vaga da Sul-Americana",
+      "Colômbia, 2ª vaga da Sul-Americana",
+      "Colômbia, 3ª vaga da Sul-Americana",
+      "Colômbia, 4ª vaga da Sul-Americana"
+     ],
+     "ECU": [
+      "Libertad-ECU",
+      "Guayaquil City",
+      "Barcelona-ECU",
+      "Equador, 4ª vaga da Sul-Americana"
+     ],
+     "PAR": [
+      "Cerro Porteño",
+      "Guaraní-PAR",
+      "Sportivo Trinidense",
+      "Paraguai, 4ª vaga da Sul-Americana"
+     ],
+     "PER": [
+      "Peru, 1ª vaga da Sul-Americana",
+      "Peru, 2ª vaga da Sul-Americana",
+      "Peru, 3ª vaga da Sul-Americana",
+      "Peru, 4ª vaga da Sul-Americana"
+     ],
+     "URU": [
+      "Uruguai, 1ª vaga da Sul-Americana",
+      "Uruguai, 2ª vaga da Sul-Americana",
+      "Uruguai, 3ª vaga da Sul-Americana",
+      "Uruguai, 4ª vaga da Sul-Americana"
+     ],
+     "VEN": [
+      "Venezuela, 1ª vaga da Sul-Americana",
+      "Venezuela, 2ª vaga da Sul-Americana",
+      "Venezuela, 3ª vaga da Sul-Americana",
+      "Venezuela, 4ª vaga da Sul-Americana"
+     ]
+    },
+    "grupos": [
+     "Red Bull Bragantino",
+     "Vasco",
+     "Atlético-MG",
+     "São Paulo",
+     "Corinthians",
+     "Coritiba",
+     "Vélez Sarsfield",
+     "Instituto",
+     "Lanús",
+     "Estudiantes",
+     "Argentina, 5ª vaga da Sul-Americana",
+     "Argentina, 6ª vaga da Sul-Americana"
+    ]
+   },
+   "potes": {
+    "fonte": "Ranking de Clubes da Conmebol de 2026",
+    "publicadoEm": "2025-12-15",
+    "ordem": {
+     "Red Bull Bragantino": 43,
+     "Atlético-MG": 6,
+     "São Paulo": 7,
+     "Corinthians": 22,
+     "Vélez Sarsfield": 26,
+     "Lanús": 21,
+     "Estudiantes": 18,
+     "Barcelona-ECU": 28,
+     "Cerro Porteño": 20,
+     "Guaraní-PAR": 44,
+     "Deportivo Táchira": 50,
+     "Athletico-PR": 12,
+     "Santos": 27,
+     "Melgar": 49,
+     "Palmeiras": 1,
+     "Flamengo": 2,
+     "Cruzeiro": 29,
+     "Fluminense": 11,
+     "Grêmio": 14,
+     "Boca Juniors": 4,
+     "Rosario Central": 48,
+     "Argentinos Juniors": 47,
+     "Bolívar": 23,
+     "Colo-Colo": 25,
+     "Junior": 34,
+     "Atlético Nacional": 30,
+     "Independiente del Valle": 16,
+     "Olimpia": 15,
+     "Alianza Lima": 40,
+     "Universitario": 32,
+     "Peñarol": 5
+    }
+   },
+   "times": [
+    "Red Bull Bragantino",
+    "Vasco",
+    "Atlético-MG",
+    "São Paulo",
+    "Corinthians",
+    "Coritiba",
+    "Vélez Sarsfield",
+    "Instituto",
+    "Lanús",
+    "Estudiantes",
+    "Argentina, 5ª vaga da Sul-Americana",
+    "Argentina, 6ª vaga da Sul-Americana",
+    "Bolívia, 1ª vaga da Sul-Americana",
+    "Bolívia, 2ª vaga da Sul-Americana",
+    "Bolívia, 3ª vaga da Sul-Americana",
+    "Bolívia, 4ª vaga da Sul-Americana",
+    "Chile, 1ª vaga da Sul-Americana",
+    "Chile, 2ª vaga da Sul-Americana",
+    "Chile, 3ª vaga da Sul-Americana",
+    "Chile, 4ª vaga da Sul-Americana",
+    "Colômbia, 1ª vaga da Sul-Americana",
+    "Colômbia, 2ª vaga da Sul-Americana",
+    "Colômbia, 3ª vaga da Sul-Americana",
+    "Colômbia, 4ª vaga da Sul-Americana",
+    "Libertad-ECU",
+    "Guayaquil City",
+    "Barcelona-ECU",
+    "Equador, 4ª vaga da Sul-Americana",
+    "Cerro Porteño",
+    "Guaraní-PAR",
+    "Sportivo Trinidense",
+    "Paraguai, 4ª vaga da Sul-Americana",
+    "Peru, 1ª vaga da Sul-Americana",
+    "Peru, 2ª vaga da Sul-Americana",
+    "Peru, 3ª vaga da Sul-Americana",
+    "Peru, 4ª vaga da Sul-Americana",
+    "Uruguai, 1ª vaga da Sul-Americana",
+    "Uruguai, 2ª vaga da Sul-Americana",
+    "Uruguai, 3ª vaga da Sul-Americana",
+    "Uruguai, 4ª vaga da Sul-Americana",
+    "Venezuela, 1ª vaga da Sul-Americana",
+    "Venezuela, 2ª vaga da Sul-Americana",
+    "Venezuela, 3ª vaga da Sul-Americana",
+    "Venezuela, 4ª vaga da Sul-Americana",
+    "Bolívia, 4ª vaga",
+    "Equador, 4ª vaga",
+    "Paraguai, 4ª vaga",
+    "Sport Huancayo",
+    "Uruguai, 4ª vaga",
+    "Deportivo Táchira",
+    "Athletico-PR",
+    "Santos",
+    "Independiente Rivadavia",
+    "Bolívia, 3ª vaga",
+    "Coquimbo Unido",
+    "Chile, 4ª vaga",
+    "Colômbia, 3ª vaga",
+    "Colômbia, 4ª vaga",
+    "Universidad Católica-ECU",
+    "Recoleta",
+    "Melgar",
+    "Montevideo City Torque",
+    "Deportivo La Guaira",
+    "Palmeiras",
+    "Flamengo",
+    "Cruzeiro",
+    "Fluminense",
+    "Bahia",
+    "Grêmio",
+    "Boca Juniors",
+    "Belgrano",
+    "Rosario Central",
+    "Argentinos Juniors",
+    "Platense",
+    "Argentina, campeão do Clausura",
+    "Bolívar",
+    "Always Ready",
+    "Colo-Colo",
+    "Chile, 2ª vaga",
+    "Junior",
+    "Atlético Nacional",
+    "Independiente del Valle",
+    "Macará",
+    "Olimpia",
+    "Nacional-PAR",
+    "Alianza Lima",
+    "Universitario",
+    "Peñarol",
+    "Uruguai, 2ª vaga",
+    "Metropolitanos",
+    "Carabobo"
+   ],
+   "tabela": null
+  },
+  {
+   "id": "A1",
+   "nome": "Paulistão A1",
+   "grupo": "estadual",
+   "tipo": "estadual",
+   "formato": "mataMata8",
+   "turnos": 1,
+   "desempate": "sorteio",
+   "gols": {
+    "total": 2.24,
+    "pesoCasa": 0.563,
+    "descontoSerieA": -0.189
+   },
+   "fases": {
+    "quartas": "unico",
+    "semis": "unico",
+    "final": "idaVolta",
+    "premio": "titulo"
+   },
+   "zonas": [
+    {
+     "id": "classificado",
+     "rotulo": "Entre os 8",
+     "de": 1,
+     "ate": 8,
+     "tom": "bom"
+    },
+    {
+     "id": "rebaixado",
+     "rotulo": "Queda",
+     "de": 15,
+     "ate": 16,
+     "tom": "ruim"
+    }
+   ],
+   "colunas": [
+    "classificado",
+    "semi",
+    "final",
+    "titulo",
+    "rebaixado"
+   ],
+   "calendario": {
+    "inicio": "2027-01-10",
+    "fim": "2027-03-07"
+   },
+   "premissas": [
+    "Final em ida e volta: a FPF ainda não confirmou se serão dois jogos.",
+    "Datas-base da 1ª fase, que a FPF pode ajustar.",
+    "Regulamento de 2026 até sair o de 2027: desempate por vitórias, saldo, gols pró e sorteio (cartões não são simulados); quartas e semifinais em jogo único na casa da melhor campanha."
+   ],
+   "ano": 2027,
+   "times": [
+    "Palmeiras",
+    "Corinthians",
+    "São Paulo",
+    "Santos",
+    "Novorizontino",
+    "Red Bull Bragantino",
+    "Portuguesa-SP",
+    "Capivariano",
+    "Guarani",
+    "Botafogo-SP",
+    "Mirassol",
+    "Primavera-SP",
+    "São Bernardo",
+    "Noroeste",
+    "Juventus",
+    "Ferroviária"
+   ],
+   "tabela": [
+    {
+     "casa": "Juventus",
+     "fora": "São Bernardo",
+     "rodada": 1,
+     "data": "2027-01-10"
+    },
+    {
+     "casa": "Capivariano",
+     "fora": "Palmeiras",
+     "rodada": 1,
+     "data": "2027-01-10"
+    },
+    {
+     "casa": "Corinthians",
+     "fora": "Novorizontino",
+     "rodada": 1,
+     "data": "2027-01-10"
+    },
+    {
+     "casa": "Primavera-SP",
+     "fora": "Botafogo-SP",
+     "rodada": 1,
+     "data": "2027-01-10"
+    },
+    {
+     "casa": "Ferroviária",
+     "fora": "Portuguesa-SP",
+     "rodada": 1,
+     "data": "2027-01-10"
+    },
+    {
+     "casa": "Red Bull Bragantino",
+     "fora": "Noroeste",
+     "rodada": 1,
+     "data": "2027-01-10"
+    },
+    {
+     "casa": "Santos",
+     "fora": "Guarani",
+     "rodada": 1,
+     "data": "2027-01-10"
+    },
+    {
+     "casa": "São Paulo",
+     "fora": "Mirassol",
+     "rodada": 1,
+     "data": "2027-01-10"
+    },
+    {
+     "casa": "Botafogo-SP",
+     "fora": "Juventus",
+     "rodada": 2,
+     "data": "2027-01-13"
+    },
+    {
+     "casa": "Noroeste",
+     "fora": "Corinthians",
+     "rodada": 2,
+     "data": "2027-01-13"
+    },
+    {
+     "casa": "Guarani",
+     "fora": "Red Bull Bragantino",
+     "rodada": 2,
+     "data": "2027-01-13"
+    },
+    {
+     "casa": "Mirassol",
+     "fora": "Ferroviária",
+     "rodada": 2,
+     "data": "2027-01-13"
+    },
+    {
+     "casa": "Novorizontino",
+     "fora": "Capivariano",
+     "rodada": 2,
+     "data": "2027-01-13"
+    },
+    {
+     "casa": "Palmeiras",
+     "fora": "Santos",
+     "rodada": 2,
+     "data": "2027-01-13"
+    },
+    {
+     "casa": "Portuguesa-SP",
+     "fora": "São Paulo",
+     "rodada": 2,
+     "data": "2027-01-13"
+    },
+    {
+     "casa": "São Bernardo",
+     "fora": "Primavera-SP",
+     "rodada": 2,
+     "data": "2027-01-13"
+    },
+    {
+     "casa": "Botafogo-SP",
+     "fora": "Guarani",
+     "rodada": 3,
+     "data": "2027-01-17"
+    },
+    {
+     "casa": "Capivariano",
+     "fora": "São Bernardo",
+     "rodada": 3,
+     "data": "2027-01-17"
+    },
+    {
+     "casa": "Primavera-SP",
+     "fora": "Palmeiras",
+     "rodada": 3,
+     "data": "2027-01-17"
+    },
+    {
+     "casa": "Ferroviária",
+     "fora": "Noroeste",
+     "rodada": 3,
+     "data": "2027-01-17"
+    },
+    {
+     "casa": "Novorizontino",
+     "fora": "Red Bull Bragantino",
+     "rodada": 3,
+     "data": "2027-01-17"
+    },
+    {
+     "casa": "Portuguesa-SP",
+     "fora": "Mirassol",
+     "rodada": 3,
+     "data": "2027-01-17"
+    },
+    {
+     "casa": "Santos",
+     "fora": "Juventus",
+     "rodada": 3,
+     "data": "2027-01-17"
+    },
+    {
+     "casa": "São Paulo",
+     "fora": "Corinthians",
+     "rodada": 3,
+     "data": "2027-01-17"
+    },
+    {
+     "casa": "Juventus",
+     "fora": "Ferroviária",
+     "rodada": 4,
+     "data": "2027-01-20"
+    },
+    {
+     "casa": "Corinthians",
+     "fora": "Capivariano",
+     "rodada": 4,
+     "data": "2027-01-20"
+    },
+    {
+     "casa": "Noroeste",
+     "fora": "Primavera-SP",
+     "rodada": 4,
+     "data": "2027-01-20"
+    },
+    {
+     "casa": "Guarani",
+     "fora": "Palmeiras",
+     "rodada": 4,
+     "data": "2027-01-20"
+    },
+    {
+     "casa": "Mirassol",
+     "fora": "Botafogo-SP",
+     "rodada": 4,
+     "data": "2027-01-20"
+    },
+    {
+     "casa": "Red Bull Bragantino",
+     "fora": "Portuguesa-SP",
+     "rodada": 4,
+     "data": "2027-01-20"
+    },
+    {
+     "casa": "Santos",
+     "fora": "São Paulo",
+     "rodada": 4,
+     "data": "2027-01-20"
+    },
+    {
+     "casa": "São Bernardo",
+     "fora": "Novorizontino",
+     "rodada": 4,
+     "data": "2027-01-20"
+    },
+    {
+     "casa": "Botafogo-SP",
+     "fora": "Novorizontino",
+     "rodada": 5,
+     "data": "2027-01-24"
+    },
+    {
+     "casa": "Capivariano",
+     "fora": "Red Bull Bragantino",
+     "rodada": 5,
+     "data": "2027-01-24"
+    },
+    {
+     "casa": "Corinthians",
+     "fora": "Santos",
+     "rodada": 5,
+     "data": "2027-01-24"
+    },
+    {
+     "casa": "Guarani",
+     "fora": "Noroeste",
+     "rodada": 5,
+     "data": "2027-01-24"
+    },
+    {
+     "casa": "Mirassol",
+     "fora": "Primavera-SP",
+     "rodada": 5,
+     "data": "2027-01-24"
+    },
+    {
+     "casa": "Palmeiras",
+     "fora": "Ferroviária",
+     "rodada": 5,
+     "data": "2027-01-24"
+    },
+    {
+     "casa": "Portuguesa-SP",
+     "fora": "Juventus",
+     "rodada": 5,
+     "data": "2027-01-24"
+    },
+    {
+     "casa": "São Bernardo",
+     "fora": "São Paulo",
+     "rodada": 5,
+     "data": "2027-01-24"
+    },
+    {
+     "casa": "Juventus",
+     "fora": "Mirassol",
+     "rodada": 6,
+     "data": "2027-01-31"
+    },
+    {
+     "casa": "Noroeste",
+     "fora": "São Bernardo",
+     "rodada": 6,
+     "data": "2027-01-31"
+    },
+    {
+     "casa": "Primavera-SP",
+     "fora": "Capivariano",
+     "rodada": 6,
+     "data": "2027-01-31"
+    },
+    {
+     "casa": "Ferroviária",
+     "fora": "Guarani",
+     "rodada": 6,
+     "data": "2027-01-31"
+    },
+    {
+     "casa": "Novorizontino",
+     "fora": "Portuguesa-SP",
+     "rodada": 6,
+     "data": "2027-01-31"
+    },
+    {
+     "casa": "Palmeiras",
+     "fora": "Corinthians",
+     "rodada": 6,
+     "data": "2027-01-31"
+    },
+    {
+     "casa": "Red Bull Bragantino",
+     "fora": "Santos",
+     "rodada": 6,
+     "data": "2027-01-31"
+    },
+    {
+     "casa": "São Paulo",
+     "fora": "Botafogo-SP",
+     "rodada": 6,
+     "data": "2027-01-31"
+    },
+    {
+     "casa": "Juventus",
+     "fora": "Novorizontino",
+     "rodada": 7,
+     "data": "2027-02-06"
+    },
+    {
+     "casa": "Capivariano",
+     "fora": "Noroeste",
+     "rodada": 7,
+     "data": "2027-02-06"
+    },
+    {
+     "casa": "Corinthians",
+     "fora": "Primavera-SP",
+     "rodada": 7,
+     "data": "2027-02-06"
+    },
+    {
+     "casa": "Guarani",
+     "fora": "Mirassol",
+     "rodada": 7,
+     "data": "2027-02-06"
+    },
+    {
+     "casa": "Red Bull Bragantino",
+     "fora": "Ferroviária",
+     "rodada": 7,
+     "data": "2027-02-06"
+    },
+    {
+     "casa": "Santos",
+     "fora": "Portuguesa-SP",
+     "rodada": 7,
+     "data": "2027-02-06"
+    },
+    {
+     "casa": "São Bernardo",
+     "fora": "Botafogo-SP",
+     "rodada": 7,
+     "data": "2027-02-06"
+    },
+    {
+     "casa": "São Paulo",
+     "fora": "Palmeiras",
+     "rodada": 7,
+     "data": "2027-02-06"
+    },
+    {
+     "casa": "Botafogo-SP",
+     "fora": "Corinthians",
+     "rodada": 8,
+     "data": "2027-02-14"
+    },
+    {
+     "casa": "Noroeste",
+     "fora": "Juventus",
+     "rodada": 8,
+     "data": "2027-02-14"
+    },
+    {
+     "casa": "Primavera-SP",
+     "fora": "Guarani",
+     "rodada": 8,
+     "data": "2027-02-14"
+    },
+    {
+     "casa": "Ferroviária",
+     "fora": "São Bernardo",
+     "rodada": 8,
+     "data": "2027-02-14"
+    },
+    {
+     "casa": "Mirassol",
+     "fora": "Santos",
+     "rodada": 8,
+     "data": "2027-02-14"
+    },
+    {
+     "casa": "Novorizontino",
+     "fora": "São Paulo",
+     "rodada": 8,
+     "data": "2027-02-14"
+    },
+    {
+     "casa": "Palmeiras",
+     "fora": "Red Bull Bragantino",
+     "rodada": 8,
+     "data": "2027-02-14"
+    },
+    {
+     "casa": "Portuguesa-SP",
+     "fora": "Capivariano",
+     "rodada": 8,
+     "data": "2027-02-14"
+    }
+   ]
+  },
+  {
+   "id": "A2",
+   "nome": "Paulistão A2",
+   "grupo": "estadual",
+   "tipo": "estadual",
+   "formato": "mataMata8",
+   "turnos": 1,
+   "desempate": "sorteio",
+   "gols": {
+    "total": 2.24,
+    "pesoCasa": 0.563,
+    "descontoSerieA": -0.189
+   },
+   "fases": {
+    "quartas": "idaVolta",
+    "semis": "idaVolta",
+    "final": "idaVolta",
+    "premio": "acesso"
+   },
+   "zonas": [
+    {
+     "id": "classificado",
+     "rotulo": "Entre os 8",
+     "de": 1,
+     "ate": 8,
+     "tom": "bom"
+    },
+    {
+     "id": "rebaixado",
+     "rotulo": "Queda",
+     "de": 15,
+     "ate": 16,
+     "tom": "ruim"
+    }
+   ],
+   "colunas": [
+    "classificado",
+    "semi",
+    "acesso",
+    "titulo",
+    "rebaixado"
+   ],
+   "calendario": {
+    "inicio": "2027-01-17",
+    "fim": "2027-05-12"
+   },
+   "premissas": [
+    "Turno único de 15 rodadas; a tabela não saiu e o mando é sorteado a cada simulação.",
+    "Mata-mata em ida e volta com pênaltis, volta na casa da melhor campanha, e sobem os dois finalistas: o formato vem de uma única matéria de imprensa.",
+    "Participantes segundo a imprensa (28/10/2026)."
+   ],
+   "ano": 2027,
+   "times": [
+    "Água Santa",
+    "Inter de Limeira",
+    "Ituano",
+    "Linense",
+    "Marília",
+    "Monte Azul",
+    "Osasco Sporting",
+    "Ponte Preta",
+    "Portuguesa Santista",
+    "Santo André",
+    "São José-SP",
+    "Sertãozinho",
+    "Taubaté",
+    "Velo Clube",
+    "Votuporanguense",
+    "XV de Piracicaba"
+   ],
+   "tabela": null
+  }
+ ]
+}

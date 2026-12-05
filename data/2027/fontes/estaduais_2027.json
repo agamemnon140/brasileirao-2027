@@ -1,0 +1,90 @@
+{
+ "_obs": "Preenchido à mão a cada momento do calendário; o roteiro está em docs/ESTADUAIS_2027.md. O que já se sabe dos estaduais, das copas estaduais e das copas regionais de 2027, por cima da premissa de que 2027 repete a classificação de 2026. Cada estado tem uma situação: repete2026 (nada de 2027 ainda), participantes (sabe-se quem joga a 1ª divisão de 2027) ou encerrado (classificação final e fila da federação para a Série D de 2028). São Paulo só recebe copas: o Paulistão é simulado. Todo dado traz a página de onde saiu (fontes) e o dia em que foi conferido (conferidoEm). `node scripts/compor2027.mjs` confere e aplica; nome que o repositório não conhece para a composição.",
+ "atualizadoEm": null,
+ "historico": [],
+ "pendencias": [],
+ "estados": {
+  "AC": {
+   "situacao": "repete2026"
+  },
+  "AL": {
+   "situacao": "repete2026"
+  },
+  "AM": {
+   "situacao": "repete2026"
+  },
+  "AP": {
+   "situacao": "repete2026"
+  },
+  "BA": {
+   "situacao": "repete2026"
+  },
+  "CE": {
+   "situacao": "repete2026"
+  },
+  "DF": {
+   "situacao": "repete2026"
+  },
+  "ES": {
+   "situacao": "repete2026"
+  },
+  "GO": {
+   "situacao": "repete2026"
+  },
+  "MA": {
+   "situacao": "repete2026"
+  },
+  "MG": {
+   "situacao": "repete2026"
+  },
+  "MS": {
+   "situacao": "repete2026"
+  },
+  "MT": {
+   "situacao": "repete2026"
+  },
+  "PA": {
+   "situacao": "repete2026"
+  },
+  "PB": {
+   "situacao": "repete2026"
+  },
+  "PE": {
+   "situacao": "repete2026"
+  },
+  "PI": {
+   "situacao": "repete2026"
+  },
+  "PR": {
+   "situacao": "repete2026"
+  },
+  "RJ": {
+   "situacao": "repete2026"
+  },
+  "RN": {
+   "situacao": "repete2026"
+  },
+  "RO": {
+   "situacao": "repete2026"
+  },
+  "RR": {
+   "situacao": "repete2026"
+  },
+  "RS": {
+   "situacao": "repete2026"
+  },
+  "SC": {
+   "situacao": "repete2026"
+  },
+  "SE": {
+   "situacao": "repete2026"
+  },
+  "SP": {
+   "situacao": "repete2026"
+  },
+  "TO": {
+   "situacao": "repete2026"
+  }
+ },
+ "regionais": {}
+}

@@ -1,0 +1,4 @@
+{
+ "_obs": "Jogos de 2027 com placar, de todas as competições, gravados pela Action (scripts/porteiro.mjs). Não editar à mão. Cada jogo: { comp, casa, fora, gc, gf, data, rodada, fase } com os nomes de clubes.json.",
+ "jogos": []
+}

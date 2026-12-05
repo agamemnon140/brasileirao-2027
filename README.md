@@ -1,30 +1,102 @@
 # brasileirao-2027
 
 Simulador Monte Carlo da temporada 2027 do futebol brasileiro: Séries A a D, Copa do Brasil,
-Libertadores, Sul-Americana e Paulistão. O plano foi fechado em 03/12/2026 e está em
-[`docs/DECISOES.md`](docs/DECISOES.md), com o que foi medido naquele dia. O app ainda não
-existe aqui; a construção não começou.
+Libertadores, Sul-Americana e Paulistão, num app só. O plano, o que foi medido e o que foi
+decidido estão em [`docs/DECISOES.md`](docs/DECISOES.md); os backtests, em
+[`eval/RELATORIO.md`](eval/RELATORIO.md).
 
-O que há hoje é só a **sonda de fontes** (`scripts/sonda/fontes.mjs`, workflow "Sonda de
-fontes"): um disparo manual que mede, a partir do runner do GitHub, quais fontes oficiais
-de resultados respondem a uma leitura comum e com o quê. Ela só lê e imprime, e não tenta
-passar por proteção contra robôs: fonte que recusa é um resultado.
+## Estado (04/12/2026)
 
-## O que a sonda mediu em 03/12/2026
+| Parte | Situação |
+|---|---|
+| Motor de 2027 (`engine/`) | Força única por clube, partida pela regra do fechamento, todo jogo de toda competição alimenta a força. Paridade com o laço de 2026 verificada |
+| Séries A, B e C; Paulistão A1 e A2 | Com números. O A1 já tem a tabela oficial; as outras estão em projeção pré-tabela |
+| Série D, Copa do Brasil, Libertadores, Sul-Americana | Com números, sobre lista e sorteio projetados: os participantes vêm do app de 2026 e da imprensa, e cada simulação sorteia os confrontos de novo. A tela avisa em todas as seções. Falta a chave oficial, quando sair |
+| Interface (`app/`) | Dois níveis de navegação, barra fixa (Clube, 2028, Ajustes), "e se" no aparelho, três direções de cor (Gramado é o padrão). Tabelas que ordenam pelo cabeçalho, sigla do estado ao lado do clube, detalhe por clube e por estado na área 2028 |
+| Projeção (`scripts/projetar.mjs`, workflow "Publicar") | Calculada fora do navegador; arquivo de previsões desde a primeira |
+| Ingestão de resultados de 2027 | Não feita. O porteiro (`scripts/porteiro.mjs`) já decide o que ler; falta ligar as fontes |
+| Porteira de calibração (`eval/porteira.mjs`) | Fecha: zonas não pioram em 2022–2026 |
+| Visão de 2028 (`engine/ano2028.mjs`, [`docs/VISAO_2028.md`](docs/VISAO_2028.md)) | Séries, estados, copas e ranking de 2028, com as regras de vaga aplicadas a cada temporada sorteada. Premissa: os estaduais de 2027 repetem 2026 (o Paulistão é simulado) até o resultado real entrar, nos momentos de [`docs/ESTADUAIS_2027.md`](docs/ESTADUAIS_2027.md). Ranking com os pontos de cada ano refeitos dos jogos e conferidos com o RNC 2026 da CBF (235 de 235 clubes) |
+| Drift (`eval/drift.mjs`, `eval/longa.mjs`, `eval/horizonte_series.mjs`) | Decidido em 04/12: drift 15, preso à força de partida (volta de 0,95) nas Séries A, B e C e solto na Série D, nas copas e no Paulistão. Em 20 temporadas da Série A ele abre demais antes da 1ª rodada (faixa de 80% contém 92%; 9 quedas anunciadas entre os quatro primeiros do ano anterior, 2 ocorridas). A forma que volta à força de partida (0,95) tira boa parte disso (84% e 6 quedas) e passa 1 pp do limite numa faixa de dentro da temporada. Por série, em 2022–2026 (`eval/horizonte_series.mjs`): acerta também a B, tanto faz na C, e na D é o solto que acerta; o drift zero fecha demais em toda parte. A volta é de cada competição (`definicoes.json`) e a tela deixa soltar ou prender todas. Nas copas (`eval/copas_horizonte.mjs`, 30 cortes de 2022–2026) nenhuma forma previu melhor que a solta e o drift 30 é pior: ficam soltas |
+| Potes das copas continentais | Grupos e fases preliminares sorteados com os potes prováveis, pelo ranking da Conmebol de dezembro de 2025; trocar pelo de dezembro de 2026 quando sair |
 
-| Fonte | Leitura a partir da Action | O que traz |
-|---|---|---|
-| API do site da CBF | Responde (HTTP 200) | Séries A a D e Copa do Brasil de 2018 a 2026. A Copa do Brasil vem inteira: 125 confrontos, ida e volta, com pênaltis. O mata-mata da Série D também. As edições de 2027 ainda não estão listadas. |
-| JSON do site da FPF | Recusa (HTTP 403) | O site fica atrás de um desafio contra robôs, que barra tanto a leitura direta quanto um navegador automatizado no runner. Um navegador comum, numa máquina comum, lê normalmente. |
-| Portal de jogos da Conmebol (`gol.conmebol.com`) | Recusa a leitura direta (HTTP 202, corpo vazio) | Página de desafio do firewall. |
-| Site institucional da Conmebol (`www.conmebol.com`) | Responde (HTTP 200) | Páginas das copas e um endpoint próprio de jogos, com placar e pênaltis, mas só os últimos 11 jogos de cada copa. |
-| Fontes de terceiros (modo `terceiros`) | Wikipédia, ESPN e ge respondem | A Wikipédia traz os jogos do A1 e da A2 no texto; a ESPN lista os estaduais e as copas continentais, e a consulta de jogos ainda precisa ser acertada; no ge os jogos em formato legível por máquina não foram achados. |
+## Rodar
 
-Consequência para o plano: a CBF segue no modo de 2026 (Action lendo a API do site), agora
-sem PDF. A FPF não pode ser lida pela Action; o Paulistão entra por duas fontes de terceiros
-que precisam concordar, com a leitura sob demanda do JSON oficial como reserva.
+Node 22.12 ou mais novo. O motor, os backtests e a projeção não têm dependências; a
+interface tem cinco (React, React DOM, Vite, o plugin de React e a fonte Archivo).
 
-Os scripts das medições de 03/12 estão em [`eval/rascunho-2026-12-03/`](eval/rascunho-2026-12-03/).
+```bash
+npm ci
+npm run dev                         # interface em http://localhost:5173
+npm test                            # motor, dados, formatos, projeção publicada, interface
+npm run build                       # gera dist/ (não vai para o git; a Action publica)
+npm run compor                      # regrava data/2027/clubes.json e competicoes.json
+node scripts/projetar.mjs           # mostra a projeção
+node scripts/projetar.mjs --gravar  # grava projecao.json, predictions.jsonl e evolucao.json
+node scripts/porteiro.mjs           # quais competições têm jogo encerrado sem placar
+node eval/porteira.mjs              # porteira de calibração (cerca de dois minutos)
+node eval/drift.mjs                 # estudo do drift alternativo (cerca de sete minutos)
+node scripts/fontes/extrair_app2026.cjs ../brasileiro-2026   # Série D e Copa do Brasil projetadas
+npm run ranking                                              # pontos do ranking da CBF ano a ano, conferidos com o publicado
+```
+
+## Como os números chegam à tela
+
+```
+data/cbf/2026  ──compor2027──▶  clubes.json, competicoes.json ─┐
+definicoes.json, fontes/, parametros.json ─────────────────────┤
+resultados.json (jogos de 2027) ───────────────────────────────┤
+                                                               ▼
+                    engine/: força de partida ▶ replay dos jogos reais ▶ Monte Carlo
+                                                               │
+               scripts/projetar.mjs --gravar (a Action "Publicar", a cada push em main)
+                                                               ▼
+                    projecao.json · predictions.jsonl · evolucao.json ──▶ app/
+```
+
+O app abre com a projeção publicada. O navegador só simula no "e se": um placar digitado na
+tela Jogos, ou o modelo alterado nos Ajustes, refaz as chances da competição aberta no
+aparelho, com as mesmas funções de `engine/`.
+
+- `data/2027/definicoes.json` é o único arquivo de competição editado à mão (formato, gols,
+  zonas, premissas). `clubes.json` e `competicoes.json` são gerados; o teste falha se
+  estiverem defasados.
+- `data/2027/parametros.json` é cópia de `eval/out/consolidado.json`: o que vai ao ar é o que
+  foi medido.
+- `predictions.jsonl` só cresce: cada linha é o que o modelo dizia de uma competição num
+  momento. Competição cujas entradas não mudaram, ou cujos números saíram iguais, não é
+  arquivada de novo.
+- `data/2027/fontes/` guarda o que não sai dos jogos da CBF: sorteio e tabela do Paulistão,
+  a Série D e a Copa do Brasil projetadas pelo app de 2026 (geradas, não editar) e os
+  participantes das copas continentais (digitados, com as fontes). Também o ranking da
+  CBF: o RNC 2026 como publicado, os pontos de cada clube ano a ano (gerado; só é gravado
+  se a soma der o total publicado) e `estaduais_2027.json`, onde o resultado real de cada
+  estadual de 2027 entra à mão, com fonte, nos momentos de `docs/ESTADUAIS_2027.md`.
+- O que é premissa (regulamento de 2027 ainda não publicado) aparece como premissa na tela.
+
+## Motor
+
+| Arquivo | O que faz |
+|---|---|
+| `core.mjs`, `config.mjs`, `rng.mjs` | Núcleo portado do `brasileiro-2026`, sem alteração; paridade a 1e-12 |
+| `liga.mjs` | O laço de liga de 2026, portado; fica para a paridade e para a porteira |
+| `forca.mjs` | Força de partida pela regra e replay cronológico (o mesmo dos backtests) |
+| `simulacao.mjs` | Fase de liga, desempate do regulamento, confronto de mata-mata |
+| `sorteio.mjs` | Tabela provisória e sorteio de mando enquanto a oficial não sai |
+| `competicoes.mjs` | Estado do modelo, formatos das ligas e do Paulistão, Monte Carlo |
+| `copas.mjs` | Sorteios, mata-mata da Série D, Copa do Brasil, Libertadores e Sul-Americana, altitude |
+| `projecao.mjs` | Das entradas ao que a tela mostra; composição de 2028; arquivo |
+| `ano2028.mjs` | As competições de 2027 sorteadas juntas e as regras de vaga de 2028: Série D, copas, estados e ranking |
+
+Regra herdada: `core.mjs` não muda de comportamento. Melhoria de modelo entra como parâmetro
+de quem chama, depois de medida no `eval/`.
+
+## Publicação
+
+O workflow "Publicar" roda a cada push em `main`: refaz a projeção, guarda o que mudou,
+compila e publica no GitHub Pages. Para isso o Pages do repositório precisa estar com a fonte
+"GitHub Actions" (Settings → Pages). O app é instalável e abre sem rede depois da primeira
+visita.
 
 Antecessores: [`brasileiro-2026`](https://github.com/agamemnon140/brasileiro-2026) e
 [`paulistao-2027`](https://github.com/agamemnon140/paulistao-2027).

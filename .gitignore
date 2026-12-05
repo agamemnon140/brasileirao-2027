@@ -1,3 +1,8 @@
 node_modules/
-eval/out/*.tmp
+dist/
+.venv/
 __pycache__/
+*.log
+.DS_Store
+Thumbs.db
+eval/out/*.tmp

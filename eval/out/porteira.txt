@@ -1,0 +1,60 @@
+Porteira de calibração: 16052 previsões de zona (2022: 3128, 2023: 3128, 2024: 3128, 2025: 3128, 2026: 3540); 2000 simulações por corte, um corte a cada 2 rodadas.
+
+Z1 agregado 2022–2026: erro de calibração NOVO 1.02 pp, VELHO 1.05 pp → passa
+   2022–2025: NOVO 0.89 pp, VELHO 1.05 pp (12512 previsões)
+   2026: NOVO 2.30 pp, VELHO 1.57 pp (3540 previsões)
+   Série A: NOVO 1.17 pp, VELHO 1.27 pp (7600)
+   Série B: NOVO 1.99 pp, VELHO 2.23 pp (4180)
+   Série C: NOVO 2.21 pp, VELHO 1.78 pp (2000)
+   Série D: NOVO 1.66 pp, VELHO 1.50 pp (2272)
+
+Z2 por quarto do campeonato (folga de 1,0 pp):
+   1º quarto: NOVO 1.72 pp, VELHO 1.82 pp → passa   (Brier 0.1454 × 0.1550; 4404 previsões)
+   2º quarto: NOVO 1.95 pp, VELHO 2.11 pp → passa   (Brier 0.1109 × 0.1143; 4108 previsões)
+   3º quarto: NOVO 0.88 pp, VELHO 0.65 pp → passa   (Brier 0.0823 × 0.0826; 4308 previsões)
+   4º quarto: NOVO 0.86 pp, VELHO 0.92 pp → passa   (Brier 0.0463 × 0.0466; 3232 previsões)
+
+Faixa fina, 2022–2026 (anunciado → ocorrido, em %):
+   faixa            NOVO: n   anunciado  ocorrido     VELHO: n   anunciado  ocorrido
+   0.00–0.50         3604       0.05      0.06        3500       0.05      0.06   cauda
+   0.50–2.00         1067       1.13      0.75         922       1.12      0.98   cauda
+   2.00–5.00         1204       3.36      2.24        1162       3.43      2.75   cauda
+   5.00–10.00        1392       7.40      5.75        1388       7.33      5.76
+   10.00–20.00       2053      14.79     14.56        2164      15.25     13.40
+   20.00–30.00       1566      24.56     23.12        1767      24.30     24.05
+   30.00–40.00       1032      34.76     38.08        1132      34.61     36.84
+   40.00–50.00        938      44.62     45.52         916      45.15     48.25
+   50.00–60.00        748      54.79     57.09         768      54.01     54.95
+   60.00–70.00        606      64.59     64.19         643      64.95     65.63
+   70.00–80.00        484      74.99     77.89         429      75.29     77.39
+   80.00–90.00        424      84.86     86.79         364      84.89     87.64
+   90.00–95.00        224      92.51     91.07         215      92.52     91.63
+   95.00–98.00        151      96.48     93.38         145      96.59     94.48   cauda
+   98.00–99.50        115      98.74     96.52         107      98.81     95.33   cauda
+   99.50–100.00       444      99.93     99.55         430      99.93     99.77   cauda
+Z3 caudas: 0.00–0.50: NOVO erra 0.01 pp, VELHO 0.01 pp · 0.50–2.00: NOVO erra 0.38 pp, VELHO 0.14 pp · 2.00–5.00: NOVO erra 1.12 pp, VELHO 0.68 pp · 99.50–100.00: NOVO erra 0.38 pp, VELHO 0.16 pp → passa
+
+LEITURA: Z1 passa, Z2 passa, Z3 passa → a calibração de zonas NÃO piora com o motor de 2027
+
+Ao lado (não entra na leitura). Brier dos eventos de zona, NOVO − VELHO, intervalo por clube-temporada:
+   2022–2026            −0.0036 [−0.0058; −0.0014]  (652 clubes-temporada; Brier NOVO 0.0997, VELHO 0.1033)
+   2022–2025            −0.0027 [−0.0053; −0.0000]  (496 clubes-temporada; Brier NOVO 0.1022, VELHO 0.1049)
+   2026                 −0.0070 [−0.0111; −0.0030]  (156 clubes-temporada; Brier NOVO 0.0909, VELHO 0.0979)
+   Série A              −0.0036 [−0.0074; +0.0006]  (100 clubes-temporada; Brier NOVO 0.0795, VELHO 0.0831)
+   Série B              −0.0036 [−0.0074; −0.0000]  (100 clubes-temporada; Brier NOVO 0.0938, VELHO 0.0974)
+   Série C              −0.0020 [−0.0055; +0.0011]  (100 clubes-temporada; Brier NOVO 0.1292, VELHO 0.1313)
+   Série D              −0.0052 [−0.0103; −0.0001]  (352 clubes-temporada; Brier NOVO 0.1520, VELHO 0.1572)
+   antes da 1ª rodada   −0.0123 [−0.0177; −0.0069]  (652 clubes-temporada; Brier NOVO 0.1726, VELHO 0.1848)
+
+Ao lado. Pontos de quem ficou em cada posição, simulados ANTES da 1ª rodada (p10–p50–p90) contra os reais:
+   Série A,  1º: reais 81, 70, 79, 79, 82 (média 78.2) · NOVO 75–83–92, dentro de p10–p90 em 4/5 · VELHO 73–80–89, dentro em 4/5
+   Série A,  4º: reais 65, 66, 68, 67, 63 (média 65.8) · NOVO 63–68–73, dentro de p10–p90 em 5/5 · VELHO 62–67–72, dentro em 5/5
+   Série A, 16º: reais 41, 44, 44, 44, 44 (média 43.4) · NOVO 35–39–43, dentro de p10–p90 em 1/5 · VELHO 36–40–44, dentro em 5/5
+   Série A, 17º: reais 37, 43, 42, 43, 43 (média 41.6) · NOVO 32–36–41, dentro de p10–p90 em 1/5 · VELHO 34–38–42, dentro em 2/5
+   Série B,  1º: reais 78, 72, 68, 68, 73 (média 71.8) · NOVO 73–80–89, dentro de p10–p90 em 2/5 · VELHO 73–80–89, dentro em 2/5
+   Série B,  4º: reais 62, 64, 64, 62, 65 (média 63.4) · NOVO 62–67–72, dentro de p10–p90 em 4/5 · VELHO 62–67–72, dentro em 5/5
+   Série B, 16º: reais 44, 40, 43, 42, 44 (média 42.6) · NOVO 36–39–43, dentro de p10–p90 em 3/5 · VELHO 36–40–43, dentro em 3/5
+   Série B, 17º: reais 42, 39, 38, 40, 43 (média 40.4) · NOVO 33–37–41, dentro de p10–p90 em 3/5 · VELHO 33–37–41, dentro em 3/5
+   Série C,  1º: reais 33, 36, 41, 37, 33 (média 36.0) · NOVO 36–40–45, dentro de p10–p90 em 3/5 · VELHO 37–40–45, dentro em 2/5
+   Série C,  8º: reais 29, 29, 26, 27, 29 (média 28.0) · NOVO 27–28–30, dentro de p10–p90 em 4/5 · VELHO 26–28–30, dentro em 5/5
+   Série C, 17º: reais 19, 20, 19, 22, 21 (média 20.2) · NOVO 16–18–20, dentro de p10–p90 em 3/5 · VELHO 16–18–20, dentro em 3/5

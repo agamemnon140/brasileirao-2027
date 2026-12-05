@@ -1,0 +1,67 @@
+{
+ "_obs": "Editado à mão em 03/12/2026. Quem joga a Libertadores e a Sul-Americana de 2027 e em que fase entra, pelo que a imprensa publicou até 03/12. As listas ainda não estão fechadas: clube que falta entra como vaga do país (\"vaga\": true), e a fase de entrada de quem a imprensa dá como \"a definir\" é premissa (\"premissa\": true). No modelo o clube estrangeiro vale pelo país e pela altitude da casa (docs/DECISOES.md, 10), então o nome importa pouco; a altitude (\"alt\", em metros) é a da cidade onde o clube manda os jogos, pela tabela de eval/lib/continentais.mjs. Vaga em aberto sorteia a altitude, a cada simulação, entre as casas dos clubes daquele país nas copas de 2022 a 2026.",
+ "fontes": [
+  "https://www.tnh1.com.br/noticia/nid/veja-todos-os-times-ja-classificados-para-a-libertadores-2027/",
+  "https://tribunademinas.com.br/noticias/esportes/03-12-2026/brasileirao-2026-veja-os-times-rebaixados-e-os-classificados-a-libertadores-e-sul-americana-de-2027.html",
+  "https://www.itatiaia.com.br/esportes/futebol/futebol-internacional/copa-libertadores/libertadores-de-2027-veja-todos-os-times-classificados-para-a-proxima-edicao-do-torneio/",
+  "https://www.band.com.br/esportes/futebol/copa-sul-americana/copa-sul-americana-2027-veja-os-seis-brasileiros-classificados",
+  "https://www.faroldabahia.com.br/noticia/seis-clubes-brasileiros-garantem-vaga-na-sul-americana-de-2027"
+ ],
+ "vagasPorPais": {
+  "_obs": "Distribuição de sempre da Conmebol. Libertadores (47): Argentina e Brasil com 6 nos grupos (cinco pela liga e o campeão continental: Boca, da Sul-Americana, e Palmeiras, da Libertadores) e 1 e 2 na Fase 2; os outros oito países com 2 nos grupos e 2 nas prévias (Chile e Colômbia, os dois na Fase 2; os demais, um na Fase 2 e um na Fase 1). Sul-Americana (44): Argentina e Brasil com 6 nos grupos; os outros oito países com 4 na primeira fase, em dois confrontos nacionais de jogo único.",
+  "libertadores": { "grupos": 28, "fase2": 13, "fase1": 6 },
+  "sulAmericana": { "grupos": 12, "fase1": 32 }
+ },
+ "libertadores": {
+  "grupos": [
+   { "nome": "Palmeiras", "pais": "BRA" }, { "nome": "Flamengo", "pais": "BRA" }, { "nome": "Cruzeiro", "pais": "BRA" }, { "nome": "Fluminense", "pais": "BRA" }, { "nome": "Bahia", "pais": "BRA" }, { "nome": "Grêmio", "pais": "BRA" },
+   { "nome": "Boca Juniors", "pais": "ARG", "alt": 25 }, { "nome": "Belgrano", "pais": "ARG", "alt": 390 }, { "nome": "Rosario Central", "pais": "ARG", "alt": 25 }, { "nome": "Argentinos Juniors", "pais": "ARG", "alt": 25 }, { "nome": "Platense", "pais": "ARG", "alt": 20 },
+   { "nome": "Argentina, campeão do Clausura", "pais": "ARG", "vaga": true },
+   { "nome": "Bolívar", "pais": "BOL", "alt": 3640, "premissa": true }, { "nome": "Always Ready", "pais": "BOL", "alt": 4090, "premissa": true },
+   { "nome": "Colo-Colo", "pais": "CHI", "alt": 550 }, { "nome": "Chile, 2ª vaga", "pais": "CHI", "vaga": true },
+   { "nome": "Junior", "pais": "COL", "alt": 18 }, { "nome": "Atlético Nacional", "pais": "COL", "alt": 1495, "premissa": true },
+   { "nome": "Independiente del Valle", "pais": "ECU", "alt": 2800 }, { "nome": "Macará", "pais": "ECU", "alt": 2580 },
+   { "nome": "Olimpia", "pais": "PAR", "alt": 110 }, { "nome": "Nacional-PAR", "pais": "PAR", "alt": 110 },
+   { "nome": "Alianza Lima", "pais": "PER", "alt": 150 }, { "nome": "Universitario", "pais": "PER", "alt": 150, "premissa": true },
+   { "nome": "Peñarol", "pais": "URU", "alt": 40 }, { "nome": "Uruguai, 2ª vaga", "pais": "URU", "vaga": true },
+   { "nome": "Metropolitanos", "pais": "VEN", "alt": 900 }, { "nome": "Carabobo", "pais": "VEN", "alt": 480, "premissa": true }
+  ],
+  "fase2": [
+   { "nome": "Athletico-PR", "pais": "BRA" }, { "nome": "Santos", "pais": "BRA" },
+   { "nome": "Independiente Rivadavia", "pais": "ARG", "alt": 750, "premissa": true },
+   { "nome": "Bolívia, 3ª vaga", "pais": "BOL", "vaga": true },
+   { "nome": "Coquimbo Unido", "pais": "CHI", "alt": 30 }, { "nome": "Chile, 4ª vaga", "pais": "CHI", "vaga": true },
+   { "nome": "Colômbia, 3ª vaga", "pais": "COL", "vaga": true }, { "nome": "Colômbia, 4ª vaga", "pais": "COL", "vaga": true },
+   { "nome": "Universidad Católica-ECU", "pais": "ECU", "alt": 2800 },
+   { "nome": "Recoleta", "pais": "PAR", "alt": 110 },
+   { "nome": "Melgar", "pais": "PER", "alt": 2335 },
+   { "nome": "Montevideo City Torque", "pais": "URU", "alt": 40 },
+   { "nome": "Deportivo La Guaira", "pais": "VEN", "alt": 900 }
+  ],
+  "fase1": [
+   { "nome": "Bolívia, 4ª vaga", "pais": "BOL", "vaga": true },
+   { "nome": "Equador, 4ª vaga", "pais": "ECU", "vaga": true },
+   { "nome": "Paraguai, 4ª vaga", "pais": "PAR", "vaga": true },
+   { "nome": "Sport Huancayo", "pais": "PER", "alt": 3260, "premissa": true },
+   { "nome": "Uruguai, 4ª vaga", "pais": "URU", "vaga": true },
+   { "nome": "Deportivo Táchira", "pais": "VEN", "alt": 830, "premissa": true }
+  ]
+ },
+ "sulAmericana": {
+  "grupos": [
+   { "nome": "Red Bull Bragantino", "pais": "BRA" }, { "nome": "Vasco", "pais": "BRA" }, { "nome": "Atlético-MG", "pais": "BRA" }, { "nome": "São Paulo", "pais": "BRA" }, { "nome": "Corinthians", "pais": "BRA" }, { "nome": "Coritiba", "pais": "BRA" },
+   { "nome": "Vélez Sarsfield", "pais": "ARG", "alt": 25 }, { "nome": "Instituto", "pais": "ARG", "alt": 390 }, { "nome": "Lanús", "pais": "ARG", "alt": 15 }, { "nome": "Estudiantes", "pais": "ARG", "alt": 26 },
+   { "nome": "Argentina, 5ª vaga da Sul-Americana", "pais": "ARG", "vaga": true }, { "nome": "Argentina, 6ª vaga da Sul-Americana", "pais": "ARG", "vaga": true }
+  ],
+  "fase1": [
+   { "nome": "Bolívia, 1ª vaga da Sul-Americana", "pais": "BOL", "vaga": true }, { "nome": "Bolívia, 2ª vaga da Sul-Americana", "pais": "BOL", "vaga": true }, { "nome": "Bolívia, 3ª vaga da Sul-Americana", "pais": "BOL", "vaga": true }, { "nome": "Bolívia, 4ª vaga da Sul-Americana", "pais": "BOL", "vaga": true },
+   { "nome": "Chile, 1ª vaga da Sul-Americana", "pais": "CHI", "vaga": true }, { "nome": "Chile, 2ª vaga da Sul-Americana", "pais": "CHI", "vaga": true }, { "nome": "Chile, 3ª vaga da Sul-Americana", "pais": "CHI", "vaga": true }, { "nome": "Chile, 4ª vaga da Sul-Americana", "pais": "CHI", "vaga": true },
+   { "nome": "Colômbia, 1ª vaga da Sul-Americana", "pais": "COL", "vaga": true }, { "nome": "Colômbia, 2ª vaga da Sul-Americana", "pais": "COL", "vaga": true }, { "nome": "Colômbia, 3ª vaga da Sul-Americana", "pais": "COL", "vaga": true }, { "nome": "Colômbia, 4ª vaga da Sul-Americana", "pais": "COL", "vaga": true },
+   { "nome": "Libertad-ECU", "pais": "ECU", "alt": 2060 }, { "nome": "Guayaquil City", "pais": "ECU", "alt": 5 }, { "nome": "Barcelona-ECU", "pais": "ECU", "alt": 5 }, { "nome": "Equador, 4ª vaga da Sul-Americana", "pais": "ECU", "vaga": true },
+   { "nome": "Cerro Porteño", "pais": "PAR", "alt": 110 }, { "nome": "Guaraní-PAR", "pais": "PAR", "alt": 110 }, { "nome": "Sportivo Trinidense", "pais": "PAR", "alt": 110 }, { "nome": "Paraguai, 4ª vaga da Sul-Americana", "pais": "PAR", "vaga": true },
+   { "nome": "Peru, 1ª vaga da Sul-Americana", "pais": "PER", "vaga": true }, { "nome": "Peru, 2ª vaga da Sul-Americana", "pais": "PER", "vaga": true }, { "nome": "Peru, 3ª vaga da Sul-Americana", "pais": "PER", "vaga": true }, { "nome": "Peru, 4ª vaga da Sul-Americana", "pais": "PER", "vaga": true },
+   { "nome": "Uruguai, 1ª vaga da Sul-Americana", "pais": "URU", "vaga": true }, { "nome": "Uruguai, 2ª vaga da Sul-Americana", "pais": "URU", "vaga": true }, { "nome": "Uruguai, 3ª vaga da Sul-Americana", "pais": "URU", "vaga": true }, { "nome": "Uruguai, 4ª vaga da Sul-Americana", "pais": "URU", "vaga": true },
+   { "nome": "Venezuela, 1ª vaga da Sul-Americana", "pais": "VEN", "vaga": true }, { "nome": "Venezuela, 2ª vaga da Sul-Americana", "pais": "VEN", "vaga": true }, { "nome": "Venezuela, 3ª vaga da Sul-Americana", "pais": "VEN", "vaga": true }, { "nome": "Venezuela, 4ª vaga da Sul-Americana", "pais": "VEN", "vaga": true }
+  ]
+ }
+}

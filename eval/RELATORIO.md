@@ -503,6 +503,11 @@ há outro estadual na base.
 Não rodou. A regra R2 é "só com xG de verdade", e a coleta não tem hoje uma fonte de xG por
 jogo das Séries A a D. O que há em mãos são finalizações de 2017 a 2023, que a regra exclui.
 
+Tentado de novo em 04/12/2026, pelo navegador do app: o FBref, que tem o xG por jogo da Série
+A numa página por temporada, não passa da verificação de robô; a leitura direta da página é
+recusada; a interface interna do Sofascore foi barrada. Nada foi contornado. Falta a extensão
+do Chrome conectada ou as cinco tabelas exportadas à mão (`docs/DECISOES.md`, "xG").
+
 ## 7. Fechamento
 
 Decisões do dono em 03/12, depois das perguntas: o desenho de partida da seção 1 com o G12
@@ -523,6 +528,34 @@ Paulistão −0,0143 fecham o intervalo; Série B (−0,0012 [−0,0031; +0,0007
 Copa do Brasil (−0,0021) não fecham. A Série B rende menos aqui do que no teste do desenho
 sozinho (−0,0020): com o Paulistão no replay, a força dos paulistas da B chega à liga já
 mexida pelo estadual. A Série C melhora sem ter ajuste próprio, pelo degrau paulista.
+
+## 8. Série A longa, 2007–2026 (04/12/2026)
+
+`node eval/longa.mjs horizonte | guarda | partida`, sobre `eval/dados/serie_a_longa.json` (24
+temporadas, 9.545 jogos). As réguas (H, para o drift de longe; P, para a força de partida)
+estão no cabeçalho do arquivo, escritas antes de medir. As saídas ficam em
+`eval/out/longa_*.txt`; a leitura e as tabelas, em `docs/DECISOES.md`, seção "Queda dos
+favoritos, potes e a tela".
+
+- **Horizonte.** Antes da 1ª rodada, o drift 15 dá à faixa p10–p90 dos pontos 92,3% de
+  cobertura (o alvo é 80%), anuncia 9,0 quedas entre os quatro primeiros do ano anterior
+  (houve 2) e 2,4 títulos do favorito (houve 6). Falha em H1, H2 e H3.
+- **Guarda.** Nenhuma forma mais fechada passa em H4: todas anunciam 75% e veem de 66% a 71%
+  na faixa de 70–80% de 2022–2025, que o drift 15 acerta. As mais próximas são a volta de 0,95
+  (71,0%) e o nível de 0,20 (71,4%).
+- **Partida.** Memória de dois ou três anos e estilo herdado não passam: nenhum intervalo
+  exclui o zero e 2026 piora em todos.
+- **As quatro séries, 2022–2026** (`node eval/horizonte_series.mjs`, régua S no cabeçalho).
+  Antes da 1ª rodada, a faixa de 80% do solto contém 92% na A, 93% na B, 89% na C e 80% na D;
+  a do preso de 0,95, 84%, 82%, 87% e 76%; sem drift, 58%, 64%, 79% e 68%. O preso serve à A e
+  à B, a C aceita qualquer forma e a D só o solto.
+
+- **As copas, 2022–2026** (`node eval/copas_horizonte.mjs`, régua K no cabeçalho). 30 cortes
+  na véspera da fase com 32 clubes, dos grupos e das oitavas; 2.320 eventos a quatro datas ou
+  mais. Nenhuma forma de drift é melhor que o solto de 15; o drift 30 é pior (+0,0014
+  [+0,0003; +0,0027]); o preso de 0,95 não se distingue (−0,0001 [−0,0003; +0,0000]). A
+  primeira rodada, com 4.000 simulações e sorteios não comuns, deu um falso "melhor": o
+  registro conta o que houve.
 
 ## Ressalvas
 

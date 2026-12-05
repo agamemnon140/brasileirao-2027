@@ -1,0 +1,56 @@
+name: Publicar
+
+# A cada push em main: refaz a projeção (docs/DECISOES.md, 12), guarda no repositório o que
+# mudou, compila a interface e publica no GitHub Pages. O que é compilado (dist/) não entra no
+# repositório. A projeção é determinística: com os mesmos dados e o mesmo motor, nada muda e
+# nada é gravado.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  compilar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - name: Projeção e arquivo de previsões
+        run: node scripts/projetar.mjs --gravar
+      - run: npm test
+      - name: Guardar a projeção, se mudou
+        run: |
+          if ! git diff --quiet -- data/2027/projecao.json data/2027/evolucao.json predictions.jsonl; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/2027/projecao.json data/2027/evolucao.json predictions.jsonl
+            git commit -m "Projeção de $(TZ=America/Sao_Paulo date +%d/%m/%Y)"
+            git push
+          fi
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+  publicar:
+    needs: compilar
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.pub.outputs.page_url }}
+    steps:
+      - id: pub
+        uses: actions/deploy-pages@v4

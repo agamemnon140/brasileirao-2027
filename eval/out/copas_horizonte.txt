@@ -1,0 +1,43 @@
+Copas, 2022–2026: 30 cortes, 2720 eventos (2320 a 4 datas ou mais, 400 a até 2 datas, 560 de título). 20000 simulações por corte e por forma.
+
+forma               K1: Brier a 4+ datas (dif. contra o solto)             K2: títulos dos favoritos (anunciado · ocorrido · int. 90%)   até 2 datas (dif.)                      leitura
+solto 15 (no ar)    0.0983 referência                                       4.8 · 5 · 2 a 8  sim                                      0.1877                                  serve
+preso 0,95          0.0982 (−0.0001 [−0.0003; +0.0000]) igual               5.0 · 5 · 2 a 8  sim                                      0.1876 (−0.0000) igual                  serve
+preso 0,90          0.0981 (−0.0002 [−0.0005; +0.0001]) igual               5.1 · 5 · 2 a 9  sim                                      0.1877 (−0.0000) igual                  serve
+drift 30            0.0997 (+0.0014 [+0.0003; +0.0027]) pior                3.7 · 5 · 1 a 7  sim                                      0.1879 (+0.0002) igual                  não serve
+drift 10            0.0981 (−0.0002 [−0.0005; +0.0002]) igual               5.2 · 5 · 2 a 9  sim                                      0.1876 (−0.0001) igual                  serve
+drift 5             0.0981 (−0.0002 [−0.0008; +0.0004]) igual               5.5 · 5 · 2 a 9  sim                                      0.1876 (−0.0001) igual                  serve
+sem drift           0.0982 (−0.0001 [−0.0008; +0.0006]) igual               5.7 · 5 · 2 a 9  sim                                      0.1878 (+0.0002) igual                  serve
+solto 15 (réplica)  0.0983 (+0.0000 [−0.0001; +0.0002]) igual               4.8 · 5 · 2 a 8  sim                                      0.1875 (−0.0002) igual                  serve
+
+Ao lado. K1 por copa (dif. de Brier contra o solto, 4+ datas) e reamostrando copas inteiras:
+  preso 0,95   CB +0.0001 [−0.0001; +0.0002] · LIB −0.0003 [−0.0007; −0.0000] · SULA +0.0000 [−0.0001; +0.0002] · por copa-ano [−0.0003; +0.0000]
+  preso 0,90   CB +0.0001 [−0.0002; +0.0003] · LIB −0.0005 [−0.0012; +0.0000] · SULA +0.0001 [−0.0002; +0.0004] · por copa-ano [−0.0005; +0.0001]
+  drift 30     CB −0.0002 [−0.0019; +0.0015] · LIB +0.0033 [+0.0011; +0.0056] · SULA +0.0002 [−0.0018; +0.0022] · por copa-ano [+0.0000; +0.0028]
+  drift 10     CB +0.0002 [−0.0002; +0.0007] · LIB −0.0006 [−0.0013; +0.0001] · SULA +0.0001 [−0.0005; +0.0007] · por copa-ano [−0.0006; +0.0002]
+  drift 5      CB +0.0004 [−0.0004; +0.0012] · LIB −0.0008 [−0.0021; +0.0004] · SULA +0.0004 [−0.0005; +0.0014] · por copa-ano [−0.0008; +0.0005]
+  sem drift    CB +0.0005 [−0.0004; +0.0014] · LIB −0.0009 [−0.0024; +0.0005] · SULA +0.0006 [−0.0005; +0.0017] · por copa-ano [−0.0009; +0.0007]
+  solto 15 (réplica) CB +0.0001 [−0.0001; +0.0003] · LIB −0.0001 [−0.0003; +0.0002] · SULA +0.0001 [−0.0002; +0.0005] · por copa-ano [−0.0001; +0.0002]
+
+Ao lado. Por distância do corte (dif. de Brier contra o solto):
+  até 2 datas       ( 400 eventos): preso 0,95 −0.0000 · preso 0,90 −0.0000 · drift 30 +0.0002 · drift 10 −0.0001 · drift 5 −0.0001 · sem drift +0.0002 · solto 15 (réplica) −0.0002
+  4 a 6 datas       (1120 eventos): preso 0,95 −0.0000 · preso 0,90 −0.0000 · drift 30 +0.0006 · drift 10 +0.0001 · drift 5 +0.0003 · sem drift +0.0004 · solto 15 (réplica) −0.0000
+  7 a 9 datas       ( 592 eventos): preso 0,95 −0.0002 · preso 0,90 −0.0002 · drift 30 +0.0022* · drift 10 −0.0003 · drift 5 −0.0004 · sem drift −0.0004 · solto 15 (réplica) +0.0001
+  10 datas ou mais  ( 608 eventos): preso 0,95 −0.0003 · preso 0,90 −0.0005 · drift 30 +0.0022* · drift 10 −0.0005 · drift 5 −0.0007 · sem drift −0.0008 · solto 15 (réplica) +0.0000
+  (* o intervalo exclui o zero)
+
+Ao lado. Título, anunciado → ocorrido por faixa de chance (todas as copas e cortes):
+  solto 15 (no ar)   0–5%: 1.7 → 0.5 (n=376) · 5–15%: 8.4 → 11.6 (n=155) · 15–30%: 19.7 → 17.2 (n=29)
+  preso 0,95         0–5%: 1.6 → 0.5 (n=382) · 5–15%: 8.6 → 12.2 (n=147) · 15–30%: 20.1 → 16.1 (n=31)
+  preso 0,90         0–5%: 1.6 → 0.8 (n=384) · 5–15%: 8.7 → 11.8 (n=144) · 15–30%: 20.5 → 15.6 (n=32)
+  drift 30           0–5%: 2.1 → 0.6 (n=358) · 5–15%: 8.0 → 10.6 (n=188) · 15–30%: 17.7 → 21.4 (n=14)
+  drift 10           0–5%: 1.5 → 0.8 (n=386) · 5–15%: 8.6 → 12.1 (n=140) · 15–30%: 19.8 → 9.4 (n=32) · 30–100%: 30.1 → 100.0 (n=2)
+  drift 5            0–5%: 1.5 → 1.0 (n=393) · 5–15%: 8.7 → 11.6 (n=129) · 15–30%: 20.4 → 11.1 (n=36) · 30–100%: 31.9 → 100.0 (n=2)
+  sem drift          0–5%: 1.5 → 1.0 (n=399) · 5–15%: 8.8 → 12.4 (n=121) · 15–30%: 20.5 → 10.5 (n=38) · 30–100%: 32.7 → 100.0 (n=2)
+  solto 15 (réplica) 0–5%: 1.7 → 0.5 (n=380) · 5–15%: 8.5 → 11.9 (n=151) · 15–30%: 19.8 → 17.2 (n=29)
+
+Ao lado. Libertadores a partir dos grupos: títulos de brasileiros anunciados em cinco edições (ocorridos: 5): solto 15 (no ar) 3.27 · preso 0,95 3.46 · preso 0,90 3.58 · drift 30 2.53 · drift 10 3.55 · drift 5 3.77 · sem drift 3.86 · solto 15 (réplica) 3.26
+Ao lado. Favorito de cada corte que foi campeão: LIB16 2025, LIBg 2026, CB32 2026, CB16 2026, LIB16 2026 (5 de 25).
+
+K3' (ruído): a réplica do solto com outra semente difere em +0.0000 [−0.0001; +0.0002] (igual); só conta diferença acima de 0.0000 em módulo.
+Servem (não são piores em K1 e passam em K2): solto 15 (no ar), preso 0,95, preso 0,90, drift 10, drift 5, sem drift. Melhores que o solto em K1: nenhuma.

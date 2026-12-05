@@ -1,0 +1,244 @@
+// A visão de 2028: o que as competições de 2027 decidem para o ano seguinte.
+//
+// As sete competições nacionais e continentais e o Paulistão A1 são sorteados juntos, uma
+// temporada de cada por vez, e a cada temporada as regras de vaga são aplicadas ao conjunto:
+// quem joga cada série em 2028, quem vai à Libertadores, à Sul-Americana e à Copa do Brasil
+// e como fica o Ranking Nacional de Clubes. As competições são sorteadas em separado (um
+// clube não leva a sua fase boa de uma para a outra); o que se junta são os resultados.
+//
+// PREMISSAS, todas rotuladas na tela (docs/DECISOES.md, "Visão de 2028"):
+//   1. As regras de 2027 valem para 2028.
+//   2. Os estaduais, as copas estaduais e as copas regionais de 2027 repetem a classificação
+//      de 2026 (a que o app de 2026 levantou). O Paulistão A1 é a exceção: vale a simulação.
+//   3. Ranking Nacional: a CBF publica o total e não o ano a ano. Os pontos de 2021, que
+//      saem da janela de 2027 para 2028, são estimados por uma reta entre os dois números
+//      conhecidos de cada clube (o RNC 2026 e a soma de 2021 a 2025).
+import { CFG_MODELO } from './config.mjs';
+import { mulberry32 } from './rng.mjs';
+import { preparar, temporada } from './competicoes.mjs';
+import { estadoDe, cfgDe, AJUSTES_PADRAO } from './projecao.mjs';
+
+export const N_SIMS_2028 = 20000, SEMENTE_2028 = 2028;
+export const UFS = ['AC', 'AL', 'AM', 'AP', 'BA', 'CE', 'DF', 'ES', 'GO', 'MA', 'MG', 'MS', 'MT', 'PA', 'PB', 'PE', 'PI', 'PR', 'RJ', 'RN', 'RO', 'RR', 'RS', 'SC', 'SE', 'SP', 'TO'];
+
+// ------------------------------------------------------------------------ ranking
+
+// Convenção de pontos do RNC: campeão da série vale a base e as posições seguintes, um
+// percentual dela; da 23ª em diante todas valem o mesmo. Copa do Brasil: a fase em que caiu.
+export const RNC = {
+  base: { A: 800, B: 400, C: 200, D: 100 },
+  pct: [100, 80, 75, 70, 69, 68, 67, 66, 65, 64, 63, 62, 61, 60, 59, 58, 57, 56, 55, 54, 53, 52, 51],
+  copa: { fase1: 10, fase2: 25, fase3: 50, fase4: 100, fase5: 200, oitavas: 300, quartas: 400, semi: 450, final: 480, titulo: 600 }
+};
+export const pontosDaSerie = (serie, pos) => RNC.base[serie] * RNC.pct[Math.min(pos, 23) - 1] / 100;
+const media = (serie, de, ate) => { let s = 0; for (let p = de; p <= ate; p++) s += pontosDaSerie(serie, p); return s / (ate - de + 1); };
+
+// O que cada clube carrega para o RNC 2028 sem contar 2027: 4·P26 + 3·P25 + 2·P24 + P23. Os
+// pontos de cada ano são os refeitos dos jogos (scripts/fontes/ranking_ano_a_ano.mjs), que
+// somados com os pesos do RNC 2026 dão o total publicado pela CBF para todos os clubes.
+export const carregado = ({ p23 = 0, p24 = 0, p25 = 0, p26 = 0 }) => 4 * p26 + 3 * p25 + 2 * p24 + p23;
+
+// Mesmo clube, grafias diferentes: a chave tira o sufixo de UF, os acentos e a pontuação, e
+// junta o estado (há vários Operários, Atléticos e Américas).
+const semUF = n => { const m = /[-\s]([A-Z]{2})$/.exec(n); return m && UFS.includes(m[1]) ? n.slice(0, m.index) : n; };
+export const chaveDe = (nome, uf) => `${semUF(nome).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '')}|${uf}`;
+
+// ------------------------------------------------------------------------ universo
+
+// Todo clube brasileiro que pode aparecer em 2028: os do simulador, os das filas e ordens de
+// 2026 e os do ranking. Cada um é um índice; o nome de exibição é o do simulador quando há.
+function universo(clubes, base) {
+  const lista = [], porChave = new Map(), porNome = new Map();
+  const por = (nome, uf) => {
+    if (!nome || !UFS.includes(uf)) return -1;
+    const k = chaveDe(nome, uf);
+    let i = porChave.get(k);
+    if (i === undefined) { i = lista.length; lista.push({ nome, uf, serie27: null, carry: 0 }); porChave.set(k, i); }
+    if (!porNome.has(nome)) porNome.set(nome, i);
+    return i;
+  };
+  for (const [nome, c] of Object.entries(clubes)) if (!c.pais && !c.vaga) { const i = por(nome, c.uf); if (i >= 0) lista[i].serie27 = c.serie; }
+  const fila = Object.fromEntries(UFS.map(u => [u, (base.serieD.fila[u] || []).map(n => (n === null ? -1 : por(n, u)))]));
+  const copaUF = Object.fromEntries(UFS.map(u => { const U = base.copaDoBrasil.ufs[u]; return [u, { vagas: U.estadual.vagas, ordem: U.estadual.ordem.map(n => por(n, u)), copas: U.copas.map(c => ({ vagas: c.vagas, decidida: c.decidida, ordem: c.ordem.map(n => por(n, u)) })) }]; }));
+  const regionais = base.copaDoBrasil.regionais.map(r => r.ordem.map((n, k) => por(n, r.ufs[k])));
+  for (const r of base.ranking) { const i = por(r.nome, r.uf); if (i >= 0) lista[i].carry = carregado(r); }
+  return { lista, porNome, fila, copaUF, regionais };
+}
+
+// ------------------------------------------------------------------------ vagas
+
+// Libertadores e Sul-Americana de 2028 para o Brasil. Vagas regulares: campeão da Copa do
+// Brasil e 1º a 4º do Brasileiro nos grupos; 5º do Brasileiro e vice da Copa do Brasil na
+// fase preliminar. Campeão brasileiro da Libertadores ou da Sul-Americana abre uma vaga a
+// mais nos grupos. Quem já tem vaga passa a sua adiante: a de campeão da Copa do Brasil ao
+// vice, as demais ao Brasileiro. Só entra quem está na Série A de 2028. Os seis seguintes
+// do Brasileiro vão à Sul-Americana. É o que valeu de 2026 para 2027.
+export function vagasContinentais({ ordemA, naSerieA, campeoes, copa }) {
+  const grupos = [], pre = [], tem = new Set(), via = { titulo: [], copa: [], brasileiro: [] };
+  const pode = c => c !== undefined && c >= 0 && naSerieA(c) && !tem.has(c);
+  for (const c of campeoes) if (pode(c)) { grupos.push(c); tem.add(c); via.titulo.push(c); }
+  const nGrupos = grupos.length + 5;
+  const daCopa = copa.filter(pode);
+  if (daCopa.length) { grupos.push(daCopa[0]); tem.add(daCopa[0]); via.copa.push(daCopa[0]); }
+  if (daCopa.length > 1) { pre.push(daCopa[1]); tem.add(daCopa[1]); via.copa.push(daCopa[1]); }
+  const sula = [];
+  for (const c of ordemA) {
+    if (!pode(c)) continue;
+    if (grupos.length < nGrupos) { grupos.push(c); via.brasileiro.push(c); } else if (pre.length < 2) { pre.push(c); via.brasileiro.push(c); } else if (sula.length < 6) sula.push(c); else break;
+    tem.add(c);
+  }
+  // `via`: por onde veio a vaga na Libertadores (campeão continental, Copa do Brasil ou Brasileiro)
+  return { grupos, pre, sula, via };
+}
+
+// ------------------------------------------------------------------------ simulação
+
+const PONTOS_D = [[1, 1], [2, 2], [3, 4], [5, 6], [7, 8], [9, 16], [17, 32]].map(([a, b]) => media('D', a, b));
+const PONTOS_C = { campeao: pontosDaSerie('C', 1), vice: pontosDaSerie('C', 2), sobe: media('C', 3, 4), quadrangular: media('C', 5, 8) };
+
+// entradas: as de data/2027, mais `base2028` (data/2027/base2028.json).
+export function projetar2028(entradas, { nS = N_SIMS_2028, seed = SEMENTE_2028, ajustes = AJUSTES_PADRAO } = {}) {
+  const base = entradas.base2028, cfg = cfgDe(ajustes), estado = estadoDe(entradas, { ajustes });
+  const U = universo(entradas.clubes, base), n = U.lista.length, C = Object.fromEntries(entradas.competicoes.map(c => [c.id, c]));
+  const P = {}, M = {};
+  for (const id of ['A', 'B', 'C', 'D', 'CB', 'LIB', 'SULA', 'A1']) {
+    P[id] = preparar(C[id], estado, cfg, entradas.resultados.filter(g => g.comp === id));
+    M[id] = C[id].times.map(t => (entradas.clubes[t].pais || entradas.clubes[t].vaga ? -1 : U.porNome.get(t)));
+  }
+  const ufI = U.lista.map(c => UFS.indexOf(c.uf)), cota = UFS.map(u => base.serieD.cotas[u]);
+  const copaPaulista = base.serieD.copaPaulista.map(t => U.porNome.get(t)).filter(i => i !== undefined);
+  const rnd = mulberry32(seed), rndD = mulberry32((seed ^ 0x5bd1e995) >>> 0);
+  // Final da Copa do Brasil de 2026 ainda sem resultado: cada temporada sorteia o campeão, que
+  // leva a diferença entre título e vice com o peso de 2026 (4). Gerador próprio, para o
+  // sorteio não deslocar os outros.
+  const F = base.finalDaCopa2026, rndF = mulberry32((seed ^ 0x2026c0ba) >>> 0);
+  const finalistas = F ? F.finalistas.map(f => U.porNome.get(f.nome)) : null;
+  if (F && finalistas.some(i => i === undefined)) throw new Error('ano2028: finalista da Copa do Brasil de 2026 fora do universo de clubes');
+
+  // contadores
+  const z = () => new Int32Array(n), serie = { A: z(), B: z(), C: z() }, d28 = { caiu: z(), estadual: z(), fase3: z(), ranking: z() };
+  const lib = { grupos: z(), pre: z(), titulo: z(), copa: z(), brasileiro: z() }, sula = z(), cb = { serieA: z(), campeao: z(), estadual: z(), fase2: z() };
+  const porUF = { A: new Float64Array(27), B: new Float64Array(27), C: new Float64Array(27), D: new Float64Array(27) };
+  // quantos clubes cada estado tem em cada série, temporada a temporada: `naUF` conta a temporada
+  // em curso e `histUF` guarda em quantas temporadas saiu cada número
+  const MAXUF = 48, naUF = { A: new Int16Array(27), B: new Int16Array(27), C: new Int16Array(27), D: new Int16Array(27) }, histUF = { A: new Int32Array(27 * MAXUF), B: new Int32Array(27 * MAXUF), C: new Int32Array(27 * MAXUF), D: new Int32Array(27 * MAXUF) };
+  const somaPts = new Float64Array(n), somaPos = new Float64Array(n), NPOS = 400, histPos = new Int32Array(n * NPOS);
+  // pontos do ranking de cada clube em cada temporada, em faixas de PASSO pontos
+  const PASSO = 10, NFX = 2400, histPts = new Int32Array(n * NFX);
+  let semDonoD = 0, semDonoCB = 0, semDonoC = 0; const semDonoDUF = new Float64Array(27);
+  const ufVagaD = C.D.times.map(t => UFS.indexOf(entradas.clubes[t].uf));
+  const pts = new Float64Array(n), rnc = new Float64Array(n), marca = new Uint8Array(n), ordemRnc = Array.from({ length: n }, (_, i) => i);
+  const NAC = 1, SOBE = 2, DENTRO = 4, A28 = 8, C2 = 16, PEGO = 32;
+
+  for (let s = 0; s < nS; s++) {
+    const R = {}; for (const id of ['A', 'B', 'C', 'D', 'CB', 'LIB', 'SULA', 'A1']) R[id] = temporada(P[id], rnd, rndD);
+    const u = (id, lista) => lista.map(i => M[id][i]);
+    marca.fill(0); pts.fill(0); for (const k of 'ABCD') naUF[k].fill(0);
+
+    // --- séries de 2028 e pontos de 2027 no ranking
+    const oA = u('A', R.A.ord), oB = u('B', R.B.ord), oC = u('C', R.C.ord);
+    const caiA = oA.slice(16), sobeB = u('B', R.B.ev.acesso), caiB = oB.slice(16), sobeC = u('C', R.C.ev.acesso), caiC = oC.slice(22), sobeD = u('D', R.D.ev.acesso).filter(i => i >= 0);
+    const foraDaA = new Set(caiA), foraDaB = new Set([...sobeB, ...caiB]), foraDaC = new Set([...sobeC, ...caiC]);
+    const a28 = [...oA.filter(i => !foraDaA.has(i)), ...sobeB], b28 = [...caiA, ...oB.filter(i => !foraDaB.has(i)), ...sobeC], c28 = [...caiB, ...oC.filter(i => !foraDaC.has(i)), ...sobeD];
+    for (const i of a28) { serie.A[i]++; naUF.A[ufI[i]]++; marca[i] |= NAC | A28; }
+    for (const i of b28) { serie.B[i]++; naUF.B[ufI[i]]++; marca[i] |= NAC; }
+    for (const i of c28) { serie.C[i]++; naUF.C[ufI[i]]++; marca[i] |= NAC; }
+    for (const i of sobeD) marca[i] |= SOBE;
+    // vaga em aberto da Série D que sobe: conta para o estado, sem clube
+    for (const j of R.D.ev.acesso) if (M.D[j] < 0) { naUF.C[ufVagaD[j]]++; semDonoC++; }
+    oA.forEach((i, p) => { pts[i] += pontosDaSerie('A', p + 1); });
+    oB.forEach((i, p) => { pts[i] += pontosDaSerie('B', p + 1); });
+    { const camp = M.C[R.C.ev.titulo[0]], fin = new Set(u('C', R.C.ev.final)), sobe = new Set(sobeC);
+      oC.forEach((i, p) => { pts[i] += p >= 8 ? pontosDaSerie('C', p + 1) : i === camp ? PONTOS_C.campeao : fin.has(i) ? PONTOS_C.vice : sobe.has(i) ? PONTOS_C.sobe : PONTOS_C.quadrangular; }); }
+    { // Série D: faixas da classificação geral, do campeão aos eliminados na 3ª fase; o resto vale a 23ª posição
+      const faixa = new Int8Array(P.D.n).fill(7), ev = R.D.ev;
+      for (const [k, lista] of [[6, ev.fase3], [5, ev.oitavas], [4, ev.quartas], [3, ev.acesso], [2, ev.semi], [1, ev.final], [0, ev.titulo]]) for (const i of lista) faixa[i] = k;
+      for (let i = 0; i < P.D.n; i++) if (M.D[i] >= 0) pts[M.D[i]] += faixa[i] === 7 ? pontosDaSerie('D', 23) : PONTOS_D[faixa[i]];
+    }
+    { const ev = R.CB.ev, ate = new Int8Array(P.CB.n).fill(-1), fases = ['fase1', 'fase2', 'fase3', 'fase4', 'fase5', 'oitavas', 'quartas', 'semi', 'final', 'titulo'];
+      fases.forEach((f, k) => { for (const i of ev[f]) ate[i] = k; });
+      for (let i = 0; i < P.CB.n; i++) if (M.CB[i] >= 0 && ate[i] >= 0) pts[M.CB[i]] += RNC.copa[fases[ate[i]]];
+    }
+    for (let i = 0; i < n; i++) rnc[i] = U.lista[i].carry + 5 * pts[i];
+    if (F) rnc[finalistas[rndF() < F.finalistas[0].pTitulo ? 0 : 1]] += 4 * F.pontosAMaisDoCampeao;
+    ordemRnc.sort((a, b) => rnc[b] - rnc[a] || a - b);
+    for (let p = 0; p < n; p++) { const i = ordemRnc[p]; somaPts[i] += rnc[i]; somaPos[i] += p + 1; histPos[i * NPOS + Math.min(p, NPOS - 1)]++; histPts[i * NFX + Math.min(NFX - 1, Math.floor(rnc[i] / PASSO))]++; }
+
+    // --- Série D de 2028: rebaixados da C, vagas das federações, 3ª fase da Série D, ranking
+    const paulistao = u('A1', R.A1.geral);
+    let total = 0;
+    const entra = (i, via) => { marca[i] |= DENTRO; d28[via][i]++; naUF.D[ufI[i]]++; total++; };
+    const livre = i => i >= 0 && !(marca[i] & (NAC | SOBE | DENTRO));
+    for (const i of caiC) { marca[i] &= ~NAC; entra(i, 'caiu'); }
+    for (let k = 0; k < 27; k++) {
+      let dados = 0, fila = U.fila[UFS[k]];
+      if (UFS[k] === 'SP') { // três pelo Paulistão simulado, depois a Copa Paulista (a de 2026), depois o resto do Paulistão
+        const ok = paulistao.filter(livre); fila = [...ok.slice(0, 3), ...copaPaulista, ...ok.slice(3)];
+      }
+      for (let j = 0; j < fila.length && dados < cota[k]; j++) {
+        const i = fila[j];
+        if (i === -1) { semDonoD++; semDonoDUF[k]++; naUF.D[k]++; total++; dados++; continue; } // copa estadual sem campeão nos dados
+        if (!livre(i)) continue;
+        entra(i, 'estadual'); dados++;
+      }
+      if (dados < cota[k]) { const f = cota[k] - dados; semDonoD += f; semDonoDUF[k] += f; naUF.D[k] += f; total += f; }
+    }
+    { const subiu = new Set(R.D.ev.acesso); for (const j of R.D.ev.fase3) { if (subiu.has(j)) continue; const i = M.D[j]; if (i >= 0 && livre(i)) entra(i, 'fase3'); } }
+    for (let p = 0; p < n && total < 96; p++) { const i = ordemRnc[p]; if (livre(i)) entra(i, 'ranking'); }
+
+    // --- Libertadores e Sul-Americana de 2028
+    const V = vagasContinentais({ ordemA: oA, naSerieA: i => !!(marca[i] & A28), campeoes: [M.LIB[R.LIB.ev.titulo[0]], M.SULA[R.SULA.ev.titulo[0]]],
+      copa: [M.CB[R.CB.ev.titulo[0]], M.CB[R.CB.ev.final.find(i => i !== R.CB.ev.titulo[0])]] });
+    for (const i of V.grupos) lib.grupos[i]++; for (const i of V.pre) lib.pre[i]++; for (const i of V.sula) sula[i]++;
+    for (const k of ['titulo', 'copa', 'brasileiro']) for (const i of V.via[k]) lib[k][i]++;
+
+    // --- Copa do Brasil de 2028: Série A, seis campeões, 102 vagas dos estados
+    for (const i of a28) cb.serieA[i]++;
+    const campeao = ordem => { const i = ordem.find(x => x >= 0 && !(marca[x] & (A28 | C2))); if (i !== undefined) { marca[i] |= C2; cb.campeao[i]++; } };
+    for (const r of U.regionais) campeao(r);
+    campeao([M.D[R.D.ev.titulo[0]], M.D[R.D.ev.final.find(i => i !== R.D.ev.titulo[0])]]);
+    campeao([M.C[R.C.ev.titulo[0]], M.C[R.C.ev.final.find(i => i !== R.C.ev.titulo[0])]]);
+    const pegos = [];
+    for (let k = 0; k < 27; k++) {
+      const E = U.copaUF[UFS[k]], ordem = UFS[k] === 'SP' ? paulistao : E.ordem;
+      let q = 0;
+      for (const i of ordem) { if (q >= E.vagas) break; if (i < 0 || marca[i] & (A28 | C2 | PEGO)) continue; marca[i] |= PEGO; pegos.push(i); q++; }
+      semDonoCB += E.vagas - q; // ordem do estadual mais curta que as vagas
+      for (const c of E.copas) for (let v = 0; v < c.vagas; v++) {
+        const i = c.decidida ? c.ordem.find(x => x >= 0 && !(marca[x] & (A28 | C2 | PEGO))) : undefined;
+        if (i === undefined) semDonoCB++; else { marca[i] |= PEGO; pegos.push(i); }
+      }
+    }
+    pegos.sort((a, b) => rnc[b] - rnc[a] || a - b);
+    pegos.forEach((i, k) => { cb.estadual[i]++; if (k < 66) cb.fase2[i]++; });
+    for (const k of 'ABCD') for (let x = 0; x < 27; x++) { const q = naUF[k][x]; porUF[k][x] += q; histUF[k][x * MAXUF + Math.min(q, MAXUF - 1)]++; }
+  }
+
+  // --- resultado, em percentuais
+  const pc = v => +(v / nS * 100).toFixed(2), nome = i => U.lista[i].nome, uf = i => U.lista[i].uf, todos = Array.from({ length: n }, (_, i) => i);
+  const pctl = (i, q) => { let acc = 0; const alvo = nS * q; for (let p = 0; p < NPOS; p++) { acc += histPos[i * NPOS + p]; if (acc >= alvo) return p + 1; } return NPOS; };
+  // pontos do clube no quantil q (o meio da faixa de PASSO pontos)
+  const qPts = (i, q) => { let acc = 0; const alvo = nS * q; for (let f = 0; f < NFX; f++) { acc += histPts[i * NFX + f]; if (acc >= alvo) return f * PASSO + PASSO / 2; } return NFX * PASSO; };
+  // em quantas temporadas (%) o estado teve cada número de clubes na série: { de, p: [% com `de` clubes, % com de + 1...] }, sem as pontas abaixo de 0,05%
+  const distUF = (k, x) => { const h = histUF[k].subarray(x * MAXUF, (x + 1) * MAXUF), corte = nS * 0.0005; let a = 0, b = MAXUF - 1; while (a < b && h[a] < corte) a++; while (b > a && h[b] < corte) b--; return { de: a, p: Array.from(h.subarray(a, b + 1), pc) }; };
+  const dTotal = i => d28.caiu[i] + d28.estadual[i] + d28.fase3[i] + d28.ranking[i], cbTotal = i => cb.serieA[i] + cb.campeao[i] + cb.estadual[i];
+  const em27 = Object.fromEntries(['A', 'B', 'C', 'D'].map(s => [s, UFS.map(x => Object.values(entradas.clubes).filter(c => c.serie === s && c.uf === x).length)]));
+  return {
+    nS, seed,
+    serieD: todos.filter(i => dTotal(i) > 0).sort((a, b) => dTotal(b) - dTotal(a) || somaPts[b] - somaPts[a]).map(i => ({ time: nome(i), uf: uf(i), p: pc(dTotal(i)), caiu: pc(d28.caiu[i]), estadual: pc(d28.estadual[i]), fase3: pc(d28.fase3[i]), ranking: pc(d28.ranking[i]) })),
+    semDono: { serieC: +(semDonoC / nS).toFixed(2), serieD: +(semDonoD / nS).toFixed(2), copaDoBrasil: +(semDonoCB / nS).toFixed(2) },
+    estados: UFS.map((x, k) => ({ uf: x, A: +(porUF.A[k] / nS).toFixed(2), B: +(porUF.B[k] / nS).toFixed(2), C: +(porUF.C[k] / nS).toFixed(2), D: +(porUF.D[k] / nS).toFixed(2), semDonoD: +(semDonoDUF[k] / nS).toFixed(2),
+      dist: { A: distUF('A', k), B: distUF('B', k), C: distUF('C', k), D: distUF('D', k) },
+      em2027: { A: em27.A[k], B: em27.B[k], C: em27.C[k], D: em27.D[k] } })),
+    libertadores: todos.filter(i => lib.grupos[i] + lib.pre[i] > 0).sort((a, b) => lib.grupos[b] + lib.pre[b] - lib.grupos[a] - lib.pre[a] || lib.grupos[b] - lib.grupos[a]).map(i => ({ time: nome(i), p: pc(lib.grupos[i] + lib.pre[i]), grupos: pc(lib.grupos[i]), pre: pc(lib.pre[i]), via: { titulo: pc(lib.titulo[i]), copa: pc(lib.copa[i]), brasileiro: pc(lib.brasileiro[i]) } })),
+    sulAmericana: todos.filter(i => sula[i] > 0).sort((a, b) => sula[b] - sula[a]).map(i => ({ time: nome(i), p: pc(sula[i]) })),
+    copaDoBrasil: todos.filter(i => cbTotal(i) > 0).sort((a, b) => cbTotal(b) - cbTotal(a) || cb.serieA[b] - cb.serieA[a] || somaPts[b] - somaPts[a]).map(i => ({ time: nome(i), uf: uf(i), p: pc(cbTotal(i)), serieA: pc(cb.serieA[i]), campeao: pc(cb.campeao[i]), estadual: pc(cb.estadual[i]), fase2: pc(cb.fase2[i]) })),
+    ranking: todos.filter(i => somaPts[i] > 0).sort((a, b) => somaPts[b] - somaPts[a]).map(i => ({ time: nome(i), uf: uf(i), pts: Math.round(somaPts[i] / nS), pos: +(somaPos[i] / nS).toFixed(1), p10: pctl(i, 0.1), p50: pctl(i, 0.5), p90: pctl(i, 0.9), serie: U.lista[i].serie27,
+      // já contados de 2023 a 2026 (sem a final da Copa do Brasil de 2026, se ainda falta) e o total em sete quantis: 5, 10, 25, 50, 75, 90 e 95%
+      ja: Math.round(U.lista[i].carry), q: [0.05, 0.1, 0.25, 0.5, 0.75, 0.9, 0.95].map(x => qPts(i, x)) })),
+    // de onde vêm os pontos de 2023 a 2026 e o que ainda falta decidir neles
+    rankingBase: { conferido: base.rankingConferido || null, finalDaCopa2026: F || null },
+    // o que já entrou dos estaduais de 2027 por cima da premissa "repete 2026"
+    estaduais: base.estaduais2027 || null
+  };
+}

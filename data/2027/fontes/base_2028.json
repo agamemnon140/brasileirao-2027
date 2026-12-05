@@ -1,0 +1,1773 @@
+{
+ "_obs": "Gerado por scripts/fontes/extrair_app2026.cjs; não editar. O que o app de 2026 sabe e a visão de 2028 reaproveita: a fila de cada federação para as vagas da Série D (EST_FILA_2027) e as cotas (EST_QUOTA_2027); a classificação geral de cada estadual de 2026, as copas estaduais e as copas regionais que dão vaga na Copa do Brasil (CB27_UF, CB27_REG). Os pontos do Ranking Nacional de Clubes não saem mais daqui: são refeitos dos jogos, ano a ano, em fontes/ranking_ano_a_ano.json.",
+ "origem": {
+  "app": "brasileiro-2026 v4.98",
+  "resultadosAte": "2026-12-01T04:28:08.650Z",
+  "jogosDaSerieAAcrescentados": 10,
+  "sorteios": 1500
+ },
+ "serieD": {
+  "cotas": {
+   "SP": 4,
+   "RJ": 3,
+   "MG": 3,
+   "RS": 3,
+   "PR": 3,
+   "CE": 3,
+   "GO": 3,
+   "SC": 3,
+   "BA": 3,
+   "PE": 2,
+   "AL": 2,
+   "PA": 2,
+   "MT": 2,
+   "AM": 2,
+   "RN": 2,
+   "PB": 2,
+   "MA": 2,
+   "SE": 2,
+   "DF": 2,
+   "PI": 2,
+   "ES": 2,
+   "TO": 2,
+   "AC": 2,
+   "RO": 2,
+   "RR": 2,
+   "MS": 2,
+   "AP": 2
+  },
+  "fila": {
+   "SP": [
+    "Portuguesa-SP",
+    "Capivariano",
+    "Primavera-SP",
+    "São José-SP",
+    "Noroeste",
+    "Velo Clube"
+   ],
+   "RJ": [
+    "Madureira",
+    "Bangu",
+    "Boavista",
+    "Boavista",
+    "Sampaio Corrêa-RJ",
+    "Nova Iguaçu",
+    "Maricá"
+   ],
+   "MG": [
+    "Pouso Alegre",
+    "North",
+    "URT",
+    "Tombense",
+    "Democrata GV",
+    "Itabirito"
+   ],
+   "RS": [
+    "São Luiz-RS",
+    "Novo Hamburgo",
+    "Gramadense",
+    "São José-RS",
+    "Monsoon",
+    "Guarany de Bagé",
+    "Avenida",
+    "Inter de Santa Maria"
+   ],
+   "PR": [
+    "São Joseense",
+    "Azuriz",
+    "Foz do Iguaçu",
+    "Andraus",
+    "Galo Maringá"
+   ],
+   "CE": [
+    "Ferroviário",
+    "Iguatu",
+    "Horizonte",
+    "Maracanã",
+    "Maranguape",
+    "Quixadá",
+    "Tirol"
+   ],
+   "GO": [
+    "Anapolina",
+    "ABECAT",
+    "Jataiense",
+    "CRAC",
+    "Goiatuba",
+    "Aparecidense",
+    "Centro Oeste",
+    "Inhumas"
+   ],
+   "SC": [
+    "Camboriú",
+    "Santa Catarina",
+    null,
+    "Carlos Renaux",
+    "Concórdia",
+    "Joinville"
+   ],
+   "BA": [
+    "Jacuipense",
+    "Juazeirense",
+    "Jequié",
+    "Porto",
+    "Barcelona-BA",
+    "Galícia",
+    "Bahia de Feira",
+    "Atlético-BA"
+   ],
+   "PE": [
+    "Retrô",
+    "Decisão",
+    "Maguary",
+    "Vitória das Tabocas",
+    "Jaguar"
+   ],
+   "AL": [
+    "ASA",
+    "CSA",
+    "Murici",
+    "Cruzeiro-AL",
+    "Coruripe",
+    "Penedense",
+    "CSE"
+   ],
+   "RN": [
+    "América-RN",
+    "ABC",
+    "Potiguar de Mossoró"
+   ],
+   "PB": [
+    "Campinense",
+    "Sousa",
+    "Serra Branca",
+    "Nacional de Patos",
+    "Treze",
+    "Esporte"
+   ],
+   "AM": [
+    "Nacional-AM",
+    "Manaus",
+    "Manauara",
+    "Princesa do Solimões",
+    "Parintins",
+    "Itacoatiara"
+   ],
+   "DF": [
+    "Gama",
+    "Sobradinho",
+    "Ceilândia",
+    "Samambaia"
+   ],
+   "SE": [
+    "Sergipe",
+    "Desportiva Aracaju",
+    "Lagarto",
+    "Guarany-SE",
+    "América-SE"
+   ],
+   "ES": [
+    "Porto Vitória",
+    "Rio Branco de Venda Nova"
+   ],
+   "PA": [
+    "Cametá",
+    "Castanhal",
+    "Águia de Marabá",
+    "Capitão Poço",
+    "Tuna Luso",
+    "Santa Rosa"
+   ],
+   "MT": [
+    "Mixto",
+    "Luverdense",
+    "Operário-MT",
+    "Sport Sinop",
+    "Nova Mutum",
+    "Chapada"
+   ],
+   "MA": [
+    "IAPE",
+    "Sampaio Corrêa",
+    "Moto Club",
+    "Luminense",
+    "Tuntum"
+   ],
+   "PI": [
+    "Piauí",
+    "Atlético Piauiense",
+    "Fluminense-PI",
+    "Altos",
+    "Oeirense",
+    "Teresina"
+   ],
+   "TO": [
+    "Tocantinópolis",
+    "União Araguainense",
+    "Gurupi",
+    "Capital-TO",
+    "Araguaína",
+    "Bela Vista"
+   ],
+   "AC": [
+    "Santa Cruz-AC",
+    "Rio Branco-AC",
+    "Galvez",
+    "Humaitá",
+    "Independência",
+    "Vasco-AC"
+   ],
+   "RO": [
+    "Guaporé",
+    "Rondoniense",
+    "Ji-Paraná",
+    "Porto Velho",
+    "Barcelona-RO",
+    "Genus"
+   ],
+   "RR": [
+    "GAS",
+    "Baré",
+    "São Raimundo-RR",
+    "Monte Roraima",
+    "River-RR",
+    "Progresso-RR"
+   ],
+   "MS": [
+    "Operário-MS",
+    "Bataguassu",
+    "Naviraiense",
+    "Corumbaense",
+    "Ivinhema",
+    "Dourados"
+   ],
+   "AP": [
+    "Santos-AP",
+    "São José-AP",
+    "Oratório",
+    "Independente-AP",
+    "Trem",
+    "Ypiranga-AP"
+   ]
+  },
+  "copaPaulista": [
+   "São José-SP"
+  ],
+  "comoEm2026": {
+   "SP": [
+    {
+     "clube": "Portuguesa-SP",
+     "via": "5º do Paulistão",
+     "confirmado": true
+    },
+    {
+     "clube": "Capivariano",
+     "via": "7º do Paulistão",
+     "confirmado": true
+    },
+    {
+     "clube": "Primavera-SP",
+     "via": "12º do Paulistão",
+     "confirmado": true
+    },
+    {
+     "clube": "São José-SP",
+     "via": "campeão da Copa Paulista 2026 (1×1 na ida, 0×0 e 4×3 nos pênaltis no Martins Pereira, 17/10); declarou preferir a Série D — o União São João (vice) fica com a Copa do Brasil",
+     "confirmado": true
+    },
+    {
+     "clube": "Noroeste",
+     "via": "14º do Paulistão",
+     "confirmado": true
+    },
+    {
+     "clube": "Velo Clube",
+     "via": "15º do Paulistão",
+     "confirmado": false
+    }
+   ],
+   "RJ": [
+    {
+     "clube": "Madureira",
+     "via": "4º do Carioca, semifinalista",
+     "confirmado": true
+    },
+    {
+     "clube": "Bangu",
+     "via": "6º do Carioca, vice da Taça Rio",
+     "confirmado": true
+    },
+    {
+     "clube": "Boavista",
+     "via": "campeão da Copa Rio 2026 (1×1 e 2×0 no Nova Iguaçu, 26/09), optou pela Série D; o Nova Iguaçu (vice) optou pela Copa do Brasil e o Sampaio Corrêa-RJ (3º) ficou com a Copa Sul-Sudeste",
+     "confirmado": true
+    },
+    {
+     "clube": "Boavista",
+     "via": "8º do Carioca",
+     "confirmado": false
+    },
+    {
+     "clube": "Sampaio Corrêa-RJ",
+     "via": "10º do Carioca",
+     "confirmado": false
+    },
+    {
+     "clube": "Nova Iguaçu",
+     "via": "11º do Carioca",
+     "confirmado": false
+    },
+    {
+     "clube": "Maricá",
+     "via": "12º do Carioca",
+     "confirmado": false
+    }
+   ],
+   "MG": [
+    {
+     "clube": "Pouso Alegre",
+     "via": "Módulo I, classificado à fase final",
+     "confirmado": false
+    },
+    {
+     "clube": "North",
+     "via": "campeão do Troféu Inconfidência",
+     "confirmado": true
+    },
+    {
+     "clube": "URT",
+     "via": "vice do Troféu Inconfidência",
+     "confirmado": true
+    },
+    {
+     "clube": "Tombense",
+     "via": "semifinalista do Troféu Inconfidência",
+     "confirmado": false
+    },
+    {
+     "clube": "Democrata GV",
+     "via": "Módulo I — ordem entre este e o Itabirito não confirmada",
+     "confirmado": false
+    },
+    {
+     "clube": "Itabirito",
+     "via": "Módulo I — ordem não confirmada",
+     "confirmado": false
+    }
+   ],
+   "RS": [
+    {
+     "clube": "São Luiz-RS",
+     "via": "5º do Gauchão",
+     "confirmado": true
+    },
+    {
+     "clube": "Novo Hamburgo",
+     "via": "6º do Gauchão",
+     "confirmado": true
+    },
+    {
+     "clube": "Gramadense",
+     "via": "campeão da Copa FGF",
+     "confirmado": true
+    },
+    {
+     "clube": "São José-RS",
+     "via": "8º do Gauchão",
+     "confirmado": false
+    },
+    {
+     "clube": "Monsoon",
+     "via": "9º do Gauchão",
+     "confirmado": false
+    },
+    {
+     "clube": "Guarany de Bagé",
+     "via": "10º do Gauchão",
+     "confirmado": false
+    },
+    {
+     "clube": "Avenida",
+     "via": "11º do Gauchão",
+     "confirmado": false
+    },
+    {
+     "clube": "Inter de Santa Maria",
+     "via": "12º do Gauchão",
+     "confirmado": false
+    }
+   ],
+   "PR": [
+    {
+     "clube": "São Joseense",
+     "via": "5º do Paranaense",
+     "confirmado": true
+    },
+    {
+     "clube": "Azuriz",
+     "via": "6º do Paranaense",
+     "confirmado": true
+    },
+    {
+     "clube": "Foz do Iguaçu",
+     "via": "7º do Paranaense",
+     "confirmado": true
+    },
+    {
+     "clube": "Andraus",
+     "via": "11º do Paranaense",
+     "confirmado": false
+    },
+    {
+     "clube": "Galo Maringá",
+     "via": "12º do Paranaense",
+     "confirmado": false
+    }
+   ],
+   "CE": [
+    {
+     "clube": "Ferroviário",
+     "via": "venceu a disputa de 3º do Cearense",
+     "confirmado": true
+    },
+    {
+     "clube": "Iguatu",
+     "via": "venceu a disputa de 5º do Cearense",
+     "confirmado": true
+    },
+    {
+     "clube": "Horizonte",
+     "via": "perdeu a disputa de 5º do Cearense",
+     "confirmado": true
+    },
+    {
+     "clube": "Maracanã",
+     "via": "7º do Cearense",
+     "confirmado": false
+    },
+    {
+     "clube": "Maranguape",
+     "via": "8º do Cearense",
+     "confirmado": false
+    },
+    {
+     "clube": "Quixadá",
+     "via": "9º do Cearense",
+     "confirmado": false
+    },
+    {
+     "clube": "Tirol",
+     "via": "10º do Cearense",
+     "confirmado": false
+    }
+   ],
+   "GO": [
+    {
+     "clube": "Anapolina",
+     "via": "semifinalista do Goianão, melhor elegível",
+     "confirmado": true
+    },
+    {
+     "clube": "ABECAT",
+     "via": "venceu o play-off de vagas (5º)",
+     "confirmado": true
+    },
+    {
+     "clube": "Jataiense",
+     "via": "venceu a semi do play-off (6º)",
+     "confirmado": true
+    },
+    {
+     "clube": "CRAC",
+     "via": "perdeu a semi do play-off",
+     "confirmado": false
+    },
+    {
+     "clube": "Goiatuba",
+     "via": "9º da 1ª fase do Goianão",
+     "confirmado": false
+    },
+    {
+     "clube": "Aparecidense",
+     "via": "10º da 1ª fase",
+     "confirmado": false
+    },
+    {
+     "clube": "Centro Oeste",
+     "via": "11º da 1ª fase",
+     "confirmado": false
+    },
+    {
+     "clube": "Inhumas",
+     "via": "12º da 1ª fase",
+     "confirmado": false
+    }
+   ],
+   "SC": [
+    {
+     "clube": "Camboriú",
+     "via": "Catarinense",
+     "confirmado": true
+    },
+    {
+     "clube": "Santa Catarina",
+     "via": "Catarinense",
+     "confirmado": true
+    },
+    {
+     "clube": null,
+     "via": "Copa Santa Catarina — 9 clubes em turno único (desde 29/08), 4 vão às semis; término estimado: nov/2026. Mesma regra da Copa Paulista: campeão opta entre Copa do Brasil e Série D, vice fica com a outra, e quem já tem calendário nacional é pulado (FCF). Marcílio Dias lidera, já garantido na D pela 3ª fase; Figueirense (Série C) também disputa",
+     "confirmado": true
+    },
+    {
+     "clube": "Carlos Renaux",
+     "via": "Catarinense — ordem do pool não confirmada",
+     "confirmado": false
+    },
+    {
+     "clube": "Concórdia",
+     "via": "Catarinense — ordem não confirmada",
+     "confirmado": false
+    },
+    {
+     "clube": "Joinville",
+     "via": "Catarinense — ordem não confirmada",
+     "confirmado": false
+    }
+   ],
+   "BA": [
+    {
+     "clube": "Jacuipense",
+     "via": "3º do Baiano",
+     "confirmado": true
+    },
+    {
+     "clube": "Juazeirense",
+     "via": "4º do Baiano",
+     "confirmado": true
+    },
+    {
+     "clube": "Jequié",
+     "via": "5º do Baiano",
+     "confirmado": true
+    },
+    {
+     "clube": "Porto",
+     "via": "6º do Baiano",
+     "confirmado": false
+    },
+    {
+     "clube": "Barcelona-BA",
+     "via": "7º do Baiano",
+     "confirmado": false
+    },
+    {
+     "clube": "Galícia",
+     "via": "8º do Baiano",
+     "confirmado": false
+    },
+    {
+     "clube": "Bahia de Feira",
+     "via": "9º do Baiano",
+     "confirmado": false
+    },
+    {
+     "clube": "Atlético-BA",
+     "via": "10º do Baiano",
+     "confirmado": false
+    }
+   ],
+   "PE": [
+    {
+     "clube": "Retrô",
+     "via": "3º do Pernambucano, 1º elegível",
+     "confirmado": true
+    },
+    {
+     "clube": "Decisão",
+     "via": "5º do Pernambucano",
+     "confirmado": true
+    },
+    {
+     "clube": "Maguary",
+     "via": "6º do Pernambucano",
+     "confirmado": false
+    },
+    {
+     "clube": "Vitória das Tabocas",
+     "via": "7º do Pernambucano",
+     "confirmado": false
+    },
+    {
+     "clube": "Jaguar",
+     "via": "8º do Pernambucano",
+     "confirmado": false
+    }
+   ],
+   "AL": [
+    {
+     "clube": "ASA",
+     "via": "2º do Alagoano",
+     "confirmado": true
+    },
+    {
+     "clube": "CSA",
+     "via": "3º do Alagoano",
+     "confirmado": true
+    },
+    {
+     "clube": "Murici",
+     "via": "4º do Alagoano",
+     "confirmado": true
+    },
+    {
+     "clube": "Cruzeiro-AL",
+     "via": "5º do Alagoano",
+     "confirmado": false
+    },
+    {
+     "clube": "Coruripe",
+     "via": "6º do Alagoano",
+     "confirmado": false
+    },
+    {
+     "clube": "Penedense",
+     "via": "7º do Alagoano",
+     "confirmado": false
+    },
+    {
+     "clube": "CSE",
+     "via": "8º do Alagoano",
+     "confirmado": false
+    }
+   ],
+   "RN": [
+    {
+     "clube": "América-RN",
+     "via": "campeão do Potiguar",
+     "confirmado": true
+    },
+    {
+     "clube": "ABC",
+     "via": "vice do Potiguar",
+     "confirmado": true
+    },
+    {
+     "clube": "Potiguar de Mossoró",
+     "via": "3º do Potiguar",
+     "confirmado": true
+    }
+   ],
+   "PB": [
+    {
+     "clube": "Campinense",
+     "via": "2º do Paraibano",
+     "confirmado": false
+    },
+    {
+     "clube": "Sousa",
+     "via": "3º do Paraibano",
+     "confirmado": false
+    },
+    {
+     "clube": "Serra Branca",
+     "via": "4º do Paraibano",
+     "confirmado": false
+    },
+    {
+     "clube": "Nacional de Patos",
+     "via": "5º do Paraibano",
+     "confirmado": false
+    },
+    {
+     "clube": "Treze",
+     "via": "6º do Paraibano",
+     "confirmado": false
+    },
+    {
+     "clube": "Esporte",
+     "via": "7º do Paraibano",
+     "confirmado": false
+    }
+   ],
+   "AM": [
+    {
+     "clube": "Nacional-AM",
+     "via": "campeão do Amazonense",
+     "confirmado": true
+    },
+    {
+     "clube": "Manaus",
+     "via": "3º do Amazonense, semifinalista eliminado",
+     "confirmado": true
+    },
+    {
+     "clube": "Manauara",
+     "via": "4º do Amazonense",
+     "confirmado": false
+    },
+    {
+     "clube": "Princesa do Solimões",
+     "via": "5º do Amazonense",
+     "confirmado": false
+    },
+    {
+     "clube": "Parintins",
+     "via": "6º do Amazonense",
+     "confirmado": false
+    },
+    {
+     "clube": "Itacoatiara",
+     "via": "7º do Amazonense",
+     "confirmado": false
+    }
+   ],
+   "DF": [
+    {
+     "clube": "Gama",
+     "via": "campeão do Candangão",
+     "confirmado": true
+    },
+    {
+     "clube": "Sobradinho",
+     "via": "vice do Candangão",
+     "confirmado": true
+    },
+    {
+     "clube": "Ceilândia",
+     "via": "3º — perdeu a semi para o Gama",
+     "confirmado": true
+    },
+    {
+     "clube": "Samambaia",
+     "via": "4º — perdeu a semi para o Sobradinho",
+     "confirmado": true
+    }
+   ],
+   "SE": [
+    {
+     "clube": "Sergipe",
+     "via": "campeão do Sergipano 2026",
+     "confirmado": true
+    },
+    {
+     "clube": "Desportiva Aracaju",
+     "via": "campeã da Copa do Governador 2026 (2×0 no Falcon na final, 30/08)",
+     "confirmado": true
+    },
+    {
+     "clube": "Lagarto",
+     "via": "3º do Sergipano (sucessão)",
+     "confirmado": false
+    },
+    {
+     "clube": "Guarany-SE",
+     "via": "5º do Sergipano",
+     "confirmado": false
+    },
+    {
+     "clube": "América-SE",
+     "via": "6º do Sergipano",
+     "confirmado": false
+    }
+   ],
+   "ES": [
+    {
+     "clube": "Porto Vitória",
+     "via": "campeão do Capixaba",
+     "confirmado": true
+    },
+    {
+     "clube": "Rio Branco de Venda Nova",
+     "via": "campeão da Copa ES 2026",
+     "confirmado": true
+    }
+   ],
+   "PA": [
+    {
+     "clube": "Cametá",
+     "via": "3º geral do Paraense, semifinalista",
+     "confirmado": true
+    },
+    {
+     "clube": "Castanhal",
+     "via": "4º geral do Paraense, semifinalista",
+     "confirmado": true
+    },
+    {
+     "clube": "Águia de Marabá",
+     "via": "5º geral do Paraense",
+     "confirmado": true
+    },
+    {
+     "clube": "Capitão Poço",
+     "via": "6º geral do Paraense",
+     "confirmado": true
+    },
+    {
+     "clube": "Tuna Luso",
+     "via": "7º geral do Paraense",
+     "confirmado": true
+    },
+    {
+     "clube": "Santa Rosa",
+     "via": "8º geral do Paraense",
+     "confirmado": true
+    }
+   ],
+   "MT": [
+    {
+     "clube": "Mixto",
+     "via": "campeão do Mato-Grossense (pênaltis)",
+     "confirmado": true
+    },
+    {
+     "clube": "Luverdense",
+     "via": "vice do Mato-Grossense",
+     "confirmado": true
+    },
+    {
+     "clube": "Operário-MT",
+     "via": "semifinalista, 3º da 1ª fase (CEOV)",
+     "confirmado": false
+    },
+    {
+     "clube": "Sport Sinop",
+     "via": "semifinalista, 4º da 1ª fase",
+     "confirmado": false
+    },
+    {
+     "clube": "Nova Mutum",
+     "via": "6º da 1ª fase (Cuiabá inelegível)",
+     "confirmado": false
+    },
+    {
+     "clube": "Chapada",
+     "via": "7º da 1ª fase",
+     "confirmado": false
+    }
+   ],
+   "MA": [
+    {
+     "clube": "IAPE",
+     "via": "campeão do Maranhense",
+     "confirmado": true
+    },
+    {
+     "clube": "Sampaio Corrêa",
+     "via": "3º geral — herdou do vice Maranhão AC, inelegível (Série C)",
+     "confirmado": true
+    },
+    {
+     "clube": "Moto Club",
+     "via": "semifinalista — posição frágil: a tabela pública não explica Sampaio à frente do Moto",
+     "confirmado": false
+    },
+    {
+     "clube": "Luminense",
+     "via": "5º da 1ª fase",
+     "confirmado": false
+    },
+    {
+     "clube": "Tuntum",
+     "via": "6º da 1ª fase",
+     "confirmado": false
+    }
+   ],
+   "PI": [
+    {
+     "clube": "Piauí",
+     "via": "campeão do Piauiense",
+     "confirmado": true
+    },
+    {
+     "clube": "Atlético Piauiense",
+     "via": "vice do Piauiense",
+     "confirmado": true
+    },
+    {
+     "clube": "Fluminense-PI",
+     "via": "semifinalista, 3º da 1ª fase — vaga na CdB 2027 corrobora",
+     "confirmado": false
+    },
+    {
+     "clube": "Altos",
+     "via": "semifinalista, 4º da 1ª fase",
+     "confirmado": false
+    },
+    {
+     "clube": "Oeirense",
+     "via": "5º da 1ª fase",
+     "confirmado": false
+    },
+    {
+     "clube": "Teresina",
+     "via": "6º da 1ª fase",
+     "confirmado": false
+    }
+   ],
+   "TO": [
+    {
+     "clube": "Tocantinópolis",
+     "via": "campeão do Tocantinense",
+     "confirmado": true
+    },
+    {
+     "clube": "União Araguainense",
+     "via": "vice do Tocantinense",
+     "confirmado": true
+    },
+    {
+     "clube": "Gurupi",
+     "via": "3º geral, eliminado na semifinal",
+     "confirmado": true
+    },
+    {
+     "clube": "Capital-TO",
+     "via": "4º geral",
+     "confirmado": true
+    },
+    {
+     "clube": "Araguaína",
+     "via": "5º geral",
+     "confirmado": true
+    },
+    {
+     "clube": "Bela Vista",
+     "via": "6º geral",
+     "confirmado": true
+    }
+   ],
+   "AC": [
+    {
+     "clube": "Santa Cruz-AC",
+     "via": "campeão do Acreano (1×0 na final)",
+     "confirmado": true
+    },
+    {
+     "clube": "Rio Branco-AC",
+     "via": "vice do Acreano",
+     "confirmado": true
+    },
+    {
+     "clube": "Galvez",
+     "via": "semifinalista, 1º da 1ª fase",
+     "confirmado": false
+    },
+    {
+     "clube": "Humaitá",
+     "via": "semifinalista, 2º da 1ª fase",
+     "confirmado": false
+    },
+    {
+     "clube": "Independência",
+     "via": "5º da 1ª fase",
+     "confirmado": false
+    },
+    {
+     "clube": "Vasco-AC",
+     "via": "6º da 1ª fase",
+     "confirmado": false
+    }
+   ],
+   "RO": [
+    {
+     "clube": "Guaporé",
+     "via": "campeão do Rondoniense",
+     "confirmado": true
+    },
+    {
+     "clube": "Rondoniense",
+     "via": "vice do Rondoniense",
+     "confirmado": true
+    },
+    {
+     "clube": "Ji-Paraná",
+     "via": "3º geral — vaga na CdB 2027 em 15/03 confirma",
+     "confirmado": true
+    },
+    {
+     "clube": "Porto Velho",
+     "via": "semifinalista, 2º da 1ª fase",
+     "confirmado": false
+    },
+    {
+     "clube": "Barcelona-RO",
+     "via": "5º da 1ª fase",
+     "confirmado": false
+    },
+    {
+     "clube": "Genus",
+     "via": "6º da 1ª fase",
+     "confirmado": false
+    }
+   ],
+   "RR": [
+    {
+     "clube": "GAS",
+     "via": "campeão do Roraimense (2×0 na final)",
+     "confirmado": true
+    },
+    {
+     "clube": "Baré",
+     "via": "vice do Roraimense",
+     "confirmado": true
+    },
+    {
+     "clube": "São Raimundo-RR",
+     "via": "semifinalista, 1º da 1ª fase",
+     "confirmado": false
+    },
+    {
+     "clube": "Monte Roraima",
+     "via": "semifinalista, 2º da 1ª fase",
+     "confirmado": false
+    },
+    {
+     "clube": "River-RR",
+     "via": "5º da 1ª fase",
+     "confirmado": false
+    },
+    {
+     "clube": "Progresso-RR",
+     "via": "6º da 1ª fase",
+     "confirmado": false
+    }
+   ],
+   "MS": [
+    {
+     "clube": "Operário-MS",
+     "via": "campeão do Sul-Mato-Grossense (tri invicto)",
+     "confirmado": true
+    },
+    {
+     "clube": "Bataguassu",
+     "via": "vice do Sul-Mato-Grossense",
+     "confirmado": true
+    },
+    {
+     "clube": "Naviraiense",
+     "via": "semifinalista, 1º da 1ª fase",
+     "confirmado": false
+    },
+    {
+     "clube": "Corumbaense",
+     "via": "semifinalista, 3º da 1ª fase",
+     "confirmado": false
+    },
+    {
+     "clube": "Ivinhema",
+     "via": "4º da 1ª fase",
+     "confirmado": false
+    },
+    {
+     "clube": "Dourados",
+     "via": "6º da 1ª fase",
+     "confirmado": false
+    }
+   ],
+   "AP": [
+    {
+     "clube": "Santos-AP",
+     "via": "campeão do Amapaense (4×0 na final)",
+     "confirmado": true
+    },
+    {
+     "clube": "São José-AP",
+     "via": "vice do Amapaense",
+     "confirmado": true
+    },
+    {
+     "clube": "Oratório",
+     "via": "semifinalista, 2º da 1ª fase",
+     "confirmado": false
+    },
+    {
+     "clube": "Independente-AP",
+     "via": "semifinalista, 4º da 1ª fase",
+     "confirmado": false
+    },
+    {
+     "clube": "Trem",
+     "via": "5º da 1ª fase",
+     "confirmado": false
+    },
+    {
+     "clube": "Ypiranga-AP",
+     "via": "6º da 1ª fase",
+     "confirmado": false
+    }
+   ]
+  }
+ },
+ "copaDoBrasil": {
+  "regionais": [
+   {
+    "nome": "Copa do Nordeste",
+    "ordem": [
+     "Vitória",
+     "Fortaleza",
+     "Sport",
+     "ABC"
+    ],
+    "ufs": [
+     "BA",
+     "CE",
+     "PE",
+     "RN"
+    ]
+   },
+   {
+    "nome": "Copa Norte",
+    "ordem": [
+     "Paysandu",
+     "Nacional-AM",
+     "Águia de Marabá",
+     "Porto Velho"
+    ],
+    "ufs": [
+     "PA",
+     "AM",
+     "PA",
+     "RO"
+    ]
+   },
+   {
+    "nome": "Copa Centro-Oeste",
+    "ordem": [
+     "Anápolis",
+     "Rio Branco-ES",
+     "Vila Nova",
+     "Gama"
+    ],
+    "ufs": [
+     "GO",
+     "ES",
+     "GO",
+     "DF"
+    ]
+   },
+   {
+    "nome": "Copa Sul-Sudeste",
+    "ordem": [
+     "Avaí",
+     "Chapecoense",
+     "Novorizontino",
+     "Volta Redonda"
+    ],
+    "ufs": [
+     "SC",
+     "SC",
+     "SP",
+     "RJ"
+    ]
+   }
+  ],
+  "ufs": {
+   "AC": {
+    "estadual": {
+     "nome": "Campeonato Acreano",
+     "vagas": 3,
+     "ordem": [
+      "Santa Cruz-AC",
+      "Rio Branco",
+      "Galvez",
+      "Humaitá",
+      "Independência",
+      "ADESG",
+      "São Francisco",
+      "Vasco-AC"
+     ]
+    },
+    "copas": []
+   },
+   "AL": {
+    "estadual": {
+     "nome": "Campeonato Alagoano",
+     "vagas": 3,
+     "ordem": [
+      "CRB",
+      "ASA",
+      "CSA",
+      "Murici",
+      "Cruzeiro-AL",
+      "Coruripe",
+      "Penedense",
+      "CSE"
+     ]
+    },
+    "copas": [
+     {
+      "nome": "Copa Alagoas",
+      "vagas": 1,
+      "decidida": true,
+      "ordem": [
+       "CSE",
+       "CSA",
+       "ASA",
+       "CSE",
+       "CRB"
+      ]
+     }
+    ]
+   },
+   "AM": {
+    "estadual": {
+     "nome": "Campeonato Amazonense",
+     "vagas": 4,
+     "ordem": [
+      "Nacional-AM",
+      "Amazonas",
+      "Manaus",
+      "Manauara",
+      "Princesa do Solimões",
+      "Parintins",
+      "Itacoatiara",
+      "São Raimundo-AM"
+     ]
+    },
+    "copas": []
+   },
+   "AP": {
+    "estadual": {
+     "nome": "Campeonato Amapaense de Futebol Profissional Série A",
+     "vagas": 3,
+     "ordem": [
+      "Santos-AP",
+      "São José-AP",
+      "Oratório",
+      "Independente",
+      "Trem",
+      "Ypiranga-AP",
+      "Macapá",
+      "Cristal"
+     ]
+    },
+    "copas": []
+   },
+   "BA": {
+    "estadual": {
+     "nome": "Campeonato Baiano",
+     "vagas": 4,
+     "ordem": [
+      "Bahia",
+      "Vitória",
+      "Jacuipense",
+      "Juazeirense",
+      "Jequié",
+      "Porto-BA",
+      "Barcelona-BA",
+      "Galícia",
+      "Bahia de Feira",
+      "Atlético-BA"
+     ]
+    },
+    "copas": []
+   },
+   "CE": {
+    "estadual": {
+     "nome": "Campeonato Cearense",
+     "vagas": 3,
+     "ordem": [
+      "Fortaleza",
+      "Ceará",
+      "Ferroviário",
+      "Floresta",
+      "Iguatu",
+      "Horizonte",
+      "Maranguape",
+      "Maracanã",
+      "Quixadá",
+      "Tirol"
+     ]
+    },
+    "copas": [
+     {
+      "nome": "Taça Fares Lopes",
+      "vagas": 1,
+      "decidida": false,
+      "ordem": []
+     }
+    ]
+   },
+   "DF": {
+    "estadual": {
+     "nome": "Campeonato Brasiliense",
+     "vagas": 3,
+     "ordem": [
+      "Gama",
+      "Sobradinho",
+      "Ceilândia",
+      "Samambaia",
+      "Capital",
+      "Brasiliense",
+      "Real Brasília",
+      "Paranoá",
+      "Brasília",
+      "ARUC"
+     ]
+    },
+    "copas": []
+   },
+   "ES": {
+    "estadual": {
+     "nome": "Campeonato Capixaba",
+     "vagas": 3,
+     "ordem": [
+      "Porto Vitória",
+      "Serra",
+      "Vitória-ES",
+      "Vilavelhense",
+      "Real Noroeste",
+      "Rio Branco-ES",
+      "Desportiva",
+      "Forte",
+      "Capixaba",
+      "Rio Branco VN"
+     ]
+    },
+    "copas": []
+   },
+   "GO": {
+    "estadual": {
+     "nome": "Campeonato Goiano",
+     "vagas": 4,
+     "ordem": [
+      "Goiás",
+      "Atlético-GO",
+      "Vila Nova",
+      "Anapolina",
+      "ABECAT",
+      "Jataiense",
+      "CRAC",
+      "Anápolis",
+      "Goiatuba",
+      "Aparecidense",
+      "Centro Oeste",
+      "Inhumas"
+     ]
+    },
+    "copas": []
+   },
+   "MA": {
+    "estadual": {
+     "nome": "Campeonato Maranhense",
+     "vagas": 3,
+     "ordem": [
+      "IAPE",
+      "Maranhão",
+      "Sampaio Corrêa",
+      "Moto Club",
+      "Luminense",
+      "Imperatriz",
+      "Tuntum",
+      "ITZ Sport"
+     ]
+    },
+    "copas": []
+   },
+   "MG": {
+    "estadual": {
+     "nome": "Campeonato Mineiro",
+     "vagas": 5,
+     "ordem": [
+      "Cruzeiro",
+      "Atlético-MG",
+      "América-MG",
+      "Pouso Alegre",
+      "North",
+      "URT",
+      "Tombense",
+      "Uberlândia",
+      "Betim",
+      "Itabirito",
+      "Democrata GV",
+      "Athletic"
+     ]
+    },
+    "copas": []
+   },
+   "MS": {
+    "estadual": {
+     "nome": "Campeonato Sul-Mato-Grossense",
+     "vagas": 2,
+     "ordem": [
+      "Operário-MS",
+      "Bataguassu",
+      "Naviraiense",
+      "Corumbaense",
+      "Ivinhema",
+      "Dourados",
+      "CR Aquidauana",
+      "Pantanal",
+      "Costa Rica",
+      "Águia Negra"
+     ]
+    },
+    "copas": [
+     {
+      "nome": "Copa MS",
+      "vagas": 1,
+      "decidida": false,
+      "ordem": []
+     }
+    ]
+   },
+   "MT": {
+    "estadual": {
+     "nome": "Campeonato Mato-Grossense",
+     "vagas": 3,
+     "ordem": [
+      "Mixto",
+      "Luverdense",
+      "Sport Sinop",
+      "Operário-MT",
+      "Cuiabá",
+      "Nova Mutum",
+      "Chapada",
+      "União-MT",
+      "Primavera",
+      "Várzea Grande"
+     ]
+    },
+    "copas": [
+     {
+      "nome": "Copa FMF",
+      "vagas": 1,
+      "decidida": false,
+      "ordem": []
+     }
+    ]
+   },
+   "PA": {
+    "estadual": {
+     "nome": "Campeonato Paraense",
+     "vagas": 3,
+     "ordem": [
+      "Paysandu",
+      "Remo",
+      "Cametá",
+      "Castanhal",
+      "Águia de Marabá",
+      "Capitão Poço",
+      "Tuna Luso",
+      "Santa Rosa",
+      "São Raimundo-PA",
+      "Amazônia",
+      "Bragantino-PA",
+      "São Francisco-PA"
+     ]
+    },
+    "copas": [
+     {
+      "nome": "Copa Grão-Pará",
+      "vagas": 1,
+      "decidida": true,
+      "ordem": [
+       "Capitão Poço",
+       "Capitão Poço",
+       "Castanhal",
+       "Cametá",
+       "Águia de Marabá",
+       "Tuna Luso",
+       "Santa Rosa"
+      ]
+     }
+    ]
+   },
+   "PB": {
+    "estadual": {
+     "nome": "Campeonato Paraibano",
+     "vagas": 2,
+     "ordem": [
+      "Botafogo-PB",
+      "Sousa",
+      "Campinense",
+      "Serra Branca",
+      "Nacional",
+      "Treze",
+      "Esporte de Patos",
+      "Atlético Cajazeirense",
+      "Confiança-PB",
+      "Pombal"
+     ]
+    },
+    "copas": [
+     {
+      "nome": "Copa Paraíba",
+      "vagas": 1,
+      "decidida": false,
+      "ordem": []
+     }
+    ]
+   },
+   "PE": {
+    "estadual": {
+     "nome": "Campeonato Pernambucano",
+     "vagas": 4,
+     "ordem": [
+      "Sport",
+      "Náutico",
+      "Retrô",
+      "Santa Cruz",
+      "Decisão",
+      "Maguary",
+      "Vitória das Tabocas",
+      "Jaguar"
+     ]
+    },
+    "copas": []
+   },
+   "PI": {
+    "estadual": {
+     "nome": "Campeonato Piauiense",
+     "vagas": 3,
+     "ordem": [
+      "Piauí",
+      "Atlético Piauiense",
+      "Fluminense-PI",
+      "Altos",
+      "Oeirense",
+      "Teresina",
+      "Corisabbá",
+      "Parnahyba"
+     ]
+    },
+    "copas": []
+   },
+   "PR": {
+    "estadual": {
+     "nome": "Campeonato Paranaense",
+     "vagas": 4,
+     "ordem": [
+      "Operário-PR",
+      "Londrina",
+      "Athletico-PR",
+      "Coritiba",
+      "São Joseense",
+      "Azuriz",
+      "Foz do Iguaçu",
+      "Cianorte",
+      "Maringá",
+      "FC Cascavel",
+      "Andraus",
+      "Galo Maringá"
+     ]
+    },
+    "copas": [
+     {
+      "nome": "Copa Paraná",
+      "vagas": 1,
+      "decidida": false,
+      "ordem": []
+     }
+    ]
+   },
+   "RJ": {
+    "estadual": {
+     "nome": "Campeonato Carioca",
+     "vagas": 5,
+     "ordem": [
+      "Flamengo",
+      "Fluminense",
+      "Vasco",
+      "Madureira",
+      "Botafogo",
+      "Bangu",
+      "Volta Redonda",
+      "Boavista",
+      "Portuguesa-RJ",
+      "Sampaio Corrêa-RJ",
+      "Nova Iguaçu",
+      "Maricá"
+     ]
+    },
+    "copas": [
+     {
+      "nome": "Copa Rio",
+      "vagas": 1,
+      "decidida": true,
+      "ordem": [
+       "Nova Iguaçu",
+       "Boavista",
+       "Nova Iguaçu",
+       "Sampaio Corrêa-RJ"
+      ]
+     }
+    ]
+   },
+   "RN": {
+    "estadual": {
+     "nome": "Campeonato Potiguar",
+     "vagas": 3,
+     "ordem": [
+      "América-RN",
+      "ABC",
+      "Potiguar",
+      "QFC",
+      "Laguna",
+      "Santa Cruz-RN",
+      "Potyguar Seridoense",
+      "Globo"
+     ]
+    },
+    "copas": []
+   },
+   "RO": {
+    "estadual": {
+     "nome": "Campeonato Rondoniense",
+     "vagas": 3,
+     "ordem": [
+      "Guaporé",
+      "Rondoniense",
+      "Ji-Paraná",
+      "Porto Velho",
+      "Barcelona-RO",
+      "Genus",
+      "União Cacoalense"
+     ]
+    },
+    "copas": []
+   },
+   "RR": {
+    "estadual": {
+     "nome": "Campeonato Roraimense",
+     "vagas": 3,
+     "ordem": [
+      "GAS",
+      "Baré",
+      "São Raimundo-RR",
+      "Monte Roraima",
+      "River-RR",
+      "Progresso",
+      "Rio Negro-RR",
+      "Náutico-RR",
+      "Atlético Roraima"
+     ]
+    },
+    "copas": []
+   },
+   "RS": {
+    "estadual": {
+     "nome": "Campeonato Gaúcho",
+     "vagas": 5,
+     "ordem": [
+      "Grêmio",
+      "Internacional",
+      "Juventude",
+      "Ypiranga",
+      "São Luiz-RS",
+      "Novo Hamburgo",
+      "Caxias",
+      "São José-RS",
+      "Monsoon",
+      "Guarany de Bagé",
+      "Avenida",
+      "Inter de Santa Maria"
+     ]
+    },
+    "copas": []
+   },
+   "SC": {
+    "estadual": {
+     "nome": "Campeonato Catarinense",
+     "vagas": 3,
+     "ordem": [
+      "Barra",
+      "Chapecoense",
+      "Criciúma",
+      "Camboriú",
+      "Brusque",
+      "Avaí",
+      "Santa Catarina",
+      "Concórdia",
+      "Marcílio Dias",
+      "Carlos Renaux",
+      "Figueirense",
+      "Joinville"
+     ]
+    },
+    "copas": [
+     {
+      "nome": "Copa Santa Catarina",
+      "vagas": 1,
+      "decidida": false,
+      "ordem": []
+     }
+    ]
+   },
+   "SE": {
+    "estadual": {
+     "nome": "Campeonato Sergipano",
+     "vagas": 3,
+     "ordem": [
+      "Sergipe",
+      "Confiança",
+      "Itabaiana",
+      "América de Propriá",
+      "Lagarto",
+      "Guarany-SE",
+      "Falcon",
+      "Atlético Gloriense",
+      "Dorense",
+      "Desportiva Aracaju"
+     ]
+    },
+    "copas": []
+   },
+   "SP": {
+    "estadual": {
+     "nome": "Campeonato Paulista",
+     "vagas": 5,
+     "ordem": [
+      "Palmeiras",
+      "Novorizontino",
+      "São Paulo",
+      "Corinthians",
+      "Portuguesa-SP",
+      "Red Bull Bragantino",
+      "Capivariano",
+      "Santos",
+      "Guarani",
+      "Botafogo-SP",
+      "Mirassol",
+      "Primavera-SP",
+      "São Bernardo",
+      "Noroeste",
+      "Velo Clube",
+      "Ponte Preta"
+     ]
+    },
+    "copas": [
+     {
+      "nome": "Copa Paulista",
+      "vagas": 1,
+      "decidida": true,
+      "ordem": [
+       "União São João",
+       "São José-SP",
+       "União São João"
+      ]
+     }
+    ]
+   },
+   "TO": {
+    "estadual": {
+     "nome": "Campeonato Tocantinense",
+     "vagas": 3,
+     "ordem": [
+      "Tocantinópolis",
+      "União",
+      "Gurupi",
+      "Capital-TO",
+      "Araguaína",
+      "Bela Vista",
+      "Palmas",
+      "Guaraí"
+     ]
+    },
+    "copas": []
+   }
+  }
+ }
+}

@@ -1,0 +1,14 @@
+{
+  "_obs": "Tabela da 1ª fase do Paulistão A1 2027 com mandos (time à esquerda manda) e datas-base, como a FPF divulgou. Lida da Gazeta Esportiva (publicada em 25/11/2026): https://www.gazetaesportiva.com/?p=3893752. As datas são datas-base e podem mudar. O teste confere que os 64 jogos são exatamente os 64 confrontos do sorteio de 10/11 (fontes/a1_sorteio.json, lidos de outras duas fontes).",
+  "lidoEm": "2026-12-03",
+  "rodadas": [
+    { "rodada": 1, "data": "2027-01-10", "jogos": [["Juventus", "São Bernardo"], ["Capivariano", "Palmeiras"], ["Corinthians", "Novorizontino"], ["Primavera-SP", "Botafogo-SP"], ["Ferroviária", "Portuguesa-SP"], ["Red Bull Bragantino", "Noroeste"], ["Santos", "Guarani"], ["São Paulo", "Mirassol"]] },
+    { "rodada": 2, "data": "2027-01-13", "jogos": [["Botafogo-SP", "Juventus"], ["Noroeste", "Corinthians"], ["Guarani", "Red Bull Bragantino"], ["Mirassol", "Ferroviária"], ["Novorizontino", "Capivariano"], ["Palmeiras", "Santos"], ["Portuguesa-SP", "São Paulo"], ["São Bernardo", "Primavera-SP"]] },
+    { "rodada": 3, "data": "2027-01-17", "jogos": [["Botafogo-SP", "Guarani"], ["Capivariano", "São Bernardo"], ["Primavera-SP", "Palmeiras"], ["Ferroviária", "Noroeste"], ["Novorizontino", "Red Bull Bragantino"], ["Portuguesa-SP", "Mirassol"], ["Santos", "Juventus"], ["São Paulo", "Corinthians"]] },
+    { "rodada": 4, "data": "2027-01-20", "jogos": [["Juventus", "Ferroviária"], ["Corinthians", "Capivariano"], ["Noroeste", "Primavera-SP"], ["Guarani", "Palmeiras"], ["Mirassol", "Botafogo-SP"], ["Red Bull Bragantino", "Portuguesa-SP"], ["Santos", "São Paulo"], ["São Bernardo", "Novorizontino"]] },
+    { "rodada": 5, "data": "2027-01-24", "jogos": [["Botafogo-SP", "Novorizontino"], ["Capivariano", "Red Bull Bragantino"], ["Corinthians", "Santos"], ["Guarani", "Noroeste"], ["Mirassol", "Primavera-SP"], ["Palmeiras", "Ferroviária"], ["Portuguesa-SP", "Juventus"], ["São Bernardo", "São Paulo"]] },
+    { "rodada": 6, "data": "2027-01-31", "jogos": [["Juventus", "Mirassol"], ["Noroeste", "São Bernardo"], ["Primavera-SP", "Capivariano"], ["Ferroviária", "Guarani"], ["Novorizontino", "Portuguesa-SP"], ["Palmeiras", "Corinthians"], ["Red Bull Bragantino", "Santos"], ["São Paulo", "Botafogo-SP"]] },
+    { "rodada": 7, "data": "2027-02-06", "jogos": [["Juventus", "Novorizontino"], ["Capivariano", "Noroeste"], ["Corinthians", "Primavera-SP"], ["Guarani", "Mirassol"], ["Red Bull Bragantino", "Ferroviária"], ["Santos", "Portuguesa-SP"], ["São Bernardo", "Botafogo-SP"], ["São Paulo", "Palmeiras"]] },
+    { "rodada": 8, "data": "2027-02-14", "jogos": [["Botafogo-SP", "Corinthians"], ["Noroeste", "Juventus"], ["Primavera-SP", "Guarani"], ["Ferroviária", "São Bernardo"], ["Mirassol", "Santos"], ["Novorizontino", "São Paulo"], ["Palmeiras", "Red Bull Bragantino"], ["Portuguesa-SP", "Capivariano"]] }
+  ]
+}

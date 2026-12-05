@@ -1,0 +1,745 @@
+{
+ "_obs": "Gerado por scripts/fontes/extrair_app2026.cjs; não editar. Projeção do app de 2026 para a Série D de 2027: os 96 clubes (regra de alocação do regulamento) e os 16 grupos montados por geografia. NÃO é a lista nem o sorteio da CBF, que saem perto de março. `p` é a chance de o clube estar na Série D de 2027 segundo o app (100 = vaga certa).",
+ "origem": {
+  "app": "brasileiro-2026 v4.98",
+  "resultadosAte": "2026-12-01T04:28:08.650Z",
+  "jogosDaSerieAAcrescentados": 10,
+  "sorteios": 1500
+ },
+ "grupos": [
+  {
+   "id": "A1",
+   "regiao": "RR+AM+AP",
+   "times": [
+    {
+     "nome": "Manaus",
+     "uf": "AM",
+     "p": 100,
+     "jogouD2026": true
+    },
+    {
+     "nome": "Manauara",
+     "uf": "AM",
+     "p": 100,
+     "jogouD2026": true
+    },
+    {
+     "nome": "Santos-AP",
+     "uf": "AP",
+     "p": 100,
+     "jogouD2026": false
+    },
+    {
+     "nome": "GAS",
+     "uf": "RR",
+     "p": 100,
+     "jogouD2026": true
+    },
+    {
+     "nome": "Baré",
+     "uf": "RR",
+     "p": 100,
+     "jogouD2026": false
+    },
+    {
+     "nome": "São Raimundo-RR",
+     "uf": "RR",
+     "p": 100,
+     "jogouD2026": true
+    }
+   ]
+  },
+  {
+   "id": "A2",
+   "regiao": "AC+RO",
+   "times": [
+    {
+     "nome": "Santa Cruz-AC",
+     "uf": "AC",
+     "p": 100,
+     "jogouD2026": false
+    },
+    {
+     "nome": "Rio Branco-AC",
+     "uf": "AC",
+     "p": 100,
+     "jogouD2026": false
+    },
+    {
+     "nome": "Humaitá",
+     "uf": "AC",
+     "p": 100,
+     "jogouD2026": true
+    },
+    {
+     "nome": "Guaporé",
+     "uf": "RO",
+     "p": 100,
+     "jogouD2026": true
+    },
+    {
+     "nome": "Rondoniense",
+     "uf": "RO",
+     "p": 100,
+     "jogouD2026": false
+    },
+    {
+     "nome": "Porto Velho",
+     "uf": "RO",
+     "p": 100,
+     "jogouD2026": true
+    }
+   ]
+  },
+  {
+   "id": "A3",
+   "regiao": "DF+GO",
+   "times": [
+    {
+     "nome": "Sobradinho",
+     "uf": "DF",
+     "p": 100,
+     "jogouD2026": false
+    },
+    {
+     "nome": "Ceilândia",
+     "uf": "DF",
+     "p": 100,
+     "jogouD2026": true
+    },
+    {
+     "nome": "Capital",
+     "uf": "DF",
+     "p": 100,
+     "jogouD2026": true
+    },
+    {
+     "nome": "Anapolina",
+     "uf": "GO",
+     "p": 100,
+     "jogouD2026": false
+    },
+    {
+     "nome": "ABECAT",
+     "uf": "GO",
+     "p": 100,
+     "jogouD2026": true
+    },
+    {
+     "nome": "Jataiense",
+     "uf": "GO",
+     "p": 100,
+     "jogouD2026": false
+    }
+   ]
+  },
+  {
+   "id": "A4",
+   "regiao": "MS+MT+TO",
+   "times": [
+    {
+     "nome": "Operário-MS",
+     "uf": "MS",
+     "p": 100,
+     "jogouD2026": true
+    },
+    {
+     "nome": "Bataguassu",
+     "uf": "MS",
+     "p": 100,
+     "jogouD2026": false
+    },
+    {
+     "nome": "Ivinhema",
+     "uf": "MS",
+     "p": 100,
+     "jogouD2026": true
+    },
+    {
+     "nome": "Mixto",
+     "uf": "MT",
+     "p": 100,
+     "jogouD2026": true
+    },
+    {
+     "nome": "Luverdense",
+     "uf": "MT",
+     "p": 100,
+     "jogouD2026": true
+    },
+    {
+     "nome": "Tocantinópolis",
+     "uf": "TO",
+     "p": 100,
+     "jogouD2026": true
+    }
+   ]
+  },
+  {
+   "id": "A5",
+   "regiao": "PA+AP+TO",
+   "times": [
+    {
+     "nome": "São José-AP",
+     "uf": "AP",
+     "p": 100,
+     "jogouD2026": false
+    },
+    {
+     "nome": "Trem",
+     "uf": "AP",
+     "p": 100,
+     "jogouD2026": true
+    },
+    {
+     "nome": "Cametá",
+     "uf": "PA",
+     "p": 100,
+     "jogouD2026": false
+    },
+    {
+     "nome": "Castanhal",
+     "uf": "PA",
+     "p": 100,
+     "jogouD2026": false
+    },
+    {
+     "nome": "Águia de Marabá",
+     "uf": "PA",
+     "p": 100,
+     "jogouD2026": true
+    },
+    {
+     "nome": "União Araguainense",
+     "uf": "TO",
+     "p": 100,
+     "jogouD2026": false
+    }
+   ]
+  },
+  {
+   "id": "A6",
+   "regiao": "MA+CE+PA+PI",
+   "times": [
+    {
+     "nome": "Ferroviário",
+     "uf": "CE",
+     "p": 100,
+     "jogouD2026": true
+    },
+    {
+     "nome": "IAPE",
+     "uf": "MA",
+     "p": 100,
+     "jogouD2026": true
+    },
+    {
+     "nome": "Sampaio Corrêa",
+     "uf": "MA",
+     "p": 100,
+     "jogouD2026": true
+    },
+    {
+     "nome": "Imperatriz",
+     "uf": "MA",
+     "p": 100,
+     "jogouD2026": true
+    },
+    {
+     "nome": "Tuna Luso",
+     "uf": "PA",
+     "p": 100,
+     "jogouD2026": true
+    },
+    {
+     "nome": "Piauí",
+     "uf": "PI",
+     "p": 100,
+     "jogouD2026": true
+    }
+   ]
+  },
+  {
+   "id": "A7",
+   "regiao": "CE+PI",
+   "times": [
+    {
+     "nome": "Iguatu",
+     "uf": "CE",
+     "p": 100,
+     "jogouD2026": true
+    },
+    {
+     "nome": "Horizonte",
+     "uf": "CE",
+     "p": 100,
+     "jogouD2026": false
+    },
+    {
+     "nome": "Maracanã",
+     "uf": "CE",
+     "p": 100,
+     "jogouD2026": true
+    },
+    {
+     "nome": "Atlético Piauiense",
+     "uf": "PI",
+     "p": 100,
+     "jogouD2026": false
+    },
+    {
+     "nome": "Altos",
+     "uf": "PI",
+     "p": 100,
+     "jogouD2026": true
+    },
+    {
+     "nome": "Fluminense-PI",
+     "uf": "PI",
+     "p": 100,
+     "jogouD2026": true
+    }
+   ]
+  },
+  {
+   "id": "A8",
+   "regiao": "PB+RN+PE",
+   "times": [
+    {
+     "nome": "Campinense",
+     "uf": "PB",
+     "p": 100,
+     "jogouD2026": false
+    },
+    {
+     "nome": "Sousa",
+     "uf": "PB",
+     "p": 100,
+     "jogouD2026": true
+    },
+    {
+     "nome": "Serra Branca",
+     "uf": "PB",
+     "p": 100,
+     "jogouD2026": true
+    },
+    {
+     "nome": "Retrô",
+     "uf": "PE",
+     "p": 100,
+     "jogouD2026": true
+    },
+    {
+     "nome": "América-RN",
+     "uf": "RN",
+     "p": 100,
+     "jogouD2026": true
+    },
+    {
+     "nome": "Potiguar de Mossoró",
+     "uf": "RN",
+     "p": 100,
+     "jogouD2026": false
+    }
+   ]
+  },
+  {
+   "id": "A9",
+   "regiao": "AL+PE+PB+SE",
+   "times": [
+    {
+     "nome": "CSA",
+     "uf": "AL",
+     "p": 100,
+     "jogouD2026": true
+    },
+    {
+     "nome": "Murici",
+     "uf": "AL",
+     "p": 100,
+     "jogouD2026": false
+    },
+    {
+     "nome": "Treze",
+     "uf": "PB",
+     "p": 100,
+     "jogouD2026": true
+    },
+    {
+     "nome": "Decisão",
+     "uf": "PE",
+     "p": 100,
+     "jogouD2026": true
+    },
+    {
+     "nome": "Maguary",
+     "uf": "PE",
+     "p": 100,
+     "jogouD2026": true
+    },
+    {
+     "nome": "Itabaiana",
+     "uf": "SE",
+     "p": 100,
+     "jogouD2026": false
+    }
+   ]
+  },
+  {
+   "id": "A10",
+   "regiao": "BA+SE",
+   "times": [
+    {
+     "nome": "Jacuipense",
+     "uf": "BA",
+     "p": 100,
+     "jogouD2026": true
+    },
+    {
+     "nome": "Juazeirense",
+     "uf": "BA",
+     "p": 100,
+     "jogouD2026": true
+    },
+    {
+     "nome": "Jequié",
+     "uf": "BA",
+     "p": 100,
+     "jogouD2026": false
+    },
+    {
+     "nome": "Confiança",
+     "uf": "SE",
+     "p": 100,
+     "jogouD2026": false
+    },
+    {
+     "nome": "Sergipe",
+     "uf": "SE",
+     "p": 100,
+     "jogouD2026": true
+    },
+    {
+     "nome": "Desportiva Aracaju",
+     "uf": "SE",
+     "p": 100,
+     "jogouD2026": false
+    }
+   ]
+  },
+  {
+   "id": "A11",
+   "regiao": "PR+GO+DF",
+   "times": [
+    {
+     "nome": "Brasiliense",
+     "uf": "DF",
+     "p": 100,
+     "jogouD2026": true
+    },
+    {
+     "nome": "CRAC",
+     "uf": "GO",
+     "p": 100,
+     "jogouD2026": true
+    },
+    {
+     "nome": "Aparecidense",
+     "uf": "GO",
+     "p": 100,
+     "jogouD2026": true
+    },
+    {
+     "nome": "São Joseense",
+     "uf": "PR",
+     "p": 100,
+     "jogouD2026": true
+    },
+    {
+     "nome": "Azuriz",
+     "uf": "PR",
+     "p": 100,
+     "jogouD2026": true
+    },
+    {
+     "nome": "Foz do Iguaçu",
+     "uf": "PR",
+     "p": 100,
+     "jogouD2026": false
+    }
+   ]
+  },
+  {
+   "id": "A12",
+   "regiao": "MG+ES+RJ",
+   "times": [
+    {
+     "nome": "Porto Vitória",
+     "uf": "ES",
+     "p": 100,
+     "jogouD2026": false
+    },
+    {
+     "nome": "Rio Branco de Venda Nova",
+     "uf": "ES",
+     "p": 100,
+     "jogouD2026": false
+    },
+    {
+     "nome": "Pouso Alegre",
+     "uf": "MG",
+     "p": 100,
+     "jogouD2026": true
+    },
+    {
+     "nome": "North",
+     "uf": "MG",
+     "p": 100,
+     "jogouD2026": false
+    },
+    {
+     "nome": "URT",
+     "uf": "MG",
+     "p": 100,
+     "jogouD2026": false
+    },
+    {
+     "nome": "Madureira",
+     "uf": "RJ",
+     "p": 100,
+     "jogouD2026": true
+    }
+   ]
+  },
+  {
+   "id": "A13",
+   "regiao": "SP+MG+RJ",
+   "times": [
+    {
+     "nome": "Betim",
+     "uf": "MG",
+     "p": 100,
+     "jogouD2026": true
+    },
+    {
+     "nome": "Tombense",
+     "uf": "MG",
+     "p": 100,
+     "jogouD2026": true
+    },
+    {
+     "nome": "Bangu",
+     "uf": "RJ",
+     "p": 100,
+     "jogouD2026": false
+    },
+    {
+     "nome": "Portuguesa-SP",
+     "uf": "SP",
+     "p": 100,
+     "jogouD2026": true
+    },
+    {
+     "nome": "Capivariano",
+     "uf": "SP",
+     "p": 100,
+     "jogouD2026": false
+    },
+    {
+     "nome": "Primavera-SP",
+     "uf": "SP",
+     "p": 100,
+     "jogouD2026": false
+    }
+   ]
+  },
+  {
+   "id": "A14",
+   "regiao": "RJ+SP",
+   "times": [
+    {
+     "nome": "Boavista",
+     "uf": "RJ",
+     "p": 100,
+     "jogouD2026": false
+    },
+    {
+     "nome": "Portuguesa-RJ",
+     "uf": "RJ",
+     "p": 100,
+     "jogouD2026": true
+    },
+    {
+     "nome": "Nova Iguaçu",
+     "uf": "RJ",
+     "p": 100,
+     "jogouD2026": true
+    },
+    {
+     "nome": "São José-SP",
+     "uf": "SP",
+     "p": 100,
+     "jogouD2026": false
+    },
+    {
+     "nome": "XV de Piracicaba",
+     "uf": "SP",
+     "p": 100,
+     "jogouD2026": true
+    },
+    {
+     "nome": "Velo Clube",
+     "uf": "SP",
+     "p": 100,
+     "jogouD2026": true
+    }
+   ]
+  },
+  {
+   "id": "A15",
+   "regiao": "RS+SC",
+   "times": [
+    {
+     "nome": "São Luiz-RS",
+     "uf": "RS",
+     "p": 100,
+     "jogouD2026": true
+    },
+    {
+     "nome": "Novo Hamburgo",
+     "uf": "RS",
+     "p": 100,
+     "jogouD2026": false
+    },
+    {
+     "nome": "Gramadense",
+     "uf": "RS",
+     "p": 100,
+     "jogouD2026": false
+    },
+    {
+     "nome": "Camboriú",
+     "uf": "SC",
+     "p": 100,
+     "jogouD2026": false
+    },
+    {
+     "nome": "Santa Catarina",
+     "uf": "SC",
+     "p": 100,
+     "jogouD2026": true
+    },
+    {
+     "nome": "Marcílio Dias",
+     "uf": "SC",
+     "p": 100,
+     "jogouD2026": true
+    }
+   ]
+  },
+  {
+   "id": "A16",
+   "regiao": "RS+PR+SC",
+   "times": [
+    {
+     "nome": "Cianorte",
+     "uf": "PR",
+     "p": 100,
+     "jogouD2026": true
+    },
+    {
+     "nome": "FC Cascavel",
+     "uf": "PR",
+     "p": 100,
+     "jogouD2026": true
+    },
+    {
+     "nome": "São José-RS",
+     "uf": "RS",
+     "p": 100,
+     "jogouD2026": true
+    },
+    {
+     "nome": "Brasil-RS",
+     "uf": "RS",
+     "p": 100,
+     "jogouD2026": true
+    },
+    {
+     "nome": "Guarany de Bagé",
+     "uf": "RS",
+     "p": 100,
+     "jogouD2026": true
+    },
+    {
+     "nome": null,
+     "uf": "SC",
+     "p": 0,
+     "jogouD2026": false
+    }
+   ]
+  }
+ ],
+ "bolha": [
+  {
+   "nome": "Operário-MT",
+   "uf": "MT",
+   "posicaoNoRanking": 103
+  },
+  {
+   "nome": "Água Santa",
+   "uf": "SP",
+   "posicaoNoRanking": 105
+  },
+  {
+   "nome": "União-MT",
+   "uf": "MT",
+   "posicaoNoRanking": 106
+  },
+  {
+   "nome": "Real Noroeste",
+   "uf": "ES",
+   "posicaoNoRanking": 108
+  },
+  {
+   "nome": "Parnahyba",
+   "uf": "PI",
+   "posicaoNoRanking": 110
+  },
+  {
+   "nome": "Joinville",
+   "uf": "SC",
+   "posicaoNoRanking": 111
+  },
+  {
+   "nome": "Independência",
+   "uf": "AC",
+   "posicaoNoRanking": 113
+  },
+  {
+   "nome": "Lagarto",
+   "uf": "SE",
+   "posicaoNoRanking": 114
+  },
+  {
+   "nome": "Atlético-CE",
+   "uf": "CE",
+   "posicaoNoRanking": 115
+  },
+  {
+   "nome": "Atlético-BA",
+   "uf": "BA",
+   "posicaoNoRanking": 117
+  },
+  {
+   "nome": "Rio Branco-ES",
+   "uf": "ES",
+   "posicaoNoRanking": 119
+  },
+  {
+   "nome": "Moto Club",
+   "uf": "MA",
+   "posicaoNoRanking": 121
+  }
+ ]
+}
