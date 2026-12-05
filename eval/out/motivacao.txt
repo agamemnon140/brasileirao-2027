@@ -1,0 +1,25 @@
+O clube sem objetivo rende menos? Série A 2007–2026, 15198 jogos-clube; 169 sem objetivo (1.1%)
+Clubes sem objetivo por rodada (%): 20ª 0 · 22ª 0 · 24ª 0 · 26ª 0 · 28ª 0 · 30ª 0 · 32ª 0 · 34ª 0 · 36ª 1.5 · 38ª 28.1
+
+Sem objetivo na prática: 655 jogos-clube (4.3%); por rodada (%): 20ª 0 · 22ª 0 · 24ª 0.3 · 26ª 0.5 · 28ª 2 · 30ª 5.8 · 32ª 9 · 34ª 17.5 · 36ª 22.8 · 38ª 33.4
+
+o próprio clube sem objetivo (conta matemática):
+  A, dentro do clube-ano: +0.085 pts/jogo [-0.097; +0.273] · 169 jogos marcados em 112 clubes-ano · 2007–16 +0.139 · 2017–26 +0.043
+  B, rodadas 29–38: +0.071 pts/jogo [-0.120; +0.262] · 169 de 3998 jogos-clube marcados · 2007–16 +0.122 · 2017–26 +0.029
+  → não existe pela régua
+
+o adversário sem objetivo (conta matemática):
+  A, dentro do clube-ano: -0.009 pts/jogo [-0.205; +0.180] · 169 jogos marcados em 150 clubes-ano · 2007–16 -0.035 · 2017–26 +0.011
+  B, rodadas 29–38: -0.032 pts/jogo [-0.230; +0.164] · 169 de 3998 jogos-clube marcados · 2007–16 -0.051 · 2017–26 -0.018
+  → não existe pela régua
+
+o próprio clube sem objetivo na prática:
+  A, dentro do clube-ano: -0.023 pts/jogo [-0.113; +0.068] · 655 jogos marcados em 151 clubes-ano · 2007–16 -0.076 · 2017–26 +0.022
+  B, rodadas 29–38: -0.052 pts/jogo [-0.155; +0.048] · 631 de 3998 jogos-clube marcados · 2007–16 -0.113 · 2017–26 +0.002
+  → não existe pela régua
+
+o adversário sem objetivo na prática:
+  A, dentro do clube-ano: +0.029 pts/jogo [-0.072; +0.126] · 655 jogos marcados em 356 clubes-ano · 2007–16 +0.056 · 2017–26 +0.006
+  B, rodadas 29–38: +0.031 pts/jogo [-0.074; +0.134] · 631 de 3998 jogos-clube marcados · 2007–16 +0.071 · 2017–26 -0.007
+  → não existe pela régua
+
