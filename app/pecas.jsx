@@ -222,18 +222,28 @@ export function Escada({ linhas, comp, favorito, uma = false }) {
   );
 }
 
-// Em que posição termina, em miniatura: uma barra por posição, na cor da zona.
-export function MiniPosicoes({ linhas, comp, favorito }) {
-  const tom = p => comp.zonas.find(z => z.id !== 'titulo' && p >= z.de && p <= z.ate)?.tom || 'neutro';
+// A barra de posição sob o mouse (ou o dedo): devolve a posição (1 = primeiro) e os eventos para
+// a caixa das barras. `reversa`: as barras vão do último (à esquerda) ao primeiro.
+export function usePosicaoSob(n, reversa = false) {
+  const [foco, setFoco] = useState(null);
+  const ler = e => { const r = e.currentTarget.getBoundingClientRect(), k = Math.max(0, Math.min(n - 1, Math.floor(((e.clientX - r.left) / r.width) * n))); setFoco(reversa ? n - k : k + 1); };
+  return { foco, eventos: { onPointerMove: ler, onPointerDown: ler, onPointerLeave: e => { if (e.pointerType === 'mouse') setFoco(null); } } };
+}
+
+// Em que posição termina, em miniatura: uma barra por posição, na cor da zona. Com o mouse (ou
+// o dedo) sobre uma barra, o número à direita passa a ser a chance daquela posição.
+function LinhaMiniPosicoes({ l, tom, favorito }) {
+  const max = Math.max(...l.posF), tot = l.posF.reduce((a, b) => a + b, 0), { foco, eventos } = usePosicaoSob(l.posF.length);
+  let acc = 0, m = l.posF.length; for (let i = 0; i < l.posF.length; i++) { acc += l.posF[i]; if (acc >= tot / 2) { m = i + 1; break; } }
   return (
-    <div className="mp">
-      {linhas.map(l => { const max = Math.max(...l.posF), tot = l.posF.reduce((a, b) => a + b, 0); let acc = 0, m = l.posF.length; for (let i = 0; i < l.posF.length; i++) { acc += l.posF[i]; if (acc >= tot / 2) { m = i + 1; break; } } return (
-        <div key={l.time} className={`mp-linha${l.time === favorito ? ' favorito' : ''}`} role="img" aria-label={`${l.time}: na temporada do meio, ${m}º`}>
-          <span className="mp-nome"><Nome t={l.time} /></span>
-          <div className="posicoes mini">{l.posF.map((v, i) => <i key={i} className={tom(i + 1)} style={{ height: `${Math.max(4, (v / max) * 100)}%` }} title={`${i + 1}º: ${pct(v)}%`} />)}</div>
-          <span className="mp-num">{m}º</span>
-        </div>
-      ); })}
+    <div className={`mp-linha${l.time === favorito ? ' favorito' : ''}`} role="img" aria-label={`${l.time}: na temporada do meio, ${m}º`}>
+      <span className="mp-nome"><Nome t={l.time} /></span>
+      <div className="posicoes mini" {...eventos}>{l.posF.map((v, i) => <i key={i} className={`${tom(i + 1)}${foco === i + 1 ? ' foco' : ''}`} style={{ height: `${Math.max(4, (v / max) * 100)}%` }} title={`${i + 1}º: ${pct(v)}%`} />)}</div>
+      <span className={`mp-num${foco ? ' lendo' : ''}`}>{foco ? <>{foco}º <b>{pct(l.posF[foco - 1])}%</b></> : `${m}º`}</span>
     </div>
   );
+}
+export function MiniPosicoes({ linhas, comp, favorito }) {
+  const tom = p => comp.zonas.find(z => z.id !== 'titulo' && p >= z.de && p <= z.ate)?.tom || 'neutro';
+  return <div className="mp">{linhas.map(l => <LinhaMiniPosicoes key={l.time} l={l} tom={tom} favorito={favorito} />)}</div>;
 }

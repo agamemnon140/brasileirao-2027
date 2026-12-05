@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { ENTRADAS, PUBLICADA, COMPETICOES, CALENDARIO } from './dados.js';
 import { colunasDe, valorDe, comNumeros, composicao2028, AJUSTES_PADRAO, mesmoModelo } from '../engine/projecao.mjs';
-import { pct, num1, num2, dataHoraBR, diaBR, curto, Nome, Escudo, useOrdem, ThOrd, DICA_ORDEM, Troca, EscolherClubePorSerie, Barras, Chance, FaixaPontos, eixoDePontos, Escada, CADEIA } from './pecas.jsx';
+import { pct, num1, num2, dataHoraBR, diaBR, curto, Nome, Escudo, useOrdem, ThOrd, DICA_ORDEM, Troca, EscolherClubePorSerie, Barras, Chance, FaixaPontos, eixoDePontos, Escada, CADEIA, usePosicaoSob } from './pecas.jsx';
 
 const ord = n => `${n}º`, ordF = n => `${n}ª`, mil = v => Math.round(v).toLocaleString('pt-BR');
 const C2028 = composicao2028(ENTRADAS, PUBLICADA);
@@ -16,13 +16,13 @@ const linhaDe = (id, t) => PUBLICADA.competicoes[id]?.linhas.find(y => y.time ==
 // como na faixa de pontos e no "até onde vai" das copas (pedido do dono, 05/12).
 function Posicoes({ comp, linha }) {
   const max = Math.max(...linha.posF), tom = p => comp.zonas.find(z => z.id !== 'titulo' && p >= z.de && p <= z.ate)?.tom || 'neutro', n = linha.posF.length;
-  const maisProvavel = linha.posF.indexOf(max) + 1;
+  const maisProvavel = linha.posF.indexOf(max) + 1, { foco, eventos } = usePosicaoSob(n, true);
   return (
     <div className="posicoes-caixa">
-      <div className="posicoes" role="img" aria-label={`Posição do ${linha.time} na ${comp.nome} de 2027: a mais provável é a ${ordF(maisProvavel)}, com ${num1(max)}%`}>
-        {linha.posF.map((v, i) => [v, i + 1]).reverse().map(([v, p]) => <i key={p} className={tom(p)} style={{ height: `${Math.max(3, v / max * 100)}%` }} title={`${ord(p)}: ${num1(v)}%`} />)}
+      <div className="posicoes" {...eventos} role="img" aria-label={`Posição do ${linha.time} na ${comp.nome} de 2027: a mais provável é a ${ordF(maisProvavel)}, com ${num1(max)}%`}>
+        {linha.posF.map((v, i) => [v, i + 1]).reverse().map(([v, p]) => <i key={p} className={`${tom(p)}${foco === p ? ' foco' : ''}`} style={{ height: `${Math.max(3, v / max * 100)}%` }} title={`${ord(p)}: ${num1(v)}%`} />)}
       </div>
-      <div className="posicoes-eixo"><span>{ord(n)}</span><span>1º</span></div>
+      <div className="posicoes-eixo"><span>{ord(n)}</span><span className="leitura" aria-live="polite">{foco ? <>{ord(foco)}: <b>{num1(linha.posF[foco - 1])}%</b></> : `mais provável: ${ord(maisProvavel)} (${num1(max)}%)`}</span><span>1º</span></div>
     </div>
   );
 }
@@ -133,7 +133,7 @@ export function Clube({ favorito, setFavorito, abrir }) {
               {x.tipo !== 'copa' && <div className="metrica"><b>{num1(l.pts)}</b><span>{x.grupos ? 'pontos no grupo' : 'pontos'}</span></div>}
               {cols.map(col => <div className="metrica" key={col.id}><b>{pct(valorDe(l, col))}%</b><span>{curto(col)}</span></div>)}
             </div>
-            {x.tipo === 'liga' && !x.grupos && <><Posicoes comp={x} linha={l} /><p className="pequeno apagado" style={{ margin: '4px 0 0' }}>Em que posição termina.</p></>}
+            {x.tipo === 'liga' && !x.grupos && <><Posicoes comp={x} linha={l} /><p className="pequeno apagado" style={{ margin: '4px 0 0' }}>Em que posição termina. Passe o mouse ou o dedo nas barras para ver a chance de cada posição.</p></>}
             {x.tipo !== 'copa' && l.p90 > 0 && <><FaixaPontos linhas={[l]} comp={x} cortes={x.grupos ? [] : PUBLICADA.competicoes[x.id].cortes} eixo={eixoDePontos(PUBLICADA.competicoes[x.id].linhas.filter(y => y.p90 > 0))} favorito={favorito} uma /><p className="pequeno apagado" style={{ margin: '4px 0 0' }}>Pontos{x.grupos ? ' no grupo' : ''}: de {l.p10} a {l.p90} em 8 de cada 10 temporadas; {l.p50} na do meio.{!x.grupos && PUBLICADA.competicoes[x.id].cortes.length ? ' As linhas são os pontos que costumam bastar para cada zona.' : ''}</p></>}
             {CADEIA[x.formato] && <Escada linhas={[l]} comp={x} favorito={favorito} uma />}
             {x.depende && !entraDireto(x) && <p className="pequeno apagado">Só nas temporadas em que o {favorito} cai da Libertadores: eliminado na Fase 3 ou terceiro do grupo.</p>}
