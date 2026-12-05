@@ -344,12 +344,12 @@ function DetalheEstado({ e }) {
     <>
       <h4>{NOME_UF[e.uf]}: quantos clubes em cada série de 2028</h4>
       <div className="cartoes estreitos">
-        {[...'ABCD'].map(s => { const d = e.dist[s], hoje = e.em2027[s]; return (
+        {[...'ABCD', ...(e.dist.T ? ['T'] : [])].map(s => { const d = e.dist[s], hoje = s === 'T' ? [...'ABCD'].reduce((a, k) => a + e.em2027[k], 0) : e.em2027[s], media = s === 'T' ? e.A + e.B + e.C + e.D : e[s]; return (
           <div className="cartao" key={s}>
-            <h3>Série {s}</h3>
+            <h3>{s === 'T' ? 'Total (A a D)' : `Série ${s}`}</h3>
             {d.p.length === 1 ? <p className="pequeno" style={{ margin: 0 }}>{d.de === 0 ? 'Nenhum clube' : `${d.de} ${d.de === 1 ? 'clube' : 'clubes'}`} em todas as temporadas sorteadas.</p>
               : <Barras linhas={d.p.map((v, i) => [`${d.de + i} ${d.de + i === 1 ? 'clube' : 'clubes'}`, v, s === 'D' || d.de + i === hoje ? 'neutro' : d.de + i > hoje ? '' : 'ruim']).filter(x => x[1] >= 0.5)} />}
-            <p className="pequeno apagado" style={{ margin: '6px 0 0' }}>Em 2027 {hoje === 1 ? 'é' : 'são'} {hoje}; a média das temporadas é {num1(e[s])}.{d.p.some(v => v < 0.5) ? ' Números com menos de 0,5% de chance ficam fora.' : ''}</p>
+            <p className="pequeno apagado" style={{ margin: '6px 0 0' }}>Em 2027 {hoje === 1 ? 'é' : 'são'} {hoje}; a média das temporadas é {num1(media)}.{s === 'T' ? ' Conta as vagas da Série D ainda sem dono nos dados.' : ''}{d.p.some(v => v < 0.5) ? ' Números com menos de 0,5% de chance ficam fora.' : ''}</p>
           </div>
         ); })}
       </div>
