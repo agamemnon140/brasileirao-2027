@@ -1202,6 +1202,31 @@ Pedido do dono: buscar o escudo de cada clube e usá-lo para ilustrar o app.
   claro no escuro. Sem rede, a imagem não carrega e fica a inicial; o service worker não guarda
   imagens de fora.
 
+### Pedidos de 05/12 depois de publicar (escudos sem fundo, Copa do Brasil, clube, estados)
+
+- **Escudo sem a plaquinha branca.** A CBF só publica JPG de fundo branco, e no tema escuro não
+  há como tirar o fundo no navegador sem apagar também o branco do próprio escudo (a imagem vem
+  de outro site, a página não lê os pixels). Então, para cada clube brasileiro, a coleta procura
+  antes uma versão sem fundo: o logotipo do clube no Wikidata (PNG ou SVG do Commons) ou, sem
+  ele, a imagem do topo do artigo da Wikipédia em português (o escudo; às vezes um arquivo só
+  da Wikipédia em português, que lá é uso justo). O clube é achado numa consulta só ao Wikidata
+  (todo clube de futebol do Brasil, com estado e artigo), pelo nome e pelo estado; entre
+  homônimos do mesmo estado (time feminino, time B) vale o item mais antigo. Cada ligação foi
+  conferida a olho, lado a lado com o escudo da CBF, e as erradas ou de desenho antigo ficam de
+  fora (lista em `SEM_COMMONS`, no script). O da CBF fica de `reserva`: se o outro não carregar,
+  aparece ele. No escuro, quem ainda usa o da CBF mostra a plaquinha um pouco apagada.
+- **Copa do Brasil: fases antes das oitavas.** A tabela de chances ganhou 2ª, 3ª, 4ª e 5ª fase
+  na frente das oitavas, com "entra" na fase em que o clube estreia e um traço antes dela. Só na
+  tela: as colunas da competição, o arquivo de previsões e a evolução continuam com as cinco de
+  antes (a evolução guarda as colunas por posição).
+- **Clube: o melhor à direita.** No "até onde vai" das copas as barras ficam presas à direita,
+  e a fase mais longe (o título, a mais escura) fica na ponta, ao lado do número; vale também
+  na vista "Até onde vai" de cada copa. No cartão de liga do clube as posições vão do último, à
+  esquerda, ao 1º, à direita, como a faixa de pontos. A vista "Posições" das competições
+  continua do 1º ao último.
+- **2028 por estado: total.** Coluna "Total" (Séries A a D), com o de 2027 entre parênteses, e
+  ordenável. A lista de clubes no detalhe do estado ganhou o escudo.
+
 ## Ordem do trabalho
 
 1. Feito em 03/12: este registro e a sonda de fontes.

@@ -266,9 +266,17 @@ const SEM_COMMONS = {
   'América de Propriá': 'escudo vermelho de outro América', 'Atlético': 'escudo do Ferroviário (FAC)',
   'Joinville': 'escudo de outro clube (AFC)', 'Blumenau': 'escudo do BEC, outro clube',
   'Nacional-AM': 'outro desenho', 'Porto Velho': 'escudo de outro clube de Porto Velho',
-  'Operário-MT': 'outro desenho', 'Monte Roraima': 'outro desenho', 'Coritiba': 'escudo antigo',
+  'Operário-MT': 'outro desenho', 'Monte Roraima': 'outro desenho',
   'Tombense': 'outro desenho', 'Treze': 'outro desenho',
+  // segunda conferência, com a Wikipédia e os homônimos
+  'Pantanal': 'outro desenho', 'Porto Vitória': 'outro desenho', 'Real Ariquemes': 'outro desenho',
+  'São Joseense': 'outro desenho', 'Araguaína': 'outras cores', 'Betim': 'escudo do Ipatinga',
+  'Capital-TO': 'escudo de clube de Palmas', 'Democrata SL': 'escudo do Democrata de Governador Valadares',
+  'Dourados': 'outro desenho', 'FC Cascavel': 'homônimo incerto', 'Galvez': 'outras cores',
+  'Maranhão': 'homônimo incerto', 'Maricá': 'escudo de outro clube',
 };
+// O logotipo do Wikidata é antigo e o do artigo da Wikipédia é o atual.
+const PREFERE_ARTIGO = new Set(['Coritiba']);
 // Dois candidatos com o mesmo nome no estado: o item certo, escolhido a mão. (Para o Brasil de
 // Pelotas os dois candidatos eram Grêmio e Esportivo: fica o da CBF.)
 const ITEM_WD = { 'São Paulo': 'Q38568' };
@@ -306,7 +314,7 @@ async function commonsBrasil(pedidos) {
     const q = cand[0], logo = q.logos.find(l => l.pref) || q.logos.find(l => !l.fim) || q.logos[0];
     // Sem logotipo PNG ou SVG no Wikidata: a imagem do artigo na Wikipédia (o escudo, quase
     // sempre; às vezes um arquivo só da Wikipédia em português, usado lá como uso justo).
-    if (!logo || !SEM_FUNDO.test(logo.arq)) { if (q.artigo) semLogo[t] = { q, como }; else if (logo) ligacoes.push(`${t} (${p.uf}): ${q.id} tem ${logo.arq}, que não é PNG nem SVG, e não tem artigo`); continue; }
+    if (!logo || !SEM_FUNDO.test(logo.arq) || PREFERE_ARTIGO.has(t)) { if (q.artigo) semLogo[t] = { q, como }; else if (logo) ligacoes.push(`${t} (${p.uf}): ${q.id} tem ${logo.arq}, que não é PNG nem SVG, e não tem artigo`); continue; }
     out[t] = { url: `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(logo.arq)}?width=120`, fonte: 'wikidata', ref: `${q.id} (${como}), ${logo.arq}` };
   }
   const imgs = await imagensDosArtigos([...new Set(Object.values(semLogo).map(x => x.q.artigo))]);
