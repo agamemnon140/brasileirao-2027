@@ -243,13 +243,19 @@ const SPARQL = `SELECT ?c ?logo ?rank ?fim ?iso (GROUP_CONCAT(DISTINCT ?n; separ
   OPTIONAL { { ?c rdfs:label ?n } UNION { ?c skos:altLabel ?n } FILTER(LANG(?n) IN ("pt", "pt-br", "en")) }
 } GROUP BY ?c ?logo ?rank ?fim ?iso`;
 
-// Ligação conferida a olho, lado a lado com o escudo da CBF, que fica valendo: nome do app → motivo.
+// Conferidos a olho em 05/12, lado a lado com o escudo da CBF no navegador: onde o do Commons é
+// de outro clube ou outro desenho, fica o da CBF. Nome do app → o que se viu.
 const SEM_COMMONS = {
-  'Sport': 'o item do Wikidata traz o escudo do América-PE',
-  'América-MG': 'casou com o América de Teófilo Otoni',
+  'Sport': 'o item traz o escudo do América-PE', 'América-MG': 'casou com o América de Teófilo Otoni',
+  'América de Propriá': 'escudo vermelho de outro América', 'Atlético': 'escudo do Ferroviário (FAC)',
+  'Joinville': 'escudo de outro clube (AFC)', 'Blumenau': 'escudo do BEC, outro clube',
+  'Nacional-AM': 'outro desenho', 'Porto Velho': 'escudo de outro clube de Porto Velho',
+  'Operário-MT': 'outro desenho', 'Monte Roraima': 'outro desenho', 'Coritiba': 'escudo antigo',
+  'Tombense': 'outro desenho', 'Treze': 'outro desenho',
 };
-// Dois candidatos com o mesmo nome no estado: o item certo, escolhido a mão.
-const ITEM_WD = { 'São Paulo': 'Q38568', 'Brasil-RS': 'Q2739373' };
+// Dois candidatos com o mesmo nome no estado: o item certo, escolhido a mão. (Para o Brasil de
+// Pelotas os dois candidatos eram Grêmio e Esportivo: fica o da CBF.)
+const ITEM_WD = { 'São Paulo': 'Q38568' };
 // Só PNG e SVG (servido como PNG): JPG e GIF do Commons costumam ser foto ou ter fundo.
 const SEM_FUNDO = /\.(svg|png)$/i;
 
