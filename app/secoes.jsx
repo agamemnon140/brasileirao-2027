@@ -48,8 +48,10 @@ function Projecao({ comp, proj, favorito }) {
   const iniciais = comp.formato === 'copaDoBrasil' ? CADEIA.copaDoBrasil.slice(0, CADEIA.copaDoBrasil.findIndex(([id]) => id === cols[0].id)).map(([id, r]) => ({ id, rotulo: `${r} fase`, curto: r })) : [];
   const entradaDe = l => { let k = -1; iniciais.forEach((c, i) => { if ((l.ev[c.id] ?? 0) >= 99.5) k = i; }); return k; };
   const maxIniciais = iniciais.map((c, i) => Math.max(25, ...proj.linhas.filter(l => entradaDe(l) < i).map(l => l.ev[c.id] || 0)));
-  // Estadual: a chance de ganhar a vaga da Série D de 2028 pelo estadual (visão 2028). Só na tela.
-  const nac28 = comp.grupo === 'estadual';
+  // Paulistão A1: a chance de ganhar a vaga da Série D de 2028 pelo estadual (visão 2028). Só na
+  // tela. Na A2 não aparece: o único número lá seria o da Copa Paulista, que não é simulada e só
+  // repete o campeão de 2026 (pedido do dono, 05/12).
+  const nac28 = comp.id === 'A1';
   // Série D: todos os clubes pela chance de acesso, ou um grupo pela tabela dele. Copas
   // continentais: todos ou só os brasileiros.
   const linhas = useMemo(() => {
@@ -122,7 +124,7 @@ function Projecao({ comp, proj, favorito }) {
         </table>
       </div>}
       {cortar && <p><button type="button" className="botao" onClick={() => setTudo(true)}>Mostrar os outros {ordenadas.length - LIMITE} clubes</button></p>}
-      {!grafico && <p className="estado">Chances em %. A cor compara os clubes dentro de cada coluna. {iniciais.length > 0 && `De ${iniciais[0].curto} a ${iniciais.at(-1).curto}: a chance de chegar a cada fase antes das oitavas; "entra" marca a fase em que o clube estreia (os da Série A, na 5ª). `}{nac28 && 'Vaga D: a chance de ganhar a vaga da Série D de 2028 pelo estadual (as três primeiras da classificação do Paulistão entre quem não está nas Séries A a C, a da Copa Paulista, que repete a de 2026, e a quarta de novo pelo Paulistão). Não conta subir da Série D, a 3ª fase dela nem o ranking da CBF; o total está na área 2028. Um ponto: clube das Séries A a C de 2027, que não disputa a vaga. '}{o.ordem ? `Ordem por ${nomeDaOrdem}, ${o.ordem.col === 'clube' ? (o.ordem.dir > 0 ? 'de A a Z' : 'de Z a A') : o.ordem.dir < 0 ? 'do maior para o menor' : 'do menor para o maior'}.` : ordem} {DICA_ORDEM}</p>}
+      {!grafico && <p className="estado">Chances em %. A cor compara os clubes dentro de cada coluna. {iniciais.length > 0 && `De ${iniciais[0].curto} a ${iniciais.at(-1).curto}: a chance de chegar a cada fase antes das oitavas; "entra" marca a fase em que o clube estreia (os da Série A, na 5ª). `}{nac28 && 'Vaga D: a chance de ganhar uma das três vagas da Série D de 2028 que o Paulistão dá aos mais bem colocados fora das Séries A a C. Não conta subir da Série D, a 3ª fase dela nem o ranking da CBF; o total está na área 2028. A quarta vaga de São Paulo é a da Copa Paulista, que não é simulada. Um ponto: clube das Séries A a C de 2027, que não disputa a vaga. '}{o.ordem ? `Ordem por ${nomeDaOrdem}, ${o.ordem.col === 'clube' ? (o.ordem.dir > 0 ? 'de A a Z' : 'de Z a A') : o.ordem.dir < 0 ? 'do maior para o menor' : 'do menor para o maior'}.` : ordem} {DICA_ORDEM}</p>}
 
       {nPos > 0 && (
         <details>

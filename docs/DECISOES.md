@@ -1291,8 +1291,10 @@ então o clube da A2 sem série nacional e sem pontos no ranking fica com zero.
   pelo estadual (as três primeiras do Paulistão entre quem não está nas Séries A a C, a da Copa
   Paulista, que repete a de 2026, e a quarta de novo pelo Paulistão), sem subir da Série D, a 3ª
   fase dela ou o ranking. Clube das Séries A a C de 2027 aparece com um ponto. No A1: Noroeste
-  69%, Juventus 66%, Portuguesa-SP e Primavera-SP 60%, Capivariano 57%; na A2, São José-SP 89%
-  (Copa Paulista).
+  69%, Juventus 66%, Portuguesa-SP e Primavera-SP 60%, Capivariano 57%. **Só no A1** (dono, 05/12):
+  na A2 o único número seria o do São José-SP, 89%, que vem da Copa Paulista, e ela não é
+  simulada (o motor repete o campeão de 2026 até entrar o de 2027 em `estaduais_2027.json`). O
+  motor continua igual; a coluna da A2 sai da tela.
 - **Erro no cartão de jogo (print do dono, celular).** Com escudo e sigla, nome longo alargava a
   grade do cartão além da tela e a página inteira corria para o lado. A grade passou a encolher
   o nome (`minmax(0, 1fr)`) e, até 520 px, o cartão põe os dois nomes numa linha e o placar

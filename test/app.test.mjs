@@ -266,5 +266,6 @@ test('filtro por estado na área 2028 e a vaga pelo estadual no Paulistão', () 
   assert.ok(todos.includes('Manauara'), '2028, Série D, todos');
   assert.ok(!tela({ area: '2028', ano2028: { aba: 'ranking', uf: 'AC' } }).includes('Flamengo'), 'ranking filtrado');
   const a1 = tela({ comp: 'A1' });
-  assert.ok(a1.includes('Vaga D') && a1.includes('pelo estadual'), 'Paulistão: coluna da vaga pelo estadual');
+  assert.ok(a1.includes('Vaga D') && a1.includes('três vagas da Série D'), 'Paulistão A1: coluna da vaga pelo estadual');
+  assert.ok(!tela({ comp: 'A2' }).includes('Vaga D'), 'Paulistão A2: sem a coluna (só haveria a Copa Paulista, não simulada)');
 });
