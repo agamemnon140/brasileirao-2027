@@ -127,7 +127,7 @@ test('clube, 2028 e ajustes', () => {
   assert.ok(nor.includes('joga a Série D de 2028') && nor.includes('Copa do Brasil de 2028'), 'clube sem série nacional: a chance de entrar na Série D de 2028');
   assert.ok(tela({ area: 'clube', favorito: 'Flamengo' }).includes('Libertadores de 2028'));
   const aj = tela({ area: 'ajustes' }); ver(aj, 'ajustes');
-  for (const x of ['Súmula', 'Gramado', 'Canarinho', 'Gramado é o padrão', 'Do aparelho', 'Conservador', 'Clube favorito', 'Nenhum placar digitado', '20.000 temporadas', 'Solta', 'Presa à força de partida', 'conteve 92% com a solta e 84% com a presa', 'na D é a solta que acerta', 'A presa ainda não é a publicada']) assert.ok(aj.includes(x), x);
+  for (const x of ['Súmula', 'Gramado', 'Canarinho', 'Gramado é o padrão', 'Do aparelho', 'Conservador', 'Clube favorito', 'Nenhum placar digitado', '20.000 temporadas', 'Publicada', 'Solta em tudo', 'Presa em tudo', 'conteve 92% com a solta e 84% com a presa', 'na D é a solta que acerta', 'é presa nas Séries A, B e C e solta na Série D, nas copas e no Paulistão', 'Copas e Paulistão ainda não têm medida']) assert.ok(aj.includes(x), x);
 });
 
 test('o que a tela ganhou em 04/12: sigla do estado, ordenar pelo cabeçalho, o 16º, escolha por série e o detalhe de 2028', () => {
@@ -143,7 +143,9 @@ test('o que a tela ganhou em 04/12: sigla do estado, ordenar pelo cabeçalho, o 
   // quantos pontos bastam: o último que se salva, não o primeiro que cai
   assert.ok(ta.includes('Para não cair: o 16º, último a se salvar, faz') && !ta.includes('primeiro a cair'));
   assert.deepEqual(app.PUBLICADA.competicoes.A.cortes.map(c => c.pos), [1, 4, 5, 11, 16]);
-  assert.ok(ta.includes('o modelo anunciava 9 quedas entre os quatro primeiros do ano anterior e houve 2'));
+  assert.ok(ta.includes('com a incerteza presa à força de partida, que é a publicada nesta série') && ta.includes('é puxada de volta à força de partida'));
+  assert.ok(tela({ comp: 'D' }).includes('na Série D é a forma que acerta a largura das faixas de pontos') && !tela({ comp: 'CB' }).includes('puxada de volta'));
+  assert.ok(tela({ comp: 'A', ajustes: { preset: 'conservador', drift: 15, volta: 1 } }).includes('modelo alterado nos Ajustes') && !tela({ comp: 'A', ajustes: { preset: 'conservador', drift: 15, volta: null } }).includes('E se.'));
   assert.ok(tela({ comp: 'B' }).includes('Para não cair: o 16º') && tela({ comp: 'C' }).includes('Para não cair: o 22º') && tela({ comp: 'A1' }).includes('Para não cair: o 14º'));
   // Clube: primeiro a série, depois o clube; no começo do ano, a força é um número só
   const vazio = app.renderizar({ area: 'clube' });

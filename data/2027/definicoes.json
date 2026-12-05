@@ -2,7 +2,7 @@
   "_obs": "Editado à mão: o que cada competição de 2027 é (formato, gols, zonas, premissas). Os participantes e a tabela NÃO ficam aqui: saem de scripts/compor2027.mjs, que grava data/2027/competicoes.json. Gols e mando são os do fechamento de 03/12/2026 (docs/DECISOES.md); `descontoSerieA` vem de parametros.json.",
   "competicoes": [
     {
-      "id": "A", "nome": "Série A", "grupo": "nacional", "tipo": "liga", "formato": "pontosCorridos", "turnos": 2, "desempate": "cbf",
+      "id": "A", "volta": 0.95, "nome": "Série A", "grupo": "nacional", "tipo": "liga", "formato": "pontosCorridos", "turnos": 2, "desempate": "cbf",
       "gols": { "total": 2.46, "pesoCasa": 0.6 },
       "zonas": [
         { "id": "titulo", "rotulo": "Título", "de": 1, "ate": 1, "tom": "bom" },
@@ -19,7 +19,7 @@
       ]
     },
     {
-      "id": "B", "nome": "Série B", "grupo": "nacional", "tipo": "liga", "formato": "acessoComPlayoff", "turnos": 2, "desempate": "cbf",
+      "id": "B", "volta": 0.95, "nome": "Série B", "grupo": "nacional", "tipo": "liga", "formato": "acessoComPlayoff", "turnos": 2, "desempate": "cbf",
       "gols": { "total": 2.13, "pesoCasa": 0.6 },
       "zonas": [
         { "id": "direto", "rotulo": "Direto", "de": 1, "ate": 2, "tom": "bom" },
@@ -34,7 +34,7 @@
       ]
     },
     {
-      "id": "C", "nome": "Série C", "grupo": "nacional", "tipo": "liga", "formato": "quadrangulares", "turnos": 1, "desempate": "cbf",
+      "id": "C", "volta": 0.95, "nome": "Série C", "grupo": "nacional", "tipo": "liga", "formato": "quadrangulares", "turnos": 1, "desempate": "cbf",
       "gols": { "total": 2.23, "pesoCasa": 0.6 },
       "zonas": [
         { "id": "classificado", "rotulo": "Entre os 8", "de": 1, "ate": 8, "tom": "bom" },

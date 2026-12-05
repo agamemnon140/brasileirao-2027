@@ -36,4 +36,17 @@ Série D: 352 clubes em 48 grupos; 352 eventos de zona; favoritos: 48
   drift 5              69.3% ·  83.6%               47.4% ·  56.5%            4.7 (6.1)                   12.7 · 14 · 8 a 18                           35.3 · 34                        0.2301 (−0.0015 [−0.0048; +0.0018])           S1 NÃO · S2 sim · S3 igual → não serve
   sem drift            67.6% ·  83.7%               47.4% ·  56.9%            4.5 (6.1)                   12.5 · 14 · 8 a 17                           35.5 · 34                        0.2298 (−0.0018 [−0.0055; +0.0022])           S1 NÃO · S2 sim · S3 igual → não serve
 
+Pontos por posição antes da 1ª rodada: previsto (temporada do meio) menos real, média de 2022–2026; entre parênteses, em quantos dos 5 anos o real caiu na faixa p10–p90
+  Série A,  1º (real 78.2): solto 15 (no ar) +4.4 (4/5) · preso 0,95 −0.4 (4/5) · preso 0,90 −2.8 (5/5) · drift 10 +1.6 (4/5) · drift 5 −2.2 (5/5) · sem drift −4.8 (3/5)
+  Série A,  4º (real 65.8): solto 15 (no ar) +2.4 (5/5) · preso 0,95 −0.6 (5/5) · preso 0,90 −2.2 (4/5) · drift 10 +0.6 (5/5) · drift 5 −2.2 (4/5) · sem drift −3.4 (3/5)
+  Série A, 16º (real 43.4): solto 15 (no ar) −4.4 (1/5) · preso 0,95 −1.6 (5/5) · preso 0,90 −0.6 (5/5) · drift 10 −3.2 (5/5) · drift 5 −0.6 (5/5) · sem drift +0.4 (5/5)
+  Série A, 17º (real 41.6): solto 15 (no ar) −5.2 (1/5) · preso 0,95 −2.4 (5/5) · preso 0,90 −1.0 (5/5) · drift 10 −3.6 (2/5) · drift 5 −1.0 (5/5) · sem drift +0.4 (4/5)
+  Série B,  1º (real 71.8): solto 15 (no ar) +8.6 (2/5) · preso 0,95 +3.4 (4/5) · preso 0,90 +1.0 (5/5) · drift 10 +5.6 (3/5) · drift 5 +1.0 (5/5) · sem drift −1.2 (5/5)
+  Série B,  4º (real 63.4): solto 15 (no ar) +3.2 (4/5) · preso 0,95 +0.2 (5/5) · preso 0,90 −1.6 (5/5) · drift 10 +1.2 (5/5) · drift 5 −1.8 (5/5) · sem drift −3.2 (2/5)
+  Série B, 16º (real 42.6): solto 15 (no ar) −3.2 (3/5) · preso 0,95 −0.8 (5/5) · preso 0,90 +0.4 (5/5) · drift 10 −1.8 (5/5) · drift 5 +0.4 (4/5) · sem drift +1.8 (3/5)
+  Série B, 17º (real 40.4): solto 15 (no ar) −3.6 (3/5) · preso 0,95 −0.6 (5/5) · preso 0,90 +0.8 (5/5) · drift 10 −1.6 (3/5) · drift 5 +0.8 (5/5) · sem drift +2.6 (2/5)
+  Série C,  1º (real 36.0): solto 15 (no ar) +4.2 (3/5) · preso 0,95 +3.0 (3/5) · preso 0,90 +2.2 (3/5) · drift 10 +3.0 (3/5) · drift 5 +1.2 (3/5) · sem drift +0.4 (4/5)
+  Série C,  8º (real 28.0): solto 15 (no ar) +0.0 (4/5) · preso 0,95 +0.0 (5/5) · preso 0,90 +0.0 (5/5) · drift 10 +0.0 (5/5) · drift 5 +0.0 (5/5) · sem drift −0.2 (5/5)
+  Série C, 17º (real 20.2): solto 15 (no ar) −2.2 (3/5) · preso 0,95 −1.2 (4/5) · preso 0,90 −0.4 (4/5) · drift 10 −1.2 (4/5) · drift 5 −0.2 (5/5) · sem drift +0.4 (5/5)
+
 Servem (S1 e S2 passam, S3 não é pior), por série: A: preso 0,95, preso 0,90, drift 5 | B: preso 0,95, preso 0,90, drift 5 | C: solto 15 (no ar), preso 0,95, preso 0,90, drift 10, drift 5, sem drift | D: solto 15 (no ar)

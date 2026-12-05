@@ -118,7 +118,9 @@ function Projecao({ comp, proj, favorito }) {
                 <li key={c.zona}>{z.tom === 'ruim' ? `Para não cair: o ${ord(c.pos)}, último a se salvar, faz` : `${z.rotulo}: o ${ord(c.pos)} faz`} <strong>{c.p50} pontos</strong> na temporada do meio, e entre {c.p10} e {c.p90} em 8 de cada 10.</li>
               ); })}
             </ul>
-            {comp.tipo === 'liga' && !comp.grupos && !proj.jogosRealizados && <p className="pequeno apagado">Antes da 1ª rodada o modelo espalha os pontos mais do que os campeonatos reais: conferido com 2022 a 2026, o último a se salvar das Séries A e B sai de 3 a 4 pontos abaixo do que aconteceu, e o campeão das Séries A a C, de 4 a 9 acima. {comp.id === 'A' ? 'O excesso chega às pontas das chances: em 20 temporadas da Série A (2007 a 2026), o modelo anunciava 9 quedas entre os quatro primeiros do ano anterior e houve 2. A correção está medida e espera decisão: veja Ajustes, incerteza presa.' : 'No conjunto das zonas, as chances conferem com o que aconteceu.'}</p>}
+            {comp.tipo === 'liga' && !comp.grupos && !proj.jogosRealizados && (comp.volta < 1
+              ? <p className="pequeno apagado">Conferido com 2022 a 2026, antes da 1ª rodada: com a incerteza presa à força de partida, que é a publicada nesta série, o último a se salvar das Séries A e B sai de 1 a 2 pontos abaixo do que aconteceu, e o real caiu dentro da faixa nos cinco anos; o campeão sai no ponto na Série A e 3 pontos acima na B e na C. Com a incerteza solta, que valeu até 04/12, eram 3 a 4 pontos abaixo e 4 a 9 acima.</p>
+              : <p className="pequeno apagado">Antes da 1ª rodada o modelo espalha os pontos mais do que os campeonatos reais: conferido com 2022 a 2026 nas Séries A e B, com a incerteza solta, o último a se salvar sai de 3 a 4 pontos abaixo do que aconteceu, e o campeão, de 4 a 9 acima. Neste campeonato a incerteza é a solta e não há conferência própria.</p>)}
           </div>
         </details>
       )}
@@ -130,6 +132,7 @@ function Projecao({ comp, proj, favorito }) {
             <li>Força de cada clube: uma só para todas as competições. Parte de uma regra sobre a série e a campanha de 2026 e muda a cada jogo de 2027, de qualquer competição.</li>
             <li>{num1(comp.gols.total).replace(',0', '')} gols por jogo entre iguais, {Math.round(comp.gols.pesoCasa * 1000) / 10}% deles do mandante{comp.gols.descontoSerieA ? '; o clube de Série A rende menos dentro do estadual, e isso vale só aqui' : ''}{continental ? `; a cada quilômetro que o visitante sobe acima de ${comp.altitude.piso.toLocaleString('pt-BR')} m, os gols do mandante crescem ${Math.round((Math.exp(comp.altitude.porKm) - 1) * 100)}% e os dele caem na mesma proporção` : ''}.</li>
             {copa && <li>A incerteza sobre a força de cada clube cresce a cada data de jogo da copa, do mesmo tamanho que cresce a cada rodada das ligas: a final é sorteada com mais dúvida sobre cada clube do que a primeira fase.</li>}
+            {!copa && <li>{comp.volta < 1 ? 'A incerteza sobre a força de cada clube cresce a cada rodada futura e é puxada de volta à força de partida (5% do desvio por rodada): para de crescer por volta do meio do campeonato.' : `A incerteza sobre a força de cada clube cresce a cada rodada futura, sem limite${comp.grupos ? ': na Série D é a forma que acerta a largura das faixas de pontos' : ''}.`}</li>}
             <li>{proj.nS.toLocaleString('pt-BR')} temporadas sorteadas{proj.mandoSorteado ? ', com o mando sorteado em cada uma' : ''}{copa ? ', com os confrontos sorteados de novo em cada uma' : ''}.</li>
           </ul>
         </div>

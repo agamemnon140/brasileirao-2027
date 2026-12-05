@@ -34,9 +34,10 @@ function igual(obtido, esperado, caminho = '') {
 }
 
 test('config do modelo é a do original (menos os lambdas por série)', () => {
-  // `volta` é daqui (o drift que volta à força de partida): 1 é o passeio livre do original
+  // `volta` é daqui (o drift que volta à força de partida): null deixa valer a de cada
+  // competição; a paridade com o laço de 2026 é conferida com o passeio livre do original
   const { lambdas, ...resto } = N.cfg, { volta, ...modelo } = CFG_MODELO;
-  assert.equal(volta, 1);
+  assert.equal(volta, null);
   assert.deepEqual(modelo, resto);
 });
 

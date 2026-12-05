@@ -33,12 +33,12 @@ export default function App({ inicial = {} }) {
   // O que a pessoa escolheu em outra visita.
   useEffect(() => {
     const f = lerGuardado('br27-favorito', null); if (f && ENTRADAS.clubes[f]) setFav(f);
-    const a = lerGuardado('br27-ajustes', null); if (a && ['conservador', 'base', 'agressivo'].includes(a.preset) && [0, 15, 30].includes(a.drift) && VOLTAS.includes(a.volta ?? 1)) setAj({ preset: a.preset, drift: a.drift, volta: a.volta ?? 1 });
+    const a = lerGuardado('br27-ajustes2', null); if (a && ['conservador', 'base', 'agressivo'].includes(a.preset) && [0, 15, 30].includes(a.drift) && VOLTAS.includes(a.volta ?? null)) setAj({ preset: a.preset, drift: a.drift, volta: a.volta ?? null });
     const p = lerGuardado('br27-placares', null); if (p && typeof p === 'object') setPlacares(p);
     try { const t = localStorage.getItem('br27-tema'); if (t === 'claro' || t === 'escuro') setTemaEstado(t); const d = localStorage.getItem('br27-direcao'); if (d === 'sumula' || d === 'canarinho') setDirecaoEstado(d); } catch { /* idem */ }
   }, []);
   const setFavorito = t => { setFav(t); guardar('br27-favorito', t ? JSON.stringify(t) : null); };
-  const setAjustes = a => { setAj(a); guardar('br27-ajustes', a); };
+  const setAjustes = a => { setAj(a); guardar('br27-ajustes2', a); };
 
   // Tema: o do aparelho até a pessoa escolher. Direção de cor: Gramado, com duas alternativas.
   useEffect(() => {

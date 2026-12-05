@@ -153,7 +153,7 @@ export function prepararCopa(comp, estado, cfg) {
   const alt0 = Float64Array.from(times, t => C[t].alt ?? (casasDe(t) ? mediana(casasDe(t)) : 0));
   const vagas = times.map((t, i) => [i, casasDe(t)]).filter(x => x[1]);
   const prep = { comp, times, n, idx, todos: times.map((_, i) => i), at0, df0, base, neutro, E, pais, alt0, vagas, altitude: A,
-    gols: A ? golsComAltitude(alt0, base, A.porKm, A.piso) : base, s: relogio(comp.fases, cfg.drift, cfg.volta ?? 1),
+    gols: A ? golsComAltitude(alt0, base, A.porKm, A.piso) : base, s: relogio(comp.fases, cfg.drift, cfg.volta ?? comp.volta ?? 1),
     jogos: [], pares: null, fixos: null, rodadaReal: 0, rodadas: 0, maxJogos: comp.fases.some(f => f.jogos === 'grupos') ? 6 : 0, nPos: comp.fases.some(f => f.jogos === 'grupos') ? 4 : 0, sigma: cfg.drift,
     // potes: posição de cada clube no ranking da Conmebol e o campeão da edição anterior
     rank: comp.potes ? Float64Array.from(times, t => comp.potes.ordem[t] ?? SEM_RANKING) : null, campeao: comp.potes?.campeao ? idx[comp.potes.campeao] : -1 };

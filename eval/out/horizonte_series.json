@@ -784,5 +784,337 @@
     }
    }
   }
+ },
+ "pontos": {
+  "A1": {
+   "real": 78.2,
+   "anos": 5,
+   "formas": {
+    "solto 15 (no ar)": {
+     "desvio": 4.4,
+     "dentro": 4
+    },
+    "preso 0,95": {
+     "desvio": -0.4,
+     "dentro": 4
+    },
+    "preso 0,90": {
+     "desvio": -2.8,
+     "dentro": 5
+    },
+    "drift 10": {
+     "desvio": 1.6,
+     "dentro": 4
+    },
+    "drift 5": {
+     "desvio": -2.2,
+     "dentro": 5
+    },
+    "sem drift": {
+     "desvio": -4.8,
+     "dentro": 3
+    }
+   }
+  },
+  "A4": {
+   "real": 65.8,
+   "anos": 5,
+   "formas": {
+    "solto 15 (no ar)": {
+     "desvio": 2.4,
+     "dentro": 5
+    },
+    "preso 0,95": {
+     "desvio": -0.6,
+     "dentro": 5
+    },
+    "preso 0,90": {
+     "desvio": -2.2,
+     "dentro": 4
+    },
+    "drift 10": {
+     "desvio": 0.6,
+     "dentro": 5
+    },
+    "drift 5": {
+     "desvio": -2.2,
+     "dentro": 4
+    },
+    "sem drift": {
+     "desvio": -3.4,
+     "dentro": 3
+    }
+   }
+  },
+  "A16": {
+   "real": 43.4,
+   "anos": 5,
+   "formas": {
+    "solto 15 (no ar)": {
+     "desvio": -4.4,
+     "dentro": 1
+    },
+    "preso 0,95": {
+     "desvio": -1.6,
+     "dentro": 5
+    },
+    "preso 0,90": {
+     "desvio": -0.6,
+     "dentro": 5
+    },
+    "drift 10": {
+     "desvio": -3.2,
+     "dentro": 5
+    },
+    "drift 5": {
+     "desvio": -0.6,
+     "dentro": 5
+    },
+    "sem drift": {
+     "desvio": 0.4,
+     "dentro": 5
+    }
+   }
+  },
+  "A17": {
+   "real": 41.6,
+   "anos": 5,
+   "formas": {
+    "solto 15 (no ar)": {
+     "desvio": -5.2,
+     "dentro": 1
+    },
+    "preso 0,95": {
+     "desvio": -2.4,
+     "dentro": 5
+    },
+    "preso 0,90": {
+     "desvio": -1,
+     "dentro": 5
+    },
+    "drift 10": {
+     "desvio": -3.6,
+     "dentro": 2
+    },
+    "drift 5": {
+     "desvio": -1,
+     "dentro": 5
+    },
+    "sem drift": {
+     "desvio": 0.4,
+     "dentro": 4
+    }
+   }
+  },
+  "B1": {
+   "real": 71.8,
+   "anos": 5,
+   "formas": {
+    "solto 15 (no ar)": {
+     "desvio": 8.6,
+     "dentro": 2
+    },
+    "preso 0,95": {
+     "desvio": 3.4,
+     "dentro": 4
+    },
+    "preso 0,90": {
+     "desvio": 1,
+     "dentro": 5
+    },
+    "drift 10": {
+     "desvio": 5.6,
+     "dentro": 3
+    },
+    "drift 5": {
+     "desvio": 1,
+     "dentro": 5
+    },
+    "sem drift": {
+     "desvio": -1.2,
+     "dentro": 5
+    }
+   }
+  },
+  "B4": {
+   "real": 63.4,
+   "anos": 5,
+   "formas": {
+    "solto 15 (no ar)": {
+     "desvio": 3.2,
+     "dentro": 4
+    },
+    "preso 0,95": {
+     "desvio": 0.2,
+     "dentro": 5
+    },
+    "preso 0,90": {
+     "desvio": -1.6,
+     "dentro": 5
+    },
+    "drift 10": {
+     "desvio": 1.2,
+     "dentro": 5
+    },
+    "drift 5": {
+     "desvio": -1.8,
+     "dentro": 5
+    },
+    "sem drift": {
+     "desvio": -3.2,
+     "dentro": 2
+    }
+   }
+  },
+  "B16": {
+   "real": 42.6,
+   "anos": 5,
+   "formas": {
+    "solto 15 (no ar)": {
+     "desvio": -3.2,
+     "dentro": 3
+    },
+    "preso 0,95": {
+     "desvio": -0.8,
+     "dentro": 5
+    },
+    "preso 0,90": {
+     "desvio": 0.4,
+     "dentro": 5
+    },
+    "drift 10": {
+     "desvio": -1.8,
+     "dentro": 5
+    },
+    "drift 5": {
+     "desvio": 0.4,
+     "dentro": 4
+    },
+    "sem drift": {
+     "desvio": 1.8,
+     "dentro": 3
+    }
+   }
+  },
+  "B17": {
+   "real": 40.4,
+   "anos": 5,
+   "formas": {
+    "solto 15 (no ar)": {
+     "desvio": -3.6,
+     "dentro": 3
+    },
+    "preso 0,95": {
+     "desvio": -0.6,
+     "dentro": 5
+    },
+    "preso 0,90": {
+     "desvio": 0.8,
+     "dentro": 5
+    },
+    "drift 10": {
+     "desvio": -1.6,
+     "dentro": 3
+    },
+    "drift 5": {
+     "desvio": 0.8,
+     "dentro": 5
+    },
+    "sem drift": {
+     "desvio": 2.6,
+     "dentro": 2
+    }
+   }
+  },
+  "C1": {
+   "real": 36,
+   "anos": 5,
+   "formas": {
+    "solto 15 (no ar)": {
+     "desvio": 4.2,
+     "dentro": 3
+    },
+    "preso 0,95": {
+     "desvio": 3,
+     "dentro": 3
+    },
+    "preso 0,90": {
+     "desvio": 2.2,
+     "dentro": 3
+    },
+    "drift 10": {
+     "desvio": 3,
+     "dentro": 3
+    },
+    "drift 5": {
+     "desvio": 1.2,
+     "dentro": 3
+    },
+    "sem drift": {
+     "desvio": 0.4,
+     "dentro": 4
+    }
+   }
+  },
+  "C8": {
+   "real": 28,
+   "anos": 5,
+   "formas": {
+    "solto 15 (no ar)": {
+     "desvio": 0,
+     "dentro": 4
+    },
+    "preso 0,95": {
+     "desvio": 0,
+     "dentro": 5
+    },
+    "preso 0,90": {
+     "desvio": 0,
+     "dentro": 5
+    },
+    "drift 10": {
+     "desvio": 0,
+     "dentro": 5
+    },
+    "drift 5": {
+     "desvio": 0,
+     "dentro": 5
+    },
+    "sem drift": {
+     "desvio": -0.2,
+     "dentro": 5
+    }
+   }
+  },
+  "C17": {
+   "real": 20.2,
+   "anos": 5,
+   "formas": {
+    "solto 15 (no ar)": {
+     "desvio": -2.2,
+     "dentro": 3
+    },
+    "preso 0,95": {
+     "desvio": -1.2,
+     "dentro": 4
+    },
+    "preso 0,90": {
+     "desvio": -0.4,
+     "dentro": 4
+    },
+    "drift 10": {
+     "desvio": -1.2,
+     "dentro": 4
+    },
+    "drift 5": {
+     "desvio": -0.2,
+     "dentro": 5
+    },
+    "sem drift": {
+     "desvio": 0.4,
+     "dentro": 5
+    }
+   }
+  }
  }
 }

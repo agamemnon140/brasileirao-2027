@@ -26,14 +26,16 @@ test('o que o registro diz ao lado: Brier de zona melhora, mais ainda antes da 1
 });
 
 test('o aviso da tela sobre os pontos antes da 1ª rodada sai destes números', () => {
-  const dif = (serie, pos) => { const l = R.pontos.filter(x => x.serie === serie && x.pos === pos); return l.reduce((s, x) => s + x.novo[1] - x.real, 0) / l.length; };
-  // a tela mostra o último que se salva (16º das Séries A e B): "de 3 a 4 pontos abaixo"
-  const salvo = [dif('A', 16), dif('B', 16)], campeao = [dif('A', 1), dif('B', 1), dif('C', 1)];
-  assert.ok(Math.min(...salvo) > -4.5 && Math.max(...salvo) < -2.95, `último a se salvar: ${salvo.map(x => x.toFixed(1))}`);
-  assert.deepEqual(R.pontos.filter(x => x.serie === 'A' && x.pos === 16).map(x => x.real), [41, 44, 44, 44, 44]);
-  assert.ok(Math.min(...campeao) > 3.95 && Math.max(...campeao) < 9.05, `campeão: ${campeao.map(x => x.toFixed(1))}`);
-  const a17 = R.pontos.filter(x => x.serie === 'A' && x.pos === 17);
-  assert.equal(a17.filter(x => x.real >= x.novo[0] && x.real <= x.novo[2]).length, 1, 'o 17º real da Série A caiu dentro da faixa simulada em 1 de 5 anos');
+  const H = JSON.parse(fs.readFileSync(fileURLToPath(new URL('../eval/out/horizonte_series.json', import.meta.url)), 'utf8')).pontos, d = (k, f) => H[k].formas[f].desvio, dentro = (k, f) => H[k].formas[f].dentro;
+  // solta (valeu até 04/12): o último a se salvar de 3 a 4 pontos abaixo, o campeão de 4 a 9 acima
+  const S = 'solto 15 (no ar)', P = 'preso 0,95';
+  assert.ok([d('A16', S), d('B16', S)].every(x => x < -2.95 && x > -4.5) && [d('A1', S), d('B1', S), d('C1', S)].every(x => x > 3.95 && x < 9.05));
+  assert.equal(dentro('A16', S), 1, 'com a solta, o 16º real da Série A caiu dentro da faixa simulada em 1 de 5 anos');
+  // presa (a publicada nas Séries A, B e C): de 1 a 2 abaixo, dentro da faixa nos cinco anos; campeão no ponto na A e 3 acima na B e na C
+  assert.ok([d('A16', P), d('B16', P)].every(x => x <= -0.5 && x >= -2.05), `último a se salvar: ${d('A16', P)}, ${d('B16', P)}`);
+  assert.deepEqual([dentro('A16', P), dentro('B16', P)], [5, 5]);
+  assert.ok(Math.abs(d('A1', P)) < 0.5 && Math.abs(d('B1', P) - 3) < 0.5 && Math.abs(d('C1', P) - 3) < 0.5, `campeão: ${d('A1', P)}, ${d('B1', P)}, ${d('C1', P)}`);
+  assert.equal(H.A16.real, 43.4);
 });
 
 test('horizonte nas quatro séries (eval/horizonte_series.mjs): o que a tela e o registro dizem do solto, do preso e do drift zero', () => {

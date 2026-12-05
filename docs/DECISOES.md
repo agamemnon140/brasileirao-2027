@@ -573,10 +573,9 @@ substitui o sorteio simulado, fase a fase.
 
 **Perguntas ao dono.**
 
-1. Drift: em aberto, agora com a medida de 20 temporadas (seção "Queda dos favoritos, potes e
-   a tela"). Fica o 15 solto, que falha de longe e acerta de perto, ou entra a volta de 0,95,
-   que acerta de longe e passa 1 pp do limite numa faixa de perto? A tela deixa testar as duas.
-   Pela medida por série, a volta caberia nas Séries A e B (talvez na C) e não na D.
+1. Drift: respondida em 04/12/2026. Fica o 15, com a volta de 0,95 nas Séries A, B e C e
+   solto na D (seção "Queda dos favoritos, potes e a tela"). Para as copas, o dono pediu o
+   teste antes de decidir.
 2. Respondida em 04/12/2026 pela medida: memória de dois ou três anos e estilo herdado não
    passam na régua. A regra de um ano fica.
 3. Fazer a porteira de mata-mata antes de a Copa do Brasil começar?
@@ -657,7 +656,8 @@ vai de 12,7% para 15,4%.
 com 1 os números saem idênticos, bit a bit, aos de antes. A tela ganhou o ajuste "Até onde
 essa incerteza vai" (Solta, a publicada; Presa à força de partida, a de 0,95), que refaz a
 competição aberta no aparelho, e o aviso de "Quantos pontos bastam" da Série A passou a dizer
-o que foi medido. **Trocar a publicada é decisão do dono.** A recomendação é a volta de 0,95:
+o que foi medido. **Trocar a publicada é decisão do dono** (tomada no mesmo dia: ver "Decisão
+do dono", abaixo). A recomendação é a volta de 0,95:
 é a menor mudança em relação ao que foi medido, serve a ligas e copas com o mesmo mecanismo, e
 tira boa parte do excesso de longe (a faixa de 80% passa a conter 84% em vez de 92%; as quedas
 anunciadas entre os quatro primeiros, 6 em vez de 9, contra 2) ao custo de 1 pp numa faixa de
@@ -699,8 +699,41 @@ Brier de zona contra o solto. Na Série C é a primeira fase; na D, a fase de gr
 
 **O que isso muda na recomendação.** A volta de 0,95 fica para as Séries A e B; na C tanto
 faz (o preso é um pouco melhor); **a Série D fica com o drift solto**. As copas continuam sem
-régua. O motor hoje tem uma `volta` só para todas as competições: separar por competição é
-uma linha por competição em `definicoes.json` e outra no motor, e só entra com a decisão.
+régua.
+
+Ao lado, os pontos por posição antes da 1ª rodada (previsto na temporada do meio menos real,
+média de 2022–2026; entre parênteses, em quantos dos cinco anos o real caiu na faixa):
+
+| Posição | Solto 15 | Preso 0,95 | Sem drift |
+|---|---|---|---|
+| Série A, campeão (78,2) | +4,4 (4/5) | −0,4 (4/5) | −4,8 (3/5) |
+| Série A, 16º (43,4) | −4,4 (1/5) | −1,6 (5/5) | +0,4 (5/5) |
+| Série B, campeão (71,8) | +8,6 (2/5) | +3,4 (4/5) | −1,2 (5/5) |
+| Série B, 16º (42,6) | −3,2 (3/5) | −0,8 (5/5) | +1,8 (3/5) |
+| Série C, campeão (36,0) | +4,2 (3/5) | +3,0 (3/5) | +0,4 (4/5) |
+| Série C, 17º (20,2) | −2,2 (3/5) | −1,2 (4/5) | +0,4 (5/5) |
+
+### Decisão do dono (04/12/2026): presa nas Séries A, B e C, solta na D
+
+"Ok com o resto", em resposta a "A, B e C presas, D solta, copas como estão", e o pedido de
+testar as copas também. O que mudou:
+
+- **A volta é de cada competição.** `data/2027/definicoes.json` traz `"volta": 0.95` nas
+  Séries A, B e C; quem não tem o campo fica com 1 (Série D, copas, Paulistão A1 e A2).
+  `CFG_MODELO.volta` passou a ser `null`, que quer dizer "a de cada competição"; um número ali
+  (o ajuste da tela) vale para todas. A regra está em `voltaDe`, em `engine/competicoes.mjs`.
+- **A projeção publicada mudou nas Séries A, B e C** (uma linha nova de cada no arquivo de
+  previsões, com `config.volta` 0,95) e, por elas, na visão de 2028. Série A: Flamengo com
+  23,5% de título e 1,9% de queda (eram 15,8% e 4,9%); Palmeiras 15,3% e 3,6% (eram 10,9% e
+  8,1%); o 16º faz 42 pontos na temporada do meio (eram 39). Série B: Botafogo e
+  Internacional sobem em 64% e 63% das temporadas (eram 46%).
+- **Ajustes** tem três opções: Publicada, Solta em tudo e Presa em tudo. A chave do ajuste
+  guardado no aparelho mudou (`br27-ajustes2`), porque o `volta: 1` de antes queria dizer
+  "publicada" e agora quer dizer "solta em tudo".
+- **Os avisos da tela** foram refeitos com o que foi medido na forma publicada de cada série.
+- **Sabendo de quê:** dentro da temporada, a presa passa 1 ponto percentual do limite que a
+  régua H4 tinha fixado para a faixa de 70–80%. Copas e Paulistão não têm medida; o teste das
+  copas vem a seguir.
 
 ### Força de partida: mais anos de memória e o estilo herdado (Parte P)
 

@@ -34,7 +34,8 @@
 //   Leitura por série: uma forma SERVE se passa em S1 e S2 e não é pior em S3. Não há
 //   escolha automática: são 100 clubes por série, um quarto do que a Série A longa tem.
 // Ao lado, sem entrar na leitura: o desvio previsto dos pontos contra o erro real, a faixa
-// p25–p75 e a chance do favorito na melhor zona da liga.
+// p25–p75, a chance do favorito na melhor zona da liga e os pontos de quem ficou em cada
+// posição (é o que alimenta o aviso de "Quantos pontos bastam" na tela).
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -67,8 +68,8 @@ function difBrier(prevs, campo, nB = 2000) {
   return { media: cs.reduce((s, c) => s + c.s, 0) / cs.reduce((s, c) => s + c.n, 0), lo: ms[Math.floor(0.025 * nB)], hi: ms[Math.ceil(0.975 * nB) - 1] };
 }
 
-const t0 = Date.now(), clubes = [], zonas = [];
-for (const ano of TODOS) { const r = rodarAno(ano, FORMAS, { soAntes: true }); clubes.push(...r.clubes); zonas.push(...r.out); console.error(`${ano}: ${r.clubes.length} clubes (${((Date.now() - t0) / 1000).toFixed(0)} s)`); }
+const t0 = Date.now(), clubes = [], zonas = [], pontos = [];
+for (const ano of TODOS) { const r = rodarAno(ano, FORMAS, { soAntes: true }); clubes.push(...r.clubes); zonas.push(...r.out); pontos.push(...r.pontos); console.error(`${ano}: ${r.clubes.length} clubes (${((Date.now() - t0) / 1000).toFixed(0)} s)`); }
 
 const L = [], p = s => { L.push(s); console.log(s); }, pc = x => (100 * x).toFixed(1), f4 = x => (x >= 0 ? '+' : '−') + Math.abs(x).toFixed(4);
 const saida = { nSims: N_SIMS, anos: TODOS, series: {} }, rnd = mulberry32(4122026);
@@ -97,6 +98,16 @@ for (const serie of SERIES) {
   }
   p('');
 }
+// Ao lado: os pontos de quem ficou em cada posição, previstos (temporada do meio) menos reais
+p('Pontos por posição antes da 1ª rodada: previsto (temporada do meio) menos real, média de 2022–2026; entre parênteses, em quantos dos 5 anos o real caiu na faixa p10–p90');
+saida.pontos = {};
+for (const serie of ['A', 'B', 'C']) for (const pos of [...new Set(pontos.filter(x => x.serie === serie).map(x => x.pos))]) {
+  const l = pontos.filter(x => x.serie === serie && x.pos === pos), real = l.reduce((s, x) => s + x.real, 0) / l.length;
+  const porForma = Object.fromEntries(NOMES.map(c => [rotulo(c), { desvio: +(l.reduce((s, x) => s + x[c][1] - x.real, 0) / l.length).toFixed(2), dentro: l.filter(x => x.real >= x[c][0] && x.real <= x[c][2]).length }]));
+  saida.pontos[`${serie}${pos}`] = { real: +real.toFixed(1), anos: l.length, formas: porForma };
+  p(`  Série ${serie}, ${String(pos).padStart(2)}º (real ${real.toFixed(1)}): ` + NOMES.map(c => `${rotulo(c)} ${porForma[rotulo(c)].desvio >= 0 ? '+' : '−'}${Math.abs(porForma[rotulo(c)].desvio).toFixed(1)} (${porForma[rotulo(c)].dentro}/${l.length})`).join(' · '));
+}
+p('');
 p('Servem (S1 e S2 passam, S3 não é pior), por série: ' + SERIES.map(s => `${s}: ${Object.entries(saida.series[s].formas).filter(([, f]) => f.serve).map(([n]) => n).join(', ') || 'nenhuma'}`).join(' | '));
 fs.writeFileSync(path.join(RAIZ, 'eval/out/horizonte_series.txt'), L.join('\n') + '\n');
 fs.writeFileSync(path.join(RAIZ, 'eval/out/horizonte_series.json'), JSON.stringify(saida, null, 1) + '\n');

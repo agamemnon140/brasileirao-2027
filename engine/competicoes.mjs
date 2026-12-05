@@ -71,6 +71,9 @@ export function montarEstado({ clubes, P, comps, resultados = [], extras = [], c
 // Tudo o que uma simulação da competição precisa, em índices. A força entra normalizada
 // pelos K da competição (média 1 entre os participantes na partida), que é a escala em que
 // o drift do motor de 2026 foi desenhado; os gols esperados compensam a normalização.
+// A volta do drift que vale numa competição: a do ajuste, se houver; senão a da competição.
+export const voltaDe = (comp, cfg = CFG_MODELO) => cfg.volta ?? comp.volta ?? 1;
+
 export function preparar(comp, estado, cfg = CFG_MODELO, reais = []) {
   if (comp.tipo === 'copa') {
     if (reais.some(g => g.gc !== null && g.gf !== null)) throw new Error(`${comp.id}: placar real em copa ainda não entra na simulação; falta a chave oficial`);
@@ -107,7 +110,7 @@ export function preparar(comp, estado, cfg = CFG_MODELO, reais = []) {
   for (const j of jogos || pares) { porTime[j.c ?? j.a]++; porTime[j.f ?? j.b]++; }
   const rodadas = Math.max(...(jogos || pares).map(j => j.r));
   const grupos = comp.grupos ? comp.grupos.map(g => g.times.map(t => idx[t])) : null;
-  return { comp, times, n, idx, todos: times.map((_, i) => i), at0, df0, gols, jogos, pares, fixos, rodadaReal, rodadas, maxJogos: Math.max(...porTime), sigma: cfg.drift, volta: cfg.volta ?? 1, grupos, nPos: grupos ? grupos[0].length : n };
+  return { comp, times, n, idx, todos: times.map((_, i) => i), at0, df0, gols, jogos, pares, fixos, rodadaReal, rodadas, maxJogos: Math.max(...porTime), sigma: cfg.drift, volta: voltaDe(comp, cfg), grupos, nPos: grupos ? grupos[0].length : n };
 }
 
 // ------------------------------------------------------------------------- formatos
