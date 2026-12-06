@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { montarEstado, simMC, umaTemporada, contextoDoJogo, preparar, chancesDoClube } from '../engine/competicoes.mjs';
+import { montarEstado, simMC, umaTemporada, contextoDoJogo, preparar, chancesDoClube, jogosComChances } from '../engine/competicoes.mjs';
 import { sortearPares, sortearGrupos, golsComAltitude, driftLog, montarPotes, sortearGruposComPotes, sortearComCabecas, SEM_RANKING } from '../engine/copas.mjs';
 import { CFG_MODELO } from '../engine/config.mjs';
 import { mulberry32 } from '../engine/rng.mjs';
@@ -268,4 +268,44 @@ test('Libertadores e Sul-Americana de 2027 com os potes prováveis: Palmeiras e 
     const vivos = topo.filter(t => dentro.has(t));
     for (const g of T.grupos) assert.ok(g.linhas.filter(x => vivos.includes(x.time)).length <= 1, `semente ${seed}, ${g.nome}`);
   }
+});
+
+// Uma Supercopa de teste, para não depender de a final da Copa do Brasil de 2026 já estar nos dados.
+const superDe = (casa, fora) => ({ id: 'SUPER', nome: 'Supercopa', tipo: 'copa', formato: 'final', ano: 2027, gols: C.CB.gols, zonas: [], colunas: ['titulo'], times: [casa, fora], entradas: { final: [casa, fora] },
+  fases: [{ id: 'final', nome: 'Final', jogos: 'neutro', datas: ['2027-01-24'] }], tabela: [{ casa, fora, rodada: 1, data: '2027-01-24', neutro: true, nome: 'Final' }] });
+
+test('Supercopa e Recopa: os jogos marcados, campo neutro na Supercopa e volta na casa do campeão da Libertadores na Recopa', () => {
+  const R = C.RECOPA, S = superDe('Flamengo', 'Palmeiras');
+  assert.deepEqual(R.times, ['Palmeiras', 'Boca Juniors']);
+  assert.deepEqual(R.tabela.map(j => [j.casa, j.fora, j.data]), [['Boca Juniors', 'Palmeiras', '2027-02-17'], ['Palmeiras', 'Boca Juniors', '2027-02-24']]);
+  for (let seed = 1; seed <= 30; seed++) {
+    const T = umaTemporada(R, estado, seed), [c] = T.fases;
+    assert.equal(T.fases.length, 1); assert.deepEqual(c.jogos.map(j => [j.casa, j.fora]), [['Boca Juniors', 'Palmeiras'], ['Palmeiras', 'Boca Juniors']]);
+    const gm = c.jogos.reduce((s, j) => s + (j.casa === c.melhor ? j.gc : j.gf), 0), gp = c.jogos.reduce((s, j) => s + (j.casa === c.pior ? j.gc : j.gf), 0);
+    assert.equal(c.melhor, 'Palmeiras'); assert.equal(c.penaltis, gm === gp); if (gm !== gp) assert.equal(c.vencedor, gm > gp ? c.melhor : c.pior);
+    assert.deepEqual(T.eventos.titulo, [c.vencedor]);
+    assert.equal(umaTemporada(S, estado, seed).fases[0].jogos.length, 1);
+  }
+  // campo neutro: trocar quem é o "mandante" da tabela só espelha as chances
+  const [a] = jogosComChances(S, estado), [b] = jogosComChances(superDe('Palmeiras', 'Flamengo'), estado);
+  perto(a.pH, b.pA, 'neutro'); perto(a.pD, b.pD, 'neutro'); assert.equal(a.neutro, true); assert.equal(a.nome, 'Final');
+  // na Recopa a casa pesa: o Palmeiras vai melhor na volta do que na ida
+  const [ida, volta] = jogosComChances(R, estado);
+  assert.ok(volta.pH > ida.pA, `${volta.pH} ≤ ${ida.pA}`);
+  // o título soma 100% e a mesma semente dá o mesmo resultado
+  for (const comp of [R, S]) { const r = simMC(comp, estado, { nS: 2000, seed: 8 }); perto(soma(r, 'ev', 'titulo'), 100, comp.id); assert.deepEqual(r, simMC(comp, estado, { nS: 2000, seed: 8 })); }
+});
+
+test('Supercopa e Recopa: placar real ou digitado decide, empate no agregado vai aos pênaltis e o drift só conta o jogo que falta', () => {
+  const R = C.RECOPA, S = superDe('Flamengo', 'Palmeiras'), g = (comp, casa, fora, gc, gf) => ({ comp: comp.id, casa, fora, gc, gf });
+  const titulo = (comp, reais, t) => simMC(comp, estado, { nS: 2000, seed: 4, reais }).linhas.find(l => l.time === t).ev.titulo;
+  assert.equal(titulo(S, [g(S, 'Flamengo', 'Palmeiras', 2, 0)], 'Flamengo'), 100);
+  assert.equal(titulo(R, [g(R, 'Boca Juniors', 'Palmeiras', 3, 0), g(R, 'Palmeiras', 'Boca Juniors', 1, 0)], 'Boca Juniors'), 100);
+  const p = titulo(R, [g(R, 'Boca Juniors', 'Palmeiras', 1, 0), g(R, 'Palmeiras', 'Boca Juniors', 1, 0)], 'Palmeiras');
+  assert.ok(p > 45 && p < 55, `pênaltis: ${p}`);
+  const so = preparar(R, estado, CFG_MODELO, [g(R, 'Boca Juniors', 'Palmeiras', 1, 0)]), sem = preparar(R, estado, CFG_MODELO);
+  assert.ok(so.s.final.s > 0 && so.s.final.s < sem.s.final.s, 'com a ida jogada, o drift é o de uma data');
+  assert.equal(preparar(R, estado, CFG_MODELO, [g(R, 'Boca Juniors', 'Palmeiras', 1, 0), g(R, 'Palmeiras', 'Boca Juniors', 0, 0)]).s.final.s, 0);
+  assert.throws(() => preparar(R, estado, CFG_MODELO, [g(R, 'Palmeiras', 'Flamengo', 1, 0)]), /sem jogo correspondente/);
+  assert.throws(() => preparar(C.CB, estado, CFG_MODELO, [{ comp: 'CB', casa: 'Flamengo', fora: 'Palmeiras', gc: 1, gf: 0 }]), /falta a chave oficial/);
 });

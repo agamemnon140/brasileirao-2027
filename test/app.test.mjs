@@ -72,8 +72,25 @@ test('"e se": avisa que os números não são os publicados e espera a simulaç�
   assert.ok(!tela({ comp: 'A1' }).includes('E se.'));
 });
 
+test('Supercopa e Recopa: os jogos marcados com as chances, sem fases nem mata-mata, e a decisão no cartão do clube', () => {
+  for (const comp of comNumeros.filter(c => c.formato === 'final')) {
+    const ids = app.SECOES.filter(x => !x.quando || x.quando(comp)).map(x => x.id);
+    assert.deepEqual(ids, ['projecao', 'jogos', 'temporada', 'evolucao'], comp.id);
+    const p = tela({ comp: comp.id }), j = tela({ comp: comp.id, secao: 'jogos' });
+    assert.ok(p.includes('Jogos marcados, nenhum disputado') && p.includes('Título') && !p.includes('Projeção sobre projeção'), comp.id);
+    assert.ok(j.includes(comp.tabela.length > 1 ? 'empate no agregado vai aos pênaltis' : 'empate vai aos pênaltis') && j.includes('gols esperados'), comp.id);
+  }
+  const r = tela({ comp: 'RECOPA', secao: 'jogos' });
+  assert.ok(/ida, \w+, 17\/02/.test(r) && /volta, \w+, 24\/02/.test(r) && r.includes('Boca Juniors'), r);
+  const c = tela({ area: 'clube', favorito: 'Palmeiras' });
+  assert.ok(c.includes('Abrir Recopa'));
+  const sup = app.COMPETICOES.find(x => x.id === 'SUPER');
+  if (sup.aguardando) assert.ok(tela({ comp: 'SUPER' }).includes('ainda sem números'));
+  else assert.ok(/final, \w+, 24\/01, campo neutro/.test(tela({ comp: 'SUPER', secao: 'jogos' })) && c.includes('Supercopa, final') && c.includes('campo neutro'));
+});
+
 test('Série D e copas: aviso de projeção sobre projeção em todas as seções, e as telas próprias de cada uma', () => {
-  for (const id of ['D', 'CB', 'LIB', 'SULA']) for (const s of ['projecao', 'jogos', 'matamata', 'temporada', 'evolucao']) { const t = tela({ comp: id, secao: s }); assert.ok(t.includes('Projeção sobre projeção') && !t.includes('ainda sem números') && !t.includes('em breve'), `${id} ${s}`); }
+  for (const id of ['D', 'CB', 'LIB', 'SULA']) for (const s of ['projecao', 'jogos', 'matamata', 'temporada', 'evolucao']) { const t = tela({ comp: id, secao: s }); assert.ok(t.includes('Projeção sobre projeção') && !t.includes('ainda sem números'), `${id} ${s}`); }
   for (const id of ['A', 'B', 'C', 'A1', 'A2']) assert.ok(!tela({ comp: id }).includes('Projeção sobre projeção'), id);
   const d = tela({ comp: 'D' });
   for (const x of ['Todos os grupos', 'Grupo A1', 'Top 4', 'Oit.', 'Quar.', 'Acesso', 'Ordem pela chance de acesso', 'Em que posição do grupo cada um termina', 'Passa do grupo: o 4º faz', 'Antes da tabela oficial', 'app de 2026']) assert.ok(d.includes(x), 'D: ' + x);

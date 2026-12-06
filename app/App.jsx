@@ -130,13 +130,13 @@ export default function App({ inicial = {} }) {
           <div className="vazio">
             <h2>{comp.nome}: ainda sem números</h2>
             <p>{comp.aguardando}</p>
-            {cal && <p className="apagado pequeno">Calendário da temporada: de {dataBR(cal.inicio)} a {dataBR(cal.fim)}.</p>}
+            {cal && <p className="apagado pequeno">Calendário da temporada: {cal.inicio === cal.fim ? `em ${dataBR(cal.inicio)}` : `de ${dataBR(cal.inicio)} a ${dataBR(cal.fim)}`}.</p>}
           </div>
         ) : !proj ? (
           <p className="estado" role="status">Simulando {N_SIMS_NAVEGADOR.toLocaleString('pt-BR')} temporadas da {comp.nome} com as suas mudanças…</p>
         ) : (
           <>
-            <p className="estado">{comp.nome} {comp.ano}. {proj.tabelaOficial ? (proj.jogosRealizados ? `${proj.jogosRealizados} ${proj.jogosRealizados === 1 ? 'jogo' : 'jogos'} com placar.` : 'Tabela oficial, nenhum jogo disputado.') : comp.tipo === 'copa' ? 'Antes do sorteio oficial.' : 'Antes da tabela oficial.'}{cal ? ` De ${dataBR(cal.inicio).slice(0, 5)} a ${dataBR(cal.fim).slice(0, 5)}.` : ''} {chave ? 'Simulado no seu aparelho.' : `Projeção de ${dataHoraBR(PUBLICADA.geradoEm)}.`}</p>
+            <p className="estado">{comp.nome} {comp.ano}. {proj.tabelaOficial ? (proj.jogosRealizados ? `${proj.jogosRealizados} ${proj.jogosRealizados === 1 ? 'jogo' : 'jogos'} com placar.` : (comp.formato === 'final' ? 'Jogos marcados, nenhum disputado.' : 'Tabela oficial, nenhum jogo disputado.')) : comp.tipo === 'copa' ? 'Antes do sorteio oficial.' : 'Antes da tabela oficial.'}{cal ? (cal.inicio === cal.fim ? ` Em ${dataBR(cal.inicio).slice(0, 5)}.` : ` De ${dataBR(cal.inicio).slice(0, 5)} a ${dataBR(cal.fim).slice(0, 5)}.`) : ''} {chave ? 'Simulado no seu aparelho.' : `Projeção de ${dataHoraBR(PUBLICADA.geradoEm)}.`}</p>
             {comp.projetada && <div className="aviso"><p><strong>Projeção sobre projeção.</strong> {comp.projetada}</p></div>}
             <Conteudo key={comp.id} comp={comp} proj={proj} estado={estado} eSe={eSe} favorito={favorito} inicial={inicial.seed} />
           </>

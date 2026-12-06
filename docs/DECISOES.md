@@ -1312,6 +1312,41 @@ assim) e o clube favorito padrão, o São Paulo. Vale para quem abre o app sem t
 direção escolhida e o favorito escolhido continuam guardados no aparelho. Tirar o favorito agora
 fica guardado ('' no armazenamento), para o padrão não voltar na visita seguinte.
 
+### Final da Copa do Brasil de 2026, Supercopa e Recopa (06/12)
+
+- **Palmeiras 2 × 1 Grêmio na final da Copa do Brasil (06/12, Brasília).** A Libertadores de 2027
+  não muda: quando o campeão da Copa do Brasil já tem vaga, a de campeão passa ao vice (regra de
+  2026, a mesma de `engine/ano2028.mjs`), então o Grêmio, 16º do Brasileiro, entra nos grupos
+  com qualquer resultado, e a vaga de vice desce ao Brasileiro (Athletico-PR e Santos na Fase 2).
+  A lista de 03/12 já valia para os dois resultados. O que muda: os pontos de 2026 no ranking da
+  CBF (o campeão soma 120 a mais; a visão de 2028 deixa de sortear o campeão), o histórico e a
+  Supercopa. Tudo isso sai dos jogos da CBF: pedido de coleta da Copa do Brasil de 2026 no ramo
+  `eval/final-copa-2026`. Na noite de 06/12 a API da CBF respondia 504 a todos (também no
+  navegador do dono); a coleta fica para quando ela voltar.
+- **Formato `final` (engine/copas.mjs).** Uma decisão entre dois clubes já conhecidos, com os jogos
+  marcados na `tabela`: jogo único em campo neutro (gols divididos ao meio) ou ida e volta, com a
+  volta na casa de quem tem o direito. Empate no placar, ou no agregado, vai aos pênaltis, 50%
+  para cada lado; a prorrogação não é simulada, como em nenhum mata-mata do motor. Única copa que
+  aceita placar real ou digitado, porque é a única com a chave conhecida: o placar entra no lugar
+  do sorteado e o drift conta só as datas ainda sem placar. Força, gols e incerteza: as regras de
+  sempre das copas.
+- **Supercopa (24/01, calendário da CBF).** Campeão brasileiro contra campeão da Copa do Brasil,
+  os dois tirados dos dados (Série A da CBF e ranking ano a ano); se fossem o mesmo clube, o vice
+  do Brasileiro, como em 2022. Gols da Copa do Brasil. Estádio não confirmado (Brasília é o mais
+  provável): campo neutro. Enquanto a final não tem placar nos dados, a competição fica "em breve"
+  e diz por quê; com o placar, entra sozinha na próxima composição. Com a força de hoje, Flamengo ×
+  Palmeiras sai perto de 53% a 47%.
+- **Recopa (17/02 na casa do Boca, 24/02 na do Palmeiras).** Campeões continentais de 2026 em
+  `fontes/continentais_participantes.json` (`recopa`), com o da Libertadores conferido contra o de
+  `fontes/ranking_conmebol.json`. Boca pela força da Argentina, gols e altitude das continentais
+  (Buenos Aires e São Paulo ficam abaixo do piso). Palmeiras 68%, Boca 32%.
+- **Tela.** As duas entram no grupo Copas, depois da Sul-Americana. Seções: Projeção (só a coluna
+  Título), Jogos (os jogos marcados, com as chances de cada um e o placar para digitar), Uma
+  temporada e Evolução; sem "Fases e potes" e sem Mata-mata, que não dizem nada com dois clubes.
+  O jogo aparece no cartão do clube e em "Próximos jogos" (com "campo neutro" na Supercopa).
+- **Conflito de data a acompanhar:** a 5ª rodada do Paulistão A1 também está em 24/01, com o
+  Palmeiras em casa. A FPF deve remarcar; o motor não cruza competições por data.
+
 ## Ordem do trabalho
 
 1. Feito em 03/12: este registro e a sonda de fontes.
@@ -1358,4 +1393,8 @@ fica guardado ('' no armazenamento), para o padrão não voltar na visita seguin
 - Visão de 2028 (premissas, regras e limites): `docs/VISAO_2028.md`; no Projeto, `claude/brasileirao_2027_visao_2028.md`
 - Ranking da CBF ano a ano (03/12/2026): seção "Ranking ano a ano" de `docs/VISAO_2028.md`; RNC 2026 publicado em https://stcbfsiteprdimgbrs.blob.core.windows.net/img-site/cdn/RNC_Ranking_Nacional_dos_Clubes_2026_27e24418e7.pdf; desempate de Mirassol e Grêmio na Série A de 2026 em https://www.portaldecamaqua.com.br/noticias/114782/tabela-brasileirao-2026-gremio-escapa-do-rebaixamento-inter-cai-e-classificacao-tem-mudancas-na-ultima-rodada.html
 - Estaduais de 2027, momentos agendados e roteiro: `docs/ESTADUAIS_2027.md`; no Projeto, `claude/brasileirao_2027_estaduais_2027.md`; calendário de 2027 da CBF em https://www.olympics.com/pt/noticias/calendario-futebol-brasileiro-em-2027 e https://diariodonordeste.verdesmares.com.br/jogada/cbf-divulga-calendario-do-futebol-brasileiro-para-2027-veja-datas-das-competicoes-1.3797779
+- Final da Copa do Brasil de 2026, Palmeiras 2 × 1 Grêmio: https://www.gazetaesportiva.com/times/palmeiras/palmeiras-x-gremio-final-copa-do-brasil-06-12-2026/
+- Supercopa de 2027 em 24/01, jogo único: https://www.365scores.com/pt-br/news/magazine/supercopa-rei-data-local-flamengo-x-palmeiras/
+- Recopa de 2027, Boca Juniors × Palmeiras em 17/02 e 24/02: https://www.terra.com.br/esportes/palmeiras/conmebol-define-datas-da-recopa-sul-americana-entre-palmeiras-e-boca-juniors,be551d81a941ea7432e4d88fb5a2b5fbmqsovs4b.html
+- Grêmio nos grupos da Libertadores com qualquer resultado da final: https://www.noticiasaominuto.com.br/esporte/2427567/ida-do-palmeiras-a-final-da-copa-do-brasil-abre-vaga-para-libertadores-via-brasileiro
 - Registros anteriores no Projeto: `claude/avaliacao_2026_decisoes.md`, `claude/avaliacao_2026_resultados.md`, `claude/paulistao_2027_decisoes.md`

@@ -98,7 +98,7 @@ test('incerteza (decisões de 04/12 e 05/12): a volta é do clube, presa para qu
   assert.equal(solto[C.LIB.times.indexOf('Flamengo')], 0.95); assert.equal(solto[C.LIB.times.indexOf('Boca Juniors')], 1);
   assert.ok(C.LIB.times.some(t => E.clubes[t].vaga && E.clubes[t].pais), 'vaga de outro país também é estrangeiro');
   // o ajuste da tela vale para todos os clubes, em qualquer competição
-  for (const id of Object.keys(C)) { assert.equal(v(id, cfgDe({ ...AJUSTES_PADRAO, volta: 1 })), 1, id); assert.equal(v(id, cfgDe({ ...AJUSTES_PADRAO, volta: 0.95 })), 0.95, id); }
+  for (const id of Object.keys(C).filter(id => !C[id].aguardando)) { assert.equal(v(id, cfgDe({ ...AJUSTES_PADRAO, volta: 1 })), 1, id); assert.equal(v(id, cfgDe({ ...AJUSTES_PADRAO, volta: 0.95 })), 0.95, id); }
   const P = JSON.parse(fs.readFileSync(fileURLToPath(new URL('../data/2027/projecao.json', import.meta.url)), 'utf8'));
   assert.equal(P.ajustes.volta, null, 'a publicada usa a de cada competição');
   // Série A: a publicada (presa) contra a solta, que valeu até 04/12

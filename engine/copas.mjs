@@ -1,7 +1,8 @@
 // Competições com sorteio e mata-mata longo: o mata-mata da Série D, a Copa do Brasil, a
 // Libertadores e a Sul-Americana. Enquanto o sorteio oficial não sai, cada temporada
 // simulada sorteia os confrontos de novo: a chance de um clube já carrega a incerteza de
-// quem ele vai enfrentar.
+// quem ele vai enfrentar. E as decisões de começo de ano (Supercopa e Recopa), em que os dois
+// clubes e os jogos já são conhecidos.
 //
 // O que é igual ao resto do motor: a força única (engine/forca.mjs), o jogo (Poisson com os
 // gols esperados da competição) e o confronto de mata-mata (engine/simulacao.mjs).
@@ -43,7 +44,7 @@ function relogio(fases, sigmaElo, voltas = [1]) {
   const sAD = sigmaElo * 0.008;
   const um = (k, v) => { const f = v ** k; return { s: v === 1 ? sAD * Math.sqrt(k) : sAD * Math.sqrt((1 - f * f) / (1 - v * v)), f }; };
   const passo = (k, data) => { const c = voltas.map(v => um(k, v)); return { ...c[0], c, ate: data ? diaDe(data) : undefined }; };
-  return Object.fromEntries(fases.map(f => [f.id, f.jogos === 'grupos' ? f.datas.map(d => passo(1, d)) : passo(f.datas.length, f.datas[f.datas.length - 1])]));
+  return Object.fromEntries(fases.map(f => [f.id, f.jogos === 'grupos' ? f.datas.map(d => passo(1, d)) : passo(f.datas.length, f.datas[f.datas.length - 1])])); // sem data futura: passo nulo
 }
 
 // `passo` é { s, f } (ou só o desvio s, sem volta). at0 e df0: a força de partida.
@@ -159,7 +160,9 @@ const mediana = v => { const s = [...v].sort((a, b) => a - b); return s[Math.flo
 // Tudo o que a simulação de uma copa precisa, em índices.
 //   comp.entradas  { fase: [nomes] } (ou, na 1ª fase da Sul-Americana, { fase1: { PAÍS: [nomes] } })
 //   comp.fases     [{ id, nome, jogos: 'unico'|'idaVolta'|'neutro'|'grupos', datas: [ISO] }]
-export function prepararCopa(comp, estado, cfg) {
+//   comp.tabela    só nas decisões (formato 'final'): os jogos marcados, [{ casa, fora, data, neutro, nome }]
+//   reais          placares reais ou digitados; só as decisões aceitam, porque só nelas a chave é conhecida
+export function prepararCopa(comp, estado, cfg, reais = []) {
   const { times } = comp, n = times.length, idx = Object.fromEntries(times.map((t, i) => [t, i])), C = estado.clubes;
   const at0 = Float64Array.from(times, t => estado.forca.atk[t]), df0 = Float64Array.from(times, t => estado.forca.def[t]);
   const { total, pesoCasa } = comp.gols, base = { mc: total * pesoCasa, mf: total * (1 - pesoCasa) }, neutro = { mc: total / 2, mf: total / 2 };
@@ -170,12 +173,24 @@ export function prepararCopa(comp, estado, cfg) {
   const A = comp.altitude || null, casasDe = t => (A && C[t].vaga && C[t].pais ? A.casas[C[t].pais] : null);
   const alt0 = Float64Array.from(times, t => C[t].alt ?? (casasDe(t) ? mediana(casasDe(t)) : 0));
   const vagas = times.map((t, i) => [i, casasDe(t)]).filter(x => x[1]);
+  // Decisão com os jogos marcados: o placar que já existe entra no lugar do sorteado e o drift
+  // conta só as datas ainda sem placar (a força de agora já leu o jogo real).
+  let jogos = [], fixos = null, fasesDoRelogio = comp.fases;
+  if (comp.formato === 'final') {
+    const T = comp.tabela, F = comp.fases;
+    if (!T || F.length !== 1 || F[0].datas.length !== T.length || T.some((j, k) => j.data !== F[0].datas[k])) throw new Error(`${comp.id}: a decisão precisa de uma fase só, com uma data por jogo da tabela`);
+    const mapa = new Map(reais.map(g => [`${g.casa}|${g.fora}`, g]));
+    fixos = T.map(j => { const g = mapa.get(`${j.casa}|${j.fora}`); return g ? [g.gc, g.gf] : null; });
+    if (fixos.filter(Boolean).length !== reais.length) throw new Error(`${comp.id}: placar sem jogo correspondente na tabela`);
+    jogos = T.map(j => ({ c: idx[j.casa], f: idx[j.fora], r: j.rodada, data: j.data, neutro: !!j.neutro, nome: j.nome || null }));
+    fasesDoRelogio = [{ ...F[0], datas: F[0].datas.filter((d, k) => !fixos[k]) }];
+  } else if (reais.length) throw new Error(`${comp.id}: placar real em copa ainda não entra na simulação; falta a chave oficial`);
   // a volta é do clube: as classes de volta desta copa (a maior primeiro; 1 = solto) e a de cada clube
-  const vs = times.map(t => voltaDoClube(estado, t, cfg)), voltas = [...new Set(vs)].sort((a, b) => b - a), s = relogio(comp.fases, cfg.drift, voltas);
+  const vs = times.map(t => voltaDoClube(estado, t, cfg)), voltas = [...new Set(vs)].sort((a, b) => b - a), s = relogio(fasesDoRelogio, cfg.drift, voltas);
   const prep = { comp, times, n, idx, todos: times.map((_, i) => i), at0, df0, base, neutro, E, pais, alt0, vagas, altitude: A,
     gols: A ? golsComAltitude(alt0, base, A.porKm, A.piso) : base, s, voltas, classe: voltas.length > 1 ? Uint8Array.from(vs, v => voltas.indexOf(v)) : null,
     dias: Object.values(s).flat().map(x => x.ate).filter(d => d !== undefined),
-    jogos: [], pares: null, fixos: null, rodadaReal: 0, rodadas: 0, maxJogos: comp.fases.some(f => f.jogos === 'grupos') ? 6 : 0, nPos: comp.fases.some(f => f.jogos === 'grupos') ? 4 : 0, sigma: cfg.drift,
+    jogos, pares: null, fixos, rodadaReal: 0, rodadas: 0, maxJogos: comp.fases.some(f => f.jogos === 'grupos') ? 6 : 0, nPos: comp.fases.some(f => f.jogos === 'grupos') ? 4 : 0, sigma: cfg.drift,
     // potes: posição de cada clube no ranking da Conmebol e o campeão da edição anterior
     rank: comp.potes ? Float64Array.from(times, t => comp.potes.ordem[t] ?? SEM_RANKING) : null, campeao: comp.potes?.campeao ? idx[comp.potes.campeao] : -1 };
   if (comp.potes?.campeao && prep.campeao === undefined) throw new Error(`${comp.id}: o campeão dos potes (${comp.potes.campeao}) não está na competição`);
@@ -333,7 +348,25 @@ function sulAmericana(prep, rnd, rndD, registrar) {
   return fim(S);
 }
 
-export const COPAS = { copaDoBrasil, libertadores, sulAmericana };
+// ------------------------------------------------------------------------ Supercopa e Recopa
+
+// Uma decisão entre dois clubes já conhecidos, com os jogos marcados (`comp.tabela`): jogo
+// único em campo neutro (Supercopa) ou ida e volta, com a volta na casa de quem tem o direito
+// (Recopa: o campeão da Libertadores). Empate no placar, ou no agregado, vai aos pênaltis, 50%
+// para cada lado: a prorrogação da Recopa não é simulada, como em nenhum mata-mata do motor.
+// Placar real ou digitado entra no lugar do sorteado.
+function final(prep, rnd, rndD, registrar) {
+  const S = abrir(prep, rnd, rndD, registrar), F = prep.comp.fases[0], J = prep.jogos, x = prep.fixos, iv = F.jogos === 'idaVolta';
+  const melhor = iv ? J[1].c : J[0].c, pior = iv ? J[0].c : J[0].f;
+  S.ev.final = [melhor, pior];
+  S.passar(prep.s[F.id]);
+  const c = confronto({ melhor, pior, tipo: iv ? 'idaVolta' : 'unico', at: S.at, df: S.df, gols: F.jogos === 'neutro' ? prep.neutro : S.gols, rnd, reais: iv ? { ida: x[0], volta: x[1] } : { unico: x[0] }, registro: S.det?.fases, fase: F.id });
+  S.cruz.push(c);
+  S.ev.titulo = [c.vencedor];
+  return fim(S);
+}
+
+export const COPAS = { copaDoBrasil, libertadores, sulAmericana, final };
 
 // ------------------------------------------------------------------------ Série D
 

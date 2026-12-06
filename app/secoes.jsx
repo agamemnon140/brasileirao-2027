@@ -42,6 +42,8 @@ function Projecao({ comp, proj, favorito }) {
   const cols = colunasDe(comp), [verEscolhida, setVer] = useState('chances'), [grupo, setGrupo] = useState('todos'), [quem, setQuem] = useState('todos'), [tudo, setTudo] = useState(false);
   const pontos = EVOLUCAO[comp.id] || [], anterior = pontos.length > 1 ? pontos.at(-2) : null;
   const copa = comp.tipo === 'copa', continental = !!comp.altitude, comSelo = comp.tipo !== 'liga', nPos = proj.linhas[0].posF.length;
+  // Supercopa e Recopa: dois clubes e os jogos marcados; sem filtro de brasileiros nem sorteio de confrontos
+  const decisao = comp.formato === 'final', filtroBR = continental && !decisao;
   // Copa do Brasil: as fases antes das oitavas, para ver até onde vai quem entra cedo. Só na
   // tela: as colunas da competição (e a evolução, que as guarda por posição) não mudam. Antes
   // da fase de entrada do clube a célula fica com um traço; na fase de entrada, "entra".
@@ -58,7 +60,7 @@ function Projecao({ comp, proj, favorito }) {
     let L = proj.linhas;
     if (comp.grupos && grupo !== 'todos') { const g = new Set(comp.grupos.find(x => x.id === grupo).times); L = L.filter(l => g.has(l.time)); }
     else if (comp.grupos) { const alvo = cols.find(c => c.id === 'acesso'); L = [...L].sort((a, b) => valorDe(b, alvo) - valorDe(a, alvo)); }
-    if (continental && quem === 'br') L = L.filter(l => !paisDoClube(l.time));
+    if (filtroBR && quem === 'br') L = L.filter(l => !paisDoClube(l.time));
     return L;
   }, [proj, comp, grupo, quem]);
   // Ordenar por qualquer coluna (por queda, por exemplo). Na visão de variação, a ordem é a da variação.
@@ -93,7 +95,7 @@ function Projecao({ comp, proj, favorito }) {
             {comp.grupos.map(g => <option key={g.id} value={g.id}>Grupo {g.id}: {g.regiao}</option>)}
           </select>
         )}
-        {continental && <Troca rotulo="Quais clubes" valor={quem} onChange={setQuem} opcoes={[['todos', 'Todos'], ['br', 'Brasileiros']]} />}
+        {filtroBR && <Troca rotulo="Quais clubes" valor={quem} onChange={setQuem} opcoes={[['todos', 'Todos'], ['br', 'Brasileiros']]} />}
       </div>
       {ver === 'variacao' && anterior && <p className="estado">Pontos percentuais a mais ou a menos do que em {dataBR(anterior.quando)}. {anterior.partida.includes('paulistao-2027') ? 'A previsão anterior é a do paulistao-2027, com a semente antiga: a diferença é sobretudo a troca do modelo.' : ''}</p>}
       {ver === 'pontos' && <><FaixaPontos linhas={visiveis} comp={comp} cortes={comp.grupos ? [] : proj.cortes} eixo={eixo} favorito={favorito} /><p className="estado">Pontos {comp.grupos ? 'no grupo' : 'na fase de liga'}: a barra vai do que o clube faz numa temporada fraca ao que faz numa boa (8 de cada 10 temporadas ficam dentro); o traço é a temporada do meio.{!comp.grupos && proj.cortes.length ? ' As linhas tracejadas são os pontos que costumam bastar para cada zona (o clube da borda, na temporada do meio).' : ''} {o.ordem ? 'Na ordem escolhida na tabela de chances.' : ordem}</p></>}
@@ -156,13 +158,13 @@ function Projecao({ comp, proj, favorito }) {
           <ul className="premissas">
             {comp.premissas.map(p => <li key={p}>{p}</li>)}
             <li>Força de cada clube: uma só para todas as competições. Parte de uma regra sobre a série e a campanha de 2026 e muda a cada jogo de 2027, de qualquer competição.</li>
-            <li>{num1(comp.gols.total).replace(',0', '')} gols por jogo entre iguais, {Math.round(comp.gols.pesoCasa * 1000) / 10}% deles do mandante{comp.gols.descontoSerieA ? '; o clube de Série A rende menos dentro do estadual, e isso vale só aqui' : ''}{continental ? `; a cada quilômetro que o visitante sobe acima de ${comp.altitude.piso.toLocaleString('pt-BR')} m, os gols do mandante crescem ${Math.round((Math.exp(comp.altitude.porKm) - 1) * 100)}% e os dele caem na mesma proporção` : ''}.</li>
-            {copa && <li>A incerteza sobre a força de cada clube cresce a cada data de jogo da copa, do mesmo tamanho que cresce a cada rodada das ligas: a final é sorteada com mais dúvida sobre cada clube do que a primeira fase.</li>}
-            {(copa || comp.tipo === 'estadual') && <li>Premissa de 05/12/2026, a forma é do clube: {continental
+            <li>{num1(comp.gols.total).replace(',0', '')} gols por jogo entre iguais, {Math.round(comp.gols.pesoCasa * 1000) / 10}% deles do mandante{comp.gols.descontoSerieA ? '; o clube de Série A rende menos dentro do estadual, e isso vale só aqui' : ''}{continental ? `; a cada quilômetro que o visitante sobe acima de ${comp.altitude.piso.toLocaleString('pt-BR')} m, os gols do mandante crescem ${Math.round((Math.exp(comp.altitude.porKm) - 1) * 100)}% e os dele caem na mesma proporção` : ''}{decisao && comp.tabela.some(j => j.neutro) ? '; em campo neutro, metade para cada lado' : ''}.</li>
+            {copa && !decisao && <li>A incerteza sobre a força de cada clube cresce a cada data de jogo da copa, do mesmo tamanho que cresce a cada rodada das ligas: a final é sorteada com mais dúvida sobre cada clube do que a primeira fase.</li>}
+            {((copa && !decisao) || comp.tipo === 'estadual') && <li>Premissa de 05/12/2026, a forma é do clube: {continental
               ? 'a incerteza de todos os clubes desta copa é puxada de volta à força de partida (5% do desvio por data) e para de crescer: os brasileiros como na Série A, e os estrangeiros tratados como clubes de primeira divisão'
               : `para os clubes das Séries A, B e C essa incerteza é puxada de volta à força de partida (5% do desvio por ${copa ? 'data' : 'rodada'}) e para de crescer, como na liga deles; para os demais (Série D e sem série) cresce sem limite`}. Nas ligas isso foi medido; {copa ? 'nas copas, a regra não previu melhor nem pior que deixar todos soltos' : 'no Paulistão não há medida'}.{continental ? ' Aqui a escolha pesa: com o estrangeiro preso como o brasileiro, a soma das chances de título dos brasileiros na projeção de 05/12 ficou em 61% na Libertadores e 46% na Sul-Americana; com todos soltos era 55% e 43%, e com o brasileiro preso e o estrangeiro solto seria 46% e 35%.' : ''}</li>}
             {!copa && comp.tipo !== 'estadual' && <li>{comp.volta < 1 ? 'A incerteza sobre a força de cada clube cresce a cada rodada futura e é puxada de volta à força de partida (5% do desvio por rodada): para de crescer por volta do meio do campeonato.' : `A incerteza sobre a força de cada clube cresce a cada rodada futura, sem limite${comp.grupos ? ': na Série D é a forma que acerta a largura das faixas de pontos' : ''}.`}</li>}
-            <li>{proj.nS.toLocaleString('pt-BR')} temporadas sorteadas{proj.mandoSorteado ? ', com o mando sorteado em cada uma' : ''}{copa ? ', com os confrontos sorteados de novo em cada uma' : ''}.</li>
+            <li>{proj.nS.toLocaleString('pt-BR')} temporadas sorteadas{proj.mandoSorteado ? ', com o mando sorteado em cada uma' : ''}{copa && !decisao ? ', com os confrontos sorteados de novo em cada uma' : ''}.</li>
           </ul>
         </div>
       </details>
@@ -183,10 +185,10 @@ function Tres({ pH, pD, pA }) {
 function Jogo({ j, comp, eSe, rotuloComp }) {
   const chave = `${comp.id}|${j.casa}|${j.fora}`, digitado = eSe.placares[chave], real = j.placar && !digitado;
   const [gc, setGc] = useState(digitado ? String(digitado.gc) : ''), [gf, setGf] = useState(digitado ? String(digitado.gf) : '');
-  const mudar = (a, b) => { setGc(a); setGf(b); if (a !== '' && b !== '' && +a >= 0 && +b >= 0) eSe.definir({ comp: comp.id, casa: j.casa, fora: j.fora, gc: +a, gf: +b, rodada: j.rodada, data: j.data }); else if (digitado) eSe.remover(chave); };
+  const mudar = (a, b) => { setGc(a); setGf(b); if (a !== '' && b !== '' && +a >= 0 && +b >= 0) eSe.definir({ comp: comp.id, casa: j.casa, fora: j.fora, gc: +a, gf: +b, rodada: j.rodada, data: j.data, ...(j.neutro ? { neutro: true } : {}) }); else if (digitado) eSe.remover(chave); };
   return (
     <div className={`jogo${digitado ? ' digitado' : ''}`}>
-      <div className="meta"><span>{rotuloComp ? `${rotuloComp}, ` : ''}rodada {j.rodada}{j.data ? `, ${diaBR(j.data)}` : ''}</span><span>{digitado ? 'placar digitado por você' : real ? 'encerrado' : `gols esperados ${num1(j.lC)} a ${num1(j.lF)}`}</span></div>
+      <div className="meta"><span>{rotuloComp ? `${rotuloComp}, ` : ''}{j.nome ? j.nome.toLowerCase() : `rodada ${j.rodada}`}{j.data ? `, ${diaBR(j.data)}` : ''}{j.neutro ? ', campo neutro' : ''}</span><span>{digitado ? 'placar digitado por você' : real ? 'encerrado' : `gols esperados ${num1(j.lC)} a ${num1(j.lF)}`}</span></div>
       <div className="times">
         <span><Nome t={j.casa} /></span>
         <span className="placar">
@@ -245,12 +247,17 @@ function Jogos({ comp, proj, estado, eSe, favorito }) {
   const atual = useMemo(() => { const h = hojeISO(), r = proj.jogos.find(j => !j.placar && (!j.data || j.data >= h)); return r ? r.rodada : rodadas.at(-1); }, [proj, rodadas]);
   const [modo, setModo] = useState('rodada'), [rodada, setRodada] = useState(atual);
   if (!comp.tabela) return <SemTabela comp={comp} proj={proj} estado={estado} favorito={favorito} />;
-  const i = rodadas.indexOf(rodada);
+  const i = rodadas.indexOf(rodada), decisao = comp.formato === 'final';
   const agenda = modo === 'data' ? agendaGeral() : null;
   return (
     <>
-      <div className="ferramentas"><Troca rotulo="Como listar" valor={modo} onChange={setModo} opcoes={[['rodada', 'Por rodada'], ['data', 'Por data, todas as competições']]} /></div>
-      {modo === 'rodada' ? (
+      <div className="ferramentas"><Troca rotulo="Como listar" valor={modo} onChange={setModo} opcoes={[['rodada', decisao ? 'Os jogos' : 'Por rodada'], ['data', 'Por data, todas as competições']]} /></div>
+      {modo === 'rodada' && decisao ? (
+        <>
+          {proj.jogos.map(j => <Jogo key={j.casa + j.fora} j={j} comp={comp} eSe={eSe} />)}
+          <p className="estado">{proj.jogos.length > 1 ? 'Ida e volta: empate no agregado vai aos pênaltis' : 'Jogo único: empate vai aos pênaltis'}, 50% para cada lado. A chance de título de cada clube está em Projeção.</p>
+        </>
+      ) : modo === 'rodada' ? (
         <>
           <div className="passador">
             <button type="button" className="seta" disabled={i <= 0} onClick={() => setRodada(rodadas[i - 1])} aria-label="Rodada anterior">‹</button>
@@ -357,10 +364,10 @@ function Temporada({ comp, estado, eSe, favorito, inicial }) {
   const o = useOrdem(), classificacao = o.aplicar(T.classificacao.map((x, i) => ({ ...x, lugar: i + 1 })), id => (id === 'clube' ? x => x.time : ['P', 'J', 'V', 'SG', 'GP'].includes(id) ? x => x[id] : null));
   return (
     <>
-      <p>Uma temporada sorteada, do primeiro jogo ao último. É um dos futuros possíveis, não o mais provável: as chances saem de {PUBLICADA.nS.toLocaleString('pt-BR')} destas.{comp.tipo === 'copa' ? ' Os confrontos desta temporada também foram sorteados.' : ''}</p>
+      <p>Uma temporada sorteada, do primeiro jogo ao último. É um dos futuros possíveis, não o mais provável: as chances saem de {PUBLICADA.nS.toLocaleString('pt-BR')} destas.{comp.tipo === 'copa' && comp.formato !== 'final' ? ' Os confrontos desta temporada também foram sorteados.' : ''}</p>
       <div className="ferramentas"><button type="button" className="botao cheio" onClick={() => setSeed(Math.floor(Math.random() * 1e9))}>Sortear outra temporada</button></div>
       {T.eventos.titulo && <p><strong>Campeão: {T.eventos.titulo[0]}.</strong>{T.eventos.acesso ? ` Sobem: ${T.eventos.acesso.join(', ')}.` : ''}</p>}
-      {T.fases.length > 0 && <h2>{longo ? 'Mata-mata' : 'Fase final'}</h2>}
+      {T.fases.length > 0 && comp.formato !== 'final' && <h2>{longo ? 'Mata-mata' : 'Fase final'}</h2>}
       {longo ? [...blocos].reverse().map(b => (
         <details key={b.fase} open={b.itens.length <= 2}>
           <summary>{nomeDaFase(comp, b.fase)}: {b.itens.length === 1 ? b.itens[0].vencedor : `${b.itens.length} confrontos`}</summary>
@@ -562,9 +569,9 @@ function Classificacao({ comp, favorito }) {
 
 export const SECOES = [
   { id: 'projecao', nome: 'Projeção', componente: Projecao },
-  { id: 'classificacao', nome: comp => (comp.tipo === 'copa' ? 'Fases e potes' : 'Classificação'), componente: Classificacao },
+  { id: 'classificacao', nome: comp => (comp.tipo === 'copa' ? 'Fases e potes' : 'Classificação'), componente: Classificacao, quando: comp => comp.formato !== 'final' },
   { id: 'jogos', nome: 'Jogos', componente: Jogos },
-  { id: 'matamata', nome: 'Mata-mata', componente: MataMata, quando: comp => comp.formato !== 'pontosCorridos' },
+  { id: 'matamata', nome: 'Mata-mata', componente: MataMata, quando: comp => comp.formato !== 'pontosCorridos' && comp.formato !== 'final' },
   { id: 'temporada', nome: 'Uma temporada', componente: Temporada },
   { id: 'evolucao', nome: 'Evolução', componente: Evolucao },
   { id: 'historico', nome: 'Histórico', componente: HistoricoSecao, quando: temHistorico }
