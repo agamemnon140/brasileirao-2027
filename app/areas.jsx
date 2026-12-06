@@ -590,7 +590,7 @@ export function Ajustes({ tema, setTema, direcao, setDirecao, favorito, setFavor
             </button>
           ))}
         </div>
-        <p className="pequeno apagado">Gramado é o padrão. Cada direção tem versão clara e escura.</p>
+        <p className="pequeno apagado">Súmula é o padrão. Cada direção tem versão clara e escura.</p>
       </div>
 
       <h2>Clube favorito</h2>
