@@ -63,5 +63,14 @@
    { "nome": "Uruguai, 1ª vaga da Sul-Americana", "pais": "URU", "vaga": true }, { "nome": "Uruguai, 2ª vaga da Sul-Americana", "pais": "URU", "vaga": true }, { "nome": "Uruguai, 3ª vaga da Sul-Americana", "pais": "URU", "vaga": true }, { "nome": "Uruguai, 4ª vaga da Sul-Americana", "pais": "URU", "vaga": true },
    { "nome": "Venezuela, 1ª vaga da Sul-Americana", "pais": "VEN", "vaga": true }, { "nome": "Venezuela, 2ª vaga da Sul-Americana", "pais": "VEN", "vaga": true }, { "nome": "Venezuela, 3ª vaga da Sul-Americana", "pais": "VEN", "vaga": true }, { "nome": "Venezuela, 4ª vaga da Sul-Americana", "pais": "VEN", "vaga": true }
   ]
+ },
+ "recopa": {
+  "_obs": "Editado à mão em 06/12/2026. Os campeões continentais de 2026, que fazem a Recopa Sul-Americana de 2027: ida em 17/02 na casa do campeão da Sul-Americana, volta em 24/02 na do campeão da Libertadores. O campeão da Libertadores tem de bater com o de fontes/ranking_conmebol.json.",
+  "fontes": [
+   "https://www.terra.com.br/esportes/palmeiras/conmebol-define-datas-da-recopa-sul-americana-entre-palmeiras-e-boca-juniors,be551d81a941ea7432e4d88fb5a2b5fbmqsovs4b.html",
+   "https://www.cartacapital.com.br/esporte/palmeiras-x-boca-juniors-veja-datas-dos-jogos-da-recopa-sul-americana/"
+  ],
+  "campeaoDaLibertadores": "Palmeiras",
+  "campeaoDaSulAmericana": { "nome": "Boca Juniors", "pais": "ARG", "alt": 25 }
  }
 }

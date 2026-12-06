@@ -7,8 +7,8 @@
 //   { id, nome, grupo, tipo: 'liga'|'estadual', formato, times, turnos: 1|2,
 //     tabela: null | [{casa, fora, rodada, data}], gols: {total, pesoCasa, descontoSerieA},
 //     desempate: 'cbf'|'sorteio', zonas: [{id, rotulo, de, ate, tom}], fases, premissas }
-// Tipo 'copa' (Copa do Brasil, Libertadores, Sul-Americana) e a Série D, com grupos e
-// mata-mata longo, têm os formatos em engine/copas.mjs; aqui ficam o estado e o Monte Carlo.
+// Tipo 'copa' (Copa do Brasil, Libertadores, Sul-Americana, Supercopa e Recopa) e a Série D,
+// com grupos e mata-mata, têm os formatos em engine/copas.mjs; aqui ficam o estado e o Monte Carlo.
 // Sem tabela oficial: com turno e returno o conjunto de jogos é conhecido (todo par joga em
 // cada casa) e só a ordem é provisória; com turno único o mando é sorteado a cada simulação.
 import { CFG_MODELO } from './config.mjs';
@@ -58,6 +58,7 @@ export function montarEstado({ clubes, P, comps, resultados = [], extras = [], c
   for (const [nome, c] of Object.entries(clubes)) { partida[nome] = rhoDePartida(c, P); rho[nome] = partida[nome].rho; serie[nome] = c.serie; }
   const forca = forcaSimetrica(rho), K = {}, porId = {};
   for (const comp of comps) {
+    if (comp.aguardando) continue; // ainda sem participantes
     for (const t of comp.times) if (rho[t] === undefined) throw new Error(`${comp.id}: ${t} não está em clubes.json`);
     K[comp.id] = normalizadores(comp.times, forca); porId[comp.id] = comp;
   }
@@ -80,10 +81,7 @@ export { voltasDe };
 export const semObjDe = (comp, cfg = CFG_MODELO) => (cfg.semObj === false ? null : comp.semObjetivo || null);
 
 export function preparar(comp, estado, cfg = CFG_MODELO, reais = []) {
-  if (comp.tipo === 'copa') {
-    if (reais.some(g => g.gc !== null && g.gf !== null)) throw new Error(`${comp.id}: placar real em copa ainda não entra na simulação; falta a chave oficial`);
-    return prepararCopa(comp, estado, cfg);
-  }
+  if (comp.tipo === 'copa') return prepararCopa(comp, estado, cfg, reais.filter(g => g.gc !== null && g.gf !== null));
   const { times } = comp, n = times.length, idx = Object.fromEntries(times.map((t, i) => [t, i])), K = estado.K[comp.id];
   const at0 = Float64Array.from(times, t => estado.forca.atk[t] / K.Ka), df0 = Float64Array.from(times, t => estado.forca.def[t] / K.Kd);
   const { total, pesoCasa, descontoSerieA = 0 } = comp.gols;
@@ -196,7 +194,8 @@ export const EVENTOS = {
   serieD: [['fase3', '3ª fase', 'bom'], ['oitavas', 'Oitavas', 'bom'], ['quartas', 'Quartas', 'bom'], ['acesso', 'Acesso', 'bom'], ['semi', 'Semi', 'bom'], ['final', 'Final', 'bom'], ['titulo', 'Título', 'bom']],
   copaDoBrasil: [['fase2', '2ª fase', 'bom'], ['fase3', '3ª fase', 'bom'], ['fase4', '4ª fase', 'bom'], ['fase5', '5ª fase', 'bom'], ['oitavas', 'Oitavas', 'bom'], ['quartas', 'Quartas', 'bom'], ['semi', 'Semi', 'bom'], ['final', 'Final', 'bom'], ['titulo', 'Título', 'bom']],
   libertadores: [['fase2', 'Fase 2', 'bom'], ['fase3', 'Fase 3', 'bom'], ['grupos', 'Grupos', 'bom'], ['oitavas', 'Oitavas', 'bom'], ['quartas', 'Quartas', 'bom'], ['semi', 'Semi', 'bom'], ['final', 'Final', 'bom'], ['titulo', 'Título', 'bom'], ['sula', 'Desce à Sul-Americana', 'neutro']],
-  sulAmericana: [['grupos', 'Grupos', 'bom'], ['playoff', 'Playoff', 'neutro'], ['oitavas', 'Oitavas', 'bom'], ['quartas', 'Quartas', 'bom'], ['semi', 'Semi', 'bom'], ['final', 'Final', 'bom'], ['titulo', 'Título', 'bom']]
+  sulAmericana: [['grupos', 'Grupos', 'bom'], ['playoff', 'Playoff', 'neutro'], ['oitavas', 'Oitavas', 'bom'], ['quartas', 'Quartas', 'bom'], ['semi', 'Semi', 'bom'], ['final', 'Final', 'bom'], ['titulo', 'Título', 'bom']],
+  final: [['final', 'Final', 'bom'], ['titulo', 'Título', 'bom']]
 };
 
 // --------------------------------------------------------------------- uma temporada
@@ -280,13 +279,14 @@ export function umaTemporada(comp, estado, seed, { reais = [], cfg = CFG_MODELO 
   };
 }
 
-// Os jogos da tabela com a chance de cada resultado, pela força de agora (sem drift).
+// Os jogos da tabela com a chance de cada resultado, pela força de agora (sem drift). Nas
+// decisões (Supercopa, Recopa), o jogo em campo neutro divide os gols ao meio.
 export function jogosComChances(comp, estado, { reais = [], cfg = CFG_MODELO } = {}) {
   const prep = preparar(comp, estado, cfg, reais);
   if (!comp.tabela) return [];
   return prep.jogos.map((j, k) => {
-    const p = probsDoJogo(prep.at0, prep.df0, j.c, j.f, prep.gols), fx = prep.fixos && prep.fixos[k];
-    return { casa: prep.times[j.c], fora: prep.times[j.f], rodada: j.r, data: j.data, pH: p.pH, pD: p.pD, pA: p.pA, lC: p.lC, lF: p.lF, placar: fx || null };
+    const p = probsDoJogo(prep.at0, prep.df0, j.c, j.f, j.neutro ? prep.neutro : prep.gols), fx = prep.fixos && prep.fixos[k];
+    return { casa: prep.times[j.c], fora: prep.times[j.f], rodada: j.r, data: j.data, ...(j.neutro ? { neutro: true } : {}), ...(j.nome ? { nome: j.nome } : {}), pH: p.pH, pD: p.pD, pA: p.pA, lC: p.lC, lF: p.lF, placar: fx || null };
   });
 }
 

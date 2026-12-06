@@ -274,9 +274,30 @@ export function gerar() {
   if (Object.values(porPais).some(v => v.length !== 4)) throw new Error('compor: a Fase 1 da Sul-Americana precisa de quatro clubes por país');
   const golsCont = { total: P.continentais.total, pesoCasa: P.continentais.pesoCasa }, altitude = { porKm: P.continentais.altitudePorKm, piso: P.continentais.pisoDaAltitude, casas };
   const timesLIB = Object.values(entradasLIB).flat(), timesSULA = [...entradasSULA.grupos, ...Object.values(porPais).flat()];
+  // Supercopa e Recopa: as decisões do começo do ano, entre campeões de 2026. Supercopa: o
+  // campeão brasileiro (jogos da CBF) contra o campeão da Copa do Brasil (pela fase de cada
+  // clube no ranking ano a ano, que sai dos mesmos jogos); se fossem o mesmo, o vice do
+  // Brasileiro, como em 2022. Enquanto a final da Copa do Brasil não tem placar nos dados, a
+  // Supercopa fica aguardando. Recopa: fontes/continentais_participantes.json. Datas: as do
+  // calendário da CBF.
+  const calF = ler('data/2027/fontes/calendario_cbf.json'), rkF = ler('data/2027/fontes/ranking_ano_a_ano.json');
+  const daSerieA = pos => Object.keys(clubes).filter(t => clubes[t].em2026?.serie === 'A' && clubes[t].em2026.pos === pos);
+  const [campeaoA, viceA] = [daSerieA(1), daSerieA(2)].map(l => { if (l.length !== 1) throw new Error('compor: campeão ou vice da Série A de 2026 fora dos dados'); return l[0]; });
+  const naCopa = fase => rkF.clubes.filter(c => / \+ Copa (\w+)$/.exec(c.de?.['2026'] || '')?.[1] === fase).map(c => Object.keys(clubes).find(t => clubes[t].cbf && c.cbf.includes(clubes[t].cbf)));
+  const campeaoCB = naCopa('titulo'), finalistasCB = naCopa('finalista');
+  if (campeaoCB.length > 1 || campeaoCB.some(t => !t) || (!campeaoCB.length && finalistasCB.length !== 2)) throw new Error('compor: campeão da Copa do Brasil de 2026 fora do esperado no ranking ano a ano');
+  const super_ = campeaoCB.length ? [campeaoA, campeaoCB[0] === campeaoA ? viceA : campeaoCB[0]] : null;
+  const R = cont.recopa, sulaCampeao = R.campeaoDaSulAmericana;
+  if (!clubes[R.campeaoDaLibertadores]) throw new Error(`compor: ${R.campeaoDaLibertadores} (Recopa) não está entre os clubes`);
+  if (clubes[sulaCampeao.nome]) { if (clubes[sulaCampeao.nome].pais !== sulaCampeao.pais) throw new Error(`compor: ${sulaCampeao.nome} com país diferente na Recopa`); }
+  else continental(sulaCampeao);
+  const recopa = [R.campeaoDaLibertadores, sulaCampeao.nome];
+  if (calF.supercopa.length !== 1 || calF.recopa.length !== 2) throw new Error('compor: o calendário da CBF tem de trazer uma data da Supercopa e duas da Recopa');
+  const tabelaSuper = super_ && [{ casa: super_[0], fora: super_[1], rodada: 1, data: calF.supercopa[0], neutro: true, nome: 'Final' }];
+  const tabelaRecopa = [{ casa: recopa[1], fora: recopa[0], rodada: 1, data: calF.recopa[0], nome: 'Ida' }, { casa: recopa[0], fora: recopa[1], rodada: 2, data: calF.recopa[1], nome: 'Volta' }];
   // competições: definição (à mão) + participantes e tabela (daqui)
   const defs = ler('data/2027/definicoes.json').competicoes, nomesDe = s => series[s].map(id => NOMES[id]);
-  const times = { A: nomesDe('A'), B: nomesDe('B'), C: nomesDe('C'), D: gruposD.flatMap(g => g.times), CB: Object.values(entradasCB).flat(), LIB: timesLIB, SULA: [...timesSULA, ...timesLIB], A1: sorteio.times, A2: a2.times };
+  const times = { A: nomesDe('A'), B: nomesDe('B'), C: nomesDe('C'), D: gruposD.flatMap(g => g.times), CB: Object.values(entradasCB).flat(), LIB: timesLIB, SULA: [...timesSULA, ...timesLIB], SUPER: super_, RECOPA: recopa, A1: sorteio.times, A2: a2.times };
   // Potes dos sorteios continentais: a posição de cada participante no último ranking de clubes
   // da Conmebol (fontes/ranking_conmebol.json). Só entra quem joga a copa; quem não está na
   // lista (e toda vaga sem nome) fica sem posição e vai para trás no sorteio.
@@ -284,9 +305,14 @@ export function gerar() {
   if (posC.size !== rkC.ranking.length) throw new Error('compor: nome repetido no ranking da Conmebol');
   const potesDe = (lista, campeao) => ({ fonte: rkC.fonte, publicadoEm: rkC.publicadoEm, ...(campeao ? { campeao } : {}), ordem: Object.fromEntries(lista.filter(t => posC.has(t)).map(t => [t, posC.get(t)])) });
   if (!timesLIB.includes(rkC.campeaoDaLibertadores)) throw new Error(`compor: o campeão da Libertadores (${rkC.campeaoDaLibertadores}) não está na edição de 2027`);
+  if (R.campeaoDaLibertadores !== rkC.campeaoDaLibertadores) throw new Error('compor: o campeão da Libertadores da Recopa não bate com o de fontes/ranking_conmebol.json');
   for (const [t, pais] of rkC.ranking) { const c = clubes[t]; if (c && (c.pais || 'BRA') !== pais) throw new Error(`compor: ${t} é de ${c.pais || 'BRA'} aqui e de ${pais} no ranking da Conmebol`); }
-  const extras = { D: { grupos: gruposD }, CB: { entradas: entradasCB }, LIB: { gols: golsCont, altitude, entradas: entradasLIB, potes: potesDe(timesLIB, rkC.campeaoDaLibertadores) }, SULA: { gols: golsCont, altitude, entradas: entradasSULA, potes: potesDe([...timesSULA, ...timesLIB]) } };
-  const tabelas = { A1: tabA1.rodadas.flatMap(r => r.jogos.map(([casa, fora]) => ({ casa, fora, rodada: r.rodada, data: r.data }))) };
+  const golsCB = defs.find(d => d.id === 'CB').gols;
+  const extras = { D: { grupos: gruposD }, CB: { entradas: entradasCB }, LIB: { gols: golsCont, altitude, entradas: entradasLIB, potes: potesDe(timesLIB, rkC.campeaoDaLibertadores) }, SULA: { gols: golsCont, altitude, entradas: entradasSULA, potes: potesDe([...timesSULA, ...timesLIB]) },
+    SUPER: { gols: golsCB, entradas: { final: super_ } }, RECOPA: { gols: golsCont, altitude, entradas: { final: recopa } } };
+  const tabelas = { A1: tabA1.rodadas.flatMap(r => r.jogos.map(([casa, fora]) => ({ casa, fora, rodada: r.rodada, data: r.data }))), SUPER: tabelaSuper, RECOPA: tabelaRecopa };
+  const datasDasDecisoes = { SUPER: calF.supercopa, RECOPA: calF.recopa };
+  for (const id of Object.keys(datasDasDecisoes)) { const d = defs.find(x => x.id === id); if (d.fases.length !== 1 || d.fases[0].datas.join() !== datasDasDecisoes[id].join()) throw new Error(`compor: as datas da ${d.nome} na definição não batem com o calendário da CBF`); }
   // Datas-base do calendário da CBF (fontes/calendario_cbf.json), para o sorteio único da forma
   // (engine/forma.mjs): o dia de cada rodada das ligas e de cada fase com data própria, e as
   // datas das fases das copas. Na Copa do Brasil valem as da 1ª janela; fase que o calendário
@@ -312,6 +338,7 @@ export function gerar() {
   });
   const competicoes = defs.map(d => {
     if (d.aguardando) return d;
+    if (d.id === 'SUPER' && !super_) return { ...d, ano: 2027, aguardando: `A final da Copa do Brasil de 2026 (${finalistasCB.join(' × ')}) ainda não tem placar nos dados da CBF: o adversário do ${campeaoA} sai dela.` };
     const gols = d.tipo === 'estadual' ? { ...d.gols, descontoSerieA: P.descontoSerieANoPaulistao } : d.gols || extras[d.id].gols;
     return { ...d, ano: 2027, gols, ...(extras[d.id] || {}), ...(datasDasLigas[d.id] ? { datas: datasDasLigas[d.id] } : {}), ...(cal.copas[d.id] && Array.isArray(d.fases) ? { fases: fasesComCalendario(d.id, d.fases) } : {}), times: times[d.id], tabela: tabelas[d.id] || null };
   });

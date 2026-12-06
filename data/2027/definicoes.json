@@ -141,6 +141,34 @@
       ]
     },
     {
+      "id": "SUPER", "nome": "Supercopa", "grupo": "copas", "tipo": "copa", "formato": "final",
+      "zonas": [],
+      "colunas": ["titulo"],
+      "calendario": { "inicio": "2027-01-24", "fim": "2027-01-24" },
+      "fases": [
+        { "id": "final", "nome": "Final", "jogos": "neutro", "datas": ["2027-01-24"] }
+      ],
+      "premissas": [
+        "Supercopa Rei: o campeão brasileiro de 2026 contra o campeão da Copa do Brasil de 2026, os dois tirados dos jogos da CBF. Se o mesmo clube ganhasse os dois, o adversário seria o vice do Brasileiro, como na Supercopa de 2022.",
+        "Jogo único em 24/01/2027 (calendário da CBF), em campo neutro: o estádio ainda não foi confirmado, e Brasília é o mais provável. Empate vai direto aos pênaltis, 50% para cada lado.",
+        "Gols e força como na final da Copa do Brasil: a força única de cada clube, sem normalizar, e os gols da Copa do Brasil divididos ao meio no campo neutro. A incerteza é um passo de drift, o da data do jogo."
+      ]
+    },
+    {
+      "id": "RECOPA", "nome": "Recopa", "grupo": "copas", "tipo": "copa", "formato": "final",
+      "zonas": [],
+      "colunas": ["titulo"],
+      "calendario": { "inicio": "2027-02-17", "fim": "2027-02-24" },
+      "fases": [
+        { "id": "final", "nome": "Final", "jogos": "idaVolta", "datas": ["2027-02-17", "2027-02-24"] }
+      ],
+      "premissas": [
+        "Recopa Sul-Americana: o campeão da Libertadores de 2026 contra o campeão da Sul-Americana de 2026 (data/2027/fontes/continentais_participantes.json).",
+        "Ida em 17/02/2027 na casa do campeão da Sul-Americana e volta em 24/02/2027 na casa do campeão da Libertadores, como a Conmebol marcou. Empate no agregado vai aos pênaltis, 50% para cada lado: a prorrogação do regulamento não é simulada, como em nenhum mata-mata do motor.",
+        "Como nas copas continentais: o clube estrangeiro vale pela força do país e pela altitude da casa, e os gols são os das continentais. A incerteza é um passo de drift por jogo."
+      ]
+    },
+    {
       "id": "A1", "nome": "Paulistão A1", "grupo": "estadual", "tipo": "estadual", "formato": "mataMata8", "turnos": 1, "desempate": "sorteio",
       "gols": { "total": 2.24, "pesoCasa": 0.563 },
       "fases": { "quartas": "unico", "semis": "unico", "final": "idaVolta", "premio": "titulo" },

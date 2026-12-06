@@ -86,11 +86,29 @@ test('Paulistão A1: a tabela publicada é o sorteio, com 4 mandos para cada um 
   assert.equal(comps.A1.gols.descontoSerieA, P.descontoSerieANoPaulistao);
 });
 
-test('todas as nove competições têm participantes; o que é projeção de lista ou de sorteio está marcado', () => {
-  assert.deepEqual(G.competicoes.competicoes.map(c => c.grupo), ['nacional', 'nacional', 'nacional', 'nacional', 'copas', 'copas', 'copas', 'estadual', 'estadual']);
-  for (const c of G.competicoes.competicoes) { assert.equal(c.aguardando, undefined, c.id); assert.equal(new Set(c.times).size, c.times.length, `${c.id}: clube repetido`); for (const t of c.times) assert.ok(clubes[t], `${c.id}: ${t} fora de clubes.json`); }
+// A Supercopa espera o placar da final da Copa do Brasil de 2026 nos dados da CBF.
+const finalCB2026Pendente = ler('data/2027/fontes/ranking_ano_a_ano.json').pendencias.some(x => x.ano === 2026);
+
+test('todas as onze competições têm participantes (a Supercopa, depois da final da Copa do Brasil de 2026); o que é projeção de lista ou de sorteio está marcado', () => {
+  assert.deepEqual(G.competicoes.competicoes.map(c => c.grupo), ['nacional', 'nacional', 'nacional', 'nacional', 'copas', 'copas', 'copas', 'copas', 'copas', 'estadual', 'estadual']);
+  for (const c of G.competicoes.competicoes) {
+    if (c.id === 'SUPER' && finalCB2026Pendente) { assert.match(c.aguardando, /final da Copa do Brasil de 2026 \(Palmeiras × Grêmio\)/); continue; }
+    assert.equal(c.aguardando, undefined, c.id); assert.equal(new Set(c.times).size, c.times.length, `${c.id}: clube repetido`); for (const t of c.times) assert.ok(clubes[t], `${c.id}: ${t} fora de clubes.json`);
+  }
   for (const id of ['D', 'CB', 'LIB', 'SULA']) assert.ok(comps[id].projetada.length > 40 && comps[id].premissas.length >= 4, id);
-  for (const id of ['A', 'B', 'C', 'A1', 'A2']) assert.equal(comps[id].projetada, undefined, id);
+  for (const id of ['A', 'B', 'C', 'A1', 'A2', 'SUPER', 'RECOPA']) assert.equal(comps[id].projetada, undefined, id);
+});
+
+test('Supercopa e Recopa: os campeões de 2026, nas datas do calendário da CBF, com o mando de cada jogo', () => {
+  const R = comps.RECOPA, cal = ler('data/2027/fontes/calendario_cbf.json');
+  assert.deepEqual(R.times, ['Palmeiras', 'Boca Juniors']); assert.equal(clubes['Boca Juniors'].pais, 'ARG');
+  assert.deepEqual(R.tabela.map(j => [j.casa, j.fora, j.data, j.nome]), [['Boca Juniors', 'Palmeiras', cal.recopa[0], 'Ida'], ['Palmeiras', 'Boca Juniors', cal.recopa[1], 'Volta']]);
+  assert.deepEqual(R.gols, comps.LIB.gols); assert.ok(R.altitude);
+  if (finalCB2026Pendente) return;
+  const S = comps.SUPER;
+  assert.deepEqual(S.times, ['Flamengo', 'Palmeiras'], 'campeão brasileiro e campeão da Copa do Brasil de 2026');
+  assert.deepEqual(S.tabela, [{ casa: 'Flamengo', fora: 'Palmeiras', rodada: 1, data: cal.supercopa[0], neutro: true, nome: 'Final' }]);
+  assert.deepEqual(S.gols, comps.CB.gols);
 });
 
 test('Série D projetada: 16 grupos de seis, 96 clubes, os dois que caíram da Série C e a vaga em aberto', () => {
