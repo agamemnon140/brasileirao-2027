@@ -9,6 +9,9 @@ import urlDoWorker from './sim.worker.js?worker&url';
 export { urlDoWorker };
 
 const guardar = (k, v) => { try { v === null || v === undefined ? localStorage.removeItem(k) : localStorage.setItem(k, typeof v === 'string' ? v : JSON.stringify(v)); } catch { /* sem armazenamento, vale só nesta visita */ } };
+// Padrões de quem abre o app pela primeira vez (pedido do dono, 05/12): clube favorito São
+// Paulo e direção de cor Súmula. Quem já escolheu outro (ou nenhum clube) fica com a escolha.
+const FAVORITO_PADRAO = 'São Paulo', DIRECAO_PADRAO = 'sumula';
 const lerGuardado = (k, padrao) => { try { const v = localStorage.getItem(k); return v === null ? padrao : JSON.parse(v); } catch { return padrao; } };
 
 const AREAS = [
@@ -26,21 +29,22 @@ export default function App({ inicial = {} }) {
   const [favorito, setFav] = useState(inicial.favorito || null);
   const [ajustes, setAj] = useState(inicial.ajustes || AJUSTES_PADRAO);
   const [placares, setPlacares] = useState(inicial.placares || {});
-  const [tema, setTemaEstado] = useState('auto'), [direcao, setDirecaoEstado] = useState('gramado');
+  const [tema, setTemaEstado] = useState('auto'), [direcao, setDirecaoEstado] = useState(DIRECAO_PADRAO);
   const [calculadas, setCalculadas] = useState({}), [erro, setErro] = useState(null);
   const worker = useRef(null), pedidos = useRef(new Set());
 
   // O que a pessoa escolheu em outra visita.
   useEffect(() => {
-    const f = lerGuardado('br27-favorito', null); if (f && ENTRADAS.clubes[f]) setFav(f);
+    // '' guardado: a pessoa tirou o favorito de propósito; sem nada guardado, vale o padrão
+    const f = lerGuardado('br27-favorito', FAVORITO_PADRAO); if (f && ENTRADAS.clubes[f]) setFav(f);
     const a = lerGuardado('br27-ajustes2', null); if (a && ['conservador', 'base', 'agressivo'].includes(a.preset) && [0, 15, 30].includes(a.drift) && VOLTAS.includes(a.volta ?? null)) setAj({ preset: a.preset, drift: a.drift, volta: a.volta ?? null, semObj: a.semObj !== false });
     const p = lerGuardado('br27-placares', null); if (p && typeof p === 'object') setPlacares(p);
-    try { const t = localStorage.getItem('br27-tema'); if (t === 'claro' || t === 'escuro') setTemaEstado(t); const d = localStorage.getItem('br27-direcao'); if (d === 'sumula' || d === 'canarinho') setDirecaoEstado(d); } catch { /* idem */ }
+    try { const t = localStorage.getItem('br27-tema'); if (t === 'claro' || t === 'escuro') setTemaEstado(t); const d = localStorage.getItem('br27-direcao'); if (d === 'gramado' || d === 'sumula' || d === 'canarinho') setDirecaoEstado(d); } catch { /* idem */ }
   }, []);
-  const setFavorito = t => { setFav(t); guardar('br27-favorito', t ? JSON.stringify(t) : null); };
+  const setFavorito = t => { setFav(t); guardar('br27-favorito', JSON.stringify(t || '')); };
   const setAjustes = a => { setAj(a); guardar('br27-ajustes2', a); };
 
-  // Tema: o do aparelho até a pessoa escolher. Direção de cor: Gramado, com duas alternativas.
+  // Tema: o do aparelho até a pessoa escolher. Direção de cor: Súmula (padrão desde 05/12), com Gramado e Canarinho como alternativas.
   useEffect(() => {
     const mq = window.matchMedia('(prefers-color-scheme: dark)');
     const aplicar = () => {
@@ -54,7 +58,7 @@ export default function App({ inicial = {} }) {
     return () => mq.removeEventListener('change', aplicar);
   }, [tema, direcao]);
   const setTema = t => { setTemaEstado(t); guardar('br27-tema', t === 'auto' ? null : t); };
-  const setDirecao = d => { setDirecaoEstado(d); guardar('br27-direcao', d === 'gramado' ? null : d); };
+  const setDirecao = d => { setDirecaoEstado(d); guardar('br27-direcao', d === DIRECAO_PADRAO ? null : d); };
 
   // "E se": placares digitados e ajustes do modelo. Com qualquer um dos dois, as chances da
   // competição aberta são refeitas no aparelho; sem nenhum, vale a projeção publicada.

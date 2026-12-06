@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-direcao="sumula">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -11,7 +11,7 @@
         var t = localStorage.getItem('br27-tema'), d = localStorage.getItem('br27-direcao');
         if (t !== 'claro' && t !== 'escuro') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro';
         document.documentElement.dataset.tema = t;
-        document.documentElement.dataset.direcao = d === 'sumula' || d === 'canarinho' ? d : 'gramado';
+        document.documentElement.dataset.direcao = d === 'gramado' || d === 'canarinho' ? d : 'sumula';
       } catch (e) {}
     </script>
     <link rel="manifest" href="./manifest.webmanifest" />

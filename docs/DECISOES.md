@@ -1305,6 +1305,13 @@ então o clube da A2 sem série nacional e sem pontos no ranking fica com zero.
   375 px e a 360 px: nenhuma passa da largura da tela. A 320 px sobravam a escolha de ano do
   histórico e cartões estreitos, que agora rolam por dentro.
 
+### Padrões: Súmula e São Paulo (05/12, noite)
+
+Pedido do dono: a direção de cor padrão passa a ser Súmula (era Gramado; a decisão 17 fica
+assim) e o clube favorito padrão, o São Paulo. Vale para quem abre o app sem ter escolhido: a
+direção escolhida e o favorito escolhido continuam guardados no aparelho. Tirar o favorito agora
+fica guardado ('' no armazenamento), para o padrão não voltar na visita seguinte.
+
 ## Ordem do trabalho
 
 1. Feito em 03/12: este registro e a sonda de fontes.
