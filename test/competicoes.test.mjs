@@ -64,6 +64,23 @@ test('Série C, uma temporada: 23 jogos cada, quadrangulares 1-4-5-8 e 2-3-6-7, 
   }
 });
 
+test('adversários prováveis: a chance de jogar a fase é a soma dos adversários (um no mata-mata, três no quadrangular)', () => {
+  const ver = (comp, fase, porTemporada) => {
+    const R = simMC(comp, estado, { nS: 400, seed: 5 });
+    for (const l of R.linhas) {
+      const s = (l.adv[fase] || []).reduce((a, x) => a + x[1], 0), base = l.naFase[fase] || 0;
+      perto(s, porTemporada * base, `${comp.id} ${fase} ${l.time}`);
+      assert.ok(base <= 100 + 1e-9);
+    }
+    return R;
+  };
+  const A1 = ver(C.A1, 'quartas', 1);
+  perto(soma(A1, 'naFase', 'quartas'), 800, 'A1: oito nas quartas'); perto(soma(A1, 'naFase', 'final'), 200, 'A1: dois na final');
+  ver(C.C, 'quadrangular', 3);
+  const CB = ver(C.CB, 'fase1', 1);
+  for (const j of C.CB.tabela) assert.deepEqual(CB.linhas.find(l => l.time === j.casa).adv.fase1, [[j.fora, 100]], 'a 1ª fase já sorteada: o adversário é certo');
+});
+
 test('Paulistão, uma temporada: A1 com a tabela oficial, quartas 1 × 8 em jogo único na casa do melhor, final em dois jogos; A2 toda em ida e volta', () => {
   const T = umaTemporada(C.A1, estado, 7), cl = T.classificacao.map(l => l.time), q = T.fases.filter(f => f.fase === 'quartas');
   assert.equal(T.mandoSorteado, false);

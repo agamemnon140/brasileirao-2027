@@ -1467,6 +1467,21 @@ na aplicação?"
   continuam vindo da imprensa até sair o regulamento de 2027.
 
 
+### Adversários prováveis: duas leituras (11/12)
+
+Pedido do dono: "Nas telas de adversários pode permitir que o usuário escolha se quer ver os
+números gerais como agora ou assumindo que esse time se classifique para cada fase".
+
+- **Motor.** `simMC` passa a contar, por clube e fase, em quantas temporadas ele joga a fase
+  (`naFase`, uma vez por temporada, mesmo com três adversários no grupo). A projeção publicada
+  leva o campo junto de `adv`. Teste: no mata-mata a soma dos adversários é a chance de jogar a
+  fase; no quadrangular, três vezes ela; na 1ª fase da Copa do Brasil o adversário é certo.
+- **Tela (Mata-mata → Adversários prováveis).** Botões "Em todas as temporadas" (como era) e
+  "Se chegar à fase": cada número é dividido pela chance de o clube jogar a fase, que aparece no
+  cartão ("Joga a fase em 20% das temporadas"). Abaixo de 200 temporadas sorteadas o cartão avisa
+  que o número é instável. Nas fases de grupos (quadrangular da Série C e grupos das continentais)
+  a soma passa de 100%, e o texto diz por quê. A lista segue com os oito mais prováveis por fase.
+
 ## Ordem do trabalho
 
 1. Feito em 03/12: este registro e a sonda de fontes.
