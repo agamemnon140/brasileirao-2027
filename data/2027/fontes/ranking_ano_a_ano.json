@@ -64,20 +64,7 @@
    "comPontosForaDoPublicado": 0
   }
  },
- "pendencias": [
-  {
-   "ano": 2026,
-   "clube": "Palmeiras",
-   "oQue": "final da Copa do Brasil ainda sem resultado",
-   "pontosAMaisSeCampeao": 120
-  },
-  {
-   "ano": 2026,
-   "clube": "Grêmio",
-   "oQue": "final da Copa do Brasil ainda sem resultado",
-   "pontosAMaisSeCampeao": 120
-  }
- ],
+ "pendencias": [],
  "clubes": [
   {
    "nome": "Flamengo",
@@ -116,7 +103,7 @@
     "2023": 1200,
     "2024": 840,
     "2025": 840,
-    "2026": 1120
+    "2026": 1240
    },
    "de": {
     "2021": "A3 + Copa fase3",
@@ -124,7 +111,7 @@
     "2023": "A1 + Copa quartas",
     "2024": "A2 + Copa oitavas",
     "2025": "A2 + Copa oitavas",
-    "2026": "A2 + Copa finalista"
+    "2026": "A2 + Copa titulo"
    }
   },
   {
@@ -369,7 +356,7 @@
     "2023": "A2 + Copa semi",
     "2024": "A14 + Copa oitavas",
     "2025": "A9 + Copa fase3",
-    "2026": "A16 + Copa finalista"
+    "2026": "A16 + Copa final"
    }
   },
   {

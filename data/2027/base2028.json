@@ -930,19 +930,7 @@
   "conferem": 235,
   "comPontosForaDoPublicado": 0
  },
- "finalDaCopa2026": {
-  "pontosAMaisDoCampeao": 120,
-  "finalistas": [
-   {
-    "nome": "Palmeiras",
-    "pTitulo": 0.68
-   },
-   {
-    "nome": "Grêmio",
-    "pTitulo": 0.32
-   }
-  ]
- },
+ "finalDaCopa2026": null,
  "ranking": [
   {
    "nome": "Flamengo",
@@ -958,7 +946,7 @@
    "p23": 1200,
    "p24": 840,
    "p25": 840,
-   "p26": 1120
+   "p26": 1240
   },
   {
    "nome": "Corinthians",

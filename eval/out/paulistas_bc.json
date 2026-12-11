@@ -1,0 +1,553 @@
+{
+ "coeficientes": {
+  "com o Paulistão": {
+   "B": {
+    "v": -0.016,
+    "ep": 0.025
+   },
+   "C": {
+    "v": 0.097,
+    "ep": 0.037
+   },
+   "D": {
+    "v": 0.286,
+    "ep": 0.325
+   },
+   "N": {
+    "v": 0.456,
+    "ep": 0.337
+   }
+  },
+  "só jogos nacionais": {
+   "B": {
+    "v": -0.01,
+    "ep": 0.026
+   },
+   "C": {
+    "v": 0.112,
+    "ep": 0.04
+   },
+   "D": {
+    "v": 0.242,
+    "ep": 0.326
+   },
+   "N": {
+    "v": 0.277,
+    "ep": 0.452
+   }
+  }
+ },
+ "r1": {
+  "B": {
+   "adota": false,
+   "a": false,
+   "b": false,
+   "c": true,
+   "cFrouxa": true,
+   "d": true,
+   "agregado": {
+    "n": 670,
+    "media": 0.00034562621011048194,
+    "lo": -0.00042383154686514914,
+    "hi": 0.0011064901838547996
+   },
+   "anos": {
+    "2022": 0.0009263938864660952,
+    "2023": 0.0001399453761731345,
+    "2024": 0.00037162907130111915,
+    "2025": -0.00008407110912001613
+   },
+   "melhoram": 1,
+   "confirma": {
+    "n": 140,
+    "media": -0.0003609955857983928,
+    "lo": -0.0012459514221734669,
+    "hi": 0.0005163247377233972
+   },
+   "eceCand": 0.009609366838218319,
+   "eceBase": 0.013334299732026348,
+   "brierBase": 0.6240849758740906,
+   "brierBase2026": 0.5907198802056086
+  },
+  "C": {
+   "adota": false,
+   "a": false,
+   "b": true,
+   "c": true,
+   "cFrouxa": true,
+   "d": true,
+   "agregado": {
+    "n": 163,
+    "media": -0.008011187414376893,
+    "lo": -0.01702909822303337,
+    "hi": 0.00083698255961725
+   },
+   "anos": {
+    "2022": -0.010102895262800633,
+    "2023": -0.0015741820463120273,
+    "2024": -0.008141577950363615,
+    "2025": -0.008583836868234686
+   },
+   "melhoram": 4,
+   "confirma": {
+    "n": 70,
+    "media": -0.0027846477678196498,
+    "lo": -0.014597386360161276,
+    "hi": 0.009021332361792136
+   },
+   "eceCand": 0.011969428444669025,
+   "eceBase": 0.01420989795518617,
+   "brierBase": 0.6293737533382393,
+   "brierBase2026": 0.6490782265607967
+  }
+ },
+ "campanhas": {
+  "B": {
+   "paulistas": [
+    {
+     "ano": 2021,
+     "div": "B",
+     "clube": "Guarani",
+     "uf": "SP",
+     "tipo": "novo",
+     "g12": false,
+     "dev": 0.23026315789473717
+    },
+    {
+     "ano": 2021,
+     "div": "B",
+     "clube": "Ponte Preta",
+     "uf": "SP",
+     "tipo": "novo",
+     "g12": false,
+     "dev": -0.05921052631578916
+    },
+    {
+     "ano": 2022,
+     "div": "B",
+     "clube": "ITUANO FC SAF",
+     "uf": "SP",
+     "tipo": "subiu",
+     "g12": false,
+     "dev": 0.15921052631578947
+    },
+    {
+     "ano": 2022,
+     "div": "B",
+     "clube": "Guarani",
+     "uf": "SP",
+     "tipo": "ficou",
+     "g12": false,
+     "dev": 0.001315789473684159
+    },
+    {
+     "ano": 2022,
+     "div": "B",
+     "clube": "Ponte Preta",
+     "uf": "SP",
+     "tipo": "ficou",
+     "g12": false,
+     "dev": -0.051315789473684204
+    },
+    {
+     "ano": 2022,
+     "div": "B",
+     "clube": "Gremio Novorizontino - Saf",
+     "uf": "SP",
+     "tipo": "subiu",
+     "g12": false,
+     "dev": -0.18289473684210522
+    },
+    {
+     "ano": 2023,
+     "div": "B",
+     "clube": "Mirassol",
+     "uf": "SP",
+     "tipo": "subiu",
+     "g12": false,
+     "dev": 0.30394736842105274
+    },
+    {
+     "ano": 2023,
+     "div": "B",
+     "clube": "Gremio Novorizontino - Saf",
+     "uf": "SP",
+     "tipo": "ficou",
+     "g12": false,
+     "dev": 0.30394736842105274
+    },
+    {
+     "ano": 2023,
+     "div": "B",
+     "clube": "Guarani",
+     "uf": "SP",
+     "tipo": "ficou",
+     "g12": false,
+     "dev": 0.14605263157894743
+    },
+    {
+     "ano": 2023,
+     "div": "B",
+     "clube": "Botafogo",
+     "uf": "SP",
+     "tipo": "subiu",
+     "g12": false,
+     "dev": -0.1171052631578946
+    },
+    {
+     "ano": 2023,
+     "div": "B",
+     "clube": "Ponte Preta",
+     "uf": "SP",
+     "tipo": "ficou",
+     "g12": false,
+     "dev": -0.24868421052631562
+    },
+    {
+     "ano": 2023,
+     "div": "B",
+     "clube": "ITUANO FC SAF",
+     "uf": "SP",
+     "tipo": "ficou",
+     "g12": false,
+     "dev": -0.24868421052631562
+    },
+    {
+     "ano": 2024,
+     "div": "B",
+     "clube": "Mirassol",
+     "uf": "SP",
+     "tipo": "ficou",
+     "g12": false,
+     "dev": 0.3894736842105264
+    },
+    {
+     "ano": 2024,
+     "div": "B",
+     "clube": "Gremio Novorizontino - Saf",
+     "uf": "SP",
+     "tipo": "ficou",
+     "g12": false,
+     "dev": 0.31052631578947376
+    },
+    {
+     "ano": 2024,
+     "div": "B",
+     "clube": "Botafogo",
+     "uf": "SP",
+     "tipo": "ficou",
+     "g12": false,
+     "dev": -0.18947368421052624
+    },
+    {
+     "ano": 2024,
+     "div": "B",
+     "clube": "Ponte Preta",
+     "uf": "SP",
+     "tipo": "ficou",
+     "g12": false,
+     "dev": -0.3736842105263156
+    },
+    {
+     "ano": 2024,
+     "div": "B",
+     "clube": "ITUANO FC SAF",
+     "uf": "SP",
+     "tipo": "ficou",
+     "g12": false,
+     "dev": -0.3999999999999998
+    },
+    {
+     "ano": 2024,
+     "div": "B",
+     "clube": "Guarani",
+     "uf": "SP",
+     "tipo": "ficou",
+     "g12": false,
+     "dev": -0.5052631578947366
+    },
+    {
+     "ano": 2025,
+     "div": "B",
+     "clube": "Gremio Novorizontino - Saf",
+     "uf": "SP",
+     "tipo": "ficou",
+     "g12": false,
+     "dev": 0.23157894736842088
+    },
+    {
+     "ano": 2025,
+     "div": "B",
+     "clube": "Botafogo",
+     "uf": "SP",
+     "tipo": "ficou",
+     "g12": false,
+     "dev": -0.24210526315789482
+    },
+    {
+     "ano": 2025,
+     "div": "B",
+     "clube": "Ferroviária",
+     "uf": "SP",
+     "tipo": "subiu",
+     "g12": false,
+     "dev": -0.2947368421052634
+    },
+    {
+     "ano": 2026,
+     "div": "B",
+     "clube": "Gremio Novorizontino - Saf",
+     "uf": "SP",
+     "tipo": "ficou",
+     "g12": false,
+     "dev": 0.5513157894736842
+    },
+    {
+     "ano": 2026,
+     "div": "B",
+     "clube": "São Bernardo SAF",
+     "uf": "SP",
+     "tipo": "subiu",
+     "g12": false,
+     "dev": 0.02499999999999991
+    },
+    {
+     "ano": 2026,
+     "div": "B",
+     "clube": "Botafogo",
+     "uf": "SP",
+     "tipo": "ficou",
+     "g12": false,
+     "dev": -0.02763157894736845
+    },
+    {
+     "ano": 2026,
+     "div": "B",
+     "clube": "Ponte Preta",
+     "uf": "SP",
+     "tipo": "subiu",
+     "g12": false,
+     "dev": -0.975
+    }
+   ],
+   "regioes": {
+    "SP": {
+     "n": 25,
+     "media": -0.051
+    },
+    "Sudeste": {
+     "n": 8,
+     "media": -0.228
+    },
+    "Sul": {
+     "n": 32,
+     "media": -0.018
+    },
+    "Centro-Oeste": {
+     "n": 15,
+     "media": 0.137
+    },
+    "Nordeste": {
+     "n": 27,
+     "media": 0.018
+    },
+    "Norte": {
+     "n": 6,
+     "media": -0.168
+    }
+   }
+  },
+  "C": {
+   "paulistas": [
+    {
+     "ano": 2021,
+     "div": "C",
+     "clube": "Gremio Novorizontino - Saf",
+     "uf": "SP",
+     "tipo": "novo",
+     "g12": false,
+     "dev": 0.8277777777777775
+    },
+    {
+     "ano": 2021,
+     "div": "C",
+     "clube": "ITUANO FC SAF",
+     "uf": "SP",
+     "tipo": "novo",
+     "g12": false,
+     "dev": 0.49444444444444424
+    },
+    {
+     "ano": 2021,
+     "div": "C",
+     "clube": "Botafogo",
+     "uf": "SP",
+     "tipo": "novo",
+     "g12": false,
+     "dev": -0.1166666666666667
+    },
+    {
+     "ano": 2021,
+     "div": "C",
+     "clube": "Mirassol",
+     "uf": "SP",
+     "tipo": "novo",
+     "g12": false,
+     "dev": -0.28333333333333344
+    },
+    {
+     "ano": 2021,
+     "div": "C",
+     "clube": "Osasco Sporting",
+     "uf": "SP",
+     "tipo": "novo",
+     "g12": false,
+     "dev": -0.9500000000000002
+    },
+    {
+     "ano": 2022,
+     "div": "C",
+     "clube": "Mirassol",
+     "uf": "SP",
+     "tipo": "ficou",
+     "g12": false,
+     "dev": 0.36578947368421066
+    },
+    {
+     "ano": 2022,
+     "div": "C",
+     "clube": "Botafogo",
+     "uf": "SP",
+     "tipo": "ficou",
+     "g12": false,
+     "dev": 0.3131578947368421
+    },
+    {
+     "ano": 2023,
+     "div": "C",
+     "clube": "São Bernardo SAF",
+     "uf": "SP",
+     "tipo": "subiu",
+     "g12": false,
+     "dev": 0.18684210526315792
+    },
+    {
+     "ano": 2024,
+     "div": "C",
+     "clube": "Ferroviária",
+     "uf": "SP",
+     "tipo": "subiu",
+     "g12": false,
+     "dev": 0.5421052631578949
+    },
+    {
+     "ano": 2024,
+     "div": "C",
+     "clube": "São Bernardo SAF",
+     "uf": "SP",
+     "tipo": "ficou",
+     "g12": false,
+     "dev": 0.4894736842105265
+    },
+    {
+     "ano": 2025,
+     "div": "C",
+     "clube": "Ponte Preta",
+     "uf": "SP",
+     "tipo": "caiu",
+     "g12": false,
+     "dev": 0.5526315789473681
+    },
+    {
+     "ano": 2025,
+     "div": "C",
+     "clube": "São Bernardo SAF",
+     "uf": "SP",
+     "tipo": "ficou",
+     "g12": false,
+     "dev": 0.23684210526315774
+    },
+    {
+     "ano": 2025,
+     "div": "C",
+     "clube": "Guarani",
+     "uf": "SP",
+     "tipo": "caiu",
+     "g12": false,
+     "dev": 0.07894736842105243
+    },
+    {
+     "ano": 2025,
+     "div": "C",
+     "clube": "ITUANO FC SAF",
+     "uf": "SP",
+     "tipo": "caiu",
+     "g12": false,
+     "dev": -0.07894736842105288
+    },
+    {
+     "ano": 2026,
+     "div": "C",
+     "clube": "Ferroviária",
+     "uf": "SP",
+     "tipo": "caiu",
+     "g12": false,
+     "dev": 0.2131578947368422
+    },
+    {
+     "ano": 2026,
+     "div": "C",
+     "clube": "Inter de Limeira",
+     "uf": "SP",
+     "tipo": "subiu",
+     "g12": false,
+     "dev": 0.2131578947368422
+    },
+    {
+     "ano": 2026,
+     "div": "C",
+     "clube": "Guarani",
+     "uf": "SP",
+     "tipo": "ficou",
+     "g12": false,
+     "dev": 0.10789473684210527
+    },
+    {
+     "ano": 2026,
+     "div": "C",
+     "clube": "ITUANO FC SAF",
+     "uf": "SP",
+     "tipo": "ficou",
+     "g12": false,
+     "dev": -0.20789473684210513
+    }
+   ],
+   "regioes": {
+    "SP": {
+     "n": 18,
+     "media": 0.166
+    },
+    "Sudeste": {
+     "n": 10,
+     "media": 0.045
+    },
+    "Sul": {
+     "n": 31,
+     "media": 0.063
+    },
+    "Centro-Oeste": {
+     "n": 5,
+     "media": -0.207
+    },
+    "Nordeste": {
+     "n": 44,
+     "media": -0.125
+    },
+    "Norte": {
+     "n": 12,
+     "media": 0.095
+    }
+   }
+  }
+ }
+}

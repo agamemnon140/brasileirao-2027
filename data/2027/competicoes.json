@@ -3223,7 +3223,30 @@
     "Gols e força como na final da Copa do Brasil: a força única de cada clube, sem normalizar, e os gols da Copa do Brasil divididos ao meio no campo neutro. A incerteza é um passo de drift, o da data do jogo."
    ],
    "ano": 2027,
-   "aguardando": "A final da Copa do Brasil de 2026 (Palmeiras × Grêmio) ainda não tem placar nos dados da CBF: o adversário do Flamengo sai dela."
+   "gols": {
+    "total": 2.1,
+    "pesoCasa": 0.6
+   },
+   "entradas": {
+    "final": [
+     "Flamengo",
+     "Palmeiras"
+    ]
+   },
+   "times": [
+    "Flamengo",
+    "Palmeiras"
+   ],
+   "tabela": [
+    {
+     "casa": "Flamengo",
+     "fora": "Palmeiras",
+     "rodada": 1,
+     "data": "2027-01-24",
+     "neutro": true,
+     "nome": "Final"
+    }
+   ]
   },
   {
    "id": "RECOPA",

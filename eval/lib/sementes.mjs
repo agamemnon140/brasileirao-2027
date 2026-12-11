@@ -49,7 +49,8 @@ export function xClube(sit, v) {
   // estado: true = só Série D e sem série; ou a lista das divisões em que o degrau do estado vale
   const ufDivs = v.uf === true ? ['D', 'N'] : Array.isArray(v.uf) ? v.uf : null;
   if (ufDivs && ufDivs.includes(sit.div) && sit.uf && COL.uf[sit.uf] !== undefined) x.push([COL.uf[sit.uf], 1]);
-  if (v.sp && sit.uf === 'SP' && COL.sp[sit.div] !== undefined) x.push([COL.sp[sit.div], 1]);
+  // degrau paulista: `spDivs` (opcional) restringe as divisões em que ele vale
+  if (v.sp && sit.uf === 'SP' && COL.sp[sit.div] !== undefined && (!v.spDivs || v.spDivs.includes(sit.div))) x.push([COL.sp[sit.div], 1]);
   return x;
 }
 

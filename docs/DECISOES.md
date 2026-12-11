@@ -1411,6 +1411,41 @@ na aplicação?"
   em um terço das temporadas. A Série A soma 97% do título (era 95%).
 - **Tempo:** a Copa do Brasil passou de cerca de 0,24 para 0,5 ms por temporada sorteada.
 
+### Final coletada e o degrau paulista na B e na C (11/12)
+
+- **Final da Copa do Brasil de 2026 nos dados.** Coleta de novo no ramo `eval/final-copa-2026`
+  (a API da CBF voltou): Grêmio 1 × 2 Palmeiras. `data/cbf/CB/2026.json` traz os 235 jogos, o
+  ranking ano a ano fecha 2026 sem pendência e a visão de 2028 deixa de sortear o campeão. A
+  Supercopa sai de "em breve": Flamengo × Palmeiras em 24/01, campo neutro, 52,5% a 47,5%.
+  Conferência independente: o RNC 2027 refeito pela fórmula (5·2026 + 4·2025 + 3·2024 + 2·2023
+  + 2022) bate o publicado pela CBF em 244 de 246 clubes; os dois restantes são o mesmo clube
+  com outro nome (ABECAT = Agro-GO; FC Pantanal).
+- **Pergunta do dono:** "os times paulistas aparecem com um pouco de desvantagem na Série B, e
+  um pouco de vantagem na Série C. É esperado esse efeito?" No app, é o degrau paulista
+  inteiro: na B os quatro paulistas ficam 0,7 a 1,1 ponto abaixo dos outros clubes de mesma
+  entrada (−0,016 de ρ); na C os três ficam cerca de 3 pontos acima na 1ª fase (+0,097).
+  Estudo em `eval/paulistas_bc.mjs` (saída em `eval/out/paulistas_bc.txt`), com a regra escrita
+  antes de rodar: o degrau existe se o intervalo de 95% do coeficiente exclui o zero no ajuste
+  só com jogos nacionais **e** a régua R1 não piora (média 2022–2025 ≤ 0 e 2026 ≤ 0).
+
+| Leitura | Série B | Série C |
+|---|---|---|
+| Coeficiente com o Paulistão (2022–2026) | −0,016 ± 0,025 | +0,097 ± 0,037 |
+| Coeficiente só com jogos nacionais | −0,010 ± 0,026 | +0,112 ± 0,040 |
+| R1, com o degrau × sem, jogos de liga com paulista | +0,0003 [−0,0004; +0,0011], 1 de 4 anos; 2026 −0,0004 | −0,0080 [−0,0170; +0,0008], 4 de 4 anos; 2026 −0,0028 |
+| Pontos por jogo acima da média da liga, 2021–2026 | paulistas −0,05 (25 campanhas) × outros −0,01 (88) | paulistas +0,17 (18) × outros −0,03 (102); ficou +0,22, caiu +0,19, subiu +0,31 |
+| Pela regra | não existe: zerar | existe |
+
+  O efeito da C não vem do Paulistão: sem os jogos do estadual o coeficiente sobe. Aparece nas
+  três situações de entrada (quem ficou, quem caiu e quem subiu) e por região a C paulista é a
+  mais alta (Sul +0,06, Norte +0,10, Nordeste −0,13, Centro-Oeste −0,21). Hipótese não medida:
+  o paulista da C tem orçamento e pré-temporada (o Paulistão A1) acima do clube típico da C,
+  enquanto a B já reúne ex-Série A de orçamento maior e o paulista ali é um clube médio. Na B o
+  sinal é ruído; por região, outras ficam mais longe do zero (Centro-Oeste +0,14, Sudeste sem SP
+  −0,23), e o modelo não tem degrau para elas. Consequência que vale registrar: com degraus
+  nacionais quase iguais na B e na C, o paulista da C começa acima do paulista da B em ρ
+  (−0,386 contra −0,443). Zerar o degrau da B depende do dono.
+
 ## Ordem do trabalho
 
 1. Feito em 03/12: este registro e a sonda de fontes.
