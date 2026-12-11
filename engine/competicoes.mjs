@@ -227,12 +227,13 @@ const pctl = (h, base, tam, total, q) => { const alvo = Math.floor(total * q); l
 
 // N temporadas. Por time, em percentual: distribuição de posição na fase de liga, chance de
 // cada zona da tabela e de cada evento do formato, pontos (média e percentis) e adversários
-// prováveis em cada fase. `cortes`: os pontos de quem ficou na borda de cada zona; na zona
+// prováveis em cada fase, com a chance de jogar a fase (`naFase`), base da leitura "se chegar
+// à fase". `cortes`: os pontos de quem ficou na borda de cada zona; na zona
 // de queda, os do último que se salva (o 16º da Série A), que é a conta que o torcedor faz.
 export function simMC(comp, estado, { nS, seed = 2027, reais = [], cfg = CFG_MODELO } = {}) {
   const prep = preparar(comp, estado, cfg, reais), { n, times } = prep, nPos = prep.nPos, tam = 3 * prep.maxJogos + 1;
   const rnd = mulberry32(seed), rndD = mulberry32((seed ^ 0x5bd1e995) >>> 0);
-  const posF = new Int32Array(n * nPos), hist = new Int32Array(n * tam), histPos = new Int32Array(nPos * tam), soma = new Float64Array(n), vezes = new Int32Array(n), ev = {}, adv = {};
+  const posF = new Int32Array(n * nPos), hist = new Int32Array(n * tam), histPos = new Int32Array(nPos * tam), soma = new Float64Array(n), vezes = new Int32Array(n), ev = {}, adv = {}, naFase = {}, vistoNaFase = {};
   const soT = new Int32Array(n), soJ = new Int32Array(n), soC = new Int32Array(n); // sem objetivo: temporadas com ao menos um jogo, jogos, jogos contra
   for (let s = 0; s < nS; s++) {
     const R = temporada(prep, rnd, rndD);
@@ -241,7 +242,12 @@ export function simMC(comp, estado, { nS, seed = 2027, reais = [], cfg = CFG_MOD
     if (R.pos) { for (let i = 0; i < n; i++) { const q = R.pos[i]; if (q < 0) continue; const p = R.ptsLiga[i]; posF[i * nPos + q]++; hist[i * tam + p]++; histPos[q * tam + p]++; soma[i] += p; vezes[i]++; } }
     else if (R.ord) { for (let pos = 0; pos < n; pos++) { const i = R.ord[pos], p = R.ptsLiga[i]; posF[i * n + pos]++; hist[i * tam + p]++; histPos[pos * tam + p]++; soma[i] += p; vezes[i]++; } }
     for (const k in R.ev) { const c = (ev[k] ||= new Int32Array(n)); for (const i of R.ev[k]) c[i]++; }
-    for (const x of R.cruz) { const m = (adv[x.fase] ||= new Int32Array(n * n)); m[x.melhor * n + x.pior]++; m[x.pior * n + x.melhor]++; }
+    for (const x of R.cruz) {
+      const m = (adv[x.fase] ||= new Int32Array(n * n)); m[x.melhor * n + x.pior]++; m[x.pior * n + x.melhor]++;
+      // jogou a fase nesta temporada: conta uma vez só, mesmo com vários adversários (grupos)
+      const c = (naFase[x.fase] ||= new Int32Array(n)), v = (vistoNaFase[x.fase] ||= new Int32Array(n));
+      for (const i of [x.melhor, x.pior]) if (v[i] !== s + 1) { v[i] = s + 1; c[i]++; }
+    }
   }
   const pc = v => v / nS * 100, total = (h, b) => { let t = 0; for (let p = 0; p < tam; p++) t += h[b + p]; return t; };
   const linhas = times.map((t, i) => {
@@ -251,7 +257,8 @@ export function simMC(comp, estado, { nS, seed = 2027, reais = [], cfg = CFG_MOD
       zonas: Object.fromEntries(comp.zonas.map(z => [z.id, pf.slice(z.de - 1, z.ate).reduce((a, b) => a + b, 0)])),
       ev: Object.fromEntries(Object.entries(ev).map(([k, c]) => [k, pc(c[i])])),
       ...(prep.semObj ? { semObj: { temporadas: pc(soT[i]), jogos: soJ[i] / nS, contra: soC[i] / nS } } : {}),
-      adv: Object.fromEntries(Object.entries(adv).map(([fase, m]) => [fase, times.map((o, j) => [o, pc(m[i * n + j])]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1])]))
+      adv: Object.fromEntries(Object.entries(adv).map(([fase, m]) => [fase, times.map((o, j) => [o, pc(m[i * n + j])]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1])])),
+      naFase: Object.fromEntries(Object.entries(naFase).filter(([, c]) => c[i] > 0).map(([fase, c]) => [fase, pc(c[i])]))
     };
   });
   // ordem da lista: pontos esperados na fase de liga; nas copas, quem vai mais longe

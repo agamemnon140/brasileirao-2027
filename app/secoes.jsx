@@ -310,9 +310,17 @@ const NOME_FASE = { quartas: 'Quartas', semis: 'Semifinal', semi: 'Semifinal', f
 // O nome da fase: o que a competição dá (copas) ou o geral.
 const nomeDaFase = (comp, fase) => (Array.isArray(comp.fases) && comp.fases.find(f => f.id === fase)?.nome) || NOME_FASE[fase] || fase;
 
-function MataMata({ comp, proj, favorito }) {
+// Adversários prováveis em duas leituras: em todas as temporadas sorteadas (a chance de chegar
+// à fase e pegar aquele adversário) ou só nas temporadas em que o clube chega à fase.
+const LEITURAS_ADV = [['geral', 'Em todas as temporadas'], ['se', 'Se chegar à fase']];
+const POUCAS_TEMPORADAS = 200, FASES_DE_GRUPO = new Set(['quadrangular', 'grupos']);
+
+function MataMata({ comp, proj, favorito, leituraAdv }) {
   const fases = FASES[comp.formato](comp), [clube, setClube] = useState(noComp(comp, favorito) || proj.linhas[0].time);
-  const l = proj.linhas.find(x => x.time === clube);
+  const [leitura, setLeitura] = useState(leituraAdv || 'geral');
+  const l = proj.linhas.find(x => x.time === clube), se = leitura === 'se';
+  // na fase de grupos o clube pega três adversários, e a soma da leitura "se chegar" passa de 100%
+  const emGrupo = Object.keys(l.adv).some(f => FASES_DE_GRUPO.has(f) && l.naFase?.[f]);
   return (
     <>
       <p>{COMO[comp.formato](comp)}</p>
@@ -329,16 +337,26 @@ function MataMata({ comp, proj, favorito }) {
         ))}
       </div>
       <h2>Adversários prováveis</h2>
-      <div className="ferramentas"><EscolherClube valor={clube} onChange={setClube} clubes={[...comp.times].sort((a, b) => a.localeCompare(b, 'pt-BR'))} /></div>
-      <div className="cartoes">
-        {Object.entries(l.adv).map(([fase, lista]) => (
-          <div className="cartao" key={fase}>
-            <h3>{nomeDaFase(comp, fase)}</h3>
-            {lista.length ? <Barras linhas={lista.slice(0, 6).map(([t, v]) => [t, v, 'neutro', <Nome t={t} />])} max={Math.max(lista[0][1], 1)} /> : <p className="apagado pequeno">Não chegou a esta fase em nenhuma temporada sorteada.</p>}
-          </div>
-        ))}
+      <div className="ferramentas">
+        <EscolherClube valor={clube} onChange={setClube} clubes={[...comp.times].sort((a, b) => a.localeCompare(b, 'pt-BR'))} />
+        <Troca rotulo="Leitura dos adversários" valor={leitura} onChange={setLeitura} opcoes={LEITURAS_ADV} />
       </div>
-      <p className="estado">Em quantas das temporadas sorteadas o {clube} enfrenta cada adversário naquela fase{comp.tipo === 'copa' ? '. Com a chave sorteada de novo a cada temporada, a lista é longa e cada chance é pequena' : ''}.</p>
+      <div className="cartoes">
+        {Object.entries(l.adv).map(([fase, lista]) => {
+          const base = l.naFase?.[fase] || 0, temporadas = Math.round(base / 100 * proj.nS);
+          const mostrar = (se ? lista.map(([t, v]) => [t, base ? Math.min(100, v / base * 100) : 0]) : lista).slice(0, 6);
+          return (
+            <div className="cartao" key={fase}>
+              <h3>{nomeDaFase(comp, fase)}</h3>
+              {se && base > 0 && <p className="pequeno apagado">Joga a fase em {pct(base)}% das temporadas{temporadas < POUCAS_TEMPORADAS ? ` (${temporadas.toLocaleString('pt-BR')}): poucas, número instável` : ''}.</p>}
+              {mostrar.length ? <Barras linhas={mostrar.map(([t, v]) => [t, v, 'neutro', <Nome t={t} />])} max={Math.max(mostrar[0][1], 1)} /> : <p className="apagado pequeno">Não chegou a esta fase em nenhuma temporada sorteada.</p>}
+            </div>
+          );
+        })}
+      </div>
+      <p className="estado">{se
+        ? `Só as temporadas em que o ${clube} chega a cada fase: entre elas, em quantas enfrenta cada adversário.${emGrupo ? ' Na fase de grupos ele pega mais de um adversário, e a soma passa de 100%.' : ''}`
+        : `Em quantas das temporadas sorteadas o ${clube} enfrenta cada adversário naquela fase, contando as em que ele não chega lá.`}{comp.tipo === 'copa' ? ' Com a chave sorteada de novo a cada temporada, a lista é longa e cada chance é pequena.' : ''}</p>
     </>
   );
 }

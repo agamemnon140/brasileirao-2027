@@ -115,6 +115,13 @@ test('Série D e copas: aviso de projeção sobre projeção em todas as seçõe
   for (const x of ['Brasileiros', 'Argentina', 'Bolívia', 'Em que posição do grupo cada um termina', 'Passa do grupo: o 2º faz', 'a cada quilômetro que o visitante sobe', 'Boca Juniors']) assert.ok(lib.includes(x), 'LIB: ' + x);
   const lt = tela({ comp: 'LIB', secao: 'temporada' });
   assert.ok(lt.includes('Fase de grupos, como saiu no sorteio') && lt.includes('Grupo H') && lt.includes('Fase 2: 8 confrontos') && lt.includes('Os 96 jogos dos grupos'));
+  // adversários prováveis: as duas leituras
+  const ag = tela({ comp: 'CB', secao: 'matamata', favorito: 'Palmeiras' }), as = tela({ comp: 'CB', secao: 'matamata', favorito: 'Palmeiras', leituraAdv: 'se' });
+  assert.ok(ag.includes('Em todas as temporadas') && ag.includes('Se chegar à fase') && ag.includes('contando as em que ele não chega lá') && !ag.includes('Joga a fase em'));
+  assert.ok(as.includes('Só as temporadas em que o Palmeiras chega a cada fase') && as.includes('Joga a fase em 20% das temporadas') && !as.includes('número instável'), 'CB, se chegar: a base de cada fase');
+  assert.ok(tela({ comp: 'CB', secao: 'matamata', favorito: 'Capivariano', leituraAdv: 'se' }).includes('poucas, número instável'), 'fase rara: aviso de amostra pequena');
+  const cq = tela({ comp: 'C', secao: 'matamata', favorito: 'Guarani', leituraAdv: 'se' });
+  assert.ok(cq.includes('a soma passa de 100%'), 'quadrangular: três adversários');
   const sm = tela({ comp: 'SULA', secao: 'matamata' });
   assert.ok(sm.includes('terceiro de grupo da Libertadores') && sm.includes('Playoff'));
   assert.ok(tela({ comp: 'CB' }).includes('06/01'));

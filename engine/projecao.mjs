@@ -25,7 +25,8 @@ const arredondar = r => ({
   linhas: r.linhas.map(l => ({ time: l.time, pts: c2(l.pts), p10: l.p10, p50: l.p50, p90: l.p90, posF: l.posF.map(c2),
     zonas: Object.fromEntries(Object.entries(l.zonas).map(([k, v]) => [k, c2(v)])), ev: Object.fromEntries(Object.entries(l.ev).map(([k, v]) => [k, c2(v)])),
     ...(l.semObj ? { semObj: { temporadas: c2(l.semObj.temporadas), jogos: c2(l.semObj.jogos), contra: c2(l.semObj.contra) } } : {}),
-    adv: Object.fromEntries(Object.entries(l.adv).map(([f, lista]) => [f, lista.slice(0, 8).map(([t, p]) => [t, c2(p)])])) }))
+    adv: Object.fromEntries(Object.entries(l.adv).map(([f, lista]) => [f, lista.slice(0, 8).map(([t, p]) => [t, c2(p)])])),
+    naFase: Object.fromEntries(Object.entries(l.naFase || {}).map(([f, p]) => [f, c2(p)])) }))
 });
 
 // Estado do modelo com as entradas dadas (e, no "e se", os placares digitados).
