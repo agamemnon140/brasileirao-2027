@@ -15,9 +15,10 @@ têm números desde esta data.
    Paulista repete 2026.
 3. **Ranking Nacional de Clubes: exato desde 03/12/2026** (pedido do dono: "reconstruir ano
    a ano"). Os pontos de 2023 a 2026 de cada clube são refeitos dos jogos da CBF; só os de
-   2027 são simulados. Ver "Ranking ano a ano", abaixo. A única premissa que sobra é a final
-   da Copa do Brasil de 2026 (Grêmio × Palmeiras, 06/12), ainda sem resultado: cada
-   temporada sorteia o campeão, 68% Palmeiras e 32% Grêmio, a chance que o app de 2026 dá.
+   2027 são simulados. Ver "Ranking ano a ano", abaixo. A final da Copa do Brasil de 2026
+   (Grêmio 1 × 2 Palmeiras, 06/12) entrou pela coleta da CBF em 11/12: o RNC 2027 refeito
+   pela fórmula bate o publicado pela CBF em 244 de 246 clubes (os dois restantes são nomes
+   diferentes do mesmo clube), e não sobra premissa em 2026.
 
 Por que "repete 2026" e não um sorteio dos 27 estaduais: o simulador não tem os
 participantes nem os formatos de 2027 dos outros 26 estados, e a força que ele dá a clubes
@@ -141,7 +142,7 @@ Toda linha da área 2028 abre um detalhe. O que o motor passou a guardar para is
 | Campo | Onde | O que é |
 |---|---|---|
 | `estados[].dist.{A,B,C,D}` | por estado e série | `{ de, p }`: em que percentual das temporadas o estado tem `de`, `de + 1`... clubes na série. As pontas com menos de 0,05% ficam fora; a tela esconde o que tem menos de 0,5% |
-| `ranking[].ja` | por clube | pontos já contados de 2023 a 2026, com os pesos de 2028 (sem a final da Copa do Brasil de 2026, enquanto ela não entra) |
+| `ranking[].ja` | por clube | pontos já contados de 2023 a 2026, com os pesos de 2028 |
 | `ranking[].q` | por clube | o total em sete quantis (5, 10, 25, 50, 75, 90 e 95%), em faixas de 10 pontos |
 | `ranking[].p50` | por clube | a posição da temporada do meio |
 | `libertadores[].via` | por clube | por onde vem a vaga: `titulo` (campeão da Libertadores ou da Sul-Americana de 2027), `copa` (campeão ou vice da Copa do Brasil) e `brasileiro`; somam a chance de ir |
@@ -164,9 +165,7 @@ potes nas copas continentais.
    na Série C entram pela média da faixa (a simulação não ordena a campanha dentro da
    fase): até 3 pontos por clube e por temporada sorteada. Não afeta as vagas da Série D
    pelo ranking, que são de clubes da 33ª colocação em diante, todos com 51 pontos.
-5. A final da Copa do Brasil de 2026 (06/12) entra como sorteio do campeão até o resultado
-   ser coletado.
-6. Cotas das federações: as de 2027. As de 2028 saem do ranking de federações de dezembro
+5. Cotas das federações: as de 2027. As de 2028 saem do ranking de federações de dezembro
    de 2027, que não é projetado.
 
 ## Perguntas ao dono

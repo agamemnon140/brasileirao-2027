@@ -1,0 +1,22 @@
+1. Degrau paulista (ρ), ajuste 2022–2026, com e sem os jogos do Paulistão
+   com o Paulistão      B −0.016 ± 0.025   C +0.097 ± 0.037   D +0.286 ± 0.325   sem série +0.456 ± 0.337
+   só jogos nacionais   B −0.010 ± 0.026   C +0.112 ± 0.040   D +0.242 ± 0.326   sem série +0.277 ± 0.452
+
+2. Régua R1 nos jogos de liga com clube paulista (fechamento × fechamento sem o degrau paulista na divisão)
+   Série B, com o degrau × sem: 2022–25 +0.0003 [−0.0004; +0.0011] n=670 · anos 1/4 (+0.0009 +0.0001 +0.0004 −0.0001) · 2026 −0.0004 [−0.0012; +0.0005] n=140 · calib 1.33→0.96 pp · não adota (falha a, falha b)
+   Série C, com o degrau × sem: 2022–25 −0.0080 [−0.0170; +0.0008] n=163 · anos 4/4 (−0.0101 −0.0016 −0.0081 −0.0086) · 2026 −0.0028 [−0.0146; +0.0090] n=70 · calib 1.42→1.20 pp · não adota (falha a)
+
+3. Série B, 2021–2026, pontos por jogo acima da média da liga (sem os clubes do G12)
+   paulistas −0.051 [−0.181; +0.076] (25)   outros −0.010 [−0.071; +0.051] (88)
+     ficou  paulistas −0.022 [−0.164; +0.136] (16)   outros −0.039 [−0.129; +0.056] (42)
+     subiu  paulistas −0.155 [−0.475; +0.093] (7)   outros −0.104 [−0.275; +0.067] (13)
+   campanhas paulistas: Guarani 2021 +0.230 · Ponte Preta 2021 −0.059 · ITUANO FC SAF 2022 +0.159 · Guarani 2022 +0.001 · Ponte Preta 2022 −0.051 · Gremio Novorizontino - Saf 2022 −0.183 · Mirassol 2023 +0.304 · Gremio Novorizontino - Saf 2023 +0.304 · Guarani 2023 +0.146 · Botafogo 2023 −0.117 · Ponte Preta 2023 −0.249 · ITUANO FC SAF 2023 −0.249 · Mirassol 2024 +0.389 · Gremio Novorizontino - Saf 2024 +0.311 · Botafogo 2024 −0.189 · Ponte Preta 2024 −0.374 · ITUANO FC SAF 2024 −0.400 · Guarani 2024 −0.505 · Gremio Novorizontino - Saf 2025 +0.232 · Botafogo 2025 −0.242 · Ferroviária 2025 −0.295 · Gremio Novorizontino - Saf 2026 +0.551 · São Bernardo SAF 2026 +0.025 · Botafogo 2026 −0.028 · Ponte Preta 2026 −0.975
+4. Série B por região: SP −0.051 [−0.181; +0.076] (25) · Sudeste −0.228 [−0.379; −0.080] (8) · Sul −0.018 [−0.131; +0.094] (32) · Centro-Oeste +0.137 [+0.051; +0.222] (15) · Nordeste +0.018 [−0.096; +0.123] (27) · Norte −0.168 [−0.391; +0.065] (6)
+
+3. Série C, 2021–2026, pontos por jogo acima da média da liga
+   paulistas +0.166 [−0.022; +0.328] (18)   outros −0.029 [−0.095; +0.035] (102)
+     ficou  paulistas +0.218 [+0.027; +0.378] (6)   outros −0.012 [−0.100; +0.077] (54)
+     caiu   paulistas +0.191 [−0.006; +0.434] (4)   outros −0.007 [−0.128; +0.120] (16)
+     subiu  paulistas +0.314 [+0.187; +0.542] (3)   outros −0.132 [−0.304; +0.059] (17)
+   campanhas paulistas: Gremio Novorizontino - Saf 2021 +0.828 · ITUANO FC SAF 2021 +0.494 · Botafogo 2021 −0.117 · Mirassol 2021 −0.283 · Osasco Sporting 2021 −0.950 · Mirassol 2022 +0.366 · Botafogo 2022 +0.313 · São Bernardo SAF 2023 +0.187 · Ferroviária 2024 +0.542 · São Bernardo SAF 2024 +0.489 · Ponte Preta 2025 +0.553 · São Bernardo SAF 2025 +0.237 · Guarani 2025 +0.079 · ITUANO FC SAF 2025 −0.079 · Ferroviária 2026 +0.213 · Inter de Limeira 2026 +0.213 · Guarani 2026 +0.108 · ITUANO FC SAF 2026 −0.208
+4. Série C por região: SP +0.166 [−0.022; +0.328] (18) · Sudeste +0.045 [−0.226; +0.308] (10) · Sul +0.063 [−0.046; +0.167] (31) · Centro-Oeste −0.207 [−0.406; −0.016] (5) · Nordeste −0.125 [−0.217; −0.024] (44) · Norte +0.095 [−0.009; +0.200] (12)

@@ -29,8 +29,8 @@ test('Monte Carlo: as chances somam o número de vagas de cada zona e de cada ev
   assert.equal(R.A1.linhas[0].ev.acesso, undefined, 'no A1 não há acesso');
   // quem sobe na B: ou veio direto ou passou pelo playoff
   for (const l of R.B.linhas) assert.ok(l.ev.acesso >= l.zonas.direto - 1e-9 && l.ev.acesso <= l.zonas.direto + l.zonas.playoff + 1e-9, l.time);
-  assert.deepEqual([R.A.mandoSorteado, R.B.mandoSorteado, R.C.mandoSorteado, R.A1.mandoSorteado, R.A2.mandoSorteado], [false, false, true, false, true]);
-  assert.deepEqual([R.A1.tabelaOficial, R.A.tabelaOficial], [true, false]);
+  assert.deepEqual([R.A.mandoSorteado, R.B.mandoSorteado, R.C.mandoSorteado, R.A1.mandoSorteado, R.A2.mandoSorteado], [false, false, true, false, false]);
+  assert.deepEqual([R.A1.tabelaOficial, R.A2.tabelaOficial, R.A.tabelaOficial], [true, true, false]);
 });
 
 test('mesma semente, mesma projeção; outra semente, outra', () => {
@@ -74,6 +74,7 @@ test('Paulistão, uma temporada: A1 com a tabela oficial, quartas 1 × 8 em jogo
   assert.equal(T.fases.at(-1).jogos.length, 2);
   assert.deepEqual([...T.eventos.semi].sort(), q.map(f => f.vencedor).sort());
   const T2 = umaTemporada(C.A2, estado, 7);
+  assert.deepEqual(T2.jogos.map(j => [j.casa, j.fora, j.rodada]), C.A2.tabela.map(j => [j.casa, j.fora, j.rodada]), 'A2 com a tabela da FPF');
   assert.ok(T2.fases.every(f => f.jogos.length === 2)); assert.deepEqual([...T2.eventos.acesso].sort(), [...T2.eventos.final].sort());
   assert.deepEqual(umaTemporada(C.A1, estado, 7), T, 'mesma semente, mesma temporada');
 });

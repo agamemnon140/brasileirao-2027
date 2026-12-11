@@ -17,7 +17,9 @@ import { DESENHO, INTENSIDADE } from './desenho.mjs';
 import { contextoDe, COL } from './lib/sementes.mjs';
 import { regraR1, linhaR1, ANOS_ESCOLHA, ANO_CONFIRMA } from './lib/metricas.mjs';
 
-const TODOS = [...ANOS_ESCOLHA, ANO_CONFIRMA], FINAL = { ...DESENHO, sp: true, spA: true };
+// 11/12/2026: o degrau paulista da Série B sai (eval/paulistas_bc.mjs: o intervalo do coeficiente
+// inclui o zero e a régua R1 não melhora); C, D e sem série ficam.
+const TODOS = [...ANOS_ESCOLHA, ANO_CONFIRMA], FINAL = { ...DESENHO, sp: true, spDivs: ['C', 'D', 'N'], spA: true };
 const rodar = (v, opt) => Object.fromEntries(TODOS.map(a => [a, preverEstadual(a, v, opt)]));
 const F = rodar(FINAL, { intensidade: INTENSIDADE }), minima = rodar({}), anterior = rodar({ memoria: ['A'], troca: ['subiu|A'], sp: true }), saida = {};
 const l = (n, b, f) => { const r = regraR1(F, b, f); saida[n] = r; console.log(linhaR1(n, r)); };

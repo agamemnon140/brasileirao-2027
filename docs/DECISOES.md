@@ -288,7 +288,7 @@ ataque = e^ρ, defesa = e^−ρ); os valores brasileiros vêm de um ajuste só, 
 | Série B | G12 +0,26 (efeito inteiro); rebaixado +0,045 (metade); promovido sem ajuste | G12 a 100%: decisão do dono. Rebaixado mantido por recomendação, sem objeção |
 | Série C | nenhum ajuste | nada passou |
 | Série D | rebaixado +0,065, estreante −0,035, estado pela metade (de −0,37 no AC a +0,20 no DF) | desenho aprovado pelo dono; passa na régua com a meia intensidade |
-| Clube paulista | degrau paulista por divisão: B −0,02, C +0,10, D +0,29, sem série +0,46 | passou na régua |
+| Clube paulista | degrau paulista por divisão: B −0,02, C +0,10, D +0,29, sem série +0,46 (em 11/12 a B saiu: B 0, C +0,10, D +0,29, sem série +0,46; ver "Final coletada e o degrau paulista na B e na C") | passou na régua |
 | Clube de Série A dentro do Paulistão | desconto de 0,19, só nos jogos do estadual | por recomendação; o dono não respondeu à pergunta — confirmar |
 | Clube estrangeiro | ARG −0,05, COL −0,25, ECU −0,27, URU −0,29, PAR −0,30, CHI −0,33, PER −0,48, VEN −0,64, BOL −0,80 | passou na régua |
 | Altitude do jogo | 0,37 por km de subida do visitante acima de 1.500 m, dos dois lados | reta: recomendação, sem objeção |
@@ -1410,6 +1410,62 @@ na aplicação?"
   O Internacional cai porque, na 3ª fase, pega um dos oito que mandam (Criciúma, Maringá ou Avaí)
   em um terço das temporadas. A Série A soma 97% do título (era 95%).
 - **Tempo:** a Copa do Brasil passou de cerca de 0,24 para 0,5 ms por temporada sorteada.
+
+### Final coletada e o degrau paulista na B e na C (11/12)
+
+- **Final da Copa do Brasil de 2026 nos dados.** Coleta de novo no ramo `eval/final-copa-2026`
+  (a API da CBF voltou): Grêmio 1 × 2 Palmeiras. `data/cbf/CB/2026.json` traz os 235 jogos, o
+  ranking ano a ano fecha 2026 sem pendência e a visão de 2028 deixa de sortear o campeão. A
+  Supercopa sai de "em breve": Flamengo × Palmeiras em 24/01, campo neutro, 52,5% a 47,5%.
+  Conferência independente: o RNC 2027 refeito pela fórmula (5·2026 + 4·2025 + 3·2024 + 2·2023
+  + 2022) bate o publicado pela CBF em 244 de 246 clubes; os dois restantes são o mesmo clube
+  com outro nome (ABECAT = Agro-GO; FC Pantanal).
+- **Pergunta do dono:** "os times paulistas aparecem com um pouco de desvantagem na Série B, e
+  um pouco de vantagem na Série C. É esperado esse efeito?" No app, é o degrau paulista
+  inteiro: na B os quatro paulistas ficam 0,7 a 1,1 ponto abaixo dos outros clubes de mesma
+  entrada (−0,016 de ρ); na C os três ficam cerca de 3 pontos acima na 1ª fase (+0,097).
+  Estudo em `eval/paulistas_bc.mjs` (saída em `eval/out/paulistas_bc.txt`), com a regra escrita
+  antes de rodar: o degrau existe se o intervalo de 95% do coeficiente exclui o zero no ajuste
+  só com jogos nacionais **e** a régua R1 não piora (média 2022–2025 ≤ 0 e 2026 ≤ 0).
+
+| Leitura | Série B | Série C |
+|---|---|---|
+| Coeficiente com o Paulistão (2022–2026) | −0,016 ± 0,025 | +0,097 ± 0,037 |
+| Coeficiente só com jogos nacionais | −0,010 ± 0,026 | +0,112 ± 0,040 |
+| R1, com o degrau × sem, jogos de liga com paulista | +0,0003 [−0,0004; +0,0011], 1 de 4 anos; 2026 −0,0004 | −0,0080 [−0,0170; +0,0008], 4 de 4 anos; 2026 −0,0028 |
+| Pontos por jogo acima da média da liga, 2021–2026 | paulistas −0,05 (25 campanhas) × outros −0,01 (88) | paulistas +0,17 (18) × outros −0,03 (102); ficou +0,22, caiu +0,19, subiu +0,31 |
+| Pela regra | não existe: zerar | existe |
+
+  O efeito da C não vem do Paulistão: sem os jogos do estadual o coeficiente sobe. Aparece nas
+  três situações de entrada (quem ficou, quem caiu e quem subiu) e por região a C paulista é a
+  mais alta (Sul +0,06, Norte +0,10, Nordeste −0,13, Centro-Oeste −0,21). Hipótese não medida:
+  o paulista da C tem orçamento e pré-temporada (o Paulistão A1) acima do clube típico da C,
+  enquanto a B já reúne ex-Série A de orçamento maior e o paulista ali é um clube médio. Na B o
+  sinal é ruído; por região, outras ficam mais longe do zero (Centro-Oeste +0,14, Sudeste sem SP
+  −0,23), e o modelo não tem degrau para elas. Consequência que vale registrar: com degraus
+  nacionais quase iguais na B e na C, o paulista da C começa acima do paulista da B em ρ
+  (−0,386 contra −0,443).
+- **Decisão do dono (11/12): sai o degrau paulista da Série B.** Fechamento refeito
+  (`eval/consolidado.mjs` com o degrau só em C, D e sem série; `parametros.json` é a cópia,
+  como o teste exige). Sem a coluna, o degrau da B absorve os paulistas e o resto se mexe no
+  terceiro decimal: B −0,427 → −0,433, C −0,483 → −0,479, D −0,835 → −0,832, sem série
+  −1,092 → −1,090; paulista C +0,098, D +0,288, sem série +0,462; desconto da Série A no
+  Paulistão −0,189 → −0,182; os estados mudam no máximo 0,001. O ajuste também ganhou um jogo
+  (9.361, a final da Copa do Brasil). Régua R1 do conjunto, a mesma de antes: −0,0043 contra a
+  base mínima em 2022–2025 e −0,0067 em 2026, nos dois fechamentos; no empate, fica o mais
+  simples. Na projeção, os quatro paulistas da B ficam iguais aos outros clubes de mesma
+  entrada (−1,8 a −2,0 ponto da média da liga, como os demais que ficaram); os da C seguem
+  cerca de 3 pontos acima. Toda competição ganhou uma linha nova no arquivo de previsões.
+- **Tabela da A2 (11/12).** Saiu só como PDF ("Tabela Básica") anexo à página da competição na
+  FPF; nenhum endpoint de jogos responde para 2027. Lida pelo Chrome do dono: o texto foi
+  extraído do PDF dentro da página da FPF, e a lista conferida por hash entre o navegador e o
+  arquivo digitado. Fonte nova `data/2027/fontes/a2_tabela.json`: 15 rodadas de 17/01 a 20/03
+  (a última num sábado, 15h), o time da esquerda manda (7 ou 8 mandos por clube, alternados),
+  mata-mata em dois jogos com as datas (quartas 07 e 14/04, semifinais 21 e 28/04, final 05 e
+  12/05). O compositor confere 16 clubes por rodada e cada confronto uma vez. A A2 deixa de
+  sortear o mando; pênaltis, volta na casa da melhor campanha e acesso dos dois finalistas
+  continuam vindo da imprensa até sair o regulamento de 2027.
+
 
 ## Ordem do trabalho
 

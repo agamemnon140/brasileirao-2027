@@ -188,7 +188,7 @@ export function aplicarEstaduais2027(base, est, conhece) {
 
 export function gerar() {
   const { B, series } = composicao(), clubes = {};
-  const sorteio = ler('data/2027/fontes/a1_sorteio.json'), a2 = ler('data/2027/fontes/a2_participantes.json'), tabA1 = ler('data/2027/fontes/a1_tabela.json'), P = ler('data/2027/parametros.json');
+  const sorteio = ler('data/2027/fontes/a1_sorteio.json'), a2 = ler('data/2027/fontes/a2_participantes.json'), tabA1 = ler('data/2027/fontes/a1_tabela.json'), tabA2 = ler('data/2027/fontes/a2_tabela.json'), P = ler('data/2027/parametros.json');
   const registrar = (nome, id, serie, extra = {}) => {
     const ant = id ? B.divisao(id, 2026) : 'N', c = id ? B.campanha[2026]?.[id] : null, tipo = extra.tipo || tipoDe(ant, serie || 'N');
     clubes[nome] = { cbf: id || null, uf: (id && B.uf[id]) || extra.uf || null, serie, em2026: ant === 'N' ? null : { serie: ant, ...(c ? { pos: c.pos, de: c.n, ppj: +c.ppj.toFixed(4), j: c.j, p: c.p, gp: c.gp, gs: c.gs, ataque: c.ataque, defesa: c.defesa } : {}) },
@@ -314,7 +314,19 @@ export function gerar() {
   const sedesCB = Object.fromEntries(Object.entries(fCB.sedes).map(([t, x]) => [t, [x.lat, x.lon]]));
   const extras = { D: { grupos: gruposD }, CB: { entradas: entradasCB, sedes: sedesCB, rnc: fCB.rnc2027.pontos }, LIB: { gols: golsCont, altitude, entradas: entradasLIB, potes: potesDe(timesLIB, rkC.campeaoDaLibertadores) }, SULA: { gols: golsCont, altitude, entradas: entradasSULA, potes: potesDe([...timesSULA, ...timesLIB]) },
     SUPER: { gols: golsCB, entradas: { final: super_ } }, RECOPA: { gols: golsCont, altitude, entradas: { final: recopa } } };
-  const tabelas = { A1: tabA1.rodadas.flatMap(r => r.jogos.map(([casa, fora]) => ({ casa, fora, rodada: r.rodada, data: r.data }))), SUPER: tabelaSuper, RECOPA: tabelaRecopa,
+  // A2: turno único da FPF (tabela básica de 11/12). Cada rodada com os 16, cada par uma vez.
+  {
+    const nR = a2.times.length - 1, pares = new Set();
+    if (tabA2.rodadas.length !== nR) throw new Error(`compor: a tabela da A2 tem ${tabA2.rodadas.length} rodadas; o turno único pede ${nR}`);
+    for (const r of tabA2.rodadas) {
+      const ts = r.jogos.flat();
+      if (ts.length !== a2.times.length || new Set(ts).size !== ts.length || ts.some(t => !a2.times.includes(t))) throw new Error(`compor: a rodada ${r.rodada} da A2 não tem cada participante uma vez`);
+      for (const [a, b] of r.jogos) pares.add([a, b].sort().join('|'));
+    }
+    if (pares.size !== a2.times.length * nR / 2) throw new Error('compor: a tabela da A2 repete confronto');
+  }
+  const tabelaDe = t => t.rodadas.flatMap(r => r.jogos.map(([casa, fora]) => ({ casa, fora, rodada: r.rodada, data: r.data })));
+  const tabelas = { A1: tabelaDe(tabA1), A2: tabelaDe(tabA2), SUPER: tabelaSuper, RECOPA: tabelaRecopa,
     CB: jogosCB1.map(([casa, fora]) => ({ casa, fora, rodada: 1, data: fCB.fase1.data, fase: 'fase1', nome: '1ª fase' })) };
   const datasDasDecisoes = { SUPER: calF.supercopa, RECOPA: calF.recopa };
   for (const id of Object.keys(datasDasDecisoes)) { const d = defs.find(x => x.id === id); if (d.fases.length !== 1 || d.fases[0].datas.join() !== datasDasDecisoes[id].join()) throw new Error(`compor: as datas da ${d.nome} na definição não batem com o calendário da CBF`); }
