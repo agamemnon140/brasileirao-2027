@@ -1,0 +1,1159 @@
+{
+ "_obs": "Digitado à mão a partir dos documentos da CBF (fontes abaixo); não é gerado. Participantes da Copa do Brasil de 2027 por fase de entrada (a Série A entra na 5ª fase e sai de clubes.json), o sorteio da 1ª fase (mandante primeiro), os potes da 1ª fase como a diretriz do sorteio publicou, os pontos de cada participante no Ranking Nacional de Clubes de 2027 (sem pontos: fora do ranking) e a cidade-sede de cada clube das fases 1 a 4, com as coordenadas do município (IBGE), para o critério de proximidade dos sorteios das fases 1 a 4. Nomes como no resto do simulador; `nomeNaCbf` diz como a CBF escreve quando é diferente.",
+ "fontes": {
+  "participantes": "https://www.cbf.com.br/futebol-brasileiro/noticias/copa-brasil/a/copa-do-brasil-2027-tera-128-clubes-confira-os-participantes",
+  "participantesPorEstado": "https://brasil.perfil.com/esporte/copa-do-brasil-2027-veja-em-qual-fase-seu-time-estreia.phtml",
+  "regulamento": "https://stcbfsiteprdimgbrs.blob.core.windows.net/img-site/cdn/REC_Copa_do_Brasil_2027_2b7fe1f8f7.pdf",
+  "diretrizDoSorteio": "https://stcbfsiteprdimgbrs.blob.core.windows.net/img-site/cdn/Sorteio_da_Fase_1_da_Copa_do_Brasil_2027_a74974a83e.pdf",
+  "anuncio": "https://www.cbf.com.br/futebol-brasileiro/noticias/copa-brasil/a/copa-do-brasil-2027-tera-confrontos-regionalizados-nas-quatro-primeiras-fases-entenda",
+  "sorteioDaFase1": "https://www.cbf.com.br/futebol-brasileiro/noticias/copa-brasil-masculino/a/cbf-sorteia-os-confrontos-da-primeira-fase-da-copa-do-brasil-veja-os-jogos",
+  "rnc2027": "https://www.oliberal.com/esportes/palmeiras-passa-o-corinthians-e-sao-paulo-despenca-veja-ranking-da-cbf-atualizado-e-completo-1.1202238",
+  "coordenadas": "https://github.com/kelvins/municipios-brasileiros (csv/municipios.csv: latitude e longitude da sede de cada município, código IBGE)"
+ },
+ "publicadoEm": {
+  "participantes": "2026-12-07",
+  "rnc2027": "2026-12-07",
+  "regulamento": "2026-12-10",
+  "sorteioDaFase1": "2026-12-10"
+ },
+ "entradas": {
+  "fase1": [
+   "Galvez",
+   "Rio Branco-AC",
+   "CSE",
+   "Oratório",
+   "São José-AP",
+   "Porto-BA",
+   "Jequié",
+   "Icasa",
+   "Sobradinho",
+   "Vitória-ES",
+   "Serra",
+   "ABECAT",
+   "Anapolina",
+   "Luverdense",
+   "Sport Sinop",
+   "Bataguassu",
+   "Naviraiense",
+   "URT",
+   "North",
+   "Castanhal",
+   "Cametá",
+   "Capitão Poço",
+   "São Joseense",
+   "Paraná",
+   "Decisão",
+   "Atlético Piauiense",
+   "Madureira",
+   "Boavista",
+   "Bangu",
+   "Potiguar de Mossoró",
+   "Ji-Paraná",
+   "Rondoniense",
+   "Novo Hamburgo",
+   "Baré",
+   "Marcílio Dias",
+   "Primavera-SP",
+   "Capivariano",
+   "União São João",
+   "União Araguainense",
+   "Gurupi"
+  ],
+  "fase2": [
+   "Santa Cruz-AC",
+   "ASA",
+   "CRB",
+   "CSA",
+   "Santos-AP",
+   "Amazonas",
+   "Manaus",
+   "Manauara",
+   "Nacional-AM",
+   "Jacuipense",
+   "Juazeirense",
+   "Ceará",
+   "Floresta",
+   "Ferroviário",
+   "Ceilândia",
+   "Gama",
+   "Porto Vitória",
+   "Goiás",
+   "Sampaio Corrêa",
+   "Maranhão",
+   "IAPE",
+   "Cuiabá",
+   "Mixto",
+   "Operário-MS",
+   "América-MG",
+   "Tombense",
+   "Pouso Alegre",
+   "Remo",
+   "Botafogo-PB",
+   "Sousa",
+   "Treze",
+   "Operário-PR",
+   "Londrina",
+   "Azuriz",
+   "Náutico",
+   "Retrô",
+   "Santa Cruz",
+   "Fluminense-PI",
+   "Piauí",
+   "Botafogo",
+   "Volta Redonda",
+   "Nova Iguaçu",
+   "ABC",
+   "América-RN",
+   "Guaporé",
+   "Internacional",
+   "Ypiranga-RS",
+   "Caxias",
+   "São Luiz-RS",
+   "São Raimundo-RR",
+   "GAS",
+   "Chapecoense",
+   "Barra-SC",
+   "Botafogo-SP",
+   "Guarani",
+   "Portuguesa-SP",
+   "Confiança",
+   "Itabaiana",
+   "Sergipe",
+   "Tocantinópolis"
+  ],
+  "fase3": [
+   "Sport",
+   "Paysandu",
+   "Anápolis",
+   "Avaí",
+   "Maringá",
+   "Uberlândia",
+   "Criciúma",
+   "Atlético-GO"
+  ]
+ },
+ "nomeNaCbf": {
+  "ABECAT": "Agro-GO",
+  "União Araguainense": "União-TO",
+  "Atlético Piauiense": "Atlético-PI",
+  "Potiguar de Mossoró": "Potiguar-RN",
+  "Primavera-SP": "Primavera-SP",
+  "São José-AP": "São José-AP"
+ },
+ "fase1": {
+  "data": "2027-01-06",
+  "obs": "Jogos 1 a 20, na ordem da CBF: [mandante, visitante]. Na notícia da CBF o mandante vem em negrito, nem sempre à esquerda.",
+  "jogos": [
+   [
+    "Vitória-ES",
+    "Porto-BA"
+   ],
+   [
+    "Ji-Paraná",
+    "Galvez"
+   ],
+   [
+    "Luverdense",
+    "Gurupi"
+   ],
+   [
+    "Rondoniense",
+    "Rio Branco-AC"
+   ],
+   [
+    "Castanhal",
+    "São José-AP"
+   ],
+   [
+    "Icasa",
+    "Decisão"
+   ],
+   [
+    "Cametá",
+    "Oratório"
+   ],
+   [
+    "CSE",
+    "Potiguar de Mossoró"
+   ],
+   [
+    "ABECAT",
+    "Baré"
+   ],
+   [
+    "União Araguainense",
+    "Sport Sinop"
+   ],
+   [
+    "Paraná",
+    "Novo Hamburgo"
+   ],
+   [
+    "Capitão Poço",
+    "Atlético Piauiense"
+   ],
+   [
+    "Jequié",
+    "North"
+   ],
+   [
+    "Capivariano",
+    "Bataguassu"
+   ],
+   [
+    "Sobradinho",
+    "Anapolina"
+   ],
+   [
+    "Madureira",
+    "Serra"
+   ],
+   [
+    "Naviraiense",
+    "São Joseense"
+   ],
+   [
+    "Bangu",
+    "União São João"
+   ],
+   [
+    "URT",
+    "Boavista"
+   ],
+   [
+    "Marcílio Dias",
+    "Primavera-SP"
+   ]
+  ]
+ },
+ "potesDaFase1": {
+  "obs": "Potes da diretriz do sorteio: o número de adversários possíveis de cada clube (de 3 a 15). As listas em si não foram publicadas.",
+  "potes": {
+   "3": [
+    "Decisão",
+    "Galvez",
+    "Gurupi",
+    "Ji-Paraná",
+    "Oratório",
+    "Porto-BA",
+    "Rio Branco-AC",
+    "Rondoniense",
+    "São José-AP"
+   ],
+   "4": [
+    "Baré",
+    "CSE",
+    "Cametá",
+    "Capitão Poço",
+    "Castanhal",
+    "Novo Hamburgo",
+    "Potiguar de Mossoró",
+    "Sport Sinop",
+    "União Araguainense"
+   ],
+   "5–6": [
+    "Atlético Piauiense",
+    "Icasa",
+    "Jequié",
+    "Luverdense"
+   ],
+   "7–9": [
+    "Bataguassu",
+    "Naviraiense",
+    "Serra",
+    "Sobradinho",
+    "Vitória-ES"
+   ],
+   "10 ou mais": [
+    "ABECAT",
+    "Anapolina",
+    "Bangu",
+    "Boavista",
+    "Capivariano",
+    "Madureira",
+    "Marcílio Dias",
+    "North",
+    "Paraná",
+    "Primavera-SP",
+    "São Joseense",
+    "URT",
+    "União São João"
+   ]
+  }
+ },
+ "rnc2027": {
+  "obs": "Pontos no RNC 2027 (CBF, 07/12/2026), dos participantes que estão no ranking. A 5ª fase separa os 32 em dois blocos por esta ordem (REC, art. 17).",
+  "pontos": {
+   "Athletico-PR": 12468,
+   "Atlético-MG": 13690,
+   "Bahia": 12516,
+   "Corinthians": 14206,
+   "Coritiba": 7611,
+   "Cruzeiro": 12795,
+   "Flamengo": 15832,
+   "Fluminense": 12894,
+   "Fortaleza": 9424,
+   "Grêmio": 11765,
+   "Juventude": 8798,
+   "Mirassol": 7854,
+   "Novorizontino": 5609,
+   "Palmeiras": 15480,
+   "Red Bull Bragantino": 10248,
+   "Santos": 10272,
+   "São Paulo": 12442,
+   "Vasco": 12950,
+   "Vila Nova": 5128,
+   "Vitória": 9390,
+   "Galvez": 305,
+   "Rio Branco-AC": 317,
+   "CSE": 559,
+   "Oratório": 480,
+   "Porto-BA": 380,
+   "Jequié": 304,
+   "Icasa": 76,
+   "Vitória-ES": 407,
+   "Serra": 153,
+   "ABECAT": 255,
+   "Luverdense": 512,
+   "URT": 76,
+   "Castanhal": 326,
+   "Cametá": 153,
+   "São Joseense": 357,
+   "Paraná": 84,
+   "Decisão": 255,
+   "Madureira": 505,
+   "Boavista": 429,
+   "Potiguar de Mossoró": 261,
+   "Ji-Paraná": 200,
+   "Novo Hamburgo": 255,
+   "Baré": 50,
+   "Marcílio Dias": 685,
+   "Primavera-SP": 125,
+   "União Araguainense": 404,
+   "ASA": 1374,
+   "CRB": 6489,
+   "CSA": 2876,
+   "Amazonas": 3387,
+   "Manaus": 1545,
+   "Manauara": 1044,
+   "Nacional-AM": 595,
+   "Jacuipense": 1692,
+   "Juazeirense": 888,
+   "Ceará": 6784,
+   "Floresta": 1904,
+   "Ferroviário": 1529,
+   "Ceilândia": 1159,
+   "Gama": 500,
+   "Porto Vitória": 329,
+   "Goiás": 6508,
+   "Sampaio Corrêa": 2033,
+   "Maranhão": 1628,
+   "IAPE": 305,
+   "Cuiabá": 5651,
+   "Mixto": 890,
+   "Operário-MS": 1086,
+   "América-MG": 5853,
+   "Tombense": 2568,
+   "Pouso Alegre": 1058,
+   "Remo": 6191,
+   "Botafogo-PB": 2551,
+   "Sousa": 1476,
+   "Treze": 788,
+   "Operário-PR": 5371,
+   "Londrina": 3431,
+   "Azuriz": 736,
+   "Náutico": 3267,
+   "Retrô": 2355,
+   "Santa Cruz": 1455,
+   "Fluminense-PI": 986,
+   "Piauí": 305,
+   "Botafogo": 12264,
+   "Volta Redonda": 3270,
+   "Nova Iguaçu": 1879,
+   "ABC": 2375,
+   "América-RN": 1789,
+   "Guaporé": 400,
+   "Internacional": 10957,
+   "Ypiranga-RS": 2686,
+   "Caxias": 2190,
+   "São Luiz-RS": 920,
+   "São Raimundo-RR": 861,
+   "GAS": 759,
+   "Chapecoense": 6347,
+   "Barra-SC": 2123,
+   "Botafogo-SP": 4059,
+   "Guarani": 2767,
+   "Portuguesa-SP": 1148,
+   "Confiança": 3081,
+   "Itabaiana": 1424,
+   "Sergipe": 944,
+   "Tocantinópolis": 1231,
+   "Sport": 6057,
+   "Paysandu": 4472,
+   "Anápolis": 1850,
+   "Avaí": 4226,
+   "Maringá": 3083,
+   "Uberlândia": 954,
+   "Criciúma": 5542,
+   "Atlético-GO": 6996
+  }
+ },
+ "sedes": {
+  "Galvez": {
+   "cidade": "Rio Branco",
+   "uf": "AC",
+   "ibge": 1200401,
+   "lat": -9.97499,
+   "lon": -67.8243
+  },
+  "Rio Branco-AC": {
+   "cidade": "Rio Branco",
+   "uf": "AC",
+   "ibge": 1200401,
+   "lat": -9.97499,
+   "lon": -67.8243
+  },
+  "CSE": {
+   "cidade": "Palmeira dos Índios",
+   "uf": "AL",
+   "ibge": 2706307,
+   "lat": -9.40568,
+   "lon": -36.6328
+  },
+  "Oratório": {
+   "cidade": "Macapá",
+   "uf": "AP",
+   "ibge": 1600303,
+   "lat": 0.034934,
+   "lon": -51.0694
+  },
+  "São José-AP": {
+   "cidade": "Macapá",
+   "uf": "AP",
+   "ibge": 1600303,
+   "lat": 0.034934,
+   "lon": -51.0694
+  },
+  "Porto-BA": {
+   "cidade": "Porto Seguro",
+   "uf": "BA",
+   "ibge": 2925303,
+   "lat": -16.4435,
+   "lon": -39.0643
+  },
+  "Jequié": {
+   "cidade": "Jequié",
+   "uf": "BA",
+   "ibge": 2918001,
+   "lat": -13.8509,
+   "lon": -40.0877
+  },
+  "Icasa": {
+   "cidade": "Juazeiro do Norte",
+   "uf": "CE",
+   "ibge": 2307304,
+   "lat": -7.19621,
+   "lon": -39.3076
+  },
+  "Sobradinho": {
+   "cidade": "Brasília",
+   "uf": "DF",
+   "ibge": 5300108,
+   "lat": -15.7795,
+   "lon": -47.9297
+  },
+  "Vitória-ES": {
+   "cidade": "Vitória",
+   "uf": "ES",
+   "ibge": 3205309,
+   "lat": -20.3155,
+   "lon": -40.3128
+  },
+  "Serra": {
+   "cidade": "Serra",
+   "uf": "ES",
+   "ibge": 3205002,
+   "lat": -20.121,
+   "lon": -40.3074
+  },
+  "ABECAT": {
+   "cidade": "Ouvidor",
+   "uf": "GO",
+   "ibge": 5215504,
+   "lat": -18.2277,
+   "lon": -47.8355
+  },
+  "Anapolina": {
+   "cidade": "Anápolis",
+   "uf": "GO",
+   "ibge": 5201108,
+   "lat": -16.3281,
+   "lon": -48.953
+  },
+  "Luverdense": {
+   "cidade": "Lucas do Rio Verde",
+   "uf": "MT",
+   "ibge": 5105259,
+   "lat": -13.0588,
+   "lon": -55.9042
+  },
+  "Sport Sinop": {
+   "cidade": "Sinop",
+   "uf": "MT",
+   "ibge": 5107909,
+   "lat": -11.8604,
+   "lon": -55.5091
+  },
+  "Bataguassu": {
+   "cidade": "Bataguassu",
+   "uf": "MS",
+   "ibge": 5001904,
+   "lat": -21.7159,
+   "lon": -52.4221
+  },
+  "Naviraiense": {
+   "cidade": "Naviraí",
+   "uf": "MS",
+   "ibge": 5005707,
+   "lat": -23.0618,
+   "lon": -54.1995
+  },
+  "URT": {
+   "cidade": "Patos de Minas",
+   "uf": "MG",
+   "ibge": 3148004,
+   "lat": -18.5699,
+   "lon": -46.5013
+  },
+  "North": {
+   "cidade": "Montes Claros",
+   "uf": "MG",
+   "ibge": 3143302,
+   "lat": -16.7282,
+   "lon": -43.8578
+  },
+  "Castanhal": {
+   "cidade": "Castanhal",
+   "uf": "PA",
+   "ibge": 1502400,
+   "lat": -1.29797,
+   "lon": -47.9167
+  },
+  "Cametá": {
+   "cidade": "Cametá",
+   "uf": "PA",
+   "ibge": 1502103,
+   "lat": -2.24295,
+   "lon": -49.4979
+  },
+  "Capitão Poço": {
+   "cidade": "Capitão Poço",
+   "uf": "PA",
+   "ibge": 1502301,
+   "lat": -1.74785,
+   "lon": -47.0629
+  },
+  "São Joseense": {
+   "cidade": "São José dos Pinhais",
+   "uf": "PR",
+   "ibge": 4125506,
+   "lat": -25.5313,
+   "lon": -49.2031
+  },
+  "Paraná": {
+   "cidade": "Curitiba",
+   "uf": "PR",
+   "ibge": 4106902,
+   "lat": -25.4195,
+   "lon": -49.2646
+  },
+  "Decisão": {
+   "cidade": "Goiana",
+   "uf": "PE",
+   "ibge": 2606200,
+   "lat": -7.5606,
+   "lon": -34.9959
+  },
+  "Atlético Piauiense": {
+   "cidade": "Teresina",
+   "uf": "PI",
+   "ibge": 2211001,
+   "lat": -5.09194,
+   "lon": -42.8034
+  },
+  "Madureira": {
+   "cidade": "Rio de Janeiro",
+   "uf": "RJ",
+   "ibge": 3304557,
+   "lat": -22.9129,
+   "lon": -43.2003
+  },
+  "Boavista": {
+   "cidade": "Saquarema",
+   "uf": "RJ",
+   "ibge": 3305505,
+   "lat": -22.9292,
+   "lon": -42.5099
+  },
+  "Bangu": {
+   "cidade": "Rio de Janeiro",
+   "uf": "RJ",
+   "ibge": 3304557,
+   "lat": -22.9129,
+   "lon": -43.2003
+  },
+  "Potiguar de Mossoró": {
+   "cidade": "Mossoró",
+   "uf": "RN",
+   "ibge": 2408003,
+   "lat": -5.18374,
+   "lon": -37.3474
+  },
+  "Ji-Paraná": {
+   "cidade": "Ji-Paraná",
+   "uf": "RO",
+   "ibge": 1100122,
+   "lat": -10.8777,
+   "lon": -61.9322
+  },
+  "Rondoniense": {
+   "cidade": "Porto Velho",
+   "uf": "RO",
+   "ibge": 1100205,
+   "lat": -8.76077,
+   "lon": -63.8999
+  },
+  "Novo Hamburgo": {
+   "cidade": "Novo Hamburgo",
+   "uf": "RS",
+   "ibge": 4313409,
+   "lat": -29.6875,
+   "lon": -51.1328
+  },
+  "Baré": {
+   "cidade": "Boa Vista",
+   "uf": "RR",
+   "ibge": 1400100,
+   "lat": 2.82384,
+   "lon": -60.6753
+  },
+  "Marcílio Dias": {
+   "cidade": "Itajaí",
+   "uf": "SC",
+   "ibge": 4208203,
+   "lat": -26.9101,
+   "lon": -48.6705
+  },
+  "Primavera-SP": {
+   "cidade": "Indaiatuba",
+   "uf": "SP",
+   "ibge": 3520509,
+   "lat": -23.0816,
+   "lon": -47.2101
+  },
+  "Capivariano": {
+   "cidade": "Capivari",
+   "uf": "SP",
+   "ibge": 3510401,
+   "lat": -22.9951,
+   "lon": -47.5071
+  },
+  "União São João": {
+   "cidade": "Araras",
+   "uf": "SP",
+   "ibge": 3503307,
+   "lat": -22.3572,
+   "lon": -47.3842
+  },
+  "União Araguainense": {
+   "cidade": "Araguaína",
+   "uf": "TO",
+   "ibge": 1702109,
+   "lat": -7.19238,
+   "lon": -48.2044
+  },
+  "Gurupi": {
+   "cidade": "Gurupi",
+   "uf": "TO",
+   "ibge": 1709500,
+   "lat": -11.7279,
+   "lon": -49.068
+  },
+  "Santa Cruz-AC": {
+   "cidade": "Rio Branco",
+   "uf": "AC",
+   "ibge": 1200401,
+   "lat": -9.97499,
+   "lon": -67.8243
+  },
+  "ASA": {
+   "cidade": "Arapiraca",
+   "uf": "AL",
+   "ibge": 2700300,
+   "lat": -9.75487,
+   "lon": -36.6615
+  },
+  "CRB": {
+   "cidade": "Maceió",
+   "uf": "AL",
+   "ibge": 2704302,
+   "lat": -9.66599,
+   "lon": -35.735
+  },
+  "CSA": {
+   "cidade": "Maceió",
+   "uf": "AL",
+   "ibge": 2704302,
+   "lat": -9.66599,
+   "lon": -35.735
+  },
+  "Santos-AP": {
+   "cidade": "Macapá",
+   "uf": "AP",
+   "ibge": 1600303,
+   "lat": 0.034934,
+   "lon": -51.0694
+  },
+  "Amazonas": {
+   "cidade": "Manaus",
+   "uf": "AM",
+   "ibge": 1302603,
+   "lat": -3.11866,
+   "lon": -60.0212
+  },
+  "Manaus": {
+   "cidade": "Manaus",
+   "uf": "AM",
+   "ibge": 1302603,
+   "lat": -3.11866,
+   "lon": -60.0212
+  },
+  "Manauara": {
+   "cidade": "Manaus",
+   "uf": "AM",
+   "ibge": 1302603,
+   "lat": -3.11866,
+   "lon": -60.0212
+  },
+  "Nacional-AM": {
+   "cidade": "Manaus",
+   "uf": "AM",
+   "ibge": 1302603,
+   "lat": -3.11866,
+   "lon": -60.0212
+  },
+  "Jacuipense": {
+   "cidade": "Riachão do Jacuípe",
+   "uf": "BA",
+   "ibge": 2926301,
+   "lat": -11.8067,
+   "lon": -39.3818
+  },
+  "Juazeirense": {
+   "cidade": "Juazeiro",
+   "uf": "BA",
+   "ibge": 2918407,
+   "lat": -9.41622,
+   "lon": -40.5033
+  },
+  "Ceará": {
+   "cidade": "Fortaleza",
+   "uf": "CE",
+   "ibge": 2304400,
+   "lat": -3.71664,
+   "lon": -38.5423
+  },
+  "Floresta": {
+   "cidade": "Fortaleza",
+   "uf": "CE",
+   "ibge": 2304400,
+   "lat": -3.71664,
+   "lon": -38.5423
+  },
+  "Ferroviário": {
+   "cidade": "Fortaleza",
+   "uf": "CE",
+   "ibge": 2304400,
+   "lat": -3.71664,
+   "lon": -38.5423
+  },
+  "Ceilândia": {
+   "cidade": "Brasília",
+   "uf": "DF",
+   "ibge": 5300108,
+   "lat": -15.7795,
+   "lon": -47.9297
+  },
+  "Gama": {
+   "cidade": "Brasília",
+   "uf": "DF",
+   "ibge": 5300108,
+   "lat": -15.7795,
+   "lon": -47.9297
+  },
+  "Porto Vitória": {
+   "cidade": "Cariacica",
+   "uf": "ES",
+   "ibge": 3201308,
+   "lat": -20.2632,
+   "lon": -40.4165
+  },
+  "Goiás": {
+   "cidade": "Goiânia",
+   "uf": "GO",
+   "ibge": 5208707,
+   "lat": -16.6864,
+   "lon": -49.2643
+  },
+  "Sampaio Corrêa": {
+   "cidade": "São Luís",
+   "uf": "MA",
+   "ibge": 2111300,
+   "lat": -2.53874,
+   "lon": -44.2825
+  },
+  "Maranhão": {
+   "cidade": "São Luís",
+   "uf": "MA",
+   "ibge": 2111300,
+   "lat": -2.53874,
+   "lon": -44.2825
+  },
+  "IAPE": {
+   "cidade": "São Luís",
+   "uf": "MA",
+   "ibge": 2111300,
+   "lat": -2.53874,
+   "lon": -44.2825
+  },
+  "Cuiabá": {
+   "cidade": "Cuiabá",
+   "uf": "MT",
+   "ibge": 5103403,
+   "lat": -15.601,
+   "lon": -56.0974
+  },
+  "Mixto": {
+   "cidade": "Cuiabá",
+   "uf": "MT",
+   "ibge": 5103403,
+   "lat": -15.601,
+   "lon": -56.0974
+  },
+  "Operário-MS": {
+   "cidade": "Campo Grande",
+   "uf": "MS",
+   "ibge": 5002704,
+   "lat": -20.4486,
+   "lon": -54.6295
+  },
+  "América-MG": {
+   "cidade": "Belo Horizonte",
+   "uf": "MG",
+   "ibge": 3106200,
+   "lat": -19.9102,
+   "lon": -43.9266
+  },
+  "Tombense": {
+   "cidade": "Tombos",
+   "uf": "MG",
+   "ibge": 3169208,
+   "lat": -20.9086,
+   "lon": -42.0228
+  },
+  "Pouso Alegre": {
+   "cidade": "Pouso Alegre",
+   "uf": "MG",
+   "ibge": 3152501,
+   "lat": -22.2266,
+   "lon": -45.9389
+  },
+  "Remo": {
+   "cidade": "Belém",
+   "uf": "PA",
+   "ibge": 1501402,
+   "lat": -1.4554,
+   "lon": -48.4898
+  },
+  "Botafogo-PB": {
+   "cidade": "João Pessoa",
+   "uf": "PB",
+   "ibge": 2507507,
+   "lat": -7.11509,
+   "lon": -34.8641
+  },
+  "Sousa": {
+   "cidade": "Sousa",
+   "uf": "PB",
+   "ibge": 2516201,
+   "lat": -6.75148,
+   "lon": -38.2311
+  },
+  "Treze": {
+   "cidade": "Campina Grande",
+   "uf": "PB",
+   "ibge": 2504009,
+   "lat": -7.22196,
+   "lon": -35.8731
+  },
+  "Operário-PR": {
+   "cidade": "Ponta Grossa",
+   "uf": "PR",
+   "ibge": 4119905,
+   "lat": -25.0916,
+   "lon": -50.1668
+  },
+  "Londrina": {
+   "cidade": "Londrina",
+   "uf": "PR",
+   "ibge": 4113700,
+   "lat": -23.304,
+   "lon": -51.1691
+  },
+  "Azuriz": {
+   "cidade": "Pato Branco",
+   "uf": "PR",
+   "ibge": 4118501,
+   "lat": -26.2292,
+   "lon": -52.6706
+  },
+  "Náutico": {
+   "cidade": "Recife",
+   "uf": "PE",
+   "ibge": 2611606,
+   "lat": -8.04666,
+   "lon": -34.8771
+  },
+  "Retrô": {
+   "cidade": "Camaragibe",
+   "uf": "PE",
+   "ibge": 2603454,
+   "lat": -8.02351,
+   "lon": -34.9782
+  },
+  "Santa Cruz": {
+   "cidade": "Recife",
+   "uf": "PE",
+   "ibge": 2611606,
+   "lat": -8.04666,
+   "lon": -34.8771
+  },
+  "Fluminense-PI": {
+   "cidade": "Teresina",
+   "uf": "PI",
+   "ibge": 2211001,
+   "lat": -5.09194,
+   "lon": -42.8034
+  },
+  "Piauí": {
+   "cidade": "Teresina",
+   "uf": "PI",
+   "ibge": 2211001,
+   "lat": -5.09194,
+   "lon": -42.8034
+  },
+  "Botafogo": {
+   "cidade": "Rio de Janeiro",
+   "uf": "RJ",
+   "ibge": 3304557,
+   "lat": -22.9129,
+   "lon": -43.2003
+  },
+  "Volta Redonda": {
+   "cidade": "Volta Redonda",
+   "uf": "RJ",
+   "ibge": 3306305,
+   "lat": -22.5202,
+   "lon": -44.0996
+  },
+  "Nova Iguaçu": {
+   "cidade": "Nova Iguaçu",
+   "uf": "RJ",
+   "ibge": 3303500,
+   "lat": -22.7556,
+   "lon": -43.4603
+  },
+  "ABC": {
+   "cidade": "Natal",
+   "uf": "RN",
+   "ibge": 2408102,
+   "lat": -5.79357,
+   "lon": -35.1986
+  },
+  "América-RN": {
+   "cidade": "Natal",
+   "uf": "RN",
+   "ibge": 2408102,
+   "lat": -5.79357,
+   "lon": -35.1986
+  },
+  "Guaporé": {
+   "cidade": "Rolim de Moura",
+   "uf": "RO",
+   "ibge": 1100288,
+   "lat": -11.7271,
+   "lon": -61.7714
+  },
+  "Internacional": {
+   "cidade": "Porto Alegre",
+   "uf": "RS",
+   "ibge": 4314902,
+   "lat": -30.0318,
+   "lon": -51.2065
+  },
+  "Ypiranga-RS": {
+   "cidade": "Erechim",
+   "uf": "RS",
+   "ibge": 4307005,
+   "lat": -27.6364,
+   "lon": -52.2697
+  },
+  "Caxias": {
+   "cidade": "Caxias do Sul",
+   "uf": "RS",
+   "ibge": 4305108,
+   "lat": -29.1629,
+   "lon": -51.1792
+  },
+  "São Luiz-RS": {
+   "cidade": "Ijuí",
+   "uf": "RS",
+   "ibge": 4310207,
+   "lat": -28.388,
+   "lon": -53.92
+  },
+  "São Raimundo-RR": {
+   "cidade": "Boa Vista",
+   "uf": "RR",
+   "ibge": 1400100,
+   "lat": 2.82384,
+   "lon": -60.6753
+  },
+  "GAS": {
+   "cidade": "Boa Vista",
+   "uf": "RR",
+   "ibge": 1400100,
+   "lat": 2.82384,
+   "lon": -60.6753
+  },
+  "Chapecoense": {
+   "cidade": "Chapecó",
+   "uf": "SC",
+   "ibge": 4204202,
+   "lat": -27.1004,
+   "lon": -52.6152
+  },
+  "Barra-SC": {
+   "cidade": "Balneário Camboriú",
+   "uf": "SC",
+   "ibge": 4202008,
+   "lat": -26.9926,
+   "lon": -48.6352
+  },
+  "Botafogo-SP": {
+   "cidade": "Ribeirão Preto",
+   "uf": "SP",
+   "ibge": 3543402,
+   "lat": -21.1699,
+   "lon": -47.8099
+  },
+  "Guarani": {
+   "cidade": "Campinas",
+   "uf": "SP",
+   "ibge": 3509502,
+   "lat": -22.9053,
+   "lon": -47.0659
+  },
+  "Portuguesa-SP": {
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "ibge": 3550308,
+   "lat": -23.5329,
+   "lon": -46.6395
+  },
+  "Confiança": {
+   "cidade": "Aracaju",
+   "uf": "SE",
+   "ibge": 2800308,
+   "lat": -10.9091,
+   "lon": -37.0677
+  },
+  "Itabaiana": {
+   "cidade": "Itabaiana",
+   "uf": "SE",
+   "ibge": 2802908,
+   "lat": -10.6826,
+   "lon": -37.4273
+  },
+  "Sergipe": {
+   "cidade": "Aracaju",
+   "uf": "SE",
+   "ibge": 2800308,
+   "lat": -10.9091,
+   "lon": -37.0677
+  },
+  "Tocantinópolis": {
+   "cidade": "Tocantinópolis",
+   "uf": "TO",
+   "ibge": 1721208,
+   "lat": -6.32447,
+   "lon": -47.4224
+  },
+  "Sport": {
+   "cidade": "Recife",
+   "uf": "PE",
+   "ibge": 2611606,
+   "lat": -8.04666,
+   "lon": -34.8771
+  },
+  "Paysandu": {
+   "cidade": "Belém",
+   "uf": "PA",
+   "ibge": 1501402,
+   "lat": -1.4554,
+   "lon": -48.4898
+  },
+  "Anápolis": {
+   "cidade": "Anápolis",
+   "uf": "GO",
+   "ibge": 5201108,
+   "lat": -16.3281,
+   "lon": -48.953
+  },
+  "Avaí": {
+   "cidade": "Florianópolis",
+   "uf": "SC",
+   "ibge": 4205407,
+   "lat": -27.5945,
+   "lon": -48.5477
+  },
+  "Maringá": {
+   "cidade": "Maringá",
+   "uf": "PR",
+   "ibge": 4115200,
+   "lat": -23.4205,
+   "lon": -51.9333
+  },
+  "Uberlândia": {
+   "cidade": "Uberlândia",
+   "uf": "MG",
+   "ibge": 3170206,
+   "lat": -18.9141,
+   "lon": -48.2749
+  },
+  "Criciúma": {
+   "cidade": "Criciúma",
+   "uf": "SC",
+   "ibge": 4204608,
+   "lat": -28.6723,
+   "lon": -49.3729
+  },
+  "Atlético-GO": {
+   "cidade": "Goiânia",
+   "uf": "GO",
+   "ibge": 5208707,
+   "lat": -16.6864,
+   "lon": -49.2643
+  }
+ }
+}

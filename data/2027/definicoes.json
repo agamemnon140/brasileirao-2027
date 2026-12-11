@@ -73,20 +73,27 @@
       "calendario": { "inicio": "2027-01-06", "fim": "2027-12-05" },
       "fases": [
         { "id": "fase1", "nome": "1ª fase", "jogos": "unico", "datas": ["2027-01-06"] },
-        { "id": "fase2", "nome": "2ª fase", "jogos": "unico", "datas": ["2027-01-20"] },
-        { "id": "fase3", "nome": "3ª fase", "jogos": "unico", "datas": ["2027-02-10"] },
-        { "id": "fase4", "nome": "4ª fase", "jogos": "unico", "datas": ["2027-03-03"] },
-        { "id": "fase5", "nome": "5ª fase", "jogos": "idaVolta", "datas": ["2027-04-21", "2027-05-12"] },
-        { "id": "oitavas", "nome": "Oitavas", "jogos": "idaVolta", "datas": ["2027-07-28", "2027-08-04"] },
-        { "id": "quartas", "nome": "Quartas", "jogos": "idaVolta", "datas": ["2027-08-28", "2027-09-04"] },
-        { "id": "semi", "nome": "Semifinal", "jogos": "idaVolta", "datas": ["2027-10-30", "2027-11-06"] },
+        { "id": "fase2", "nome": "2ª fase", "jogos": "unico", "datas": ["2027-01-27"] },
+        { "id": "fase3", "nome": "3ª fase", "jogos": "unico", "datas": ["2027-02-03"] },
+        { "id": "fase4", "nome": "4ª fase", "jogos": "unico", "datas": ["2027-02-10"] },
+        { "id": "fase5", "nome": "5ª fase", "jogos": "idaVolta", "datas": ["2027-02-24", "2027-03-03"] },
+        { "id": "oitavas", "nome": "Oitavas", "jogos": "idaVolta", "datas": ["2027-05-12", "2027-06-02"] },
+        { "id": "quartas", "nome": "Quartas", "jogos": "idaVolta", "datas": ["2027-08-22", "2027-08-29"] },
+        { "id": "semi", "nome": "Semifinal", "jogos": "idaVolta", "datas": ["2027-10-31", "2027-11-07"] },
         { "id": "final", "nome": "Final", "jogos": "neutro", "datas": ["2027-12-05"] }
       ],
-      "projetada": "Participantes projetados pelo app de 2026 e confrontos sorteados a cada simulação; a lista e o sorteio da CBF ainda não saíram.",
+      "sorteio": {
+        "_obs": "Regulamento de 2027 (REC, arts. 13 a 20). Proximidade: adversários possíveis a até `km` em linha reta entre as cidades-sede, de um estado diferente quando a fase proíbe; quem fica com menos de `minimo` opções ganha os mais próximos até completar. Potes pelo número de opções e sorteio a partir do pote com menos opções, como na diretriz da 1ª fase. A 1ª fase já foi sorteada (fontes/copa_do_brasil_2027.json).",
+        "proximidade": { "fases": ["fase2", "fase3", "fase4"], "km": 800, "minimo": 3, "potes": [3, 4, 6, 9] },
+        "restricoes": { "fase2": ["mesmoEstado", "serieB"], "fase3": ["entramJuntos"] },
+        "mandaQuemEntra": ["fase3"],
+        "blocosPeloRanking": ["fase5"]
+      },
       "premissas": [
-        "Os 128 participantes são os que o app de 2026 projeta: os 20 da Série A, os seis campeões (Copa do Nordeste, Copa Norte, Copa Centro-Oeste, Copa Sul-Sudeste, Série C e Série D, com a vaga passando ao seguinte quando o campeão está na Série A) e 102 vagas dos estados. Seis vagas de estado dependem de copas estaduais sem campeão nos dados e entram como clube sem nome.",
-        "Fases de 2027 deduzidas do tamanho da copa: 36 clubes na 1ª fase, 66 entram na 2ª, os seis campeões na 3ª e a Série A na 5ª. Quem joga a 1ª ou a 2ª fase sai do ranking da CBF projetado pelo app de 2026; o ranking oficial sai em dezembro.",
-        "Todo confronto sai de sorteio a cada simulação, sem potes e sem restrição. Jogo único com mando sorteado nas quatro primeiras fases, ida e volta da 5ª fase à semifinal, final em jogo único e campo neutro; empate vai aos pênaltis, 50% para cada lado.",
+        "Participantes e fase de entrada como a CBF publicou em 07/12/2026: 40 na 1ª fase, 60 na 2ª (os campeões estaduais e os mais bem colocados no Ranking Nacional de Clubes), oito na 3ª (os seis campeões de 2026 — Copas do Nordeste, Norte, Centro-Oeste e Sul-Sudeste, Séries C e D — e Criciúma e Atlético-GO, os dois melhores da Série B de 2026 que não subiram) e os 20 da Série A na 5ª.",
+        "1ª fase: os 20 confrontos e mandos do sorteio da CBF de 10/12/2026. Jogo único; empate vai aos pênaltis, 50% para cada lado.",
+        "2ª a 4ª fases: cada temporada sorteia os confrontos pelo critério de proximidade do regulamento. Adversários possíveis a até 800 km em linha reta entre as cidades-sede; quem tem menos de três ganha os mais próximos até completar três. Na 2ª fase não se enfrentam clubes do mesmo estado nem dois da Série B de 2027; na 3ª os oito que entram nela não se enfrentam e mandam o jogo; na 4ª não há restrição. Mando sorteado onde o regulamento não o dá. Premissa: a diretriz desses sorteios ainda não saiu, então valem os 800 km e o mínimo de três da 1ª fase, e cada fase é sorteada depois da anterior, com os classificados conhecidos. Na 1ª fase real a regra dos 800 km reproduz o pote de 32 dos 40 clubes; a CBF deu aos clubes isolados opções mais longe do que as três mais próximas (o Baré, de Boa Vista, pegou o Agro-GO, a cerca de 2.700 km).",
+        "5ª fase: os 16 mais bem colocados no Ranking Nacional de Clubes de 2027 entre os 32 enfrentam os outros 16; mando sorteado. Oitavas, quartas e semifinais em sorteio livre, com mando sorteado. Ida e volta: empate no agregado vai aos pênaltis, sem gol fora de casa. Final em jogo único e campo neutro.",
         "Datas de cada fase: as datas-base do calendário da CBF de 2027 (na 5ª fase e nas oitavas, as da 1ª janela). Não mudam o tamanho da incerteza, que cresce por data de jogo e não pelo calendário; servem para alinhar a forma do clube com as outras competições na visão de 2028."
       ]
     },

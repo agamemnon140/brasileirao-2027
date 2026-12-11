@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { montarEstado, simMC, umaTemporada, contextoDoJogo, preparar, chancesDoClube, jogosComChances } from '../engine/competicoes.mjs';
-import { sortearPares, sortearGrupos, golsComAltitude, driftLog, montarPotes, sortearGruposComPotes, sortearComCabecas, SEM_RANKING } from '../engine/copas.mjs';
+import { sortearPares, sortearGrupos, golsComAltitude, driftLog, montarPotes, sortearGruposComPotes, sortearComCabecas, SEM_RANKING, opcoesRegionais, sorteioRegional, sortearBlocos, distanciaKm } from '../engine/copas.mjs';
 import { CFG_MODELO } from '../engine/config.mjs';
 import { mulberry32 } from '../engine/rng.mjs';
 import { carregarBrasil } from '../eval/lib/dados.mjs';
@@ -129,7 +129,7 @@ test('Série D de 2026 na CBF: a chave e a reordenação das quartas que o simul
 
 test('Copa do Brasil, uma temporada: 127 confrontos, jogo único até a 4ª fase, Série A só na 5ª, final em um jogo', () => {
   const T = umaTemporada(C.CB, estado, 4), f = fases(T), A = new Set(C.A.times);
-  assert.deepEqual(f, { fase1: 18, fase2: 42, fase3: 24, fase4: 12, fase5: 16, oitavas: 8, quartas: 4, semi: 2, final: 1 });
+  assert.deepEqual(f, { fase1: 20, fase2: 40, fase3: 24, fase4: 12, fase5: 16, oitavas: 8, quartas: 4, semi: 2, final: 1 });
   assert.equal(T.fases.length, 127); assert.equal(T.jogos.length, 0); assert.equal(T.grupos, null);
   for (const c of T.fases) {
     assert.equal(c.jogos.length, ['fase5', 'oitavas', 'quartas', 'semi'].includes(c.fase) ? 2 : 1, c.fase);
@@ -139,8 +139,10 @@ test('Copa do Brasil, uma temporada: 127 confrontos, jogo único até a 4ª fase
   }
   const f1 = new Set(T.fases.filter(c => c.fase === 'fase1').flatMap(c => [c.melhor, c.pior])); assert.deepEqual([...f1].sort(), [...C.CB.entradas.fase1].sort());
   const f5 = T.fases.filter(c => c.fase === 'fase5').flatMap(c => [c.melhor, c.pior]); assert.equal(f5.filter(t => A.has(t)).length, 20);
-  // o sorteio muda de uma temporada para a outra
-  assert.notDeepEqual(umaTemporada(C.CB, estado, 5).fases.slice(0, 18).map(c => c.melhor + c.pior), T.fases.slice(0, 18).map(c => c.melhor + c.pior));
+  // a 1ª fase é a do sorteio da CBF, com o mandante dela; da 2ª em diante, o sorteio muda de uma temporada para a outra
+  const T5 = umaTemporada(C.CB, estado, 5);
+  for (const X of [T, T5]) assert.deepEqual(X.fases.slice(0, 20).map(c => [c.melhor, c.pior, c.jogos[0].casa]), C.CB.tabela.map(j => [j.casa, j.fora, j.casa]));
+  assert.notDeepEqual(T5.fases.slice(20, 60).map(c => c.melhor + c.pior), T.fases.slice(20, 60).map(c => c.melhor + c.pior));
 });
 
 test('Libertadores, uma temporada: prévias, grupos sem repetir país, líder contra vice nas oitavas e 12 que descem', () => {
@@ -178,7 +180,7 @@ test('Monte Carlo da Série D e das copas: cada fase soma o número de vagas, e 
   const R = Object.fromEntries(['D', 'CB', 'LIB', 'SULA'].map(id => [id, simMC(C[id], estado, { nS: 400, seed: 3 })]));
   const esperado = {
     D: { fase2: 64, fase3: 32, oitavas: 16, quartas: 8, acesso: 6, semi: 4, final: 2, titulo: 1 },
-    CB: { fase1: 36, fase2: 84, fase3: 48, fase4: 24, fase5: 32, oitavas: 16, quartas: 8, semi: 4, final: 2, titulo: 1 },
+    CB: { fase1: 40, fase2: 80, fase3: 48, fase4: 24, fase5: 32, oitavas: 16, quartas: 8, semi: 4, final: 2, titulo: 1 },
     LIB: { fase1: 6, fase2: 16, fase3: 8, grupos: 32, sula: 12, oitavas: 16, quartas: 8, semi: 4, final: 2, titulo: 1 },
     SULA: { fase1: 32, grupos: 32, playoff: 16, oitavas: 16, quartas: 8, semi: 4, final: 2, titulo: 1 }
   };
@@ -206,8 +208,9 @@ test('força nas copas: Série A acima da Série D na Copa do Brasil, brasileiro
   // La Paz tira metade da vantagem, mas o boliviano entra como clube médio do país: o Flamengo segue à frente
   assert.ok(b.casa[0] > 85 && b.fora[0] < 50 && b.fora[2] > 25, 'em casa, muito favorito; em La Paz, jogo aberto: ' + JSON.stringify(b));
   const [o] = chancesDoClube(C.LIB, estado, 'Flamengo', ['Olimpia']); assert.ok(o.fora[0] > b.fora[0] && o.casa[0] < b.casa[0], 'fora da altitude, o paraguaio é mais forte em Assunção do que o boliviano seria');
-  // placar real em copa ainda não entra: a simulação recusa em vez de ignorar
-  assert.throws(() => simMC(C.CB, estado, { nS: 5, reais: [{ comp: 'CB', casa: 'ABECAT', fora: 'Baré', gc: 1, gf: 0 }] }), /chave oficial/);
+  // placar de copa só entra em jogo da chave sorteada: a simulação recusa em vez de ignorar
+  assert.throws(() => simMC(C.CB, estado, { nS: 5, reais: [{ comp: 'CB', casa: 'Baré', fora: 'ABECAT', gc: 1, gf: 0 }] }), /chave sorteada/);
+  assert.throws(() => simMC(C.LIB, estado, { nS: 5, reais: [{ comp: 'LIB', casa: 'Flamengo', fora: 'Bolívar', gc: 1, gf: 0 }] }), /chave oficial/);
 });
 
 test('potes: o campeão e os mais bem colocados no ranking em cima, quem vem da fase preliminar no último, um de cada pote por grupo', () => {
@@ -307,5 +310,71 @@ test('Supercopa e Recopa: placar real ou digitado decide, empate no agregado vai
   assert.ok(so.s.final.s > 0 && so.s.final.s < sem.s.final.s, 'com a ida jogada, o drift é o de uma data');
   assert.equal(preparar(R, estado, CFG_MODELO, [g(R, 'Boca Juniors', 'Palmeiras', 1, 0), g(R, 'Palmeiras', 'Boca Juniors', 0, 0)]).s.final.s, 0);
   assert.throws(() => preparar(R, estado, CFG_MODELO, [g(R, 'Palmeiras', 'Flamengo', 1, 0)]), /sem jogo correspondente/);
-  assert.throws(() => preparar(C.CB, estado, CFG_MODELO, [{ comp: 'CB', casa: 'Flamengo', fora: 'Palmeiras', gc: 1, gf: 0 }]), /falta a chave oficial/);
+  assert.throws(() => preparar(C.CB, estado, CFG_MODELO, [{ comp: 'CB', casa: 'Flamengo', fora: 'Palmeiras', gc: 1, gf: 0 }]), /chave sorteada/);
+});
+
+// ------------------------------------------------------------------ Copa do Brasil de 2027
+
+const FCB = ler('data/2027/fontes/copa_do_brasil_2027.json');
+
+test('Copa do Brasil 2027, 1ª fase: os 20 jogos do sorteio da CBF com o mandante dela; placar real decide, com pênaltis, e tira o drift da data', () => {
+  assert.deepEqual(C.CB.tabela.map(j => [j.casa, j.fora]), FCB.fase1.jogos);
+  assert.ok(C.CB.tabela.every(j => j.data === '2027-01-06' && j.fase === 'fase1'));
+  const js = jogosComChances(C.CB, estado);
+  assert.equal(js.length, 20); for (const j of js) assert.ok(Math.abs(j.pH + j.pD + j.pA - 1) < 1e-3, `${j.casa} × ${j.fora}`);
+  const g = (casa, fora, gc, gf, extra = {}) => ({ comp: 'CB', casa, fora, gc, gf, ...extra });
+  const r = simMC(C.CB, estado, { nS: 400, seed: 2, reais: [g('Vitória-ES', 'Porto-BA', 0, 2), g('Ji-Paraná', 'Galvez', 1, 1, { penC: 4, penF: 2 }), g('Luverdense', 'Gurupi', 1, 1)] }), ev = t => r.linhas.find(l => l.time === t).ev.fase2 || 0;
+  assert.deepEqual([ev('Porto-BA'), ev('Vitória-ES'), ev('Ji-Paraná'), ev('Galvez')], [100, 0, 100, 0]);
+  assert.ok(ev('Luverdense') > 35 && ev('Luverdense') < 65, 'empate sem pênaltis nos dados: 50% para cada lado, ' + ev('Luverdense'));
+  const parcial = preparar(C.CB, estado, CFG_MODELO, [g('Vitória-ES', 'Porto-BA', 0, 2)]), todos = preparar(C.CB, estado, CFG_MODELO, FCB.fase1.jogos.map(([a, b]) => g(a, b, 1, 0)));
+  assert.ok(parcial.s.fase1.s > 0 && todos.s.fase1.s === 0 && todos.s.fase2.s > 0, 'com a 1ª fase toda jogada, a data dela não tem mais drift');
+  assert.equal(jogosComChances(C.CB, estado, { reais: [g('Vitória-ES', 'Porto-BA', 0, 2)] })[0].placar.join(), '0,2');
+});
+
+test('sorteio por proximidade: com 800 km e mínimo de três, a 1ª fase cai no pote da CBF em 32 dos 40 clubes; os dois pares reais fora da lista têm um clube isolado', () => {
+  const pc = preparar(C.CB, estado), { D, n, perto: pt, uf, idx } = pc, lista = pc.E.fase1;
+  const adj = opcoesRegionais(lista, D, n, pt, 800, 3, (a, b) => uf[a] === uf[b]), x = t => lista.indexOf(idx[t]);
+  // a distância é a do haversine entre as sedes: Belém–Macapá ~330 km; Porto Alegre–Manaus ~3.130 km
+  perto(Math.round(D[idx.Remo * n + idx['Santos-AP']] / 10), 33, 'Belém–Macapá'); assert.ok(Math.abs(distanciaKm([-30.0346, -51.2177], [-3.119, -60.0217]) - 3132) < 15);
+  const faixa = c => (c <= 3 ? '3' : c === 4 ? '4' : c <= 6 ? '5–6' : c <= 9 ? '7–9' : '10 ou mais');
+  let batem = 0; for (const [pote, cl] of Object.entries(FCB.potesDaFase1.potes)) for (const t of cl) batem += faixa(adj[x(t)].length) === pote;
+  assert.equal(batem, 32);
+  for (let k = 0; k < lista.length; k++) { assert.ok(adj[k].length >= 3); for (const y of adj[k]) assert.ok(adj[y].includes(k) && uf[lista[k]] !== uf[lista[y]], 'simétrica e sem o mesmo estado'); }
+  const fora = FCB.fase1.jogos.filter(([a, b]) => !adj[x(a)].includes(x(b)));
+  assert.deepEqual(fora, [['ABECAT', 'Baré'], ['União Araguainense', 'Sport Sinop']]);
+  for (const t of ['Baré', 'Sport Sinop']) assert.ok(lista.filter(b => b !== idx[t] && uf[b] !== uf[idx[t]] && D[idx[t] * n + b] <= 800).length < 3, `${t} é isolado`);
+});
+
+test('sorteio por proximidade: todo clube uma vez, restrições respeitadas e quase todo par dentro das listas', () => {
+  const pc = preparar(C.CB, estado), { D, n, perto: pt, uf, serieB } = pc, r = mulberry32(17);
+  const proibido = (a, b) => uf[a] === uf[b] || (serieB[a] && serieB[b]);
+  let pares = 0, fora = 0, longe = 0;
+  for (let k = 0; k < 300; k++) {
+    const lista = [...pc.E.fase2, ...pc.jogos.map(j => (r() < 0.5 ? j.c : j.f))], p = sorteioRegional(lista, D, n, pt, { km: 800, minimo: 3 }, proibido, r);
+    const adj = opcoesRegionais(lista, D, n, pt, 800, 3, proibido), x = a => lista.indexOf(a);
+    assert.deepEqual(p.flat().sort((a, b) => a - b), [...lista].sort((a, b) => a - b));
+    for (const [a, b] of p) { pares++; if (!adj[x(a)].includes(x(b))) fora++; if (D[a * n + b] > 800) longe++; assert.ok(!proibido(a, b), `${pc.times[a]} × ${pc.times[b]}`); }
+  }
+  // fora da lista só quem sobra sem opção (no Norte, sobretudo); acima de 800 km também os isolados, pela lista
+  assert.ok(fora / pares < 0.03 && longe / pares < 0.1, `fora da lista ${(100 * fora / pares).toFixed(1)}%, acima de 800 km ${(100 * longe / pares).toFixed(1)}%`);
+  assert.throws(() => sorteioRegional([1, 2, 3], D, n, pt, { km: 800, minimo: 3 }, () => false, r), /ímpar/);
+  // blocos: a metade de cima do ranking sempre contra a de baixo
+  const pts = Float64Array.from({ length: 8 }, (_, i) => 100 - i);
+  for (let k = 0; k < 50; k++) for (const [a, b] of sortearBlocos([0, 1, 2, 3, 4, 5, 6, 7], pts, r)) assert.ok(a < 4 && b >= 4);
+});
+
+test('Copa do Brasil 2027, da 2ª à 5ª fase: sem mesmo estado nem dois da Série B na 2ª, os oito da 3ª não se cruzam e mandam, blocos pelo ranking na 5ª', () => {
+  const B = new Set(C.CB.times.filter(t => clubes[t].serie === 'B')), oito = new Set(C.CB.entradas.fase3), rnc = t => C.CB.rnc[t] ?? 0;
+  for (const seed of [1, 2, 3, 4, 5, 6]) {
+    const T = umaTemporada(C.CB, estado, seed), F = id => T.fases.filter(c => c.fase === id);
+    for (const c of F('fase2')) { assert.notEqual(clubes[c.melhor].uf, clubes[c.pior].uf, `${c.melhor} × ${c.pior}`); assert.ok(!(B.has(c.melhor) && B.has(c.pior)), `${c.melhor} × ${c.pior}`); }
+    for (const c of F('fase3')) { assert.ok(!(oito.has(c.melhor) && oito.has(c.pior))); if (oito.has(c.pior)) assert.fail(`${c.pior} entra na 3ª fase e não manda`); }
+    assert.equal(F('fase3').filter(c => oito.has(c.melhor)).length, 8);
+    const f5 = F('fase5'), corte = f5.flatMap(c => [c.melhor, c.pior]).map(rnc).sort((a, b) => b - a)[15];
+    for (const c of f5) assert.ok((rnc(c.melhor) >= corte) !== (rnc(c.pior) >= corte) || rnc(c.melhor) === rnc(c.pior), `${c.melhor} × ${c.pior}`);
+    for (const c of [...F('fase2'), ...F('fase4'), ...F('fase5')]) assert.equal(c.jogos.at(-1).casa, c.melhor);
+  }
+  // o mando sorteado sai dos dois lados
+  const mandante = []; for (const seed of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]) for (const c of umaTemporada(C.CB, estado, seed).fases.filter(c => c.fase === 'fase5')) mandante.push(rnc(c.melhor) > rnc(c.pior));
+  assert.ok(mandante.filter(Boolean).length > 50 && mandante.filter(x => !x).length > 50, 'a volta em casa é sorteada, não do mais bem colocado');
 });

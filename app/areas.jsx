@@ -417,7 +417,7 @@ function DetalheCopas({ t, uf }) {
         <>
           <h4>Copa do Brasil de 2028</h4>
           <Barras linhas={[['pela Série A de 2028', cb.serieA, ''], ['como campeão (regional, Série C ou Série D)', cb.campeao, ''], ['pela vaga do estado', cb.estadual, 'neutro'], ['não joga', 100 - cb.p, 'ruim']].filter(x => x[1] >= 0.05)} />
-          {cb.estadual >= 0.05 && <p className="pequeno apagado">Vindo do estado, entra direto na 2ª fase em {pct(cb.fase2)}% das temporadas; no resto, começa na 1ª.</p>}
+          {cb.estadual >= 0.05 && <p className="pequeno apagado">Vindo do estado, pula a 1ª fase em {pct(cb.fase2)}% das temporadas; no resto, começa nela.</p>}
         </>
       )}
       {a && (lib || sula) && <><h4>Posição no Brasileiro de 2027</h4><Posicoes comp={comp} linha={a} /></>}
@@ -460,10 +460,10 @@ function Copas28({ favorito, inicial, abertoInicial, uf = '' }) {
       {copa === 'cb' && (
         <>
           <h2>Copa do Brasil de 2028: 128 vagas</h2>
-          <p>Os 20 da Série A de 2028, seis campeões (quatro copas regionais, Série C e Série D de 2027) e 102 vagas dos estados. A última coluna é a chance de entrar já na 2ª fase, que vai para os 66 mais bem colocados no ranking entre os que vêm dos estados. {DICA_DETALHE}</p>
+          <p>Os 20 da Série A de 2028, seis campeões (quatro copas regionais, Série C e Série D de 2027) e 102 vagas dos estados. A última coluna é a chance de pular a 1ª fase vindo do estado, pela regra de 2027: os campeões estaduais e os mais bem colocados no ranking entram na 2ª fase (60 ao todo), e os dois mais bem colocados da Série B de 2027 que não subirem, na 3ª. {DICA_DETALHE}</p>
           <Corte itens={cbOrd} limite={60}>{L => (
             <div className="rolagem"><table className="projecao">
-              <thead><tr><ThOrd id="clube" o={oC} dir={1} className="clube">Clube</ThOrd><ThOrd id="p" o={oC} className="col-chance">Vai</ThOrd><ThOrd id="serieA" o={oC} className="col-chance" title="Pela Série A de 2028">Sér. A</ThOrd><ThOrd id="campeao" o={oC} className="col-chance" title="Como campeão regional, da Série C ou da Série D">Camp.</ThOrd><ThOrd id="estadual" o={oC} className="col-chance" title="Pela vaga do estado">Est.</ThOrd><ThOrd id="fase2" o={oC} className="col-chance" title="Entra na 2ª fase">2ª f.</ThOrd></tr></thead>
+              <thead><tr><ThOrd id="clube" o={oC} dir={1} className="clube">Clube</ThOrd><ThOrd id="p" o={oC} className="col-chance">Vai</ThOrd><ThOrd id="serieA" o={oC} className="col-chance" title="Pela Série A de 2028">Sér. A</ThOrd><ThOrd id="campeao" o={oC} className="col-chance" title="Como campeão regional, da Série C ou da Série D">Camp.</ThOrd><ThOrd id="estadual" o={oC} className="col-chance" title="Pela vaga do estado">Est.</ThOrd><ThOrd id="fase2" o={oC} className="col-chance" title="Vindo do estado, pula a 1ª fase">2ª f.</ThOrd></tr></thead>
               <tbody>{L.map(x => { const k = `${x.time}|${x.uf}`; return (
                 <LinhaQueAbre key={k} className={fav(x.time)} aberta={aberto === k} onAbrir={() => abrir(k)} colunas={6} nome={<Nome t={x.time} uf={x.uf} />}
                   celulas={<><Chance v={x.p} /><Chance v={x.serieA} /><Chance v={x.campeao} tom="neutro" /><Chance v={x.estadual} tom="neutro" /><Chance v={x.fase2} tom="neutro" /></>}>
@@ -472,7 +472,7 @@ function Copas28({ favorito, inicial, abertoInicial, uf = '' }) {
               ); })}</tbody>
             </table></div>
           )}</Corte>
-          <p className="pequeno apagado">Colunas: vai à Copa do Brasil; pela Série A; como campeão; pela vaga do estado; entra na 2ª fase. {DICA_ORDEM}</p>
+          <p className="pequeno apagado">Colunas: vai à Copa do Brasil; pela Série A; como campeão; pela vaga do estado; pula a 1ª fase. {DICA_ORDEM}</p>
           <p className="estado">{num1(Y.semDono.copaDoBrasil)} vagas de estado ficam sem dono: são de copas estaduais de 2026 sem campeão nos dados. As vagas dos estados e das copas regionais supõem que 2027 repete 2026; em São Paulo vale o Paulistão simulado.</p>
         </>
       )}

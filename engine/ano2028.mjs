@@ -226,19 +226,26 @@ export function projetar2028(entradas, { nS = N_SIMS_2028, seed = SEMENTE_2028, 
     for (const r of U.regionais) campeao(r);
     campeao([M.D[R.D.ev.titulo[0]], M.D[R.D.ev.final.find(i => i !== R.D.ev.titulo[0])]]);
     campeao([M.C[R.C.ev.titulo[0]], M.C[R.C.ev.final.find(i => i !== R.C.ev.titulo[0])]]);
-    const pegos = [];
+    const pegos = [], campeoes = [];
     for (let k = 0; k < 27; k++) {
       const E = U.copaUF[UFS[k]], ordem = UFS[k] === 'SP' ? paulistao : E.ordem;
       let q = 0;
-      for (const i of ordem) { if (q >= E.vagas) break; if (i < 0 || marca[i] & (A28 | C2 | PEGO)) continue; marca[i] |= PEGO; pegos.push(i); q++; }
+      for (const i of ordem) { if (q >= E.vagas) break; if (i < 0 || marca[i] & (A28 | C2 | PEGO)) continue; marca[i] |= PEGO; pegos.push(i); q++; if (i === ordem[0]) campeoes.push(i); }
       semDonoCB += E.vagas - q; // ordem do estadual mais curta que as vagas
       for (const c of E.copas) for (let v = 0; v < c.vagas; v++) {
         const i = c.decidida ? c.ordem.find(x => x >= 0 && !(marca[x] & (A28 | C2 | PEGO))) : undefined;
         if (i === undefined) semDonoCB++; else { marca[i] |= PEGO; pegos.push(i); }
       }
     }
+    // Fase de entrada de quem vem dos estados, pelo regulamento de 2027 (arts. 13 a 15),
+    // congelado: os dois mais bem colocados da Série B de 2027 que não subiram vão à 3ª fase; os
+    // campeões estaduais e, até 60, os mais bem colocados no ranking, à 2ª; os outros 40, à 1ª.
+    // `fase2` conta quem pula a 1ª fase (2ª ou 3ª).
+    const doEstado = new Set(pegos), subiuB = new Set(sobeB), terceira = oB.filter(i => doEstado.has(i) && !subiuB.has(i)).slice(0, 2);
+    const pula = new Set([...terceira, ...campeoes]);
     pegos.sort((a, b) => rnc[b] - rnc[a] || a - b);
-    pegos.forEach((i, k) => { cb.estadual[i]++; if (k < 66) cb.fase2[i]++; });
+    for (const i of pegos) { if (pula.size >= 62) break; pula.add(i); }
+    for (const i of pegos) { cb.estadual[i]++; if (pula.has(i)) cb.fase2[i]++; }
     for (const k of 'ABCD') for (let x = 0; x < 27; x++) { const q = naUF[k][x]; porUF[k][x] += q; histUF[k][x * MAXUF + Math.min(q, MAXUF - 1)]++; }
     // o total das quatro séries, temporada a temporada (a distribuição do total não é a soma das quatro)
     for (let x = 0; x < 27; x++) histUF.T[x * MAXUF + Math.min(naUF.A[x] + naUF.B[x] + naUF.C[x] + naUF.D[x], MAXUF - 1)]++;

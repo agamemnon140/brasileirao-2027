@@ -1,14 +1,14 @@
 // Tira do app de 2026 (index.html do brasileiro-2026) as projeções de 2027 que ele já calcula:
-// os 96 clubes e os 16 grupos da Série D e os participantes da Copa do Brasil.
+// os 96 clubes e os 16 grupos da Série D. (Até 10/12/2026 também os participantes da Copa do
+// Brasil; desde a lista oficial da CBF eles vêm de data/2027/fontes/copa_do_brasil_2027.json.)
 //
 //   node scripts/fontes/extrair_app2026.cjs /caminho/do/brasileiro-2026
 //
 //   node scripts/fontes/extrair_app2026.cjs /caminho/do/brasileiro-2026 --so-rnc   (só o RNC publicado e a final da Copa)
 //
-// Grava data/2027/fontes/serie_d_projetada.json e copa_do_brasil_projetada.json. O app de
-// 2026 é a fonte: a alocação das 96 vagas (build2027Alloc), os grupos projetados por
-// geografia (sorteio2027) e a composição da Copa do Brasil (buildCB2027) são dele, sem
-// alteração; aqui só se roda o pipeline no Node, como os harnesses de lá fazem, com o
+// Grava data/2027/fontes/serie_d_projetada.json e base_2028.json. O app de 2026 é a fonte: a
+// alocação das 96 vagas (build2027Alloc) e os grupos projetados por geografia (sorteio2027)
+// são dele, sem alteração; aqui só se roda o pipeline no Node, como os harnesses de lá fazem, com o
 // results.json do repositório aplicado. Nada disso é a lista oficial da CBF.
 const fs = require('fs'), path = require('path');
 const REPO = process.argv[2];
@@ -66,7 +66,6 @@ dash.CB = E.simMC_CB(cfg, NS, 'conservador', false, {}, {});
 const rnc = E.buildRNC(dash);
 const a = E.build2027Alloc(dash.D, dash.C, rnc, null);
 const so = E.sorteio2027(a);
-const cb = E.buildCB2027(dash, rnc, res.A, res.B);
 const versao = (fs.readFileSync(path.join(REPO, 'index.html'), 'utf8').match(/v4\.\d+[a-z]?/g) || []).sort((x, y) => parseFloat(y.slice(1)) - parseFloat(x.slice(1)))[0] || '?';
 const origem = { app: 'brasileiro-2026 ' + versao, resultadosAte: results.updated_at, jogosDaSerieAAcrescentados: faltam.length, sorteios: NS };
 const jogouD = new Set(E.SD_TIMES);
@@ -76,17 +75,7 @@ const serieD = {
   grupos: so.grupos.map((g, i) => ({ id: 'A' + (i + 1), regiao: g.label.split('·')[1], times: g.slots.map(c => ({ nome: c.n, uf: c.u, p: c.p, jogouD2026: c.n ? jogouD.has(c.n) : false })) })),
   bolha: a.bolha.map(b => ({ nome: b.n, uf: b.u, posicaoNoRanking: b.pos }))
 };
-const copa = {
-  _obs: 'Gerado por scripts/fontes/extrair_app2026.cjs; não editar. Projeção do app de 2026 para os participantes da Copa do Brasil de 2027. `p` é a chance de o clube estar na Copa segundo o app; `via` diz por onde. NÃO é a lista da CBF.',
-  origem,
-  clubes: cb.clubes.map(c => ({ nome: c.n, uf: c.uf, p: c.p, pSerieA: c.pA27, pCriterio2: c.pC2, pEstadual: c.pEst, p2aFase: c.p2a, via: c.via })),
-  criterio2: cb.c2,
-  // vagas de estado que ainda dependem de uma copa estadual sem campeão nos dados do app
-  vagasAbertas: cb.ufs.flatMap(u => { const donos = cb.clubes.filter(c => c.uf === u.u && c.pEst >= 99.95).length, faltam = u.vagas - donos, pend = (u.copas || []).filter(c => c.st === 'pend');
-    return Array.from({ length: faltam }, (_, i) => ({ uf: u.u, copa: pend[i] ? pend[i].nome : null, data: pend[i] ? pend[i].dt || null : null, candidatos: pend[i] ? pend[i].cand || [] : [] })); })
-};
 fs.writeFileSync(path.join(RAIZ, 'data/2027/fontes/serie_d_projetada.json'), JSON.stringify(serieD, null, 1) + '\n');
-fs.writeFileSync(path.join(RAIZ, 'data/2027/fontes/copa_do_brasil_projetada.json'), JSON.stringify(copa, null, 1) + '\n');
 // Base para a visão de 2028: as filas e as ordens de 2026 que decidem vagas (Série D e Copa
 // do Brasil) e os pontos do Ranking Nacional de Clubes que seguem valendo em 2028.
 const base2028 = {
@@ -106,5 +95,4 @@ const base2028 = {
 fs.writeFileSync(path.join(RAIZ, 'data/2027/fontes/base_2028.json'), JSON.stringify(base2028, null, 1) + '\n');
 console.log('Base de 2028:', Object.values(base2028.serieD.fila).flat().length, 'nomes nas filas da Série D');
 console.log('Série D:', serieD.grupos.flatMap(g => g.times).filter(t => t.nome).length, 'clubes com nome,', serieD.grupos.flatMap(g => g.times).filter(t => !t.nome).length, 'vaga(s) em aberto');
-console.log('Copa do Brasil:', copa.clubes.filter(c => c.p >= 99.95).length, 'certos de', copa.clubes.length, 'listados');
 })().catch(e => { console.error(e); process.exit(1); });

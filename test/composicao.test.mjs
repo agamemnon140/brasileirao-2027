@@ -95,8 +95,9 @@ test('todas as onze competições têm participantes (a Supercopa, depois da fin
     if (c.id === 'SUPER' && finalCB2026Pendente) { assert.match(c.aguardando, /final da Copa do Brasil de 2026 \(Palmeiras × Grêmio\)/); continue; }
     assert.equal(c.aguardando, undefined, c.id); assert.equal(new Set(c.times).size, c.times.length, `${c.id}: clube repetido`); for (const t of c.times) assert.ok(clubes[t], `${c.id}: ${t} fora de clubes.json`);
   }
-  for (const id of ['D', 'CB', 'LIB', 'SULA']) assert.ok(comps[id].projetada.length > 40 && comps[id].premissas.length >= 4, id);
-  for (const id of ['A', 'B', 'C', 'A1', 'A2', 'SUPER', 'RECOPA']) assert.equal(comps[id].projetada, undefined, id);
+  for (const id of ['D', 'LIB', 'SULA']) assert.ok(comps[id].projetada.length > 40 && comps[id].premissas.length >= 4, id);
+  for (const id of ['A', 'B', 'C', 'CB', 'A1', 'A2', 'SUPER', 'RECOPA']) assert.equal(comps[id].projetada, undefined, id);
+  assert.ok(comps.CB.premissas.length >= 4);
 });
 
 test('Supercopa e Recopa: os campeões de 2026, nas datas do calendário da CBF, com o mando de cada jogo', () => {
@@ -125,14 +126,23 @@ test('Série D projetada: 16 grupos de seis, 96 clubes, os dois que caíram da S
   const r = rhoDePartida(clubes['Itabaiana'], P); assert.ok(Math.abs(r.rho - (P.degrau.D + P.serieD.rebaixado + P.estado.SE)) < 1e-9, 'rebaixado da C: degrau + ajuste + estado');
 });
 
-test('Copa do Brasil projetada: 128 clubes, 36 na 1ª fase, 66 na 2ª, seis campeões na 3ª e a Série A na 5ª', () => {
-  const e = comps.CB.entradas;
-  assert.deepEqual([e.fase1.length, e.fase2.length, e.fase3.length, e.fase5.length], [36, 66, 6, 20]);
+test('Copa do Brasil: a lista da CBF, 40 na 1ª fase, 60 na 2ª, oito na 3ª e a Série A na 5ª; a 1ª fase é a do sorteio de 10/12/2026', () => {
+  const e = comps.CB.entradas, F = ler('data/2027/fontes/copa_do_brasil_2027.json');
+  assert.deepEqual([e.fase1.length, e.fase2.length, e.fase3.length, e.fase5.length], [40, 60, 8, 20]);
   conjunto(e.fase5, comps.A.times, 'a Série A inteira entra na 5ª fase');
-  conjunto(e.fase3, ['Sport', 'Paysandu', 'Anápolis', 'Avaí', 'Maringá', 'Uberlândia'], 'campeões regionais e das Séries C e D (ou o seguinte, quando o campeão está na Série A)');
+  conjunto(e.fase3, ['Sport', 'Paysandu', 'Anápolis', 'Avaí', 'Maringá', 'Uberlândia', 'Criciúma', 'Atlético-GO'], 'seis campeões e os dois melhores da Série B de 2026 que não subiram');
   conjunto(Object.values(e).flat(), comps.CB.times, 'entradas = participantes');
-  assert.equal(comps.CB.times.filter(t => clubes[t].vaga).length, 6);
+  assert.equal(comps.CB.times.filter(t => clubes[t].vaga).length, 0);
+  for (const t of ['Botafogo', 'Internacional', 'Ceará', 'Remo']) assert.ok(e.fase2.includes(t), t);
   assert.deepEqual(comps.CB.fases.map(f => f.jogos), ['unico', 'unico', 'unico', 'unico', 'idaVolta', 'idaVolta', 'idaVolta', 'idaVolta', 'neutro']);
+  // o sorteio: mandantes da CBF (em negrito na notícia), sem dois do mesmo estado
+  assert.equal(comps.CB.tabela.length, 20);
+  for (const [casa, fora] of [['Vitória-ES', 'Porto-BA'], ['Paraná', 'Novo Hamburgo'], ['Luverdense', 'Gurupi'], ['Madureira', 'Serra'], ['Marcílio Dias', 'Primavera-SP']]) assert.ok(comps.CB.tabela.some(j => j.casa === casa && j.fora === fora), `${casa} × ${fora}`);
+  for (const j of comps.CB.tabela) assert.notEqual(clubes[j.casa].uf, clubes[j.fora].uf);
+  // sede e ranking: toda a fase 1 a 4 tem sede no estado do clube; só participante tem pontos
+  for (const t of [...e.fase1, ...e.fase2, ...e.fase3]) { assert.equal(F.sedes[t].uf, clubes[t].uf, t); assert.equal(comps.CB.sedes[t].length, 2); }
+  assert.ok(Object.keys(comps.CB.rnc).every(t => comps.CB.times.includes(t)));
+  assert.deepEqual(['Flamengo', 'Palmeiras', 'Botafogo', 'Novorizontino', 'Vila Nova'].map(t => comps.CB.rnc[t]), [15832, 15480, 12264, 5609, 5128]);
 });
 
 test('copas continentais: 47 e 44 clubes, os brasileiros publicados, país e altitude de cada estrangeiro', () => {

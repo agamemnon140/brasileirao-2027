@@ -39,7 +39,8 @@ test('2028 fecha: 20, 20, 28 e 96 clubes nas séries, 128 na Copa do Brasil, sei
   perto(soma(R.sulAmericana), 6, 0.001, 'Sul-Americana');
   const lib = soma(R.libertadores); assert.ok(lib > 7.5 && lib < 8.4, 'Libertadores: ' + lib); perto(soma(R.libertadores, 'pre'), 2, 0.001, 'pré');
   perto(soma(R.copaDoBrasil) + R.semDono.copaDoBrasil, 128, 0.05, 'Copa do Brasil');
-  perto(soma(R.copaDoBrasil, 'serieA'), 20, 0.001, 'Série A'); perto(soma(R.copaDoBrasil, 'estadual') + R.semDono.copaDoBrasil, 102, 0.006, 'estados'); // as vagas sem dono saem arredondadas a 0,01 perto(soma(R.copaDoBrasil, 'fase2'), 66, 0.001, '2ª fase');
+  perto(soma(R.copaDoBrasil, 'serieA'), 20, 0.001, 'Série A'); perto(soma(R.copaDoBrasil, 'estadual') + R.semDono.copaDoBrasil, 102, 0.006, 'estados'); // as vagas sem dono saem arredondadas a 0,01
+  perto(soma(R.copaDoBrasil, 'fase2'), 62, 0.006, 'pulam a 1ª fase: 60 na 2ª e dois da Série B na 3ª (regulamento de 2027)');
   // ninguém vai às duas copas continentais, e ninguém joga a Série D estando nas Séries A a C de 2028
   for (const x of R.libertadores) { const s = R.sulAmericana.find(y => y.time === x.time); assert.ok(x.p + (s ? s.p : 0) <= 100.01, x.time); }
 });
