@@ -11,7 +11,8 @@ decidido estão em [`docs/DECISOES.md`](docs/DECISOES.md); os backtests, em
 |---|---|
 | Motor de 2027 (`engine/`) | Força única por clube, partida pela regra do fechamento, todo jogo de toda competição alimenta a força. Paridade com o laço de 2026 verificada |
 | Séries A, B e C; Paulistão A1 e A2 | Com números. O A1 já tem a tabela oficial; as outras estão em projeção pré-tabela |
-| Série D, Copa do Brasil, Libertadores, Sul-Americana | Com números, sobre lista e sorteio projetados: os participantes vêm do app de 2026 e da imprensa, e cada simulação sorteia os confrontos de novo. A tela avisa em todas as seções. Falta a chave oficial, quando sair |
+| Série D, Libertadores, Sul-Americana | Com números, sobre lista e sorteio projetados: os participantes vêm do app de 2026 e da imprensa, e cada simulação sorteia os confrontos de novo. A tela avisa em todas as seções. Falta a chave oficial, quando sair |
+| Copa do Brasil | Lista oficial (CBF, 07/12/2026), regulamento e sorteio da 1ª fase (10/12): os 20 jogos estão em Jogos, com placar para digitar. Da 2ª à 4ª fase cada simulação sorteia pela proximidade do regulamento (800 km, sem mesmo estado nem dois da Série B na 2ª, os oito da 3ª mandam); na 5ª, os 16 primeiros do ranking da CBF contra os outros 16 |
 | Interface (`app/`) | Dois níveis de navegação, barra fixa (Clube, 2028, Ajustes), "e se" no aparelho, três direções de cor (Gramado é o padrão). Tabelas que ordenam pelo cabeçalho, sigla do estado ao lado do clube, detalhe por clube e por estado na área 2028 |
 | Projeção (`scripts/projetar.mjs`, workflow "Publicar") | Calculada fora do navegador; arquivo de previsões desde a primeira |
 | Ingestão de resultados de 2027 | Não feita. O porteiro (`scripts/porteiro.mjs`) já decide o que ler; falta ligar as fontes |
@@ -36,7 +37,7 @@ node scripts/projetar.mjs --gravar  # grava projecao.json, predictions.jsonl e e
 node scripts/porteiro.mjs           # quais competições têm jogo encerrado sem placar
 node eval/porteira.mjs              # porteira de calibração (cerca de dois minutos)
 node eval/drift.mjs                 # estudo do drift alternativo (cerca de sete minutos)
-node scripts/fontes/extrair_app2026.cjs ../brasileiro-2026   # Série D e Copa do Brasil projetadas
+node scripts/fontes/extrair_app2026.cjs ../brasileiro-2026   # Série D projetada
 npm run ranking                                              # pontos do ranking da CBF ano a ano, conferidos com o publicado
 ```
 
@@ -67,7 +68,8 @@ aparelho, com as mesmas funções de `engine/`.
   momento. Competição cujas entradas não mudaram, ou cujos números saíram iguais, não é
   arquivada de novo.
 - `data/2027/fontes/` guarda o que não sai dos jogos da CBF: sorteio e tabela do Paulistão,
-  a Série D e a Copa do Brasil projetadas pelo app de 2026 (geradas, não editar) e os
+  a Série D projetada pelo app de 2026 (gerada, não editar), a Copa do Brasil oficial (lista,
+  sorteio da 1ª fase, RNC 2027 e sede de cada clube, digitados com as fontes) e os
   participantes das copas continentais (digitados, com as fontes). Também o ranking da
   CBF: o RNC 2026 como publicado, os pontos de cada clube ano a ano (gerado; só é gravado
   se a soma der o total publicado) e `estaduais_2027.json`, onde o resultado real de cada

@@ -24,6 +24,9 @@
 //   potes      nas copas continentais, quando a competição traz `potes` (a posição dos clubes
 //              no ranking da Conmebol): os grupos saem de quatro potes e as fases preliminares
 //              têm cabeças de chave, como no sorteio de verdade. Sem `potes`, tudo ao acaso.
+//   região     na Copa do Brasil, as fases de `comp.sorteio.proximidade` são sorteadas entre
+//              adversários próximos (`sorteioRegional`), e a 1ª fase, já sorteada pela CBF,
+//              vem pronta em `comp.tabela`.
 //   altitude   nas copas continentais, a subida do visitante acima de 1.500 m (decisão 10).
 import { boxMuller, poissonRandom } from './core.mjs';
 import { novaCampanha, somarJogo, lambdas, ordenar, chaves, confronto, driftDe } from './simulacao.mjs';
@@ -145,6 +148,91 @@ export function sortearComCabecas(cabecas, outros, r, proibido) {
   }
 }
 
+// Distância em linha reta (km) entre dois pontos [lat, lon], pela fórmula do haversine.
+export function distanciaKm([la1, lo1], [la2, lo2]) {
+  const r = Math.PI / 180, a = Math.sin((la2 - la1) * r / 2) ** 2 + Math.cos(la1 * r) * Math.cos(la2 * r) * Math.sin((lo2 - lo1) * r / 2) ** 2;
+  return 2 * 6371.0088 * Math.asin(Math.sqrt(a));
+}
+
+// Os outros clubes da copa em ordem de distância, para cada clube: `perto[a]` (índices).
+export function ordemDeDistancia(D, n) {
+  return Array.from({ length: n }, (_, a) => Int16Array.from(Array.from({ length: n }, (_, b) => b).filter(b => b !== a).sort((x, y) => D[a * n + x] - D[a * n + y] || x - y)));
+}
+
+// Adversários possíveis de cada clube num sorteio por proximidade (regulamento da Copa do
+// Brasil de 2027, arts. 13 a 16): os que a fase permite e estão a até `km`; quem fica com
+// menos de `minimo` ganha os mais próximos até completar. A relação é simétrica (se A pode
+// pegar B, B pode pegar A). `lista`: índices dos clubes; `D[a * n + b]`: distância; `perto`:
+// a ordem de distância de cada clube (`ordemDeDistancia`). Devolve, por posição na lista, as
+// posições dos adversários possíveis.
+export function opcoesRegionais(lista, D, n, perto, km, minimo, proibido) {
+  const m = lista.length, pos = new Int16Array(n).fill(-1), liga = new Uint8Array(m * m);
+  lista.forEach((a, x) => { pos[a] = x; });
+  for (let x = 0; x < m; x++) {
+    const a = lista[x];
+    let k = 0;
+    for (const b of perto[a]) {
+      const y = pos[b];
+      if (y < 0 || proibido(a, b)) continue;
+      if (D[a * n + b] > km && k >= minimo) break;
+      liga[x * m + y] = liga[y * m + x] = 1; k++;
+    }
+  }
+  return Array.from({ length: m }, (_, x) => { const l = []; for (let y = 0; y < m; y++) if (liga[x * m + y]) l.push(y); return l; });
+}
+
+// Sorteio por proximidade. A diretriz da 1ª fase de 2027: cada clube chamado pega ao acaso um
+// dos seus adversários possíveis ainda livres, e o sistema da CBF só oferece os que deixam o
+// sorteio fechar. Aqui o efeito é aproximado chamando a cada passo o clube com menos opções
+// livres (empate sorteado), e o sorteio recomeça quando alguém fica sem opção (até `TENTATIVAS`
+// vezes). Com 800 km nem sempre existe sorteio que feche (no Norte, clubes do mesmo estado não
+// se enfrentam e os vizinhos ficam longe): na última tentativa, quem fica sem opção ganha os
+// `minimo` mais próximos ainda livres que a fase permite, como a CBF fez com os clubes isolados
+// na 1ª fase. Devolve pares de índices, sem mando.
+const TENTATIVAS = 12;
+export function sorteioRegional(lista, D, n, perto, { km, minimo }, proibido, r) {
+  const m = lista.length, adj = opcoesRegionais(lista, D, n, perto, km, minimo, proibido);
+  if (m % 2) throw new Error('sorteio regional: número ímpar de clubes');
+  const par = new Int16Array(m), livres = new Int16Array(m);
+  for (let t = 0; t < TENTATIVAS; t++) {
+    const ultima = t === TENTATIVAS - 1;
+    par.fill(-1);
+    for (let x = 0; x < m; x++) livres[x] = adj[x].length;
+    let ok = true;
+    for (let feitos = 0; feitos < m / 2; feitos++) {
+      let x = -1, min = 1e9, empatados = 0;
+      for (let z = 0; z < m; z++) if (par[z] < 0) { if (livres[z] < min) { min = livres[z]; x = z; empatados = 1; } else if (livres[z] === min && r() * ++empatados < 1) x = z; }
+      let y = -1;
+      if (min > 0) { let k = Math.floor(r() * min); for (const w of adj[x]) if (par[w] < 0 && k-- === 0) { y = w; break; } }
+      else if (!ultima) { ok = false; break; }
+      else {
+        // sem opção livre: os mais próximos ainda livres (que a fase permite, se houver)
+        const a = lista[x], perm = [], todos = [];
+        for (const b of perto[a]) { const w = lista.indexOf(b); if (w < 0 || par[w] >= 0) continue; todos.push(w); if (!proibido(a, b)) perm.push(w); }
+        const c = (perm.length ? perm : todos).slice(0, minimo);
+        y = c[Math.floor(r() * c.length)];
+      }
+      par[x] = y; par[y] = x;
+      for (const w of adj[x]) livres[w]--;
+      for (const w of adj[y]) livres[w]--;
+    }
+    if (ok) break;
+  }
+  const pares = [];
+  for (let x = 0; x < m; x++) if (x < par[x]) pares.push([lista[x], lista[par[x]]]);
+  return pares;
+}
+
+// Dois blocos pelo ranking (5ª fase da Copa do Brasil, art. 17): a metade mais bem colocada
+// enfrenta a outra metade, por sorteio. Empate no ranking (inclusive quem está fora dele) vai
+// à ordem sorteada. Devolve pares sem mando.
+export function sortearBlocos(lista, pontos, r) {
+  const o = embaralhar(lista, r).sort((a, b) => pontos[b] - pontos[a]), h = o.length / 2;
+  if (!Number.isInteger(h)) throw new Error('blocos: número ímpar de clubes');
+  const II = embaralhar(o.slice(h), r);
+  return o.slice(0, h).map((a, k) => [a, II[k]]);
+}
+
 // ------------------------------------------------------------------------ preparação
 
 // Gols esperados com a altitude do jogo: a subida do visitante, em km acima do piso, além do
@@ -175,7 +263,7 @@ export function prepararCopa(comp, estado, cfg, reais = []) {
   const vagas = times.map((t, i) => [i, casasDe(t)]).filter(x => x[1]);
   // Decisão com os jogos marcados: o placar que já existe entra no lugar do sorteado e o drift
   // conta só as datas ainda sem placar (a força de agora já leu o jogo real).
-  let jogos = [], fixos = null, fasesDoRelogio = comp.fases;
+  let jogos = [], fixos = null, penaltis = null, fasesDoRelogio = comp.fases;
   if (comp.formato === 'final') {
     const T = comp.tabela, F = comp.fases;
     if (!T || F.length !== 1 || F[0].datas.length !== T.length || T.some((j, k) => j.data !== F[0].datas[k])) throw new Error(`${comp.id}: a decisão precisa de uma fase só, com uma data por jogo da tabela`);
@@ -184,10 +272,30 @@ export function prepararCopa(comp, estado, cfg, reais = []) {
     if (fixos.filter(Boolean).length !== reais.length) throw new Error(`${comp.id}: placar sem jogo correspondente na tabela`);
     jogos = T.map(j => ({ c: idx[j.casa], f: idx[j.fora], r: j.rodada, data: j.data, neutro: !!j.neutro, nome: j.nome || null }));
     fasesDoRelogio = [{ ...F[0], datas: F[0].datas.filter((d, k) => !fixos[k]) }];
+  } else if (comp.formato === 'copaDoBrasil' && comp.tabela) {
+    // Fase já sorteada pela CBF (a 1ª): os jogos e mandos marcados. Placar real ou digitado
+    // entra no lugar do sorteado; empate com os pênaltis no dado decide por eles, sem eles
+    // vai ao sorteio de 50%. Fase com todos os placares não tem mais drift na sua data.
+    const T = comp.tabela, chave = g => `${g.casa}|${g.fora}`, mapa = new Map(reais.map(g => [chave(g), g]));
+    if (reais.some(g => !T.some(j => chave(j) === chave(g)))) throw new Error(`${comp.id}: placar de um jogo que não está na chave sorteada`);
+    jogos = T.map(j => ({ c: idx[j.casa], f: idx[j.fora], r: j.rodada, data: j.data, neutro: false, nome: j.nome || null, fase: j.fase }));
+    if (jogos.some(j => j.c === undefined || j.f === undefined || !comp.fases.some(f => f.id === j.fase))) throw new Error(`${comp.id}: jogo da chave com clube ou fase que não está na copa`);
+    fixos = T.map(j => { const g = mapa.get(chave(j)); return g ? [g.gc, g.gf] : null; });
+    penaltis = T.map(j => { const g = mapa.get(chave(j)); return g && g.gc === g.gf && g.penC != null && g.penF != null && g.penC !== g.penF ? (g.penC > g.penF ? 'melhor' : 'pior') : null; });
+    fasesDoRelogio = comp.fases.map(f => (T.some(j => j.fase === f.id) && T.every((j, k) => j.fase !== f.id || fixos[k]) ? { ...f, datas: [] } : f));
   } else if (reais.length) throw new Error(`${comp.id}: placar real em copa ainda não entra na simulação; falta a chave oficial`);
   // a volta é do clube: as classes de volta desta copa (a maior primeiro; 1 = solto) e a de cada clube
   const vs = times.map(t => voltaDoClube(estado, t, cfg)), voltas = [...new Set(vs)].sort((a, b) => b - a), s = relogio(fasesDoRelogio, cfg.drift, voltas);
+  // Copa do Brasil: distância entre as sedes (sorteio por proximidade), estado, Série B e
+  // pontos no ranking da CBF (blocos da 5ª fase) de cada clube
+  let D = null;
+  if (comp.sedes) {
+    const p = times.map(t => comp.sedes[t] || null);
+    D = new Float32Array(n * n);
+    for (let a = 0; a < n; a++) for (let b = 0; b < n; b++) D[a * n + b] = a === b ? 0 : p[a] && p[b] ? distanciaKm(p[a], p[b]) : Infinity;
+  }
   const prep = { comp, times, n, idx, todos: times.map((_, i) => i), at0, df0, base, neutro, E, pais, alt0, vagas, altitude: A,
+    D, perto: D ? ordemDeDistancia(D, n) : null, uf: times.map(t => C[t].uf || null), serieB: Uint8Array.from(times, t => (C[t].serie === 'B' ? 1 : 0)), rncPts: comp.rnc ? Float64Array.from(times, t => comp.rnc[t] ?? 0) : null, penaltis,
     gols: A ? golsComAltitude(alt0, base, A.porKm, A.piso) : base, s, voltas, classe: voltas.length > 1 ? Uint8Array.from(vs, v => voltas.indexOf(v)) : null,
     dias: Object.values(s).flat().map(x => x.ate).filter(d => d !== undefined),
     jogos, pares: null, fixos, rodadaReal: 0, rodadas: 0, maxJogos: comp.fases.some(f => f.jogos === 'grupos') ? 6 : 0, nPos: comp.fases.some(f => f.jogos === 'grupos') ? 4 : 0, sigma: cfg.drift,
@@ -212,8 +320,8 @@ function abrir(prep, rnd, rndD, registrar) {
   const A = prep.altitude, gols = A ? golsComAltitude(alt, prep.base, A.porKm, A.piso) : prep.base;
   const S = { prep, n, at, df, alt, gols, rnd, rndD, ev: {}, cruz: [], det: registrar ? { liga: [], fases: [], grupos: null } : null, cur: prep.unico ? prep.unico.abrir() : null };
   // um confronto: `a` é quem manda o jogo único ou decide em casa
-  S.jogar = (a, b, tipo, fase) => {
-    const c = confronto({ melhor: a, pior: b, tipo: tipo === 'idaVolta' ? 'idaVolta' : 'unico', at, df, gols: tipo === 'neutro' ? prep.neutro : gols, rnd, registro: S.det?.fases, fase });
+  S.jogar = (a, b, tipo, fase, reais = null) => {
+    const c = confronto({ melhor: a, pior: b, tipo: tipo === 'idaVolta' ? 'idaVolta' : 'unico', at, df, gols: tipo === 'neutro' ? prep.neutro : gols, rnd, reais, registro: S.det?.fases, fase });
     S.cruz.push(c);
     return c;
   };
@@ -268,17 +376,43 @@ const fim = S => ({ pos: S.pos || null, ptsLiga: S.pts || null, ev: S.ev, cruz: 
 
 // ------------------------------------------------------------------------ Copa do Brasil
 
-// 128 clubes. Quatro fases em jogo único (mando sorteado, empate vai aos pênaltis), depois
-// ida e volta até a semifinal e final em jogo único, em campo neutro. Quem entra em cada
-// fase está em `comp.entradas`; todo confronto sai de sorteio, sem potes.
+// 128 clubes (regulamento de 2027). Quatro fases em jogo único, depois ida e volta até a
+// semifinal e final em jogo único, em campo neutro; empate vai aos pênaltis. Quem entra em cada
+// fase está em `comp.entradas`. Como sai cada confronto, por fase (`comp.sorteio`):
+//   já sorteada     os jogos de `comp.tabela` (a 1ª fase), com o mandante da CBF
+//   proximidade     sorteio entre adversários próximos (`sorteioRegional`), com as restrições da
+//                   fase: `mesmoEstado`, `serieB` (dois da Série B do ano) e `entramJuntos` (dois
+//                   que entram na própria fase); em `mandaQuemEntra`, quem entra na fase manda
+//   blocos          a metade mais bem colocada no ranking da CBF contra a outra metade
+//   livre           sorteio sem restrição
+// Fora a 1ª fase e quem entra mandando, o mando é sorteado.
 function copaDoBrasil(prep, rnd, rndD, registrar) {
-  const S = abrir(prep, rnd, rndD, registrar);
+  const S = abrir(prep, rnd, rndD, registrar), { comp, E, D, n, uf, serieB } = prep, R = comp.sorteio || {}, P = R.proximidade;
   let vivos = [];
-  for (const f of prep.comp.fases) {
-    if (prep.E[f.id]) vivos = vivos.concat(prep.E[f.id]);
+  for (const f of comp.fases) {
+    const entram = E[f.id] || [];
+    vivos = vivos.concat(entram);
     S.ev[f.id] = vivos;
     S.passar(prep.s[f.id]);
-    vivos = sortearPares(vivos, rndD).map(([a, b]) => S.jogar(a, b, f.jogos, f.id).vencedor);
+    const marcados = [];
+    prep.jogos.forEach((j, k) => { if (j.fase === f.id) marcados.push(k); });
+    if (marcados.length) {
+      if (2 * marcados.length !== vivos.length) throw new Error(`${comp.id}: a chave da ${f.nome} não cobre os ${vivos.length} clubes dela`);
+      vivos = marcados.map(k => { const j = prep.jogos[k], x = prep.fixos[k]; return S.jogar(j.c, j.f, f.jogos, f.id, x ? { unico: x, penaltis: prep.penaltis[k] } : null).vencedor; });
+      continue;
+    }
+    let pares, moeda = true, manda = null;
+    if (P && D && P.fases.includes(f.id)) {
+      const regras = (R.restricoes || {})[f.id] || [], novo = new Set(entram);
+      const proibido = (a, b) => (regras.includes('mesmoEstado') && uf[a] === uf[b]) || (regras.includes('serieB') && serieB[a] === 1 && serieB[b] === 1) || (regras.includes('entramJuntos') && novo.has(a) && novo.has(b));
+      pares = sorteioRegional(vivos, D, n, prep.perto, { km: P.km, minimo: P.minimo }, proibido, rndD);
+      if ((R.mandaQuemEntra || []).includes(f.id)) manda = novo;
+    } else if ((R.blocosPeloRanking || []).includes(f.id) && prep.rncPts) pares = sortearBlocos(vivos, prep.rncPts, rndD);
+    else { pares = sortearPares(vivos, rndD); moeda = false; } // a ordem do par já é sorteada
+    vivos = pares.map(([a, b]) => {
+      const casa = manda && manda.has(a) !== manda.has(b) ? (manda.has(a) ? a : b) : moeda && rndD() < 0.5 ? b : a;
+      return S.jogar(casa, casa === a ? b : a, f.jogos, f.id).vencedor;
+    });
   }
   S.ev.titulo = vivos;
   return fim(S);

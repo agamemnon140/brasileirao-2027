@@ -2959,35 +2959,6 @@
    "dev": 0,
    "g12": false
   },
-  "Capitão Poço": {
-   "cbf": null,
-   "uf": "PA",
-   "serie": null,
-   "em2026": null,
-   "tipo": null,
-   "dev": 0,
-   "g12": false
-  },
-  "CSE": {
-   "cbf": "35522",
-   "uf": "AL",
-   "serie": null,
-   "em2026": {
-    "serie": "D",
-    "pos": 5,
-    "de": 6,
-    "ppj": 0.9,
-    "j": 10,
-    "p": 9,
-    "gp": 10,
-    "gs": 17,
-    "ataque": 5,
-    "defesa": 5
-   },
-   "tipo": null,
-   "dev": 0,
-   "g12": false
-  },
   "Galvez": {
    "cbf": "32816",
    "uf": "AC",
@@ -3008,20 +2979,22 @@
    "dev": 0,
    "g12": false
   },
-  "Gurupi": {
-   "cbf": null,
-   "uf": "TO",
+  "CSE": {
+   "cbf": "35522",
+   "uf": "AL",
    "serie": null,
-   "em2026": null,
-   "tipo": null,
-   "dev": 0,
-   "g12": false
-  },
-  "Ji-Paraná": {
-   "cbf": "20293",
-   "uf": "RO",
-   "serie": null,
-   "em2026": null,
+   "em2026": {
+    "serie": "D",
+    "pos": 5,
+    "de": 6,
+    "ppj": 0.9,
+    "j": 10,
+    "p": 9,
+    "gp": 10,
+    "gs": 17,
+    "ataque": 5,
+    "defesa": 5
+   },
    "tipo": null,
    "dev": 0,
    "g12": false
@@ -3066,27 +3039,9 @@
    "dev": 0,
    "g12": false
   },
-  "Serra": {
-   "cbf": "20298",
-   "uf": "ES",
-   "serie": null,
-   "em2026": null,
-   "tipo": null,
-   "dev": 0,
-   "g12": false
-  },
-  "Sport Sinop": {
-   "cbf": null,
-   "uf": "MT",
-   "serie": null,
-   "em2026": null,
-   "tipo": null,
-   "dev": 0,
-   "g12": false
-  },
-  "União São João": {
-   "cbf": null,
-   "uf": "SP",
+  "Icasa": {
+   "cbf": "20253",
+   "uf": "CE",
    "serie": null,
    "em2026": null,
    "tipo": null,
@@ -3113,71 +3068,77 @@
    "dev": 0,
    "g12": false
   },
-  "Vaga em aberto (CE, Taça Fares Lopes)": {
-   "cbf": null,
-   "uf": "CE",
+  "Serra": {
+   "cbf": "20298",
+   "uf": "ES",
    "serie": null,
    "em2026": null,
    "tipo": null,
    "dev": 0,
-   "g12": false,
-   "vaga": true,
-   "premissa": "Vaga da Copa do Brasil de 2027 que depende de uma copa estadual sem campeão nos dados; entra como clube sem série do estado."
+   "g12": false
   },
-  "Vaga em aberto (MS, Copa MS)": {
-   "cbf": null,
-   "uf": "MS",
-   "serie": null,
-   "em2026": null,
-   "tipo": null,
-   "dev": 0,
-   "g12": false,
-   "vaga": true,
-   "premissa": "Vaga da Copa do Brasil de 2027 que depende de uma copa estadual sem campeão nos dados; entra como clube sem série do estado."
-  },
-  "Vaga em aberto (MT, Copa FMF)": {
+  "Sport Sinop": {
    "cbf": null,
    "uf": "MT",
    "serie": null,
    "em2026": null,
    "tipo": null,
    "dev": 0,
-   "g12": false,
-   "vaga": true,
-   "premissa": "Vaga da Copa do Brasil de 2027 que depende de uma copa estadual sem campeão nos dados; entra como clube sem série do estado."
+   "g12": false
   },
-  "Vaga em aberto (PB, Copa Paraíba)": {
+  "Naviraiense": {
    "cbf": null,
-   "uf": "PB",
+   "uf": "MS",
    "serie": null,
    "em2026": null,
    "tipo": null,
    "dev": 0,
-   "g12": false,
-   "vaga": true,
-   "premissa": "Vaga da Copa do Brasil de 2027 que depende de uma copa estadual sem campeão nos dados; entra como clube sem série do estado."
+   "g12": false
   },
-  "Vaga em aberto (PR, Copa Paraná)": {
+  "Capitão Poço": {
    "cbf": null,
+   "uf": "PA",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false
+  },
+  "Paraná": {
+   "cbf": "20015",
    "uf": "PR",
    "serie": null,
    "em2026": null,
    "tipo": null,
    "dev": 0,
-   "g12": false,
-   "vaga": true,
-   "premissa": "Vaga da Copa do Brasil de 2027 que depende de uma copa estadual sem campeão nos dados; entra como clube sem série do estado."
+   "g12": false
   },
-  "Vaga em aberto (SC, Copa Santa Catarina)": {
-   "cbf": null,
-   "uf": "SC",
+  "Ji-Paraná": {
+   "cbf": "20293",
+   "uf": "RO",
    "serie": null,
    "em2026": null,
    "tipo": null,
    "dev": 0,
-   "g12": false,
-   "vaga": true,
-   "premissa": "Vaga da Copa do Brasil de 2027 que depende de uma copa estadual sem campeão nos dados; entra como clube sem série do estado."
+   "g12": false
+  },
+  "União São João": {
+   "cbf": null,
+   "uf": "SP",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false
+  },
+  "Gurupi": {
+   "cbf": null,
+   "uf": "TO",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false
   },
   "Bolívia, 4ª vaga": {
    "cbf": null,

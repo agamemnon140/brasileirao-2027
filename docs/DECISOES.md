@@ -322,7 +322,7 @@ Pedido do dono: "criar a aplicação com o desenho discutido; análise de xG fic
 | Força única e partida pela regra (decisões 8 e 9) | `engine/forca.mjs`, `data/2027/parametros.json` | Os parâmetros são cópia de `eval/out/consolidado.json`; o teste exige igualdade. O replay é o mesmo dos backtests |
 | Simulação (liga, desempate, mata-mata) | `engine/simulacao.mjs` | Paridade com o laço de 2026: mesma tabela em cada simulação, antes da 1ª rodada e com 7 e 18 rodadas jogadas |
 | Formatos | `engine/competicoes.mjs`, `engine/copas.mjs` | Série A (pontos corridos), Série B (playoff de acesso), Série C (quadrangulares e final), Paulistão (quartas, semis, final); Série D (16 grupos e mata-mata), Copa do Brasil, Libertadores e Sul-Americana, com os confrontos sorteados a cada simulação |
-| Série D e copas projetadas | `data/2027/fontes/serie_d_projetada.json`, `copa_do_brasil_projetada.json`, `continentais_participantes.json` | As duas primeiras saem do app de 2026 (`scripts/fontes/extrair_app2026.cjs`); a terceira é digitada, com as fontes. Nenhuma é lista oficial: a tela avisa em todas as seções |
+| Série D e copas projetadas | `data/2027/fontes/serie_d_projetada.json`, `copa_do_brasil_projetada.json`, `continentais_participantes.json` | As duas primeiras saem do app de 2026 (`scripts/fontes/extrair_app2026.cjs`); a terceira é digitada, com as fontes. Nenhuma é lista oficial: a tela avisa em todas as seções. Desde 11/12 a Copa do Brasil vem da lista oficial (`copa_do_brasil_2027.json`) |
 | Composição de 2027 | `scripts/compor2027.mjs` → `data/2027/clubes.json`, `competicoes.json` | Séries A, B e C saem dos jogos de 2026 da CBF, sem lista digitada; confere com o que a CBF e a imprensa publicaram |
 | Tabela do Paulistão A1 | `data/2027/fontes/a1_tabela.json` | Os 64 jogos com mando e data-base (FPF, via Gazeta Esportiva, 25/11); batem com os 64 confrontos do sorteio |
 | Projeção fora do navegador (decisão 12) | `scripts/projetar.mjs`, workflow "Publicar" | 20.000 temporadas por competição; `data/2027/projecao.json`, `predictions.jsonl` e `data/2027/evolucao.json` |
@@ -1347,6 +1347,70 @@ fica guardado ('' no armazenamento), para o padrão não voltar na visita seguin
 - **Conflito de data a acompanhar:** a 5ª rodada do Paulistão A1 também está em 24/01, com o
   Palmeiras em casa. A FPF deve remarcar; o motor não cruza competições por data.
 
+### Copa do Brasil de 2027: lista oficial, regulamento e sorteio da 1ª fase (11/12)
+
+Pedido do dono: "Saiu o regulamento e sorteio da primeira fase da Copa do Brasil. Pode atualizar
+na aplicação?"
+
+- **Fonte nova, digitada:** `data/2027/fontes/copa_do_brasil_2027.json`. A lista da CBF de 07/12
+  por fase de entrada (40, 60, oito e a Série A); os 20 jogos do sorteio de 10/12 com o mandante
+  (em negrito na notícia da CBF: a Gazeta Esportiva leu a esquerda como mandante e trocou metade
+  dos jogos); os potes da diretriz do sorteio; os pontos no RNC 2027 (CBF, 07/12); e a
+  cidade-sede de cada clube das fases 1 a 4, com as coordenadas do município (IBGE). A sede é a
+  cidade do clube, mesmo de quem manda jogos em outra (Potiguar, Santa Cruz, Retrô). Saem
+  `copa_do_brasil_projetada.json` e a parte dele no `extrair_app2026.cjs`.
+- **O que a lista mudou na projeção:** 40 clubes na 1ª fase (eram 36), 60 entram na 2ª (66) e
+  oito na 3ª (seis): Criciúma e Atlético-GO, os dois mais bem colocados da Série B de 2026 que
+  não subiram, entram na 3ª, regra nova. As seis vagas em aberto têm dono: Icasa (CE),
+  Naviraiense (MS), Cuiabá (MT), Treze (PB), Paraná (PR) e Marcílio Dias (SC). Onze clubes que a
+  projeção punha na 2ª fase jogam a 1ª, e cinco fazem o caminho inverso.
+- **Regulamento (REC 2027, arts. 13 a 22).** Da 1ª à 4ª fase, jogo único e sorteio com
+  proximidade geográfica, por diretriz técnica: na 1ª e na 2ª, sem clubes do mesmo estado; na
+  2ª, sem dois da Série B de 2027; na 3ª, os oito que entram nela não se cruzam e mandam o jogo;
+  na 4ª, sem restrição. Mando sorteado no resto. Na 5ª fase, bloco I (1º a 16º no RNC entre os
+  32) contra bloco II, com mando sorteado. Oitavas a semifinal: sorteio livre, mando sorteado.
+  Empate vai aos pênaltis, sem gol fora; final em jogo único, no estádio que a CBF escolher.
+- **Diretriz da 1ª fase:** adversários possíveis a até 800 km em linha reta entre as sedes,
+  com exceção dos isolados; no mínimo três; cinco potes pelo número de opções (3, 4, 5–6, 7–9,
+  10 ou mais); o sorteio começa pelo pote 1, cada clube pega ao acaso um adversário livre e o
+  sistema só oferece os que deixam o sorteio fechar. As listas não foram publicadas. Com 800 km
+  e mínimo de três (completando com os mais próximos, relação simétrica), 32 dos 40 clubes caem
+  no pote da CBF, e 18 dos 20 pares reais estão nas listas. Os dois de fora têm um clube isolado:
+  Baré × Agro-GO (cerca de 2.700 km) e União-TO × Sport Sinop (cerca de 950 km). A CBF deu aos
+  isolados opções mais longe do que as três mais próximas.
+- **No motor (`engine/copas.mjs`).** A 1ª fase vem pronta na `tabela` da Copa do Brasil (jogos,
+  mandantes, 06/01): aparece em Jogos com as chances e aceita placar real ou digitado (empate
+  decide pelos pênaltis do dado, ou 50%); com os 20 placares, a data dela sai do drift. O
+  porteiro passa a cobrar a leitura da Copa do Brasil a partir de 07/01. Da 2ª à 4ª fase,
+  `sorteioRegional`: listas de 800 km com mínimo de três e as restrições da fase; o sorteio
+  chama a cada passo o clube com menos opções livres, que é como o motor aproxima o "só oferece
+  o que fecha"; recomeça até 12 vezes, e na última quem fica sem opção pega um dos três mais
+  próximos ainda livres. Com 800 km nem sempre existe sorteio que feche: na 2ª fase, um sorteio
+  em três precisa disso (1,5% dos pares, quase todos no Norte: Amazonas, Roraima, Amapá e
+  Rondônia, onde clubes do mesmo estado não se enfrentam e os vizinhos ficam longe). 5ª fase:
+  `sortearBlocos`, pelo RNC 2027. Premissas, na tela: a diretriz das fases 2 a 4 ainda não saiu
+  (valem os 800 km e o mínimo de três da 1ª) e cada fase é sorteada depois da anterior.
+- **Visão de 2028**, com as regras de 2027 congeladas: dos 102 que vêm dos estados, os dois mais
+  bem colocados da Série B de 2027 que não subirem vão à 3ª fase; os campeões estaduais e, até
+  60, os mais bem colocados no ranking, à 2ª; os outros 40, à 1ª (antes eram os 66 do ranking).
+  A coluna "2ª f." passou a ser "pula a 1ª fase".
+- **O que mudou nos números** (20.000 temporadas, antes → agora). Os blocos da 5ª fase protegem
+  os grandes e pesam sobre os da Série A de ranking baixo; a regionalização ajuda os do Norte,
+  que se enfrentam até a 4ª fase.
+
+| Clube | Oitavas | Título | | Clube (fora da Série A) | Chega à 5ª fase |
+|---|---|---|---|---|---|
+| Flamengo | 76 → 85% | 13,6 → 14,4% | | Paysandu | 31 → 45% |
+| Palmeiras | 72 → 83% | 10,5 → 10,7% | | Atlético-GO (agora na 3ª) | 22 → 38% |
+| São Paulo | 60 → 73% | 3,5 → 3,8% | | Amazonas | 20 → 33% |
+| Coritiba | 59 → 45% | 3,3 → 2,2% | | Remo | 24 → 34% |
+| Vila Nova | 54 → 40% | 1,9 → 1,6% | | Internacional | 40 → 33% |
+| Novorizontino | 53 → 40% | 1,9 → 1,6% | | Botafogo | 41 → 39% |
+
+  O Internacional cai porque, na 3ª fase, pega um dos oito que mandam (Criciúma, Maringá ou Avaí)
+  em um terço das temporadas. A Série A soma 97% do título (era 95%).
+- **Tempo:** a Copa do Brasil passou de cerca de 0,24 para 0,5 ms por temporada sorteada.
+
 ## Ordem do trabalho
 
 1. Feito em 03/12: este registro e a sonda de fontes.
@@ -1369,9 +1433,10 @@ fica guardado ('' no armazenamento), para o padrão não voltar na visita seguin
    diário. A projeção e o arquivo de previsões pela Action já existem (workflow "Publicar").
    **É o que tem prazo: a Copa do Brasil começa em 06/01 e o Paulistão em 10/01.**
 7. Competições, na ordem do calendário. Com números desde 03/12: Paulistão A1 e A2, Séries
-   A, B e C, e, sobre lista e sorteio projetados, Série D, Copa do Brasil, Libertadores e
-   Sul-Americana. Falta trocar cada projeção pela lista e pela chave oficiais quando saírem
-   (Copa do Brasil primeiro: começa em 06/01). Área 2028: completa desde 03/12, com as
+   A, B e C, e, sobre lista e sorteio projetados, Série D, Libertadores e Sul-Americana. Falta
+   trocar cada projeção pela lista e pela chave oficiais quando saírem. Copa do Brasil: lista,
+   regulamento e sorteio da 1ª fase oficiais desde 11/12; a chave de cada fase seguinte entra
+   quando a CBF sortear, no lugar do sorteio pela regra. Área 2028: completa desde 03/12, com as
    premissas de `docs/VISAO_2028.md`.
 
 ## Fontes
@@ -1397,4 +1462,9 @@ fica guardado ('' no armazenamento), para o padrão não voltar na visita seguin
 - Supercopa de 2027 em 24/01, jogo único: https://www.365scores.com/pt-br/news/magazine/supercopa-rei-data-local-flamengo-x-palmeiras/
 - Recopa de 2027, Boca Juniors × Palmeiras em 17/02 e 24/02: https://www.terra.com.br/esportes/palmeiras/conmebol-define-datas-da-recopa-sul-americana-entre-palmeiras-e-boca-juniors,be551d81a941ea7432e4d88fb5a2b5fbmqsovs4b.html
 - Grêmio nos grupos da Libertadores com qualquer resultado da final: https://www.noticiasaominuto.com.br/esporte/2427567/ida-do-palmeiras-a-final-da-copa-do-brasil-abre-vaga-para-libertadores-via-brasileiro
+- Copa do Brasil de 2027, participantes por fase (CBF, 07/12/2026): https://www.cbf.com.br/futebol-brasileiro/noticias/copa-brasil/a/copa-do-brasil-2027-tera-128-clubes-confira-os-participantes e, por estado, https://brasil.perfil.com/esporte/copa-do-brasil-2027-veja-em-qual-fase-seu-time-estreia.phtml
+- Copa do Brasil de 2027, regulamento (REC) e diretriz do sorteio da 1ª fase: https://stcbfsiteprdimgbrs.blob.core.windows.net/img-site/cdn/REC_Copa_do_Brasil_2027_2b7fe1f8f7.pdf e https://stcbfsiteprdimgbrs.blob.core.windows.net/img-site/cdn/Sorteio_da_Fase_1_da_Copa_do_Brasil_2027_a74974a83e.pdf (anúncio: https://www.cbf.com.br/futebol-brasileiro/noticias/copa-brasil/a/copa-do-brasil-2027-tera-confrontos-regionalizados-nas-quatro-primeiras-fases-entenda)
+- Sorteio da 1ª fase, 10/12/2026 (mandante em negrito): https://www.cbf.com.br/futebol-brasileiro/noticias/copa-brasil-masculino/a/cbf-sorteia-os-confrontos-da-primeira-fase-da-copa-do-brasil-veja-os-jogos
+- RNC 2027 completo (CBF, 07/12/2026): https://www.oliberal.com/esportes/palmeiras-passa-o-corinthians-e-sao-paulo-despenca-veja-ranking-da-cbf-atualizado-e-completo-1.1202238
+- Coordenadas dos municípios (IBGE): https://github.com/kelvins/municipios-brasileiros
 - Registros anteriores no Projeto: `claude/avaliacao_2026_decisoes.md`, `claude/avaliacao_2026_resultados.md`, `claude/paulistao_2027_decisoes.md`

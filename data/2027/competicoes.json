@@ -877,283 +877,1025 @@
      ]
     }
    ],
-   "projetada": "Participantes projetados pelo app de 2026 e confrontos sorteados a cada simulação; a lista e o sorteio da CBF ainda não saíram.",
+   "sorteio": {
+    "_obs": "Regulamento de 2027 (REC, arts. 13 a 20). Proximidade: adversários possíveis a até `km` em linha reta entre as cidades-sede, de um estado diferente quando a fase proíbe; quem fica com menos de `minimo` opções ganha os mais próximos até completar. Potes pelo número de opções e sorteio a partir do pote com menos opções, como na diretriz da 1ª fase. A 1ª fase já foi sorteada (fontes/copa_do_brasil_2027.json).",
+    "proximidade": {
+     "fases": [
+      "fase2",
+      "fase3",
+      "fase4"
+     ],
+     "km": 800,
+     "minimo": 3,
+     "potes": [
+      3,
+      4,
+      6,
+      9
+     ]
+    },
+    "restricoes": {
+     "fase2": [
+      "mesmoEstado",
+      "serieB"
+     ],
+     "fase3": [
+      "entramJuntos"
+     ]
+    },
+    "mandaQuemEntra": [
+     "fase3"
+    ],
+    "blocosPeloRanking": [
+     "fase5"
+    ]
+   },
    "premissas": [
-    "Os 128 participantes são os que o app de 2026 projeta: os 20 da Série A, os seis campeões (Copa do Nordeste, Copa Norte, Copa Centro-Oeste, Copa Sul-Sudeste, Série C e Série D, com a vaga passando ao seguinte quando o campeão está na Série A) e 102 vagas dos estados. Seis vagas de estado dependem de copas estaduais sem campeão nos dados e entram como clube sem nome.",
-    "Fases de 2027 deduzidas do tamanho da copa: 36 clubes na 1ª fase, 66 entram na 2ª, os seis campeões na 3ª e a Série A na 5ª. Quem joga a 1ª ou a 2ª fase sai do ranking da CBF projetado pelo app de 2026; o ranking oficial sai em dezembro.",
-    "Todo confronto sai de sorteio a cada simulação, sem potes e sem restrição. Jogo único com mando sorteado nas quatro primeiras fases, ida e volta da 5ª fase à semifinal, final em jogo único e campo neutro; empate vai aos pênaltis, 50% para cada lado.",
+    "Participantes e fase de entrada como a CBF publicou em 07/12/2026: 40 na 1ª fase, 60 na 2ª (os campeões estaduais e os mais bem colocados no Ranking Nacional de Clubes), oito na 3ª (os seis campeões de 2026 — Copas do Nordeste, Norte, Centro-Oeste e Sul-Sudeste, Séries C e D — e Criciúma e Atlético-GO, os dois melhores da Série B de 2026 que não subiram) e os 20 da Série A na 5ª.",
+    "1ª fase: os 20 confrontos e mandos do sorteio da CBF de 10/12/2026. Jogo único; empate vai aos pênaltis, 50% para cada lado.",
+    "2ª a 4ª fases: cada temporada sorteia os confrontos pelo critério de proximidade do regulamento. Adversários possíveis a até 800 km em linha reta entre as cidades-sede; quem tem menos de três ganha os mais próximos até completar três. Na 2ª fase não se enfrentam clubes do mesmo estado nem dois da Série B de 2027; na 3ª os oito que entram nela não se enfrentam e mandam o jogo; na 4ª não há restrição. Mando sorteado onde o regulamento não o dá. Premissa: a diretriz desses sorteios ainda não saiu, então valem os 800 km e o mínimo de três da 1ª fase, e cada fase é sorteada depois da anterior, com os classificados conhecidos. Na 1ª fase real a regra dos 800 km reproduz o pote de 32 dos 40 clubes; a CBF deu aos clubes isolados opções mais longe do que as três mais próximas (o Baré, de Boa Vista, pegou o Agro-GO, a cerca de 2.700 km).",
+    "5ª fase: os 16 mais bem colocados no Ranking Nacional de Clubes de 2027 entre os 32 enfrentam os outros 16; mando sorteado. Oitavas, quartas e semifinais em sorteio livre, com mando sorteado. Ida e volta: empate no agregado vai aos pênaltis, sem gol fora de casa. Final em jogo único e campo neutro.",
     "Datas de cada fase: as datas-base do calendário da CBF de 2027 (na 5ª fase e nas oitavas, as da 1ª janela). Não mudam o tamanho da incerteza, que cresce por data de jogo e não pelo calendário; servem para alinhar a forma do clube com as outras competições na visão de 2028."
    ],
    "ano": 2027,
    "entradas": {
     "fase1": [
+     "Galvez",
+     "Rio Branco-AC",
+     "CSE",
+     "Oratório",
+     "São José-AP",
+     "Porto-BA",
+     "Jequié",
+     "Icasa",
+     "Sobradinho",
+     "Vitória-ES",
+     "Serra",
      "ABECAT",
      "Anapolina",
-     "Atlético Piauiense",
-     "Bangu",
-     "Baré",
+     "Luverdense",
+     "Sport Sinop",
      "Bataguassu",
+     "Naviraiense",
+     "URT",
+     "North",
+     "Castanhal",
      "Cametá",
      "Capitão Poço",
-     "Capivariano",
+     "São Joseense",
+     "Paraná",
      "Decisão",
-     "Guaporé",
-     "Gurupi",
-     "IAPE",
-     "Jequié",
-     "Ji-Paraná",
-     "North",
-     "Novo Hamburgo",
-     "Piauí",
-     "Porto-BA",
+     "Atlético Piauiense",
+     "Madureira",
+     "Boavista",
+     "Bangu",
      "Potiguar de Mossoró",
-     "Primavera-SP",
+     "Ji-Paraná",
      "Rondoniense",
-     "Santa Cruz-AC",
-     "Santos-AP",
-     "São José-AP",
-     "Serra",
-     "Sobradinho",
-     "Sport Sinop",
+     "Novo Hamburgo",
+     "Baré",
+     "Marcílio Dias",
+     "Primavera-SP",
+     "Capivariano",
      "União São João",
-     "URT",
-     "Vaga em aberto (CE, Taça Fares Lopes)",
-     "Vaga em aberto (MS, Copa MS)",
-     "Vaga em aberto (MT, Copa FMF)",
-     "Vaga em aberto (PB, Copa Paraíba)",
-     "Vaga em aberto (PR, Copa Paraná)",
-     "Vaga em aberto (SC, Copa Santa Catarina)"
+     "União Araguainense",
+     "Gurupi"
     ],
     "fase2": [
-     "ABC",
-     "Amazonas",
-     "América-MG",
-     "América-RN",
+     "Santa Cruz-AC",
      "ASA",
-     "Atlético-GO",
-     "Azuriz",
-     "Barra-SC",
-     "Boavista",
-     "Botafogo",
-     "Botafogo-PB",
-     "Botafogo-SP",
-     "Castanhal",
-     "Caxias",
-     "Ceará",
-     "Ceilândia",
-     "Chapecoense",
-     "Confiança",
      "CRB",
-     "Criciúma",
      "CSA",
-     "CSE",
-     "Ferroviário",
-     "Floresta",
-     "Fluminense-PI",
-     "Galvez",
-     "Gama",
-     "GAS",
-     "Goiás",
-     "Guarani",
-     "Internacional",
-     "Itabaiana",
+     "Santos-AP",
+     "Amazonas",
+     "Manaus",
+     "Manauara",
+     "Nacional-AM",
      "Jacuipense",
      "Juazeirense",
-     "Londrina",
-     "Luverdense",
-     "Madureira",
-     "Manauara",
-     "Manaus",
-     "Maranhão",
-     "Mixto",
-     "Nacional-AM",
-     "Náutico",
-     "Nova Iguaçu",
-     "Operário-MS",
-     "Operário-PR",
-     "Oratório",
+     "Ceará",
+     "Floresta",
+     "Ferroviário",
+     "Ceilândia",
+     "Gama",
      "Porto Vitória",
-     "Portuguesa-SP",
+     "Goiás",
+     "Sampaio Corrêa",
+     "Maranhão",
+     "IAPE",
+     "Cuiabá",
+     "Mixto",
+     "Operário-MS",
+     "América-MG",
+     "Tombense",
      "Pouso Alegre",
      "Remo",
+     "Botafogo-PB",
+     "Sousa",
+     "Treze",
+     "Operário-PR",
+     "Londrina",
+     "Azuriz",
+     "Náutico",
      "Retrô",
-     "Rio Branco-AC",
-     "Sampaio Corrêa",
      "Santa Cruz",
-     "São Joseense",
+     "Fluminense-PI",
+     "Piauí",
+     "Botafogo",
+     "Volta Redonda",
+     "Nova Iguaçu",
+     "ABC",
+     "América-RN",
+     "Guaporé",
+     "Internacional",
+     "Ypiranga-RS",
+     "Caxias",
      "São Luiz-RS",
      "São Raimundo-RR",
+     "GAS",
+     "Chapecoense",
+     "Barra-SC",
+     "Botafogo-SP",
+     "Guarani",
+     "Portuguesa-SP",
+     "Confiança",
+     "Itabaiana",
      "Sergipe",
-     "Sousa",
-     "Tocantinópolis",
-     "Tombense",
-     "União Araguainense",
-     "Vitória-ES",
-     "Volta Redonda",
-     "Ypiranga-RS"
+     "Tocantinópolis"
     ],
     "fase3": [
+     "Sport",
+     "Paysandu",
      "Anápolis",
      "Avaí",
      "Maringá",
-     "Paysandu",
-     "Sport",
-     "Uberlândia"
+     "Uberlândia",
+     "Criciúma",
+     "Atlético-GO"
     ],
     "fase5": [
-     "Athletico-PR",
-     "Atlético-MG",
+     "Flamengo",
+     "Palmeiras",
+     "Cruzeiro",
+     "Fluminense",
      "Bahia",
+     "Athletico-PR",
+     "Santos",
+     "Red Bull Bragantino",
+     "Vasco",
+     "Atlético-MG",
+     "São Paulo",
      "Corinthians",
      "Coritiba",
-     "Cruzeiro",
-     "Flamengo",
-     "Fluminense",
-     "Fortaleza",
+     "Vitória",
      "Grêmio",
-     "Juventude",
      "Mirassol",
      "Novorizontino",
-     "Palmeiras",
-     "Red Bull Bragantino",
-     "Santos",
-     "São Paulo",
-     "Vasco",
+     "Juventude",
      "Vila Nova",
-     "Vitória"
+     "Fortaleza"
     ]
    },
+   "sedes": {
+    "Galvez": [
+     -9.97499,
+     -67.8243
+    ],
+    "Rio Branco-AC": [
+     -9.97499,
+     -67.8243
+    ],
+    "CSE": [
+     -9.40568,
+     -36.6328
+    ],
+    "Oratório": [
+     0.034934,
+     -51.0694
+    ],
+    "São José-AP": [
+     0.034934,
+     -51.0694
+    ],
+    "Porto-BA": [
+     -16.4435,
+     -39.0643
+    ],
+    "Jequié": [
+     -13.8509,
+     -40.0877
+    ],
+    "Icasa": [
+     -7.19621,
+     -39.3076
+    ],
+    "Sobradinho": [
+     -15.7795,
+     -47.9297
+    ],
+    "Vitória-ES": [
+     -20.3155,
+     -40.3128
+    ],
+    "Serra": [
+     -20.121,
+     -40.3074
+    ],
+    "ABECAT": [
+     -18.2277,
+     -47.8355
+    ],
+    "Anapolina": [
+     -16.3281,
+     -48.953
+    ],
+    "Luverdense": [
+     -13.0588,
+     -55.9042
+    ],
+    "Sport Sinop": [
+     -11.8604,
+     -55.5091
+    ],
+    "Bataguassu": [
+     -21.7159,
+     -52.4221
+    ],
+    "Naviraiense": [
+     -23.0618,
+     -54.1995
+    ],
+    "URT": [
+     -18.5699,
+     -46.5013
+    ],
+    "North": [
+     -16.7282,
+     -43.8578
+    ],
+    "Castanhal": [
+     -1.29797,
+     -47.9167
+    ],
+    "Cametá": [
+     -2.24295,
+     -49.4979
+    ],
+    "Capitão Poço": [
+     -1.74785,
+     -47.0629
+    ],
+    "São Joseense": [
+     -25.5313,
+     -49.2031
+    ],
+    "Paraná": [
+     -25.4195,
+     -49.2646
+    ],
+    "Decisão": [
+     -7.5606,
+     -34.9959
+    ],
+    "Atlético Piauiense": [
+     -5.09194,
+     -42.8034
+    ],
+    "Madureira": [
+     -22.9129,
+     -43.2003
+    ],
+    "Boavista": [
+     -22.9292,
+     -42.5099
+    ],
+    "Bangu": [
+     -22.9129,
+     -43.2003
+    ],
+    "Potiguar de Mossoró": [
+     -5.18374,
+     -37.3474
+    ],
+    "Ji-Paraná": [
+     -10.8777,
+     -61.9322
+    ],
+    "Rondoniense": [
+     -8.76077,
+     -63.8999
+    ],
+    "Novo Hamburgo": [
+     -29.6875,
+     -51.1328
+    ],
+    "Baré": [
+     2.82384,
+     -60.6753
+    ],
+    "Marcílio Dias": [
+     -26.9101,
+     -48.6705
+    ],
+    "Primavera-SP": [
+     -23.0816,
+     -47.2101
+    ],
+    "Capivariano": [
+     -22.9951,
+     -47.5071
+    ],
+    "União São João": [
+     -22.3572,
+     -47.3842
+    ],
+    "União Araguainense": [
+     -7.19238,
+     -48.2044
+    ],
+    "Gurupi": [
+     -11.7279,
+     -49.068
+    ],
+    "Santa Cruz-AC": [
+     -9.97499,
+     -67.8243
+    ],
+    "ASA": [
+     -9.75487,
+     -36.6615
+    ],
+    "CRB": [
+     -9.66599,
+     -35.735
+    ],
+    "CSA": [
+     -9.66599,
+     -35.735
+    ],
+    "Santos-AP": [
+     0.034934,
+     -51.0694
+    ],
+    "Amazonas": [
+     -3.11866,
+     -60.0212
+    ],
+    "Manaus": [
+     -3.11866,
+     -60.0212
+    ],
+    "Manauara": [
+     -3.11866,
+     -60.0212
+    ],
+    "Nacional-AM": [
+     -3.11866,
+     -60.0212
+    ],
+    "Jacuipense": [
+     -11.8067,
+     -39.3818
+    ],
+    "Juazeirense": [
+     -9.41622,
+     -40.5033
+    ],
+    "Ceará": [
+     -3.71664,
+     -38.5423
+    ],
+    "Floresta": [
+     -3.71664,
+     -38.5423
+    ],
+    "Ferroviário": [
+     -3.71664,
+     -38.5423
+    ],
+    "Ceilândia": [
+     -15.7795,
+     -47.9297
+    ],
+    "Gama": [
+     -15.7795,
+     -47.9297
+    ],
+    "Porto Vitória": [
+     -20.2632,
+     -40.4165
+    ],
+    "Goiás": [
+     -16.6864,
+     -49.2643
+    ],
+    "Sampaio Corrêa": [
+     -2.53874,
+     -44.2825
+    ],
+    "Maranhão": [
+     -2.53874,
+     -44.2825
+    ],
+    "IAPE": [
+     -2.53874,
+     -44.2825
+    ],
+    "Cuiabá": [
+     -15.601,
+     -56.0974
+    ],
+    "Mixto": [
+     -15.601,
+     -56.0974
+    ],
+    "Operário-MS": [
+     -20.4486,
+     -54.6295
+    ],
+    "América-MG": [
+     -19.9102,
+     -43.9266
+    ],
+    "Tombense": [
+     -20.9086,
+     -42.0228
+    ],
+    "Pouso Alegre": [
+     -22.2266,
+     -45.9389
+    ],
+    "Remo": [
+     -1.4554,
+     -48.4898
+    ],
+    "Botafogo-PB": [
+     -7.11509,
+     -34.8641
+    ],
+    "Sousa": [
+     -6.75148,
+     -38.2311
+    ],
+    "Treze": [
+     -7.22196,
+     -35.8731
+    ],
+    "Operário-PR": [
+     -25.0916,
+     -50.1668
+    ],
+    "Londrina": [
+     -23.304,
+     -51.1691
+    ],
+    "Azuriz": [
+     -26.2292,
+     -52.6706
+    ],
+    "Náutico": [
+     -8.04666,
+     -34.8771
+    ],
+    "Retrô": [
+     -8.02351,
+     -34.9782
+    ],
+    "Santa Cruz": [
+     -8.04666,
+     -34.8771
+    ],
+    "Fluminense-PI": [
+     -5.09194,
+     -42.8034
+    ],
+    "Piauí": [
+     -5.09194,
+     -42.8034
+    ],
+    "Botafogo": [
+     -22.9129,
+     -43.2003
+    ],
+    "Volta Redonda": [
+     -22.5202,
+     -44.0996
+    ],
+    "Nova Iguaçu": [
+     -22.7556,
+     -43.4603
+    ],
+    "ABC": [
+     -5.79357,
+     -35.1986
+    ],
+    "América-RN": [
+     -5.79357,
+     -35.1986
+    ],
+    "Guaporé": [
+     -11.7271,
+     -61.7714
+    ],
+    "Internacional": [
+     -30.0318,
+     -51.2065
+    ],
+    "Ypiranga-RS": [
+     -27.6364,
+     -52.2697
+    ],
+    "Caxias": [
+     -29.1629,
+     -51.1792
+    ],
+    "São Luiz-RS": [
+     -28.388,
+     -53.92
+    ],
+    "São Raimundo-RR": [
+     2.82384,
+     -60.6753
+    ],
+    "GAS": [
+     2.82384,
+     -60.6753
+    ],
+    "Chapecoense": [
+     -27.1004,
+     -52.6152
+    ],
+    "Barra-SC": [
+     -26.9926,
+     -48.6352
+    ],
+    "Botafogo-SP": [
+     -21.1699,
+     -47.8099
+    ],
+    "Guarani": [
+     -22.9053,
+     -47.0659
+    ],
+    "Portuguesa-SP": [
+     -23.5329,
+     -46.6395
+    ],
+    "Confiança": [
+     -10.9091,
+     -37.0677
+    ],
+    "Itabaiana": [
+     -10.6826,
+     -37.4273
+    ],
+    "Sergipe": [
+     -10.9091,
+     -37.0677
+    ],
+    "Tocantinópolis": [
+     -6.32447,
+     -47.4224
+    ],
+    "Sport": [
+     -8.04666,
+     -34.8771
+    ],
+    "Paysandu": [
+     -1.4554,
+     -48.4898
+    ],
+    "Anápolis": [
+     -16.3281,
+     -48.953
+    ],
+    "Avaí": [
+     -27.5945,
+     -48.5477
+    ],
+    "Maringá": [
+     -23.4205,
+     -51.9333
+    ],
+    "Uberlândia": [
+     -18.9141,
+     -48.2749
+    ],
+    "Criciúma": [
+     -28.6723,
+     -49.3729
+    ],
+    "Atlético-GO": [
+     -16.6864,
+     -49.2643
+    ]
+   },
+   "rnc": {
+    "Athletico-PR": 12468,
+    "Atlético-MG": 13690,
+    "Bahia": 12516,
+    "Corinthians": 14206,
+    "Coritiba": 7611,
+    "Cruzeiro": 12795,
+    "Flamengo": 15832,
+    "Fluminense": 12894,
+    "Fortaleza": 9424,
+    "Grêmio": 11765,
+    "Juventude": 8798,
+    "Mirassol": 7854,
+    "Novorizontino": 5609,
+    "Palmeiras": 15480,
+    "Red Bull Bragantino": 10248,
+    "Santos": 10272,
+    "São Paulo": 12442,
+    "Vasco": 12950,
+    "Vila Nova": 5128,
+    "Vitória": 9390,
+    "Galvez": 305,
+    "Rio Branco-AC": 317,
+    "CSE": 559,
+    "Oratório": 480,
+    "Porto-BA": 380,
+    "Jequié": 304,
+    "Icasa": 76,
+    "Vitória-ES": 407,
+    "Serra": 153,
+    "ABECAT": 255,
+    "Luverdense": 512,
+    "URT": 76,
+    "Castanhal": 326,
+    "Cametá": 153,
+    "São Joseense": 357,
+    "Paraná": 84,
+    "Decisão": 255,
+    "Madureira": 505,
+    "Boavista": 429,
+    "Potiguar de Mossoró": 261,
+    "Ji-Paraná": 200,
+    "Novo Hamburgo": 255,
+    "Baré": 50,
+    "Marcílio Dias": 685,
+    "Primavera-SP": 125,
+    "União Araguainense": 404,
+    "ASA": 1374,
+    "CRB": 6489,
+    "CSA": 2876,
+    "Amazonas": 3387,
+    "Manaus": 1545,
+    "Manauara": 1044,
+    "Nacional-AM": 595,
+    "Jacuipense": 1692,
+    "Juazeirense": 888,
+    "Ceará": 6784,
+    "Floresta": 1904,
+    "Ferroviário": 1529,
+    "Ceilândia": 1159,
+    "Gama": 500,
+    "Porto Vitória": 329,
+    "Goiás": 6508,
+    "Sampaio Corrêa": 2033,
+    "Maranhão": 1628,
+    "IAPE": 305,
+    "Cuiabá": 5651,
+    "Mixto": 890,
+    "Operário-MS": 1086,
+    "América-MG": 5853,
+    "Tombense": 2568,
+    "Pouso Alegre": 1058,
+    "Remo": 6191,
+    "Botafogo-PB": 2551,
+    "Sousa": 1476,
+    "Treze": 788,
+    "Operário-PR": 5371,
+    "Londrina": 3431,
+    "Azuriz": 736,
+    "Náutico": 3267,
+    "Retrô": 2355,
+    "Santa Cruz": 1455,
+    "Fluminense-PI": 986,
+    "Piauí": 305,
+    "Botafogo": 12264,
+    "Volta Redonda": 3270,
+    "Nova Iguaçu": 1879,
+    "ABC": 2375,
+    "América-RN": 1789,
+    "Guaporé": 400,
+    "Internacional": 10957,
+    "Ypiranga-RS": 2686,
+    "Caxias": 2190,
+    "São Luiz-RS": 920,
+    "São Raimundo-RR": 861,
+    "GAS": 759,
+    "Chapecoense": 6347,
+    "Barra-SC": 2123,
+    "Botafogo-SP": 4059,
+    "Guarani": 2767,
+    "Portuguesa-SP": 1148,
+    "Confiança": 3081,
+    "Itabaiana": 1424,
+    "Sergipe": 944,
+    "Tocantinópolis": 1231,
+    "Sport": 6057,
+    "Paysandu": 4472,
+    "Anápolis": 1850,
+    "Avaí": 4226,
+    "Maringá": 3083,
+    "Uberlândia": 954,
+    "Criciúma": 5542,
+    "Atlético-GO": 6996
+   },
    "times": [
+    "Galvez",
+    "Rio Branco-AC",
+    "CSE",
+    "Oratório",
+    "São José-AP",
+    "Porto-BA",
+    "Jequié",
+    "Icasa",
+    "Sobradinho",
+    "Vitória-ES",
+    "Serra",
     "ABECAT",
     "Anapolina",
-    "Atlético Piauiense",
-    "Bangu",
-    "Baré",
+    "Luverdense",
+    "Sport Sinop",
     "Bataguassu",
+    "Naviraiense",
+    "URT",
+    "North",
+    "Castanhal",
     "Cametá",
     "Capitão Poço",
-    "Capivariano",
+    "São Joseense",
+    "Paraná",
     "Decisão",
-    "Guaporé",
-    "Gurupi",
-    "IAPE",
-    "Jequié",
-    "Ji-Paraná",
-    "North",
-    "Novo Hamburgo",
-    "Piauí",
-    "Porto-BA",
-    "Potiguar de Mossoró",
-    "Primavera-SP",
-    "Rondoniense",
-    "Santa Cruz-AC",
-    "Santos-AP",
-    "São José-AP",
-    "Serra",
-    "Sobradinho",
-    "Sport Sinop",
-    "União São João",
-    "URT",
-    "Vaga em aberto (CE, Taça Fares Lopes)",
-    "Vaga em aberto (MS, Copa MS)",
-    "Vaga em aberto (MT, Copa FMF)",
-    "Vaga em aberto (PB, Copa Paraíba)",
-    "Vaga em aberto (PR, Copa Paraná)",
-    "Vaga em aberto (SC, Copa Santa Catarina)",
-    "ABC",
-    "Amazonas",
-    "América-MG",
-    "América-RN",
-    "ASA",
-    "Atlético-GO",
-    "Azuriz",
-    "Barra-SC",
+    "Atlético Piauiense",
+    "Madureira",
     "Boavista",
-    "Botafogo",
-    "Botafogo-PB",
-    "Botafogo-SP",
-    "Castanhal",
-    "Caxias",
-    "Ceará",
-    "Ceilândia",
-    "Chapecoense",
-    "Confiança",
+    "Bangu",
+    "Potiguar de Mossoró",
+    "Ji-Paraná",
+    "Rondoniense",
+    "Novo Hamburgo",
+    "Baré",
+    "Marcílio Dias",
+    "Primavera-SP",
+    "Capivariano",
+    "União São João",
+    "União Araguainense",
+    "Gurupi",
+    "Santa Cruz-AC",
+    "ASA",
     "CRB",
-    "Criciúma",
     "CSA",
-    "CSE",
-    "Ferroviário",
-    "Floresta",
-    "Fluminense-PI",
-    "Galvez",
-    "Gama",
-    "GAS",
-    "Goiás",
-    "Guarani",
-    "Internacional",
-    "Itabaiana",
+    "Santos-AP",
+    "Amazonas",
+    "Manaus",
+    "Manauara",
+    "Nacional-AM",
     "Jacuipense",
     "Juazeirense",
-    "Londrina",
-    "Luverdense",
-    "Madureira",
-    "Manauara",
-    "Manaus",
-    "Maranhão",
-    "Mixto",
-    "Nacional-AM",
-    "Náutico",
-    "Nova Iguaçu",
-    "Operário-MS",
-    "Operário-PR",
-    "Oratório",
+    "Ceará",
+    "Floresta",
+    "Ferroviário",
+    "Ceilândia",
+    "Gama",
     "Porto Vitória",
-    "Portuguesa-SP",
+    "Goiás",
+    "Sampaio Corrêa",
+    "Maranhão",
+    "IAPE",
+    "Cuiabá",
+    "Mixto",
+    "Operário-MS",
+    "América-MG",
+    "Tombense",
     "Pouso Alegre",
     "Remo",
+    "Botafogo-PB",
+    "Sousa",
+    "Treze",
+    "Operário-PR",
+    "Londrina",
+    "Azuriz",
+    "Náutico",
     "Retrô",
-    "Rio Branco-AC",
-    "Sampaio Corrêa",
     "Santa Cruz",
-    "São Joseense",
+    "Fluminense-PI",
+    "Piauí",
+    "Botafogo",
+    "Volta Redonda",
+    "Nova Iguaçu",
+    "ABC",
+    "América-RN",
+    "Guaporé",
+    "Internacional",
+    "Ypiranga-RS",
+    "Caxias",
     "São Luiz-RS",
     "São Raimundo-RR",
+    "GAS",
+    "Chapecoense",
+    "Barra-SC",
+    "Botafogo-SP",
+    "Guarani",
+    "Portuguesa-SP",
+    "Confiança",
+    "Itabaiana",
     "Sergipe",
-    "Sousa",
     "Tocantinópolis",
-    "Tombense",
-    "União Araguainense",
-    "Vitória-ES",
-    "Volta Redonda",
-    "Ypiranga-RS",
+    "Sport",
+    "Paysandu",
     "Anápolis",
     "Avaí",
     "Maringá",
-    "Paysandu",
-    "Sport",
     "Uberlândia",
-    "Athletico-PR",
-    "Atlético-MG",
+    "Criciúma",
+    "Atlético-GO",
+    "Flamengo",
+    "Palmeiras",
+    "Cruzeiro",
+    "Fluminense",
     "Bahia",
+    "Athletico-PR",
+    "Santos",
+    "Red Bull Bragantino",
+    "Vasco",
+    "Atlético-MG",
+    "São Paulo",
     "Corinthians",
     "Coritiba",
-    "Cruzeiro",
-    "Flamengo",
-    "Fluminense",
-    "Fortaleza",
+    "Vitória",
     "Grêmio",
-    "Juventude",
     "Mirassol",
     "Novorizontino",
-    "Palmeiras",
-    "Red Bull Bragantino",
-    "Santos",
-    "São Paulo",
-    "Vasco",
+    "Juventude",
     "Vila Nova",
-    "Vitória"
+    "Fortaleza"
    ],
-   "tabela": null
+   "tabela": [
+    {
+     "casa": "Vitória-ES",
+     "fora": "Porto-BA",
+     "rodada": 1,
+     "data": "2027-01-06",
+     "fase": "fase1",
+     "nome": "1ª fase"
+    },
+    {
+     "casa": "Ji-Paraná",
+     "fora": "Galvez",
+     "rodada": 1,
+     "data": "2027-01-06",
+     "fase": "fase1",
+     "nome": "1ª fase"
+    },
+    {
+     "casa": "Luverdense",
+     "fora": "Gurupi",
+     "rodada": 1,
+     "data": "2027-01-06",
+     "fase": "fase1",
+     "nome": "1ª fase"
+    },
+    {
+     "casa": "Rondoniense",
+     "fora": "Rio Branco-AC",
+     "rodada": 1,
+     "data": "2027-01-06",
+     "fase": "fase1",
+     "nome": "1ª fase"
+    },
+    {
+     "casa": "Castanhal",
+     "fora": "São José-AP",
+     "rodada": 1,
+     "data": "2027-01-06",
+     "fase": "fase1",
+     "nome": "1ª fase"
+    },
+    {
+     "casa": "Icasa",
+     "fora": "Decisão",
+     "rodada": 1,
+     "data": "2027-01-06",
+     "fase": "fase1",
+     "nome": "1ª fase"
+    },
+    {
+     "casa": "Cametá",
+     "fora": "Oratório",
+     "rodada": 1,
+     "data": "2027-01-06",
+     "fase": "fase1",
+     "nome": "1ª fase"
+    },
+    {
+     "casa": "CSE",
+     "fora": "Potiguar de Mossoró",
+     "rodada": 1,
+     "data": "2027-01-06",
+     "fase": "fase1",
+     "nome": "1ª fase"
+    },
+    {
+     "casa": "ABECAT",
+     "fora": "Baré",
+     "rodada": 1,
+     "data": "2027-01-06",
+     "fase": "fase1",
+     "nome": "1ª fase"
+    },
+    {
+     "casa": "União Araguainense",
+     "fora": "Sport Sinop",
+     "rodada": 1,
+     "data": "2027-01-06",
+     "fase": "fase1",
+     "nome": "1ª fase"
+    },
+    {
+     "casa": "Paraná",
+     "fora": "Novo Hamburgo",
+     "rodada": 1,
+     "data": "2027-01-06",
+     "fase": "fase1",
+     "nome": "1ª fase"
+    },
+    {
+     "casa": "Capitão Poço",
+     "fora": "Atlético Piauiense",
+     "rodada": 1,
+     "data": "2027-01-06",
+     "fase": "fase1",
+     "nome": "1ª fase"
+    },
+    {
+     "casa": "Jequié",
+     "fora": "North",
+     "rodada": 1,
+     "data": "2027-01-06",
+     "fase": "fase1",
+     "nome": "1ª fase"
+    },
+    {
+     "casa": "Capivariano",
+     "fora": "Bataguassu",
+     "rodada": 1,
+     "data": "2027-01-06",
+     "fase": "fase1",
+     "nome": "1ª fase"
+    },
+    {
+     "casa": "Sobradinho",
+     "fora": "Anapolina",
+     "rodada": 1,
+     "data": "2027-01-06",
+     "fase": "fase1",
+     "nome": "1ª fase"
+    },
+    {
+     "casa": "Madureira",
+     "fora": "Serra",
+     "rodada": 1,
+     "data": "2027-01-06",
+     "fase": "fase1",
+     "nome": "1ª fase"
+    },
+    {
+     "casa": "Naviraiense",
+     "fora": "São Joseense",
+     "rodada": 1,
+     "data": "2027-01-06",
+     "fase": "fase1",
+     "nome": "1ª fase"
+    },
+    {
+     "casa": "Bangu",
+     "fora": "União São João",
+     "rodada": 1,
+     "data": "2027-01-06",
+     "fase": "fase1",
+     "nome": "1ª fase"
+    },
+    {
+     "casa": "URT",
+     "fora": "Boavista",
+     "rodada": 1,
+     "data": "2027-01-06",
+     "fase": "fase1",
+     "nome": "1ª fase"
+    },
+    {
+     "casa": "Marcílio Dias",
+     "fora": "Primavera-SP",
+     "rodada": 1,
+     "data": "2027-01-06",
+     "fase": "fase1",
+     "nome": "1ª fase"
+    }
+   ]
   },
   {
    "id": "LIB",

@@ -90,8 +90,8 @@ test('Supercopa e Recopa: os jogos marcados com as chances, sem fases nem mata-m
 });
 
 test('Série D e copas: aviso de projeção sobre projeção em todas as seções, e as telas próprias de cada uma', () => {
-  for (const id of ['D', 'CB', 'LIB', 'SULA']) for (const s of ['projecao', 'jogos', 'matamata', 'temporada', 'evolucao']) { const t = tela({ comp: id, secao: s }); assert.ok(t.includes('Projeção sobre projeção') && !t.includes('ainda sem números'), `${id} ${s}`); }
-  for (const id of ['A', 'B', 'C', 'A1', 'A2']) assert.ok(!tela({ comp: id }).includes('Projeção sobre projeção'), id);
+  for (const id of ['D', 'LIB', 'SULA']) for (const s of ['projecao', 'jogos', 'matamata', 'temporada', 'evolucao']) { const t = tela({ comp: id, secao: s }); assert.ok(t.includes('Projeção sobre projeção') && !t.includes('ainda sem números'), `${id} ${s}`); }
+  for (const id of ['A', 'B', 'C', 'CB', 'A1', 'A2']) assert.ok(!tela({ comp: id }).includes('Projeção sobre projeção'), id);
   const d = tela({ comp: 'D' });
   for (const x of ['Todos os grupos', 'Grupo A1', 'Top 4', 'Oit.', 'Quar.', 'Acesso', 'Ordem pela chance de acesso', 'Em que posição do grupo cada um termina', 'Passa do grupo: o 4º faz', 'Antes da tabela oficial', 'app de 2026']) assert.ok(d.includes(x), 'D: ' + x);
   const dj = tela({ comp: 'D', secao: 'jogos', favorito: 'Portuguesa-SP' }), linhasDj = app.renderizar({ comp: 'D', secao: 'jogos', favorito: 'Portuguesa-SP' }).match(/<th scope="row" class="clube"><span class="nome-clube">(?:<img[^>]*>|<span class="escudo[^"]*"[^>]*><\/span>)<span class="n">[^<]+/g).map(x => x.split('>').at(-1));
@@ -102,11 +102,15 @@ test('Série D e copas: aviso de projeção sobre projeção em todas as seçõe
   const dt = tela({ comp: 'D', secao: 'temporada' });
   assert.ok(dt.includes('Campeão:') && dt.includes('Sobem:') && dt.includes('Grupo A16') && dt.includes('32 confrontos') && dt.includes('Os 480 jogos dos grupos') && !dt.includes('Classificação da fase de liga'));
   const cb = tela({ comp: 'CB' });
-  for (const x of ['Antes do sorteio oficial', 'Oit.', 'Quar.', 'Semi', 'Final', 'Título', 'Ordem por quem vai mais longe', 'Série A', 'confrontos sorteados de novo', 'cresce a cada data de jogo da copa']) assert.ok(cb.includes(x), 'CB: ' + x);
+  for (const x of ['1ª fase sorteada pela CBF', 'Oit.', 'Quar.', 'Semi', 'Final', 'Título', 'Ordem por quem vai mais longe', 'Série A', 'confrontos da 2ª fase em diante sorteados de novo', 'cresce a cada data de jogo da copa']) assert.ok(cb.includes(x), 'CB: ' + x);
   assert.ok(!cb.includes('Pts') && !cb.includes('Quantos pontos bastam') && !cb.includes('Em que posição'), 'copa sem grupos não tem pontos nem posições');
   const cbt = tela({ comp: 'CB', secao: 'temporada' });
-  for (const x of ['1ª fase: 18 confrontos', '2ª fase: 42 confrontos', '5ª fase: 16 confrontos', 'Semifinal: 2 confrontos', 'Final: ', 'Os confrontos desta temporada também foram sorteados']) assert.ok(cbt.includes(x), 'CB temporada: ' + x);
-  assert.ok(tela({ comp: 'CB', secao: 'jogos' }).includes('Os confrontos ainda não foram sorteados'));
+  for (const x of ['1ª fase: 20 confrontos', '2ª fase: 40 confrontos', '5ª fase: 16 confrontos', 'Semifinal: 2 confrontos', 'Final: ', 'Da 2ª fase em diante, os confrontos desta temporada também foram sorteados']) assert.ok(cbt.includes(x), 'CB temporada: ' + x);
+  const cbj = tela({ comp: 'CB', secao: 'jogos' });
+  for (const x of ['Os 20 jogos da 1ª fase', 'Vitória-ES', 'Porto-BA', '1ª fase, ', '06/01', 'Os jogos']) assert.ok(cbj.includes(x), 'CB jogos: ' + x);
+  assert.ok(!cbj.includes('Os confrontos ainda não foram sorteados') && !cbj.includes('Rodada 1 de 1'));
+  const cbf = tela({ comp: 'CB', secao: 'classificacao' });
+  for (const x of ['Como sai cada confronto', '40 clubes', '60 clubes', '8 clubes', 'a até 800 km', 'regulamento de 2027']) assert.ok(cbf.includes(x), 'CB fases: ' + x);
   const lib = tela({ comp: 'LIB' });
   for (const x of ['Brasileiros', 'Argentina', 'Bolívia', 'Em que posição do grupo cada um termina', 'Passa do grupo: o 2º faz', 'a cada quilômetro que o visitante sobe', 'Boca Juniors']) assert.ok(lib.includes(x), 'LIB: ' + x);
   const lt = tela({ comp: 'LIB', secao: 'temporada' });
@@ -159,7 +163,7 @@ test('o que a tela ganhou em 04/12: sigla do estado, ordenar pelo cabeçalho, o 
   for (const c of ['Clube', 'Pts', 'Título', 'Lib.', 'Queda']) assert.ok(new RegExp(`<button type="button" class="ord">${c}</button>`).test(a), 'cabeçalho que ordena: ' + c);
   assert.ok(ta.includes('Toque no título de uma coluna para ordenar por ela'));
   for (const id of ['B', 'C', 'D', 'CB', 'LIB', 'SULA', 'A1', 'A2']) assert.ok(app.renderizar({ comp: id }).includes('class="ord"'), id + ': cabeçalho que ordena');
-  assert.ok(app.renderizar({ comp: 'CB', secao: 'jogos' }).includes('class="ord"') && app.renderizar({ comp: 'A', secao: 'temporada' }).includes('class="ord"'), 'as outras tabelas também ordenam');
+  assert.ok(app.renderizar({ comp: 'LIB', secao: 'jogos' }).includes('class="ord"') && app.renderizar({ comp: 'A', secao: 'temporada' }).includes('class="ord"'), 'as outras tabelas também ordenam');
   // quantos pontos bastam: o último que se salva, não o primeiro que cai
   assert.ok(ta.includes('Para não cair: o 16º, último a se salvar, faz') && !ta.includes('primeiro a cair'));
   assert.deepEqual(app.PUBLICADA.competicoes.A.cortes.map(c => c.pos), [1, 4, 5, 11, 16]);

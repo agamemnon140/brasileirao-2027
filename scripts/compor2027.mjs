@@ -42,8 +42,8 @@ export const MANUAL = {
   // O agregado empata e a API não traz os pênaltis; a CBF lista o Goiatuba entre os seis que
   // subiram. https://www.cbf.com.br/futebol-brasileiro/noticias/campeonato-brasileiro-serie-c/a/titulo-do-maringa-encerra-ultima-serie-c-com-20-clubes
   'D|GRUPO F03': '20101',
-  // O app de 2026 chama o mesmo clube de dois jeitos em telas diferentes. Nome na projeção da
-  // Copa do Brasil | UF → nome usado aqui (o das séries nacionais e da Série D projetada).
+  // O app de 2026 chama o mesmo clube de dois jeitos em telas diferentes. Nome no app de 2026
+  // (filas e ordens da base de 2028) | UF → nome usado aqui (o das séries nacionais e da Série D projetada).
   apelidos: { 'Barra|SC': 'Barra-SC', 'Ypiranga|RS': 'Ypiranga-RS', 'Rio Branco|AC': 'Rio Branco-AC', 'Potiguar|RN': 'Potiguar de Mossoró', 'União|TO': 'União Araguainense',
     // no Ranking Nacional de Clubes da CBF
     'Rio Branco VN|ES': 'Rio Branco de Venda Nova', 'Nacional|PB': 'Nacional de Patos' },
@@ -233,22 +233,25 @@ export function gerar() {
     if (id) usados.add(id);
     registrar(nome, id, null, { uf: 'SP' });
   }
-  // Copa do Brasil: participantes e fase de entrada projetados pelo app de 2026.
-  const projCB = ler('data/2027/fontes/copa_do_brasil_projetada.json'), entradasCB = { fase1: [], fase2: [], fase3: [], fase5: [] };
-  for (const c of projCB.clubes) {
-    const nome = MANUAL.apelidos[`${c.nome}|${c.uf}`] || c.nome;
-    if (!clubes[nome]) { const id = idDe(nome, c.uf); if (id) usados.add(id); registrar(nome, id, null, { uf: c.uf }); }
-    const fase = c.pSerieA >= 99.95 ? 'fase5' : c.pCriterio2 >= 99.95 ? 'fase3' : c.p2aFase >= 99.95 ? 'fase2' : 'fase1';
-    if ((fase === 'fase5') !== (clubes[nome].serie === 'A')) throw new Error(`compor: ${nome} — a Série A de 2027 do app de 2026 não bate com a deste repositório`);
-    entradasCB[fase].push(nome);
+  // Copa do Brasil: participantes, fase de entrada e sorteio da 1ª fase como a CBF publicou
+  // (fontes/copa_do_brasil_2027.json, digitado). A Série A entra na 5ª fase e sai daqui mesmo.
+  // Clube que ainda não está em clubes.json entra pelo nome, ligado ao id da CBF dentro do estado.
+  const fCB = ler('data/2027/fontes/copa_do_brasil_2027.json'), entradasCB = { ...fCB.entradas };
+  for (const nome of Object.values(fCB.entradas).flat()) {
+    const sede = fCB.sedes[nome];
+    if (!sede) throw new Error(`compor: ${nome} (Copa do Brasil) sem cidade-sede em fontes/copa_do_brasil_2027.json`);
+    if (!clubes[nome]) { const id = idDe(nome, sede.uf); if (id) usados.add(id); registrar(nome, id, null, { uf: sede.uf }); }
+    if (clubes[nome].uf !== sede.uf) throw new Error(`compor: ${nome} é de ${clubes[nome].uf} aqui e de ${sede.uf} na Copa do Brasil`);
+    if (clubes[nome].serie === 'A') throw new Error(`compor: ${nome} é da Série A de 2027 e não pode entrar antes da 5ª fase`);
   }
-  for (const v of projCB.vagasAbertas) {
-    const nome = `Vaga em aberto (${v.uf}${v.copa ? `, ${v.copa.replace(/ 2026$/, '')}` : ''})`;
-    registrar(nome, null, null, { uf: v.uf, vaga: true, premissa: 'Vaga da Copa do Brasil de 2027 que depende de uma copa estadual sem campeão nos dados; entra como clube sem série do estado.' });
-    entradasCB.fase1.push(nome);
-  }
-  const tamCB = Object.values(entradasCB).map(v => v.length).join(',');
-  if (tamCB !== '36,66,6,20') throw new Error(`compor: Copa do Brasil com ${tamCB} clubes por fase de entrada; o esperado é 36,66,6,20`);
+  entradasCB.fase5 = Object.keys(clubes).filter(t => clubes[t].serie === 'A');
+  const tamCB = ['fase1', 'fase2', 'fase3', 'fase5'].map(f => entradasCB[f].length).join(',');
+  if (tamCB !== '40,60,8,20' || new Set(Object.values(entradasCB).flat()).size !== 128) throw new Error(`compor: Copa do Brasil com ${tamCB} clubes por fase de entrada; o regulamento diz 40,60,8,20`);
+  const jogosCB1 = fCB.fase1.jogos;
+  if (jogosCB1.length !== 20 || new Set(jogosCB1.flat()).size !== 40 || jogosCB1.flat().some(t => !entradasCB.fase1.includes(t))) throw new Error('compor: o sorteio da 1ª fase da Copa do Brasil não cobre os 40 clubes dela');
+  if (jogosCB1.some(([a, b]) => clubes[a].uf === clubes[b].uf)) throw new Error('compor: 1ª fase da Copa do Brasil com dois clubes do mesmo estado');
+  const semRnc = Object.keys(fCB.rnc2027.pontos).filter(t => !Object.values(entradasCB).flat().includes(t));
+  if (semRnc.length) throw new Error(`compor: pontos do RNC 2027 de quem não joga a Copa do Brasil: ${semRnc.join(', ')}`);
   // Libertadores e Sul-Americana: participantes de fontes/continentais_participantes.json.
   // Casa de quem ainda é vaga: as casas dos clubes do país nas copas de 2022 a 2026.
   const cont = ler('data/2027/fontes/continentais_participantes.json'), casas = {};
@@ -308,9 +311,11 @@ export function gerar() {
   if (R.campeaoDaLibertadores !== rkC.campeaoDaLibertadores) throw new Error('compor: o campeão da Libertadores da Recopa não bate com o de fontes/ranking_conmebol.json');
   for (const [t, pais] of rkC.ranking) { const c = clubes[t]; if (c && (c.pais || 'BRA') !== pais) throw new Error(`compor: ${t} é de ${c.pais || 'BRA'} aqui e de ${pais} no ranking da Conmebol`); }
   const golsCB = defs.find(d => d.id === 'CB').gols;
-  const extras = { D: { grupos: gruposD }, CB: { entradas: entradasCB }, LIB: { gols: golsCont, altitude, entradas: entradasLIB, potes: potesDe(timesLIB, rkC.campeaoDaLibertadores) }, SULA: { gols: golsCont, altitude, entradas: entradasSULA, potes: potesDe([...timesSULA, ...timesLIB]) },
+  const sedesCB = Object.fromEntries(Object.entries(fCB.sedes).map(([t, x]) => [t, [x.lat, x.lon]]));
+  const extras = { D: { grupos: gruposD }, CB: { entradas: entradasCB, sedes: sedesCB, rnc: fCB.rnc2027.pontos }, LIB: { gols: golsCont, altitude, entradas: entradasLIB, potes: potesDe(timesLIB, rkC.campeaoDaLibertadores) }, SULA: { gols: golsCont, altitude, entradas: entradasSULA, potes: potesDe([...timesSULA, ...timesLIB]) },
     SUPER: { gols: golsCB, entradas: { final: super_ } }, RECOPA: { gols: golsCont, altitude, entradas: { final: recopa } } };
-  const tabelas = { A1: tabA1.rodadas.flatMap(r => r.jogos.map(([casa, fora]) => ({ casa, fora, rodada: r.rodada, data: r.data }))), SUPER: tabelaSuper, RECOPA: tabelaRecopa };
+  const tabelas = { A1: tabA1.rodadas.flatMap(r => r.jogos.map(([casa, fora]) => ({ casa, fora, rodada: r.rodada, data: r.data }))), SUPER: tabelaSuper, RECOPA: tabelaRecopa,
+    CB: jogosCB1.map(([casa, fora]) => ({ casa, fora, rodada: 1, data: fCB.fase1.data, fase: 'fase1', nome: '1ª fase' })) };
   const datasDasDecisoes = { SUPER: calF.supercopa, RECOPA: calF.recopa };
   for (const id of Object.keys(datasDasDecisoes)) { const d = defs.find(x => x.id === id); if (d.fases.length !== 1 || d.fases[0].datas.join() !== datasDasDecisoes[id].join()) throw new Error(`compor: as datas da ${d.nome} na definição não batem com o calendário da CBF`); }
   // Datas-base do calendário da CBF (fontes/calendario_cbf.json), para o sorteio único da forma
@@ -318,6 +323,7 @@ export function gerar() {
   // datas das fases das copas. Na Copa do Brasil valem as da 1ª janela; fase que o calendário
   // da CBF não traz (as que não têm brasileiro) fica com a data provisória da definição.
   const cal = ler('data/2027/fontes/calendario_cbf.json');
+  if (cal.copas.CB.find(e => e.fase === 'fase1').data !== fCB.fase1.data) throw new Error('compor: a data da 1ª fase da Copa do Brasil não bate com o calendário da CBF');
   const rod = (serie, de, ate) => Array.from({ length: ate - de + 1 }, (_, k) => { const d = cal.ligas[serie].rodadas[de + k]; if (!d) throw new Error(`compor: o calendário não traz a data ${de + k} da Série ${serie}`); return d; });
   const total = (serie, n) => { const q = Object.keys(cal.ligas[serie].rodadas).length; if (q !== n) throw new Error(`compor: a Série ${serie} tem ${q} datas no calendário; o formato pede ${n}`); };
   const nA = times.A.length, nB = times.B.length, nC = times.C.length, rD = 2 * (gruposD[0].times.length - 1);
