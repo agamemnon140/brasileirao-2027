@@ -3,7 +3,7 @@
  "comp": "CB",
  "ano": 2026,
  "id_campeonato": "1260615",
- "lidoEm": "2026-12-03T15:03:06.082Z",
+ "lidoEm": "2026-12-11T12:07:03.814Z",
  "rodadas": [
   1,
   2
@@ -713,13 +713,13 @@
    "mandante": {
     "id": "20013",
     "nome": "Grêmio",
-    "gols": null,
+    "gols": "1",
     "panaltis": "0"
    },
    "visitante": {
     "id": "20002",
     "nome": "Palmeiras",
-    "gols": null,
+    "gols": "2",
     "panaltis": "0"
    },
    "local": "Mané Garrincha - Brasilia - DF",
@@ -727,7 +727,6 @@
    "data": " 06/12/2026",
    "hora": "16:00",
    "qtd_alteracoes_jogo": 0,
-   "documentos": null,
    "rodada_pedida": 1
   },
   {
