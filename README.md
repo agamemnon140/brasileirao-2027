@@ -10,7 +10,7 @@ decidido estão em [`docs/DECISOES.md`](docs/DECISOES.md); os backtests, em
 | Parte | Situação |
 |---|---|
 | Motor de 2027 (`engine/`) | Força única por clube, partida pela regra do fechamento, todo jogo de toda competição alimenta a força. Paridade com o laço de 2026 verificada |
-| Séries A, B e C; Paulistão A1 e A2 | Com números. O A1 já tem a tabela oficial; as outras estão em projeção pré-tabela |
+| Séries A, B e C; Paulistão A1 e A2 | Com números. A1 e A2 já têm a tabela oficial; as Séries A, B e C estão em projeção pré-tabela |
 | Série D, Libertadores, Sul-Americana | Com números, sobre lista e sorteio projetados: os participantes vêm do app de 2026 e da imprensa, e cada simulação sorteia os confrontos de novo. A tela avisa em todas as seções. Falta a chave oficial, quando sair |
 | Copa do Brasil | Lista oficial (CBF, 07/12/2026), regulamento e sorteio da 1ª fase (10/12): os 20 jogos estão em Jogos, com placar para digitar. Da 2ª à 4ª fase cada simulação sorteia pela proximidade do regulamento (800 km, sem mesmo estado nem dois da Série B na 2ª, os oito da 3ª mandam); na 5ª, os 16 primeiros do ranking da CBF contra os outros 16 |
 | Interface (`app/`) | Dois níveis de navegação, barra fixa (Clube, 2028, Ajustes), "e se" no aparelho, três direções de cor (Gramado é o padrão). Tabelas que ordenam pelo cabeçalho, sigla do estado ao lado do clube, detalhe por clube e por estado na área 2028 |

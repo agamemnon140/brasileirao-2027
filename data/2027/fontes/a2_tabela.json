@@ -1,0 +1,36 @@
+{
+ "_obs": "Tabela da 1ª fase do Paulistão A2 2027 com mandos (time à esquerda manda) e datas-base, da \"Tabela Básica\" da FPF (PDF anexo à página da competição, futebolpaulista.com.br, IdCampeonato 74, exercício 2027), lida pelo navegador do dono em 11/12/2026. Os clubes podiam pedir data e horário até 07/12; as datas são datas-base e podem mudar. Mata-mata, todas as fases em dois jogos: quartas 07/04 e 14/04, semifinais 21/04 e 28/04, final 05/05 e 12/05 (rodadas 16 a 21).",
+ "lidoEm": "2026-12-11",
+ "fonte": "https://futebolpaulista.com.br/Repositorio/Competicao/Tabela/1680/1680_639318072328142126.pdf",
+ "mataMata": {
+  "quartas": [
+   "2027-04-07",
+   "2027-04-14"
+  ],
+  "semis": [
+   "2027-04-21",
+   "2027-04-28"
+  ],
+  "final": [
+   "2027-05-05",
+   "2027-05-12"
+  ]
+ },
+ "rodadas": [
+  { "rodada": 1, "data": "2027-01-17", "jogos": [["Monte Azul", "São José-SP"], ["Inter de Limeira", "Ituano"], ["Portuguesa Santista", "Velo Clube"], ["Linense", "Água Santa"], ["Santo André", "Votuporanguense"], ["Taubaté", "Sertãozinho"], ["Marília", "Ponte Preta"], ["Osasco Sporting", "XV de Piracicaba"]] },
+  { "rodada": 2, "data": "2027-01-24", "jogos": [["Velo Clube", "Inter de Limeira"], ["Votuporanguense", "Portuguesa Santista"], ["XV de Piracicaba", "Santo André"], ["Água Santa", "Monte Azul"], ["Ituano", "Marília"], ["Ponte Preta", "Taubaté"], ["Sertãozinho", "Osasco Sporting"], ["São José-SP", "Linense"]] },
+  { "rodada": 3, "data": "2027-01-27", "jogos": [["Inter de Limeira", "Marília"], ["Portuguesa Santista", "Santo André"], ["Velo Clube", "Sertãozinho"], ["Linense", "Ponte Preta"], ["Votuporanguense", "XV de Piracicaba"], ["Taubaté", "Água Santa"], ["Ituano", "São José-SP"], ["Osasco Sporting", "Monte Azul"]] },
+  { "rodada": 4, "data": "2027-01-31", "jogos": [["Monte Azul", "Taubaté"], ["Santo André", "Inter de Limeira"], ["XV de Piracicaba", "Linense"], ["Água Santa", "Velo Clube"], ["Marília", "Votuporanguense"], ["Ponte Preta", "Osasco Sporting"], ["Sertãozinho", "Ituano"], ["São José-SP", "Portuguesa Santista"]] },
+  { "rodada": 5, "data": "2027-02-07", "jogos": [["Portuguesa Santista", "Marília"], ["Velo Clube", "Santo André"], ["Linense", "Monte Azul"], ["Votuporanguense", "Osasco Sporting"], ["Taubaté", "Inter de Limeira"], ["Água Santa", "XV de Piracicaba"], ["Ituano", "Ponte Preta"], ["Sertãozinho", "São José-SP"]] },
+  { "rodada": 6, "data": "2027-02-10", "jogos": [["Monte Azul", "Ituano"], ["Inter de Limeira", "Portuguesa Santista"], ["Santo André", "Taubaté"], ["XV de Piracicaba", "Velo Clube"], ["Marília", "Água Santa"], ["Osasco Sporting", "Linense"], ["Ponte Preta", "Sertãozinho"], ["São José-SP", "Votuporanguense"]] },
+  { "rodada": 7, "data": "2027-02-14", "jogos": [["Monte Azul", "Marília"], ["Linense", "Inter de Limeira"], ["Votuporanguense", "Velo Clube"], ["Ituano", "Portuguesa Santista"], ["Osasco Sporting", "Taubaté"], ["Ponte Preta", "Água Santa"], ["Sertãozinho", "Santo André"], ["São José-SP", "XV de Piracicaba"]] },
+  { "rodada": 8, "data": "2027-02-17", "jogos": [["Inter de Limeira", "Monte Azul"], ["Portuguesa Santista", "Sertãozinho"], ["Velo Clube", "Ituano"], ["Votuporanguense", "Ponte Preta"], ["Santo André", "Osasco Sporting"], ["Taubaté", "Linense"], ["XV de Piracicaba", "Marília"], ["Água Santa", "São José-SP"]] },
+  { "rodada": 9, "data": "2027-02-21", "jogos": [["Monte Azul", "Votuporanguense"], ["Linense", "Portuguesa Santista"], ["Ituano", "XV de Piracicaba"], ["Marília", "Velo Clube"], ["Osasco Sporting", "Inter de Limeira"], ["Ponte Preta", "Santo André"], ["Sertãozinho", "Água Santa"], ["São José-SP", "Taubaté"]] },
+  { "rodada": 10, "data": "2027-02-28", "jogos": [["Inter de Limeira", "São José-SP"], ["Portuguesa Santista", "Osasco Sporting"], ["Velo Clube", "Monte Azul"], ["Votuporanguense", "Sertãozinho"], ["Santo André", "Linense"], ["Taubaté", "Marília"], ["XV de Piracicaba", "Ponte Preta"], ["Água Santa", "Ituano"]] },
+  { "rodada": 11, "data": "2027-03-03", "jogos": [["Monte Azul", "Santo André"], ["Linense", "Votuporanguense"], ["Água Santa", "Inter de Limeira"], ["Ituano", "Taubaté"], ["Marília", "Osasco Sporting"], ["Ponte Preta", "Portuguesa Santista"], ["Sertãozinho", "XV de Piracicaba"], ["São José-SP", "Velo Clube"]] },
+  { "rodada": 12, "data": "2027-03-07", "jogos": [["Inter de Limeira", "Sertãozinho"], ["Portuguesa Santista", "Monte Azul"], ["Velo Clube", "Linense"], ["Votuporanguense", "Ituano"], ["Santo André", "Marília"], ["XV de Piracicaba", "Taubaté"], ["Osasco Sporting", "Água Santa"], ["Ponte Preta", "São José-SP"]] },
+  { "rodada": 13, "data": "2027-03-10", "jogos": [["Velo Clube", "Ponte Preta"], ["Taubaté", "Portuguesa Santista"], ["XV de Piracicaba", "Inter de Limeira"], ["Água Santa", "Votuporanguense"], ["Ituano", "Osasco Sporting"], ["Marília", "Linense"], ["Sertãozinho", "Monte Azul"], ["São José-SP", "Santo André"]] },
+  { "rodada": 14, "data": "2027-03-14", "jogos": [["Monte Azul", "XV de Piracicaba"], ["Inter de Limeira", "Ponte Preta"], ["Portuguesa Santista", "Água Santa"], ["Linense", "Sertãozinho"], ["Santo André", "Ituano"], ["Taubaté", "Votuporanguense"], ["Marília", "São José-SP"], ["Osasco Sporting", "Velo Clube"]] },
+  { "rodada": 15, "data": "2027-03-20", "jogos": [["Velo Clube", "Taubaté"], ["Votuporanguense", "Inter de Limeira"], ["XV de Piracicaba", "Portuguesa Santista"], ["Água Santa", "Santo André"], ["Ituano", "Linense"], ["Ponte Preta", "Monte Azul"], ["Sertãozinho", "Marília"], ["São José-SP", "Osasco Sporting"]] }
+ ]
+}

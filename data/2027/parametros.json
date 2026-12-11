@@ -1,18 +1,18 @@
 {
- "_obs": "Parâmetros do fechamento de 03/12/2026 (docs/DECISOES.md): cópia de eval/out/consolidado.json, campo parametros2027, que sai de `node eval/consolidado.mjs`. Não editar à mão: o teste exige que os dois sejam iguais. Força em ρ (ataque = e^ρ, defesa = e^−ρ).",
+ "_obs": "Parâmetros do fechamento de 03/12/2026, refeito em 11/12/2026 sem o degrau paulista da Série B (docs/DECISOES.md): cópia de eval/out/consolidado.json, campo parametros2027, que sai de `node eval/consolidado.mjs`. Não editar à mão: o teste exige que os dois sejam iguais. Força em ρ (ataque = e^ρ, defesa = e^−ρ).",
  "degrau": {
-  "B": -0.427,
-  "C": -0.483,
-  "D": -0.835,
-  "N": -1.092
+  "B": -0.433,
+  "C": -0.479,
+  "D": -0.832,
+  "N": -1.09
  },
  "serieA": {
-  "memoria": 0.309,
+  "memoria": 0.31,
   "promovido": -0.112
  },
  "serieB": {
-  "g12": 0.263,
-  "rebaixado": 0.045
+  "g12": 0.262,
+  "rebaixado": 0.047
  },
  "serieD": {
   "rebaixado": 0.065,
@@ -24,39 +24,39 @@
   "AM": -0.023,
   "AP": -0.222,
   "BA": 0.001,
-  "CE": -0.001,
+  "CE": -0.002,
   "DF": 0.198,
   "ES": 0.089,
   "GO": 0.111,
   "MA": -0.038,
   "MG": 0.049,
-  "MS": -0.005,
+  "MS": -0.004,
   "MT": 0.08,
   "PA": -0.069,
   "PB": 0.065,
   "PE": 0.094,
   "PI": -0.078,
-  "PR": 0.122,
+  "PR": 0.123,
   "RJ": 0.081,
   "RN": 0.038,
-  "RO": -0.098,
-  "RR": -0.252,
-  "RS": 0.071,
+  "RO": -0.099,
+  "RR": -0.253,
+  "RS": 0.072,
   "SC": 0.138,
   "SE": 0.073,
   "SP": 0,
   "TO": -0.108
  },
  "paulista": {
-  "B": -0.016,
-  "C": 0.097,
-  "D": 0.286,
-  "N": 0.457
+  "B": 0,
+  "C": 0.098,
+  "D": 0.288,
+  "N": 0.462
  },
- "descontoSerieANoPaulistao": -0.189,
+ "descontoSerieANoPaulistao": -0.182,
  "copaDoBrasil": {
   "total": 2.1,
-  "pesoCasaPelosGols": 0.612,
+  "pesoCasaPelosGols": 0.611,
   "pesoCasaAdotado": 0.6
  },
  "paulistao": {
@@ -64,7 +64,7 @@
   "pesoCasa": 0.563
  },
  "ridgeUf": 10,
- "jogos": 9360,
+ "jogos": 9361,
  "continentais": {
   "total": 2.25,
   "pesoCasa": 0.563,

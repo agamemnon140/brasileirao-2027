@@ -18,7 +18,7 @@ test('clubes.json e competicoes.json estão em dia com o gerador', () => {
   assert.equal(txt('data/2027/base2028.json'), serializar(G.base2028), 'rode `npm run compor`');
 });
 
-test('parametros.json é o fechamento de 03/12/2026, número por número', () => {
+test('parametros.json é o fechamento (03/12/2026, refeito em 11/12 sem o degrau paulista da B), número por número', () => {
   const { _obs, ...p } = P;
   assert.deepEqual(p, ler('eval/out/consolidado.json').parametros2027);
 });
@@ -57,19 +57,20 @@ test('força de partida: a regra dá os números do fechamento', () => {
   assert.equal(rho('Flamengo'), +(P.serieA.memoria * clubes.Flamengo.dev).toFixed(3));
   assert.equal(rho('Atlético-MG'), 0, 'ficou na média da Série A de 2026');
   assert.equal(rho('Fortaleza'), -0.112, 'subiu da B');
-  assert.equal(rho('Botafogo'), +(-0.427 + 0.045 + 0.263).toFixed(3), 'G12 rebaixado: degrau da B, rebaixado e G12');
-  assert.equal(rho('Remo'), +(-0.427 + 0.045).toFixed(3));
-  assert.equal(rho('Criciúma'), -0.427, 'Série B sem ajuste');
-  assert.equal(rho('Santa Cruz'), -0.427, 'promovido à B não tem ajuste');
-  assert.equal(rho('Avaí'), -0.483, 'Série C: nenhum ajuste, nem para o rebaixado');
-  assert.equal(rho('Guarani'), +(-0.483 + 0.097).toFixed(3), 'paulista da Série C');
-  assert.equal(rho('Portuguesa-SP'), +(-0.835 + 0.286).toFixed(3), 'paulista da Série D');
-  assert.equal(rho('Capivariano'), +(-0.835 - 0.035 + 0.286).toFixed(3), 'paulista estreante na Série D');
-  assert.equal(rho('Juventus'), +(-1.092 + 0.457).toFixed(3), 'paulista sem série nacional');
+  assert.equal(rho('Botafogo'), +(-0.433 + 0.047 + 0.262).toFixed(3), 'G12 rebaixado: degrau da B, rebaixado e G12');
+  assert.equal(rho('Remo'), +(-0.433 + 0.047).toFixed(3));
+  assert.equal(rho('Criciúma'), -0.433, 'Série B sem ajuste');
+  assert.equal(rho('Santa Cruz'), -0.433, 'promovido à B não tem ajuste');
+  assert.equal(rho('Avaí'), -0.479, 'Série C: nenhum ajuste, nem para o rebaixado');
+  assert.equal(rho('Botafogo-SP'), -0.433, 'paulista da Série B: sem degrau paulista desde 11/12 (eval/paulistas_bc.mjs)');
+  assert.equal(rho('Guarani'), +(-0.479 + 0.098).toFixed(3), 'paulista da Série C');
+  assert.equal(rho('Portuguesa-SP'), +(-0.832 + 0.288).toFixed(3), 'paulista da Série D');
+  assert.equal(rho('Capivariano'), +(-0.832 - 0.035 + 0.288).toFixed(3), 'paulista estreante na Série D');
+  assert.equal(rho('Juventus'), +(-1.09 + 0.462).toFixed(3), 'paulista sem série nacional');
   // fora de São Paulo o estado entra pela metade na Série D e em quem não tem série
-  assert.equal(+rhoDePartida({ serie: 'D', tipo: 'caiu', uf: 'AC' }, P).rho.toFixed(3), +(-0.835 + 0.065 - 0.369).toFixed(3));
-  assert.equal(+rhoDePartida({ serie: null, tipo: null, uf: 'DF' }, P).rho.toFixed(3), +(-1.092 + 0.198).toFixed(3));
-  assert.equal(rhoDePartida({ serie: 'C', tipo: 'ficou', uf: 'AC', dev: 0.5 }, P).rho, -0.483, 'estado e memória não entram na Série C');
+  assert.equal(+rhoDePartida({ serie: 'D', tipo: 'caiu', uf: 'AC' }, P).rho.toFixed(3), +(-0.832 + 0.065 - 0.369).toFixed(3));
+  assert.equal(+rhoDePartida({ serie: null, tipo: null, uf: 'DF' }, P).rho.toFixed(3), +(-1.09 + 0.198).toFixed(3));
+  assert.equal(rhoDePartida({ serie: 'C', tipo: 'ficou', uf: 'AC', dev: 0.5 }, P).rho, -0.479, 'estado e memória não entram na Série C');
 });
 
 test('Paulistão A1: a tabela publicada é o sorteio, com 4 mandos para cada um e todo time uma vez por rodada', () => {
@@ -84,6 +85,15 @@ test('Paulistão A1: a tabela publicada é o sorteio, com 4 mandos para cada um 
   assert.deepEqual(['Palmeiras', 'Novorizontino', 'Botafogo-SP', 'Guarani', 'Portuguesa-SP', 'Juventus'].map(t => clubes[t].serie), ['A', 'A', 'B', 'C', 'D', null]);
   assert.deepEqual(['Ponte Preta', 'Inter de Limeira', 'XV de Piracicaba', 'Taubaté'].map(t => clubes[t].serie), ['C', 'B', 'D', null]);
   assert.equal(comps.A1.gols.descontoSerieA, P.descontoSerieANoPaulistao);
+});
+
+test('Paulistão A2: a tabela da FPF, turno único com 7 ou 8 mandos para cada um e todo time uma vez por rodada', () => {
+  const tab = comps.A2.tabela, par = (a, b) => [a, b].sort().join('|');
+  assert.equal(tab.length, 120);
+  assert.equal(new Set(tab.map(j => par(j.casa, j.fora))).size, 120, 'cada confronto uma vez');
+  for (let r = 1; r <= 15; r++) assert.equal(new Set(tab.filter(j => j.rodada === r).flatMap(j => [j.casa, j.fora])).size, 16, `rodada ${r}`);
+  for (const t of comps.A2.times) assert.ok([7, 8].includes(tab.filter(j => j.casa === t).length), t);
+  assert.deepEqual([tab[0].casa, tab[0].fora, tab[0].data, tab.at(-1).data], ['Monte Azul', 'São José-SP', '2027-01-17', '2027-03-20']);
 });
 
 // A Supercopa espera o placar da final da Copa do Brasil de 2026 nos dados da CBF.

@@ -3692,7 +3692,7 @@
    "gols": {
     "total": 2.24,
     "pesoCasa": 0.563,
-    "descontoSerieA": -0.189
+    "descontoSerieA": -0.182
    },
    "fases": {
     "quartas": "unico",
@@ -4149,7 +4149,7 @@
    "gols": {
     "total": 2.24,
     "pesoCasa": 0.563,
-    "descontoSerieA": -0.189
+    "descontoSerieA": -0.182
    },
    "fases": {
     "quartas": "idaVolta",
@@ -4185,8 +4185,8 @@
     "fim": "2027-05-12"
    },
    "premissas": [
-    "Turno único de 15 rodadas; a tabela não saiu e o mando é sorteado a cada simulação.",
-    "Mata-mata em ida e volta com pênaltis, volta na casa da melhor campanha, e sobem os dois finalistas: o formato vem de uma única matéria de imprensa.",
+    "Turno único de 15 rodadas com a tabela básica da FPF (11/12): mandos publicados e datas-base de 17/01 a 20/03, que a FPF pode ajustar.",
+    "Mata-mata em ida e volta, como na tabela da FPF (quartas 07 e 14/04, semifinais 21 e 28/04, final 05 e 12/05). Pênaltis, volta na casa da melhor campanha e acesso dos dois finalistas vêm de uma única matéria de imprensa: o regulamento de 2027 não saiu.",
     "Participantes segundo a imprensa (28/10/2026)."
    ],
    "ano": 2027,
@@ -4208,7 +4208,728 @@
     "Votuporanguense",
     "XV de Piracicaba"
    ],
-   "tabela": null
+   "tabela": [
+    {
+     "casa": "Monte Azul",
+     "fora": "São José-SP",
+     "rodada": 1,
+     "data": "2027-01-17"
+    },
+    {
+     "casa": "Inter de Limeira",
+     "fora": "Ituano",
+     "rodada": 1,
+     "data": "2027-01-17"
+    },
+    {
+     "casa": "Portuguesa Santista",
+     "fora": "Velo Clube",
+     "rodada": 1,
+     "data": "2027-01-17"
+    },
+    {
+     "casa": "Linense",
+     "fora": "Água Santa",
+     "rodada": 1,
+     "data": "2027-01-17"
+    },
+    {
+     "casa": "Santo André",
+     "fora": "Votuporanguense",
+     "rodada": 1,
+     "data": "2027-01-17"
+    },
+    {
+     "casa": "Taubaté",
+     "fora": "Sertãozinho",
+     "rodada": 1,
+     "data": "2027-01-17"
+    },
+    {
+     "casa": "Marília",
+     "fora": "Ponte Preta",
+     "rodada": 1,
+     "data": "2027-01-17"
+    },
+    {
+     "casa": "Osasco Sporting",
+     "fora": "XV de Piracicaba",
+     "rodada": 1,
+     "data": "2027-01-17"
+    },
+    {
+     "casa": "Velo Clube",
+     "fora": "Inter de Limeira",
+     "rodada": 2,
+     "data": "2027-01-24"
+    },
+    {
+     "casa": "Votuporanguense",
+     "fora": "Portuguesa Santista",
+     "rodada": 2,
+     "data": "2027-01-24"
+    },
+    {
+     "casa": "XV de Piracicaba",
+     "fora": "Santo André",
+     "rodada": 2,
+     "data": "2027-01-24"
+    },
+    {
+     "casa": "Água Santa",
+     "fora": "Monte Azul",
+     "rodada": 2,
+     "data": "2027-01-24"
+    },
+    {
+     "casa": "Ituano",
+     "fora": "Marília",
+     "rodada": 2,
+     "data": "2027-01-24"
+    },
+    {
+     "casa": "Ponte Preta",
+     "fora": "Taubaté",
+     "rodada": 2,
+     "data": "2027-01-24"
+    },
+    {
+     "casa": "Sertãozinho",
+     "fora": "Osasco Sporting",
+     "rodada": 2,
+     "data": "2027-01-24"
+    },
+    {
+     "casa": "São José-SP",
+     "fora": "Linense",
+     "rodada": 2,
+     "data": "2027-01-24"
+    },
+    {
+     "casa": "Inter de Limeira",
+     "fora": "Marília",
+     "rodada": 3,
+     "data": "2027-01-27"
+    },
+    {
+     "casa": "Portuguesa Santista",
+     "fora": "Santo André",
+     "rodada": 3,
+     "data": "2027-01-27"
+    },
+    {
+     "casa": "Velo Clube",
+     "fora": "Sertãozinho",
+     "rodada": 3,
+     "data": "2027-01-27"
+    },
+    {
+     "casa": "Linense",
+     "fora": "Ponte Preta",
+     "rodada": 3,
+     "data": "2027-01-27"
+    },
+    {
+     "casa": "Votuporanguense",
+     "fora": "XV de Piracicaba",
+     "rodada": 3,
+     "data": "2027-01-27"
+    },
+    {
+     "casa": "Taubaté",
+     "fora": "Água Santa",
+     "rodada": 3,
+     "data": "2027-01-27"
+    },
+    {
+     "casa": "Ituano",
+     "fora": "São José-SP",
+     "rodada": 3,
+     "data": "2027-01-27"
+    },
+    {
+     "casa": "Osasco Sporting",
+     "fora": "Monte Azul",
+     "rodada": 3,
+     "data": "2027-01-27"
+    },
+    {
+     "casa": "Monte Azul",
+     "fora": "Taubaté",
+     "rodada": 4,
+     "data": "2027-01-31"
+    },
+    {
+     "casa": "Santo André",
+     "fora": "Inter de Limeira",
+     "rodada": 4,
+     "data": "2027-01-31"
+    },
+    {
+     "casa": "XV de Piracicaba",
+     "fora": "Linense",
+     "rodada": 4,
+     "data": "2027-01-31"
+    },
+    {
+     "casa": "Água Santa",
+     "fora": "Velo Clube",
+     "rodada": 4,
+     "data": "2027-01-31"
+    },
+    {
+     "casa": "Marília",
+     "fora": "Votuporanguense",
+     "rodada": 4,
+     "data": "2027-01-31"
+    },
+    {
+     "casa": "Ponte Preta",
+     "fora": "Osasco Sporting",
+     "rodada": 4,
+     "data": "2027-01-31"
+    },
+    {
+     "casa": "Sertãozinho",
+     "fora": "Ituano",
+     "rodada": 4,
+     "data": "2027-01-31"
+    },
+    {
+     "casa": "São José-SP",
+     "fora": "Portuguesa Santista",
+     "rodada": 4,
+     "data": "2027-01-31"
+    },
+    {
+     "casa": "Portuguesa Santista",
+     "fora": "Marília",
+     "rodada": 5,
+     "data": "2027-02-07"
+    },
+    {
+     "casa": "Velo Clube",
+     "fora": "Santo André",
+     "rodada": 5,
+     "data": "2027-02-07"
+    },
+    {
+     "casa": "Linense",
+     "fora": "Monte Azul",
+     "rodada": 5,
+     "data": "2027-02-07"
+    },
+    {
+     "casa": "Votuporanguense",
+     "fora": "Osasco Sporting",
+     "rodada": 5,
+     "data": "2027-02-07"
+    },
+    {
+     "casa": "Taubaté",
+     "fora": "Inter de Limeira",
+     "rodada": 5,
+     "data": "2027-02-07"
+    },
+    {
+     "casa": "Água Santa",
+     "fora": "XV de Piracicaba",
+     "rodada": 5,
+     "data": "2027-02-07"
+    },
+    {
+     "casa": "Ituano",
+     "fora": "Ponte Preta",
+     "rodada": 5,
+     "data": "2027-02-07"
+    },
+    {
+     "casa": "Sertãozinho",
+     "fora": "São José-SP",
+     "rodada": 5,
+     "data": "2027-02-07"
+    },
+    {
+     "casa": "Monte Azul",
+     "fora": "Ituano",
+     "rodada": 6,
+     "data": "2027-02-10"
+    },
+    {
+     "casa": "Inter de Limeira",
+     "fora": "Portuguesa Santista",
+     "rodada": 6,
+     "data": "2027-02-10"
+    },
+    {
+     "casa": "Santo André",
+     "fora": "Taubaté",
+     "rodada": 6,
+     "data": "2027-02-10"
+    },
+    {
+     "casa": "XV de Piracicaba",
+     "fora": "Velo Clube",
+     "rodada": 6,
+     "data": "2027-02-10"
+    },
+    {
+     "casa": "Marília",
+     "fora": "Água Santa",
+     "rodada": 6,
+     "data": "2027-02-10"
+    },
+    {
+     "casa": "Osasco Sporting",
+     "fora": "Linense",
+     "rodada": 6,
+     "data": "2027-02-10"
+    },
+    {
+     "casa": "Ponte Preta",
+     "fora": "Sertãozinho",
+     "rodada": 6,
+     "data": "2027-02-10"
+    },
+    {
+     "casa": "São José-SP",
+     "fora": "Votuporanguense",
+     "rodada": 6,
+     "data": "2027-02-10"
+    },
+    {
+     "casa": "Monte Azul",
+     "fora": "Marília",
+     "rodada": 7,
+     "data": "2027-02-14"
+    },
+    {
+     "casa": "Linense",
+     "fora": "Inter de Limeira",
+     "rodada": 7,
+     "data": "2027-02-14"
+    },
+    {
+     "casa": "Votuporanguense",
+     "fora": "Velo Clube",
+     "rodada": 7,
+     "data": "2027-02-14"
+    },
+    {
+     "casa": "Ituano",
+     "fora": "Portuguesa Santista",
+     "rodada": 7,
+     "data": "2027-02-14"
+    },
+    {
+     "casa": "Osasco Sporting",
+     "fora": "Taubaté",
+     "rodada": 7,
+     "data": "2027-02-14"
+    },
+    {
+     "casa": "Ponte Preta",
+     "fora": "Água Santa",
+     "rodada": 7,
+     "data": "2027-02-14"
+    },
+    {
+     "casa": "Sertãozinho",
+     "fora": "Santo André",
+     "rodada": 7,
+     "data": "2027-02-14"
+    },
+    {
+     "casa": "São José-SP",
+     "fora": "XV de Piracicaba",
+     "rodada": 7,
+     "data": "2027-02-14"
+    },
+    {
+     "casa": "Inter de Limeira",
+     "fora": "Monte Azul",
+     "rodada": 8,
+     "data": "2027-02-17"
+    },
+    {
+     "casa": "Portuguesa Santista",
+     "fora": "Sertãozinho",
+     "rodada": 8,
+     "data": "2027-02-17"
+    },
+    {
+     "casa": "Velo Clube",
+     "fora": "Ituano",
+     "rodada": 8,
+     "data": "2027-02-17"
+    },
+    {
+     "casa": "Votuporanguense",
+     "fora": "Ponte Preta",
+     "rodada": 8,
+     "data": "2027-02-17"
+    },
+    {
+     "casa": "Santo André",
+     "fora": "Osasco Sporting",
+     "rodada": 8,
+     "data": "2027-02-17"
+    },
+    {
+     "casa": "Taubaté",
+     "fora": "Linense",
+     "rodada": 8,
+     "data": "2027-02-17"
+    },
+    {
+     "casa": "XV de Piracicaba",
+     "fora": "Marília",
+     "rodada": 8,
+     "data": "2027-02-17"
+    },
+    {
+     "casa": "Água Santa",
+     "fora": "São José-SP",
+     "rodada": 8,
+     "data": "2027-02-17"
+    },
+    {
+     "casa": "Monte Azul",
+     "fora": "Votuporanguense",
+     "rodada": 9,
+     "data": "2027-02-21"
+    },
+    {
+     "casa": "Linense",
+     "fora": "Portuguesa Santista",
+     "rodada": 9,
+     "data": "2027-02-21"
+    },
+    {
+     "casa": "Ituano",
+     "fora": "XV de Piracicaba",
+     "rodada": 9,
+     "data": "2027-02-21"
+    },
+    {
+     "casa": "Marília",
+     "fora": "Velo Clube",
+     "rodada": 9,
+     "data": "2027-02-21"
+    },
+    {
+     "casa": "Osasco Sporting",
+     "fora": "Inter de Limeira",
+     "rodada": 9,
+     "data": "2027-02-21"
+    },
+    {
+     "casa": "Ponte Preta",
+     "fora": "Santo André",
+     "rodada": 9,
+     "data": "2027-02-21"
+    },
+    {
+     "casa": "Sertãozinho",
+     "fora": "Água Santa",
+     "rodada": 9,
+     "data": "2027-02-21"
+    },
+    {
+     "casa": "São José-SP",
+     "fora": "Taubaté",
+     "rodada": 9,
+     "data": "2027-02-21"
+    },
+    {
+     "casa": "Inter de Limeira",
+     "fora": "São José-SP",
+     "rodada": 10,
+     "data": "2027-02-28"
+    },
+    {
+     "casa": "Portuguesa Santista",
+     "fora": "Osasco Sporting",
+     "rodada": 10,
+     "data": "2027-02-28"
+    },
+    {
+     "casa": "Velo Clube",
+     "fora": "Monte Azul",
+     "rodada": 10,
+     "data": "2027-02-28"
+    },
+    {
+     "casa": "Votuporanguense",
+     "fora": "Sertãozinho",
+     "rodada": 10,
+     "data": "2027-02-28"
+    },
+    {
+     "casa": "Santo André",
+     "fora": "Linense",
+     "rodada": 10,
+     "data": "2027-02-28"
+    },
+    {
+     "casa": "Taubaté",
+     "fora": "Marília",
+     "rodada": 10,
+     "data": "2027-02-28"
+    },
+    {
+     "casa": "XV de Piracicaba",
+     "fora": "Ponte Preta",
+     "rodada": 10,
+     "data": "2027-02-28"
+    },
+    {
+     "casa": "Água Santa",
+     "fora": "Ituano",
+     "rodada": 10,
+     "data": "2027-02-28"
+    },
+    {
+     "casa": "Monte Azul",
+     "fora": "Santo André",
+     "rodada": 11,
+     "data": "2027-03-03"
+    },
+    {
+     "casa": "Linense",
+     "fora": "Votuporanguense",
+     "rodada": 11,
+     "data": "2027-03-03"
+    },
+    {
+     "casa": "Água Santa",
+     "fora": "Inter de Limeira",
+     "rodada": 11,
+     "data": "2027-03-03"
+    },
+    {
+     "casa": "Ituano",
+     "fora": "Taubaté",
+     "rodada": 11,
+     "data": "2027-03-03"
+    },
+    {
+     "casa": "Marília",
+     "fora": "Osasco Sporting",
+     "rodada": 11,
+     "data": "2027-03-03"
+    },
+    {
+     "casa": "Ponte Preta",
+     "fora": "Portuguesa Santista",
+     "rodada": 11,
+     "data": "2027-03-03"
+    },
+    {
+     "casa": "Sertãozinho",
+     "fora": "XV de Piracicaba",
+     "rodada": 11,
+     "data": "2027-03-03"
+    },
+    {
+     "casa": "São José-SP",
+     "fora": "Velo Clube",
+     "rodada": 11,
+     "data": "2027-03-03"
+    },
+    {
+     "casa": "Inter de Limeira",
+     "fora": "Sertãozinho",
+     "rodada": 12,
+     "data": "2027-03-07"
+    },
+    {
+     "casa": "Portuguesa Santista",
+     "fora": "Monte Azul",
+     "rodada": 12,
+     "data": "2027-03-07"
+    },
+    {
+     "casa": "Velo Clube",
+     "fora": "Linense",
+     "rodada": 12,
+     "data": "2027-03-07"
+    },
+    {
+     "casa": "Votuporanguense",
+     "fora": "Ituano",
+     "rodada": 12,
+     "data": "2027-03-07"
+    },
+    {
+     "casa": "Santo André",
+     "fora": "Marília",
+     "rodada": 12,
+     "data": "2027-03-07"
+    },
+    {
+     "casa": "XV de Piracicaba",
+     "fora": "Taubaté",
+     "rodada": 12,
+     "data": "2027-03-07"
+    },
+    {
+     "casa": "Osasco Sporting",
+     "fora": "Água Santa",
+     "rodada": 12,
+     "data": "2027-03-07"
+    },
+    {
+     "casa": "Ponte Preta",
+     "fora": "São José-SP",
+     "rodada": 12,
+     "data": "2027-03-07"
+    },
+    {
+     "casa": "Velo Clube",
+     "fora": "Ponte Preta",
+     "rodada": 13,
+     "data": "2027-03-10"
+    },
+    {
+     "casa": "Taubaté",
+     "fora": "Portuguesa Santista",
+     "rodada": 13,
+     "data": "2027-03-10"
+    },
+    {
+     "casa": "XV de Piracicaba",
+     "fora": "Inter de Limeira",
+     "rodada": 13,
+     "data": "2027-03-10"
+    },
+    {
+     "casa": "Água Santa",
+     "fora": "Votuporanguense",
+     "rodada": 13,
+     "data": "2027-03-10"
+    },
+    {
+     "casa": "Ituano",
+     "fora": "Osasco Sporting",
+     "rodada": 13,
+     "data": "2027-03-10"
+    },
+    {
+     "casa": "Marília",
+     "fora": "Linense",
+     "rodada": 13,
+     "data": "2027-03-10"
+    },
+    {
+     "casa": "Sertãozinho",
+     "fora": "Monte Azul",
+     "rodada": 13,
+     "data": "2027-03-10"
+    },
+    {
+     "casa": "São José-SP",
+     "fora": "Santo André",
+     "rodada": 13,
+     "data": "2027-03-10"
+    },
+    {
+     "casa": "Monte Azul",
+     "fora": "XV de Piracicaba",
+     "rodada": 14,
+     "data": "2027-03-14"
+    },
+    {
+     "casa": "Inter de Limeira",
+     "fora": "Ponte Preta",
+     "rodada": 14,
+     "data": "2027-03-14"
+    },
+    {
+     "casa": "Portuguesa Santista",
+     "fora": "Água Santa",
+     "rodada": 14,
+     "data": "2027-03-14"
+    },
+    {
+     "casa": "Linense",
+     "fora": "Sertãozinho",
+     "rodada": 14,
+     "data": "2027-03-14"
+    },
+    {
+     "casa": "Santo André",
+     "fora": "Ituano",
+     "rodada": 14,
+     "data": "2027-03-14"
+    },
+    {
+     "casa": "Taubaté",
+     "fora": "Votuporanguense",
+     "rodada": 14,
+     "data": "2027-03-14"
+    },
+    {
+     "casa": "Marília",
+     "fora": "São José-SP",
+     "rodada": 14,
+     "data": "2027-03-14"
+    },
+    {
+     "casa": "Osasco Sporting",
+     "fora": "Velo Clube",
+     "rodada": 14,
+     "data": "2027-03-14"
+    },
+    {
+     "casa": "Velo Clube",
+     "fora": "Taubaté",
+     "rodada": 15,
+     "data": "2027-03-20"
+    },
+    {
+     "casa": "Votuporanguense",
+     "fora": "Inter de Limeira",
+     "rodada": 15,
+     "data": "2027-03-20"
+    },
+    {
+     "casa": "XV de Piracicaba",
+     "fora": "Portuguesa Santista",
+     "rodada": 15,
+     "data": "2027-03-20"
+    },
+    {
+     "casa": "Água Santa",
+     "fora": "Santo André",
+     "rodada": 15,
+     "data": "2027-03-20"
+    },
+    {
+     "casa": "Ituano",
+     "fora": "Linense",
+     "rodada": 15,
+     "data": "2027-03-20"
+    },
+    {
+     "casa": "Ponte Preta",
+     "fora": "Monte Azul",
+     "rodada": 15,
+     "data": "2027-03-20"
+    },
+    {
+     "casa": "Sertãozinho",
+     "fora": "Marília",
+     "rodada": 15,
+     "data": "2027-03-20"
+    },
+    {
+     "casa": "São José-SP",
+     "fora": "Osasco Sporting",
+     "rodada": 15,
+     "data": "2027-03-20"
+    }
+   ]
   }
  ]
 }

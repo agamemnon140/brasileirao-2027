@@ -202,8 +202,8 @@
       "colunas": ["classificado", "semi", "acesso", "titulo", "rebaixado"],
       "calendario": { "inicio": "2027-01-17", "fim": "2027-05-12" },
       "premissas": [
-        "Turno único de 15 rodadas; a tabela não saiu e o mando é sorteado a cada simulação.",
-        "Mata-mata em ida e volta com pênaltis, volta na casa da melhor campanha, e sobem os dois finalistas: o formato vem de uma única matéria de imprensa.",
+        "Turno único de 15 rodadas com a tabela básica da FPF (11/12): mandos publicados e datas-base de 17/01 a 20/03, que a FPF pode ajustar.",
+        "Mata-mata em ida e volta, como na tabela da FPF (quartas 07 e 14/04, semifinais 21 e 28/04, final 05 e 12/05). Pênaltis, volta na casa da melhor campanha e acesso dos dois finalistas vêm de uma única matéria de imprensa: o regulamento de 2027 não saiu.",
         "Participantes segundo a imprensa (28/10/2026)."
       ]
     }

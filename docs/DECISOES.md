@@ -288,7 +288,7 @@ ataque = e^ρ, defesa = e^−ρ); os valores brasileiros vêm de um ajuste só, 
 | Série B | G12 +0,26 (efeito inteiro); rebaixado +0,045 (metade); promovido sem ajuste | G12 a 100%: decisão do dono. Rebaixado mantido por recomendação, sem objeção |
 | Série C | nenhum ajuste | nada passou |
 | Série D | rebaixado +0,065, estreante −0,035, estado pela metade (de −0,37 no AC a +0,20 no DF) | desenho aprovado pelo dono; passa na régua com a meia intensidade |
-| Clube paulista | degrau paulista por divisão: B −0,02, C +0,10, D +0,29, sem série +0,46 | passou na régua |
+| Clube paulista | degrau paulista por divisão: B −0,02, C +0,10, D +0,29, sem série +0,46 (em 11/12 a B saiu: B 0, C +0,10, D +0,29, sem série +0,46; ver "Final coletada e o degrau paulista na B e na C") | passou na régua |
 | Clube de Série A dentro do Paulistão | desconto de 0,19, só nos jogos do estadual | por recomendação; o dono não respondeu à pergunta — confirmar |
 | Clube estrangeiro | ARG −0,05, COL −0,25, ECU −0,27, URU −0,29, PAR −0,30, CHI −0,33, PER −0,48, VEN −0,64, BOL −0,80 | passou na régua |
 | Altitude do jogo | 0,37 por km de subida do visitante acima de 1.500 m, dos dois lados | reta: recomendação, sem objeção |
@@ -1444,7 +1444,28 @@ na aplicação?"
   sinal é ruído; por região, outras ficam mais longe do zero (Centro-Oeste +0,14, Sudeste sem SP
   −0,23), e o modelo não tem degrau para elas. Consequência que vale registrar: com degraus
   nacionais quase iguais na B e na C, o paulista da C começa acima do paulista da B em ρ
-  (−0,386 contra −0,443). Zerar o degrau da B depende do dono.
+  (−0,386 contra −0,443).
+- **Decisão do dono (11/12): sai o degrau paulista da Série B.** Fechamento refeito
+  (`eval/consolidado.mjs` com o degrau só em C, D e sem série; `parametros.json` é a cópia,
+  como o teste exige). Sem a coluna, o degrau da B absorve os paulistas e o resto se mexe no
+  terceiro decimal: B −0,427 → −0,433, C −0,483 → −0,479, D −0,835 → −0,832, sem série
+  −1,092 → −1,090; paulista C +0,098, D +0,288, sem série +0,462; desconto da Série A no
+  Paulistão −0,189 → −0,182; os estados mudam no máximo 0,001. O ajuste também ganhou um jogo
+  (9.361, a final da Copa do Brasil). Régua R1 do conjunto, a mesma de antes: −0,0043 contra a
+  base mínima em 2022–2025 e −0,0067 em 2026, nos dois fechamentos; no empate, fica o mais
+  simples. Na projeção, os quatro paulistas da B ficam iguais aos outros clubes de mesma
+  entrada (−1,8 a −2,0 ponto da média da liga, como os demais que ficaram); os da C seguem
+  cerca de 3 pontos acima. Toda competição ganhou uma linha nova no arquivo de previsões.
+- **Tabela da A2 (11/12).** Saiu só como PDF ("Tabela Básica") anexo à página da competição na
+  FPF; nenhum endpoint de jogos responde para 2027. Lida pelo Chrome do dono: o texto foi
+  extraído do PDF dentro da página da FPF, e a lista conferida por hash entre o navegador e o
+  arquivo digitado. Fonte nova `data/2027/fontes/a2_tabela.json`: 15 rodadas de 17/01 a 20/03
+  (a última num sábado, 15h), o time da esquerda manda (7 ou 8 mandos por clube, alternados),
+  mata-mata em dois jogos com as datas (quartas 07 e 14/04, semifinais 21 e 28/04, final 05 e
+  12/05). O compositor confere 16 clubes por rodada e cada confronto uma vez. A A2 deixa de
+  sortear o mando; pênaltis, volta na casa da melhor campanha e acesso dos dois finalistas
+  continuam vindo da imprensa até sair o regulamento de 2027.
+
 
 ## Ordem do trabalho
 
