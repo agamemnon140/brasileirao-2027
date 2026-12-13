@@ -17,12 +17,23 @@
 //                      branco, que no tema escuro vira uma plaquinha branca. O da CBF fica de
 //                      `reserva`, para quando o do Commons não carregar.
 //   clube estrangeiro  o logotipo do clube no Wikidata (P154), servido pelo Wikimedia Commons.
-//   e brasileiro fora  Procura pelo nome, com filtro de país e de clube de futebol.
-//   da CBF
+//   e brasileiro fora  Procura pelo nome, com filtro de país e de clube de futebol. Sem
+//   da CBF             logotipo no item (o de muito clube não é livre e não está no Commons), a
+//                      imagem do topo do artigo do clube na Wikipédia em português, em inglês ou
+//                      em espanhol, nessa ordem: é o escudo, quase sempre um arquivo só daquela
+//                      Wikipédia. É a mesma regra que os brasileiros da CBF já seguem.
 //   vaga sem dono      nada: o app mostra a bandeira do país, ou um círculo vazio.
 //   sem fonte          nada: o app mostra a inicial.
 //
 // Saída: data/2027/escudos.json.
+//
+// Dois extras, pedidos em scripts/coleta/pedido.json (só imprimem, não mudam a saída):
+//   "escudosOlhar": true      para conferir a olho sem navegador: imprime no log, em base64, a
+//                             miniatura de cada escudo que mudou desde a última coleta (os que não
+//                             são da CBF). Quem pediu lê, monta a folha de contato e apaga o log.
+//   "escudosExplorar": true   os candidatos do Wikidata (item, tipo, logotipo, artigos e a imagem
+//                             de cada artigo) para cada clube que ficou sem escudo ou só com o da
+//                             CBF: é o material para ligar a mão (ITEM_WD, PREFERE_ARTIGO).
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -49,6 +60,9 @@ const BUSCA = {
   'Estudiantes': 'Estudiantes de La Plata', 'Belgrano': 'Club Atlético Belgrano', 'Metropolitanos': 'Metropolitanos Fútbol Club', 'Carabobo': 'Carabobo Fútbol Club',
   'Macará': 'Club Social y Deportivo Macará', 'Sportivo Trinidense': 'Sportivo Trinidense', 'Independiente Rivadavia': 'Independiente Rivadavia Mendoza',
   'Juventus': 'Clube Atlético Juventus',
+  'River Plate': 'Club Atlético River Plate', 'Nacional-URU': 'Club Nacional de Football', 'Liverpool': 'Liverpool Fútbol Club',
+  'Real Potosí': 'Club Real Potosí', 'Universidad de Chile': 'Club Universidad de Chile', 'Deportes La Serena': 'Club de Deportes La Serena',
+  'Ñublense': 'Club Deportivo Ñublense', 'Recoleta': 'Deportivo Recoleta', 'Nacional-PAR': 'Club Nacional', 'Libertad-ECU': 'Libertad Fútbol Club',
 };
 
 // ---------- quem precisa de escudo ----------
@@ -147,7 +161,7 @@ async function conferir(url) {
     const r = await fetch(url, { headers: { 'User-Agent': UA }, redirect: 'follow', signal: AbortSignal.timeout(15000) });
     const tipo = r.headers.get('content-type') || '', corpo = r.ok ? await r.arrayBuffer() : null;
     if (!r.ok || !tipo.startsWith('image/') || !corpo || corpo.byteLength < 100) return { ok: false, motivo: `HTTP ${r.status} ${tipo} ${corpo ? corpo.byteLength : 0} B` };
-    return { ok: true, final: r.url, tipo, bytes: corpo.byteLength };
+    return { ok: true, final: r.url, tipo, bytes: corpo.byteLength, corpo };
   } catch (e) { return { ok: false, rede: true, motivo: `${e.message}${e.cause ? ` (${e.cause.code || e.cause.message})` : ''}` }; }
 }
 
@@ -188,7 +202,7 @@ const valores = (e, p) => (e.claims?.[p] || []).filter(c => c.mainsnak?.datavalu
 const ESTADO = { AC: 'Acre', AL: 'Alagoas', AM: 'Amazonas', AP: 'Amapá', BA: 'Bahia', CE: 'Ceará', DF: 'Distrito Federal', ES: 'Espírito Santo', GO: 'Goiás', MA: 'Maranhão',
   MG: 'Minas Gerais', MS: 'Mato Grosso do Sul', MT: 'Mato Grosso', PA: 'Pará', PB: 'Paraíba', PE: 'Pernambuco', PI: 'Piauí', PR: 'Paraná', RJ: 'Rio de Janeiro', RN: 'Rio Grande do Norte',
   RO: 'Rondônia', RR: 'Roraima', RS: 'Rio Grande do Sul', SC: 'Santa Catarina', SE: 'Sergipe', SP: 'São Paulo', TO: 'Tocantins' };
-const entidades = async ids => (ids.length ? (await json(`${WD}?action=wbgetentities&format=json&props=claims|labels&languages=pt|es|en&ids=${ids.slice(0, 50).join('|')}`, { 'User-Agent': UA })).entities || {} : {});
+const entidades = async ids => (ids.length ? (await json(`${WD}?action=wbgetentities&format=json&props=claims|labels|descriptions|sitelinks&sitefilter=ptwiki|enwiki|eswiki&languages=pt|es|en&ids=${ids.slice(0, 50).join('|')}`, { 'User-Agent': UA })).entities || {} : {});
 const rotulo = e => e?.labels?.pt?.value || e?.labels?.es?.value || e?.labels?.en?.value || '';
 // O clube brasileiro fica no estado certo? Sobe até três níveis pela localização (P131) e pela
 // sede (P159) e procura o nome do estado. Há dois Santos, dois Vascos, dois Barcelonas.
@@ -202,6 +216,25 @@ async function noEstado(e, uf) {
   return nomes.includes(ESTADO[uf]);
 }
 
+// A busca de texto do Wikidata, com filtro de país e de clube de futebol. A busca por começo
+// de nome (wbsearchentities) não acha "Club Nacional de Football" por "Nacional", nem o River
+// entre os doze primeiros "River Plate"; esta acha. Devolve os ids, do mais ao menos relevante.
+async function buscaComPais(termo, pais, soClube = true) {
+  const filtro = `haswbstatement:P17=${PAIS_WD[pais]}${soClube ? ` haswbstatement:${[...CLUBE_WD].map(q => 'P31=' + q).join('|')}` : ''}`;
+  const r = await json(`${WD}?action=query&list=search&format=json&srnamespace=0&srlimit=8&srsearch=${encodeURIComponent(`${termo} ${filtro}`)}`, { 'User-Agent': UA });
+  return (r.query?.search || []).map(x => x.title);
+}
+
+// A imagem do topo de um artigo da Wikipédia, em miniatura de 120 px: { url, arq } ou null.
+// `pilicense=any`: o escudo costuma ser arquivo só daquela Wikipédia, que a consulta padrão
+// esconde na inglesa. Só PNG e SVG, a menos de `qualquer` (para explorar).
+async function imagemDoArtigo(wiki, titulo, qualquer = false) {
+  const r = await json(`https://${wiki}.wikipedia.org/w/api.php?action=query&prop=pageimages&piprop=thumbnail|name&pilicense=any&pithumbsize=120&format=json&redirects=1&titles=${encodeURIComponent(titulo)}`, { 'User-Agent': UA });
+  const p = Object.values(r.query?.pages || {})[0];
+  return p?.thumbnail?.source && (qualquer || SEM_FUNDO.test(p.pageimage || '')) ? { url: p.thumbnail.source, arq: p.pageimage } : null;
+}
+const WIKIS = ['pt', 'en', 'es'];
+
 async function doWikidata(pedidos, ufs) {
   const out = {}, falhas = {};
   let n = 0;
@@ -209,24 +242,69 @@ async function doWikidata(pedidos, ufs) {
     if (++n % 20 === 0) console.log(`  Wikidata: ${n} de ${Object.keys(pedidos).length}`);
     const termos = [...new Set([BUSCA[t], t.replace(/-[A-Z]{2,3}$/, '')].filter(Boolean))];
     try {
-      const ids = new Set();
-      for (const termo of termos) for (const lang of ['pt', 'es']) {
-        const s = await json(`${WD}?action=wbsearchentities&format=json&type=item&limit=12&language=${lang}&search=${encodeURIComponent(termo)}`, { 'User-Agent': UA });
-        (s.search || []).forEach(x => ids.add(x.id));
+      const ids = new Set(ITEM_WD[t] ? [ITEM_WD[t]] : []);
+      if (!ids.size) for (const termo of termos) {
+        for (const lang of ['pt', 'es']) {
+          const s = await json(`${WD}?action=wbsearchentities&format=json&type=item&limit=12&language=${lang}&search=${encodeURIComponent(termo)}`, { 'User-Agent': UA });
+          (s.search || []).forEach(x => ids.add(x.id));
+          await dormir(400);
+        }
+        try { (await buscaComPais(termo, pais)).forEach(id => ids.add(id)); } catch (e) { console.log(`  busca de texto por ${termo}: ${e.message}`); }
         await dormir(400);
       }
       if (!ids.size) { falhas[t] = `nada na busca por ${termos.join(' / ')}`; continue; }
       const ents = await entidades([...ids]);
-      const cand = [...ids].map(id => ents[id]).filter(e => e && valores(e, 'P31').some(x => CLUBE_WD.has(x.v.id)) && valores(e, 'P17').some(x => x.v.id === PAIS_WD[pais]));
-      let comLogo = null;
-      for (const e of cand) if (valores(e, 'P154').length && (pais !== 'BRA' || await noEstado(e, ufs[t]))) { comLogo = e; break; }
-      if (!comLogo) { falhas[t] = cand.length ? `${cand.map(e => `${e.id} ${rotulo(e)}`).join('; ')}: sem logotipo ou fora de ${ufs[t] || pais}` : `nenhum clube de ${pais} na busca por ${termos.join(' / ')}`; continue; }
-      const logos = valores(comLogo, 'P154'), escolhido = logos.find(x => x.rank === 'preferred') || logos.filter(x => !x.fim).pop() || logos.pop();
-      out[t] = { url: `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(escolhido.v)}?width=120`, fonte: 'wikidata', ref: `${comLogo.id} (${rotulo(comLogo)}), ${escolhido.v}` };
+      const doPais = [...ids].map(id => ents[id]).filter(e => e && valores(e, 'P31').some(x => CLUBE_WD.has(x.v.id)) && valores(e, 'P17').some(x => x.v.id === PAIS_WD[pais]));
+      const cand = [];
+      for (const e of doPais) if (pais !== 'BRA' || await noEstado(e, ufs[t])) cand.push(e);
+      const comLogo = cand.find(e => valores(e, 'P154').length);
+      if (comLogo) {
+        const logos = valores(comLogo, 'P154'), escolhido = logos.find(x => x.rank === 'preferred') || logos.filter(x => !x.fim).pop() || logos.pop();
+        out[t] = { url: `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(escolhido.v)}?width=120`, fonte: 'wikidata', ref: `${comLogo.id} (${rotulo(comLogo)}), ${escolhido.v}` };
+        continue;
+      }
+      // sem logotipo no item: a imagem do artigo do primeiro candidato que tiver uma
+      for (const e of cand) {
+        for (const w of WIKIS) {
+          const titulo = e.sitelinks?.[`${w}wiki`]?.title, im = titulo ? await imagemDoArtigo(w, titulo) : null;
+          if (im) { out[t] = { url: im.url, fonte: 'wikipedia', ref: `${e.id} (${rotulo(e)}), artigo "${titulo}" (${w}), ${im.arq}` }; break; }
+          if (titulo) await dormir(250);
+        }
+        if (out[t]) break;
+      }
+      if (!out[t]) falhas[t] = cand.length ? `${cand.map(e => `${e.id} ${rotulo(e)}`).join('; ')}: sem logotipo e sem escudo PNG ou SVG nos artigos` : doPais.length ? `${doPais.map(e => `${e.id} ${rotulo(e)}`).join('; ')}: fora de ${ufs[t]}` : `nenhum clube de ${pais} na busca por ${termos.join(' / ')}`;
     } catch (e) { falhas[t] = e.message; }
     await dormir(400);
   }
   return { out, falhas };
+}
+
+// Para ligar a mão: o que o Wikidata tem para cada clube sem escudo bom. Só imprime.
+async function explorar(nomes, paises, ufs, nomesCbf) {
+  console.log(`::group::Explorar ${nomes.length} clubes no Wikidata`);
+  for (const t of nomes) {
+    const pais = paises[t] || 'BRA', termos = [...new Set([BUSCA[t], t.replace(/-[A-Z]{2,3}$/, ''), nomesCbf[t]].filter(Boolean))];
+    console.log(`EXPLORAR ${t} [${ufs[t] || pais}], termos: ${termos.join(' / ')}`);
+    try {
+      const ids = new Set();
+      for (const termo of termos) {
+        const s = await json(`${WD}?action=wbsearchentities&format=json&type=item&limit=8&language=pt&search=${encodeURIComponent(termo)}`, { 'User-Agent': UA });
+        (s.search || []).forEach(x => ids.add(x.id));
+        try { (await buscaComPais(termo, pais, false)).forEach(id => ids.add(id)); } catch { /* fica a busca por nome */ }
+        await dormir(300);
+      }
+      const ents = await entidades([...ids]);
+      for (const id of ids) {
+        const e = ents[id];
+        if (!e || !valores(e, 'P17').some(x => x.v.id === PAIS_WD[pais])) continue;
+        const artigos = [];
+        for (const w of WIKIS) { const titulo = e.sitelinks?.[`${w}wiki`]?.title; if (!titulo) continue; const im = await imagemDoArtigo(w, titulo, true); artigos.push(`${w} "${titulo}"${im ? ` → ${im.arq}` : ''}`); await dormir(200); }
+        const d = e.descriptions?.pt?.value || e.descriptions?.en?.value || e.descriptions?.es?.value || '';
+        console.log(`  ${id} | ${rotulo(e)} | ${d} | P31 ${valores(e, 'P31').map(x => x.v.id).join(',')}${pais === 'BRA' ? ` | no estado: ${await noEstado(e, ufs[t]) ? 'sim' : 'não'}` : ''} | P154 ${valores(e, 'P154').map(x => x.v).join(' ; ') || '—'} | ${artigos.join(' | ') || 'sem artigo'}`);
+      }
+    } catch (e) { console.log(`  falhou: ${e.message}`); }
+  }
+  console.log('::endgroup::');
 }
 
 // ---------- Commons para os brasileiros ----------
@@ -342,6 +420,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   catch (e) { console.log(`::warning::Commons dos brasileiros: ${e.message}; ficam os da CBF`); }
   console.log(`Lidos: CBF ${Object.keys(cbf.out).length} (${Object.keys(br).length} também no Commons), Wikidata ${Object.keys(wd.out).length}. Conferindo as imagens…`);
   const escudos = {}, naoConferidos = [], sem = { ...cbf.falhas, ...wd.falhas }, fila = Object.entries({ ...cbf.out, ...wd.out });
+  const pedido = ler('scripts/coleta/pedido.json'), miniaturas = {};
+  const anterior = (() => { try { return ler('data/2027/escudos.json'); } catch { return {}; } })(), antes = anterior.escudos || {};
   // A Action não alcança conteudo.cbf.com.br (05/12/2026: a conexão expira, UND_ERR_CONNECT_TIMEOUT;
   // o servidor não atende o datacenter). No navegador abre: 227 de 227 conferidos no Chrome do
   // dono em 05/12, o do Brasil de Pelotas pela reserva. Se as três primeiras tentativas falham
@@ -352,7 +432,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   await Promise.all(Array.from({ length: 6 }, async () => {
     for (let x = fila.shift(); x; x = fila.shift()) {
       const [t, e] = x, c = e.fonte === 'cbf' && cbfFora >= 3 ? { ok: false, rede: true, motivo: 'não tentado' } : await conferir(e.url);
-      if (c.ok) escudos[t] = { ...e, url: e.fonte === 'wikidata' ? c.final : e.url, tipo: c.tipo, bytes: c.bytes };
+      if (c.ok) { escudos[t] = { ...e, url: e.fonte === 'wikidata' ? c.final : e.url, tipo: c.tipo, bytes: c.bytes }; if (e.fonte !== 'cbf') miniaturas[t] = c.corpo; }
       else if (c.rede && e.fonte === 'cbf') { escudos[t] = { ...e, conferido: false }; naoConferidos.push(c.motivo); if (c.motivo !== 'não tentado') cbfFora++; }
       else sem[t] = `${e.fonte}: ${e.url} não respondeu com imagem (${c.motivo})`;
     }
@@ -366,7 +446,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
       if (!cbfDele) continue;
       let c = await conferir(e.url);
       for (let k = 1; k <= 3 && !c.ok && /HTTP 429/.test(c.motivo); k++) { await dormir(8000 * k); c = await conferir(e.url); }
-      if (c.ok) escudos[t] = { url: c.final, reserva: [cbfDele.url, ...(cbfDele.reserva || [])], fonte: e.fonte, ref: e.ref, cbf: cbfDele.ref, tipo: c.tipo, bytes: c.bytes };
+      if (c.ok) { escudos[t] = { url: c.final, reserva: [cbfDele.url, ...(cbfDele.reserva || [])], fonte: e.fonte, ref: e.ref, cbf: cbfDele.ref, tipo: c.tipo, bytes: c.bytes }; miniaturas[t] = c.corpo; }
       else console.log(`  Commons de ${t} não respondeu (${c.motivo}); fica o da CBF`);
       await dormir(700);
     }
@@ -384,4 +464,23 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   for (const [t, m] of Object.entries(ord(sem))) console.log(`  sem ${t}: ${m}`);
   for (const [t, e] of Object.entries(escudos).filter(([, e]) => e.fonte !== 'cbf')) console.log(`  ${e.fonte} ${t}: ${e.ref}${e.cbf ? `  [CBF: ${e.cbf}]` : ''}`);
   if (Object.keys(escudos).length < 100) { console.error('::error::menos de 100 escudos: a fonte mudou?'); process.exit(1); }
+
+  // Para conferir a olho sem navegador: a miniatura de cada escudo que mudou, em base64, em
+  // pedaços de 3.000 caracteres. A imagem não vai para o repositório; o log é apagado depois.
+  if (pedido.escudosOlhar) {
+    const mudou = Object.keys(escudos).filter(t => miniaturas[t] && antes[t]?.url !== escudos[t].url).sort((a, b) => a.localeCompare(b, 'pt-BR'));
+    console.log(`::group::Olhar: ${mudou.length} escudos que mudaram desde ${anterior.lidoEm || 'sempre'}`);
+    for (const t of mudou) {
+      const b64 = Buffer.from(miniaturas[t]).toString('base64'), n = Math.ceil(b64.length / 3000);
+      for (let k = 0; k < n; k++) console.log(`OLHAR\t${t}\t${escudos[t].fonte}\t${k + 1}/${n}\t${b64.slice(k * 3000, (k + 1) * 3000)}`);
+    }
+    console.log('::endgroup::');
+  }
+  if (pedido.escudosExplorar) {
+    const paises = Object.fromEntries(Object.entries(pl.wikidata).filter(([, p]) => p !== 'BRA')), nomesCbf = Object.fromEntries(Object.entries(pl.cbf).map(([t, p]) => [t, p.nomeCbf]));
+    // todo clube só com o da CBF; dos sem escudo, os que jogam em 2027 (os outros só aparecem na visão de 2028)
+    const de2027 = ler('data/2027/clubes.json').clubes;
+    const alvosDaBusca = [...Object.keys(escudos).filter(t => escudos[t].fonte === 'cbf'), ...Object.keys(sem).filter(t => de2027[t])].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+    await explorar(alvosDaBusca, paises, pl.ufs, nomesCbf);
+  }
 }
