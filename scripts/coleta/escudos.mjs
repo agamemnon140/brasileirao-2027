@@ -405,7 +405,7 @@ const SEM_COMMONS = {
 // atual. (Tombense: o losango é o antigo, o redondo "desde 1914" o atual. Treze: o item traz
 // também o "13" antigo. Nacional-AM: o do artigo é o de 2021.) Nos estrangeiros, o logotipo do
 // item é um PNG de fundo branco e o do artigo não: Libertad, Independiente Medellín, Gimnasia.
-const PREFERE_ARTIGO = new Set(['Coritiba', 'Osasco Sporting', 'Tombense', 'Treze', 'Nacional-AM']);
+const PREFERE_ARTIGO = new Set(['Coritiba', 'Osasco Sporting', 'Tombense', 'Treze', 'Nacional-AM', 'Libertad', 'Independiente Medellín', 'Gimnasia La Plata']);
 // O item certo, escolhido a mão. (Para o Brasil de Pelotas os dois candidatos eram Grêmio e
 // Esportivo: fica o da CBF.) Três motivos:
 //   dois candidatos com o mesmo nome no estado            São Paulo
@@ -434,8 +434,9 @@ const ITEM_WD = {
   'Maricá': 'Q30932303', 'Real Ariquemes': 'Q25431383', 'Dourados': 'Q106325801',
   'Cusco FC': 'Q602397', 'Desportiva Aracaju': 'Q132680349',
 };
-// O artigo em português não tem escudo em PNG ou SVG e o de outra Wikipédia tem.
-const IMAGEM_DE = { 'Decisão': 'en', 'Maguary': 'en', 'Desportiva Aracaju': 'en' };
+// O artigo em português não tem escudo em PNG ou SVG e o de outra Wikipédia tem. (Carabobo: o
+// do artigo em português é um PNG de fundo branco; o do artigo em inglês não tem fundo.)
+const IMAGEM_DE = { 'Decisão': 'en', 'Maguary': 'en', 'Desportiva Aracaju': 'en', 'Sousa': 'en', 'Carabobo': 'en' };
 // Só PNG e SVG (servido como PNG): JPG e GIF do Commons costumam ser foto ou ter fundo.
 const SEM_FUNDO = /\.(svg|png)$/i;
 
