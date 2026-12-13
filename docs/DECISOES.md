@@ -1673,6 +1673,79 @@ Valle?". O Independiente del Valle, campeão do Equador em 2021, 2025 e 2026, sa
 - **Limite.** Os pontos lidos começam em 2016: nos primeiros anos medidos a soma tem menos anos
   do que terá em 2027.
 
+### As copas continentais estão calibradas? (13/12, 18h47)
+
+Pergunta do dono: "fiz uma simulação de Libertadores e a primeira final que apareceu foi um
+time colombiano contra um equatoriano, o que na história recente parece muito raro e
+improvável. Como podemos checar se a calibração está bem feita?".
+
+Duas conferências, que ficam no repositório e se leem juntas:
+
+1. **O motor no ar contra dez anos** (`eval/calibracao_copas_2027.mjs`, 15 segundos): 20.000
+   temporadas de 2027 contra 2017–2026, em três blocos (Brasil, Argentina, os outros oito
+   países). É a leitura rápida e não é um backtest: os clubes e a força deles eram outros.
+2. **Backtest de 2022 a 2026** (`eval/copas_horizonte.mjs`, bloco novo no fim): com os grupos e
+   os confrontos reais e a força de cada dia, quantos clubes de cada bloco o modelo anunciava
+   em cada fase e quantos chegaram; e cada um dos 305 confrontos de mata-mata das três copas
+   simulado sozinho na véspera, a chance do favorito contra o que aconteceu. As leituras
+   antigas do estudo saem idênticas.
+
+**O que deu.**
+
+- **A final que ele viu.** Colômbia × Equador sai em 0,62% das Libertadores sorteadas, uma em
+  161. A última final sem brasileiro nem argentino foi essa mesma, em 2016 (Atlético Nacional ×
+  Independiente del Valle). Vê-la de primeira foi azar; o que vale conferir é a frequência de
+  qualquer clube de fora na final.
+- **Confronto a confronto, fecha.** Nos 150 confrontos continentais de 2022 a 2026 o favorito
+  passou 106 vezes, anunciado 99,3 (intervalo de 90%: 90 a 108). Brasil ou Argentina contra os
+  outros oito: 46 de 65, anunciado 46,7. Por fase, das oitavas à final: 58 de 80 (53,5), 27 de
+  40 (26,1), 15 de 20 (13,6), 6 de 10 (6,1). Copa do Brasil: 103 de 155, anunciado 111,1, na
+  beira de baixo do intervalo (102 a 120).
+- **Por fase, a Libertadores pende para os clubes de fora, sem sair do intervalo.** Da véspera
+  dos grupos, em cinco edições, clubes de fora do Brasil e da Argentina: oitavas 32,4
+  anunciados e 28 chegaram; quartas 11,8 e 8; semifinal 4,5 e 2; final 1,7 e 0; título 0,6 e 0.
+  Brasileiros campeões: 3,5 anunciados, 5. Tudo dentro do intervalo de 90%, tudo para o mesmo
+  lado.
+- **Em dez anos o sinal é mais forte.** O motor põe um clube de fora na final em 37,8% das
+  temporadas de 2027; de 2017 a 2026 não houve nenhum. Se a frequência simulada valesse para
+  os dez anos, a chance de não ver nenhum seria 0,9%. Semifinalistas de fora: 1,05 por
+  temporada no simulado, 0,4 no real (Barcelona em 2017 e 2021, Peñarol em 2024, LDU em 2025).
+  A ressalva é a do item 1: o campo de 2027 não é o de 2017.
+- **A Sul-Americana está em ordem** no que dá para ver: final com clube de fora em 49% das
+  temporadas, 4 em 10 no real; semifinalistas de fora 1,30 contra 1,4. O que destoa é o
+  brasileiro: 2,9 títulos anunciados nas cinco edições do backtest e nenhum (fora do intervalo,
+  1 a 6); em dez anos, 0,44 por temporada contra 2 em 10.
+
+**Leitura.** Não há defeito que a régua prove. Há um viés pequeno e coerente: na Libertadores
+o modelo é generoso com os clubes de fora nas fases finais e avaro com os brasileiros (5
+títulos em 5 contra 3,5 anunciados no backtest; 9 em 10 contra 0,62 por temporada no motor de
+2027); na Sul-Americana é o brasileiro que está anunciado demais. As duas coisas juntas apontam para dentro do Brasil: a força única, medida
+quase toda nas ligas, parece subestimar a elite que joga a Libertadores e superestimar o meio
+da tabela que joga a Sul-Americana. É hipótese, não medida.
+
+**Testado: a força do clube estrangeiro (candidata P3, `eval/continentais.mjs`).** Era a
+explicação mais à mão: todo clube de um país tem a mesma força (decisão 10), Boca igual a
+Barracas. A candidata soma ao degrau do país κ·√(pontos + histórico) nas copas da Conmebol, a
+mesma medida do modelo de títulos nacionais, com a forma trazida de lá antes de rodar.
+
+- Pela R1, contra país + altitude: −0,0068 [−0,0123; −0,0013], 4 anos em 4, 2026 −0,0019,
+  erro de calibração de 1,69 para 1,08 ponto. Passa em tudo. κ = 0,155 ± 0,023. É mais de três
+  vezes o ganho da "ordem dentro do país" recusada em 03/12 (−0,0020). O ganho está nos jogos
+  sem brasileiro (−0,0147); nos jogos de brasileiro contra estrangeiro não há (+0,0033
+  [−0,0037; +0,0104]).
+- **Não é o conserto do que o dono viu.** Posta no motor como ensaio
+  (`eval/calibracao_copas_2027.mjs --forca-do-clube`), a final com clube de fora vai de 37,8%
+  para 39,2%, e o título brasileiro de 0,62 para 0,58 por temporada. Ela separa os clubes
+  dentro de cada país (Boca +0,18, River +0,16, Peñarol +0,15; Guayaquil City −0,20) e não
+  mexe no bloco: os melhores de fora também sobem.
+- **Não adotada.** Reabre a decisão 10, que é do dono; e melhora a previsão dos jogos entre
+  estrangeiros, não a dos brasileiros. Fica medida e reproduzível, à espera de decisão.
+
+**O que falta medir, se o dono quiser:** se a diferença de força entre os brasileiros deve ser
+maior nas copas continentais do que nas ligas (uma inclinação só, pela R1 nos jogos
+continentais e por estas mesmas tabelas). É o "poupar jogadores" que já estava na lista de
+pendências, visto pelo outro lado.
+
 ## Ordem do trabalho
 
 1. Feito em 03/12: este registro e a sonda de fontes.

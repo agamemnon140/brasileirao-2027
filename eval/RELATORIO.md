@@ -311,6 +311,15 @@ estável em quatro sementes de reamostragem: não é ruído do sorteio, é um ef
 Libertadores, depois as da Sul-Americana), que segue a campanha doméstica do ano anterior.
 É uma aproximação de "classificação no último torneio nacional", não a tabela em si.
 
+**Força do clube nas copas da Conmebol (P3, 13/12).** Com o ranking da Conmebol refeito dos
+jogos apareceu um sinal por clube que não existia em 03/12: κ·√(pontos + histórico), só para
+os estrangeiros, com a forma trazida do modelo de títulos nacionais. Contra país + altitude:
+−0,0068 [−0,0123; −0,0013], 4/4, 2026 −0,0019 [−0,0141; +0,0106], calibração 1,69 → 1,08 pp:
+passa na R1. κ = 0,155 ± 0,023 (2022–2026). Nos jogos sem brasileiro, −0,0147; em Brasil ×
+estrangeiro, +0,0033 [−0,0037; +0,0104]. Não adotada: é decisão do dono (reabre a 10) e não
+muda a distribuição por fase que motivou o teste (docs/DECISOES.md, "As copas continentais
+estão calibradas?").
+
 ### Altitude do jogo
 
 Pedido do dono depois da primeira rodada: altitude de cada jogo em vez de mando por país. O

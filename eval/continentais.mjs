@@ -25,6 +25,14 @@
 //       outra para a subida acima de 2.800 m. O nó está no vão sem sedes entre Quito (2.800)
 //       e Huancayo (3.260).
 //   W   peso do jogo continental na atualização da força: 0, 0,5 e 2 contra 1
+//   P3  (13/12/2026, ao lado: não muda o que está adotado) a força do clube estrangeiro nas
+//       copas da Conmebol: κ·√(pontos + histórico), a mesma medida do modelo de títulos
+//       nacionais (scripts/fontes/campeoes_nacionais.mjs: pontos nas duas copas de 2016 até o
+//       ano anterior, em milhares, cada ano valendo 0,7 do seguinte, mais o coeficiente
+//       histórico). A forma veio pronta de lá, escrita antes de rodar aqui; uma candidata só.
+//       Só para clube de fora do Brasil: o brasileiro tem a força das ligas. Contra a adotada
+//       (país + altitude), pela mesma R1. É a "ordem dentro do país" da decisão 10 com um
+//       sinal que não existia em 03/12: o ranking da Conmebol refeito dos jogos.
 import fs from 'node:fs';
 import path from 'node:path';
 import { RAIZ } from './lib/dados.mjs';
@@ -32,12 +40,17 @@ import { carregarContinentais, SIGLAS, PISO_ALTITUDE } from './lib/continentais.
 import { ajustar, errosPadrao } from './lib/poisson.mjs';
 import { replay, forcaSimetrica } from './lib/replay.mjs';
 import { regraR1, linhaR1, ANOS_ESCOLHA, ANO_CONFIRMA, brier, media } from './lib/metricas.mjs';
+import { montar, DECAIMENTO_PONTOS } from '../scripts/fontes/campeoes_nacionais.mjs';
+import { chave as chaveDoRanking } from '../scripts/fontes/ranking_conmebol.mjs';
 
 const D = carregarContinentais();
+// força do clube nas copas da Conmebol antes de cada ano (candidata P3)
+{ const { antesDe } = montar(0.85, DECAIMENTO_PONTOS);
+  for (const [ano, C] of Object.entries(D.clubes)) for (const c of Object.values(C)) { const f = antesDe(chaveDoRanking(c.nome, c.pais), Number(ano)); c.forca = Math.sqrt(f.d + f.h); } }
 const PAIS_LIVRES = SIGLAS.filter(s => s !== 'BRA');
 const RIDGE_MANDO = 40; // desvio a priori de 0,16 no log do mando de cada país, fixado antes de rodar
-// colunas: 0 mu, 1 mando, 2..10 países, 11 inclinação da ordem, 12..21 mando por país
-const COL = { mu: 0, mando: 1, pais: Object.fromEntries(PAIS_LIVRES.map((s, i) => [s, 2 + i])), ordem: 11, mandoPais: Object.fromEntries(SIGLAS.map((s, i) => [s, 12 + i])), alt: 22, alt2: 23 }, P = 24, NO = 2800;
+// colunas: 0 mu, 1 mando, 2..10 países, 11 inclinação da ordem, 12..21 mando por país, 22 e 23 altitude, 24 força do clube estrangeiro
+const COL = { mu: 0, mando: 1, pais: Object.fromEntries(PAIS_LIVRES.map((s, i) => [s, 2 + i])), ordem: 11, mandoPais: Object.fromEntries(SIGLAS.map((s, i) => [s, 12 + i])), alt: 22, alt2: 23, forca: 24 }, P = 25, NO = 2800;
 const lim = (x, a, b) => Math.min(Math.max(x, a), b);
 // [parcela da primeira inclinação, parcela da segunda] de cada jogo, conforme a forma
 const altDe = (g, v) => {
@@ -49,8 +62,8 @@ const altDe = (g, v) => {
 const xAlt = (g, v) => { const [a, b] = altDe(g, v); return [...(a ? [[COL.alt, a]] : []), ...(b ? [[COL.alt2, b]] : [])]; };
 const fOrd = { log: o => Math.log(o), lin: o => o - 1 };
 
-// variante: { pais, ordem: null|'log'|'lin', mandoPais }
-function xClube(c, v) { const x = []; if (v.pais && c.pais !== 'BRA') x.push([COL.pais[c.pais], 1]); if (v.ordem) x.push([COL.ordem, fOrd[v.ordem](c.ord)]); return x; }
+// variante: { pais, ordem: null|'log'|'lin', mandoPais, forca }
+function xClube(c, v) { const x = []; if (v.pais && c.pais !== 'BRA') x.push([COL.pais[c.pais], 1]); if (v.ordem) x.push([COL.ordem, fOrd[v.ordem](c.ord)]); if (v.forca && c.pais !== 'BRA') x.push([COL.forca, c.forca]); return x; }
 function ajustarNivel(anos, v) {
   const linhas = [];
   for (const g of D.jogos) {
@@ -140,6 +153,13 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(RAIZ, 'eva
     if (vFinal.altitude) { saida.coeficientes[rot].altitude = { forma: vFinal.altitude, gama: +f.b[COL.alt].toFixed(4), ep: +f.ep[COL.alt].toFixed(4), ...(vFinal.altitude === 'duas' ? { gamaAcima: +f.b[COL.alt2].toFixed(4), epAcima: +f.ep[COL.alt2].toFixed(4), no: NO } : {}) }; console.log(`  altitude (${vFinal.altitude}): ${f.b[COL.alt].toFixed(3)} ± ${f.ep[COL.alt].toFixed(3)}` + (vFinal.altitude === 'duas' ? ` até ${NO} m; ${f.b[COL.alt2].toFixed(3)} ± ${f.ep[COL.alt2].toFixed(3)} acima` : '')); }
     if (vFinal.mandoPais) console.log('  mando por país (desvio no log): ' + SIGLAS.map(s => `${s} ${f.b[COL.mandoPais[s]].toFixed(2)}`).join('  '));
   }
+  // P3, ao lado: a força do clube estrangeiro nas copas da Conmebol, contra a adotada
+  { const v = { ...vFinal, forca: true }, R3 = rodar(v), r = cmp('\nP3 (força do clube estrangeiro nas copas da Conmebol) × adotada', R3, base);
+    saida.brier.P3 = bri(R3); saida.forcaDoClube = { adota: r.adota, cortes: {}, coeficientes: {} };
+    for (const [rot, f] of [['sem brasileiro em campo', x => x.jogo.casaPais !== 'BRA' && x.jogo.foraPais !== 'BRA'], ['Brasil × estrangeiro', misto], ['com argentino', x => x.jogo.casaPais === 'ARG' || x.jogo.foraPais === 'ARG'], ['Libertadores', x => x.jogo.copa === 'lib'], ['Sul-Americana', x => x.jogo.copa === 'sula'], ['mata-mata', x => x.jogo.papel === 'finais']]) console.log('     ' + linhaR1(rot, (saida.forcaDoClube.cortes[rot] = regraR1(R3, base, f))));
+    for (const [rot, anos] of [['2022-2025', ANOS_ESCOLHA], ['2022-2026', [...ANOS_ESCOLHA, ANO_CONFIRMA]]]) { const f = ajustarNivel(anos, v);
+      saida.forcaDoClube.coeficientes[rot] = { kappa: +f.b[COL.forca].toFixed(4), ep: +f.ep[COL.forca].toFixed(4), pais: Object.fromEntries(PAIS_LIVRES.map(s => [s, +f.b[COL.pais[s]].toFixed(3)])) };
+      console.log(`     κ ${rot}: ${f.b[COL.forca].toFixed(3)} ± ${f.ep[COL.forca].toFixed(3)} por √(mil pontos); país com a força do clube: ` + PAIS_LIVRES.map(s => `${s} ${f.b[COL.pais[s]].toFixed(2)}`).join('  ')); } }
   saida.adotada = { nivel: adotada, mandoPorPais: adotaH };
   fs.writeFileSync(path.join(RAIZ, 'eval', 'out', 'continentais.json'), JSON.stringify(saida, null, 1) + '\n');
 }

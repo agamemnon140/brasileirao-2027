@@ -37,6 +37,8 @@ node scripts/projetar.mjs           # mostra a projeção
 node scripts/projetar.mjs --gravar  # grava projecao.json, predictions.jsonl e evolucao.json
 node scripts/porteiro.mjs           # quais competições têm jogo encerrado sem placar
 node eval/porteira.mjs              # porteira de calibração (cerca de dois minutos)
+node eval/calibracao_copas_2027.mjs # Libertadores e Sul-Americana sorteadas contra 2017–2026, por bloco de país (15 segundos)
+node eval/copas_horizonte.mjs       # backtest das copas, 2022–2026: drift, e calibração por país e por confronto (quatro minutos)
 node eval/drift.mjs                 # estudo do drift alternativo (cerca de sete minutos)
 node scripts/fontes/extrair_app2026.cjs ../brasileiro-2026   # Série D projetada
 npm run ranking                                              # pontos do ranking da CBF ano a ano, conferidos com o publicado
