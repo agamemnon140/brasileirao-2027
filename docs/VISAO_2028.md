@@ -114,6 +114,23 @@ De passagem, três clubes da Série D de 2027 que jogaram a de 2026 estavam sem 
 Foram ligados à mão e a composição agora para se isso se repetir. Nenhum número publicado
 mudou: a força de partida da Série D não usa a campanha do ano anterior.
 
+## Ranking da Conmebol (13/12/2026)
+
+O Ranking de Clubes da Conmebol de 2028, que monta os potes da Libertadores e da Sul-Americana
+de 2028, sai das mesmas temporadas sorteadas.
+
+- Regra: `engine/rankingConmebol.mjs` (Manual de Clubes de 2026, seção 2.5).
+- Base de cada clube: `data/2027/fontes/ranking_conmebol_ano_a_ano.json`, gerado por
+  `npm run ranking-conmebol` a partir dos jogos de 2016 a 2026 e do ranking de 2026 publicado
+  (`fontes/ranking_conmebol_2026_oficial.json`). Só grava se a performance refeita fechar com a
+  publicada em todos os clubes (308 de 308).
+- Pontos de 2027: a Libertadores e a Sul-Americana da temporada sorteada, com a Sul-Americana
+  recebendo quem caiu naquela Libertadores; mais 50 pontos ao campeão da Série A.
+- Limites: campeões nacionais dos outros países em 2027 não são simulados; vaga sem dono não
+  pontua; os campeões de 2026 da Colômbia (2º semestre), do Peru e da Bolívia ainda não entraram.
+- Quando a Conmebol publicar o ranking de 2027: trocar a âncora (`base2028` passa a ser o total
+  de 2027 menos um décimo de cada ano de 2017 a 2026, mais o histórico de 2017).
+
 ## O que sai (20.000 temporadas)
 
 - **Libertadores de 2028**: Flamengo 72% (59% nos grupos), Palmeiras 64%, Cruzeiro 62%,

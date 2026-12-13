@@ -2793,5 +2793,1923 @@
   "regionaisEncerradas": [],
   "copasDecididas": [],
   "pendencias": []
+ },
+ "conmebol": {
+  "conferido": {
+   "ranking": 2026,
+   "janela": [
+    2016,
+    2025
+   ],
+   "clubes": 308,
+   "conferem": 308
+  },
+  "pendentes2026": [
+   "Colômbia (2º semestre)",
+   "Peru",
+   "Bolívia"
+  ],
+  "novos": [
+   "Instituto",
+   "Deportes La Serena",
+   "Deportes Limache",
+   "Albion"
+  ],
+  "clubes": [
+   {
+    "nome": "Palmeiras",
+    "pais": "BRA",
+    "base": 9221.6,
+    "pos27": 1,
+    "app": true
+   },
+   {
+    "nome": "Flamengo",
+    "pais": "BRA",
+    "base": 8015.2,
+    "pos27": 2,
+    "app": true
+   },
+   {
+    "nome": "River Plate",
+    "pais": "ARG",
+    "base": 6926.5,
+    "pos27": 4,
+    "app": true
+   },
+   {
+    "nome": "Boca Juniors",
+    "pais": "ARG",
+    "base": 7099.4,
+    "pos27": 3,
+    "app": true
+   },
+   {
+    "nome": "Peñarol",
+    "pais": "URU",
+    "base": 5335.4,
+    "pos27": 6,
+    "app": true
+   },
+   {
+    "nome": "Atlético-MG",
+    "pais": "BRA",
+    "base": 5374.6,
+    "pos27": 5,
+    "app": true
+   },
+   {
+    "nome": "São Paulo",
+    "pais": "BRA",
+    "base": 5112.6,
+    "pos27": 7,
+    "app": true
+   },
+   {
+    "nome": "Nacional-URU",
+    "pais": "URU",
+    "base": 4869.5,
+    "pos27": 10,
+    "app": true
+   },
+   {
+    "nome": "Racing Club",
+    "pais": "ARG",
+    "base": 4175.4,
+    "pos27": 12
+   },
+   {
+    "nome": "LDU Quito",
+    "pais": "ECU",
+    "base": 4772.8,
+    "pos27": 9
+   },
+   {
+    "nome": "Fluminense",
+    "pais": "BRA",
+    "base": 4758.3,
+    "pos27": 8,
+    "app": true
+   },
+   {
+    "nome": "Athletico-PR",
+    "pais": "BRA",
+    "base": 3064.3,
+    "pos27": 19,
+    "app": true
+   },
+   {
+    "nome": "Internacional",
+    "pais": "BRA",
+    "base": 3437.5,
+    "pos27": 16,
+    "app": true
+   },
+   {
+    "nome": "Grêmio",
+    "pais": "BRA",
+    "base": 3288,
+    "pos27": 18,
+    "app": true
+   },
+   {
+    "nome": "Olimpia",
+    "pais": "PAR",
+    "base": 3991.3,
+    "pos27": 14,
+    "app": true
+   },
+   {
+    "nome": "Independiente del Valle",
+    "pais": "ECU",
+    "base": 3838.5,
+    "pos27": 13,
+    "app": true
+   },
+   {
+    "nome": "Libertad",
+    "pais": "PAR",
+    "base": 2973.4,
+    "pos27": 23,
+    "app": true
+   },
+   {
+    "nome": "Estudiantes",
+    "pais": "ARG",
+    "base": 4796.5,
+    "pos27": 11,
+    "app": true
+   },
+   {
+    "nome": "Botafogo",
+    "pais": "BRA",
+    "base": 3232.3,
+    "pos27": 20,
+    "app": true
+   },
+   {
+    "nome": "Cerro Porteño",
+    "pais": "PAR",
+    "base": 3452,
+    "pos27": 17,
+    "app": true
+   },
+   {
+    "nome": "Lanús",
+    "pais": "ARG",
+    "base": 3086.4,
+    "pos27": 22,
+    "app": true
+   },
+   {
+    "nome": "Corinthians",
+    "pais": "BRA",
+    "base": 3458.1,
+    "pos27": 15,
+    "app": true
+   },
+   {
+    "nome": "Bolívar",
+    "pais": "BOL",
+    "base": 3203.3,
+    "pos27": 21,
+    "app": true
+   },
+   {
+    "nome": "Independiente",
+    "pais": "ARG",
+    "base": 2769.9,
+    "pos27": 27
+   },
+   {
+    "nome": "Colo-Colo",
+    "pais": "CHI",
+    "base": 2792.3,
+    "pos27": 26,
+    "app": true
+   },
+   {
+    "nome": "Vélez Sarsfield",
+    "pais": "ARG",
+    "base": 2623.5,
+    "pos27": 29,
+    "app": true
+   },
+   {
+    "nome": "Santos",
+    "pais": "BRA",
+    "base": 2923,
+    "pos27": 24,
+    "app": true
+   },
+   {
+    "nome": "Barcelona-ECU",
+    "pais": "ECU",
+    "base": 2643.6,
+    "pos27": 28,
+    "app": true
+   },
+   {
+    "nome": "Cruzeiro",
+    "pais": "BRA",
+    "base": 2891.2,
+    "pos27": 25,
+    "app": true
+   },
+   {
+    "nome": "Atlético Nacional",
+    "pais": "COL",
+    "base": 2352.4,
+    "pos27": 30,
+    "app": true
+   },
+   {
+    "nome": "Fortaleza",
+    "pais": "BRA",
+    "base": 1767.5,
+    "pos27": 37,
+    "app": true
+   },
+   {
+    "nome": "Universitario",
+    "pais": "PER",
+    "base": 2212.9,
+    "pos27": 32,
+    "app": true
+   },
+   {
+    "nome": "Defensa y Justicia",
+    "pais": "ARG",
+    "base": 1494.6,
+    "pos27": 38
+   },
+   {
+    "nome": "Junior",
+    "pais": "COL",
+    "base": 1686.4,
+    "pos27": 36,
+    "app": true
+   },
+   {
+    "nome": "Universidad Católica",
+    "pais": "CHI",
+    "base": 2310.6,
+    "pos27": 31
+   },
+   {
+    "nome": "América de Cali",
+    "pais": "COL",
+    "base": 2181,
+    "pos27": 33
+   },
+   {
+    "nome": "San Lorenzo",
+    "pais": "ARG",
+    "base": 1851.5,
+    "pos27": 35
+   },
+   {
+    "nome": "Sporting Cristal",
+    "pais": "PER",
+    "base": 1971.4,
+    "pos27": 34,
+    "app": true
+   },
+   {
+    "nome": "Universidad de Chile",
+    "pais": "CHI",
+    "base": 1630.4,
+    "pos27": 41,
+    "app": true
+   },
+   {
+    "nome": "Alianza Lima",
+    "pais": "PER",
+    "base": 1529.9,
+    "pos27": 42,
+    "app": true
+   },
+   {
+    "nome": "The Strongest",
+    "pais": "BOL",
+    "base": 1444.3,
+    "pos27": 46,
+    "app": true
+   },
+   {
+    "nome": "Emelec",
+    "pais": "ECU",
+    "base": 1389.1,
+    "pos27": 47
+   },
+   {
+    "nome": "Red Bull Bragantino",
+    "pais": "BRA",
+    "base": 1527.5,
+    "pos27": 39,
+    "app": true
+   },
+   {
+    "nome": "Guaraní-PAR",
+    "pais": "PAR",
+    "base": 1192.7,
+    "pos27": 49,
+    "app": true
+   },
+   {
+    "nome": "Independiente Medellín",
+    "pais": "COL",
+    "base": 1495.5,
+    "pos27": 43,
+    "app": true
+   },
+   {
+    "nome": "Talleres de Córdoba",
+    "pais": "ARG",
+    "base": 1090.6,
+    "pos27": 50
+   },
+   {
+    "nome": "Argentinos Juniors",
+    "pais": "ARG",
+    "base": 1073.2,
+    "pos27": 54,
+    "app": true
+   },
+   {
+    "nome": "Rosario Central",
+    "pais": "ARG",
+    "base": 1592.7,
+    "pos27": 40,
+    "app": true
+   },
+   {
+    "nome": "Melgar",
+    "pais": "PER",
+    "base": 920.7,
+    "pos27": 57,
+    "app": true
+   },
+   {
+    "nome": "Deportivo Táchira",
+    "pais": "VEN",
+    "base": 1014.1,
+    "pos27": 56,
+    "app": true
+   },
+   {
+    "nome": "Deportivo Cali",
+    "pais": "COL",
+    "base": 1116.2,
+    "pos27": 55,
+    "app": true
+   },
+   {
+    "nome": "Palestino",
+    "pais": "CHI",
+    "base": 1078.3,
+    "pos27": 52
+   },
+   {
+    "nome": "Independiente Santa Fe",
+    "pais": "COL",
+    "base": 1447.4,
+    "pos27": 45
+   },
+   {
+    "nome": "Millonarios",
+    "pais": "COL",
+    "base": 1116,
+    "pos27": 51
+   },
+   {
+    "nome": "Jorge Wilstermann",
+    "pais": "BOL",
+    "base": 713.9,
+    "pos27": 64
+   },
+   {
+    "nome": "Caracas FC",
+    "pais": "VEN",
+    "base": 1079.7,
+    "pos27": 53
+   },
+   {
+    "nome": "Deportes Tolima",
+    "pais": "COL",
+    "base": 1197.5,
+    "pos27": 48
+   },
+   {
+    "nome": "Once Caldas",
+    "pais": "COL",
+    "base": 906.6,
+    "pos27": 60,
+    "app": true
+   },
+   {
+    "nome": "Newell's Old Boys",
+    "pais": "ARG",
+    "base": 849.1,
+    "pos27": 62
+   },
+   {
+    "nome": "Universidad Católica-ECU",
+    "pais": "ECU",
+    "base": 752.8,
+    "pos27": 65,
+    "app": true
+   },
+   {
+    "nome": "Vasco",
+    "pais": "BRA",
+    "base": 1514.5,
+    "pos27": 44,
+    "app": true
+   },
+   {
+    "nome": "Huracán",
+    "pais": "ARG",
+    "base": 657.5,
+    "pos27": 68
+   },
+   {
+    "nome": "Bahia",
+    "pais": "BRA",
+    "base": 617.1,
+    "pos27": 67,
+    "app": true
+   },
+   {
+    "nome": "Always Ready",
+    "pais": "BOL",
+    "base": 760,
+    "pos27": 63,
+    "app": true
+   },
+   {
+    "nome": "Colón Santa Fe",
+    "pais": "ARG",
+    "base": 461.7,
+    "pos27": 75
+   },
+   {
+    "nome": "Atlético-GO",
+    "pais": "BRA",
+    "base": 519.6,
+    "pos27": 71,
+    "app": true
+   },
+   {
+    "nome": "Godoy Cruz",
+    "pais": "ARG",
+    "base": 463.1,
+    "pos27": 80
+   },
+   {
+    "nome": "Deportivo Pereira",
+    "pais": "COL",
+    "base": 492.5,
+    "pos27": 78
+   },
+   {
+    "nome": "Unión Española",
+    "pais": "CHI",
+    "base": 599.2,
+    "pos27": 74
+   },
+   {
+    "nome": "El Nacional",
+    "pais": "ECU",
+    "base": 613.3,
+    "pos27": 72
+   },
+   {
+    "nome": "Huachipato",
+    "pais": "CHI",
+    "base": 506.2,
+    "pos27": 77
+   },
+   {
+    "nome": "Cobreloa",
+    "pais": "CHI",
+    "base": 626,
+    "pos27": 73
+   },
+   {
+    "nome": "Ceará",
+    "pais": "BRA",
+    "base": 427.2,
+    "pos27": 83,
+    "app": true
+   },
+   {
+    "nome": "Central Córdoba",
+    "pais": "ARG",
+    "base": 480,
+    "pos27": 81
+   },
+   {
+    "nome": "América",
+    "pais": "MEX",
+    "base": 561.7,
+    "pos27": 79
+   },
+   {
+    "nome": "Cienciano",
+    "pais": "PER",
+    "base": 971.2,
+    "pos27": 58,
+    "app": true
+   },
+   {
+    "nome": "Danubio",
+    "pais": "URU",
+    "base": 450.8,
+    "pos27": 85
+   },
+   {
+    "nome": "América-MG",
+    "pais": "BRA",
+    "base": 404.9,
+    "pos27": 86,
+    "app": true
+   },
+   {
+    "nome": "Delfín",
+    "pais": "ECU",
+    "base": 334.8,
+    "pos27": 91
+   },
+   {
+    "nome": "Defensor Sporting Club",
+    "pais": "URU",
+    "base": 484.1,
+    "pos27": 82
+   },
+   {
+    "nome": "Unión La Calera",
+    "pais": "CHI",
+    "base": 348.3,
+    "pos27": 96
+   },
+   {
+    "nome": "Coquimbo Unido",
+    "pais": "CHI",
+    "base": 831.4,
+    "pos27": 61,
+    "app": true
+   },
+   {
+    "nome": "Mushuc Runa",
+    "pais": "ECU",
+    "base": 368.1,
+    "pos27": 97
+   },
+   {
+    "nome": "Racing-URU",
+    "pais": "URU",
+    "base": 379.2,
+    "pos27": 93,
+    "app": true
+   },
+   {
+    "nome": "Liverpool",
+    "pais": "URU",
+    "base": 363.5,
+    "pos27": 94,
+    "app": true
+   },
+   {
+    "nome": "Bucaramanga",
+    "pais": "COL",
+    "base": 377.4,
+    "pos27": 95
+   },
+   {
+    "nome": "Oriente Petrolero",
+    "pais": "BOL",
+    "base": 392.5,
+    "pos27": 98,
+    "app": true
+   },
+   {
+    "nome": "Arsenal de Sarandí",
+    "pais": "ARG",
+    "base": 366,
+    "pos27": 100
+   },
+   {
+    "nome": "Cuiabá",
+    "pais": "BRA",
+    "base": 330,
+    "pos27": 103,
+    "app": true
+   },
+   {
+    "nome": "Nacional-PAR",
+    "pais": "PAR",
+    "base": 346.9,
+    "pos27": 102,
+    "app": true
+   },
+   {
+    "nome": "Unión Santa Fe",
+    "pais": "ARG",
+    "base": 306.3,
+    "pos27": 107
+   },
+   {
+    "nome": "Nacional Potosí",
+    "pais": "BOL",
+    "base": 345,
+    "pos27": 101,
+    "app": true
+   },
+   {
+    "nome": "Metropolitanos",
+    "pais": "VEN",
+    "base": 312.1,
+    "pos27": 106,
+    "app": true
+   },
+   {
+    "nome": "Guadalajara",
+    "pais": "MEX",
+    "base": 403.6,
+    "pos27": 99
+   },
+   {
+    "nome": "Montevideo Wanderers",
+    "pais": "URU",
+    "base": 316.3,
+    "pos27": 110,
+    "app": true
+   },
+   {
+    "nome": "Goiás",
+    "pais": "BRA",
+    "base": 327.7,
+    "pos27": 108,
+    "app": true
+   },
+   {
+    "nome": "Tigre",
+    "pais": "ARG",
+    "base": 614,
+    "pos27": 70
+   },
+   {
+    "nome": "Ñublense",
+    "pais": "CHI",
+    "base": 291.5,
+    "pos27": 112,
+    "app": true
+   },
+   {
+    "nome": "Sportivo Ameliano",
+    "pais": "PAR",
+    "base": 300.3,
+    "pos27": 111,
+    "app": true
+   },
+   {
+    "nome": "Audax Italiano",
+    "pais": "CHI",
+    "base": 456.6,
+    "pos27": 84
+   },
+   {
+    "nome": "Aucas",
+    "pais": "ECU",
+    "base": 259.4,
+    "pos27": 114
+   },
+   {
+    "nome": "Estudiantes de Mérida",
+    "pais": "VEN",
+    "base": 264.3,
+    "pos27": 115,
+    "app": true
+   },
+   {
+    "nome": "Atlético Tucumán",
+    "pais": "ARG",
+    "base": 112.8,
+    "pos27": 133
+   },
+   {
+    "nome": "Cerro Largo",
+    "pais": "URU",
+    "base": 254.7,
+    "pos27": 119
+   },
+   {
+    "nome": "Monagas",
+    "pais": "VEN",
+    "base": 223,
+    "pos27": 120
+   },
+   {
+    "nome": "San Antonio Bulo Bulo",
+    "pais": "BOL",
+    "base": 269.5,
+    "pos27": 116
+   },
+   {
+    "nome": "Belgrano",
+    "pais": "ARG",
+    "base": 262.5,
+    "pos27": 118,
+    "app": true
+   },
+   {
+    "nome": "Sportivo Luqueño",
+    "pais": "PAR",
+    "base": 248.5,
+    "pos27": 121
+   },
+   {
+    "nome": "Universidad César Vallejo",
+    "pais": "PER",
+    "base": 218.4,
+    "pos27": 124
+   },
+   {
+    "nome": "Blooming",
+    "pais": "BOL",
+    "base": 344.5,
+    "pos27": 105
+   },
+   {
+    "nome": "Tigres",
+    "pais": "MEX",
+    "base": 264,
+    "pos27": 122
+   },
+   {
+    "nome": "Patronato",
+    "pais": "ARG",
+    "base": 206.4,
+    "pos27": 126
+   },
+   {
+    "nome": "Everton de Viña del Mar",
+    "pais": "CHI",
+    "base": 206.5,
+    "pos27": 128
+   },
+   {
+    "nome": "Deportivo La Guaira",
+    "pais": "VEN",
+    "base": 378,
+    "pos27": 90,
+    "app": true
+   },
+   {
+    "nome": "Banfield",
+    "pais": "ARG",
+    "base": 213.6,
+    "pos27": 125
+   },
+   {
+    "nome": "Academia Puerto Cabello",
+    "pais": "VEN",
+    "base": 380.8,
+    "pos27": 92,
+    "app": true
+   },
+   {
+    "nome": "River Plate (Montevideo)",
+    "pais": "URU",
+    "base": 181.2,
+    "pos27": 132
+   },
+   {
+    "nome": "Deportes Iquique",
+    "pais": "CHI",
+    "base": 161.6,
+    "pos27": 135
+   },
+   {
+    "nome": "La Equidad",
+    "pais": "COL",
+    "base": 143.7,
+    "pos27": 134
+   },
+   {
+    "nome": "Cruz Azul",
+    "pais": "MEX",
+    "base": 238,
+    "pos27": 127
+   },
+   {
+    "nome": "Portuguesa-VEN",
+    "pais": "VEN",
+    "base": 235.5,
+    "pos27": 129,
+    "app": true
+   },
+   {
+    "nome": "Deportivo Lara",
+    "pais": "VEN",
+    "base": 115.5,
+    "pos27": 140
+   },
+   {
+    "nome": "Boston River",
+    "pais": "URU",
+    "base": 291.2,
+    "pos27": 113
+   },
+   {
+    "nome": "São Caetano",
+    "pais": "BRA",
+    "base": 228,
+    "pos27": 131
+   },
+   {
+    "nome": "Chapecoense",
+    "pais": "BRA",
+    "base": 129.9,
+    "pos27": 151,
+    "app": true
+   },
+   {
+    "nome": "Toluca",
+    "pais": "MEX",
+    "base": 180.4,
+    "pos27": 136
+   },
+   {
+    "nome": "Club San José",
+    "pais": "BOL",
+    "base": 144.3,
+    "pos27": 141
+   },
+   {
+    "nome": "Carabobo",
+    "pais": "VEN",
+    "base": 398.6,
+    "pos27": 89,
+    "app": true
+   },
+   {
+    "nome": "Pumas UNAM",
+    "pais": "MEX",
+    "base": 157.6,
+    "pos27": 148
+   },
+   {
+    "nome": "Guaireña",
+    "pais": "PAR",
+    "base": 139.5,
+    "pos27": 143
+   },
+   {
+    "nome": "Cobresal",
+    "pais": "CHI",
+    "base": 162.5,
+    "pos27": 138
+   },
+   {
+    "nome": "Vitória",
+    "pais": "BRA",
+    "base": 148.8,
+    "pos27": 144,
+    "app": true
+   },
+   {
+    "nome": "Deportivo Quito",
+    "pais": "ECU",
+    "base": 180.8,
+    "pos27": 139
+   },
+   {
+    "nome": "Atlético Grau",
+    "pais": "PER",
+    "base": 141.3,
+    "pos27": 145
+   },
+   {
+    "nome": "Montevideo City Torque",
+    "pais": "URU",
+    "base": 878,
+    "pos27": 59,
+    "app": true
+   },
+   {
+    "nome": "Deportivo Garcilaso",
+    "pais": "PER",
+    "base": 150,
+    "pos27": 142,
+    "app": true
+   },
+   {
+    "nome": "Deportivo Cuenca",
+    "pais": "ECU",
+    "base": 326.5,
+    "pos27": 109
+   },
+   {
+    "nome": "Sol de América",
+    "pais": "PAR",
+    "base": 150.9,
+    "pos27": 147
+   },
+   {
+    "nome": "Zamora FC",
+    "pais": "VEN",
+    "base": 86,
+    "pos27": 164
+   },
+   {
+    "nome": "Gimnasia La Plata",
+    "pais": "ARG",
+    "base": 139.2,
+    "pos27": 150,
+    "app": true
+   },
+   {
+    "nome": "Zulia",
+    "pais": "VEN",
+    "base": 74.2,
+    "pos27": 170
+   },
+   {
+    "nome": "Cusco FC",
+    "pais": "PER",
+    "base": 221.5,
+    "pos27": 123,
+    "app": true
+   },
+   {
+    "nome": "Magallanes",
+    "pais": "CHI",
+    "base": 128.6,
+    "pos27": 152
+   },
+   {
+    "nome": "Pachuca",
+    "pais": "MEX",
+    "base": 156.1,
+    "pos27": 146
+   },
+   {
+    "nome": "Sport Huancayo",
+    "pais": "PER",
+    "base": 99.3,
+    "pos27": 161,
+    "app": true
+   },
+   {
+    "nome": "Alianza",
+    "pais": "COL",
+    "base": 119.7,
+    "pos27": 155
+   },
+   {
+    "nome": "River Plate (Asunción)",
+    "pais": "PAR",
+    "base": 101.7,
+    "pos27": 162
+   },
+   {
+    "nome": "12 de Octubre",
+    "pais": "PAR",
+    "base": 110,
+    "pos27": 160
+   },
+   {
+    "nome": "Gualberto Villarroel SJ",
+    "pais": "BOL",
+    "base": 117.6,
+    "pos27": 157
+   },
+   {
+    "nome": "Deportivo Petare",
+    "pais": "VEN",
+    "base": 144,
+    "pos27": 153
+   },
+   {
+    "nome": "Universidad de Concepción",
+    "pais": "CHI",
+    "base": 72.9,
+    "pos27": 172
+   },
+   {
+    "nome": "Guarani",
+    "pais": "BRA",
+    "base": 138,
+    "pos27": 154,
+    "app": true
+   },
+   {
+    "nome": "Tacuary",
+    "pais": "PAR",
+    "base": 102.6,
+    "pos27": 167
+   },
+   {
+    "nome": "Atlas",
+    "pais": "MEX",
+    "base": 126.5,
+    "pos27": 159
+   },
+   {
+    "nome": "Bella Vista",
+    "pais": "URU",
+    "base": 136,
+    "pos27": 156
+   },
+   {
+    "nome": "9 de Octubre",
+    "pais": "ECU",
+    "base": 105.5,
+    "pos27": 166
+   },
+   {
+    "nome": "Antofagasta",
+    "pais": "CHI",
+    "base": 94.5,
+    "pos27": 169
+   },
+   {
+    "nome": "Rentistas",
+    "pais": "URU",
+    "base": 88,
+    "pos27": 171
+   },
+   {
+    "nome": "Independiente Petrolero",
+    "pais": "BOL",
+    "base": 157.5,
+    "pos27": 137
+   },
+   {
+    "nome": "Deportivo Binacional",
+    "pais": "PER",
+    "base": 76,
+    "pos27": 173
+   },
+   {
+    "nome": "Sport",
+    "pais": "BRA",
+    "base": 73.6,
+    "pos27": 179,
+    "app": true
+   },
+   {
+    "nome": "Sportivo Trinidense",
+    "pais": "PAR",
+    "base": 106.6,
+    "pos27": 165,
+    "app": true
+   },
+   {
+    "nome": "Cúcuta",
+    "pais": "COL",
+    "base": 118,
+    "pos27": 168
+   },
+   {
+    "nome": "Ayacucho",
+    "pais": "PER",
+    "base": 83.5,
+    "pos27": 174
+   },
+   {
+    "nome": "General Caballero",
+    "pais": "PAR",
+    "base": 82.5,
+    "pos27": 178
+   },
+   {
+    "nome": "O'Higgins",
+    "pais": "CHI",
+    "base": 434.9,
+    "pos27": 87
+   },
+   {
+    "nome": "Deportivo Galicia",
+    "pais": "VEN",
+    "base": 100,
+    "pos27": 175
+   },
+   {
+    "nome": "Minervén",
+    "pais": "VEN",
+    "base": 100,
+    "pos27": 176
+   },
+   {
+    "nome": "Guabirá",
+    "pais": "BOL",
+    "base": 84.5,
+    "pos27": 177,
+    "app": true
+   },
+   {
+    "nome": "Ponte Preta",
+    "pais": "BRA",
+    "base": 74.4,
+    "pos27": 182,
+    "app": true
+   },
+   {
+    "nome": "Universidad Los Andes Mérida",
+    "pais": "VEN",
+    "base": 90,
+    "pos27": 180
+   },
+   {
+    "nome": "Real Tomayapo",
+    "pais": "BOL",
+    "base": 69.3,
+    "pos27": 184
+   },
+   {
+    "nome": "Rayo Zuliano",
+    "pais": "VEN",
+    "base": 69.3,
+    "pos27": 185
+   },
+   {
+    "nome": "Santos Laguna",
+    "pais": "MEX",
+    "base": 82.5,
+    "pos27": 181
+   },
+   {
+    "nome": "Santiago Wanderers",
+    "pais": "CHI",
+    "base": 79.3,
+    "pos27": 183
+   },
+   {
+    "nome": "Fénix",
+    "pais": "URU",
+    "base": 60.5,
+    "pos27": 189
+   },
+   {
+    "nome": "Juan Aurich",
+    "pais": "PER",
+    "base": 76,
+    "pos27": 186
+   },
+   {
+    "nome": "Coritiba",
+    "pais": "BRA",
+    "base": 59.2,
+    "pos27": 198,
+    "app": true
+   },
+   {
+    "nome": "Universidad Central",
+    "pais": "VEN",
+    "base": 420,
+    "pos27": 88,
+    "app": true
+   },
+   {
+    "nome": "Progreso",
+    "pais": "URU",
+    "base": 67.5,
+    "pos27": 188
+   },
+   {
+    "nome": "Monarcas Morelia",
+    "pais": "MEX",
+    "base": 72,
+    "pos27": 187
+   },
+   {
+    "nome": "Aragua FC",
+    "pais": "VEN",
+    "base": 44.1,
+    "pos27": 205
+   },
+   {
+    "nome": "Defensor Lima",
+    "pais": "PER",
+    "base": 66,
+    "pos27": 190
+   },
+   {
+    "nome": "Atlético San Cristóbal",
+    "pais": "VEN",
+    "base": 66,
+    "pos27": 191
+   },
+   {
+    "nome": "Unión Atlético Maracaibo",
+    "pais": "VEN",
+    "base": 64,
+    "pos27": 192
+   },
+   {
+    "nome": "Unión Huaral",
+    "pais": "PER",
+    "base": 64,
+    "pos27": 193
+   },
+   {
+    "nome": "Marítimo",
+    "pais": "VEN",
+    "base": 64,
+    "pos27": 194
+   },
+   {
+    "nome": "Mineros de Guayana",
+    "pais": "VEN",
+    "base": 51,
+    "pos27": 199
+   },
+   {
+    "nome": "Sport Boys",
+    "pais": "PER",
+    "base": 59.5,
+    "pos27": 195
+   },
+   {
+    "nome": "León",
+    "pais": "MEX",
+    "base": 51,
+    "pos27": 200
+   },
+   {
+    "nome": "Deportivo Municipal (Bolivia)",
+    "pais": "BOL",
+    "base": 60,
+    "pos27": 196
+   },
+   {
+    "nome": "Olmedo",
+    "pais": "ECU",
+    "base": 60,
+    "pos27": 197
+   },
+   {
+    "nome": "Águilas Doradas",
+    "pais": "COL",
+    "base": 43.9,
+    "pos27": 207
+   },
+   {
+    "nome": "Criciúma",
+    "pais": "BRA",
+    "base": 56,
+    "pos27": 201,
+    "app": true
+   },
+   {
+    "nome": "Universidad San Martín de Porres",
+    "pais": "PER",
+    "base": 56,
+    "pos27": 202
+   },
+   {
+    "nome": "Ferro Carril Oeste",
+    "pais": "ARG",
+    "base": 56,
+    "pos27": 203
+   },
+   {
+    "nome": "Club Tijuana",
+    "pais": "MEX",
+    "base": 56,
+    "pos27": 204
+   },
+   {
+    "nome": "Royal Pari",
+    "pais": "BOL",
+    "base": 32.5,
+    "pos27": 214
+   },
+   {
+    "nome": "Real Potosí",
+    "pais": "BOL",
+    "base": 52,
+    "pos27": 206,
+    "app": true
+   },
+   {
+    "nome": "Cerro",
+    "pais": "URU",
+    "base": 40.5,
+    "pos27": 212
+   },
+   {
+    "nome": "Monterrey",
+    "pais": "MEX",
+    "base": 45,
+    "pos27": 211
+   },
+   {
+    "nome": "Deportes Concepción",
+    "pais": "CHI",
+    "base": 48,
+    "pos27": 208
+   },
+   {
+    "nome": "Atlético Colegiales",
+    "pais": "PAR",
+    "base": 48,
+    "pos27": 209
+   },
+   {
+    "nome": "Paysandu",
+    "pais": "BRA",
+    "base": 48,
+    "pos27": 210,
+    "app": true
+   },
+   {
+    "nome": "Aurora",
+    "pais": "BOL",
+    "base": 38.3,
+    "pos27": 216,
+    "app": true
+   },
+   {
+    "nome": "Universitario de Sucre",
+    "pais": "BOL",
+    "base": 40,
+    "pos27": 215
+   },
+   {
+    "nome": "San Luis",
+    "pais": "MEX",
+    "base": 44.8,
+    "pos27": 213
+   },
+   {
+    "nome": "América de Quito",
+    "pais": "ECU",
+    "base": 40,
+    "pos27": 217
+   },
+   {
+    "nome": "Sport Boys Warnes",
+    "pais": "BOL",
+    "base": 8,
+    "pos27": 244
+   },
+   {
+    "nome": "Chiapas F.C.",
+    "pais": "MEX",
+    "base": 36,
+    "pos27": 219
+   },
+   {
+    "nome": "Macará",
+    "pais": "ECU",
+    "base": 334.9,
+    "pos27": 104,
+    "app": true
+   },
+   {
+    "nome": "Club Deportivo Portugués",
+    "pais": "VEN",
+    "base": 32,
+    "pos27": 220
+   },
+   {
+    "nome": "Valencia Fútbol Club",
+    "pais": "VEN",
+    "base": 32,
+    "pos27": 221
+   },
+   {
+    "nome": "Valdéz",
+    "pais": "ECU",
+    "base": 32,
+    "pos27": 222
+   },
+   {
+    "nome": "Necaxa",
+    "pais": "MEX",
+    "base": 32,
+    "pos27": 223
+   },
+   {
+    "nome": "UTC Cajamarca",
+    "pais": "PER",
+    "base": 22.5,
+    "pos27": 227
+   },
+   {
+    "nome": "Técnico Universitario",
+    "pais": "ECU",
+    "base": 26.5,
+    "pos27": 225
+   },
+   {
+    "nome": "ADT",
+    "pais": "PER",
+    "base": 22.5,
+    "pos27": 228
+   },
+   {
+    "nome": "Universitario de Vinto",
+    "pais": "BOL",
+    "base": 22.5,
+    "pos27": 229
+   },
+   {
+    "nome": "Paraná",
+    "pais": "BRA",
+    "base": 28,
+    "pos27": 226,
+    "app": true
+   },
+   {
+    "nome": "Plaza Colonia",
+    "pais": "URU",
+    "base": 17,
+    "pos27": 235
+   },
+   {
+    "nome": "Trujillanos",
+    "pais": "VEN",
+    "base": 16,
+    "pos27": 248
+   },
+   {
+    "nome": "Platense",
+    "pais": "ARG",
+    "base": 776,
+    "pos27": 66,
+    "app": true
+   },
+   {
+    "nome": "Alfonso Ugarte",
+    "pais": "PER",
+    "base": 24,
+    "pos27": 230
+   },
+   {
+    "nome": "Quilmes",
+    "pais": "ARG",
+    "base": 24,
+    "pos27": 231
+   },
+   {
+    "nome": "Pepeganga",
+    "pais": "VEN",
+    "base": 24,
+    "pos27": 232
+   },
+   {
+    "nome": "Santo André",
+    "pais": "BRA",
+    "base": 24,
+    "pos27": 233,
+    "app": true
+   },
+   {
+    "nome": "Boyacá Chicó",
+    "pais": "COL",
+    "base": 24,
+    "pos27": 234
+   },
+   {
+    "nome": "Deportivo Pasto",
+    "pais": "COL",
+    "base": 15.3,
+    "pos27": 243
+   },
+   {
+    "nome": "Atlético Palmaflor",
+    "pais": "BOL",
+    "base": 15,
+    "pos27": 245
+   },
+   {
+    "nome": "Unión San Felipe",
+    "pais": "CHI",
+    "base": 20.8,
+    "pos27": 236
+   },
+   {
+    "nome": "Juventude",
+    "pais": "BRA",
+    "base": 20,
+    "pos27": 237,
+    "app": true
+   },
+   {
+    "nome": "31 de Octubre",
+    "pais": "BOL",
+    "base": 20,
+    "pos27": 238
+   },
+   {
+    "nome": "Unión Magdalena",
+    "pais": "COL",
+    "base": 20,
+    "pos27": 239
+   },
+   {
+    "nome": "Defensor Arica",
+    "pais": "PER",
+    "base": 20,
+    "pos27": 240
+   },
+   {
+    "nome": "Chaco Petrolero",
+    "pais": "BOL",
+    "base": 20,
+    "pos27": 241
+   },
+   {
+    "nome": "Paulista",
+    "pais": "BRA",
+    "base": 20,
+    "pos27": 242
+   },
+   {
+    "nome": "Curicó Unido",
+    "pais": "CHI",
+    "base": 15,
+    "pos27": 246
+   },
+   {
+    "nome": "Deportivo Maldonado",
+    "pais": "URU",
+    "base": 15,
+    "pos27": 247,
+    "app": true
+   },
+   {
+    "nome": "Deportivo Anzoátegui",
+    "pais": "VEN",
+    "base": 12,
+    "pos27": 256
+   },
+   {
+    "nome": "Náutico",
+    "pais": "BRA",
+    "base": 16,
+    "pos27": 249,
+    "app": true
+   },
+   {
+    "nome": "Lara FC",
+    "pais": "VEN",
+    "base": 16,
+    "pos27": 250
+   },
+   {
+    "nome": "Deportivo Canarias",
+    "pais": "VEN",
+    "base": 16,
+    "pos27": 251
+   },
+   {
+    "nome": "Espoli",
+    "pais": "ECU",
+    "base": 16,
+    "pos27": 252
+   },
+   {
+    "nome": "Rocha FC",
+    "pais": "URU",
+    "base": 16,
+    "pos27": 253
+   },
+   {
+    "nome": "León de Huánuco",
+    "pais": "PER",
+    "base": 16,
+    "pos27": 254
+   },
+   {
+    "nome": "Orense",
+    "pais": "ECU",
+    "base": 25.5,
+    "pos27": 224
+   },
+   {
+    "nome": "2 de Mayo",
+    "pais": "PAR",
+    "base": 34.5,
+    "pos27": 218
+   },
+   {
+    "nome": "Deportivo Municipal",
+    "pais": "PER",
+    "base": 3,
+    "pos27": 270
+   },
+   {
+    "nome": "Santa Cruz",
+    "pais": "BRA",
+    "base": 4.8,
+    "pos27": 272,
+    "app": true
+   },
+   {
+    "nome": "Rangers de Talca",
+    "pais": "CHI",
+    "base": 12,
+    "pos27": 257
+   },
+   {
+    "nome": "Colegio San Agustín",
+    "pais": "PER",
+    "base": 12,
+    "pos27": 258
+   },
+   {
+    "nome": "Hermanos Colmenárez",
+    "pais": "VEN",
+    "base": 7.5,
+    "pos27": 260
+   },
+   {
+    "nome": "Deportivo Capiatá",
+    "pais": "PAR",
+    "base": 4.8,
+    "pos27": 267
+   },
+   {
+    "nome": "LDU Loja",
+    "pais": "ECU",
+    "base": 9.6,
+    "pos27": 259
+   },
+   {
+    "nome": "Guayaquil City",
+    "pais": "ECU",
+    "base": 6,
+    "pos27": 265,
+    "app": true
+   },
+   {
+    "nome": "Carlos A. Mannucci",
+    "pais": "PER",
+    "base": 6,
+    "pos27": 266
+   },
+   {
+    "nome": "Coronel Bolognesi",
+    "pais": "PER",
+    "base": 8,
+    "pos27": 261
+   },
+   {
+    "nome": "Universitario de La Paz",
+    "pais": "BOL",
+    "base": 8,
+    "pos27": 262
+   },
+   {
+    "nome": "Bangu",
+    "pais": "BRA",
+    "base": 8,
+    "pos27": 263,
+    "app": true
+   },
+   {
+    "nome": "Cortuluá",
+    "pais": "COL",
+    "base": 8,
+    "pos27": 264
+   },
+   {
+    "nome": "Llaneros de Guanare",
+    "pais": "VEN",
+    "base": 4.5,
+    "pos27": 271
+   },
+   {
+    "nome": "Avaí",
+    "pais": "BRA",
+    "base": 7.2,
+    "pos27": 268,
+    "app": true
+   },
+   {
+    "nome": "D.C. United",
+    "pais": null,
+    "base": 7.2,
+    "pos27": 269
+   },
+   {
+    "nome": "Deportivo Santaní",
+    "pais": "PAR",
+    "base": 3,
+    "pos27": 273
+   },
+   {
+    "nome": "Independiente FBC",
+    "pais": "PAR",
+    "base": 3,
+    "pos27": 274
+   },
+   {
+    "nome": "Club General Díaz",
+    "pais": "PAR",
+    "base": 1.5,
+    "pos27": 279
+   },
+   {
+    "nome": "Rampla Juniors",
+    "pais": "URU",
+    "base": 1.5,
+    "pos27": 280
+   },
+   {
+    "nome": "Sport Rosario",
+    "pais": "PER",
+    "base": 1.5,
+    "pos27": 281
+   },
+   {
+    "nome": "Jaguares de Córdoba",
+    "pais": "COL",
+    "base": 1.5,
+    "pos27": 282
+   },
+   {
+    "nome": "Deportes Temuco",
+    "pais": "CHI",
+    "base": 1.5,
+    "pos27": 283
+   },
+   {
+    "nome": "Litoral",
+    "pais": "BOL",
+    "base": 4,
+    "pos27": 275
+   },
+   {
+    "nome": "Atlético Chalaco",
+    "pais": "PER",
+    "base": 4,
+    "pos27": 276
+   },
+   {
+    "nome": "Atlético Torino",
+    "pais": "PER",
+    "base": 4,
+    "pos27": 277
+   },
+   {
+    "nome": "Deportivo Filanbanco",
+    "pais": "ECU",
+    "base": 4,
+    "pos27": 278
+   },
+   {
+    "nome": "Fuerza Amarilla",
+    "pais": "ECU",
+    "base": 0,
+    "pos27": 286
+   },
+   {
+    "nome": "Patriotas Boyacá",
+    "pais": "COL",
+    "base": 0,
+    "pos27": 287
+   },
+   {
+    "nome": "Comerciantes Unidos",
+    "pais": "PER",
+    "base": 0,
+    "pos27": 288
+   },
+   {
+    "nome": "Atlético Venezuela",
+    "pais": "VEN",
+    "base": 0,
+    "pos27": 289
+   },
+   {
+    "nome": "Club Petrolero",
+    "pais": "BOL",
+    "base": 0,
+    "pos27": 290
+   },
+   {
+    "nome": "Estudiantes de Caracas",
+    "pais": "VEN",
+    "base": 0,
+    "pos27": 291
+   },
+   {
+    "nome": "Puebla",
+    "pais": "MEX",
+    "base": 0,
+    "pos27": 292
+   },
+   {
+    "nome": "Brasília",
+    "pais": "BRA",
+    "base": 2.4,
+    "pos27": 284
+   },
+   {
+    "nome": "Alianza Atlético",
+    "pais": "PER",
+    "base": 113.1,
+    "pos27": 163
+   },
+   {
+    "nome": "Sport Ancash",
+    "pais": "PER",
+    "base": 2.4,
+    "pos27": 285
+   },
+   {
+    "nome": "Figueirense",
+    "pais": "BRA",
+    "base": 0,
+    "pos27": 293,
+    "app": true
+   },
+   {
+    "nome": "Juventud de Las Piedras",
+    "pais": "URU",
+    "base": 206.1,
+    "pos27": 130
+   },
+   {
+    "nome": "Independiente Rivadavia",
+    "pais": "ARG",
+    "base": 648,
+    "pos27": 69,
+    "app": true
+   },
+   {
+    "nome": "Deportivo Riestra",
+    "pais": "ARG",
+    "base": 140.4,
+    "pos27": 149
+   },
+   {
+    "nome": "Barracas Central",
+    "pais": "ARG",
+    "base": 118.8,
+    "pos27": 158,
+    "app": true
+   },
+   {
+    "nome": "Mirassol",
+    "pais": "BRA",
+    "base": 540,
+    "pos27": 76,
+    "app": true
+   },
+   {
+    "nome": "Libertad-ECU",
+    "pais": "ECU",
+    "base": 13.5,
+    "pos27": 255,
+    "app": true
+   },
+   {
+    "nome": "Recoleta",
+    "pais": "PAR",
+    "base": 272.7,
+    "pos27": 117,
+    "app": true
+   },
+   {
+    "nome": "Instituto",
+    "pais": "ARG",
+    "base": 0,
+    "pos27": null,
+    "app": true,
+    "novo": true
+   },
+   {
+    "nome": "Deportes La Serena",
+    "pais": "CHI",
+    "base": 0,
+    "pos27": null,
+    "app": true,
+    "novo": true
+   },
+   {
+    "nome": "Deportes Limache",
+    "pais": "CHI",
+    "base": 0,
+    "pos27": null,
+    "app": true,
+    "novo": true
+   },
+   {
+    "nome": "Albion",
+    "pais": "URU",
+    "base": 0,
+    "pos27": null,
+    "app": true,
+    "novo": true
+   }
+  ]
  }
 }

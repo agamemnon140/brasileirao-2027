@@ -1,0 +1,103 @@
+// O Ranking de Clubes da Conmebol: a tabela de pontos, a conta refeita dos jogos contra o
+// ranking publicado, a base de 2028 e os pontos de uma temporada sorteada.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { REGRA, HISTORICO, peso, pontosDaCampanha, historicoDaCampanha } from '../engine/rankingConmebol.mjs';
+import { anoAAno, ligarOficial, performance, base2028, total2027 } from '../scripts/fontes/ranking_conmebol.mjs';
+import { projetar2028, pontosConmebolDaTemporada } from '../engine/ano2028.mjs';
+import { preparar, temporada } from '../engine/competicoes.mjs';
+import { estadoDe, cfgDe, AJUSTES_PADRAO } from '../engine/projecao.mjs';
+import { mulberry32 } from '../engine/rng.mjs';
+import { lerEntradas } from '../scripts/projecao.mjs';
+
+const RAIZ = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
+const ler = rel => JSON.parse(fs.readFileSync(path.join(RAIZ, rel), 'utf8'));
+const oficial = ler('data/2027/fontes/ranking_conmebol_2026_oficial.json'), gravado = ler('data/2027/fontes/ranking_conmebol_ano_a_ano.json');
+const { clubes } = anoAAno(), linhas = ligarOficial(oficial, clubes);
+const r1 = x => Math.round(x * 10) / 10, de = (nome, pais) => linhas.find(l => l.nome === nome && l.pais === pais);
+
+test('tabela de pontos: fases cumulativas, título e vice não se somam, prévia a quem a joga, playoff e oitavas uma vez só', () => {
+  // campeão da Libertadores com 8 vitórias e 1 empate (o Palmeiras de 2026): 100 + 100 + 200 + 300 + 1000 + 680
+  assert.equal(pontosDaCampanha('lib', { grupos: true, oitavas: true, quartas: true, semi: true, final: true, campeao: true, v: 8, e: 1 }), 2380);
+  assert.equal(pontosDaCampanha('lib', { grupos: true, oitavas: true, quartas: true, semi: true, final: true, v: 0, e: 0 }), 1200, 'vice');
+  assert.equal(pontosDaCampanha('lib', { previa: true }), 25); assert.equal(pontosDaCampanha('lib', { previa: true, grupos: true }), 125, 'quem passa da prévia leva os 25');
+  // terceiro do grupo da Libertadores que cai no playoff da Sul-Americana (o Nacional de 2026): 340 + 108
+  assert.equal(pontosDaCampanha('lib', { grupos: true, v: 3, e: 0 }) + pontosDaCampanha('sula', { playoff: true, v: 1, e: 0 }), 448);
+  assert.equal(pontosDaCampanha('sula', { grupos: true, playoff: true, oitavas: true, v: 0, e: 0 }), 120, 'playoff e oitavas: 60 uma vez');
+  assert.equal(pontosDaCampanha('sula', { previa: true, oitavas: true, v: 1 }), 123, 'Santa Cruz de 2016');
+  assert.equal(historicoDaCampanha('lib', { grupos: true, oitavas: true, quartas: true, semi: true, final: true, campeao: true, v: 8, e: 1 }), 100 + 30 + 68);
+  assert.equal(historicoDaCampanha('sula', { previa: true, grupos: true, oitavas: true, v: 2, e: 1 }), 12, 'no histórico só ficam título, vice, semifinal, vitória e empate');
+  for (const copa of ['lib', 'sula']) for (const k of ['campeao', 'vice', 'semi', 'vitoria', 'empate']) assert.ok(Math.abs(HISTORICO[copa][k] - REGRA[copa][k] / 10) < 1e-9, `${copa} ${k}: o histórico é um décimo`);
+  assert.deepEqual([2027, 2026, 2018, 2017].map(a => peso(a, 2028)), [1, 0.9, 0.1, 0], 'pesos do ranking de 2028');
+  assert.deepEqual([2025, 2016, 2015, 2026].map(a => peso(a, 2026)), [1, 0.1, 0, 0], 'pesos do ranking de 2026');
+});
+
+test('a performance de 2016 a 2025 refeita dos jogos fecha com a publicada no ranking de 2026, clube a clube', () => {
+  assert.equal(linhas.length, 308);
+  for (const [pos, nome, , h, p, t] of oficial.clubes) assert.ok(Math.abs(h + p - t) < 0.051, `${pos} ${nome}: histórico + performance = total`);
+  const erradas = linhas.filter(l => Math.abs(r1(l.chave ? performance(clubes[l.chave], 2026) : 0) - l.performance) > 0.05);
+  assert.deepEqual(erradas.map(l => l.nome), [], 'clubes que não fecham');
+  const usados = new Set(linhas.map(l => l.chave).filter(Boolean));
+  assert.deepEqual(Object.values(clubes).filter(c => !usados.has(c.chave) && performance(c, 2026) > 0.05).map(c => c.chave), [], 'clube dos jogos com pontos e sem linha oficial');
+  assert.equal(gravado.conferido.conferem, 308); assert.equal(gravado.conferido.clubes, 308);
+});
+
+test('o ranking de 2027 refeito é o que a imprensa projeta para os potes, e a base de 2028 é a mesma conta um ano à frente', () => {
+  // classificacaogeral.com.br em 12/12/2026 (a fonte dos potes): total de 2027. Nela faltam o título
+  // do River no Clausura (12/12, +25) e o da Colômbia ainda divide os 50 (o Junior leva 25).
+  const projecao = { 'Palmeiras|BRA': 10804.6, 'Flamengo|BRA': 9436.7, 'Boca Juniors|ARG': 8074.3, 'River Plate|ARG': 8000.8 + 25, 'Atlético Mineiro|BRA': 6202.7, 'Peñarol|URU': 5815.9, 'São Paulo|BRA': 5654.4,
+    'Fluminense|BRA': 5508.8, 'LDU Quito|ECU': 5447, 'Nacional|URU': 5408.4, 'Grêmio|BRA': 3856.9, 'Internacional|BRA': 3922.8, 'Junior|COL': 2069, 'Talleres de Córdoba|ARG': 1275.5 };
+  for (const [k, v] of Object.entries(projecao)) { const [nome, pais] = k.split('|'), l = de(nome, pais); assert.equal(r1(total2027(clubes[l.chave], l)), v, k); }
+  assert.equal(gravado.clubes.find(c => c.nome === 'Grêmio').pos2027, 18, 'o Grêmio é o 18º de 2027');
+  // a base de 2028 pela definição: histórico até 2017 mais 2018 a 2026 com os pesos de 2028
+  for (const l of linhas.filter(x => x.chave).slice(0, 80)) {
+    const c = clubes[l.chave], A = a => (c.anos[a] ? c.anos[a].lib + c.anos[a].sula + c.anos[a].local + (c.anos[a].tardio || 0) : 0);
+    let direto = l.historico + (c.anos[2016]?.hist || 0) + (c.anos[2017]?.hist || 0);
+    for (let a = 2018; a <= 2026; a++) direto += peso(a, 2028) * A(a);
+    assert.ok(Math.abs(direto - base2028(c, l)) < 1e-6, `${l.nome}: ${direto} ≠ ${base2028(c, l)}`);
+  }
+  // o arquivo gravado é o que o script gera
+  const g = Object.fromEntries(gravado.clubes.map(c => [`${c.nome}|${c.pais}`, c]));
+  for (const l of linhas) assert.equal(g[`${l.nome}|${l.pais}`].base2028, Math.round(base2028(l.chave ? clubes[l.chave] : null, l) * 100) / 100, l.nome);
+});
+
+test('uma temporada sorteada: os pontos distribuídos fecham com a tabela, e quem desce para a Sul-Americana é quem caiu na Libertadores', () => {
+  const E = lerEntradas(), C = Object.fromEntries(E.competicoes.map(c => [c.id, c])), estado = estadoDe(E, { ajustes: AJUSTES_PADRAO }), cfg = cfgDe(AJUSTES_PADRAO);
+  const P = { LIB: preparar(C.LIB, estado, cfg), SULA: preparar(C.SULA, estado, cfg) };
+  for (const seed of [1, 2, 3]) {
+    const rnd = mulberry32(seed), rndD = mulberry32(seed + 99), L = temporada(P.LIB, rnd, rndD), S = temporada(P.SULA, rnd, rndD, false, L);
+    // todo jogo dos grupos em diante distribui 80 pontos na Libertadores (vitória, ou dois empates) e 48 na Sul-Americana
+    const todos = n => Int32Array.from({ length: n }, (_, i) => i), soma = v => v.reduce((a, x) => a + x, 0);
+    const pl = new Float64Array(P.LIB.n), ps = new Float64Array(P.SULA.n);
+    pontosConmebolDaTemporada('lib', L, todos(P.LIB.n), pl, new Uint8Array(P.LIB.n)); pontosConmebolDaTemporada('sula', S, todos(P.SULA.n), ps, new Uint8Array(P.SULA.n));
+    assert.equal(soma(pl), 19 * 25 + 32 * 100 + 16 * 100 + 8 * 200 + 4 * 300 + 500 + 1000 + 125 * 80, `semente ${seed}: Libertadores`);
+    assert.equal(soma(ps), 32 * 15 + 32 * 60 + 24 * 60 + 8 * 120 + 4 * 180 + 300 + 600 + 141 * 48, `semente ${seed}: Sul-Americana`);
+    assert.ok(pl[L.ev.titulo[0]] >= 1700 && Math.max(...pl) === pl[L.ev.titulo[0]], 'o campeão é quem mais pontua');
+    // os doze que descem: quatro da Fase 3 nos grupos, oito terceiros no playoff
+    const m = P.SULA.deLib, desceG = L.desce.grupos.map(i => m[i]), desceP = L.desce.playoff.map(i => m[i]);
+    for (const i of desceG) assert.ok(S.ev.grupos.includes(i), 'eliminado da Fase 3 nos grupos da Sul-Americana');
+    for (const i of desceP) assert.ok(S.ev.playoff.includes(i), 'terceiro de grupo no playoff');
+    const daLib = new Set(C.LIB.times.map((_, i) => m[i])), naSula = new Set([...S.ev.grupos, ...S.ev.playoff].filter(i => daLib.has(i)));
+    assert.deepEqual([...naSula].sort((a, b) => a - b), [...desceG, ...desceP].sort((a, b) => a - b), 'ninguém mais da Libertadores joga a Sul-Americana');
+    assert.ok(!naSula.has(m[L.ev.titulo[0]]), 'o campeão da Libertadores não joga a Sul-Americana');
+  }
+});
+
+test('ranking da Conmebol de 2028 na visão: base, pontos de 2027 e posição de cada clube', () => {
+  const E = lerEntradas(), Y = projetar2028(E, { nS: 300, seed: 11 }), K = Y.conmebol, de28 = t => K.clubes.find(x => x.time === t);
+  assert.ok(K && K.clubes.length >= 100 && K.conferido.conferem === 308);
+  assert.deepEqual(K.clubes.slice(0, 2).map(x => x.time), ['Palmeiras', 'Flamengo']);
+  K.clubes.forEach((x, i) => { if (i) assert.ok(x.pts <= K.clubes[i - 1].pts, 'ordem pela média de pontos'); assert.ok(x.p10 <= x.p50 && x.p50 <= x.p90 && x.q[0] <= x.q[2], x.time); });
+  // quem não joga as copas de 2027 fica na base (o campeão brasileiro pode levar 50); quem joga só sobe
+  const inter = de28('Internacional'); assert.ok(!inter.joga && inter.pts >= inter.ja && inter.pts <= inter.ja + 50);
+  const gremio = de28('Grêmio'); assert.equal(gremio.joga, 'LIB'); assert.equal(gremio.hoje, 18); assert.ok(gremio.pts > gremio.ja + 300 && gremio.q[0] >= gremio.ja + 100, 'fase de grupos garantida: ao menos 100 pontos');
+  assert.equal(de28('Atlético-MG').joga, 'SULA'); assert.ok(de28('Boca Juniors').pais === 'ARG' && de28('Boca Juniors').joga === 'LIB');
+  // a base bate com a fonte, e os novos entram com zero
+  const base = Object.fromEntries(E.base2028.conmebol.clubes.map(c => [`${c.nome}|${c.pais}`, c]));
+  for (const x of K.clubes) assert.equal(x.ja, Math.round(base[`${x.time}|${x.pais}`].base), x.time);
+  assert.deepEqual(E.base2028.conmebol.novos.sort(), ['Albion', 'Deportes La Serena', 'Deportes Limache', 'Instituto']);
+  for (const id of ['LIB', 'SULA']) for (const t of E.competicoes.find(c => c.id === id).times) if (!E.clubes[t].vaga) assert.ok(E.base2028.conmebol.clubes.some(c => c.app && c.nome === t), `${t} no ranking`);
+});

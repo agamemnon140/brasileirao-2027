@@ -519,7 +519,59 @@ function DetalheRanking({ i }) {
   );
 }
 
-function Ranking28({ favorito, abertoInicial, uf = '' }) {
+// O Ranking de Clubes da Conmebol de 2028: os 100 primeiros pela média das temporadas sorteadas e
+// os brasileiros com pontos. A posição é a do meio das temporadas; "hoje" é a do ranking de 2027.
+const QUAIS_RANKINGS = [['cbf', 'CBF'], ['conmebol', 'Conmebol']], QUAIS_CLUBES = [['todos', 'Os 100 primeiros'], ['br', 'Só brasileiros']];
+const COPA_DE_2027 = { LIB: 'Libertadores', SULA: 'Sul-Americana' };
+function Conmebol28({ favorito, abertoInicial, uf = '' }) {
+  const K = Y.conmebol, [quais, setQuais] = useState('todos'), [aberto, abrir] = useAberto(abertoInicial);
+  if (!K) return <p className="estado">Ranking da Conmebol ainda sem números.</p>;
+  const itens = K.clubes.filter(x => (uf ? doEstado(uf, x) && x.pais === 'BRA' : quais === 'br' ? x.pais === 'BRA' : x.n <= 100));
+  const faixa = x => (x.p10 === x.p90 ? `${x.p10}º` : `${x.p10}º a ${x.p90}º`);
+  return (
+    <>
+      <h2>Ranking de Clubes da Conmebol de 2028</h2>
+      <p>O ranking que a Conmebol publica em dezembro de 2027 e que monta os potes dos sorteios da Libertadores e da Sul-Americana de 2028. Soma dez anos das duas copas, com o ano mais recente inteiro e cada ano anterior valendo 10 pontos percentuais a menos, mais o histórico do clube. Os pontos de 2027 saem das temporadas sorteadas. Toque num clube para ver a conta.</p>
+      {!uf && <div className="ferramentas"><Troca rotulo="Clubes do ranking" valor={quais} onChange={setQuais} opcoes={QUAIS_CLUBES} /></div>}
+      <Corte itens={itens} limite={40}>{L => (
+        <div className="rolagem"><table>
+          <thead><tr><th className="pos" /><th className="clube">Clube</th><th title="Posição no ranking de 2027, refeito dos jogos">Hoje</th><th title="Média das temporadas sorteadas">Pontos</th><th title="Posição em 8 de cada 10 temporadas sorteadas">Posição</th></tr></thead>
+          <tbody>{L.map(x => { const k = `${x.time}|${x.pais}`; return (
+            <LinhaQueAbre key={k} className={x.time === favorito ? 'favorito' : ''} aberta={aberto === k} onAbrir={() => abrir(k)} colunas={5} antes={<td className="pos">{x.n}</td>}
+              nome={<Nome t={x.time} uf={x.pais === 'BRA' ? undefined : x.pais} />}
+              celulas={<><td>{x.hoje ? `${x.hoje}º` : 'novo'}</td><td>{mil(x.pts)}</td><td>{faixa(x)}</td></>}>
+              {aberto === k && (
+                <>
+                  <h4>{x.time}: os pontos no ranking de 2028</h4>
+                  <div className="metricas">
+                    <div className="metrica"><b>{mil(x.ja)}</b><span>já contados: o histórico e 2018 a 2026, com o peso que cada ano terá</span></div>
+                    <div className="metrica"><b>{x.joga ? `${mil(Math.max(0, x.q[0] - x.ja))} a ${mil(Math.max(0, x.q[2] - x.ja))}` : '0'}</b><span>{x.joga ? `o que 2027 acrescenta, na ${COPA_DE_2027[x.joga]}` : 'em 2027: não joga nenhuma das duas copas'}</span></div>
+                    <div className="metrica"><b>{mil(x.q[0])} a {mil(x.q[2])}</b><span>total, em 8 de cada 10 temporadas</span></div>
+                    <div className="metrica"><b>{faixa(x)}</b><span>posição; a do meio é a {ordF(x.p50)}{x.hoje ? `, hoje é a ${ordF(x.hoje)}` : ''}</span></div>
+                  </div>
+                </>
+              )}
+            </LinhaQueAbre>
+          ); })}</tbody>
+        </table></div>
+      )}</Corte>
+      <p className="estado">O que cada clube leva dos anos anteriores parte do ranking de 2026 publicado pela Conmebol. Os pontos de cada ano foram refeitos dos jogos das duas copas, de 2016 a 2026, com a tabela do Manual de Clubes: a performance refeita fecha com a publicada em {K.conferido.conferem} dos {K.conferido.clubes} clubes. "Hoje" é a posição no ranking de 2027 refeito do mesmo jeito; o oficial ainda não saiu.</p>
+      <p className="estado">O campeão brasileiro de 2027 leva os 50 pontos de campeão nacional nas temporadas em que vence a Série A; os campeões dos outros países não são simulados e ficam sem eles. {K.pendentes2026.length > 0 && `Campeões nacionais de 2026 ainda sem dono nos dados: ${K.pendentes2026.join(', ')}. `}As vagas ainda em aberto nas copas de 2027 não pontuam para ninguém.</p>
+    </>
+  );
+}
+
+function Ranking28({ favorito, abertoInicial, uf = '', qualInicial = 'cbf' }) {
+  const [qual, setQual] = useState(qualInicial === 'conmebol' ? 'conmebol' : 'cbf');
+  return (
+    <>
+      <div className="ferramentas"><Troca rotulo="Ranking" valor={qual} onChange={setQual} opcoes={QUAIS_RANKINGS} /></div>
+      {qual === 'cbf' ? <RankingCbf28 favorito={favorito} abertoInicial={abertoInicial} uf={uf} /> : <Conmebol28 favorito={favorito} abertoInicial={abertoInicial} uf={uf} />}
+    </>
+  );
+}
+
+function RankingCbf28({ favorito, abertoInicial, uf = '' }) {
   const B = Y.rankingBase, F = B && B.finalDaCopa2026, [aberto, abrir] = useAberto(abertoInicial);
   return (
     <>
@@ -560,7 +612,7 @@ export function Ano2028({ favorito, inicial = {} }) {
       {aba === 'series' && <Series28 favorito={favorito} inicial={inicial.serie} abertoInicial={inicial.aberto} uf={uf} />}
       {aba === 'estados' && <Estados28 key={uf} abertoInicial={uf || inicial.aberto} uf={uf} />}
       {aba === 'copas' && <Copas28 favorito={favorito} inicial={inicial.copa} abertoInicial={inicial.aberto} uf={uf} />}
-      {aba === 'ranking' && <Ranking28 favorito={favorito} abertoInicial={inicial.aberto} uf={uf} />}
+      {aba === 'ranking' && <Ranking28 favorito={favorito} abertoInicial={inicial.aberto} uf={uf} qualInicial={inicial.ranking} />}
       <p className="estado">{Y.nS.toLocaleString('pt-BR')} temporadas sorteadas com as sete competições e o Paulistão juntos; as regras de vaga são aplicadas a cada uma. Em cada temporada, a fase boa ou ruim de um clube vale para todas as competições que ele joga na mesma época.</p>
     </>
   );

@@ -1570,6 +1570,42 @@ brasileiros que ficaram com a plaquinha branca da CBF (Sport).
 - **Pedido em repouso.** `pedido.json` fica com `"escudos": false`: mudar o pedido por outro
   motivo não refaz os endereços.
 
+### Ranking da Conmebol de 2028 na visão de 2028 (13/12, noite)
+
+Pedido do dono: a visão de 2028 mostrar também a projeção do ranking da Conmebol.
+
+- **A regra.** Manual de Clubes da Libertadores de 2026, seção 2.5: dez anos das duas copas, o
+  mais recente a 100% e cada ano anterior 10 pontos percentuais a menos; o que é mais antigo vira
+  histórico (título, vice, semifinal, vitória e empate, a um décimo); 50 pontos ao campeão
+  nacional de cada ano, divididos se houver mais de um. Está em `engine/rankingConmebol.mjs`.
+- **O ano a ano não é publicado, então foi refeito.** `scripts/fontes/ranking_conmebol.mjs` lê
+  os jogos das duas copas de 2016 a 2026 (os de 2016 a 2021 foram coletados para isto) e refaz a
+  campanha de cada clube. A performance refeita de 2016 a 2025 fecha com a publicada no ranking
+  de 2026 em **308 de 308 clubes**. O ranking de 2027 refeito é igual à projeção que a imprensa
+  usa para os potes nos 50 primeiros, fora três títulos nacionais que ela ainda não contava.
+- **O que só a conferência mostrou.** Quatro leituras do manual que os números decidiram: os 25
+  pontos da fase preliminar da Libertadores vão a quem a joga, passe ou não (o manual diz
+  "eliminação"); na Sul-Americana, playoff e oitavas valem 60 uma vez só; a copa da liga
+  argentina não conta como título nacional; e os campeões mexicanos levam o bônus até hoje.
+- **A base parte do total publicado.** O que cada clube leva para 2028 é o total do ranking de
+  2026 mais a diferença de peso de cada ano, e não a soma refeita do zero: um erro num ano antigo
+  pesaria dois décimos. Quando a Conmebol publicar o ranking de 2027, trocar a âncora.
+- **Os pontos de 2027** saem da Libertadores e da Sul-Americana sorteadas, com a mesma tabela.
+  O campeão brasileiro leva os 50 pontos; os campeões dos outros nove países não são simulados.
+  Vaga ainda sem dono não pontua.
+- **Libertadores e Sul-Americana da mesma temporada.** Na visão de 2028 as duas eram sorteadas
+  sem ligação: um clube podia ser campeão de uma e jogar o playoff da outra no mesmo ano. Agora a
+  Sul-Americana recebe a Libertadores já sorteada, e quem desce é quem caiu nela. As projeções
+  de cada copa em separado não mudam.
+- **Campeões nacionais de 2026**, da imprensa: sem dono ainda a Colômbia (2º semestre, final em
+  16/12), o Peru e a Bolívia. Cada um vale 45 pontos em 2028 (22,5 na Colômbia).
+- **Onde aparece.** Visão de 2028, aba Ranking, botão Conmebol: os 100 primeiros pela média das
+  temporadas e os brasileiros com pontos, a posição de hoje (ranking de 2027 refeito), a faixa de
+  posição em 8 de cada 10 temporadas e, ao abrir o clube, a conta.
+- **Não feito.** Os potes das copas de 2027 seguem pela lista de `fontes/ranking_conmebol.json`
+  (projeção da imprensa até o 50º, ordem dos potes depois). O ranking refeito dá a posição de
+  todos e poderia substituí-la; fica para depois do sorteio de 17/12.
+
 ## Ordem do trabalho
 
 1. Feito em 03/12: este registro e a sonda de fontes.
