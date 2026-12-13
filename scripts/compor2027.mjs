@@ -19,6 +19,7 @@ import { fileURLToPath } from 'node:url';
 import { carregarBrasil, normNome } from '../eval/lib/dados.mjs';
 import { carregarContinentais } from '../eval/lib/continentais.mjs';
 import { chaveDe } from '../engine/ano2028.mjs';
+import { chancesDoModelo, PAISES as PAISES_DO_TITULO } from './fontes/campeoes_nacionais.mjs';
 
 export const RAIZ = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ler = rel => JSON.parse(fs.readFileSync(path.join(RAIZ, rel), 'utf8'));
@@ -422,19 +423,52 @@ function rankingDaConmebol(clubes, competicoes) {
   const doApp = new Map();
   for (const [nome, c] of Object.entries(clubes)) { if (c.vaga) continue; const p = c.pais || 'BRA'; doApp.set(`${n(nome.replace(/-(ARG|BOL|CHI|COL|ECU|PAR|PER|URU|VEN)$/, ''))}|${p}`, nome); }
   const usados = new Set();
+  const fonteDe = new Map(); // "nome|PAÍS" da lista → linha do ranking refeito
   const lista = rc.clubes.filter(c => c.base2028 > 0 || c.total2027 > 0 || c.nosJogos).map(c => {
     const manual = NOME_NO_APP[`${c.nome}|${c.pais}`];
+    const r = (() => {
     if (manual && !clubes[manual]) return { nome: c.nome, pais: c.pais, base: c.base2028, pos27: c.pos2027 };
     const app = manual || doApp.get(`${n(c.nome)}|${c.pais}`) || (c.nosJogos && doApp.get(`${n(c.nosJogos)}|${c.pais}`)) || null;
     if (app) { if (usados.has(app)) throw new Error(`compor: ${app} ligado a dois clubes do ranking da Conmebol`); usados.add(app); }
     return { nome: app || c.nome, pais: c.pais, base: c.base2028, pos27: c.pos2027, ...(app ? { app: true } : {}) };
+    })();
+    fonteDe.set(`${r.nome}|${r.pais}`, c);
+    return r;
   });
   const jogam = new Set(competicoes.filter(c => c.id === 'LIB' || c.id === 'SULA').flatMap(c => c.times).filter(t => !clubes[t].vaga));
   const novos = [...jogam].filter(t => !usados.has(t));
   for (const t of novos) lista.push({ nome: t, pais: clubes[t].pais || 'BRA', base: 0, pos27: null, app: true, novo: true });
   const nomes = new Set();
   for (const c of lista) { const k = `${c.nome}|${c.pais}`; if (nomes.has(k)) throw new Error(`compor: ${k} duas vezes no ranking da Conmebol`); nomes.add(k); }
-  return { conferido: rc.conferido, pendentes2026: rc.campeoesLocais2026.pendentes, novos, clubes: lista };
+  return { conferido: rc.conferido, pendentes2026: rc.campeoesLocais2026.pendentes, novos, clubes: lista, nacionais: campeoesNacionais(lista, fonteDe) };
+}
+
+// A chance de cada clube ganhar o campeonato nacional do seu país em 2027, pelo modelo de
+// fontes/campeoes_nacionais.json. O nível de cada um é como ele entra nas copas de 2027
+// (fontes/continentais_participantes.json); as vagas ainda sem dono ficam de fora. Clube sem
+// ponto recente e fora das copas é o "outro", como no ajuste.
+// Clubes que jogam uma das copas de 2027 mas ainda não se sabe em que vaga (as decisões abertas
+// em 13/12, no _obs de continentais_participantes.json): entram pelo nível mais baixo que lhes
+// cabe. Apagar cada um quando a vaga fechar e o clube entrar na lista de participantes.
+const NIVEL_PENDENTE = { 'LDU Quito|ECU': 2, 'Aucas|ECU': 2, 'Independiente Santa Fe|COL': 1, 'Bucaramanga|COL': 1, 'América de Cali|COL': 2, 'Universidad Católica|CHI': 2, 'Everton de Viña del Mar|CHI': 2 };
+function campeoesNacionais(lista, fonteDe) {
+  const M = ler('data/2027/fontes/campeoes_nacionais.json'), part = ler('data/2027/fontes/continentais_participantes.json');
+  const nivel = new Map();
+  for (const x of part.sulAmericana.grupos.concat(part.sulAmericana.fase1)) if (!x.vaga) nivel.set(x.nome, 2);
+  for (const x of part.libertadores.fase2.concat(part.libertadores.fase1)) if (!x.vaga) nivel.set(x.nome, 1);
+  for (const x of part.libertadores.grupos) if (!x.vaga) nivel.set(x.nome, 0);
+  return { modelo: M.modelo, avaliacao: M.avaliacao, paises: PAISES_DO_TITULO.map(p => {
+    const cand = [];
+    for (const c of lista) {
+      if (c.pais !== p) continue;
+      const f = fonteDe.get(`${c.nome}|${c.pais}`), [t, r] = (f?.nosJogos && M.clubes[`${f.nosJogos}|${p}`]) || [0, 0], nv = c.app && nivel.has(c.nome) ? nivel.get(c.nome) : NIVEL_PENDENTE[`${c.nome}|${p}`] ?? 3;
+      if (nv === 3 && !t && !r) continue;
+      cand.push({ nome: c.nome, t, r, h: (f?.oficial2026?.[1] || 0) / 1000, nv });
+    }
+    const { p: chance, outro } = chancesDoModelo(M, cand), todos = cand.map((c, i) => [c.nome, chance[i]]).sort((a, b) => b[1] - a[1]);
+    const fica = todos.filter(x => x[1] >= 0.002).map(([nome, v]) => [nome, Math.round(v * 10000) / 10000]);
+    return { pais: p, titulos: M.titulosPorAno[p], cand: fica, outro: Math.round((1 - fica.reduce((s, x) => s + x[1], 0)) * 10000) / 10000 };
+  }) };
 }
 
 export const serializar = o => JSON.stringify(o, null, 1) + '\n';

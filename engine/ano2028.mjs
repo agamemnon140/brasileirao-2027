@@ -20,8 +20,10 @@
 //   5. Ranking da Conmebol de 2028: o que cada clube leva dos anos anteriores vem do ranking
 //      publicado e dos jogos (scripts/fontes/ranking_conmebol.mjs); os pontos de 2027 saem da
 //      Libertadores e da Sul-Americana sorteadas, com a tabela de pontos do manual de 2026. O
-//      campeão brasileiro leva os 50 pontos de campeão local; os campeões dos outros nove
-//      países não são simulados e ficam sem eles. As vagas ainda sem dono não pontuam.
+//      campeão brasileiro leva os 50 pontos de campeão local. Os campeões dos outros nove
+//      países são sorteados a cada temporada pela chance de cada clube
+//      (scripts/fontes/campeoes_nacionais.mjs), sem ligação com o que o clube faz nas copas
+//      sorteadas. As vagas ainda sem dono não pontuam.
 import { CFG_MODELO } from './config.mjs';
 import { mulberry32 } from './rng.mjs';
 import { preparar, temporada } from './competicoes.mjs';
@@ -187,8 +189,15 @@ export function projetar2028(entradas, { nS = N_SIMS_2028, seed = SEMENTE_2028, 
     const NFC = 640, PC = 25; // pontos em faixas de 25, até 16.000
     return { L, nC, k: { LIB: liga('LIB'), SULA: liga('SULA'), A: liga('A') }, base: Float64Array.from(L, c => c.base), pts: new Float64Array(nC), ordem: Array.from({ length: nC }, (_, i) => i),
       soma: new Float64Array(nC), somaPos: new Float64Array(nC), histPos: new Int32Array(nC * nC), histPts: new Int32Array(nC * NFC), NFC, PC,
-      marca: new Uint8Array(Math.max(P.LIB.n, P.SULA.n)) };
+      marca: new Uint8Array(Math.max(P.LIB.n, P.SULA.n)),
+      // campeões nacionais dos outros países: por país, quantos títulos há no ano e a chance
+      // acumulada de cada candidato (o que sobra até 1 é um clube sem nome)
+      paises: (base.conmebol.nacionais?.paises || []).map(x => { const porNome = new Map(L.map((c, i) => [`${c.nome}|${c.pais}`, i])); let s = 0;
+        return { titulos: x.titulos, quem: Int32Array.from(x.cand, c => porNome.get(`${c[0]}|${x.pais}`) ?? -1), ate: Float64Array.from(x.cand, c => (s += c[1])), vezes: new Int32Array(x.cand.length) }; }) };
   })() : null;
+  // gerador próprio: sortear os campeões nacionais não desloca nenhum outro sorteio
+  const rndN = mulberry32((seed ^ 0x0ca5e11a) >>> 0);
+  const campeaoNacional = x => { const u = rndN(); for (let k = 0; k < x.ate.length; k++) if (u < x.ate[k]) return k; return -1; };
 
   for (let s = 0; s < nS; s++) {
     if (forma) forma.novoAno();
@@ -267,6 +276,11 @@ export function projetar2028(entradas, { nS = N_SIMS_2028, seed = SEMENTE_2028, 
       pontosConmebolDaTemporada('lib', R.LIB, KC.k.LIB, pts, KC.marca);
       pontosConmebolDaTemporada('sula', R.SULA, KC.k.SULA, pts, KC.marca);
       const campeaoBR = KC.k.A[R.A.ord[0]]; if (campeaoBR >= 0) pts[campeaoBR] += CAMPEAO_LOCAL;
+      for (const x of KC.paises) { // um ou dois títulos no ano; dois campeões dividem os 50 pontos
+        const a = campeaoNacional(x), b = x.titulos === 2 ? campeaoNacional(x) : a, parte = a === b ? CAMPEAO_LOCAL : CAMPEAO_LOCAL / 2;
+        if (a >= 0) { x.vezes[a]++; if (x.quem[a] >= 0) pts[x.quem[a]] += parte; }
+        if (b !== a && b >= 0) { x.vezes[b]++; if (x.quem[b] >= 0) pts[x.quem[b]] += parte; }
+      }
       ordem.sort((a, b) => pts[b] - pts[a] || a - b);
       for (let p = 0; p < nC; p++) { const i = ordem[p]; KC.soma[i] += pts[i]; KC.somaPos[i] += p + 1; KC.histPos[i * nC + p]++; KC.histPts[i * KC.NFC + Math.min(KC.NFC - 1, Math.floor(pts[i] / KC.PC))]++; }
     }
@@ -345,7 +359,11 @@ export function projetar2028(entradas, { nS = N_SIMS_2028, seed = SEMENTE_2028, 
       const linhas = ord.map((i, p) => ({ i, p })).filter(({ i, p }) => p < 100 || (L[i].app && L[i].pais === 'BRA' && soma[i] > 0))
         .map(({ i, p }) => ({ time: L[i].nome, pais: L[i].pais, n: p + 1, pts: Math.round(soma[i] / nS), pos: +(somaPos[i] / nS).toFixed(1), p10: qPos(i, 0.1), p50: qPos(i, 0.5), p90: qPos(i, 0.9),
           hoje: L[i].pos27, ja: Math.round(L[i].base), q: [qP(i, 0.1), qP(i, 0.5), qP(i, 0.9)], ...(L[i].app && joga.has(L[i].nome) ? { joga: joga.get(L[i].nome) } : {}), ...(L[i].novo ? { novo: true } : {}) }));
-      return { clubes: linhas, total: nC, conferido: base.conmebol.conferido, pendentes2026: base.conmebol.pendentes2026 };
+      // campeonatos nacionais de 2027: por país, a chance de cada favorito ser campeão no ano (de
+      // ao menos um dos títulos, onde há dois) nas temporadas sorteadas
+      const N = base.conmebol.nacionais, nacionais = N ? { modelo: N.modelo, avaliacao: N.avaliacao, paises: N.paises.map((x, k) => ({ pais: x.pais, titulos: x.titulos, outro: +(x.outro * 100).toFixed(1),
+        favoritos: x.cand.slice(0, 5).map((c, j) => ({ time: c[0], p: pc(KC.paises[k].vezes[j]) })) })) } : null;
+      return { clubes: linhas, total: nC, conferido: base.conmebol.conferido, pendentes2026: base.conmebol.pendentes2026, nacionais };
     })() : null,
     // de onde vêm os pontos de 2023 a 2026 e o que ainda falta decidir neles
     rankingBase: { conferido: base.rankingConferido || null, finalDaCopa2026: F || null },

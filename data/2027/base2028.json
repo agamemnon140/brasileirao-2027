@@ -4710,6 +4710,619 @@
     "app": true,
     "novo": true
    }
-  ]
+  ],
+  "nacionais": {
+   "modelo": "nível, √pontos e √histórico",
+   "avaliacao": {
+    "anos": [
+     2018,
+     2026
+    ],
+    "titulos": 95,
+    "paisAnos": 79,
+    "perda": 2.126,
+    "acerto": 0.291,
+    "todosIguais": {
+     "perda": 2.712,
+     "acerto": 0.063
+    },
+    "comTitulos": 2.142,
+    "soTitulos": 2.398,
+    "campeoesSemNome": 4
+   },
+   "paises": [
+    {
+     "pais": "ARG",
+     "titulos": 2,
+     "cand": [
+      [
+       "River Plate",
+       0.2751
+      ],
+      [
+       "Boca Juniors",
+       0.2381
+      ],
+      [
+       "Estudiantes",
+       0.1123
+      ],
+      [
+       "Racing Club",
+       0.0464
+      ],
+      [
+       "Lanús",
+       0.0448
+      ],
+      [
+       "Vélez Sarsfield",
+       0.0406
+      ],
+      [
+       "Rosario Central",
+       0.039
+      ],
+      [
+       "Independiente",
+       0.0374
+      ],
+      [
+       "San Lorenzo",
+       0.0242
+      ],
+      [
+       "Argentinos Juniors",
+       0.0204
+      ],
+      [
+       "Platense",
+       0.0141
+      ],
+      [
+       "Independiente Rivadavia",
+       0.014
+      ],
+      [
+       "Huracán",
+       0.0102
+      ],
+      [
+       "Belgrano",
+       0.0102
+      ],
+      [
+       "Talleres de Córdoba",
+       0.0088
+      ],
+      [
+       "Tigre",
+       0.0085
+      ],
+      [
+       "Godoy Cruz",
+       0.0074
+      ],
+      [
+       "Central Córdoba",
+       0.0066
+      ],
+      [
+       "Barracas Central",
+       0.0062
+      ],
+      [
+       "Gimnasia La Plata",
+       0.0062
+      ],
+      [
+       "Defensa y Justicia",
+       0.0054
+      ],
+      [
+       "Deportivo Riestra",
+       0.0046
+      ],
+      [
+       "Unión Santa Fe",
+       0.0045
+      ],
+      [
+       "Instituto",
+       0.0044
+      ]
+     ],
+     "outro": 0.0106
+    },
+    {
+     "pais": "BOL",
+     "titulos": 1,
+     "cand": [
+      [
+       "Bolívar",
+       0.3843
+      ],
+      [
+       "The Strongest",
+       0.1488
+      ],
+      [
+       "Always Ready",
+       0.0587
+      ],
+      [
+       "Oriente Petrolero",
+       0.0422
+      ],
+      [
+       "Real Potosí",
+       0.0382
+      ],
+      [
+       "Nacional Potosí",
+       0.0362
+      ],
+      [
+       "Blooming",
+       0.0351
+      ],
+      [
+       "Jorge Wilstermann",
+       0.035
+      ],
+      [
+       "Aurora",
+       0.027
+      ],
+      [
+       "Guabirá",
+       0.0268
+      ],
+      [
+       "San Antonio Bulo Bulo",
+       0.0245
+      ],
+      [
+       "Club San José",
+       0.0214
+      ],
+      [
+       "Gualberto Villarroel SJ",
+       0.0203
+      ],
+      [
+       "Real Tomayapo",
+       0.019
+      ],
+      [
+       "Independiente Petrolero",
+       0.0183
+      ],
+      [
+       "Universitario de Vinto",
+       0.0166
+      ]
+     ],
+     "outro": 0.0476
+    },
+    {
+     "pais": "CHI",
+     "titulos": 1,
+     "cand": [
+      [
+       "Colo-Colo",
+       0.2726
+      ],
+      [
+       "Universidad de Chile",
+       0.1867
+      ],
+      [
+       "Universidad Católica",
+       0.1454
+      ],
+      [
+       "Coquimbo Unido",
+       0.0579
+      ],
+      [
+       "Palestino",
+       0.0458
+      ],
+      [
+       "Unión Española",
+       0.0418
+      ],
+      [
+       "O'Higgins",
+       0.0314
+      ],
+      [
+       "Huachipato",
+       0.0292
+      ],
+      [
+       "Everton de Viña del Mar",
+       0.0245
+      ],
+      [
+       "Audax Italiano",
+       0.0233
+      ],
+      [
+       "Cobresal",
+       0.0205
+      ],
+      [
+       "Deportes Iquique",
+       0.0184
+      ],
+      [
+       "Ñublense",
+       0.018
+      ],
+      [
+       "Unión La Calera",
+       0.016
+      ],
+      [
+       "Deportes La Serena",
+       0.0154
+      ],
+      [
+       "Deportes Limache",
+       0.0154
+      ]
+     ],
+     "outro": 0.0377
+    },
+    {
+     "pais": "COL",
+     "titulos": 2,
+     "cand": [
+      [
+       "Atlético Nacional",
+       0.1802
+      ],
+      [
+       "América de Cali",
+       0.1693
+      ],
+      [
+       "Independiente Santa Fe",
+       0.1201
+      ],
+      [
+       "Junior",
+       0.1056
+      ],
+      [
+       "Once Caldas",
+       0.0756
+      ],
+      [
+       "Independiente Medellín",
+       0.0753
+      ],
+      [
+       "Millonarios",
+       0.0561
+      ],
+      [
+       "Deportivo Cali",
+       0.053
+      ],
+      [
+       "Bucaramanga",
+       0.0479
+      ],
+      [
+       "Deportes Tolima",
+       0.0396
+      ],
+      [
+       "Alianza",
+       0.0158
+      ],
+      [
+       "Águilas Doradas",
+       0.0147
+      ],
+      [
+       "Deportivo Pereira",
+       0.0107
+      ]
+     ],
+     "outro": 0.0361
+    },
+    {
+     "pais": "ECU",
+     "titulos": 1,
+     "cand": [
+      [
+       "LDU Quito",
+       0.313
+      ],
+      [
+       "Barcelona-ECU",
+       0.1686
+      ],
+      [
+       "Independiente del Valle",
+       0.1192
+      ],
+      [
+       "Universidad Católica-ECU",
+       0.0738
+      ],
+      [
+       "El Nacional",
+       0.0433
+      ],
+      [
+       "Macará",
+       0.0404
+      ],
+      [
+       "Emelec",
+       0.0381
+      ],
+      [
+       "Deportivo Cuenca",
+       0.0313
+      ],
+      [
+       "Mushuc Runa",
+       0.0233
+      ],
+      [
+       "Aucas",
+       0.0207
+      ],
+      [
+       "Delfín",
+       0.0193
+      ],
+      [
+       "Libertad-ECU",
+       0.0192
+      ],
+      [
+       "Guayaquil City",
+       0.0171
+      ],
+      [
+       "Técnico Universitario",
+       0.0165
+      ],
+      [
+       "Orense",
+       0.0145
+      ]
+     ],
+     "outro": 0.0417
+    },
+    {
+     "pais": "PAR",
+     "titulos": 2,
+     "cand": [
+      [
+       "Olimpia",
+       0.3161
+      ],
+      [
+       "Cerro Porteño",
+       0.2339
+      ],
+      [
+       "Libertad",
+       0.179
+      ],
+      [
+       "Guaraní-PAR",
+       0.0659
+      ],
+      [
+       "Nacional-PAR",
+       0.0513
+      ],
+      [
+       "Recoleta",
+       0.0347
+      ],
+      [
+       "Sportivo Ameliano",
+       0.0267
+      ],
+      [
+       "Sportivo Luqueño",
+       0.0239
+      ],
+      [
+       "Sportivo Trinidense",
+       0.0209
+      ],
+      [
+       "2 de Mayo",
+       0.0126
+      ]
+     ],
+     "outro": 0.035
+    },
+    {
+     "pais": "PER",
+     "titulos": 1,
+     "cand": [
+      [
+       "Universitario",
+       0.283
+      ],
+      [
+       "Alianza Lima",
+       0.176
+      ],
+      [
+       "Sporting Cristal",
+       0.1434
+      ],
+      [
+       "Cienciano",
+       0.0915
+      ],
+      [
+       "Melgar",
+       0.06
+      ],
+      [
+       "Cusco FC",
+       0.0389
+      ],
+      [
+       "Sport Huancayo",
+       0.0317
+      ],
+      [
+       "Deportivo Garcilaso",
+       0.0308
+      ],
+      [
+       "Universidad César Vallejo",
+       0.0227
+      ],
+      [
+       "Alianza Atlético",
+       0.0214
+      ],
+      [
+       "Atlético Grau",
+       0.0212
+      ],
+      [
+       "ADT",
+       0.0169
+      ],
+      [
+       "Deportivo Binacional",
+       0.0143
+      ]
+     ],
+     "outro": 0.0482
+    },
+    {
+     "pais": "URU",
+     "titulos": 1,
+     "cand": [
+      [
+       "Peñarol",
+       0.4927
+      ],
+      [
+       "Nacional-URU",
+       0.3179
+      ],
+      [
+       "Montevideo City Torque",
+       0.0291
+      ],
+      [
+       "Racing-URU",
+       0.0206
+      ],
+      [
+       "Defensor Sporting Club",
+       0.0188
+      ],
+      [
+       "Liverpool",
+       0.0183
+      ],
+      [
+       "Montevideo Wanderers",
+       0.0173
+      ],
+      [
+       "Danubio",
+       0.0171
+      ],
+      [
+       "Boston River",
+       0.0106
+      ],
+      [
+       "Cerro Largo",
+       0.0103
+      ],
+      [
+       "Juventud de Las Piedras",
+       0.0097
+      ],
+      [
+       "Deportivo Maldonado",
+       0.0085
+      ],
+      [
+       "Albion",
+       0.0085
+      ]
+     ],
+     "outro": 0.0206
+    },
+    {
+     "pais": "VEN",
+     "titulos": 1,
+     "cand": [
+      [
+       "Deportivo Táchira",
+       0.1722
+      ],
+      [
+       "Caracas FC",
+       0.1135
+      ],
+      [
+       "Carabobo",
+       0.0897
+      ],
+      [
+       "Deportivo La Guaira",
+       0.0849
+      ],
+      [
+       "Portuguesa-VEN",
+       0.083
+      ],
+      [
+       "Metropolitanos",
+       0.0699
+      ],
+      [
+       "Universidad Central",
+       0.0692
+      ],
+      [
+       "Academia Puerto Cabello",
+       0.0674
+      ],
+      [
+       "Estudiantes de Mérida",
+       0.0587
+      ],
+      [
+       "Rayo Zuliano",
+       0.036
+      ],
+      [
+       "Zamora FC",
+       0.0331
+      ],
+      [
+       "Monagas",
+       0.0323
+      ]
+     ],
+     "outro": 0.0901
+    }
+   ]
+  }
  }
 }

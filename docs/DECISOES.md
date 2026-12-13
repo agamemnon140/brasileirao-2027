@@ -1606,6 +1606,41 @@ Pedido do dono: a visão de 2028 mostrar também a projeção do ranking da Conm
   (projeção da imprensa até o 50º, ordem dos potes depois). O ranking refeito dá a posição de
   todos e poderia substituí-la; fica para depois do sorteio de 17/12.
 
+### Campeões nacionais dos outros países no ranking da Conmebol de 2028 (13/12, noite)
+
+Pedido do dono: estimar os campeonatos nacionais sul-americanos a partir de primeiros princípios
+(histórico dos últimos anos, principais competidores do ano anterior), para os 50 pontos de
+campeão nacional deixarem de ficar sem dono fora do Brasil.
+
+- **O que é.** Uma chance de título para cada clube de cada um dos nove países, e não uma
+  simulação dos campeonatos: `scripts/fontes/campeoes_nacionais.mjs`
+  (`npm run campeoes-nacionais`), que grava `fontes/campeoes_nacionais.json`.
+- **O que entra**, tudo conhecido antes de o ano começar: o tamanho do clube (coeficiente
+  histórico no ranking da Conmebol de 2026, que vai até 2015), a força recente (pontos nas duas
+  copas nos três anos anteriores) e como ele entra nas copas do ano (grupos da Libertadores,
+  prévia, Sul-Americana ou fora), que é o retrato do campeonato anterior. A chance é
+  proporcional a exp(0,96·√pontos + 1,40·√histórico + nível), com pontos e histórico em milhares.
+- **Onde foi medido.** Os 95 títulos nacionais de 2018 a 2026 dos nove países, cada ano previsto
+  com os coeficientes dos outros oito. Perda (−log da chance dada ao campeão): 2,13, contra 2,71
+  de dar a mesma chance a todos; o favorito foi campeão em 29% dos país-anos, contra 6%.
+- **Títulos recentes não entraram.** Era a primeira ideia do pedido. Sozinhos, os títulos dos
+  anos anteriores ajudam (perda 2,40); somados ao tamanho e à força recente, não melhoram (2,14
+  contra 2,13). Pela regra de só acrescentar o que melhora fora da amostra, o coeficiente ficou
+  em zero. O histórico de títulos lido começa em 2016, o que joga contra ele.
+- **Raiz, e não linha.** Com pontos e histórico entrando direto, a perda é 2,20: Boca e River
+  ficavam com chance demais. Com a raiz, o dobro de pontos não é o dobro de vantagem.
+- **Onde o modelo é fraco.** Clube novo e forte em casa, com pouco histórico: Independiente del
+  Valle (campeão do Equador em 2025 e 2026) sai com 12% e Always Ready com 6%. Por país, a perda
+  vai de 1,3 (Uruguai) a 2,6 (Colômbia); o favorito acertou de 1 em 9 anos (Colômbia) a 4 em 9
+  (Paraguai).
+- **Na visão de 2028.** A cada temporada sorteia-se o campeão de cada país (dois na Argentina, na
+  Colômbia e no Paraguai, que dividem os 50 pontos se forem clubes diferentes), com gerador
+  próprio, sem mexer nos outros sorteios. O sorteio não conversa com o que o clube faz nas copas
+  sorteadas. O efeito no ranking é pequeno, no máximo 50 pontos por clube.
+- **Vagas pendentes.** LDU, Aucas, Santa Fe, Bucaramanga, América de Cali, Universidad Católica
+  do Chile e Everton jogam uma das copas de 2027 mas ainda sem vaga definida: entram pelo nível
+  mais baixo que lhes cabe (`NIVEL_PENDENTE` em `compor2027.mjs`), até a vaga fechar.
+
 ## Ordem do trabalho
 
 1. Feito em 03/12: este registro e a sonda de fontes.

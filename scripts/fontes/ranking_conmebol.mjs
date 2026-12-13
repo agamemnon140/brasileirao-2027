@@ -28,7 +28,7 @@ const ler = rel => JSON.parse(fs.readFileSync(path.join(RAIZ, rel), 'utf8'));
 export const ANOS = [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026];
 
 const PAISES = [[/argentin/i, 'ARG'], [/bolivia/i, 'BOL'], [/bra[sz]il/i, 'BRA'], [/chile/i, 'CHI'], [/colombia/i, 'COL'], [/ecuador/i, 'ECU'], [/paragua/i, 'PAR'], [/per[uú]/i, 'PER'], [/urugua/i, 'URU'], [/venezuel/i, 'VEN'], [/m[eé]xic/i, 'MEX']];
-const pais = s => { for (const [re, sg] of PAISES) if (re.test(String(s || ''))) return sg; return null; };
+export const pais = s => { for (const [re, sg] of PAISES) if (re.test(String(s || ''))) return sg; return null; };
 const semNota = s => String(s || '').replace(/\[[^\]]*\]/g, '').replace(/\s*\([^)]*\)/g, '').trim();
 
 // ------------------------------------------------------------------ o que os jogos não dizem
@@ -93,7 +93,7 @@ const TITULO_TARDIO = { 2025: { COL: ['Junior|COL'] } };
 
 // ------------------------------------------------------------------ leitura
 
-const chave = (nome, p) => { const n = semNota(nome), k = `${n}|${p}`; return `${MESMO_CLUBE[k] || n}|${p}`; };
+export const chave = (nome, p) => { const n = semNota(nome), k = `${n}|${p}`; return `${MESMO_CLUBE[k] || n}|${p}`; };
 
 function faseDe(copa, j) {
   if (j.papel === 'preliminar' || j.papel === 'segunda') return 'previa';
