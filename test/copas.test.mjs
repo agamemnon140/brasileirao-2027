@@ -243,9 +243,9 @@ test('potes: o campeão e os mais bem colocados no ranking em cima, quem vem da 
 });
 
 test('Libertadores e Sul-Americana de 2027 com os potes prováveis: Palmeiras e os do topo do ranking nunca se cruzam nos grupos', () => {
-  const L = C.LIB, pote1 = ['Palmeiras', 'Flamengo', 'Boca Juniors', 'Peñarol', 'Fluminense', 'Grêmio', 'Olimpia', 'Independiente del Valle'], pote2 = ['Bolívar', 'Colo-Colo', 'Cruzeiro', 'Atlético Nacional', 'Universitario', 'Junior', 'Alianza Lima', 'Argentinos Juniors'];
+  const L = C.LIB, pote1 = ['Palmeiras', 'Flamengo', 'River Plate', 'Boca Juniors', 'Peñarol', 'Fluminense', 'Grêmio', 'Olimpia'], pote2 = ['Independiente del Valle', 'Bolívar', 'Colo-Colo', 'Cruzeiro', 'Universitario', 'Junior', 'Universidad de Chile', 'Alianza Lima'];
   assert.equal(L.potes.campeao, 'Palmeiras'); assert.equal(L.potes.publicadoEm, '2025-12-15');
-  assert.deepEqual(Object.entries(L.potes.ordem).filter(([t]) => L.entradas.grupos.includes(t)).sort((a, b) => a[1] - b[1]).slice(0, 15).map(x => x[0]), ['Palmeiras', 'Flamengo', 'Boca Juniors', 'Peñarol', 'Fluminense', 'Grêmio', 'Olimpia', 'Independiente del Valle', 'Bolívar', 'Colo-Colo', 'Cruzeiro', 'Atlético Nacional', 'Universitario', 'Junior', 'Alianza Lima']);
+  assert.deepEqual(Object.entries(L.potes.ordem).filter(([t]) => L.entradas.grupos.includes(t)).sort((a, b) => a[1] - b[1]).slice(0, 15).map(x => x[0]), ['Palmeiras', 'Flamengo', 'River Plate', 'Boca Juniors', 'Peñarol', 'Fluminense', 'Grêmio', 'Olimpia', 'Independiente del Valle', 'Bolívar', 'Colo-Colo', 'Cruzeiro', 'Universitario', 'Junior', 'Universidad de Chile']);
   assert.ok(Object.keys(L.potes.ordem).every(t => L.times.includes(t)) && Object.keys(C.SULA.potes.ordem).every(t => C.SULA.times.includes(t)), 'só quem joga a copa tem posição');
   assert.equal(C.SULA.potes.campeao, undefined, 'o campeão da Sul-Americana vai à Libertadores: sem cabeça fixa');
   for (let seed = 1; seed <= 120; seed++) {
@@ -257,7 +257,7 @@ test('Libertadores e Sul-Americana de 2027 com os potes prováveis: Palmeiras e 
     }
     // o Cruzeiro, no pote 2, não pode cair com os quatro brasileiros do pote 1: o cabeça dele é sempre estrangeiro
     const doCruzeiro = T.grupos.find(g => g.linhas.some(x => x.time === 'Cruzeiro')).linhas.map(x => x.time);
-    assert.ok(doCruzeiro.some(x => ['Boca Juniors', 'Peñarol', 'Olimpia', 'Independiente del Valle'].includes(x)), `semente ${seed}: ${doCruzeiro}`);
+    assert.ok(doCruzeiro.some(x => ['River Plate', 'Boca Juniors', 'Peñarol', 'Olimpia'].includes(x)), `semente ${seed}: ${doCruzeiro}`);
     // Fase 2: Athletico-PR e Santos são cabeças de chave e não se enfrentam
     const f2 = T.fases.filter(f => f.fase === 'fase2');
     assert.equal(f2.length, 8); assert.ok(!f2.some(f => [f.melhor, f.pior].includes('Athletico-PR') && [f.melhor, f.pior].includes('Santos')));

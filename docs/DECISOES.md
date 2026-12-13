@@ -1482,6 +1482,28 @@ números gerais como agora ou assumindo que esse time se classifique para cada f
   que o número é instável. Nas fases de grupos (quadrangular da Série C e grupos das continentais)
   a soma passa de 100%, e o texto diz por quê. A lista segue com os oito mais prováveis por fase.
 
+### Estrangeiros da Libertadores e da Sul-Americana: o que fechou até 13/12
+
+Pedido do dono: atualizar já com o que é conhecido, sem esperar o sorteio das fases prévias
+(17/12). Fonte única: `data/2027/fontes/continentais_participantes.json`, com as fontes novas.
+
+- **Libertadores.** River Plate (campeão do Clausura, 12/12) nos grupos no lugar da vaga
+  argentina; Liverpool (vice uruguaio) nos grupos; Universidad de Chile (Chile 2) nos grupos;
+  Nacional-URU (Copa AUF) e Real Potosí (Bolívia 4) na fase 1.
+- **Duas fases corrigidas.** O Atlético Nacional entrou pela reclassificação e vai à fase 2: o
+  lugar dele nos grupos era premissa e agora é a vaga do campeão do 2º semestre (Santa Fe ou
+  Bucaramanga, final em 16/12). A Universidad Católica-ECU é o Equador 4, finalista da Copa
+  Equador: fase 1, não 2; a fase 2 fica com o Equador 3 (Aucas ou LDU, última rodada em 13/12).
+- **Sul-Americana.** Chile: Deportes La Serena, Deportes Limache e Ñublense; a quarta vaga é de
+  quem perder Universidad Católica × Everton (Chile 4).
+- **Potes.** O River é 3º no ranking da Conmebol e entra no pote 1; o Independiente del Valle
+  cai para o pote 2. A Universidad de Chile (39ª) entra no pote 2 no lugar do Atlético Nacional.
+- **Efeito nos brasileiros:** ruído. Título e fases dos oito da Libertadores e dos seis da
+  Sul-Americana mudam menos de 1 ponto percentual (Bahia, o que mais muda: título 7,3% → 6,8%).
+- **Seguem como vaga:** Colômbia 2 e 4, Equador 3, Chile 4, Bolívia 3, Paraguai 4 e a maior parte
+  da 1ª fase da Sul-Americana. O ranking da Conmebol de 2027 ainda não saiu; os potes seguem pelo
+  de 15/12/2025.
+
 ## Ordem do trabalho
 
 1. Feito em 03/12: este registro e a sonda de fontes.
