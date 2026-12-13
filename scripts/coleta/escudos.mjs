@@ -38,6 +38,8 @@
 //   "escudosVer": true        as miniaturas de tudo o que o Wikidata e as Wikipédias têm para os
 //                             clubes barrados a mão (SEM_COMMONS): o logotipo do item e a imagem
 //                             do artigo em português, inglês e espanhol, para escolher qual vale.
+//   "escudosSoVer": {…}       o mesmo para os itens pedidos, { clube: item }, e mais nada: não
+//                             faz a coleta nem muda a saída.
 //
 // O Commons recusa quem pede depressa (HTTP 429): as imagens do Wikimedia são conferidas uma de
 // cada vez, com espera. Se mesmo assim a conferência falha, fica o escudo da coleta anterior; o
@@ -394,17 +396,16 @@ async function imagensDosArtigos(titulos) {
 // mão (ITEM_WD). Os que ficam são os de desenho diferente do da CBF, que só se resolve olhando os
 // dois lado a lado (o extra "escudosVer" mostra o que há).
 const SEM_COMMONS = {
-  'Blumenau': 'escudo do BEC, outro clube',
-  'Nacional-AM': 'outro desenho', 'Operário-MT': 'outro desenho', 'Monte Roraima': 'outro desenho',
-  'Tombense': 'outro desenho', 'Treze': 'outro desenho',
-  // segunda conferência, com a Wikipédia e os homônimos
-  'Pantanal': 'outro desenho', 'Porto Vitória': 'outro desenho', 'Real Ariquemes': 'outro desenho',
-  'São Joseense': 'outro desenho', 'Araguaína': 'outras cores',
-  'Dourados': 'outro desenho', 'Galvez': 'outras cores',
-  'Maranhão': 'homônimo incerto', 'Maricá': 'escudo de outro clube',
+  'Blumenau': 'dois desenhos (BEC e o tricolor), sem saber qual a CBF usa',
+  'Operário-MT': 'dois clubes com o nome em Várzea Grande, sem saber qual é',
+  'Pantanal': 'dois clubes com o nome, sem saber qual é',
+  'Araguaína': 'outras cores', 'Galvez': 'outras cores',
 };
-// O logotipo do Wikidata é antigo e o do artigo da Wikipédia é o atual.
-const PREFERE_ARTIGO = new Set(['Coritiba', 'Osasco Sporting']);
+// O logotipo do Wikidata é antigo, ou são dois e um é antigo, e o do artigo da Wikipédia é o
+// atual. (Tombense: o losango é o antigo, o redondo "desde 1914" o atual. Treze: o item traz
+// também o "13" antigo. Nacional-AM: o do artigo é o de 2021.) Nos estrangeiros, o logotipo do
+// item é um PNG de fundo branco e o do artigo não: Libertad, Independiente Medellín, Gimnasia.
+const PREFERE_ARTIGO = new Set(['Coritiba', 'Osasco Sporting', 'Tombense', 'Treze', 'Nacional-AM']);
 // O item certo, escolhido a mão. (Para o Brasil de Pelotas os dois candidatos eram Grêmio e
 // Esportivo: fica o da CBF.) Três motivos:
 //   dois candidatos com o mesmo nome no estado            São Paulo
@@ -412,6 +413,10 @@ const PREFERE_ARTIGO = new Set(['Coritiba', 'Osasco Sporting']);
 //       ABC (Natal Scorpions), Joinville (América-SC), Atlético (Ferroviário), América de Propriá,
 //       Betim (Ipatinga), Democrata SL (o de Governador Valadares), Capital-TO, Porto Velho,
 //       FC Cascavel, Osasco Sporting (o item ainda se chama Oeste)
+//       Na segunda leitura de 13/12, vistos os escudos do item que a busca achava: São Joseense
+//       (era o Prudentópolis), Porto Vitória (Vitória-ES), Monte Roraima (Atlético Roraima),
+//       Maricá (EC Maricá), Real Ariquemes (Ariquemes FC), Dourados (Glória de Dourados),
+//       Maranhão (Americano), Cusco FC (Deportivo Garcilaso), Desportiva Aracaju (Confiança)
 //   o item existe mas não diz o estado, ou tem outro nome  os demais; o rótulo do item traz o
 //       nome do clube e a cidade, conferidos na exploração de 13/12
 const ITEM_WD = {
@@ -425,9 +430,12 @@ const ITEM_WD = {
   'Sport Sinop': 'Q107349549', 'Bataguassu': 'Q137325538', 'North': 'Q114555493', 'Centro Oeste': 'Q114045942',
   'Tuntum': 'Q108865129', 'Nova Mutum': 'Q65160517', 'Primavera': 'Q113519315', 'Falcon': 'Q109376820',
   'Foz do Iguaçu': 'Q7208003', 'Jaguar': 'Q114367469', 'Tirol': 'Q109876427',
+  'Maranhão': 'Q3287448', 'São Joseense': 'Q28680247', 'Porto Vitória': 'Q107970809', 'Monte Roraima': 'Q130543705',
+  'Maricá': 'Q30932303', 'Real Ariquemes': 'Q25431383', 'Dourados': 'Q106325801',
+  'Cusco FC': 'Q602397', 'Desportiva Aracaju': 'Q132680349',
 };
 // O artigo em português não tem escudo em PNG ou SVG e o de outra Wikipédia tem.
-const IMAGEM_DE = { 'Decisão': 'en', 'Maguary': 'en' };
+const IMAGEM_DE = { 'Decisão': 'en', 'Maguary': 'en', 'Desportiva Aracaju': 'en' };
 // Só PNG e SVG (servido como PNG): JPG e GIF do Commons costumam ser foto ou ter fundo.
 const SEM_FUNDO = /\.(svg|png)$/i;
 
@@ -452,6 +460,11 @@ async function commonsBrasil(pedidos) {
     const apelido = Object.entries(MANUAL.apelidos).find(([, v]) => v === t);
     const alvos = [...new Set([tiraUf(t, p.uf), t, p.nomeCbf, apelido && apelido[0].split('|')[0]].filter(Boolean).map(normNome).filter(Boolean))];
     const doEstado = todos.filter(q => q.ufs.has(p.uf));
+    // O item fixado que a consulta não trouxe (o do ABC não veio em 13/12) é lido direto.
+    if (ITEM_WD[t] && !Q[ITEM_WD[t]]) {
+      const e = (await entidades([ITEM_WD[t]]))[ITEM_WD[t]];
+      if (e) Q[e.id] = { id: e.id, logos: valores(e, 'P154').map(x => ({ arq: x.v, pref: x.rank === 'preferred', fim: x.fim })), ufs: new Set([p.uf]), nomes: new Set(), artigo: e.sitelinks?.ptwiki?.title || null };
+    }
     let cand = ITEM_WD[t] ? [Q[ITEM_WD[t]]].filter(Boolean) : doEstado.filter(q => alvos.some(a => q.nomes.has(a))), como = ITEM_WD[t] ? 'manual' : 'nome';
     if (!cand.length && !ITEM_WD[t]) {
       const palavras = s => s.split(' ').filter(Boolean), dentro = (a, b) => palavras(a).every(x => palavras(b).includes(x));
@@ -486,6 +499,9 @@ async function commonsBrasil(pedidos) {
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  // Só ver, sem coleta: { clube: item } em "escudosSoVer" no pedido. Um minuto em vez de doze.
+  const soVer = ler('scripts/coleta/pedido.json').escudosSoVer;
+  if (soVer && !process.argv.includes('--so-alvos')) { await ver(Object.entries(soVer).map(([t, id]) => ({ t, id, motivo: 'pedido' }))); process.exit(0); }
   const pl = plano();
   console.log(`CBF: ${Object.keys(pl.cbf).length} clubes, ${new Set(Object.values(pl.cbf).map(p => p.idCampeonato + '|' + p.rodada)).size} leituras. Wikidata: ${Object.keys(pl.wikidata).length} clubes.`);
   console.log(`Ligados pelo nome (${pl.ligacoes.length}):\n  ${pl.ligacoes.join('\n  ')}`);

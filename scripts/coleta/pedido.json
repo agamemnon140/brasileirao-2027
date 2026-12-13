@@ -5,5 +5,20 @@
  "escudos": true,
  "escudosOlhar": true,
  "escudosExplorar": "sem",
- "escudosVer": true
+ "escudosVer": true,
+ "escudosSoVer": {
+  "Libertad": "Q848642",
+  "Independiente Medellín": "Q332527",
+  "Gimnasia La Plata": "Q18640",
+  "Carabobo": "Q1035297",
+  "ABC": "Q287129",
+  "São Joseense": "Q28680247",
+  "Porto Vitória": "Q107970809",
+  "Sousa": "Q7565234",
+  "Jequié": "Q48871605",
+  "Iguatu": "Q10300994",
+  "Cusco FC": "Q602397",
+  "Desportiva Aracaju": "Q132680349",
+  "Monte Roraima": "Q130543705"
+ }
 }
