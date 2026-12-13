@@ -3162,7 +3162,7 @@
    "g12": false,
    "alt": 2800
   },
-  "Paraguai, 4ª vaga": {
+  "Recoleta": {
    "cbf": null,
    "uf": null,
    "pais": "PAR",
@@ -3171,9 +3171,9 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "vaga": true
+   "alt": 110
   },
-  "Sport Huancayo": {
+  "Melgar": {
    "cbf": null,
    "uf": null,
    "pais": "PER",
@@ -3182,8 +3182,7 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "alt": 3260,
-   "premissa": "A fase em que entra na copa continental ainda não foi definida; a usada aqui é premissa."
+   "alt": 2335
   },
   "Nacional-URU": {
    "cbf": null,
@@ -3196,7 +3195,7 @@
    "g12": false,
    "alt": 40
   },
-  "Deportivo Táchira": {
+  "Deportivo La Guaira": {
    "cbf": null,
    "uf": null,
    "pais": "VEN",
@@ -3205,8 +3204,7 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "alt": 830,
-   "premissa": "A fase em que entra na copa continental ainda não foi definida; a usada aqui é premissa."
+   "alt": 900
   },
   "Independiente Rivadavia": {
    "cbf": null,
@@ -3217,10 +3215,9 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "alt": 750,
-   "premissa": "A fase em que entra na copa continental ainda não foi definida; a usada aqui é premissa."
+   "alt": 750
   },
-  "Bolívia, 3ª vaga": {
+  "The Strongest": {
    "cbf": null,
    "uf": null,
    "pais": "BOL",
@@ -3229,7 +3226,7 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "vaga": true
+   "alt": 3640
   },
   "Coquimbo Unido": {
    "cbf": null,
@@ -3286,7 +3283,7 @@
    "g12": false,
    "vaga": true
   },
-  "Recoleta": {
+  "Libertad": {
    "cbf": null,
    "uf": null,
    "pais": "PAR",
@@ -3297,7 +3294,7 @@
    "g12": false,
    "alt": 110
   },
-  "Melgar": {
+  "Sport Huancayo": {
    "cbf": null,
    "uf": null,
    "pais": "PER",
@@ -3306,7 +3303,7 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "alt": 2335
+   "alt": 3260
   },
   "Montevideo City Torque": {
    "cbf": null,
@@ -3319,7 +3316,7 @@
    "g12": false,
    "alt": 40
   },
-  "Deportivo La Guaira": {
+  "Deportivo Táchira": {
    "cbf": null,
    "uf": null,
    "pais": "VEN",
@@ -3328,7 +3325,7 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "alt": 900
+   "alt": 830
   },
   "Boca Juniors": {
    "cbf": null,
@@ -3405,8 +3402,7 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "alt": 3640,
-   "premissa": "A fase em que entra na copa continental ainda não foi definida; a usada aqui é premissa."
+   "alt": 3640
   },
   "Always Ready": {
    "cbf": null,
@@ -3417,8 +3413,7 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "alt": 4090,
-   "premissa": "A fase em que entra na copa continental ainda não foi definida; a usada aqui é premissa."
+   "alt": 4090
   },
   "Colo-Colo": {
    "cbf": null,
@@ -3528,8 +3523,7 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "alt": 150,
-   "premissa": "A fase em que entra na copa continental ainda não foi definida; a usada aqui é premissa."
+   "alt": 150
   },
   "Peñarol": {
    "cbf": null,
@@ -3573,10 +3567,9 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "alt": 480,
-   "premissa": "A fase em que entra na copa continental ainda não foi definida; a usada aqui é premissa."
+   "alt": 480
   },
-  "Bolívia, 1ª vaga da Sul-Americana": {
+  "Nacional Potosí": {
    "cbf": null,
    "uf": null,
    "pais": "BOL",
@@ -3585,9 +3578,9 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "vaga": true
+   "alt": 3960
   },
-  "Bolívia, 2ª vaga da Sul-Americana": {
+  "Oriente Petrolero": {
    "cbf": null,
    "uf": null,
    "pais": "BOL",
@@ -3596,9 +3589,9 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "vaga": true
+   "alt": 416
   },
-  "Bolívia, 3ª vaga da Sul-Americana": {
+  "Aurora": {
    "cbf": null,
    "uf": null,
    "pais": "BOL",
@@ -3607,9 +3600,9 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "vaga": true
+   "alt": 2560
   },
-  "Bolívia, 4ª vaga da Sul-Americana": {
+  "Guabirá": {
    "cbf": null,
    "uf": null,
    "pais": "BOL",
@@ -3618,7 +3611,7 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "vaga": true
+   "alt": 300
   },
   "Deportes La Serena": {
    "cbf": null,
@@ -3664,7 +3657,7 @@
    "g12": false,
    "vaga": true
   },
-  "Colômbia, 1ª vaga da Sul-Americana": {
+  "Independiente Medellín": {
    "cbf": null,
    "uf": null,
    "pais": "COL",
@@ -3673,9 +3666,9 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "vaga": true
+   "alt": 1495
   },
-  "Colômbia, 2ª vaga da Sul-Americana": {
+  "Once Caldas": {
    "cbf": null,
    "uf": null,
    "pais": "COL",
@@ -3684,9 +3677,9 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "vaga": true
+   "alt": 2150
   },
-  "Colômbia, 3ª vaga da Sul-Americana": {
+  "Deportivo Cali": {
    "cbf": null,
    "uf": null,
    "pais": "COL",
@@ -3695,7 +3688,7 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "vaga": true
+   "alt": 1000
   },
   "Colômbia, 4ª vaga da Sul-Americana": {
    "cbf": null,
@@ -3785,7 +3778,7 @@
    "g12": false,
    "alt": 110
   },
-  "Paraguai, 4ª vaga da Sul-Americana": {
+  "Sportivo Ameliano": {
    "cbf": null,
    "uf": null,
    "pais": "PAR",
@@ -3794,9 +3787,9 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "vaga": true
+   "alt": 110
   },
-  "Peru, 1ª vaga da Sul-Americana": {
+  "Deportivo Garcilaso": {
    "cbf": null,
    "uf": null,
    "pais": "PER",
@@ -3805,9 +3798,9 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "vaga": true
+   "alt": 3400
   },
-  "Peru, 2ª vaga da Sul-Americana": {
+  "Sporting Cristal": {
    "cbf": null,
    "uf": null,
    "pais": "PER",
@@ -3816,9 +3809,9 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "vaga": true
+   "alt": 150
   },
-  "Peru, 3ª vaga da Sul-Americana": {
+  "Cusco FC": {
    "cbf": null,
    "uf": null,
    "pais": "PER",
@@ -3827,9 +3820,9 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "vaga": true
+   "alt": 3400
   },
-  "Peru, 4ª vaga da Sul-Americana": {
+  "Cienciano": {
    "cbf": null,
    "uf": null,
    "pais": "PER",
@@ -3838,9 +3831,9 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "vaga": true
+   "alt": 3400
   },
-  "Uruguai, 1ª vaga da Sul-Americana": {
+  "Racing-URU": {
    "cbf": null,
    "uf": null,
    "pais": "URU",
@@ -3849,9 +3842,9 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "vaga": true
+   "alt": 40
   },
-  "Uruguai, 2ª vaga da Sul-Americana": {
+  "Deportivo Maldonado": {
    "cbf": null,
    "uf": null,
    "pais": "URU",
@@ -3860,9 +3853,9 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "vaga": true
+   "alt": 20
   },
-  "Uruguai, 3ª vaga da Sul-Americana": {
+  "Montevideo Wanderers": {
    "cbf": null,
    "uf": null,
    "pais": "URU",
@@ -3871,9 +3864,9 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "vaga": true
+   "alt": 40
   },
-  "Uruguai, 4ª vaga da Sul-Americana": {
+  "Albion": {
    "cbf": null,
    "uf": null,
    "pais": "URU",
@@ -3882,9 +3875,9 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "vaga": true
+   "alt": 40
   },
-  "Venezuela, 1ª vaga da Sul-Americana": {
+  "Academia Puerto Cabello": {
    "cbf": null,
    "uf": null,
    "pais": "VEN",
@@ -3893,9 +3886,9 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "vaga": true
+   "alt": 5
   },
-  "Venezuela, 2ª vaga da Sul-Americana": {
+  "Portuguesa-VEN": {
    "cbf": null,
    "uf": null,
    "pais": "VEN",
@@ -3904,9 +3897,9 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "vaga": true
+   "alt": 190
   },
-  "Venezuela, 3ª vaga da Sul-Americana": {
+  "Universidad Central": {
    "cbf": null,
    "uf": null,
    "pais": "VEN",
@@ -3915,9 +3908,9 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "vaga": true
+   "alt": 900
   },
-  "Venezuela, 4ª vaga da Sul-Americana": {
+  "Estudiantes de Mérida": {
    "cbf": null,
    "uf": null,
    "pais": "VEN",
@@ -3926,7 +3919,18 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "vaga": true
+   "alt": 1600
+  },
+  "Gimnasia La Plata": {
+   "cbf": null,
+   "uf": null,
+   "pais": "ARG",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false,
+   "alt": 26
   },
   "Vélez Sarsfield": {
    "cbf": null,
@@ -3972,7 +3976,7 @@
    "g12": false,
    "alt": 26
   },
-  "Argentina, 5ª vaga da Sul-Americana": {
+  "Barracas Central": {
    "cbf": null,
    "uf": null,
    "pais": "ARG",
@@ -3981,18 +3985,7 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "vaga": true
-  },
-  "Argentina, 6ª vaga da Sul-Americana": {
-   "cbf": null,
-   "uf": null,
-   "pais": "ARG",
-   "serie": null,
-   "em2026": null,
-   "tipo": null,
-   "dev": 0,
-   "g12": false,
-   "vaga": true
+   "alt": 25
   }
  }
 }

@@ -1504,6 +1504,72 @@ Pedido do dono: atualizar já com o que é conhecido, sem esperar o sorteio das 
   da 1ª fase da Sul-Americana. O ranking da Conmebol de 2027 ainda não saiu; os potes seguem pelo
   de 15/12/2025.
 
+### Revisão de 13/12 (tarde): classificados país por país, potes pela projeção de 2027, Fase 1 da Sul-Americana em ida e volta
+
+Pedido do dono: rever os já classificados (a Argentina fechou os seis da Sul-Americana) e os
+potes de cada fase (o Grêmio deve ir ao pote 2). Substitui o que a seção acima deixou como vaga.
+
+- **Classificados.** Libertadores com 43 dos 47 nomes; Fase 1 da Sul-Americana com 29 dos 32.
+  Argentina na Sul-Americana: Gimnasia La Plata, Vélez Sarsfield, Instituto, Lanús, Estudiantes e
+  Barracas Central. Bolívia, Paraguai, Peru, Uruguai e Venezuela fecharam inteiros.
+- **Quatro trocas sobre a versão da manhã.** Peru: Sport Huancayo é o Peru 3 (Fase 2) e Melgar o
+  Peru 4 (Fase 1), e não o contrário. Paraguai: Libertad na Fase 2, Recoleta na Fase 1. Venezuela:
+  Carabobo campeão (grupos), Deportivo Táchira na Fase 2, Deportivo La Guaira na Fase 1. Bolívia 3:
+  The Strongest.
+- **Em aberto, três decisões, sete vagas.** Equador 3 (Aucas ou LDU, última rodada em 13/12: o 3º
+  vai à Fase 2 da Libertadores, o 4º à Sul-Americana). Colômbia (final Santa Fe × Bucaramanga,
+  volta em 16/12: o campeão vai aos grupos; com o Santa Fe campeão, América de Cali na Fase 2 e
+  Bucaramanga na Sul-Americana; com o Bucaramanga, Santa Fe na Fase 2 e América na Sul-Americana).
+  Chile 4 (Universidad Católica × Everton, em 14/12 ou 17/12, as fontes divergem: quem ganha vai à
+  Fase 2, quem perde à Sul-Americana).
+- **Potes.** O ranking da Conmebol de 2027 ainda não foi publicado. Entra a projeção não oficial
+  de 12/12 (`fontes/ranking_conmebol.json`, 50 primeiros), no lugar do ranking de 15/12/2025. Da
+  51ª posição em diante a projeção não mostra número: vale a ordem dos potes que a imprensa
+  argentina montou (campo `depois`), e a tela só imprime posição até a 50ª (`potes.ate`). Trocar
+  pelo ranking oficial quando sair, e apagar o `depois`.
+- **Grêmio no pote 2.** Pela projeção é o 18º; em 2025 era o 9º. Pote 1: Palmeiras (campeão),
+  Flamengo, Boca Juniors, River Plate, Peñarol, Fluminense, Independiente del Valle, Olimpia.
+  Pote 2: Grêmio, Bolívar, Cruzeiro, Colo-Colo, Universitario, Junior, Rosario Central,
+  Universidad de Chile. Bahia no pote 3. Athletico-PR e Santos cabeças na Fase 2.
+- **Sul-Americana, Fase 1 em ida e volta.** Em 2027 o confronto nacional tem dois jogos (era jogo
+  único de 2023 a 2026). `definicoes.json` passa a dizer `idaVolta` e o motor lê o tipo da
+  definição em vez de fixar jogo único. Uma data de jogo a mais no caminho: 17 datas até a final.
+- **Efeito nos brasileiros.** Grêmio: passar do grupo 65,5% → 62,3%, título 3,3% → 3,0%. Bahia:
+  passar do grupo 76,6% → 74,2%. Os demais mudam menos de 1,5 ponto em passar do grupo e menos de
+  0,5 ponto em título. Na Sul-Americana, passar do grupo cai de 1 a 3 pontos para os seis.
+
+### Escudos, segunda leitura (13/12)
+
+Pedido do dono: clubes que entraram sem escudo (River Plate) e uma segunda procura para os
+brasileiros que ficaram com a plaquinha branca da CBF (Sport).
+
+- **Resultado.** 338 clubes com escudo (eram 255 em 05/12). Os 70 estrangeiros nomeados das duas
+  copas têm escudo. Dos 185 brasileiros de 2027, 180 têm escudo sem fundo; ficam só com o da CBF
+  Galvez, Iguatu, Jequié e Oratório, e sem nenhum o Santa Cruz-AC.
+- **Por que o Sport estava com a plaquinha.** A busca pelo nome no estado casava com outro clube
+  (o item do América-PE), e em 05/12 a saída foi barrar o clube e ficar com o da CBF. Era o caso
+  de quase todos os barrados: América-MG, ABC, Joinville, Betim, Porto Velho, São Joseense, Porto
+  Vitória, Maranhão. Agora o item do Wikidata é escolhido a mão (`ITEM_WD`, 45 clubes), e a lista
+  de barrados (`SEM_COMMONS`) caiu de 25 para 5.
+- **Estrangeiro sem logotipo no Wikidata** (River Plate, Colo-Colo, Olimpia): a imagem do topo do
+  artigo do clube na Wikipédia, em português, inglês ou espanhol, a regra que os brasileiros já
+  seguiam.
+- **Fundo branco de novo.** O logotipo do item de Libertad, Independiente Medellín, Gimnasia La
+  Plata e o do artigo em português do Carabobo são PNG de fundo branco: vale o de outro artigo.
+- **Um item, um clube.** Se a busca dá a um clube o item que já é de outro, ele fica sem (a
+  Desportiva Aracaju recebia o escudo do Confiança, o Cusco FC o do Deportivo Garcilaso).
+- **HTTP 429.** A primeira leitura do dia conferiu as imagens seis de cada vez e o Commons recusou
+  26, tirando o escudo de dez clubes que já tinham. Agora é uma de cada vez, com a espera que o
+  servidor manda; se ainda recusa e a escolha é a mesma da coleta anterior, fica o escudo anterior.
+- **Conferência a olho sem navegador.** O dono estava no celular, sem o Chrome ligado. Os extras
+  do pedido (`escudosOlhar`, `escudosVer`, `escudosSoVer`, `escudosExplorar`) imprimem no log da
+  Action a miniatura de cada escudo que mudou e os candidatos de cada clube; os 121 que mudaram
+  desde 05/12 foram vistos um a um. O que não deu para fazer assim: comparar com o escudo da CBF
+  (a Action não alcança o servidor de imagens da CBF). Por isso Galvez e Araguaína ("outras
+  cores" em 05/12) seguem com o da CBF.
+- **Pedido em repouso.** `pedido.json` fica com `"escudos": false`: mudar o pedido por outro
+  motivo não refaz os endereços.
+
 ## Ordem do trabalho
 
 1. Feito em 03/12: este registro e a sonda de fontes.

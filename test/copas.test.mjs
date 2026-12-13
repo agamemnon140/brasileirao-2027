@@ -78,7 +78,7 @@ test('drift das copas: multiplica a força, um passo por data de jogo como nas l
   perto(pc.s.final.c[1].f, 0.95, 'classe presa, uma data'); perto(pc.s.fase5.c[1].f, 0.9025, 'classe presa, duas datas'); assert.equal(pc.s.fase5.c[0].f, 1);
   // somando as variâncias, a final da Libertadores leva 19 datas de jogo; a da Copa do Brasil, 13
   const var_ = x => Object.values(x).flat().reduce((a, v) => a + v.s * v.s, 0) / (sAD * sAD);
-  perto(var_(s), 19, 'Libertadores'); perto(var_(preparar(C.CB, estado, SOLTO).s), 13, 'Copa do Brasil'); perto(var_(preparar(C.SULA, estado, SOLTO).s), 16, 'Sul-Americana');
+  perto(var_(s), 19, 'Libertadores'); perto(var_(preparar(C.CB, estado, SOLTO).s), 13, 'Copa do Brasil'); perto(var_(preparar(C.SULA, estado, SOLTO).s), 17, 'Sul-Americana (a Fase 1 de 2027 tem duas datas)');
   const zero = preparar(C.LIB, estado, { ...CFG_MODELO, drift: 0 }); assert.equal(zero.s.final.s, 0);
   // drift que volta: de cada passo sobra φ^k do desvio, e o desvio acumulado para de crescer em sAD/√(1−φ²)
   const pv = preparar(C.LIB, estado, { ...CFG_MODELO, volta: 0.9 }), v = pv.s;
@@ -161,12 +161,12 @@ test('Libertadores, uma temporada: prévias, grupos sem repetir país, líder co
   }
 });
 
-test('Sul-Americana, uma temporada: Fase 1 dentro de cada país, quem desce da Libertadores entra, vice contra terceiro no playoff', () => {
+test('Sul-Americana, uma temporada: Fase 1 dentro de cada país e em ida e volta, quem desce da Libertadores entra, vice contra terceiro no playoff', () => {
   const lib = new Set(C.LIB.times);
   for (const seed of [9, 10]) {
     const T = umaTemporada(C.SULA, estado, seed), f = fases(T), F = n => T.fases.filter(x => x.fase === n);
     assert.deepEqual(f, { fase1: 16, playoff: 8, oitavas: 8, quartas: 4, semi: 2, final: 1 });
-    for (const c of F('fase1')) { assert.equal(paisDe(c.melhor), paisDe(c.pior)); assert.equal(c.jogos.length, 1); assert.ok(!lib.has(c.melhor) && !lib.has(c.pior)); }
+    for (const c of F('fase1')) { assert.equal(paisDe(c.melhor), paisDe(c.pior)); assert.equal(c.jogos.length, 2, 'ida e volta em 2027'); assert.ok(!lib.has(c.melhor) && !lib.has(c.pior)); }
     const nosGrupos = T.grupos.flatMap(g => g.linhas.map(l => l.time));
     assert.equal(nosGrupos.length, 32); assert.equal(nosGrupos.filter(t => lib.has(t)).length, 4, 'os quatro eliminados da Fase 3 da Libertadores');
     for (const t of C.SULA.entradas.grupos) assert.ok(nosGrupos.includes(t), t);
@@ -243,9 +243,13 @@ test('potes: o campeão e os mais bem colocados no ranking em cima, quem vem da 
 });
 
 test('Libertadores e Sul-Americana de 2027 com os potes prováveis: Palmeiras e os do topo do ranking nunca se cruzam nos grupos', () => {
-  const L = C.LIB, pote1 = ['Palmeiras', 'Flamengo', 'River Plate', 'Boca Juniors', 'Peñarol', 'Fluminense', 'Grêmio', 'Olimpia'], pote2 = ['Independiente del Valle', 'Bolívar', 'Colo-Colo', 'Cruzeiro', 'Universitario', 'Junior', 'Universidad de Chile', 'Alianza Lima'];
-  assert.equal(L.potes.campeao, 'Palmeiras'); assert.equal(L.potes.publicadoEm, '2025-12-15');
-  assert.deepEqual(Object.entries(L.potes.ordem).filter(([t]) => L.entradas.grupos.includes(t)).sort((a, b) => a[1] - b[1]).slice(0, 15).map(x => x[0]), ['Palmeiras', 'Flamengo', 'River Plate', 'Boca Juniors', 'Peñarol', 'Fluminense', 'Grêmio', 'Olimpia', 'Independiente del Valle', 'Bolívar', 'Colo-Colo', 'Cruzeiro', 'Universitario', 'Junior', 'Universidad de Chile']);
+  const L = C.LIB, pote1 = ['Palmeiras', 'Flamengo', 'Boca Juniors', 'River Plate', 'Peñarol', 'Fluminense', 'Independiente del Valle', 'Olimpia'], pote2 = ['Grêmio', 'Bolívar', 'Cruzeiro', 'Colo-Colo', 'Universitario', 'Junior', 'Rosario Central', 'Universidad de Chile'],
+    pote3 = ['Alianza Lima', 'Argentinos Juniors', 'Always Ready', 'Platense', 'Bahia', 'Liverpool', 'Carabobo', 'Colômbia, campeão do 2º semestre'], pote4 = ['Nacional-PAR', 'Macará', 'Metropolitanos', 'Belgrano'];
+  assert.equal(L.potes.campeao, 'Palmeiras'); assert.equal(L.potes.publicadoEm, '2026-12-12'); assert.equal(L.potes.ate, 50);
+  assert.deepEqual(Object.entries(L.potes.ordem).filter(([t]) => L.entradas.grupos.includes(t)).sort((a, b) => a[1] - b[1]).slice(0, 15).map(x => x[0]), [...pote1, ...pote2].slice(0, 15));
+  // depois do 50º não há posição publicada: vale a ordem dos potes da imprensa, e os potes 3 e 4 saem dela
+  assert.deepEqual(L.entradas.grupos.filter(t => !pote1.includes(t) && !pote2.includes(t)).sort((a, b) => L.potes.ordem[a] - L.potes.ordem[b]), [...pote3, ...pote4]);
+  assert.ok(pote3.slice(1).concat(pote4).every(t => L.potes.ordem[t] > L.potes.ate), 'ordem de pote não é posição no ranking');
   assert.ok(Object.keys(L.potes.ordem).every(t => L.times.includes(t)) && Object.keys(C.SULA.potes.ordem).every(t => C.SULA.times.includes(t)), 'só quem joga a copa tem posição');
   assert.equal(C.SULA.potes.campeao, undefined, 'o campeão da Sul-Americana vai à Libertadores: sem cabeça fixa');
   for (let seed = 1; seed <= 120; seed++) {
@@ -254,20 +258,27 @@ test('Libertadores e Sul-Americana de 2027 com os potes prováveis: Palmeiras e 
       const t = g.linhas.map(x => x.time);
       assert.equal(t.filter(x => pote1.includes(x)).length, 1, `semente ${seed}, ${g.nome}: um clube do pote 1`);
       assert.equal(t.filter(x => pote2.includes(x)).length, 1, `semente ${seed}, ${g.nome}: um clube do pote 2`);
+      assert.equal(t.filter(x => pote3.includes(x)).length, 1, `semente ${seed}, ${g.nome}: um clube do pote 3`);
     }
-    // o Cruzeiro, no pote 2, não pode cair com os quatro brasileiros do pote 1: o cabeça dele é sempre estrangeiro
-    const doCruzeiro = T.grupos.find(g => g.linhas.some(x => x.time === 'Cruzeiro')).linhas.map(x => x.time);
-    assert.ok(doCruzeiro.some(x => ['River Plate', 'Boca Juniors', 'Peñarol', 'Olimpia'].includes(x)), `semente ${seed}: ${doCruzeiro}`);
+    // Cruzeiro e Grêmio, no pote 2, não podem cair com os três brasileiros do pote 1: o cabeça deles é sempre estrangeiro
+    for (const br of ['Cruzeiro', 'Grêmio']) {
+      const doGrupo = T.grupos.find(g => g.linhas.some(x => x.time === br)).linhas.map(x => x.time);
+      assert.ok(doGrupo.some(x => ['Boca Juniors', 'River Plate', 'Peñarol', 'Independiente del Valle', 'Olimpia'].includes(x)), `semente ${seed}: ${doGrupo}`);
+    }
     // Fase 2: Athletico-PR e Santos são cabeças de chave e não se enfrentam
     const f2 = T.fases.filter(f => f.fase === 'fase2');
     assert.equal(f2.length, 8); assert.ok(!f2.some(f => [f.melhor, f.pior].includes('Athletico-PR') && [f.melhor, f.pior].includes('Santos')));
     for (const f of f2) if (['Athletico-PR', 'Santos'].includes(f.pior)) assert.fail(`semente ${seed}: ${f.pior} deveria decidir em casa`);
+    // as cabeças da Fase 2 pela projeção: os cinco com posição e as três vagas que a imprensa põe no pote 1
+    assert.deepEqual(f2.map(f => f.melhor).sort(), ['Athletico-PR', 'Atlético Nacional', 'Chile, 4ª vaga', 'Colômbia, 4ª vaga', 'Equador, 3ª vaga', 'Libertad', 'Santos', 'The Strongest'], `semente ${seed}: cabeças da Fase 2`);
   }
+  // Sul-Americana de 2027: Fase 1 em ida e volta (jogo único até 2026)
+  { const T = umaTemporada(C.SULA, estado, 3), f1 = T.fases.filter(f => f.fase === 'fase1'); assert.equal(f1.length, 16); assert.ok(f1.every(f => f.jogos.length === 2), 'cada confronto da Fase 1 com dois jogos'); }
   // Sul-Americana: os quatro que descem da Fase 3 da Libertadores ficam no pote 4; os sete mais bem colocados entre os diretos não se cruzam
-  const topo = ['Atlético-MG', 'São Paulo', 'Estudiantes', 'Cerro Porteño', 'Lanús', 'Corinthians', 'Vélez Sarsfield'];
+  const topo = ['Atlético-MG', 'São Paulo', 'Estudiantes', 'Corinthians', 'Cerro Porteño', 'Lanús', 'Barcelona-ECU'];
   for (let seed = 1; seed <= 60; seed++) {
     const T = umaTemporada(C.SULA, estado, seed), dentro = new Set(T.grupos.flatMap(g => g.linhas.map(x => x.time)));
-    // só valem os que chegaram aos grupos (Cerro Porteño joga a Fase 1)
+    // só valem os que chegaram aos grupos (Cerro Porteño e Barcelona-ECU jogam a Fase 1)
     const vivos = topo.filter(t => dentro.has(t));
     for (const g of T.grupos) assert.ok(g.linhas.filter(x => vivos.includes(x.time)).length <= 1, `semente ${seed}, ${g.nome}`);
   }

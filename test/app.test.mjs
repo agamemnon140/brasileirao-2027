@@ -112,7 +112,7 @@ test('Série D e copas: aviso de projeção sobre projeção em todas as seçõe
   const cbf = tela({ comp: 'CB', secao: 'classificacao' });
   for (const x of ['Como sai cada confronto', '40 clubes', '60 clubes', '8 clubes', 'a até 800 km', 'regulamento de 2027']) assert.ok(cbf.includes(x), 'CB fases: ' + x);
   const lib = tela({ comp: 'LIB' });
-  for (const x of ['Brasileiros', 'River Plate', 'Bolívia', 'Em que posição do grupo cada um termina', 'Passa do grupo: o 2º faz', 'a cada quilômetro que o visitante sobe', 'Boca Juniors']) assert.ok(lib.includes(x), 'LIB: ' + x);
+  for (const x of ['Brasileiros', 'River Plate', 'The Strongest', 'Equador, 3ª vaga', 'Em que posição do grupo cada um termina', 'Passa do grupo: o 2º faz', 'a cada quilômetro que o visitante sobe', 'Boca Juniors']) assert.ok(lib.includes(x), 'LIB: ' + x);
   const lt = tela({ comp: 'LIB', secao: 'temporada' });
   assert.ok(lt.includes('Fase de grupos, como saiu no sorteio') && lt.includes('Grupo H') && lt.includes('Fase 2: 8 confrontos') && lt.includes('Os 96 jogos dos grupos'));
   // adversários prováveis: as duas leituras
@@ -259,7 +259,10 @@ test('escudos: todo nome de clube leva escudo, bandeira ou inicial; endereços s
     assert.ok(e && e.fonte !== 'cbf' && e.reserva?.length, `${t}: escudo sem fundo, com a reserva da CBF`);
   }
   assert.match(html, /<img class="escudo (wikidata|wikipedia)"[^>]*src="https:\/\/[a-z.]*wikimedia\.org\//, 'escudo sem fundo na tabela da Série A');
-  assert.ok(app.renderizar({ comp: 'LIB', secao: 'projecao' }).includes('Flag_of_Argentina.svg'), 'vaga de país com a bandeira');
+  // vaga de país com a bandeira: a que houver na Libertadores (a argentina fechou em 13/12; depois do sorteio de 17/12 pode não sobrar nenhuma)
+  const dadosClubes = JSON.parse(fs.readFileSync(path.join(RAIZ, 'data/2027/clubes.json'), 'utf8')).clubes, EN = { ARG: 'Argentina', BOL: 'Bolivia', CHI: 'Chile', COL: 'Colombia', ECU: 'Ecuador', PAR: 'Paraguay', PER: 'Peru', URU: 'Uruguay', VEN: 'Venezuela' };
+  const vaga = app.COMPETICOES.find(c => c.id === 'LIB').times.find(t => dadosClubes[t]?.vaga);
+  if (vaga) assert.ok(app.renderizar({ comp: 'LIB', secao: 'projecao' }).includes(`Flag_of_${EN[dadosClubes[vaga].pais]}.svg`), `vaga de país com a bandeira (${vaga})`);
   const usados = {};
   for (const [t, e] of Object.entries(app.ESCUDOS)) {
     assert.match(e.url, e.fonte === 'cbf' ? /^https:\/\/conteudo\.cbf\.com\.br\/clubes\/\d+\/escudo\.jpg$/ : /^https:\/\/[a-z.]*wikimedia\.org\//, t);
