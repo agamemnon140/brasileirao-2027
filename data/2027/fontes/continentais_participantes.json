@@ -1,6 +1,19 @@
 {
- "_obs": "Editado à mão em 03/12/2026. Quem joga a Libertadores e a Sul-Americana de 2027 e em que fase entra, pelo que a imprensa publicou até 03/12. As listas ainda não estão fechadas: clube que falta entra como vaga do país (\"vaga\": true), e a fase de entrada de quem a imprensa dá como \"a definir\" é premissa (\"premissa\": true). No modelo o clube estrangeiro vale pelo país e pela altitude da casa (docs/DECISOES.md, 10), então o nome importa pouco; a altitude (\"alt\", em metros) é a da cidade onde o clube manda os jogos, pela tabela de eval/lib/continentais.mjs. Vaga em aberto sorteia a altitude, a cada simulação, entre as casas dos clubes daquele país nas copas de 2022 a 2026.",
+ "_obs": "Editado à mão em 03/12/2026 e atualizado em 13/12/2026. Quem joga a Libertadores e a Sul-Americana de 2027 e em que fase entra, pelo que a imprensa publicou até 13/12. As listas ainda não estão fechadas: clube que falta entra como vaga do país (\"vaga\": true), e a fase de entrada de quem a imprensa dá como \"a definir\" é premissa (\"premissa\": true). No modelo o clube estrangeiro vale pelo país e pela altitude da casa (docs/DECISOES.md, 10), então o nome importa pouco; a altitude (\"alt\", em metros) é a da cidade onde o clube manda os jogos, pela tabela de eval/lib/continentais.mjs. Vaga em aberto sorteia a altitude, a cada simulação, entre as casas dos clubes daquele país nas copas de 2022 a 2026. La Serena (30 m) e Limache (90 m) não estão na tabela, porque nenhum jogo continental de 2022 a 2026 foi lá: altitude aproximada da cidade. Em aberto em 13/12: Colômbia 2 (final Santa Fe × Bucaramanga, 16/12), Equador 3 (Aucas ou LDU, última rodada em 13/12), Chile 4 (Universidad Católica × Everton; quem perde vai à Sul-Americana como Chile 4), Bolívia 3 e as vagas da Sul-Americana dos outros países.",
  "fontes": [
+  "https://eldoce.tv/deportes/futbol/2026/12/12/rosario-central-vs-river-por-la-final-de-la-liga-profesional-a-que-hora-juegan-y-como-seguir-el-partido-en-vivo/",
+  "https://www.latribuna.hn/2026/12/06/penarol-gana-el-campeonato-uruguayo-2026/",
+  "https://www.elgrafico.com.ar/articulo/1053/104339/polemica-nacional-gano-la-copa-uruguay-%C2%BFcuantos-titulos-conquisto-el-tricolor-en-su-historia%3F",
+  "https://www.emol.com/noticias/Deportes/2026/11/29/1218547/udechile-deportes-concepcion-torneo-nacional.html",
+  "https://www.emol.com/noticias/Deportes/2026/12/10/1219655/universidad-catolica-everton-chile4-libertadores.html",
+  "https://www.emol.com/noticias/Deportes/2026/12/05/1219202/everton-limache-laserena-copa-sudamericana.html",
+  "https://www.prensafutbol.cl/colo-colo-elimino-ohiggins-final-copa-la-u/",
+  "https://www.publimetro.co/deportes/2026/12/11/millonario-premio-esto-ganara-el-campeon-entre-santa-fe-y-bucaramanga-en-la-liga-betplay-ii-2026/",
+  "https://elgrafico.com.ar/articulo/1065/104133/todos-los-equipos-clasificados-a-la-copa-libertadores-2027",
+  "https://www.extra.ec/noticia/deportes/hora-final-independiente-valle-u-catolica-hoy-170396.html",
+  "https://www.teleamazonas.com/deportes/futbol/ligapro/aucas-liga-quito-cupo-copa-libertadores-135599/",
+  "https://correodelsur.com/deporte/20261208/real-potosi-volvera-a-jugar-la-copa-libertadores-luego-de-15-anos.html",
+  "https://correodelsur.com/deporte/20261126/always-ready-empato-con-real-potosi-y-es-el-nuevo-monarca-del-seriado.html",
   "https://www.tnh1.com.br/noticia/nid/veja-todos-os-times-ja-classificados-para-a-libertadores-2027/",
   "https://tribunademinas.com.br/noticias/esportes/03-12-2026/brasileirao-2026-veja-os-times-rebaixados-e-os-classificados-a-libertadores-e-sul-americana-de-2027.html",
   "https://www.itatiaia.com.br/esportes/futebol/futebol-internacional/copa-libertadores/libertadores-de-2027-veja-todos-os-times-classificados-para-a-proxima-edicao-do-torneio/",
@@ -16,14 +29,14 @@
   "grupos": [
    { "nome": "Palmeiras", "pais": "BRA" }, { "nome": "Flamengo", "pais": "BRA" }, { "nome": "Cruzeiro", "pais": "BRA" }, { "nome": "Fluminense", "pais": "BRA" }, { "nome": "Bahia", "pais": "BRA" }, { "nome": "Grêmio", "pais": "BRA" },
    { "nome": "Boca Juniors", "pais": "ARG", "alt": 25 }, { "nome": "Belgrano", "pais": "ARG", "alt": 390 }, { "nome": "Rosario Central", "pais": "ARG", "alt": 25 }, { "nome": "Argentinos Juniors", "pais": "ARG", "alt": 25 }, { "nome": "Platense", "pais": "ARG", "alt": 20 },
-   { "nome": "Argentina, campeão do Clausura", "pais": "ARG", "vaga": true },
+   { "nome": "River Plate", "pais": "ARG", "alt": 25 },
    { "nome": "Bolívar", "pais": "BOL", "alt": 3640, "premissa": true }, { "nome": "Always Ready", "pais": "BOL", "alt": 4090, "premissa": true },
-   { "nome": "Colo-Colo", "pais": "CHI", "alt": 550 }, { "nome": "Chile, 2ª vaga", "pais": "CHI", "vaga": true },
-   { "nome": "Junior", "pais": "COL", "alt": 18 }, { "nome": "Atlético Nacional", "pais": "COL", "alt": 1495, "premissa": true },
+   { "nome": "Colo-Colo", "pais": "CHI", "alt": 550 }, { "nome": "Universidad de Chile", "pais": "CHI", "alt": 550 },
+   { "nome": "Junior", "pais": "COL", "alt": 18 }, { "nome": "Colômbia, campeão do 2º semestre", "pais": "COL", "vaga": true },
    { "nome": "Independiente del Valle", "pais": "ECU", "alt": 2800 }, { "nome": "Macará", "pais": "ECU", "alt": 2580 },
    { "nome": "Olimpia", "pais": "PAR", "alt": 110 }, { "nome": "Nacional-PAR", "pais": "PAR", "alt": 110 },
    { "nome": "Alianza Lima", "pais": "PER", "alt": 150 }, { "nome": "Universitario", "pais": "PER", "alt": 150, "premissa": true },
-   { "nome": "Peñarol", "pais": "URU", "alt": 40 }, { "nome": "Uruguai, 2ª vaga", "pais": "URU", "vaga": true },
+   { "nome": "Peñarol", "pais": "URU", "alt": 40 }, { "nome": "Liverpool", "pais": "URU", "alt": 40 },
    { "nome": "Metropolitanos", "pais": "VEN", "alt": 900 }, { "nome": "Carabobo", "pais": "VEN", "alt": 480, "premissa": true }
   ],
   "fase2": [
@@ -31,19 +44,19 @@
    { "nome": "Independiente Rivadavia", "pais": "ARG", "alt": 750, "premissa": true },
    { "nome": "Bolívia, 3ª vaga", "pais": "BOL", "vaga": true },
    { "nome": "Coquimbo Unido", "pais": "CHI", "alt": 30 }, { "nome": "Chile, 4ª vaga", "pais": "CHI", "vaga": true },
-   { "nome": "Colômbia, 3ª vaga", "pais": "COL", "vaga": true }, { "nome": "Colômbia, 4ª vaga", "pais": "COL", "vaga": true },
-   { "nome": "Universidad Católica-ECU", "pais": "ECU", "alt": 2800 },
+   { "nome": "Atlético Nacional", "pais": "COL", "alt": 1495 }, { "nome": "Colômbia, 4ª vaga", "pais": "COL", "vaga": true },
+   { "nome": "Equador, 3ª vaga", "pais": "ECU", "vaga": true },
    { "nome": "Recoleta", "pais": "PAR", "alt": 110 },
    { "nome": "Melgar", "pais": "PER", "alt": 2335 },
    { "nome": "Montevideo City Torque", "pais": "URU", "alt": 40 },
    { "nome": "Deportivo La Guaira", "pais": "VEN", "alt": 900 }
   ],
   "fase1": [
-   { "nome": "Bolívia, 4ª vaga", "pais": "BOL", "vaga": true },
-   { "nome": "Equador, 4ª vaga", "pais": "ECU", "vaga": true },
+   { "nome": "Real Potosí", "pais": "BOL", "alt": 3960 },
+   { "nome": "Universidad Católica-ECU", "pais": "ECU", "alt": 2800 },
    { "nome": "Paraguai, 4ª vaga", "pais": "PAR", "vaga": true },
    { "nome": "Sport Huancayo", "pais": "PER", "alt": 3260, "premissa": true },
-   { "nome": "Uruguai, 4ª vaga", "pais": "URU", "vaga": true },
+   { "nome": "Nacional-URU", "pais": "URU", "alt": 40 },
    { "nome": "Deportivo Táchira", "pais": "VEN", "alt": 830, "premissa": true }
   ]
  },
@@ -55,7 +68,7 @@
   ],
   "fase1": [
    { "nome": "Bolívia, 1ª vaga da Sul-Americana", "pais": "BOL", "vaga": true }, { "nome": "Bolívia, 2ª vaga da Sul-Americana", "pais": "BOL", "vaga": true }, { "nome": "Bolívia, 3ª vaga da Sul-Americana", "pais": "BOL", "vaga": true }, { "nome": "Bolívia, 4ª vaga da Sul-Americana", "pais": "BOL", "vaga": true },
-   { "nome": "Chile, 1ª vaga da Sul-Americana", "pais": "CHI", "vaga": true }, { "nome": "Chile, 2ª vaga da Sul-Americana", "pais": "CHI", "vaga": true }, { "nome": "Chile, 3ª vaga da Sul-Americana", "pais": "CHI", "vaga": true }, { "nome": "Chile, 4ª vaga da Sul-Americana", "pais": "CHI", "vaga": true },
+   { "nome": "Deportes La Serena", "pais": "CHI", "alt": 30 }, { "nome": "Deportes Limache", "pais": "CHI", "alt": 90 }, { "nome": "Ñublense", "pais": "CHI", "alt": 124 }, { "nome": "Chile, 4ª vaga da Sul-Americana", "pais": "CHI", "vaga": true },
    { "nome": "Colômbia, 1ª vaga da Sul-Americana", "pais": "COL", "vaga": true }, { "nome": "Colômbia, 2ª vaga da Sul-Americana", "pais": "COL", "vaga": true }, { "nome": "Colômbia, 3ª vaga da Sul-Americana", "pais": "COL", "vaga": true }, { "nome": "Colômbia, 4ª vaga da Sul-Americana", "pais": "COL", "vaga": true },
    { "nome": "Libertad-ECU", "pais": "ECU", "alt": 2060 }, { "nome": "Guayaquil City", "pais": "ECU", "alt": 5 }, { "nome": "Barcelona-ECU", "pais": "ECU", "alt": 5 }, { "nome": "Equador, 4ª vaga da Sul-Americana", "pais": "ECU", "vaga": true },
    { "nome": "Cerro Porteño", "pais": "PAR", "alt": 110 }, { "nome": "Guaraní-PAR", "pais": "PAR", "alt": 110 }, { "nome": "Sportivo Trinidense", "pais": "PAR", "alt": 110 }, { "nome": "Paraguai, 4ª vaga da Sul-Americana", "pais": "PAR", "vaga": true },

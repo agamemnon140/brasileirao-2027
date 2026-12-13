@@ -3140,7 +3140,7 @@
    "dev": 0,
    "g12": false
   },
-  "Bolívia, 4ª vaga": {
+  "Real Potosí": {
    "cbf": null,
    "uf": null,
    "pais": "BOL",
@@ -3149,9 +3149,9 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "vaga": true
+   "alt": 3960
   },
-  "Equador, 4ª vaga": {
+  "Universidad Católica-ECU": {
    "cbf": null,
    "uf": null,
    "pais": "ECU",
@@ -3160,7 +3160,7 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "vaga": true
+   "alt": 2800
   },
   "Paraguai, 4ª vaga": {
    "cbf": null,
@@ -3185,7 +3185,7 @@
    "alt": 3260,
    "premissa": "A fase em que entra na copa continental ainda não foi definida; a usada aqui é premissa."
   },
-  "Uruguai, 4ª vaga": {
+  "Nacional-URU": {
    "cbf": null,
    "uf": null,
    "pais": "URU",
@@ -3194,7 +3194,7 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "vaga": true
+   "alt": 40
   },
   "Deportivo Táchira": {
    "cbf": null,
@@ -3253,7 +3253,7 @@
    "g12": false,
    "vaga": true
   },
-  "Colômbia, 3ª vaga": {
+  "Atlético Nacional": {
    "cbf": null,
    "uf": null,
    "pais": "COL",
@@ -3262,7 +3262,7 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "vaga": true
+   "alt": 1495
   },
   "Colômbia, 4ª vaga": {
    "cbf": null,
@@ -3275,7 +3275,7 @@
    "g12": false,
    "vaga": true
   },
-  "Universidad Católica-ECU": {
+  "Equador, 3ª vaga": {
    "cbf": null,
    "uf": null,
    "pais": "ECU",
@@ -3284,7 +3284,7 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "alt": 2800
+   "vaga": true
   },
   "Recoleta": {
    "cbf": null,
@@ -3385,7 +3385,7 @@
    "g12": false,
    "alt": 20
   },
-  "Argentina, campeão do Clausura": {
+  "River Plate": {
    "cbf": null,
    "uf": null,
    "pais": "ARG",
@@ -3394,7 +3394,7 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "vaga": true
+   "alt": 25
   },
   "Bolívar": {
    "cbf": null,
@@ -3431,7 +3431,7 @@
    "g12": false,
    "alt": 550
   },
-  "Chile, 2ª vaga": {
+  "Universidad de Chile": {
    "cbf": null,
    "uf": null,
    "pais": "CHI",
@@ -3440,7 +3440,7 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "vaga": true
+   "alt": 550
   },
   "Junior": {
    "cbf": null,
@@ -3453,7 +3453,7 @@
    "g12": false,
    "alt": 18
   },
-  "Atlético Nacional": {
+  "Colômbia, campeão do 2º semestre": {
    "cbf": null,
    "uf": null,
    "pais": "COL",
@@ -3462,8 +3462,7 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "alt": 1495,
-   "premissa": "A fase em que entra na copa continental ainda não foi definida; a usada aqui é premissa."
+   "vaga": true
   },
   "Independiente del Valle": {
    "cbf": null,
@@ -3543,7 +3542,7 @@
    "g12": false,
    "alt": 40
   },
-  "Uruguai, 2ª vaga": {
+  "Liverpool": {
    "cbf": null,
    "uf": null,
    "pais": "URU",
@@ -3552,7 +3551,7 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "vaga": true
+   "alt": 40
   },
   "Metropolitanos": {
    "cbf": null,
@@ -3621,7 +3620,7 @@
    "g12": false,
    "vaga": true
   },
-  "Chile, 1ª vaga da Sul-Americana": {
+  "Deportes La Serena": {
    "cbf": null,
    "uf": null,
    "pais": "CHI",
@@ -3630,9 +3629,9 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "vaga": true
+   "alt": 30
   },
-  "Chile, 2ª vaga da Sul-Americana": {
+  "Deportes Limache": {
    "cbf": null,
    "uf": null,
    "pais": "CHI",
@@ -3641,9 +3640,9 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "vaga": true
+   "alt": 90
   },
-  "Chile, 3ª vaga da Sul-Americana": {
+  "Ñublense": {
    "cbf": null,
    "uf": null,
    "pais": "CHI",
@@ -3652,7 +3651,7 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "vaga": true
+   "alt": 124
   },
   "Chile, 4ª vaga da Sul-Americana": {
    "cbf": null,
