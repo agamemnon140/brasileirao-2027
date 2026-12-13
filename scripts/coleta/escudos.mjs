@@ -30,7 +30,7 @@
 // Três extras, pedidos em scripts/coleta/pedido.json (só imprimem, não mudam a saída):
 //   "escudosOlhar": true      para conferir a olho sem navegador: imprime no log, em base64, a
 //                             miniatura de cada escudo que mudou desde a última coleta (os que não
-//                             são da CBF). Quem pediu lê, monta a folha de contato e apaga o log.
+//                             são da CBF). Quem pediu lê e monta a folha de contato; o log pode ser apagado depois.
 //   "escudosExplorar": true   os candidatos do Wikidata (item, tipo, logotipo, artigos e a imagem
 //                             de cada artigo) para cada clube que ficou sem escudo ou só com o da
 //                             CBF: é o material para ligar a mão (ITEM_WD, PREFERE_ARTIGO).
@@ -587,7 +587,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   if (Object.keys(escudos).length < 100) { console.error('::error::menos de 100 escudos: a fonte mudou?'); process.exit(1); }
 
   // Para conferir a olho sem navegador: a miniatura de cada escudo que mudou, em base64, em
-  // pedaços de 3.000 caracteres. A imagem não vai para o repositório; o log é apagado depois.
+  // pedaços de 3.000 caracteres. A imagem não vai para o repositório; fica só no log da Action.
   if (pedido.escudosOlhar) {
     const mudou = Object.keys(escudos).filter(t => miniaturas[t] && antes[t]?.url !== escudos[t].url).sort((a, b) => a.localeCompare(b, 'pt-BR'));
     console.log(`::group::Olhar: ${mudou.length} escudos que mudaram desde ${anterior.lidoEm || 'sempre'}`);

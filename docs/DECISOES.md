@@ -1538,6 +1538,38 @@ potes de cada fase (o Grêmio deve ir ao pote 2). Substitui o que a seção acim
   passar do grupo 76,6% → 74,2%. Os demais mudam menos de 1,5 ponto em passar do grupo e menos de
   0,5 ponto em título. Na Sul-Americana, passar do grupo cai de 1 a 3 pontos para os seis.
 
+### Escudos, segunda leitura (13/12)
+
+Pedido do dono: clubes que entraram sem escudo (River Plate) e uma segunda procura para os
+brasileiros que ficaram com a plaquinha branca da CBF (Sport).
+
+- **Resultado.** 338 clubes com escudo (eram 255 em 05/12). Os 70 estrangeiros nomeados das duas
+  copas têm escudo. Dos 185 brasileiros de 2027, 180 têm escudo sem fundo; ficam só com o da CBF
+  Galvez, Iguatu, Jequié e Oratório, e sem nenhum o Santa Cruz-AC.
+- **Por que o Sport estava com a plaquinha.** A busca pelo nome no estado casava com outro clube
+  (o item do América-PE), e em 05/12 a saída foi barrar o clube e ficar com o da CBF. Era o caso
+  de quase todos os barrados: América-MG, ABC, Joinville, Betim, Porto Velho, São Joseense, Porto
+  Vitória, Maranhão. Agora o item do Wikidata é escolhido a mão (`ITEM_WD`, 45 clubes), e a lista
+  de barrados (`SEM_COMMONS`) caiu de 25 para 5.
+- **Estrangeiro sem logotipo no Wikidata** (River Plate, Colo-Colo, Olimpia): a imagem do topo do
+  artigo do clube na Wikipédia, em português, inglês ou espanhol, a regra que os brasileiros já
+  seguiam.
+- **Fundo branco de novo.** O logotipo do item de Libertad, Independiente Medellín, Gimnasia La
+  Plata e o do artigo em português do Carabobo são PNG de fundo branco: vale o de outro artigo.
+- **Um item, um clube.** Se a busca dá a um clube o item que já é de outro, ele fica sem (a
+  Desportiva Aracaju recebia o escudo do Confiança, o Cusco FC o do Deportivo Garcilaso).
+- **HTTP 429.** A primeira leitura do dia conferiu as imagens seis de cada vez e o Commons recusou
+  26, tirando o escudo de dez clubes que já tinham. Agora é uma de cada vez, com a espera que o
+  servidor manda; se ainda recusa e a escolha é a mesma da coleta anterior, fica o escudo anterior.
+- **Conferência a olho sem navegador.** O dono estava no celular, sem o Chrome ligado. Os extras
+  do pedido (`escudosOlhar`, `escudosVer`, `escudosSoVer`, `escudosExplorar`) imprimem no log da
+  Action a miniatura de cada escudo que mudou e os candidatos de cada clube; os 121 que mudaram
+  desde 05/12 foram vistos um a um. O que não deu para fazer assim: comparar com o escudo da CBF
+  (a Action não alcança o servidor de imagens da CBF). Por isso Galvez e Araguaína ("outras
+  cores" em 05/12) seguem com o da CBF.
+- **Pedido em repouso.** `pedido.json` fica com `"escudos": false`: mudar o pedido por outro
+  motivo não refaz os endereços.
+
 ## Ordem do trabalho
 
 1. Feito em 03/12: este registro e a sonda de fontes.

@@ -1,7 +1,6 @@
 {
- "_obs": "Pedido de coleta. Mudar este arquivo num ramo eval/** dispara o workflow \"Coletar dados\", que lê as fontes e grava os dados no mesmo ramo (ou dispare o workflow à mão no ramo). Feito em 03/12/2026: CBF (Copa do Brasil 2021-2026; Séries A a D de 2021 a 2026) e copas continentais 2022-2026, depois com estádio e cidade de cada jogo; em 05/12, os endereços dos escudos; em 11/12, a final da Copa do Brasil de 2026. Este pedido (13/12/2026, segunda leitura): os escudos de novo, com os clubes que entraram na revisão das copas continentais, os itens do Wikidata escolhidos a mão para os brasileiros que estavam só com o escudo da CBF, e a conferência das imagens do Wikimedia uma de cada vez (a primeira leitura do dia levou HTTP 429 em 26). \"escudosOlhar\", \"escudosExplorar\" e \"escudosVer\" só imprimem no log (ver scripts/coleta/escudos.mjs).",
+ "_obs": "Pedido de coleta. Mudar este arquivo num ramo eval/** dispara o workflow \"Coletar dados\", que lê as fontes e grava os dados no mesmo ramo (ou dispare o workflow à mão no ramo). Feito em 03/12/2026: CBF (Copa do Brasil 2021-2026; Séries A a D de 2021 a 2026) e copas continentais 2022-2026, depois com estádio e cidade de cada jogo; em 05/12, os endereços dos escudos; em 11/12, a final da Copa do Brasil de 2026. Em 13/12, os escudos de novo: os clubes que entraram desde 05/12 (Copa do Brasil, copas continentais) e a segunda procura de escudo sem fundo para os brasileiros que estavam só com o da CBF. Nada pendente: \"escudos\" volta a false para que um pedido novo não refaça os endereços sem precisar (ligue de novo quando entrarem clubes). Os extras \"escudosOlhar\", \"escudosVer\", \"escudosSoVer\" e \"escudosExplorar\" estão descritos em scripts/coleta/escudos.mjs.",
  "cbf": [],
  "conmebol": {},
- "escudos": true,
- "escudosOlhar": true
+ "escudos": false
 }
