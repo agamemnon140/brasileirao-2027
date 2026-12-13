@@ -348,7 +348,7 @@ function faseDeGrupos(S, clubes, isentos, passos, nomeDaFase) {
     }
   }
   const ordens = grupos.map(g => ordenar(T, g, 'conmebol', chave));
-  for (let g = 0; g < ordens.length; g++) for (let p = 0; p < 4; p++) { const i = ordens[g][p]; S.pos[i] = p; S.pts[i] = T.P[i]; for (let q = p + 1; q < 4; q++) S.cruz.push({ fase: nomeDaFase, melhor: i, pior: ordens[g][q] }); }
+  for (let g = 0; g < ordens.length; g++) for (let p = 0; p < 4; p++) { const i = ordens[g][p]; S.pos[i] = p; S.pts[i] = T.P[i]; if (S.vit) S.vit[i] = T.V[i]; for (let q = p + 1; q < 4; q++) S.cruz.push({ fase: nomeDaFase, melhor: i, pior: ordens[g][q] }); }
   if (S.det) { S.det.liga = reg; S.det.grupos = ordens.map((o, g) => ({ nome: `Grupo ${String.fromCharCode(65 + g)}`, linhas: o.map(i => ({ i, P: T.P[i], J: T.J[i], V: T.V[i], SG: T.SG[i], GP: T.GP[i] })) })); }
   return { T, chave, ordens };
 }
@@ -372,7 +372,8 @@ function mataMataContinental(S, cabecas, desafiantes, semente) {
   ev.titulo = [S.jogar(a, b, 'neutro', 'final').vencedor];
 }
 
-const fim = S => ({ pos: S.pos || null, ptsLiga: S.pts || null, ev: S.ev, cruz: S.cruz, geral: null, detalhe: S.det });
+// `vitLiga`: vitórias na fase de grupos (com `ptsLiga`, dá os empates: o ranking da Conmebol conta os dois)
+const fim = S => ({ pos: S.pos || null, ptsLiga: S.pts || null, vitLiga: S.vit || null, ev: S.ev, cruz: S.cruz, geral: null, detalhe: S.det });
 
 // ------------------------------------------------------------------------ Copa do Brasil
 
@@ -426,7 +427,7 @@ function copaDoBrasil(prep, rnd, rndD, registrar) {
 // `soAteOsGrupos`: para a Sul-Americana, que só precisa saber quem desce.
 function libertadores(prep, rnd, rndD, registrar, soAteOsGrupos = false) {
   const S = abrir(prep, rnd, rndD, registrar), { E, n, pais } = prep, { ev } = S;
-  S.pos = new Int16Array(n).fill(-1); S.pts = new Int16Array(n);
+  S.pos = new Int16Array(n).fill(-1); S.pts = new Int16Array(n); S.vit = new Int16Array(n);
   // Com potes, as Fases 1 e 2 têm cabeças de chave: a metade mais bem colocada no ranking entre
   // os que entram na fase (quem vem da fase anterior nunca é cabeça). A Fase 3 não tem.
   const previa = (lista, fase, proibido, entram = null, vindos = []) => {
@@ -461,10 +462,13 @@ function libertadores(prep, rnd, rndD, registrar, soAteOsGrupos = false) {
 // oitavas; o vice enfrenta um terceiro de grupo da Libertadores no playoff.
 // A Libertadores é simulada junto, até o fim dos grupos, só para dizer quem desce: a força
 // com que o clube chega aqui é a da própria Sul-Americana, não a que ele tinha lá.
-function sulAmericana(prep, rnd, rndD, registrar) {
-  const L = libertadores(prep.lib, rnd, rndD, false, true), S = abrir(prep, rnd, rndD, registrar), { E, n } = prep, { ev } = S, m = prep.deLib;
+// `libPronta`: a Libertadores da mesma temporada, já sorteada (a visão de 2028 sorteia as duas
+// e precisa que quem desce seja quem caiu lá: sem isso um clube podia ser campeão de uma e
+// jogar o playoff da outra no mesmo ano).
+function sulAmericana(prep, rnd, rndD, registrar, libPronta = null) {
+  const L = libPronta || libertadores(prep.lib, rnd, rndD, false, true), S = abrir(prep, rnd, rndD, registrar), { E, n } = prep, { ev } = S, m = prep.deLib;
   prep.lib.vagas.forEach(([i]) => { S.alt[m[i]] = L.alt[i]; });
-  S.pos = new Int16Array(n).fill(-1); S.pts = new Int16Array(n);
+  S.pos = new Int16Array(n).fill(-1); S.pts = new Int16Array(n); S.vit = new Int16Array(n);
   ev.fase1 = Object.values(E.fase1).flat();
   S.passar(prep.s.fase1);
   // Fase 1 entre clubes do mesmo país: jogo único de 2023 a 2026, ida e volta em 2027 (vale o

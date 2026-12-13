@@ -17,11 +17,38 @@
 //      conhecidos de cada clube (o RNC 2026 e a soma de 2021 a 2025).
 //   4. A forma é do clube: um sorteio só por clube, lido por todas as competições dele nas
 //      datas-base do calendário da CBF. Regra empírica, sem medida própria.
+//   5. Ranking da Conmebol de 2028: o que cada clube leva dos anos anteriores vem do ranking
+//      publicado e dos jogos (scripts/fontes/ranking_conmebol.mjs); os pontos de 2027 saem da
+//      Libertadores e da Sul-Americana sorteadas, com a tabela de pontos do manual de 2026. O
+//      campeão brasileiro leva os 50 pontos de campeão local; os campeões dos outros nove
+//      países não são simulados e ficam sem eles. As vagas ainda sem dono não pontuam.
 import { CFG_MODELO } from './config.mjs';
 import { mulberry32 } from './rng.mjs';
 import { preparar, temporada } from './competicoes.mjs';
 import { estadoDe, cfgDe, AJUSTES_PADRAO } from './projecao.mjs';
 import { ligarSorteioUnico, diaDe } from './forma.mjs';
+import { REGRA, CAMPEAO_LOCAL } from './rankingConmebol.mjs';
+
+// Pontos de uma temporada sorteada da Libertadores ou da Sul-Americana no ranking da Conmebol,
+// somados em `pts` (índice do ranking; `k[i]` leva do clube da copa ao ranking, -1 = vaga sem
+// dono). É a mesma conta de `pontosDaCampanha`, feita direto sobre o resultado do sorteio:
+// fase preliminar a quem a joga, fases cumulativas, vitória e empate dos grupos em diante.
+const PREVIA = { lib: ['fase1', 'fase2'], sula: ['fase1'] };
+export function pontosConmebolDaTemporada(copa, R, k, pts, marca) {
+  const G = REGRA[copa], ev = R.ev, soma = (i, v) => { if (k[i] >= 0) pts[k[i]] += v; };
+  marca.fill(0);
+  for (const f of PREVIA[copa]) for (const i of ev[f] || []) if (!marca[i]) { marca[i] = 1; soma(i, G.previa); }
+  for (const i of ev.grupos) { const v = R.vitLiga[i]; soma(i, G.grupos + G.vitoria * v + G.empate * (R.ptsLiga[i] - 3 * v)); }
+  marca.fill(0); // playoff e oitavas: uma linha só da tabela
+  for (const f of ['playoff', 'oitavas']) for (const i of ev[f] || []) if (!marca[i]) { marca[i] = 1; soma(i, G.oitavas); }
+  for (const i of ev.quartas) soma(i, G.quartas);
+  for (const i of ev.semi) soma(i, G.semi);
+  for (const i of ev.final) soma(i, i === ev.titulo[0] ? G.campeao : G.vice);
+  for (const c of R.cruz) {
+    if (!c.jogos || c.fase === 'fase1' || c.fase === 'fase2' || c.fase === 'fase3') continue;
+    for (const j of c.jogos) { if (j.gc > j.gf) soma(j.c, G.vitoria); else if (j.gc < j.gf) soma(j.f, G.vitoria); else { soma(j.c, G.empate); soma(j.f, G.empate); } }
+  }
+}
 
 export const N_SIMS_2028 = 20000, SEMENTE_2028 = 2028;
 export const UFS = ['AC', 'AL', 'AM', 'AP', 'BA', 'CE', 'DF', 'ES', 'GO', 'MA', 'MG', 'MS', 'MT', 'PA', 'PB', 'PE', 'PI', 'PR', 'RJ', 'RN', 'RO', 'RR', 'RS', 'SC', 'SE', 'SP', 'TO'];
@@ -150,10 +177,23 @@ export function projetar2028(entradas, { nS = N_SIMS_2028, seed = SEMENTE_2028, 
   // empate no ranking não foi achado (05/12/2026).
   const rndE = mulberry32((seed ^ 0x7a5e11e5) >>> 0), desempate = new Float64Array(n);
   const NAC = 1, SOBE = 2, DENTRO = 4, A28 = 8, C2 = 16, PEGO = 32;
+  // Ranking da Conmebol de 2028: a base de cada clube e a ligação dos clubes das duas copas e
+  // da Série A (o campeão brasileiro) com a lista do ranking.
+  const KC = base.conmebol ? (() => {
+    const L = base.conmebol.clubes, nC = L.length, idx = new Map(L.filter(c => c.app).map((c, i) => [c.nome, i]));
+    L.forEach((c, i) => { if (c.app) idx.set(c.nome, i); });
+    const liga = id => Int32Array.from(C[id].times, t => idx.get(t) ?? -1);
+    for (const id of ['LIB', 'SULA']) C[id].times.forEach((t, i) => { if (!entradas.clubes[t].vaga && !idx.has(t)) throw new Error(`ano2028: ${t} joga a ${C[id].nome} e não está no ranking da Conmebol (compor2027)`); });
+    const NFC = 640, PC = 25; // pontos em faixas de 25, até 16.000
+    return { L, nC, k: { LIB: liga('LIB'), SULA: liga('SULA'), A: liga('A') }, base: Float64Array.from(L, c => c.base), pts: new Float64Array(nC), ordem: Array.from({ length: nC }, (_, i) => i),
+      soma: new Float64Array(nC), somaPos: new Float64Array(nC), histPos: new Int32Array(nC * nC), histPts: new Int32Array(nC * NFC), NFC, PC,
+      marca: new Uint8Array(Math.max(P.LIB.n, P.SULA.n)) };
+  })() : null;
 
   for (let s = 0; s < nS; s++) {
     if (forma) forma.novoAno();
-    const R = {}; for (const id of ['A', 'B', 'C', 'D', 'CB', 'LIB', 'SULA', 'A1']) R[id] = temporada(P[id], rnd, rndD);
+    // a Sul-Americana recebe a Libertadores da mesma temporada: quem desce é quem caiu nela
+    const R = {}; for (const id of ['A', 'B', 'C', 'D', 'CB', 'LIB', 'SULA', 'A1']) R[id] = temporada(P[id], rnd, rndD, false, id === 'SULA' ? R.LIB : null);
     const u = (id, lista) => lista.map(i => M[id][i]);
     marca.fill(0); pts.fill(0); viaEst.fill(0); for (const k of 'ABCD') naUF[k].fill(0);
 
@@ -220,6 +260,17 @@ export function projetar2028(entradas, { nS = N_SIMS_2028, seed = SEMENTE_2028, 
     for (const i of V.grupos) lib.grupos[i]++; for (const i of V.pre) lib.pre[i]++; for (const i of V.sula) sula[i]++;
     for (const k of ['titulo', 'copa', 'brasileiro']) for (const i of V.via[k]) lib[k][i]++;
 
+    // --- Ranking da Conmebol de 2028: a base mais os pontos de 2027, a 100%
+    if (KC) {
+      const { pts, nC, ordem } = KC;
+      pts.set(KC.base);
+      pontosConmebolDaTemporada('lib', R.LIB, KC.k.LIB, pts, KC.marca);
+      pontosConmebolDaTemporada('sula', R.SULA, KC.k.SULA, pts, KC.marca);
+      const campeaoBR = KC.k.A[R.A.ord[0]]; if (campeaoBR >= 0) pts[campeaoBR] += CAMPEAO_LOCAL;
+      ordem.sort((a, b) => pts[b] - pts[a] || a - b);
+      for (let p = 0; p < nC; p++) { const i = ordem[p]; KC.soma[i] += pts[i]; KC.somaPos[i] += p + 1; KC.histPos[i * nC + p]++; KC.histPts[i * KC.NFC + Math.min(KC.NFC - 1, Math.floor(pts[i] / KC.PC))]++; }
+    }
+
     // --- Copa do Brasil de 2028: Série A, seis campeões, 102 vagas dos estados
     for (const i of a28) cb.serieA[i]++;
     const campeao = ordem => { const i = ordem.find(x => x >= 0 && !(marca[x] & (A28 | C2))); if (i !== undefined) { marca[i] |= C2; cb.campeao[i]++; } };
@@ -282,6 +333,20 @@ export function projetar2028(entradas, { nS = N_SIMS_2028, seed = SEMENTE_2028, 
     ranking: todos.filter(i => somaPts[i] > 0).sort((a, b) => somaPts[b] - somaPts[a]).map(i => ({ time: nome(i), uf: uf(i), pts: Math.round(somaPts[i] / nS), pos: +(somaPos[i] / nS).toFixed(1), p10: pctl(i, 0.1), p50: pctl(i, 0.5), p90: pctl(i, 0.9), serie: U.lista[i].serie27,
       // já contados de 2023 a 2026 (sem a final da Copa do Brasil de 2026, se ainda falta) e o total em sete quantis: 5, 10, 25, 50, 75, 90 e 95%
       ja: Math.round(U.lista[i].carry), q: [0.05, 0.1, 0.25, 0.5, 0.75, 0.9, 0.95].map(x => qPts(i, x)) })),
+    // Ranking de Clubes da Conmebol de 2028: os 100 primeiros pela média e todo clube do app
+    // com pontos. `hoje` é a posição no ranking de 2027 refeito; `ja`, o que o clube leva dos
+    // anos anteriores; `q`, os pontos em 10%, 50% e 90% das temporadas.
+    conmebol: KC ? (() => {
+      const { L, nC, soma, somaPos, histPos, histPts, NFC, PC } = KC;
+      const qPos = (i, q) => { let acc = 0; const alvo = nS * q; for (let p = 0; p < nC; p++) { acc += histPos[i * nC + p]; if (acc >= alvo) return p + 1; } return nC; };
+      const qP = (i, q) => { let acc = 0; const alvo = nS * q; for (let f = 0; f < NFC; f++) { acc += histPts[i * NFC + f]; if (acc >= alvo) return f * PC + Math.round(PC / 2); } return NFC * PC; };
+      const joga = new Map([...C.SULA.times.map(t => [t, 'SULA']), ...C.LIB.times.map(t => [t, 'LIB'])]);
+      const ord = L.map((_, i) => i).sort((a, b) => soma[b] - soma[a] || a - b);
+      const linhas = ord.map((i, p) => ({ i, p })).filter(({ i, p }) => p < 100 || (L[i].app && L[i].pais === 'BRA' && soma[i] > 0))
+        .map(({ i, p }) => ({ time: L[i].nome, pais: L[i].pais, n: p + 1, pts: Math.round(soma[i] / nS), pos: +(somaPos[i] / nS).toFixed(1), p10: qPos(i, 0.1), p50: qPos(i, 0.5), p90: qPos(i, 0.9),
+          hoje: L[i].pos27, ja: Math.round(L[i].base), q: [qP(i, 0.1), qP(i, 0.5), qP(i, 0.9)], ...(L[i].app && joga.has(L[i].nome) ? { joga: joga.get(L[i].nome) } : {}), ...(L[i].novo ? { novo: true } : {}) }));
+      return { clubes: linhas, total: nC, conferido: base.conmebol.conferido, pendentes2026: base.conmebol.pendentes2026 };
+    })() : null,
     // de onde vêm os pontos de 2023 a 2026 e o que ainda falta decidir neles
     rankingBase: { conferido: base.rankingConferido || null, finalDaCopa2026: F || null },
     // o que já entrou dos estaduais de 2027 por cima da premissa "repete 2026"

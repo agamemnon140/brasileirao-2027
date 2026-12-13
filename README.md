@@ -19,6 +19,7 @@ decidido estão em [`docs/DECISOES.md`](docs/DECISOES.md); os backtests, em
 | Porteira de calibração (`eval/porteira.mjs`) | Fecha: zonas não pioram em 2022–2026 |
 | Visão de 2028 (`engine/ano2028.mjs`, [`docs/VISAO_2028.md`](docs/VISAO_2028.md)) | Séries, estados, copas e ranking de 2028, com as regras de vaga aplicadas a cada temporada sorteada. Premissa: os estaduais de 2027 repetem 2026 (o Paulistão é simulado) até o resultado real entrar, nos momentos de [`docs/ESTADUAIS_2027.md`](docs/ESTADUAIS_2027.md). Ranking com os pontos de cada ano refeitos dos jogos e conferidos com o RNC 2026 da CBF (235 de 235 clubes) |
 | Drift (`eval/drift.mjs`, `eval/longa.mjs`, `eval/horizonte_series.mjs`) | Decidido em 04/12: drift 15, preso à força de partida (volta de 0,95) nas Séries A, B e C e solto na Série D, nas copas e no Paulistão. Em 20 temporadas da Série A ele abre demais antes da 1ª rodada (faixa de 80% contém 92%; 9 quedas anunciadas entre os quatro primeiros do ano anterior, 2 ocorridas). A forma que volta à força de partida (0,95) tira boa parte disso (84% e 6 quedas) e passa 1 pp do limite numa faixa de dentro da temporada. Por série, em 2022–2026 (`eval/horizonte_series.mjs`): acerta também a B, tanto faz na C, e na D é o solto que acerta; o drift zero fecha demais em toda parte. A volta é de cada competição (`definicoes.json`) e a tela deixa soltar ou prender todas. Nas copas (`eval/copas_horizonte.mjs`, 30 cortes de 2022–2026) nenhuma forma previu melhor que a solta e o drift 30 é pior: ficam soltas |
+| Ranking da Conmebol de 2028 (`engine/rankingConmebol.mjs`, `scripts/fontes/ranking_conmebol.mjs`) | Na visão de 2028, aba Ranking. Pontos de cada ano refeitos dos jogos das duas copas de 2016 a 2026 e conferidos com o ranking de 2026 publicado (308 de 308 clubes); os de 2027 saem das temporadas sorteadas |
 | Potes das copas continentais | Grupos e fases preliminares sorteados com os potes prováveis, pela projeção não oficial do ranking da Conmebol de 2027 (12/12/2026; do 51º em diante, a ordem dos potes da imprensa); trocar pelo ranking oficial quando sair |
 
 ## Rodar
@@ -39,6 +40,7 @@ node eval/porteira.mjs              # porteira de calibração (cerca de dois mi
 node eval/drift.mjs                 # estudo do drift alternativo (cerca de sete minutos)
 node scripts/fontes/extrair_app2026.cjs ../brasileiro-2026   # Série D projetada
 npm run ranking                                              # pontos do ranking da CBF ano a ano, conferidos com o publicado
+npm run ranking-conmebol                                     # pontos do ranking da Conmebol ano a ano, conferidos com o publicado
 ```
 
 ## Como os números chegam à tela
@@ -89,6 +91,7 @@ aparelho, com as mesmas funções de `engine/`.
 | `copas.mjs` | Sorteios, mata-mata da Série D, Copa do Brasil, Libertadores e Sul-Americana, altitude |
 | `projecao.mjs` | Das entradas ao que a tela mostra; composição de 2028; arquivo |
 | `ano2028.mjs` | As competições de 2027 sorteadas juntas e as regras de vaga de 2028: Série D, copas, estados e ranking |
+| `rankingConmebol.mjs` | A tabela de pontos do Ranking de Clubes da Conmebol: fases, vitórias, pesos por ano e histórico |
 
 Regra herdada: `core.mjs` não muda de comportamento. Melhoria de modelo entra como parâmetro
 de quem chama, depois de medida no `eval/`.

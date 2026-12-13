@@ -202,8 +202,8 @@ export const EVENTOS = {
 
 // Uma temporada inteira da competição. `registrar` guarda jogo a jogo (para a tela "Uma
 // temporada"); o Monte Carlo roda sem isso.
-export function temporada(prep, rnd, rndD, registrar = false) {
-  if (prep.comp.tipo === 'copa') return COPAS[prep.comp.formato](prep, rnd, rndD, registrar);
+export function temporada(prep, rnd, rndD, registrar = false, extra = null) {
+  if (prep.comp.tipo === 'copa') return COPAS[prep.comp.formato](prep, rnd, rndD, registrar, extra);
   const { comp, n } = prep, at = Float64Array.from(prep.at0), df = Float64Array.from(prep.df0);
   const T = novaCampanha(n), chave = chaves(n, rndD), det = registrar ? { liga: [], fases: [] } : null;
   let jogos = prep.jogos;

@@ -401,12 +401,42 @@ export function gerar() {
     ...base2028.copaDoBrasil.regionais.flatMap(r => r.ordem.map((n, k) => chaveDe(n, r.ufs[k])))]);
   const comEstaduais = aplicarEstaduais2027({ serieD: base2028.serieD, copaDoBrasil: base2028.copaDoBrasil }, ler('data/2027/fontes/estaduais_2027.json'), (nome, uf) => conhecidos.has(chaveDe(nome, uf)));
   base2028.serieD = comEstaduais.base.serieD; base2028.copaDoBrasil = comEstaduais.base.copaDoBrasil; base2028.estaduais2027 = comEstaduais.resumo;
+  base2028.conmebol = rankingDaConmebol(clubes, competicoes);
   return {
     base2028,
     clubes: { _obs: 'Gerado por `node scripts/compor2027.mjs`; não editar. A situação de cada clube ao começar 2027, tirada dos jogos de 2026 da CBF: é o que a regra da força de partida lê (engine/forca.mjs). `dev` = pontos por jogo acima da média da liga em 2026, só para quem ficou na mesma série.', clubes },
     competicoes: { _obs: 'Gerado por `node scripts/compor2027.mjs` a partir de definicoes.json, dos jogos de 2026 e de fontes/; não editar.', competicoes }
   };
 }
+// Ranking de Clubes da Conmebol: o que cada clube leva para o ranking de 2028 antes de a
+// temporada de 2027 começar (fontes/ranking_conmebol_ano_a_ano.json), com o nome do app para
+// quem o app conhece. Todo clube da Libertadores e da Sul-Americana de 2027 tem de estar na
+// lista: o que nunca pontuou entra com zero (`novo`).
+const NOME_NO_APP = { // "nome oficial|PAÍS" → nome no app, quando não bate sozinho
+  'Atlético Mineiro|BRA': 'Atlético-MG', 'Athletico Paranaense|BRA': 'Athletico-PR', 'Vasco da Gama|BRA': 'Vasco', 'Fortaleza EC|BRA': 'Fortaleza', 'América Mineiro|BRA': 'América-MG',
+  'Atlético Goianiense|BRA': 'Atlético-GO', 'Guarani FC|BRA': 'Guarani', 'Cusco|PER': 'Cusco FC', 'LDU Quito|ECU': 'LDU',
+};
+function rankingDaConmebol(clubes, competicoes) {
+  const rc = ler('data/2027/fontes/ranking_conmebol_ano_a_ano.json');
+  const n = x => String(x).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  const doApp = new Map();
+  for (const [nome, c] of Object.entries(clubes)) { if (c.vaga) continue; const p = c.pais || 'BRA'; doApp.set(`${n(nome.replace(/-(ARG|BOL|CHI|COL|ECU|PAR|PER|URU|VEN)$/, ''))}|${p}`, nome); }
+  const usados = new Set();
+  const lista = rc.clubes.filter(c => c.base2028 > 0 || c.total2027 > 0 || c.nosJogos).map(c => {
+    const manual = NOME_NO_APP[`${c.nome}|${c.pais}`];
+    if (manual && !clubes[manual]) return { nome: c.nome, pais: c.pais, base: c.base2028, pos27: c.pos2027 };
+    const app = manual || doApp.get(`${n(c.nome)}|${c.pais}`) || (c.nosJogos && doApp.get(`${n(c.nosJogos)}|${c.pais}`)) || null;
+    if (app) { if (usados.has(app)) throw new Error(`compor: ${app} ligado a dois clubes do ranking da Conmebol`); usados.add(app); }
+    return { nome: app || c.nome, pais: c.pais, base: c.base2028, pos27: c.pos2027, ...(app ? { app: true } : {}) };
+  });
+  const jogam = new Set(competicoes.filter(c => c.id === 'LIB' || c.id === 'SULA').flatMap(c => c.times).filter(t => !clubes[t].vaga));
+  const novos = [...jogam].filter(t => !usados.has(t));
+  for (const t of novos) lista.push({ nome: t, pais: clubes[t].pais || 'BRA', base: 0, pos27: null, app: true, novo: true });
+  const nomes = new Set();
+  for (const c of lista) { const k = `${c.nome}|${c.pais}`; if (nomes.has(k)) throw new Error(`compor: ${k} duas vezes no ranking da Conmebol`); nomes.add(k); }
+  return { conferido: rc.conferido, pendentes2026: rc.campeoesLocais2026.pendentes, novos, clubes: lista };
+}
+
 export const serializar = o => JSON.stringify(o, null, 1) + '\n';
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
