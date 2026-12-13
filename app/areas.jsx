@@ -556,7 +556,29 @@ function Conmebol28({ favorito, abertoInicial, uf = '' }) {
         </table></div>
       )}</Corte>
       <p className="estado">O que cada clube leva dos anos anteriores parte do ranking de 2026 publicado pela Conmebol. Os pontos de cada ano foram refeitos dos jogos das duas copas, de 2016 a 2026, com a tabela do Manual de Clubes: a performance refeita fecha com a publicada em {K.conferido.conferem} dos {K.conferido.clubes} clubes. "Hoje" é a posição no ranking de 2027 refeito do mesmo jeito; o oficial ainda não saiu.</p>
-      <p className="estado">O campeão brasileiro de 2027 leva os 50 pontos de campeão nacional nas temporadas em que vence a Série A; os campeões dos outros países não são simulados e ficam sem eles. {K.pendentes2026.length > 0 && `Campeões nacionais de 2026 ainda sem dono nos dados: ${K.pendentes2026.join(', ')}. `}As vagas ainda em aberto nas copas de 2027 não pontuam para ninguém.</p>
+      <p className="estado">O campeão nacional de cada país leva 50 pontos (25 para cada um, onde o ano tem dois campeões). O do Brasil é quem vence a Série A sorteada; os dos outros nove países são sorteados a cada temporada pela chance de cada clube, abaixo. {K.pendentes2026.length > 0 && `Campeões nacionais de 2026 ainda sem dono nos dados: ${K.pendentes2026.join(', ')}. `}As vagas ainda em aberto nas copas de 2027 não pontuam para ninguém.</p>
+      {K.nacionais && <Nacionais27 N={K.nacionais} />}
+    </>
+  );
+}
+
+// Os campeonatos nacionais de 2027 dos outros nove países: os favoritos de cada um e de onde sai a chance.
+const NOME_PAIS = { ARG: 'Argentina', BOL: 'Bolívia', CHI: 'Chile', COL: 'Colômbia', ECU: 'Equador', PAR: 'Paraguai', PER: 'Peru', URU: 'Uruguai', VEN: 'Venezuela' };
+function Nacionais27({ N }) {
+  const A = N.avaliacao, um = v => v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  return (
+    <>
+      <h3>Campeonatos nacionais de 2027: quem pode ser campeão</h3>
+      <div className="rolagem"><table>
+        <thead><tr><th className="clube">País</th><th className="clube">Favoritos, com a chance de ser campeão no ano</th></tr></thead>
+        <tbody>{N.paises.map(x => (
+          <tr key={x.pais}>
+            <th scope="row" className="clube">{NOME_PAIS[x.pais]}{x.titulos > 1 && <span className="selo">{x.titulos} títulos</span>}</th>
+            <td className="clube">{x.favoritos.map(f => `${f.time} ${pct(f.p)}%`).join(' · ')}</td>
+          </tr>
+        ))}</tbody>
+      </table></div>
+      <p className="estado">Uma estimativa, não uma simulação dos campeonatos. A chance de cada clube sai de duas coisas conhecidas antes de o ano começar: a força dele nas copas da Conmebol e como ele entra nas copas de 2027, que é o retrato do campeonato anterior. A força soma os pontos nas duas copas de 2016 a 2026, com as temporadas recentes pesando mais (cada ano vale 70% do seguinte), e o coeficiente histórico do ranking, que guarda o que veio antes: assim um clube forte há pouco tempo não é punido por não ter passado. Medido nos {A.titulos} títulos nacionais de {A.anos[0]} a {A.anos[1]}, cada ano previsto com os outros: o favorito foi campeão em {Math.round(A.acerto * 100)}% dos casos, contra {Math.round(A.todosIguais.acerto * 100)}% de dar a mesma chance a todos (perda de {um(A.perda)} contra {um(A.todosIguais.perda)}). Os títulos nacionais recentes foram testados e não melhoram a conta depois que a força nas copas entra. O sorteio do campeão não conversa com o que o clube faz nas copas sorteadas.</p>
     </>
   );
 }

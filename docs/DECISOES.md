@@ -1606,6 +1606,146 @@ Pedido do dono: a visão de 2028 mostrar também a projeção do ranking da Conm
   (projeção da imprensa até o 50º, ordem dos potes depois). O ranking refeito dá a posição de
   todos e poderia substituí-la; fica para depois do sorteio de 17/12.
 
+### Campeões nacionais dos outros países no ranking da Conmebol de 2028 (13/12, noite)
+
+Pedido do dono: estimar os campeonatos nacionais sul-americanos a partir de primeiros princípios
+(histórico dos últimos anos, principais competidores do ano anterior), para os 50 pontos de
+campeão nacional deixarem de ficar sem dono fora do Brasil.
+
+- **O que é.** Uma chance de título para cada clube de cada um dos nove países, e não uma
+  simulação dos campeonatos: `scripts/fontes/campeoes_nacionais.mjs`
+  (`npm run campeoes-nacionais`), que grava `fontes/campeoes_nacionais.json`.
+- **O que entra**, tudo conhecido antes de o ano começar: o tamanho do clube (coeficiente
+  histórico no ranking da Conmebol de 2026, que vai até 2015), a força recente (pontos nas duas
+  copas nos três anos anteriores) e como ele entra nas copas do ano (grupos da Libertadores,
+  prévia, Sul-Americana ou fora), que é o retrato do campeonato anterior. A chance é
+  proporcional a exp(0,96·√pontos + 1,40·√histórico + nível), com pontos e histórico em milhares.
+  (Forma trocada no mesmo dia; ver "Mais peso para as temporadas recentes", abaixo.)
+- **Onde foi medido.** Os 95 títulos nacionais de 2018 a 2026 dos nove países, cada ano previsto
+  com os coeficientes dos outros oito. Perda (−log da chance dada ao campeão): 2,13, contra 2,71
+  de dar a mesma chance a todos; o favorito foi campeão em 29% dos país-anos, contra 6%.
+- **Títulos recentes não entraram.** Era a primeira ideia do pedido. Sozinhos, os títulos dos
+  anos anteriores ajudam (perda 2,40); somados ao tamanho e à força recente, não melhoram (2,14
+  contra 2,13). Pela regra de só acrescentar o que melhora fora da amostra, o coeficiente ficou
+  em zero. O histórico de títulos lido começa em 2016, o que joga contra ele.
+- **Raiz, e não linha.** Com pontos e histórico entrando direto, a perda é 2,20: Boca e River
+  ficavam com chance demais. Com a raiz, o dobro de pontos não é o dobro de vantagem.
+- **Onde o modelo é fraco.** Clube novo e forte em casa, com pouco histórico: Independiente del
+  Valle (campeão do Equador em 2025 e 2026) sai com 12% e Always Ready com 6%. Por país, a perda
+  vai de 1,3 (Uruguai) a 2,6 (Colômbia); o favorito acertou de 1 em 9 anos (Colômbia) a 4 em 9
+  (Paraguai).
+- **Na visão de 2028.** A cada temporada sorteia-se o campeão de cada país (dois na Argentina, na
+  Colômbia e no Paraguai, que dividem os 50 pontos se forem clubes diferentes), com gerador
+  próprio, sem mexer nos outros sorteios. O sorteio não conversa com o que o clube faz nas copas
+  sorteadas. O efeito no ranking é pequeno, no máximo 50 pontos por clube.
+- **Vagas pendentes.** LDU, Aucas, Santa Fe, Bucaramanga, América de Cali, Universidad Católica
+  do Chile e Everton jogam uma das copas de 2027 mas ainda sem vaga definida: entram pelo nível
+  mais baixo que lhes cabe (`NIVEL_PENDENTE` em `compor2027.mjs`), até a vaga fechar.
+
+#### Mais peso para as temporadas recentes (13/12, 18h47)
+
+Pedido do dono: "consegue dar um peso maior para as últimas temporadas para pegar essa chance do
+Valle?". O Independiente del Valle, campeão do Equador em 2021, 2025 e 2026, saía com 12%.
+
+- **O defeito não era o peso dos anos, era a forma.** Pontos recentes e histórico entravam em
+  duas parcelas, cada uma com a sua raiz. Quem não tem passado (histórico 24 pontos, contra
+  930 da LDU e 1.014 do Barcelona) perdia a parcela inteira, por mais pontos recentes que
+  tivesse. Só aumentar o peso dos últimos anos dentro dessa forma quase não mexe: o Valle vai
+  de 12% a 15%, no máximo, e a perda fica onde estava (2,11 a 2,13).
+- **O que mudou.** Pontos e histórico entram somados sob a mesma raiz, e os pontos passam a ser
+  os de todos os anos lidos (2016 em diante), cada ano valendo 0,7 do seguinte: a chance é
+  proporcional a exp(1,83·√(pontos + histórico) + nível). São a mesma medida, pontos nas copas da
+  Conmebol, em duas épocas; os recentes fazem as vezes do histórico que o clube não tem.
+- **Medido do mesmo jeito** (95 títulos de 2018 a 2026, cada ano previsto com os outros): perda
+  2,078 contra 2,126 da forma anterior, diferença de −0,048 ± 0,022 título a título; melhora em
+  7 dos 9 anos e, por país, mais no Equador (2,31 → 2,06), no Paraguai e na Colômbia; piora um
+  pouco na Argentina e no Peru. O favorito foi campeão em 32% dos país-anos (era 29%).
+- **O desconto por ano.** De 0,5 a 0,8 a perda é a mesma (2,077 a 2,084); sem desconto piora
+  (2,120). Ficou 0,7, o meio da faixa. Os dados não separam 0,5 de 0,8, e a chance do Valle
+  depende disso: 20% com 0,5, 24% com 0,7, 30% com 0,85.
+- **Testado e fora.** Títulos nacionais recentes somados (2,09), o dono do título do ano
+  anterior (2,09), títulos dentro da raiz (2,08 a 2,10), menos peso para o histórico (2,10 com
+  metade), logaritmo no lugar da raiz (2,07, igual dentro do erro). Sem o nível de entrada nas
+  copas a perda é a mesma (2,079): ele pesa pouco, e ficou por não custar nada.
+- **2027, antes → depois.** Equador: LDU 31% → 33%, Independiente del Valle 12% → 24%, Barcelona
+  17% → 13%. Argentina: Boca 24% → 29%, River 28% → 24%. Uruguai: Peñarol 49% → 42%, Nacional
+  32% → 36%. Chile: Colo-Colo 27% → 25%, Universidad Católica 15% → 17%. Always Ready 6% → 7%.
+- **Limite.** Os pontos lidos começam em 2016: nos primeiros anos medidos a soma tem menos anos
+  do que terá em 2027.
+
+### As copas continentais estão calibradas? (13/12, 18h47)
+
+Pergunta do dono: "fiz uma simulação de Libertadores e a primeira final que apareceu foi um
+time colombiano contra um equatoriano, o que na história recente parece muito raro e
+improvável. Como podemos checar se a calibração está bem feita?".
+
+Duas conferências, que ficam no repositório e se leem juntas:
+
+1. **O motor no ar contra dez anos** (`eval/calibracao_copas_2027.mjs`, 15 segundos): 20.000
+   temporadas de 2027 contra 2017–2026, em três blocos (Brasil, Argentina, os outros oito
+   países). É a leitura rápida e não é um backtest: os clubes e a força deles eram outros.
+2. **Backtest de 2022 a 2026** (`eval/copas_horizonte.mjs`, bloco novo no fim): com os grupos e
+   os confrontos reais e a força de cada dia, quantos clubes de cada bloco o modelo anunciava
+   em cada fase e quantos chegaram; e cada um dos 305 confrontos de mata-mata das três copas
+   simulado sozinho na véspera, a chance do favorito contra o que aconteceu. As leituras
+   antigas do estudo saem idênticas.
+
+**O que deu.**
+
+- **A final que ele viu.** Colômbia × Equador sai em 0,62% das Libertadores sorteadas, uma em
+  161. A última final sem brasileiro nem argentino foi essa mesma, em 2016 (Atlético Nacional ×
+  Independiente del Valle). Vê-la de primeira foi azar; o que vale conferir é a frequência de
+  qualquer clube de fora na final.
+- **Confronto a confronto, fecha.** Nos 150 confrontos continentais de 2022 a 2026 o favorito
+  passou 106 vezes, anunciado 99,3 (intervalo de 90%: 90 a 108). Brasil ou Argentina contra os
+  outros oito: 46 de 65, anunciado 46,7. Por fase, das oitavas à final: 58 de 80 (53,5), 27 de
+  40 (26,1), 15 de 20 (13,6), 6 de 10 (6,1). Copa do Brasil: 103 de 155, anunciado 111,1, na
+  beira de baixo do intervalo (102 a 120).
+- **Por fase, a Libertadores pende para os clubes de fora, sem sair do intervalo.** Da véspera
+  dos grupos, em cinco edições, clubes de fora do Brasil e da Argentina: oitavas 32,4
+  anunciados e 28 chegaram; quartas 11,8 e 8; semifinal 4,5 e 2; final 1,7 e 0; título 0,6 e 0.
+  Brasileiros campeões: 3,5 anunciados, 5. Tudo dentro do intervalo de 90%, tudo para o mesmo
+  lado.
+- **Em dez anos o sinal é mais forte.** O motor põe um clube de fora na final em 37,8% das
+  temporadas de 2027; de 2017 a 2026 não houve nenhum. Se a frequência simulada valesse para
+  os dez anos, a chance de não ver nenhum seria 0,9%. Semifinalistas de fora: 1,05 por
+  temporada no simulado, 0,4 no real (Barcelona em 2017 e 2021, Peñarol em 2024, LDU em 2025).
+  A ressalva é a do item 1: o campo de 2027 não é o de 2017.
+- **A Sul-Americana está em ordem** no que dá para ver: final com clube de fora em 49% das
+  temporadas, 4 em 10 no real; semifinalistas de fora 1,30 contra 1,4. O que destoa é o
+  brasileiro: 2,9 títulos anunciados nas cinco edições do backtest e nenhum (fora do intervalo,
+  1 a 6); em dez anos, 0,44 por temporada contra 2 em 10.
+
+**Leitura.** Não há defeito que a régua prove. Há um viés pequeno e coerente: na Libertadores
+o modelo é generoso com os clubes de fora nas fases finais e avaro com os brasileiros (5
+títulos em 5 contra 3,5 anunciados no backtest; 9 em 10 contra 0,62 por temporada no motor de
+2027); na Sul-Americana é o brasileiro que está anunciado demais. As duas coisas juntas apontam para dentro do Brasil: a força única, medida
+quase toda nas ligas, parece subestimar a elite que joga a Libertadores e superestimar o meio
+da tabela que joga a Sul-Americana. É hipótese, não medida.
+
+**Testado: a força do clube estrangeiro (candidata P3, `eval/continentais.mjs`).** Era a
+explicação mais à mão: todo clube de um país tem a mesma força (decisão 10), Boca igual a
+Barracas. A candidata soma ao degrau do país κ·√(pontos + histórico) nas copas da Conmebol, a
+mesma medida do modelo de títulos nacionais, com a forma trazida de lá antes de rodar.
+
+- Pela R1, contra país + altitude: −0,0068 [−0,0123; −0,0013], 4 anos em 4, 2026 −0,0019,
+  erro de calibração de 1,69 para 1,08 ponto. Passa em tudo. κ = 0,155 ± 0,023. É mais de três
+  vezes o ganho da "ordem dentro do país" recusada em 03/12 (−0,0020). O ganho está nos jogos
+  sem brasileiro (−0,0147); nos jogos de brasileiro contra estrangeiro não há (+0,0033
+  [−0,0037; +0,0104]).
+- **Não é o conserto do que o dono viu.** Posta no motor como ensaio
+  (`eval/calibracao_copas_2027.mjs --forca-do-clube`), a final com clube de fora vai de 37,8%
+  para 39,2%, e o título brasileiro de 0,62 para 0,58 por temporada. Ela separa os clubes
+  dentro de cada país (Boca +0,18, River +0,16, Peñarol +0,15; Guayaquil City −0,20) e não
+  mexe no bloco: os melhores de fora também sobem.
+- **Não adotada.** Reabre a decisão 10, que é do dono; e melhora a previsão dos jogos entre
+  estrangeiros, não a dos brasileiros. Fica medida e reproduzível, à espera de decisão.
+
+**O que falta medir, se o dono quiser:** se a diferença de força entre os brasileiros deve ser
+maior nas copas continentais do que nas ligas (uma inclinação só, pela R1 nos jogos
+continentais e por estas mesmas tabelas). É o "poupar jogadores" que já estava na lista de
+pendências, visto pelo outro lado.
+
 ## Ordem do trabalho
 
 1. Feito em 03/12: este registro e a sonda de fontes.

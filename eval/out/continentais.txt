@@ -42,3 +42,13 @@ Coeficientes 2022-2025 (1245 jogos): total 2.292, pesoCasa 0.567
 Coeficientes 2022-2026 (1557 jogos): total 2.254, pesoCasa 0.563
   país (ρ, Brasil = 0): ARG -0.10±0.03  BOL -0.85±0.06  CHI -0.38±0.05  COL -0.30±0.05  ECU -0.33±0.05  PAR -0.35±0.05  PER -0.53±0.05  URU -0.33±0.05  VEN -0.68±0.05
   altitude (lin): 0.372 ± 0.037
+
+P3 (força do clube estrangeiro nas copas da Conmebol) × adotada: 2022–25 −0.0068 [−0.0123; −0.0013] n=1248 · anos 4/4 (−0.0074 −0.0110 −0.0072 −0.0018) · 2026 −0.0019 [−0.0141; +0.0106] n=312 · calib 1.69→1.08 pp · ADOTA (passa em tudo)
+     sem brasileiro em campo: 2022–25 −0.0147 [−0.0227; −0.0067] n=702 · anos 4/4 (−0.0170 −0.0176 −0.0102 −0.0141) · 2026 −0.0010 [−0.0193; +0.0176] n=176 · calib 1.64→1.14 pp · ADOTA (passa em tudo)
+     Brasil × estrangeiro: 2022–25 +0.0033 [−0.0037; +0.0104] n=501 · anos 2/4 (+0.0053 −0.0031 −0.0042 +0.0152) · 2026 −0.0035 [−0.0186; +0.0119] n=128 · calib 2.11→2.12 pp · não adota (falha a, falha b)
+     com argentino: 2022–25 −0.0092 [−0.0206; +0.0018] n=407 · anos 3/4 (−0.0032 −0.0220 −0.0167 +0.0061) · 2026 −0.0020 [−0.0283; +0.0253] n=106 · calib 3.02→1.19 pp · não adota (falha a)
+     Libertadores: 2022–25 −0.0066 [−0.0147; +0.0012] n=620 · anos 3/4 (−0.0056 −0.0132 −0.0080 +0.0005) · 2026 +0.0081 [−0.0087; +0.0254] n=155 · calib 2.25→2.69 pp · não adota (falha a, falha c)
+     Sul-Americana: 2022–25 −0.0071 [−0.0143; +0.0004] n=628 · anos 4/4 (−0.0091 −0.0088 −0.0064 −0.0040) · 2026 −0.0118 [−0.0301; +0.0061] n=157 · calib 2.47→2.32 pp · não adota (falha a)
+     mata-mata: 2022–25 −0.0093 [−0.0193; +0.0005] n=280 · anos 4/4 (−0.0024 −0.0011 −0.0198 −0.0125) · 2026 −0.0137 [−0.0343; +0.0082] n=74 · calib 3.19→2.15 pp · não adota (falha a)
+     κ 2022-2025: 0.186 ± 0.026 por √(mil pontos); país com a força do clube: ARG -0.33  BOL -1.00  CHI -0.55  COL -0.44  ECU -0.57  PAR -0.56  PER -0.67  URU -0.58  VEN -0.86
+     κ 2022-2026: 0.155 ± 0.023 por √(mil pontos); país com a força do clube: ARG -0.29  BOL -0.97  CHI -0.50  COL -0.45  ECU -0.54  PAR -0.52  PER -0.66  URU -0.50  VEN -0.76

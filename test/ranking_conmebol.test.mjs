@@ -100,4 +100,45 @@ test('ranking da Conmebol de 2028 na visão: base, pontos de 2027 e posição de
   for (const x of K.clubes) assert.equal(x.ja, Math.round(base[`${x.time}|${x.pais}`].base), x.time);
   assert.deepEqual(E.base2028.conmebol.novos.sort(), ['Albion', 'Deportes La Serena', 'Deportes Limache', 'Instituto']);
   for (const id of ['LIB', 'SULA']) for (const t of E.competicoes.find(c => c.id === id).times) if (!E.clubes[t].vaga) assert.ok(E.base2028.conmebol.clubes.some(c => c.app && c.nome === t), `${t} no ranking`);
+  // quem não joga as copas só sobe pelo título nacional: no máximo 50 pontos
+  const racing = de28('Racing Club'); assert.ok(!racing.joga && racing.pts >= racing.ja && racing.pts <= racing.ja + 50 && racing.q[2] <= racing.ja + 50 + 13);
+});
+
+test('campeões nacionais de 2027: chances por país, medidas fora da amostra, e o sorteio na visão de 2028', async () => {
+  const { montar, ajustar, chances, MODELOS, ESCOLHA, PAISES, TITULOS_POR_ANO } = await import('../scripts/fontes/campeoes_nacionais.mjs');
+  const M = ler('data/2027/fontes/campeoes_nacionais.json'), E = lerEntradas(), N = E.base2028.conmebol.nacionais;
+  // os dados do ajuste: nove países, 2018 a 2026, sem Peru e Bolívia de 2026 (ainda sem campeão)
+  const { casos } = montar(ESCOLHA.decaimento);
+  assert.equal(casos.length, 79); assert.equal(casos.reduce((s, c) => s + c.campeoes.length, 0), 95);
+  assert.ok(!casos.some(c => c.ano === 2026 && (c.pais === 'PER' || c.pais === 'BOL')));
+  const uru18 = casos.find(c => c.ano === 2018 && c.pais === 'URU'); assert.equal(uru18.cand[uru18.campeoes[0]].k, 'Peñarol|URU');
+  // os coeficientes gravados são os do ajuste, e a força nas copas pesa a favor
+  const w = ajustar(casos, MODELOS[ESCOLHA.modelo]), c = M.coeficientes;
+  for (const [a, b] of [[w[0], c.forca], [w[1], c.nivel[1]], [w[2], c.nivel[2]], [w[3], c.nivel[3]], [w[4], c.outro]]) assert.ok(Math.abs(a - b) < 0.002, `${a} ≠ ${b}`);
+  assert.ok(c.forca > 1 && c.nivel[3] < c.nivel[2] && c.nivel[2] < 0 && M.decaimentoPontos === ESCOLHA.decaimentoPontos);
+  assert.ok(M.avaliacao.perda < M.avaliacao.todosIguais.perda - 0.4 && M.avaliacao.acerto > 0.25 && M.avaliacao.comTitulos >= M.avaliacao.perda, 'melhor que chance igual; títulos não melhoram');
+  // pontos com desconto e histórico somados: melhor que a primeira versão, e o desconto escolhido está na faixa chata
+  assert.ok(M.avaliacao.perda < M.avaliacao.anterior.perda - 0.03, 'melhor que √pontos e √histórico separados');
+  const desc = Object.fromEntries(M.avaliacao.descontos.map(x => [x.desconto, x.perda]));
+  assert.ok(Math.abs(desc[ESCOLHA.decaimentoPontos] - Math.min(...Object.values(desc))) < 0.005 && desc[1] > desc[ESCOLHA.decaimentoPontos] + 0.02, 'sem desconto é pior');
+  // os pontos com desconto de cada clube: o ano passado inteiro, os anteriores cada vez menos
+  const valle = uru18 && casos.find(k => k.ano === 2026 && k.pais === 'ECU').cand.find(k => k.k === 'Independiente del Valle|ECU');
+  assert.ok(valle.d > valle.r * 0.7 && valle.d < valle.r * 1.6 && valle.h < 0.1, 'Independiente del Valle: força recente, quase sem histórico');
+  for (const caso of casos.slice(0, 20)) { const { p, outro } = chances(caso.cand, MODELOS[ESCOLHA.modelo], w); assert.ok(Math.abs(p.reduce((s, v) => s + v, 0) + outro - 1) < 1e-9); }
+  // 2027: os nove países, chances que somam 1 com o "outro", favoritos que fazem sentido
+  assert.deepEqual(N.paises.map(x => x.pais), PAISES);
+  for (const x of N.paises) {
+    assert.equal(x.titulos, TITULOS_POR_ANO[x.pais]);
+    assert.ok(Math.abs(x.cand.reduce((s, v) => s + v[1], 0) + x.outro - 1) < 1e-3 && x.outro > 0 && x.outro < 0.15, x.pais);
+    for (const [nome] of x.cand) assert.ok(E.base2028.conmebol.clubes.some(k => k.nome === nome && k.pais === x.pais), `${nome} (${x.pais}) no ranking`);
+    x.cand.forEach((v, i) => { if (i) assert.ok(v[1] <= x.cand[i - 1][1]); });
+  }
+  const de = p => N.paises.find(x => x.pais === p).cand.map(v => v[0]);
+  assert.deepEqual(de('URU').slice(0, 2), ['Peñarol', 'Nacional-URU']); assert.deepEqual(de('PAR').slice(0, 3), ['Olimpia', 'Cerro Porteño', 'Libertad']);
+  assert.ok(de('ECU').slice(0, 2).includes('Independiente del Valle') && N.paises.find(x => x.pais === 'ECU').cand.find(v => v[0] === 'Independiente del Valle')[1] > 0.18 && de('ARG').slice(0, 2).includes('River Plate') && de('ARG').slice(0, 2).includes('Boca Juniors'));
+  // na visão: a chance de ser campeão no ano bate com a do modelo (um título) ou com 1 − (1 − p)² (dois)
+  const Y = projetar2028(E, { nS: 4000, seed: 5 }), V = Y.conmebol.nacionais;
+  for (const x of V.paises) { const m = N.paises.find(k => k.pais === x.pais), f = x.favoritos[0], p = m.cand[0][1], esperado = (x.titulos === 2 ? 1 - (1 - p) ** 2 : p) * 100;
+    assert.equal(f.time, m.cand[0][0]); assert.ok(Math.abs(f.p - esperado) < 3.5, `${x.pais}: ${f.p} ≠ ${esperado}`); }
+  assert.ok(V.avaliacao.titulos === 95 && V.modelo === ESCOLHA.modelo);
 });

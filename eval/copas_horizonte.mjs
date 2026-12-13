@@ -79,6 +79,16 @@
 // Ao lado, sem entrar na leitura: K1 por copa e por distância; o mesmo intervalo reamostrando
 // copas inteiras (15 copas-ano) em vez de clubes; os brasileiros campeões da Libertadores a
 // partir da fase de grupos; a calibração do título por faixa.
+//
+// CALIBRAÇÃO POR PAÍS E POR CONFRONTO (13/12/2026). Pergunta do dono, depois de ver uma final
+// Colômbia × Equador na Libertadores simulada: "como podemos checar se a calibração está bem
+// feita?". Duas leituras ao lado, com a forma que está no ar, sem mexer em K1, K2 e K3:
+//   por bloco    Brasil, Argentina e os outros oito países: quantos clubes de cada bloco o
+//                modelo anunciava em cada fase (soma das chances, nos cortes LIBg, LIB16 e
+//                SULA16) e quantos chegaram, com o intervalo de 90% do que as chances implicam
+//   confrontos   todo confronto de mata-mata das três copas, simulado sozinho na véspera da
+//                fase com a força daquele dia: a chance anunciada do favorito e quantas vezes
+//                ele passou, por faixa de chance e por par de blocos
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -111,7 +121,7 @@ const N_SIMS = 20000;
 const FORMAS = { 'solto 15 (até 05/12)': { sigma: 15, volta: 1 }, 'por clube (no ar)': { sigma: 15, volta: 'clube', estrangeiroPreso: true }, 'por clube, estrangeiro solto': { sigma: 15, volta: 'clube' }, 'preso 0,95': { sigma: 15, volta: 0.95 }, 'preso 0,90': { sigma: 15, volta: 0.90 }, 'drift 30': { sigma: 30, volta: 1 }, 'drift 10': { sigma: 10, volta: 1 }, 'drift 5': { sigma: 5, volta: 1 }, 'sem drift': { sigma: 0, volta: 1 } };
 const REPLICA = 'solto 15 (réplica)';
 FORMAS[REPLICA] = { sigma: 15, volta: 1, outraSemente: true };
-const NOMES = Object.keys(FORMAS), BASE = NOMES[0];
+const NOMES = Object.keys(FORMAS), BASE = NOMES[0], AR = 'por clube (no ar)';
 const DATAS = { grupos: 6, idaVolta: 2, unico: 1, neutro: 1 };
 
 // ------------------------------------------------------------------ força do clube brasileiro
@@ -243,24 +253,36 @@ function simular({ n, at0, df0, gols, neutro, fases, forma, seed, continental: c
 
 // ------------------------------------------------------------------ os cortes
 
-const eventos = [], cortes = [], t0 = Date.now();
+const eventos = [], cortes = [], confrontos = [], t0 = Date.now();
 for (const ano of TODOS) {
   const motor = motorDoAno(ano), mp = mapaBR(ano), doAno = [];
   // Copa do Brasil
   { const C = copaDoBrasil(ano), ordem = ['fase32', 'oitavas', 'quartas', 'semi', 'final'];
-    for (const [nome, de] of [['CB32', 0], ['CB16', 1]]) doAno.push({ copa: 'CB', corte: nome, ano, data: C.fases[ordem[de]].reduce((m, c) => (c.data < m ? c.data : m), '9999'), ids: ordem.slice(de), real: C, forcaDe: (f, c) => [f.atk[c], f.def[c]], pais: () => 'BRA', serie: c => B.divisao(c, ano),
-      gols: () => ({ mc: PAR.copaDoBrasil.total * PAR.copaDoBrasil.pesoCasaAdotado, mf: PAR.copaDoBrasil.total * (1 - PAR.copaDoBrasil.pesoCasaAdotado) }), neutro: { mc: PAR.copaDoBrasil.total / 2, mf: PAR.copaDoBrasil.total / 2 } }); }
+    const comum = { copa: 'CB', ano, real: C, ordem, forcaDe: (f, c) => [f.atk[c], f.def[c]], pais: () => 'BRA', serie: c => B.divisao(c, ano),
+      gols: () => ({ mc: PAR.copaDoBrasil.total * PAR.copaDoBrasil.pesoCasaAdotado, mf: PAR.copaDoBrasil.total * (1 - PAR.copaDoBrasil.pesoCasaAdotado) }), neutro: { mc: PAR.copaDoBrasil.total / 2, mf: PAR.copaDoBrasil.total / 2 } };
+    for (const [nome, de] of [['CB32', 0], ['CB16', 1]]) doAno.push({ ...comum, corte: nome, data: C.fases[ordem[de]].reduce((m, c) => (c.data < m ? c.data : m), '9999'), ids: ordem.slice(de) });
+    for (const id of ordem) doAno.push({ ...comum, soFase: id, data: C.fases[id].reduce((m, c) => (c.data < m ? c.data : m), '9999') }); }
   // Libertadores e Sul-Americana
   for (const copa of ['lib', 'sula']) {
     const C = continental(copa, ano), T = PAR.continentais, base = { mc: T.total * T.pesoCasa, mf: T.total * (1 - T.pesoCasa) }, COPA = copa.toUpperCase();
-    const comum = { copa: COPA, ano, real: C, continental: true, pais: c => D.clubes[ano][c].pais, serie: c => (mp[c] ? B.divisao(mp[c], ano) : null), neutro: { mc: T.total / 2, mf: T.total / 2 },
+    const comum = { copa: COPA, ano, real: C, continental: true, ordem: ['oitavas', 'quartas', 'semi', 'final'], pais: c => D.clubes[ano][c].pais, serie: c => (mp[c] ? B.divisao(mp[c], ano) : null), neutro: { mc: T.total / 2, mf: T.total / 2 },
       forcaDe: (f, c) => (mp[c] ? [f.atk[mp[c]], f.def[mp[c]]] : [Math.exp(T.pais[D.clubes[ano][c].pais]), Math.exp(-T.pais[D.clubes[ano][c].pais])]),
       gols: clubes => golsComAltitude(Float64Array.from(clubes, c => casaDe(ano, c)), base, T.altitudePorKm, T.pisoDaAltitude) };
     doAno.push({ ...comum, corte: COPA + 'g', data: C.primeiroJogoDosGrupos, ids: copa === 'lib' ? ['grupos', 'oitavas', 'quartas', 'semi', 'final'] : ['grupos'] });
     doAno.push({ ...comum, corte: COPA + '16', data: C.fases.oitavas.reduce((m, c) => (c.data < m ? c.data : m), '9999'), ids: ['oitavas', 'quartas', 'semi', 'final'] });
+    for (const id of comum.ordem) doAno.push({ ...comum, soFase: id, data: C.fases[id].reduce((m, c) => (c.data < m ? c.data : m), '9999') });
   }
   doAno.sort((a, b) => a.data.localeCompare(b.data));
   for (const X of doAno) {
+    if (X.soFase) { // um confronto de cada vez: a fase real, simulada sozinha com a força da véspera e a forma que está no ar
+      const forca = motor.ate(X.data), R = X.real, id = X.soFase, reais = R.fases[id], clubes = [...clubesDe(reais)], idx = Object.fromEntries(clubes.map((c, i) => [c, i])), fc = clubes.map(c => X.forcaDe(forca, c));
+      const prox = X.ordem[X.ordem.indexOf(id) + 1], passou = prox ? clubesDe(R.fases[prox]) : new Set([R.campeao]);
+      const fases = [{ id, tipo: reais[0].tipo, pares: reais.map(c => [idx[c.melhor], idx[c.pior]]) }, ...(prox ? [{ id: prox, tipo: 'idaVolta', pares: null }] : [])];
+      const S = simular({ n: clubes.length, at0: fc.map(x => x[0]), df0: fc.map(x => x[1]), gols: X.gols(clubes), neutro: X.neutro, fases, forma: FORMAS[AR], seed: ((ano * 1000 + confrontos.length) ^ 0x51ed27) >>> 0, continental: !!X.continental,
+        presa: Uint8Array.from(clubes, c => (['A', 'B', 'C'].includes(X.serie(c)) ? 1 : X.pais(c) !== 'BRA' ? 2 : 0)) });
+      for (const c of reais) { const i = idx[c.melhor]; confrontos.push({ copa: X.copa, ano, fase: id, a: c.melhor, b: c.pior, paisA: X.pais(c.melhor), paisB: X.pais(c.pior), pa: (prox ? S.chegou[1][i] : S.titulo[i]) / N_SIMS, ya: passou.has(c.melhor) ? 1 : 0 }); }
+      continue;
+    }
     const forca = motor.ate(X.data), R = X.real, primeira = X.ids[0];
     const clubes = primeira === 'grupos' ? R.grupos.flat() : [...clubesDe(R.fases[primeira])], idx = Object.fromEntries(clubes.map((c, i) => [c, i])), n = clubes.length;
     const fc = clubes.map(c => X.forcaDe(forca, c));
@@ -270,7 +292,7 @@ for (const ano of TODOS) {
     const sims = Object.fromEntries(NOMES.map(nome => [nome, simular({ n, at0: fc.map(x => x[0]), df0: fc.map(x => x[1]), gols: X.gols(clubes), neutro: X.neutro, fases, forma: FORMAS[nome], seed, continental: !!X.continental, presa })]));
     // eventos: chegar a cada fase seguinte (datas até lá) e ser campeão; na Sul-Americana dos grupos, vencer o grupo
     let datas = 0;
-    const base = (c, i) => ({ copa: X.copa, corte: X.corte, ano, clube: `${X.corte}|${ano}|${c}`, time: c, br: X.pais(c) === 'BRA', copaAno: `${X.copa}|${ano}` });
+    const base = (c, i) => ({ copa: X.copa, corte: X.corte, ano, clube: `${X.corte}|${ano}|${c}`, time: c, br: X.pais(c) === 'BRA', pais: X.pais(c), copaAno: `${X.copa}|${ano}` });
     const por = f => Object.fromEntries(NOMES.map(nome => [nome, f(sims[nome])]));
     for (let p = 0; p < fases.length; p++) {
       datas += DATAS[fases[p].tipo];
@@ -350,5 +372,37 @@ const FORA = NOMES.filter(c => c !== REPLICA);
 saida.ruido = { replica: ruido, veredito: veredito(ruido), piso };
 p(`\nK3' (ruído): a réplica do solto com outra semente difere em ${f4(ruido.media)} [${f4(ruido.lo)}; ${f4(ruido.hi)}] (${veredito(ruido)}); só conta diferença acima de ${piso.toFixed(4)} em módulo.`);
 p(`Servem (não são piores em K1 e passam em K2): ${FORA.filter(c => saida.formas[c].serve).join(', ')}. Melhores que o solto em K1: ${FORA.filter(c => saida.formas[c].vereditoK1 === 'melhor').join(', ') || 'nenhuma'}.`);
+
+// ------------------------------------------------------------------ calibração por país e por confronto (13/12)
+{ const rndC = mulberry32(13122026), bloco = x => (x === 'BRA' ? 'BRA' : x === 'ARG' ? 'ARG' : 'outros'), BLOCOS = ['BRA', 'ARG', 'outros'], um = x => x.toFixed(1);
+  const linha = (ps, ys) => { const an = ps.reduce((s, x) => s + x, 0), oc = ys.reduce((s, x) => s + x, 0), int = intervalo90(ps, rndC); return { n: ps.length, anunciado: +an.toFixed(2), ocorrido: oc, intervalo: int, fora: oc < int[0] || oc > int[1] }; };
+  const mostra = r => `${um(r.anunciado)} → ${r.ocorrido} [${r.intervalo[0]} a ${r.intervalo[1]}]${r.fora ? ' FORA' : ''}`;
+  p(`\nCalibração por bloco de país (forma no ar; clubes anunciados → chegaram, em cinco edições, com o intervalo de 90% do que as chances implicam):`);
+  saida.porBloco = {};
+  for (const [corte, evs] of [['LIBg', ['oitavas', 'quartas', 'semi', 'final', 'título']], ['LIB16', ['quartas', 'semi', 'final', 'título']], ['SULA16', ['quartas', 'semi', 'final', 'título']]]) {
+    p(`  ${corte} (${corte.endsWith('g') ? 'da véspera dos grupos' : 'da véspera das oitavas'})`);
+    for (const ev of evs) { const e = eventos.filter(x => x.corte === corte && x.evento === ev), r = Object.fromEntries(BLOCOS.map(b => { const k = e.filter(x => bloco(x.pais) === b); return [b, linha(k.map(x => x[AR]), k.map(x => x.y))]; }));
+      (saida.porBloco[corte] ||= {})[ev] = r; p(`    ${ev.padEnd(8)} ` + BLOCOS.map(b => `${b} ${mostra(r[b])}`).join(' · ')); }
+  }
+  // confrontos: o favorito é quem tem a maior chance anunciada
+  const fav = confrontos.map(c => (c.pa >= 0.5 ? { ...c, p: c.pa, y: c.ya, pf: c.paisA, pz: c.paisB } : { ...c, p: 1 - c.pa, y: 1 - c.ya, pf: c.paisB, pz: c.paisA }));
+  saida.confrontos = { n: confrontos.length, porFaixa: {}, porPar: {} };
+  p(`\nCalibração dos confrontos de mata-mata (${confrontos.length} confrontos de 2022 a 2026, cada um simulado na véspera da fase; favorito: anunciado → passou, com o intervalo de 90%):`);
+  for (const [rot, f] of [['Libertadores e Sul-Americana', c => c.copa !== 'CB'], ['Copa do Brasil', c => c.copa === 'CB']]) {
+    const cs = fav.filter(f), tudo = linha(cs.map(c => c.p), cs.map(c => c.y));
+    const fx = [[0.5, 0.6], [0.6, 0.7], [0.7, 0.8], [0.8, 1.01]].map(([a, b]) => { const k = cs.filter(c => c.p >= a && c.p < b); return { de: a, ate: Math.min(1, b), ...linha(k.map(c => c.p), k.map(c => c.y)) }; });
+    saida.confrontos.porFaixa[rot] = { tudo, faixas: fx };
+    p(`  ${rot}: ${cs.length} confrontos, favorito ${mostra(tudo)} · ` + fx.filter(x => x.n).map(x => `${Math.round(100 * x.de)}–${Math.round(100 * x.ate)}% (n=${x.n}): ${mostra(x)}`).join(' · '));
+  }
+  // por fase, nas copas continentais
+  saida.confrontos.porFase = {};
+  p('  Libertadores e Sul-Americana, por fase: ' + ['oitavas', 'quartas', 'semi', 'final'].map(id => { const k = fav.filter(c => c.copa !== 'CB' && c.fase === id), r = linha(k.map(c => c.p), k.map(c => c.y)); saida.confrontos.porFase[id] = r; return `${id} (n=${r.n}): ${mostra(r)}`; }).join(' · '));
+  saida.confrontos.lista = confrontos.map(c => [c.copa, c.ano, c.fase, c.a, c.b, c.pa.toFixed(4), c.ya].join(' ; ')); // copa ; ano ; fase ; manda a volta ; adversário ; chance anunciada do primeiro ; passou
+  // por par de blocos nas copas continentais: a chance do primeiro do par
+  const cont = confrontos.filter(c => c.copa !== 'CB').map(c => { const a = bloco(c.paisA), b = bloco(c.paisB); return a === b ? null : BLOCOS.indexOf(a) < BLOCOS.indexOf(b) ? { par: `${a} × ${b}`, copa: c.copa, p: c.pa, y: c.ya } : { par: `${b} × ${a}`, copa: c.copa, p: 1 - c.pa, y: 1 - c.ya }; }).filter(Boolean);
+  for (const par of ['BRA × ARG', 'BRA × outros', 'ARG × outros']) { const r = Object.fromEntries([['as duas', () => true], ['LIB', c => c.copa === 'LIB'], ['SULA', c => c.copa === 'SULA']].map(([rot, f]) => { const k = cont.filter(c => c.par === par && f(c)); return [rot, linha(k.map(c => c.p), k.map(c => c.y))]; }));
+    saida.confrontos.porPar[par] = r; p(`  ${par} (passa o primeiro): ` + Object.entries(r).map(([rot, x]) => `${rot} n=${x.n}: ${mostra(x)}`).join(' · ')); }
+  { const k = cont.filter(c => c.par !== 'BRA × ARG'), r = linha(k.map(c => c.p), k.map(c => c.y)); saida.confrontos.brasilOuArgentinaContraOutros = r; p(`  Brasil ou Argentina contra os outros oito: n=${r.n}: ${mostra(r)}`); }
+}
 fs.writeFileSync(path.join(RAIZ, 'eval/out/copas_horizonte.txt'), L.join('\n') + '\n');
 fs.writeFileSync(path.join(RAIZ, 'eval/out/copas_horizonte.json'), JSON.stringify(saida, null, 1) + '\n');

@@ -1231,5 +1231,1015 @@
   },
   "veredito": "igual",
   "piso": 0.000054945581896551245
+ },
+ "porBloco": {
+  "LIBg": {
+   "oitavas": {
+    "BRA": {
+     "n": 35,
+     "anunciado": 28.79,
+     "ocorrido": 31,
+     "intervalo": [
+      25,
+      32
+     ],
+     "fora": false
+    },
+    "ARG": {
+     "n": 28,
+     "anunciado": 18.85,
+     "ocorrido": 21,
+     "intervalo": [
+      15,
+      23
+     ],
+     "fora": false
+    },
+    "outros": {
+     "n": 97,
+     "anunciado": 32.36,
+     "ocorrido": 28,
+     "intervalo": [
+      25,
+      40
+     ],
+     "fora": false
+    }
+   },
+   "quartas": {
+    "BRA": {
+     "n": 35,
+     "anunciado": 18.58,
+     "ocorrido": 20,
+     "intervalo": [
+      14,
+      23
+     ],
+     "fora": false
+    },
+    "ARG": {
+     "n": 28,
+     "anunciado": 9.65,
+     "ocorrido": 12,
+     "intervalo": [
+      6,
+      14
+     ],
+     "fora": false
+    },
+    "outros": {
+     "n": 97,
+     "anunciado": 11.77,
+     "ocorrido": 8,
+     "intervalo": [
+      7,
+      17
+     ],
+     "fora": false
+    }
+   },
+   "semi": {
+    "BRA": {
+     "n": 35,
+     "anunciado": 10.97,
+     "ocorrido": 13,
+     "intervalo": [
+      7,
+      15
+     ],
+     "fora": false
+    },
+    "ARG": {
+     "n": 28,
+     "anunciado": 4.58,
+     "ocorrido": 5,
+     "intervalo": [
+      2,
+      8
+     ],
+     "fora": false
+    },
+    "outros": {
+     "n": 97,
+     "anunciado": 4.45,
+     "ocorrido": 2,
+     "intervalo": [
+      1,
+      8
+     ],
+     "fora": false
+    }
+   },
+   "final": {
+    "BRA": {
+     "n": 35,
+     "anunciado": 6.26,
+     "ocorrido": 8,
+     "intervalo": [
+      3,
+      10
+     ],
+     "fora": false
+    },
+    "ARG": {
+     "n": 28,
+     "anunciado": 2.06,
+     "ocorrido": 2,
+     "intervalo": [
+      0,
+      5
+     ],
+     "fora": false
+    },
+    "outros": {
+     "n": 97,
+     "anunciado": 1.68,
+     "ocorrido": 0,
+     "intervalo": [
+      0,
+      4
+     ],
+     "fora": false
+    }
+   },
+   "título": {
+    "BRA": {
+     "n": 35,
+     "anunciado": 3.46,
+     "ocorrido": 5,
+     "intervalo": [
+      1,
+      7
+     ],
+     "fora": false
+    },
+    "ARG": {
+     "n": 28,
+     "anunciado": 0.94,
+     "ocorrido": 0,
+     "intervalo": [
+      0,
+      3
+     ],
+     "fora": false
+    },
+    "outros": {
+     "n": 97,
+     "anunciado": 0.6,
+     "ocorrido": 0,
+     "intervalo": [
+      0,
+      2
+     ],
+     "fora": false
+    }
+   }
+  },
+  "LIB16": {
+   "quartas": {
+    "BRA": {
+     "n": 31,
+     "anunciado": 20.02,
+     "ocorrido": 20,
+     "intervalo": [
+      16,
+      24
+     ],
+     "fora": false
+    },
+    "ARG": {
+     "n": 21,
+     "anunciado": 11.17,
+     "ocorrido": 12,
+     "intervalo": [
+      8,
+      15
+     ],
+     "fora": false
+    },
+    "outros": {
+     "n": 28,
+     "anunciado": 8.81,
+     "ocorrido": 8,
+     "intervalo": [
+      5,
+      13
+     ],
+     "fora": false
+    }
+   },
+   "semi": {
+    "BRA": {
+     "n": 31,
+     "anunciado": 12.1,
+     "ocorrido": 13,
+     "intervalo": [
+      8,
+      16
+     ],
+     "fora": false
+    },
+    "ARG": {
+     "n": 21,
+     "anunciado": 4.98,
+     "ocorrido": 5,
+     "intervalo": [
+      2,
+      8
+     ],
+     "fora": false
+    },
+    "outros": {
+     "n": 28,
+     "anunciado": 2.92,
+     "ocorrido": 2,
+     "intervalo": [
+      1,
+      6
+     ],
+     "fora": false
+    }
+   },
+   "final": {
+    "BRA": {
+     "n": 31,
+     "anunciado": 6.99,
+     "ocorrido": 8,
+     "intervalo": [
+      3,
+      11
+     ],
+     "fora": false
+    },
+    "ARG": {
+     "n": 21,
+     "anunciado": 2.05,
+     "ocorrido": 2,
+     "intervalo": [
+      0,
+      4
+     ],
+     "fora": false
+    },
+    "outros": {
+     "n": 28,
+     "anunciado": 0.96,
+     "ocorrido": 0,
+     "intervalo": [
+      0,
+      3
+     ],
+     "fora": false
+    }
+   },
+   "título": {
+    "BRA": {
+     "n": 31,
+     "anunciado": 3.84,
+     "ocorrido": 5,
+     "intervalo": [
+      1,
+      7
+     ],
+     "fora": false
+    },
+    "ARG": {
+     "n": 21,
+     "anunciado": 0.86,
+     "ocorrido": 0,
+     "intervalo": [
+      0,
+      3
+     ],
+     "fora": false
+    },
+    "outros": {
+     "n": 28,
+     "anunciado": 0.3,
+     "ocorrido": 0,
+     "intervalo": [
+      0,
+      1
+     ],
+     "fora": false
+    }
+   }
+  },
+  "SULA16": {
+   "quartas": {
+    "BRA": {
+     "n": 25,
+     "anunciado": 16.13,
+     "ocorrido": 19,
+     "intervalo": [
+      12,
+      20
+     ],
+     "fora": false
+    },
+    "ARG": {
+     "n": 19,
+     "anunciado": 10.1,
+     "ocorrido": 6,
+     "intervalo": [
+      7,
+      14
+     ],
+     "fora": true
+    },
+    "outros": {
+     "n": 36,
+     "anunciado": 13.77,
+     "ocorrido": 15,
+     "intervalo": [
+      9,
+      18
+     ],
+     "fora": false
+    }
+   },
+   "semi": {
+    "BRA": {
+     "n": 25,
+     "anunciado": 9.33,
+     "ocorrido": 9,
+     "intervalo": [
+      6,
+      13
+     ],
+     "fora": false
+    },
+    "ARG": {
+     "n": 19,
+     "anunciado": 5.14,
+     "ocorrido": 5,
+     "intervalo": [
+      2,
+      8
+     ],
+     "fora": false
+    },
+    "outros": {
+     "n": 36,
+     "anunciado": 5.52,
+     "ocorrido": 6,
+     "intervalo": [
+      2,
+      9
+     ],
+     "fora": false
+    }
+   },
+   "final": {
+    "BRA": {
+     "n": 25,
+     "anunciado": 5.22,
+     "ocorrido": 5,
+     "intervalo": [
+      2,
+      9
+     ],
+     "fora": false
+    },
+    "ARG": {
+     "n": 19,
+     "anunciado": 2.51,
+     "ocorrido": 3,
+     "intervalo": [
+      0,
+      5
+     ],
+     "fora": false
+    },
+    "outros": {
+     "n": 36,
+     "anunciado": 2.26,
+     "ocorrido": 2,
+     "intervalo": [
+      0,
+      5
+     ],
+     "fora": false
+    }
+   },
+   "título": {
+    "BRA": {
+     "n": 25,
+     "anunciado": 2.89,
+     "ocorrido": 0,
+     "intervalo": [
+      1,
+      6
+     ],
+     "fora": true
+    },
+    "ARG": {
+     "n": 19,
+     "anunciado": 1.26,
+     "ocorrido": 3,
+     "intervalo": [
+      0,
+      3
+     ],
+     "fora": false
+    },
+    "outros": {
+     "n": 36,
+     "anunciado": 0.85,
+     "ocorrido": 2,
+     "intervalo": [
+      0,
+      3
+     ],
+     "fora": false
+    }
+   }
+  }
+ },
+ "confrontos": {
+  "n": 305,
+  "porFaixa": {
+   "Libertadores e Sul-Americana": {
+    "tudo": {
+     "n": 150,
+     "anunciado": 99.29,
+     "ocorrido": 106,
+     "intervalo": [
+      90,
+      108
+     ],
+     "fora": false
+    },
+    "faixas": [
+     {
+      "de": 0.5,
+      "ate": 0.6,
+      "n": 55,
+      "anunciado": 29.8,
+      "ocorrido": 35,
+      "intervalo": [
+       24,
+       36
+      ],
+      "fora": false
+     },
+     {
+      "de": 0.6,
+      "ate": 0.7,
+      "n": 34,
+      "anunciado": 22.08,
+      "ocorrido": 25,
+      "intervalo": [
+       17,
+       27
+      ],
+      "fora": false
+     },
+     {
+      "de": 0.7,
+      "ate": 0.8,
+      "n": 41,
+      "anunciado": 30.36,
+      "ocorrido": 31,
+      "intervalo": [
+       26,
+       35
+      ],
+      "fora": false
+     },
+     {
+      "de": 0.8,
+      "ate": 1,
+      "n": 20,
+      "anunciado": 17.04,
+      "ocorrido": 15,
+      "intervalo": [
+       14,
+       19
+      ],
+      "fora": false
+     }
+    ]
+   },
+   "Copa do Brasil": {
+    "tudo": {
+     "n": 155,
+     "anunciado": 111.11,
+     "ocorrido": 103,
+     "intervalo": [
+      102,
+      120
+     ],
+     "fora": false
+    },
+    "faixas": [
+     {
+      "de": 0.5,
+      "ate": 0.6,
+      "n": 38,
+      "anunciado": 20.82,
+      "ocorrido": 17,
+      "intervalo": [
+       16,
+       26
+      ],
+      "fora": false
+     },
+     {
+      "de": 0.6,
+      "ate": 0.7,
+      "n": 30,
+      "anunciado": 19.27,
+      "ocorrido": 13,
+      "intervalo": [
+       15,
+       23
+      ],
+      "fora": true
+     },
+     {
+      "de": 0.7,
+      "ate": 0.8,
+      "n": 43,
+      "anunciado": 32.2,
+      "ocorrido": 32,
+      "intervalo": [
+       27,
+       37
+      ],
+      "fora": false
+     },
+     {
+      "de": 0.8,
+      "ate": 1,
+      "n": 44,
+      "anunciado": 38.82,
+      "ocorrido": 41,
+      "intervalo": [
+       35,
+       42
+      ],
+      "fora": false
+     }
+    ]
+   }
+  },
+  "porPar": {
+   "BRA × ARG": {
+    "as duas": {
+     "n": 38,
+     "anunciado": 23.16,
+     "ocorrido": 23,
+     "intervalo": [
+      18,
+      28
+     ],
+     "fora": false
+    },
+    "LIB": {
+     "n": 20,
+     "anunciado": 12.91,
+     "ocorrido": 15,
+     "intervalo": [
+      9,
+      16
+     ],
+     "fora": false
+    },
+    "SULA": {
+     "n": 18,
+     "anunciado": 10.25,
+     "ocorrido": 8,
+     "intervalo": [
+      7,
+      14
+     ],
+     "fora": false
+    }
+   },
+   "BRA × outros": {
+    "as duas": {
+     "n": 44,
+     "anunciado": 33.13,
+     "ocorrido": 32,
+     "intervalo": [
+      28,
+      38
+     ],
+     "fora": false
+    },
+    "LIB": {
+     "n": 22,
+     "anunciado": 17.35,
+     "ocorrido": 16,
+     "intervalo": [
+      14,
+      20
+     ],
+     "fora": false
+    },
+    "SULA": {
+     "n": 22,
+     "anunciado": 15.78,
+     "ocorrido": 16,
+     "intervalo": [
+      12,
+      19
+     ],
+     "fora": false
+    }
+   },
+   "ARG × outros": {
+    "as duas": {
+     "n": 21,
+     "anunciado": 13.59,
+     "ocorrido": 14,
+     "intervalo": [
+      10,
+      17
+     ],
+     "fora": false
+    },
+    "LIB": {
+     "n": 8,
+     "anunciado": 5.55,
+     "ocorrido": 8,
+     "intervalo": [
+      3,
+      8
+     ],
+     "fora": false
+    },
+    "SULA": {
+     "n": 13,
+     "anunciado": 8.04,
+     "ocorrido": 6,
+     "intervalo": [
+      5,
+      11
+     ],
+     "fora": false
+    }
+   }
+  },
+  "porFase": {
+   "oitavas": {
+    "n": 80,
+    "anunciado": 53.5,
+    "ocorrido": 58,
+    "intervalo": [
+     47,
+     60
+    ],
+    "fora": false
+   },
+   "quartas": {
+    "n": 40,
+    "anunciado": 26.1,
+    "ocorrido": 27,
+    "intervalo": [
+     21,
+     31
+    ],
+    "fora": false
+   },
+   "semi": {
+    "n": 20,
+    "anunciado": 13.59,
+    "ocorrido": 15,
+    "intervalo": [
+     10,
+     17
+    ],
+    "fora": false
+   },
+   "final": {
+    "n": 10,
+    "anunciado": 6.09,
+    "ocorrido": 6,
+    "intervalo": [
+     4,
+     9
+    ],
+    "fora": false
+   }
+  },
+  "lista": [
+   "CB ; 2022 ; fase32 ; 20007 ; 20028 ; 0.6611 ; 0",
+   "CB ; 2022 ; fase32 ; 20800 ; 20093 ; 0.5195 ; 0",
+   "CB ; 2022 ; fase32 ; 20031 ; 34027 ; 0.7876 ; 1",
+   "CB ; 2022 ; fase32 ; 20079 ; 20014 ; 0.2278 ; 0",
+   "CB ; 2022 ; fase32 ; 56804 ; 20006 ; 0.2427 ; 0",
+   "CB ; 2022 ; fase32 ; 20005 ; 20027 ; 0.6789 ; 1",
+   "CB ; 2022 ; fase32 ; 20001 ; 20805 ; 0.9464 ; 1",
+   "CB ; 2022 ; fase32 ; 20004 ; 20418 ; 0.8227 ; 1",
+   "CB ; 2022 ; fase32 ; 20446 ; 20003 ; 0.0367 ; 0",
+   "CB ; 2022 ; fase32 ; 20018 ; 20048 ; 0.1948 ; 0",
+   "CB ; 2022 ; fase32 ; 20052 ; 20288 ; 0.9418 ; 1",
+   "CB ; 2022 ; fase32 ; 35212 ; 20002 ; 0.0203 ; 0",
+   "CB ; 2022 ; fase32 ; 20047 ; 20045 ; 0.7807 ; 1",
+   "CB ; 2022 ; fase32 ; 20021 ; 20022 ; 0.7377 ; 1",
+   "CB ; 2022 ; fase32 ; 20016 ; 53914 ; 0.9011 ; 1",
+   "CB ; 2022 ; fase32 ; 20008 ; 20025 ; 0.4429 ; 1",
+   "CB ; 2022 ; oitavas ; 20008 ; 20001 ; 0.3569 ; 0",
+   "CB ; 2022 ; oitavas ; 20002 ; 20005 ; 0.7012 ; 0",
+   "CB ; 2022 ; oitavas ; 20052 ; 20006 ; 0.7056 ; 1",
+   "CB ; 2022 ; oitavas ; 20028 ; 20093 ; 0.4617 ; 0",
+   "CB ; 2022 ; oitavas ; 20031 ; 20048 ; 0.5820 ; 0",
+   "CB ; 2022 ; oitavas ; 20021 ; 20014 ; 0.5540 ; 0",
+   "CB ; 2022 ; oitavas ; 20004 ; 20047 ; 0.4726 ; 0",
+   "CB ; 2022 ; oitavas ; 20016 ; 20003 ; 0.3894 ; 1",
+   "LIB ; 2022 ; oitavas ; Libertad|PAR ; Athletico Paranaense|BRA ; 0.2530 ; 0",
+   "LIB ; 2022 ; oitavas ; Atlético Mineiro|BRA ; Emelec|ECU ; 0.8426 ; 1",
+   "LIB ; 2022 ; oitavas ; Boca Juniors|ARG ; Corinthians|BRA ; 0.2943 ; 0",
+   "LIB ; 2022 ; oitavas ; Flamengo|BRA ; Deportes Tolima|COL ; 0.7884 ; 1",
+   "LIB ; 2022 ; oitavas ; River Plate|ARG ; Vélez Sarsfield|ARG ; 0.4979 ; 0",
+   "LIB ; 2022 ; oitavas ; Palmeiras|BRA ; Cerro Porteño|PAR ; 0.8956 ; 1",
+   "LIB ; 2022 ; oitavas ; Colón|ARG ; Talleres|ARG ; 0.4960 ; 0",
+   "LIB ; 2022 ; oitavas ; Estudiantes|ARG ; Fortaleza|BRA ; 0.4047 ; 1",
+   "SULA ; 2022 ; oitavas ; Unión|ARG ; Nacional|URU ; 0.6819 ; 0",
+   "SULA ; 2022 ; oitavas ; Internacional|BRA ; Colo-Colo|CHI ; 0.7884 ; 1",
+   "SULA ; 2022 ; oitavas ; Santos|BRA ; Deportivo Táchira|VEN ; 0.8756 ; 0",
+   "SULA ; 2022 ; oitavas ; Melgar|PER ; Deportivo Cali|COL ; 0.4333 ; 1",
+   "SULA ; 2022 ; oitavas ; Ceará|BRA ; The Strongest|BOL ; 0.8325 ; 1",
+   "SULA ; 2022 ; oitavas ; São Paulo|BRA ; Universidad Católica|CHI ; 0.8313 ; 1",
+   "SULA ; 2022 ; oitavas ; Atlético Goianiense|BRA ; Olimpia|PAR ; 0.7404 ; 1",
+   "SULA ; 2022 ; oitavas ; Lanús|ARG ; Independiente del Valle|ECU ; 0.4846 ; 0",
+   "CB ; 2022 ; quartas ; 20001 ; 20093 ; 0.6454 ; 1",
+   "CB ; 2022 ; quartas ; 20014 ; 20048 ; 0.5883 ; 1",
+   "CB ; 2022 ; quartas ; 20047 ; 20005 ; 0.4476 ; 0",
+   "CB ; 2022 ; quartas ; 20052 ; 20016 ; 0.3321 ; 0",
+   "LIB ; 2022 ; quartas ; Flamengo|BRA ; Corinthians|BRA ; 0.5945 ; 1",
+   "LIB ; 2022 ; quartas ; Talleres|ARG ; Vélez Sarsfield|ARG ; 0.5030 ; 0",
+   "LIB ; 2022 ; quartas ; Palmeiras|BRA ; Atlético Mineiro|BRA ; 0.6472 ; 1",
+   "LIB ; 2022 ; quartas ; Estudiantes|ARG ; Athletico Paranaense|BRA ; 0.3973 ; 0",
+   "SULA ; 2022 ; quartas ; Independiente del Valle|ECU ; Deportivo Táchira|VEN ; 0.8911 ; 1",
+   "SULA ; 2022 ; quartas ; Atlético Goianiense|BRA ; Nacional|URU ; 0.7006 ; 1",
+   "SULA ; 2022 ; quartas ; Ceará|BRA ; São Paulo|BRA ; 0.4532 ; 0",
+   "SULA ; 2022 ; quartas ; Internacional|BRA ; Melgar|PER ; 0.8247 ; 0",
+   "CB ; 2022 ; semi ; 20001 ; 20014 ; 0.4779 ; 1",
+   "CB ; 2022 ; semi ; 20016 ; 20005 ; 0.7067 ; 1",
+   "LIB ; 2022 ; semi ; Palmeiras|BRA ; Athletico Paranaense|BRA ; 0.7562 ; 0",
+   "LIB ; 2022 ; semi ; Flamengo|BRA ; Vélez Sarsfield|ARG ; 0.8329 ; 1",
+   "SULA ; 2022 ; semi ; Melgar|PER ; Independiente del Valle|ECU ; 0.2746 ; 0",
+   "SULA ; 2022 ; semi ; São Paulo|BRA ; Atlético Goianiense|BRA ; 0.6002 ; 1",
+   "SULA ; 2022 ; final ; São Paulo|BRA ; Independiente del Valle|ECU ; 0.7335 ; 0",
+   "CB ; 2022 ; final ; 20016 ; 20001 ; 0.6516 ; 1",
+   "LIB ; 2022 ; final ; Flamengo|BRA ; Athletico Paranaense|BRA ; 0.7116 ; 1",
+   "CB ; 2023 ; fase32 ; 20008 ; 56654 ; 0.8442 ; 1",
+   "CB ; 2023 ; fase32 ; 20047 ; 21751 ; 0.9120 ; 1",
+   "CB ; 2023 ; fase32 ; 20010 ; 20025 ; 0.1933 ; 1",
+   "CB ; 2023 ; fase32 ; 20021 ; 20023 ; 0.7211 ; 1",
+   "CB ; 2023 ; fase32 ; 20090 ; 20003 ; 0.1112 ; 0",
+   "CB ; 2023 ; fase32 ; 20006 ; 20065 ; 0.7351 ; 1",
+   "CB ; 2023 ; fase32 ; 20004 ; 20379 ; 0.8078 ; 1",
+   "CB ; 2023 ; fase32 ; 20013 ; 20042 ; 0.7581 ; 1",
+   "CB ; 2023 ; fase32 ; 20016 ; 21918 ; 0.9275 ; 1",
+   "CB ; 2023 ; fase32 ; 20281 ; 20005 ; 0.1077 ; 0",
+   "CB ; 2023 ; fase32 ; 20017 ; 20014 ; 0.1097 ; 0",
+   "CB ; 2023 ; fase32 ; 20001 ; 20022 ; 0.8788 ; 1",
+   "CB ; 2023 ; fase32 ; 20045 ; 20011 ; 0.1263 ; 0",
+   "CB ; 2023 ; fase32 ; 20782 ; 20048 ; 0.0751 ; 0",
+   "CB ; 2023 ; fase32 ; 20052 ; 20032 ; 0.8276 ; 1",
+   "CB ; 2023 ; fase32 ; 34027 ; 20002 ; 0.0669 ; 0",
+   "CB ; 2023 ; oitavas ; 20011 ; 20047 ; 0.6469 ; 0",
+   "CB ; 2023 ; oitavas ; 20005 ; 20010 ; 0.8620 ; 1",
+   "CB ; 2023 ; oitavas ; 20004 ; 20052 ; 0.5827 ; 0",
+   "CB ; 2023 ; oitavas ; 20016 ; 20014 ; 0.2813 ; 1",
+   "CB ; 2023 ; oitavas ; 20006 ; 20008 ; 0.3883 ; 1",
+   "CB ; 2023 ; oitavas ; 20048 ; 20002 ; 0.3851 ; 0",
+   "CB ; 2023 ; oitavas ; 20001 ; 20003 ; 0.4636 ; 1",
+   "CB ; 2023 ; oitavas ; 20021 ; 20013 ; 0.5422 ; 0",
+   "CB ; 2023 ; quartas ; 20001 ; 20047 ; 0.6394 ; 1",
+   "CB ; 2023 ; quartas ; 20002 ; 20005 ; 0.6495 ; 0",
+   "CB ; 2023 ; quartas ; 20013 ; 20006 ; 0.6398 ; 1",
+   "CB ; 2023 ; quartas ; 20052 ; 20016 ; 0.3811 ; 0",
+   "CB ; 2023 ; semi ; 20005 ; 20001 ; 0.5582 ; 1",
+   "CB ; 2023 ; semi ; 20016 ; 20013 ; 0.6635 ; 1",
+   "LIB ; 2023 ; oitavas ; Athletico Paranaense|BRA ; Bolívar|BOL ; 0.7997 ; 0",
+   "LIB ; 2023 ; oitavas ; Fluminense|BRA ; Argentinos Juniors|ARG ; 0.6487 ; 1",
+   "LIB ; 2023 ; oitavas ; Internacional|BRA ; River Plate|ARG ; 0.5334 ; 1",
+   "LIB ; 2023 ; oitavas ; Palmeiras|BRA ; Atlético Mineiro|BRA ; 0.6734 ; 1",
+   "LIB ; 2023 ; oitavas ; Independiente del Valle|ECU ; Deportivo Pereira|COL ; 0.6704 ; 0",
+   "LIB ; 2023 ; oitavas ; Boca Juniors|ARG ; Nacional|URU ; 0.6831 ; 1",
+   "LIB ; 2023 ; oitavas ; Racing|ARG ; Atlético Nacional|COL ; 0.6536 ; 1",
+   "LIB ; 2023 ; oitavas ; Olimpia|PAR ; Flamengo|BRA ; 0.1313 ; 1",
+   "SULA ; 2023 ; oitavas ; Defensa y Justicia|ARG ; Emelec|ECU ; 0.6680 ; 1",
+   "SULA ; 2023 ; oitavas ; Fortaleza|BRA ; Libertad|PAR ; 0.7180 ; 1",
+   "SULA ; 2023 ; oitavas ; Newell's Old Boys|ARG ; Corinthians|BRA ; 0.4281 ; 0",
+   "SULA ; 2023 ; oitavas ; Goiás|BRA ; Estudiantes|ARG ; 0.4328 ; 0",
+   "SULA ; 2023 ; oitavas ; Guaraní|PAR ; Botafogo|BRA ; 0.1128 ; 0",
+   "SULA ; 2023 ; oitavas ; Red Bull Bragantino|BRA ; América Mineiro|BRA ; 0.7397 ; 0",
+   "SULA ; 2023 ; oitavas ; São Paulo|BRA ; San Lorenzo|ARG ; 0.6156 ; 1",
+   "SULA ; 2023 ; oitavas ; LDU Quito|ECU ; Ñublense|CHI ; 0.7289 ; 1",
+   "LIB ; 2023 ; quartas ; Internacional|BRA ; Bolívar|BOL ; 0.7709 ; 1",
+   "LIB ; 2023 ; quartas ; Racing|ARG ; Boca Juniors|ARG ; 0.4967 ; 0",
+   "LIB ; 2023 ; quartas ; Palmeiras|BRA ; Deportivo Pereira|COL ; 0.8573 ; 1",
+   "LIB ; 2023 ; quartas ; Olimpia|PAR ; Fluminense|BRA ; 0.2022 ; 0",
+   "SULA ; 2023 ; quartas ; Estudiantes|ARG ; Corinthians|BRA ; 0.4436 ; 0",
+   "SULA ; 2023 ; quartas ; Defensa y Justicia|ARG ; Botafogo|BRA ; 0.2362 ; 1",
+   "SULA ; 2023 ; quartas ; Fortaleza|BRA ; América Mineiro|BRA ; 0.7017 ; 1",
+   "SULA ; 2023 ; quartas ; São Paulo|BRA ; LDU Quito|ECU ; 0.6168 ; 0",
+   "CB ; 2023 ; final ; 20005 ; 20016 ; 0.4108 ; 1",
+   "SULA ; 2023 ; semi ; Fortaleza|BRA ; Corinthians|BRA ; 0.5658 ; 1",
+   "SULA ; 2023 ; semi ; Defensa y Justicia|ARG ; LDU Quito|ECU ; 0.4838 ; 0",
+   "LIB ; 2023 ; semi ; Internacional|BRA ; Fluminense|BRA ; 0.3842 ; 0",
+   "LIB ; 2023 ; semi ; Palmeiras|BRA ; Boca Juniors|ARG ; 0.7453 ; 0",
+   "SULA ; 2023 ; final ; Fortaleza|BRA ; LDU Quito|ECU ; 0.6408 ; 0",
+   "LIB ; 2023 ; final ; Boca Juniors|ARG ; Fluminense|BRA ; 0.4960 ; 0",
+   "CB ; 2024 ; fase32 ; 20013 ; 20106 ; 0.8134 ; 1",
+   "CB ; 2024 ; fase32 ; 20019 ; 20006 ; 0.4950 ; 0",
+   "CB ; 2024 ; fase32 ; 20014 ; 20056 ; 0.7770 ; 1",
+   "CB ; 2024 ; fase32 ; 20007 ; 20390 ; 0.9245 ; 1",
+   "CB ; 2024 ; fase32 ; 20800 ; 20028 ; 0.6969 ; 0",
+   "CB ; 2024 ; fase32 ; 20018 ; 20004 ; 0.2804 ; 0",
+   "CB ; 2024 ; fase32 ; 20012 ; 20048 ; 0.3117 ; 1",
+   "CB ; 2024 ; fase32 ; 57591 ; 20016 ; 0.1592 ; 0",
+   "CB ; 2024 ; fase32 ; 20005 ; 20782 ; 0.9355 ; 1",
+   "CB ; 2024 ; fase32 ; 56654 ; 20002 ; 0.0810 ; 0",
+   "CB ; 2024 ; fase32 ; 20052 ; 20379 ; 0.7668 ; 1",
+   "CB ; 2024 ; fase32 ; 20027 ; 20011 ; 0.3864 ; 1",
+   "CB ; 2024 ; fase32 ; 20031 ; 20032 ; 0.4472 ; 0",
+   "CB ; 2024 ; fase32 ; 20001 ; 20030 ; 0.8748 ; 1",
+   "CB ; 2024 ; fase32 ; 20093 ; 20233 ; 0.7153 ; 1",
+   "CB ; 2024 ; fase32 ; 20010 ; 20003 ; 0.1221 ; 0",
+   "CB ; 2024 ; oitavas ; 20002 ; 20016 ; 0.5064 ; 0",
+   "CB ; 2024 ; oitavas ; 20012 ; 20093 ; 0.5746 ; 1",
+   "CB ; 2024 ; oitavas ; 20007 ; 20052 ; 0.4752 ; 0",
+   "CB ; 2024 ; oitavas ; 20028 ; 20005 ; 0.1542 ; 0",
+   "CB ; 2024 ; oitavas ; 20003 ; 20032 ; 0.7835 ; 1",
+   "CB ; 2024 ; oitavas ; 20006 ; 20004 ; 0.3847 ; 1",
+   "CB ; 2024 ; oitavas ; 20013 ; 20001 ; 0.6023 ; 0",
+   "CB ; 2024 ; oitavas ; 20014 ; 20027 ; 0.5272 ; 0",
+   "LIB ; 2024 ; oitavas ; Atlético Mineiro|BRA ; San Lorenzo|ARG ; 0.5997 ; 1",
+   "LIB ; 2024 ; oitavas ; Junior|COL ; Colo-Colo|CHI ; 0.5616 ; 0",
+   "LIB ; 2024 ; oitavas ; Fluminense|BRA ; Grêmio|BRA ; 0.4014 ; 1",
+   "LIB ; 2024 ; oitavas ; River Plate|ARG ; Talleres|ARG ; 0.5000 ; 1",
+   "LIB ; 2024 ; oitavas ; The Strongest|BOL ; Peñarol|URU ; 0.3958 ; 0",
+   "LIB ; 2024 ; oitavas ; Palmeiras|BRA ; Botafogo|BRA ; 0.5097 ; 0",
+   "LIB ; 2024 ; oitavas ; São Paulo|BRA ; Nacional|URU ; 0.8037 ; 1",
+   "LIB ; 2024 ; oitavas ; Bolívar|BOL ; Flamengo|BRA ; 0.1119 ; 0",
+   "SULA ; 2024 ; oitavas ; Racing|ARG ; Huachipato|CHI ; 0.7142 ; 1",
+   "SULA ; 2024 ; oitavas ; Corinthians|BRA ; Red Bull Bragantino|BRA ; 0.4150 ; 1",
+   "SULA ; 2024 ; oitavas ; Fortaleza|BRA ; Rosario Central|ARG ; 0.6604 ; 1",
+   "SULA ; 2024 ; oitavas ; Lanús|ARG ; LDU Quito|ECU ; 0.4884 ; 1",
+   "SULA ; 2024 ; oitavas ; Independiente Medellín|COL ; Palestino|CHI ; 0.5669 ; 1",
+   "SULA ; 2024 ; oitavas ; Sportivo Ameliano|PAR ; Libertad|PAR ; 0.5068 ; 0",
+   "SULA ; 2024 ; oitavas ; Belgrano|ARG ; Athletico Paranaense|BRA ; 0.3971 ; 0",
+   "SULA ; 2024 ; oitavas ; Cruzeiro|BRA ; Boca Juniors|ARG ; 0.6290 ; 1",
+   "CB ; 2024 ; quartas ; 20052 ; 20012 ; 0.5262 ; 0",
+   "CB ; 2024 ; quartas ; 20003 ; 20005 ; 0.3917 ; 1",
+   "CB ; 2024 ; quartas ; 20016 ; 20006 ; 0.4689 ; 1",
+   "CB ; 2024 ; quartas ; 20001 ; 20027 ; 0.4280 ; 1",
+   "LIB ; 2024 ; quartas ; River Plate|ARG ; Colo-Colo|CHI ; 0.7165 ; 1",
+   "LIB ; 2024 ; quartas ; Atlético Mineiro|BRA ; Fluminense|BRA ; 0.4935 ; 1",
+   "LIB ; 2024 ; quartas ; São Paulo|BRA ; Botafogo|BRA ; 0.4215 ; 0",
+   "LIB ; 2024 ; quartas ; Peñarol|URU ; Flamengo|BRA ; 0.1938 ; 1",
+   "SULA ; 2024 ; quartas ; Corinthians|BRA ; Fortaleza|BRA ; 0.3296 ; 1",
+   "SULA ; 2024 ; quartas ; Independiente Medellín|COL ; Lanús|ARG ; 0.3477 ; 0",
+   "SULA ; 2024 ; quartas ; Cruzeiro|BRA ; Libertad|PAR ; 0.7624 ; 1",
+   "SULA ; 2024 ; quartas ; Racing|ARG ; Athletico Paranaense|BRA ; 0.4715 ; 1",
+   "CB ; 2024 ; semi ; 20012 ; 20003 ; 0.4724 ; 0",
+   "CB ; 2024 ; semi ; 20001 ; 20016 ; 0.3474 ; 0",
+   "LIB ; 2024 ; semi ; River Plate|ARG ; Atlético Mineiro|BRA ; 0.4017 ; 0",
+   "LIB ; 2024 ; semi ; Peñarol|URU ; Botafogo|BRA ; 0.1437 ; 0",
+   "SULA ; 2024 ; semi ; Lanús|ARG ; Cruzeiro|BRA ; 0.4378 ; 0",
+   "SULA ; 2024 ; semi ; Racing|ARG ; Corinthians|BRA ; 0.5085 ; 1",
+   "CB ; 2024 ; final ; 20003 ; 20016 ; 0.3927 ; 0",
+   "SULA ; 2024 ; final ; Racing|ARG ; Cruzeiro|BRA ; 0.4898 ; 1",
+   "LIB ; 2024 ; final ; Atlético Mineiro|BRA ; Botafogo|BRA ; 0.3058 ; 0",
+   "CB ; 2025 ; fase32 ; 20012 ; 20106 ; 0.8189 ; 1",
+   "CB ; 2025 ; fase32 ; 21889 ; 20014 ; 0.1522 ; 0",
+   "CB ; 2025 ; fase32 ; 20006 ; 20017 ; 0.8639 ; 1",
+   "CB ; 2025 ; fase32 ; 37743 ; 20004 ; 0.0617 ; 0",
+   "CB ; 2025 ; fase32 ; 35330 ; 20011 ; 0.0672 ; 0",
+   "CB ; 2025 ; fase32 ; 20048 ; 55531 ; 0.8723 ; 0",
+   "CB ; 2025 ; fase32 ; 20052 ; 20233 ; 0.5470 ; 1",
+   "CB ; 2025 ; fase32 ; 20002 ; 20031 ; 0.7462 ; 1",
+   "CB ; 2025 ; fase32 ; 20003 ; 21918 ; 0.7978 ; 1",
+   "CB ; 2025 ; fase32 ; 20016 ; 20063 ; 0.8968 ; 1",
+   "CB ; 2025 ; fase32 ; 20023 ; 20005 ; 0.1717 ; 0",
+   "CB ; 2025 ; fase32 ; 20079 ; 20021 ; 0.2560 ; 0",
+   "CB ; 2025 ; fase32 ; 20032 ; 20008 ; 0.2339 ; 1",
+   "CB ; 2025 ; fase32 ; 20001 ; 31514 ; 0.7461 ; 1",
+   "CB ; 2025 ; fase32 ; 20007 ; 20019 ; 0.7354 ; 1",
+   "CB ; 2025 ; fase32 ; 20013 ; 20045 ; 0.7084 ; 0",
+   "CB ; 2025 ; oitavas ; 20052 ; 20005 ; 0.1792 ; 1",
+   "CB ; 2025 ; oitavas ; 20003 ; 20016 ; 0.2747 ; 1",
+   "CB ; 2025 ; oitavas ; 55531 ; 20006 ; 0.1075 ; 0",
+   "CB ; 2025 ; oitavas ; 20014 ; 20011 ; 0.4445 ; 1",
+   "CB ; 2025 ; oitavas ; 20032 ; 20021 ; 0.1031 ; 0",
+   "CB ; 2025 ; oitavas ; 20012 ; 20045 ; 0.7702 ; 1",
+   "CB ; 2025 ; oitavas ; 20002 ; 20001 ; 0.6605 ; 0",
+   "CB ; 2025 ; oitavas ; 20007 ; 20004 ; 0.2680 ; 0",
+   "LIB ; 2025 ; oitavas ; São Paulo|BRA ; Atlético Nacional|COL ; 0.7050 ; 1",
+   "LIB ; 2025 ; oitavas ; Vélez Sarsfield|ARG ; Fortaleza|BRA ; 0.5818 ; 1",
+   "LIB ; 2025 ; oitavas ; Racing|ARG ; Peñarol|URU ; 0.6823 ; 1",
+   "LIB ; 2025 ; oitavas ; Internacional|BRA ; Flamengo|BRA ; 0.2658 ; 0",
+   "LIB ; 2025 ; oitavas ; Estudiantes|ARG ; Cerro Porteño|PAR ; 0.6949 ; 1",
+   "LIB ; 2025 ; oitavas ; Palmeiras|BRA ; Universitario|PER ; 0.9023 ; 1",
+   "LIB ; 2025 ; oitavas ; River Plate|ARG ; Libertad|PAR ; 0.6927 ; 1",
+   "LIB ; 2025 ; oitavas ; LDU Quito|ECU ; Botafogo|BRA ; 0.2514 ; 1",
+   "SULA ; 2025 ; oitavas ; Huracán|ARG ; Once Caldas|COL ; 0.5626 ; 0",
+   "SULA ; 2025 ; oitavas ; Fluminense|BRA ; América de Cali|COL ; 0.7144 ; 1",
+   "SULA ; 2025 ; oitavas ; Mushuc Runa|ECU ; Independiente del Valle|ECU ; 0.4950 ; 0",
+   "SULA ; 2025 ; oitavas ; Universidad Católica|ECU ; Alianza Lima|PER ; 0.8222 ; 0",
+   "SULA ; 2025 ; oitavas ; Cienciano|PER ; Bolívar|BOL ; 0.7073 ; 0",
+   "SULA ; 2025 ; oitavas ; Independiente|ARG ; Universidad de Chile|CHI ; 0.7139 ; 0",
+   "SULA ; 2025 ; oitavas ; Lanús|ARG ; Central Córdoba|ARG ; 0.5029 ; 1",
+   "SULA ; 2025 ; oitavas ; Godoy Cruz|ARG ; Atlético Mineiro|BRA ; 0.4007 ; 0",
+   "CB ; 2025 ; quartas ; 20021 ; 20003 ; 0.7139 ; 1",
+   "CB ; 2025 ; quartas ; 20001 ; 20052 ; 0.8294 ; 1",
+   "CB ; 2025 ; quartas ; 20004 ; 20012 ; 0.7579 ; 0",
+   "CB ; 2025 ; quartas ; 20014 ; 20006 ; 0.3698 ; 1",
+   "LIB ; 2025 ; quartas ; Racing|ARG ; Vélez Sarsfield|ARG ; 0.5043 ; 1",
+   "LIB ; 2025 ; quartas ; Palmeiras|BRA ; River Plate|ARG ; 0.7350 ; 1",
+   "LIB ; 2025 ; quartas ; São Paulo|BRA ; LDU Quito|ECU ; 0.5812 ; 0",
+   "LIB ; 2025 ; quartas ; Estudiantes|ARG ; Flamengo|BRA ; 0.1868 ; 0",
+   "SULA ; 2025 ; quartas ; Fluminense|BRA ; Lanús|ARG ; 0.5556 ; 0",
+   "SULA ; 2025 ; quartas ; Atlético Mineiro|BRA ; Bolívar|BOL ; 0.7322 ; 1",
+   "SULA ; 2025 ; quartas ; Once Caldas|COL ; Independiente del Valle|ECU ; 0.4195 ; 0",
+   "SULA ; 2025 ; quartas ; Universidad de Chile|CHI ; Alianza Lima|PER ; 0.6145 ; 1",
+   "SULA ; 2025 ; semi ; Atlético Mineiro|BRA ; Independiente del Valle|ECU ; 0.4507 ; 1",
+   "SULA ; 2025 ; semi ; Lanús|ARG ; Universidad de Chile|CHI ; 0.7154 ; 1",
+   "LIB ; 2025 ; semi ; Racing|ARG ; Flamengo|BRA ; 0.1802 ; 0",
+   "LIB ; 2025 ; semi ; Palmeiras|BRA ; LDU Quito|ECU ; 0.7517 ; 1",
+   "SULA ; 2025 ; final ; Lanús|ARG ; Atlético Mineiro|BRA ; 0.5204 ; 1",
+   "LIB ; 2025 ; final ; Palmeiras|BRA ; Flamengo|BRA ; 0.4600 ; 0",
+   "CB ; 2025 ; semi ; 20001 ; 20021 ; 0.3444 ; 1",
+   "CB ; 2025 ; semi ; 20014 ; 20012 ; 0.7761 ; 0",
+   "CB ; 2025 ; final ; 20012 ; 20001 ; 0.4098 ; 0",
+   "CB ; 2026 ; fase32 ; 20031 ; 20003 ; 0.3196 ; 0",
+   "CB ; 2026 ; fase32 ; 20021 ; 20028 ; 0.8486 ; 1",
+   "CB ; 2026 ; fase32 ; 20093 ; 20052 ; 0.2014 ; 0",
+   "CB ; 2026 ; fase32 ; 20018 ; 20016 ; 0.2839 ; 1",
+   "CB ; 2026 ; fase32 ; 20067 ; 20013 ; 0.2347 ; 0",
+   "CB ; 2026 ; fase32 ; 20012 ; 20017 ; 0.7904 ; 1",
+   "CB ; 2026 ; fase32 ; 20032 ; 20048 ; 0.5121 ; 0",
+   "CB ; 2026 ; fase32 ; 20022 ; 20006 ; 0.2946 ; 1",
+   "CB ; 2026 ; fase32 ; 20086 ; 20004 ; 0.2347 ; 1",
+   "CB ; 2026 ; fase32 ; 20385 ; 20007 ; 0.4597 ; 1",
+   "CB ; 2026 ; fase32 ; 20001 ; 40387 ; 0.7231 ; 1",
+   "CB ; 2026 ; fase32 ; 20014 ; 20106 ; 0.7927 ; 1",
+   "CB ; 2026 ; fase32 ; 35152 ; 20002 ; 0.0210 ; 0",
+   "CB ; 2026 ; fase32 ; 20011 ; 59896 ; 0.7494 ; 1",
+   "CB ; 2026 ; fase32 ; 20025 ; 20008 ; 0.5625 ; 0",
+   "CB ; 2026 ; fase32 ; 20027 ; 20005 ; 0.2440 ; 1",
+   "CB ; 2026 ; oitavas ; 20014 ; 20012 ; 0.6375 ; 0",
+   "CB ; 2026 ; oitavas ; 20001 ; 20011 ; 0.6428 ; 0",
+   "CB ; 2026 ; oitavas ; 20013 ; 20385 ; 0.5173 ; 1",
+   "CB ; 2026 ; oitavas ; 20018 ; 20052 ; 0.3660 ; 1",
+   "CB ; 2026 ; oitavas ; 20027 ; 20003 ; 0.4486 ; 0",
+   "CB ; 2026 ; oitavas ; 20022 ; 20008 ; 0.4475 ; 0",
+   "CB ; 2026 ; oitavas ; 20021 ; 20086 ; 0.7552 ; 1",
+   "CB ; 2026 ; oitavas ; 20048 ; 20002 ; 0.1081 ; 0",
+   "LIB ; 2026 ; oitavas ; Universidad Católica|CHI ; Estudiantes|ARG ; 0.2845 ; 0",
+   "LIB ; 2026 ; oitavas ; Independiente Rivadavia|ARG ; Fluminense|BRA ; 0.4515 ; 0",
+   "LIB ; 2026 ; oitavas ; Flamengo|BRA ; Cruzeiro|BRA ; 0.6320 ; 1",
+   "LIB ; 2026 ; oitavas ; Coquimbo Unido|CHI ; Platense|ARG ; 0.2900 ; 0",
+   "LIB ; 2026 ; oitavas ; Cerro Porteño|PAR ; Palmeiras|BRA ; 0.1064 ; 0",
+   "LIB ; 2026 ; oitavas ; LDU Quito|ECU ; Mirassol|BRA ; 0.5264 ; 1",
+   "LIB ; 2026 ; oitavas ; Corinthians|BRA ; Rosario Central|ARG ; 0.6189 ; 1",
+   "LIB ; 2026 ; oitavas ; Independiente del Valle|ECU ; Deportes Tolima|COL ; 0.6707 ; 1",
+   "SULA ; 2026 ; oitavas ; Recoleta|PAR ; Boca Juniors|ARG ; 0.2989 ; 0",
+   "SULA ; 2026 ; oitavas ; São Paulo|BRA ; Bolívar|BOL ; 0.7871 ; 1",
+   "SULA ; 2026 ; oitavas ; Atlético Mineiro|BRA ; Red Bull Bragantino|BRA ; 0.5051 ; 1",
+   "SULA ; 2026 ; oitavas ; Montevideo City Torque|URU ; Tigre|ARG ; 0.3255 ; 1",
+   "SULA ; 2026 ; oitavas ; Botafogo|BRA ; Cienciano|PER ; 0.6499 ; 0",
+   "SULA ; 2026 ; oitavas ; Olimpia|PAR ; Vasco da Gama|BRA ; 0.3134 ; 0",
+   "SULA ; 2026 ; oitavas ; Macará|ECU ; Santos|BRA ; 0.4693 ; 0",
+   "SULA ; 2026 ; oitavas ; River Plate|ARG ; Santa Fe|COL ; 0.4991 ; 0",
+   "CB ; 2026 ; quartas ; 20013 ; 20011 ; 0.5117 ; 1",
+   "CB ; 2026 ; quartas ; 20003 ; 20021 ; 0.4400 ; 1",
+   "CB ; 2026 ; quartas ; 20018 ; 20012 ; 0.5402 ; 0",
+   "CB ; 2026 ; quartas ; 20008 ; 20002 ; 0.2768 ; 0",
+   "LIB ; 2026 ; quartas ; Platense|ARG ; Fluminense|BRA ; 0.4180 ; 0",
+   "LIB ; 2026 ; quartas ; Corinthians|BRA ; Estudiantes|ARG ; 0.5218 ; 0",
+   "LIB ; 2026 ; quartas ; LDU Quito|ECU ; Palmeiras|BRA ; 0.2220 ; 0",
+   "LIB ; 2026 ; quartas ; Flamengo|BRA ; Independiente del Valle|ECU ; 0.7949 ; 1",
+   "SULA ; 2026 ; quartas ; São Paulo|BRA ; Boca Juniors|ARG ; 0.5417 ; 0",
+   "SULA ; 2026 ; quartas ; Vasco da Gama|BRA ; Santa Fe|COL ; 0.5164 ; 1",
+   "SULA ; 2026 ; quartas ; Atlético Mineiro|BRA ; Santos|BRA ; 0.5250 ; 1",
+   "SULA ; 2026 ; quartas ; Montevideo City Torque|URU ; Cienciano|PER ; 0.3778 ; 1",
+   "SULA ; 2026 ; semi ; Vasco da Gama|BRA ; Boca Juniors|ARG ; 0.6087 ; 0",
+   "SULA ; 2026 ; semi ; Montevideo City Torque|URU ; Atlético Mineiro|BRA ; 0.2392 ; 0",
+   "LIB ; 2026 ; semi ; Palmeiras|BRA ; Fluminense|BRA ; 0.7171 ; 1",
+   "LIB ; 2026 ; semi ; Flamengo|BRA ; Estudiantes|ARG ; 0.7854 ; 0",
+   "CB ; 2026 ; semi ; 20003 ; 20013 ; 0.5866 ; 0",
+   "CB ; 2026 ; semi ; 20012 ; 20002 ; 0.2074 ; 0",
+   "SULA ; 2026 ; final ; Atlético Mineiro|BRA ; Boca Juniors|ARG ; 0.5405 ; 0",
+   "LIB ; 2026 ; final ; Palmeiras|BRA ; Estudiantes|ARG ; 0.6976 ; 1",
+   "CB ; 2026 ; final ; 20013 ; 20002 ; 0.4005 ; 0"
+  ],
+  "brasilOuArgentinaContraOutros": {
+   "n": 65,
+   "anunciado": 46.72,
+   "ocorrido": 46,
+   "intervalo": [
+    41,
+    52
+   ],
+   "fora": false
+  }
  }
 }

@@ -150,7 +150,7 @@ test('clube, 2028 e ajustes', () => {
   for (const [ini, textos] of [[{ serie: 'D' }, ['Série D de 2028: 96 vagas', 'vaga do estado', 'ranking da CBF', 'vaga sem dono']], [{ aba: 'estados' }, ['Clubes de cada estado em 2028', 'Série D', 'SP']],
     [{ aba: 'copas' }, ['Brasileiros na Libertadores de 2028', 'Grupos', 'Pré', 'Flamengo']], [{ aba: 'copas', copa: 'sula' }, ['Brasileiros na Sul-Americana de 2028']],
     [{ aba: 'copas', copa: 'cb' }, ['Copa do Brasil de 2028: 128 vagas', '2ª fase', 'Paysandu']], [{ aba: 'ranking' }, ['Ranking Nacional de Clubes de 2028', 'refeitos dos jogos', 'dá o total publicado para 235 dos 235 clubes', 'Flamengo']],
-    [{ aba: 'ranking', ranking: 'conmebol' }, ['Ranking de Clubes da Conmebol de 2028', 'fecha com a publicada em 308 dos 308 clubes', 'Boca Juniors', 'Grêmio', 'Só brasileiros', 'não são simulados']],
+    [{ aba: 'ranking', ranking: 'conmebol' }, ['Ranking de Clubes da Conmebol de 2028', 'fecha com a publicada em 308 dos 308 clubes', 'Boca Juniors', 'Grêmio', 'Só brasileiros', 'Campeonatos nacionais de 2027: quem pode ser campeão', 'Uruguai', 'Peñarol', 'o favorito foi campeão em']],
     [{ aba: 'ranking', ranking: 'conmebol', aberto: 'Grêmio|BRA' }, ['Grêmio: os pontos no ranking de 2028', 'o que 2027 acrescenta, na Libertadores', 'hoje é a 18ª']],
     [{ aba: 'ranking', ranking: 'conmebol', aberto: 'Internacional|BRA' }, ['não joga nenhuma das duas copas']]]) {
     const t = tela({ area: '2028', ano2028: ini }); ver(t, '2028 ' + JSON.stringify(ini));

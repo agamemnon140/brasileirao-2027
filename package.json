@@ -14,6 +14,7 @@
     "test": "node --test \"test/**/*.test.mjs\"",
     "ranking": "node scripts/fontes/ranking_ano_a_ano.mjs",
     "ranking-conmebol": "node scripts/fontes/ranking_conmebol.mjs",
+    "campeoes-nacionais": "node scripts/fontes/campeoes_nacionais.mjs",
     "compor": "node scripts/compor2027.mjs",
     "projetar": "node scripts/projetar.mjs",
     "porteiro": "node scripts/porteiro.mjs"
