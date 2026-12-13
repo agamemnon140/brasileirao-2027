@@ -112,7 +112,7 @@ test('Série D e copas: aviso de projeção sobre projeção em todas as seçõe
   const cbf = tela({ comp: 'CB', secao: 'classificacao' });
   for (const x of ['Como sai cada confronto', '40 clubes', '60 clubes', '8 clubes', 'a até 800 km', 'regulamento de 2027']) assert.ok(cbf.includes(x), 'CB fases: ' + x);
   const lib = tela({ comp: 'LIB' });
-  for (const x of ['Brasileiros', 'River Plate', 'Bolívia', 'Em que posição do grupo cada um termina', 'Passa do grupo: o 2º faz', 'a cada quilômetro que o visitante sobe', 'Boca Juniors']) assert.ok(lib.includes(x), 'LIB: ' + x);
+  for (const x of ['Brasileiros', 'River Plate', 'The Strongest', 'Equador, 3ª vaga', 'Em que posição do grupo cada um termina', 'Passa do grupo: o 2º faz', 'a cada quilômetro que o visitante sobe', 'Boca Juniors']) assert.ok(lib.includes(x), 'LIB: ' + x);
   const lt = tela({ comp: 'LIB', secao: 'temporada' });
   assert.ok(lt.includes('Fase de grupos, como saiu no sorteio') && lt.includes('Grupo H') && lt.includes('Fase 2: 8 confrontos') && lt.includes('Os 96 jogos dos grupos'));
   // adversários prováveis: as duas leituras

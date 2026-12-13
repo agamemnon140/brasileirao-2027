@@ -1,6 +1,6 @@
 {
  "_obs": "Gerado por `node scripts/coleta/escudos.mjs` (workflow \"Coletar dados\"); não editar. Só o endereço publicado pela fonte, conferido no dia: a imagem não é copiada. Clube sem escudo aqui aparece no app com a inicial.",
- "lidoEm": "2026-12-13T18:58:12.262Z",
+ "lidoEm": "2026-12-05T20:47:00.598Z",
  "escudos": {
   "ABC": {
    "url": "https://conteudo.cbf.com.br/clubes/20042/escudo.jpg",
@@ -108,7 +108,7 @@
    "ref": "Q463147 (nome, o mais antigo), America Football Club (Rio de Janeiro, Brazil) logo.svg",
    "cbf": "D 2026, id 20046 (América)",
    "tipo": "image/png",
-   "bytes": 8685
+   "bytes": 8668
   },
   "América-RN": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Am%C3%A9rica_Futebol_Clube_%28Natal%2C_Rio_Grande_do_Norte%29_logo.svg/120px-Am%C3%A9rica_Futebol_Clube_%28Natal%2C_Rio_Grande_do_Norte%29_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
@@ -184,10 +184,10 @@
    "ref": "Q9636189 (nome), artigo \"Athletic Club (Minas Gerais)\", Athletic_Club_(Minas_Gerais).svg",
    "cbf": "B 2026, id 59896 (Athletic SAF)",
    "tipo": "image/png",
-   "bytes": 9467
+   "bytes": 9450
   },
   "Athletico-PR": {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Club_Athletico_Paranaense_logo.svg/120px-Club_Athletico_Paranaense_logo.svg.png?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Athletico_Paranaense_%28Logo_2019%29.svg/120px-Athletico_Paranaense_%28Logo_2019%29.svg.png?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
    "reserva": [
     "https://conteudo.cbf.com.br/clubes/20052/escudo.jpg"
    ],
@@ -195,7 +195,7 @@
    "ref": "Q506832 (nome), artigo \"Club Athletico Paranaense\", Athletico_Paranaense_(Logo_2019).svg",
    "cbf": "A 2026, id 20052 (Athletico Paranaense)",
    "tipo": "image/png",
-   "bytes": 7727
+   "bytes": 7710
   },
   "Atlético": {
    "url": "https://conteudo.cbf.com.br/clubes/35316/escudo.jpg",
@@ -287,7 +287,7 @@
    "ref": "Q65162331 (nome), artigo \"Azuriz Futebol Clube\", Azuriz_FC.png",
    "cbf": "D 2026, id 56804 (Azuriz)",
    "tipo": "image/png",
-   "bytes": 8089
+   "bytes": 8039
   },
   "Bahia": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Esporte_Clube_Bahia_logo.svg/120px-Esporte_Clube_Bahia_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
@@ -323,6 +323,13 @@
    "tipo": "image/png",
    "bytes": 15922
   },
+  "Barcelona-ECU": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Barcelona_Sporting_Club_%28Guayaquil%2C_Ecuador%29_logo.svg/120px-Barcelona_Sporting_Club_%28Guayaquil%2C_Ecuador%29_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+   "fonte": "wikidata",
+   "ref": "Q248782 (Barcelona Sporting Club), Barcelona Sporting Club (Guayaquil, Ecuador) logo.svg",
+   "tipo": "image/png",
+   "bytes": 13853
+  },
   "Barcelona-RO": {
    "url": "https://thumb.wikimedia.org/wikipedia/pt/thumb/1/1c/BarcelonaFCVilhena.png/120px-BarcelonaFCVilhena.png?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
    "reserva": [
@@ -343,7 +350,7 @@
    "ref": "Q2077051 (nome), BaréEC logo.png",
    "cbf": "CB 2026, id 20261 (Bare)",
    "tipo": "image/png",
-   "bytes": 8344
+   "bytes": 8316
   },
   "Barra-SC": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Barra_FC_2021_crest.png/120px-Barra_FC_2021_crest.png?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -551,13 +558,6 @@
    "tipo": "image/png",
    "bytes": 17744
   },
-  "Carabobo": {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Logo_del_Carabobo_FC.png/120px-Logo_del_Carabobo_FC.png?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "fonte": "wikipedia",
-   "ref": "Q1035297 (Carabobo Fútbol Club), artigo \"Carabobo Fútbol Club\" (pt), Logo_del_Carabobo_FC.png",
-   "tipo": "image/png",
-   "bytes": 13464
-  },
   "Castanhal": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Castanhal_Esporte_Clube.svg/120px-Castanhal_Esporte_Clube.svg.png?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
    "reserva": [
@@ -625,6 +625,13 @@
    "tipo": "image/png",
    "bytes": 9844
   },
+  "Cerro Porteño": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Escudo_del_Club_Cerro_Porte%C3%B1o.svg/120px-Escudo_del_Club_Cerro_Porte%C3%B1o.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+   "fonte": "wikidata",
+   "ref": "Q914086 (Club Cerro Porteño), Escudo del Club Cerro Porteño.svg",
+   "tipo": "image/png",
+   "bytes": 12721
+  },
   "Chapecoense": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Logo_Associa%C3%A7%C3%A3o_Chapecoense_de_Futebol.svg/120px-Logo_Associa%C3%A7%C3%A3o_Chapecoense_de_Futebol.svg.png?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
    "reserva": [
@@ -646,13 +653,6 @@
    "cbf": "D 2026, id 20816 (Leão do Vale - Cianorte)",
    "tipo": "image/png",
    "bytes": 29050
-  },
-  "Colo-Colo": {
-   "url": "https://thumb.wikimedia.org/wikipedia/pt/thumb/e/e8/Colo-Colo_Futbol_Club.png/120px-Colo-Colo_Futbol_Club.png?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "fonte": "wikipedia",
-   "ref": "Q207373 (Club Social y Deportivo Colo-Colo), artigo \"Club Social y Deportivo Colo-Colo\" (pt), Colo-Colo_Futbol_Club.png",
-   "tipo": "image/png",
-   "bytes": 18474
   },
   "Concórdia": {
    "url": "https://thumb.wikimedia.org/wikipedia/pt/thumb/1/16/Conc%C3%B3rdia_Atl%C3%A9tico_Clube.png/120px-Conc%C3%B3rdia_Atl%C3%A9tico_Clube.png?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -676,13 +676,6 @@
    "cbf": "C 2026, id 64368 (Confiança)",
    "tipo": "image/png",
    "bytes": 14463
-  },
-  "Coquimbo Unido": {
-   "url": "https://thumb.wikimedia.org/wikipedia/pt/thumb/3/30/CoquimboUnido.png/120px-CoquimboUnido.png?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "fonte": "wikipedia",
-   "ref": "Q2407595 (Club de Deportes Coquimbo Unido), artigo \"Coquimbo Unido\" (pt), CoquimboUnido.png",
-   "tipo": "image/png",
-   "bytes": 7236
   },
   "Cordino": {
    "url": "https://thumb.wikimedia.org/wikipedia/pt/thumb/2/2b/CordinoEC.png/120px-CordinoEC.png?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -750,7 +743,7 @@
    "ref": "Q598834 (nome), Criciúma EC 2025 crest.svg",
    "cbf": "B 2026, id 20019 (Criciúma)",
    "tipo": "image/png",
-   "bytes": 4865
+   "bytes": 4882
   },
   "Cruzeiro": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Cruzeiro_Esporte_Clube_%28logo%29.svg/120px-Cruzeiro_Esporte_Clube_%28logo%29.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
@@ -779,7 +772,7 @@
    "ref": "Q928885 (nome), Centro Sportivo Alagoano logo.png",
    "cbf": "D 2026, id 20045 (Csa)",
    "tipo": "image/png",
-   "bytes": 23421
+   "bytes": 23384
   },
   "CSE": {
    "url": "https://conteudo.cbf.com.br/clubes/35522/escudo.jpg",
@@ -796,7 +789,7 @@
    "ref": "Q2945011 (nome), artigo \"Cuiabá Esporte Clube\", Cuiabá_Esporte_Clube.svg",
    "cbf": "B 2026, id 20800 (Cuiabá)",
    "tipo": "image/png",
-   "bytes": 8928
+   "bytes": 8945
   },
   "Decisão": {
    "url": "https://conteudo.cbf.com.br/clubes/35768/escudo.jpg",
@@ -821,41 +814,6 @@
    "ref": "D 2024, id 20393 (Democrata Fc)",
    "conferido": false
   },
-  "Deportes La Serena": {
-   "url": "https://thumb.wikimedia.org/wikipedia/pt/thumb/7/78/DeportesLaSerena_.png/120px-DeportesLaSerena_.png?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "fonte": "wikipedia",
-   "ref": "Q642098 (Club de Deportes La Serena), artigo \"Club de Deportes La Serena\" (pt), DeportesLaSerena_.png",
-   "tipo": "image/png",
-   "bytes": 19820
-  },
-  "Deportes Limache": {
-   "url": "https://thumb.wikimedia.org/wikipedia/pt/thumb/2/2d/DeportesLimache.png/120px-DeportesLimache.png?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "fonte": "wikipedia",
-   "ref": "Q105144613 (Club de Deportes Limache), artigo \"Club de Deportes Limache\" (pt), DeportesLimache.png",
-   "tipo": "image/png",
-   "bytes": 18615
-  },
-  "Deportivo La Guaira": {
-   "url": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/8c/Deportivo_La_Guaira.svg/120px-Deportivo_La_Guaira.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "fonte": "wikipedia",
-   "ref": "Q628860 (Real Esppor Club), artigo \"Deportivo La Guaira F.C.\" (en), Deportivo_La_Guaira.svg",
-   "tipo": "image/png",
-   "bytes": 20667
-  },
-  "Deportivo Táchira": {
-   "url": "https://thumb.wikimedia.org/wikipedia/en/thumb/c/c6/Deportivo_T%C3%A1chira_F.C.svg/120px-Deportivo_T%C3%A1chira_F.C.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "fonte": "wikipedia",
-   "ref": "Q178378 (Deportivo Táchira Fútbol Club), artigo \"Deportivo Táchira F.C.\" (en), Deportivo_Táchira_F.C.svg",
-   "tipo": "image/png",
-   "bytes": 16388
-  },
-  "Desportiva Aracaju": {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Associa%C3%A7%C3%A3o_Desportiva_Confian%C3%A7a_logo.svg/120px-Associa%C3%A7%C3%A3o_Desportiva_Confian%C3%A7a_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
-   "fonte": "wikidata",
-   "ref": "Q739701 (Associação Desportiva Confiança), Associação Desportiva Confiança logo.svg",
-   "tipo": "image/png",
-   "bytes": 14463
-  },
   "Desportiva Ferroviária": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/EscudoDesportivaFerrovi%C3%A1ria.png/120px-EscudoDesportivaFerrovi%C3%A1ria.png?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
    "reserva": [
@@ -872,6 +830,13 @@
    "fonte": "cbf",
    "ref": "CB 2025, id 58827 (Dourados A.c.)",
    "conferido": false
+  },
+  "Estudiantes": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Estudiantes_de_la_Plata_crest_%282025%29.svg/120px-Estudiantes_de_la_Plata_crest_%282025%29.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+   "fonte": "wikidata",
+   "ref": "Q214940 (Club Estudiantes de La Plata), Estudiantes de la Plata crest (2025).svg",
+   "tipo": "image/png",
+   "bytes": 3214
   },
   "Falcon": {
    "url": "https://conteudo.cbf.com.br/clubes/58978/escudo.jpg",
@@ -975,6 +940,20 @@
    "tipo": "image/png",
    "bytes": 6591
   },
+  "Galícia": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Gal%C3%ADcia_Esporte_Clube_logo.svg/120px-Gal%C3%ADcia_Esporte_Clube_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+   "fonte": "wikidata",
+   "ref": "Q3050412 (Galícia Esporte Clube), Galícia Esporte Clube logo.svg",
+   "tipo": "image/png",
+   "bytes": 11362
+  },
+  "Galo Maringá": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Galo_maringa_vetor_%281%29.png/120px-Galo_maringa_vetor_%281%29.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+   "fonte": "wikidata",
+   "ref": "Q109003140 (Aruko Sports Brasil), Galo maringa vetor (1).png",
+   "tipo": "image/png",
+   "bytes": 6668
+  },
   "Galvez": {
    "url": "https://conteudo.cbf.com.br/clubes/32816/escudo.jpg",
    "fonte": "cbf",
@@ -1034,7 +1013,7 @@
    "ref": "Q1534448 (nome), Goiania EC.svg",
    "cbf": "D 2025, id 20059 (Goiania)",
    "tipo": "image/png",
-   "bytes": 11106
+   "bytes": 11089
   },
   "Goiás": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Goi%C3%A1sLogo21.png/120px-Goi%C3%A1sLogo21.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
@@ -1045,7 +1024,7 @@
    "ref": "Q816779 (nome), GoiásLogo21.png",
    "cbf": "B 2026, id 20028 (Goiás)",
    "tipo": "image/png",
-   "bytes": 20122
+   "bytes": 20085
   },
   "Goiatuba": {
    "url": "https://thumb.wikimedia.org/wikipedia/pt/thumb/e/ed/Goiatuba_Esporte_Clube_logo.png/120px-Goiatuba_Esporte_Clube_logo.png?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -1067,7 +1046,7 @@
    "ref": "Q221695 (nome), Gremio logo.svg",
    "cbf": "A 2026, id 20013 (Grêmio)",
    "tipo": "image/png",
-   "bytes": 13312
+   "bytes": 13295
   },
   "Guaporé": {
    "url": "https://thumb.wikimedia.org/wikipedia/pt/thumb/b/b1/Guapor%C3%A9_FC.png/120px-Guapor%C3%A9_FC.png?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -1101,13 +1080,6 @@
    "cbf": "D 2026, id 20225 (Guarany FC)",
    "tipo": "image/png",
    "bytes": 7002
-  },
-  "Gurupi": {
-   "url": "https://thumb.wikimedia.org/wikipedia/pt/thumb/d/d5/Gurupi_Esporte_Clube.png/120px-Gurupi_Esporte_Clube.png?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "fonte": "wikipedia",
-   "ref": "Q4152511 (Gurupi Esporte Clube), artigo \"Gurupi Esporte Clube\" (pt), Gurupi_Esporte_Clube.png",
-   "tipo": "image/png",
-   "bytes": 21638
   },
   "Hercílio Luz": {
    "url": "https://thumb.wikimedia.org/wikipedia/pt/thumb/5/5d/Herc%C3%ADlio_Luz-SC.png/120px-Herc%C3%ADlio_Luz-SC.png?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -1147,17 +1119,6 @@
    "fonte": "cbf",
    "ref": "D 2026, id 21894 (Iape)",
    "conferido": false
-  },
-  "Icasa": {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Escudo_da_Associa%C3%A7%C3%A3o_Desportiva_Recreativa_Cultural_Icasa.svg/120px-Escudo_da_Associa%C3%A7%C3%A3o_Desportiva_Recreativa_Cultural_Icasa.svg.png?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "reserva": [
-    "https://conteudo.cbf.com.br/clubes/20253/escudo.jpg"
-   ],
-   "fonte": "wikipedia",
-   "ref": "Q1028545 (nome, o mais antigo), artigo \"Associação Desportiva Recreativa Cultural Icasa\", Escudo_da_Associação_Desportiva_Recreativa_Cultural_Icasa.svg",
-   "cbf": "D 2022, id 20253 (Icasa)",
-   "tipo": "image/png",
-   "bytes": 8188
   },
   "Iguatu": {
    "url": "https://conteudo.cbf.com.br/clubes/35361/escudo.jpg",
@@ -1210,7 +1171,7 @@
    "fonte": "wikidata",
    "ref": "Q2454482 (Club Sportivo Independiente Rivadavia), Escudo del Club Independiente Rivadavia.svg",
    "tipo": "image/png",
-   "bytes": 18698
+   "bytes": 18681
   },
   "Inhumas": {
    "url": "https://thumb.wikimedia.org/wikipedia/pt/thumb/d/da/InhumasEC.png/120px-InhumasEC.png?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -1222,6 +1183,13 @@
    "cbf": "D 2026, id 37539 (Inhumas E. C.)",
    "tipo": "image/png",
    "bytes": 22302
+  },
+  "Instituto": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Escudo_Instituto_ACC_optimizado_165.svg/120px-Escudo_Instituto_ACC_optimizado_165.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+   "fonte": "wikidata",
+   "ref": "Q1421829 (Instituto Atlético Central Córdoba), Escudo Instituto ACC optimizado 165.svg",
+   "tipo": "image/png",
+   "bytes": 7797
   },
   "Inter de Limeira": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Inter_de_Limeira.svg/120px-Inter_de_Limeira.svg.png?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -1329,13 +1297,6 @@
    "tipo": "image/png",
    "bytes": 26295
   },
-  "Jataiense": {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Associa%C3%A7%C3%A3o_Esportiva_Jataiense_2025%281%29.png/120px-Associa%C3%A7%C3%A3o_Esportiva_Jataiense_2025%281%29.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
-   "fonte": "wikidata",
-   "ref": "Q259595 (Associação Esportiva Jataiense), Associação Esportiva Jataiense 2025(1).png",
-   "tipo": "image/png",
-   "bytes": 9639
-  },
   "Jequié": {
    "url": "https://conteudo.cbf.com.br/clubes/35129/escudo.jpg",
    "fonte": "cbf",
@@ -1417,19 +1378,12 @@
    "tipo": "image/png",
    "bytes": 5870
   },
-  "Linense": {
-   "url": "https://thumb.wikimedia.org/wikipedia/pt/thumb/8/8b/Linense-logo.png/120px-Linense-logo.png?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "fonte": "wikipedia",
-   "ref": "Q5136479 (Clube Atlético Linense), artigo \"Clube Atlético Linense\" (pt), Linense-logo.png",
-   "tipo": "image/png",
-   "bytes": 15153
-  },
-  "Liverpool": {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Escudo-Liverpool.png/120px-Escudo-Liverpool.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+  "Lanús": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Escudo_de_Lan%C3%BAs_%28sin_estrellas%29.svg/120px-Escudo_de_Lan%C3%BAs_%28sin_estrellas%29.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
    "fonte": "wikidata",
-   "ref": "Q1131189 (Liverpool Fútbol Club), Escudo-Liverpool.png",
+   "ref": "Q324589 (Club Atlético Lanús), Escudo de Lanús (sin estrellas).svg",
    "tipo": "image/png",
-   "bytes": 5026
+   "bytes": 10522
   },
   "Londrina": {
    "url": "https://thumb.wikimedia.org/wikipedia/pt/thumb/9/96/Londrina_EC.png/120px-Londrina_EC.png?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -1453,13 +1407,6 @@
    "cbf": "D 2026, id 21725 (Luverdense)",
    "tipo": "image/png",
    "bytes": 13157
-  },
-  "Macará": {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Macara_6.png/120px-Macara_6.png?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "fonte": "wikipedia",
-   "ref": "Q249636 (Club Social y Deportivo Macará), artigo \"Club Deportivo Macará\" (pt), Macara_6.png",
-   "tipo": "image/png",
-   "bytes": 17520
   },
   "Madureira": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Madureira_EC_%28RJ%29.svg/120px-Madureira_EC_%28RJ%29.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
@@ -1538,7 +1485,7 @@
    "ref": "Q1906646 (palavras, o mais antigo), Marília Atlético Clube.svg",
    "cbf": "CB 2023, id 20383 (Marilia)",
    "tipo": "image/png",
-   "bytes": 11248
+   "bytes": 11231
   },
   "Maringá": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Escudo_do_Maring%C3%A1_FC_2026.png/120px-Escudo_do_Maring%C3%A1_FC_2026.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
@@ -1556,14 +1503,7 @@
    "fonte": "wikidata",
    "ref": "Q602542 (Foot Ball Club Melgar), FBC Melgar de Arequipa.svg",
    "tipo": "image/png",
-   "bytes": 12732
-  },
-  "Metropolitanos": {
-   "url": "https://thumb.wikimedia.org/wikipedia/pt/thumb/4/44/Metropolitanos_FC.png/120px-Metropolitanos_FC.png?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "fonte": "wikipedia",
-   "ref": "Q6012105 (Metropolitanos Fútbol Club), artigo \"Metropolitanos Fútbol Club\" (pt), Metropolitanos_FC.png",
-   "tipo": "image/png",
-   "bytes": 18663
+   "bytes": 12709
   },
   "Mirassol": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Mirassol_FC_logo.png/120px-Mirassol_FC_logo.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
@@ -1604,13 +1544,6 @@
    "ref": "D 2026, id 62190 (Monte Roraima)",
    "conferido": false
   },
-  "Montevideo City Torque": {
-   "url": "https://thumb.wikimedia.org/wikipedia/pt/thumb/e/e2/Montevideo_City_Torque.png/120px-Montevideo_City_Torque.png?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "fonte": "wikipedia",
-   "ref": "Q48646 (Montevideo City Torque), artigo \"Montevideo City Torque\" (pt), Montevideo_City_Torque.png",
-   "tipo": "image/png",
-   "bytes": 31726
-  },
   "Moto Club": {
    "url": "https://thumb.wikimedia.org/wikipedia/pt/thumb/6/64/Moto_Club_logo.png/120px-Moto_Club_logo.png?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
    "reserva": [
@@ -1650,20 +1583,6 @@
    "ref": "D 2026, id 20050 (Nacional)",
    "conferido": false
   },
-  "Nacional-PAR": {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Logo_del_Club_Nacional_de_Paraguay.png/120px-Logo_del_Club_Nacional_de_Paraguay.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
-   "fonte": "wikidata",
-   "ref": "Q603101 (Club Nacional), Logo del Club Nacional de Paraguay.png",
-   "tipo": "image/png",
-   "bytes": 11701
-  },
-  "Nacional-URU": {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Club_Nacional_de_Football_logo.svg/120px-Club_Nacional_de_Football_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
-   "fonte": "wikidata",
-   "ref": "Q499616 (Club Nacional de Football), Club Nacional de Football logo.svg",
-   "tipo": "image/png",
-   "bytes": 8421
-  },
   "Náutico": {
    "url": "https://thumb.wikimedia.org/wikipedia/pt/thumb/d/de/Simbolo-escudo-nautico.png/120px-Simbolo-escudo-nautico.png?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
    "reserva": [
@@ -1674,13 +1593,6 @@
    "cbf": "B 2026, id 20023 (Náutico)",
    "tipo": "image/png",
    "bytes": 22355
-  },
-  "Naviraiense": {
-   "url": "https://thumb.wikimedia.org/wikipedia/pt/thumb/1/18/CE_Naviraiense_escudo.png/120px-CE_Naviraiense_escudo.png?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "fonte": "wikipedia",
-   "ref": "Q2421932 (Clube Esportivo Naviraiense), artigo \"Clube Esportivo Naviraiense\" (pt), CE_Naviraiense_escudo.png",
-   "tipo": "image/png",
-   "bytes": 17706
   },
   "Noroeste": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Esporte_Clube_Noroeste.svg/120px-Esporte_Clube_Noroeste.svg.png?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -1755,13 +1667,6 @@
    "tipo": "image/png",
    "bytes": 18272
   },
-  "Olimpia": {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Logo_de_Olimpia_2022_PNG_HD.png/120px-Logo_de_Olimpia_2022_PNG_HD.png?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "fonte": "wikipedia",
-   "ref": "Q604589 (Club Olimpia), artigo \"Club Olimpia\" (pt), Logo_de_Olimpia_2022_PNG_HD.png",
-   "tipo": "image/png",
-   "bytes": 11593
-  },
   "Operário-MS": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Operario_Futebol_Clube-MS.svg/120px-Operario_Futebol_Clube-MS.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
    "reserva": [
@@ -1771,7 +1676,7 @@
    "ref": "Q671621 (nome), Operario Futebol Clube-MS.svg",
    "cbf": "D 2026, id 20041 (Operário)",
    "tipo": "image/png",
-   "bytes": 4578
+   "bytes": 4595
   },
   "Operário-MT": {
    "url": "https://conteudo.cbf.com.br/clubes/35079/escudo.jpg",
@@ -1830,17 +1735,6 @@
    "ref": "CB 2026, id 63954 (Pantanal SAF)",
    "conferido": false
   },
-  "Paraná": {
-   "url": "https://thumb.wikimedia.org/wikipedia/pt/thumb/9/9f/Paran%C3%A1_Clube_logo.png/120px-Paran%C3%A1_Clube_logo.png?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "reserva": [
-    "https://conteudo.cbf.com.br/clubes/20015/escudo.jpg"
-   ],
-   "fonte": "wikipedia",
-   "ref": "Q838534 (nome, o mais antigo), artigo \"Paraná Clube\", Paraná_Clube_logo.png",
-   "cbf": "D 2022, id 20015 (Parana)",
-   "tipo": "image/png",
-   "bytes": 16599
-  },
   "Parnahyba": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Escudo_parnahyba.png/120px-Escudo_parnahyba.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
    "reserva": [
@@ -1850,7 +1744,7 @@
    "ref": "Q7139241 (palavras), Escudo parnahyba.png",
    "cbf": "D 2026, id 20429 (Parnahyba)",
    "tipo": "image/png",
-   "bytes": 23045
+   "bytes": 23004
   },
   "Patrocinense": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Patrocinense.png/120px-Patrocinense.png?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -1861,7 +1755,7 @@
    "ref": "Q5136483 (palavras, o mais antigo), artigo \"Clube Atlético Patrocinense\", Patrocinense.png",
    "cbf": "D 2024, id 34146 (Ca Patrocinense)",
    "tipo": "image/png",
-   "bytes": 12525
+   "bytes": 12464
   },
   "Paysandu": {
    "url": "https://thumb.wikimedia.org/wikipedia/pt/thumb/2/2f/PaysanduSC.png/120px-PaysanduSC.png?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -1874,6 +1768,13 @@
    "tipo": "image/png",
    "bytes": 21694
   },
+  "Peñarol": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Escudo_del_Club_Atl%C3%A9tico_Pe%C3%B1arol.svg/120px-Escudo_del_Club_Atl%C3%A9tico_Pe%C3%B1arol.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+   "fonte": "wikidata",
+   "ref": "Q16320 (Club Atlético Peñarol), Escudo del Club Atlético Peñarol.svg",
+   "tipo": "image/png",
+   "bytes": 4313
+  },
   "Penedense": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Penedense-AL.png/120px-Penedense-AL.png?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
    "reserva": [
@@ -1883,7 +1784,7 @@
    "ref": "Q3493830 (nome), artigo \"Sport Club Penedense\", Penedense-AL.png",
    "cbf": "CB 2026, id 35556 (Penedense)",
    "tipo": "image/png",
-   "bytes": 12970
+   "bytes": 13495
   },
   "Petrolina": {
    "url": "https://thumb.wikimedia.org/wikipedia/pt/thumb/c/cf/PetrolinaSFC.png/120px-PetrolinaSFC.png?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -1923,7 +1824,7 @@
    "ref": "Q219120 (palavras), Logo AA Ponte Preta.svg",
    "cbf": "B 2026, id 20037 (Ponte Preta)",
    "tipo": "image/png",
-   "bytes": 12214
+   "bytes": 12197
   },
   "Porto Velho": {
    "url": "https://conteudo.cbf.com.br/clubes/56220/escudo.jpg",
@@ -1975,7 +1876,7 @@
    "ref": "Q204675 (nome), Portuguesa de Desportos.png",
    "cbf": "D 2026, id 63521 (Portuguesa SAF)",
    "tipo": "image/png",
-   "bytes": 14124
+   "bytes": 14082
   },
   "Potiguar de Mossoró": {
    "url": "https://thumb.wikimedia.org/wikipedia/pt/thumb/1/1c/ACDPotiguar.png/120px-ACDPotiguar.png?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -2043,7 +1944,7 @@
    "ref": "Q3058502 (nome, o mais antigo), RealBrasíliaFC.svg",
    "cbf": "D 2024, id 20263 (Real Brasília)",
    "tipo": "image/png",
-   "bytes": 10311
+   "bytes": 10294
   },
   "Real Noroeste": {
    "url": "https://thumb.wikimedia.org/wikipedia/pt/thumb/c/c8/RealNoroesteCFC.png/120px-RealNoroesteCFC.png?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -2055,20 +1956,6 @@
    "cbf": "D 2026, id 21942 (Real Noroeste Capixaba F. C.)",
    "tipo": "image/png",
    "bytes": 36241
-  },
-  "Real Potosí": {
-   "url": "https://thumb.wikimedia.org/wikipedia/pt/thumb/2/2d/Real_Potosi.png/120px-Real_Potosi.png?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "fonte": "wikipedia",
-   "ref": "Q128022 (Club Bamin Real Potosí), artigo \"Club Real Potosí\" (pt), Real_Potosi.png",
-   "tipo": "image/png",
-   "bytes": 32352
-  },
-  "Recoleta": {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Recoleta_Football_Club_logo_Paraguay_official_crest.png/120px-Recoleta_Football_Club_logo_Paraguay_official_crest.png?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "fonte": "wikipedia",
-   "ref": "Q1637661 (Club Deportivo Recoleta), artigo \"Recoleta Football Club\" (pt), Recoleta_Football_Club_logo_Paraguay_official_crest.png",
-   "tipo": "image/png",
-   "bytes": 12936
   },
   "Red Bull Bragantino": {
    "url": "https://thumb.wikimedia.org/wikipedia/pt/thumb/9/9e/RedBullBragantino.png/120px-RedBullBragantino.png?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -2123,7 +2010,7 @@
    "ref": "Q10361605 (nome), Rio Branco-VN.png",
    "cbf": "CB 2025, id 35461 (Rio Branco FC)",
    "tipo": "image/png",
-   "bytes": 12488
+   "bytes": 13233
   },
   "Rio Branco-AC": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Escudorbfc.png/120px-Escudorbfc.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
@@ -2136,6 +2023,13 @@
    "tipo": "image/png",
    "bytes": 15712
   },
+  "Rio Branco-ES": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Logo_Rio_Branco.svg/120px-Logo_Rio_Branco.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+   "fonte": "wikidata",
+   "ref": "Q2508289 (Rio Branco Atlético Clube), Logo Rio Branco.svg",
+   "tipo": "image/png",
+   "bytes": 6113
+  },
   "River": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/R_PIAUI.png/120px-R_PIAUI.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
    "reserva": [
@@ -2146,20 +2040,6 @@
    "cbf": "D 2024, id 20077 (River)",
    "tipo": "image/png",
    "bytes": 10288
-  },
-  "River Plate": {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Club_Atl%C3%A9tico_River_Plate_logo.svg/120px-Club_Atl%C3%A9tico_River_Plate_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
-   "fonte": "wikidata",
-   "ref": "Q15799 (Club Atlético River Plate), Club Atlético River Plate logo.svg",
-   "tipo": "image/png",
-   "bytes": 10748
-  },
-  "Rondoniense": {
-   "url": "https://thumb.wikimedia.org/wikipedia/pt/thumb/a/a1/RondonienseSocialClube.png/120px-RondonienseSocialClube.png?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "fonte": "wikipedia",
-   "ref": "Q25430908 (Rondoniense Social Clube), artigo \"Rondoniense Social Clube\" (pt), RondonienseSocialClube.png",
-   "tipo": "image/png",
-   "bytes": 31221
   },
   "Rosario Central": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/RosarioCentral.png/120px-RosarioCentral.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
@@ -2245,13 +2125,6 @@
    "tipo": "image/png",
    "bytes": 16714
   },
-  "Santos-AP": {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Santos_Futebol_Clube_%28Macap%C3%A1%29_logo.png/120px-Santos_Futebol_Clube_%28Macap%C3%A1%29_logo.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
-   "fonte": "wikidata",
-   "ref": "Q3472988 (Santos Futebol Clube (Macapá)), Santos Futebol Clube (Macapá) logo.png",
-   "tipo": "image/png",
-   "bytes": 5004
-  },
   "São Bernardo": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/S%C3%A3o_Bernardo_FC_2020_crest.png/120px-S%C3%A3o_Bernardo_FC_2020_crest.png?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
    "reserva": [
@@ -2274,13 +2147,6 @@
    "tipo": "image/png",
    "bytes": 19523
   },
-  "São José-AP": {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Logo_of_Sao_JOSE-AP.png/120px-Logo_of_Sao_JOSE-AP.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
-   "fonte": "wikidata",
-   "ref": "Q3487443 (Sociedade Esportiva e Recreativa São José), Logo of Sao JOSE-AP.png",
-   "tipo": "image/png",
-   "bytes": 18558
-  },
   "São José-RS": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Esporte_Clube_S%C3%A3o_Jos%C3%A9_logo.png/120px-Esporte_Clube_S%C3%A3o_Jos%C3%A9_logo.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
    "reserva": [
@@ -2290,7 +2156,7 @@
    "ref": "Q2508225 (nome), Esporte Clube São José logo.png",
    "cbf": "D 2026, id 20319 (São José)",
    "tipo": "image/png",
-   "bytes": 21121
+   "bytes": 20104
   },
   "São José-SP": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/S%C3%A3o_Jos%C3%A9_simbolo.png/120px-S%C3%A3o_Jos%C3%A9_simbolo.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
@@ -2375,20 +2241,6 @@
    "tipo": "image/png",
    "bytes": 14129
   },
-  "Sertãozinho": {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Sert%C3%A3ozinho_Futebol_Clube.svg/120px-Sert%C3%A3ozinho_Futebol_Clube.svg.png?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "fonte": "wikipedia",
-   "ref": "Q2422440 (Sertãozinho Futebol Clube), artigo \"Sertãozinho Futebol Clube\" (pt), Sertãozinho_Futebol_Clube.svg",
-   "tipo": "image/png",
-   "bytes": 15256
-  },
-  "Sobradinho": {
-   "url": "https://thumb.wikimedia.org/wikipedia/pt/thumb/b/b5/SobradinhoEC.png/120px-SobradinhoEC.png?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "fonte": "wikipedia",
-   "ref": "Q652528 (Sobradinho Esporte Clube), artigo \"Sobradinho Esporte Clube\" (pt), SobradinhoEC.png",
-   "tipo": "image/png",
-   "bytes": 26793
-  },
   "Sousa": {
    "url": "https://conteudo.cbf.com.br/clubes/20390/escudo.jpg",
    "fonte": "cbf",
@@ -2400,20 +2252,6 @@
    "fonte": "cbf",
    "ref": "B 2026, id 20010 (Sport Recife)",
    "conferido": false
-  },
-  "Sport Huancayo": {
-   "url": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/0c/Sport_Huancayo.svg/120px-Sport_Huancayo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "fonte": "wikipedia",
-   "ref": "Q602987 (Club Social y Deportivo Sport Huancayo), artigo \"Sport Huancayo\" (en), Sport_Huancayo.svg",
-   "tipo": "image/png",
-   "bytes": 13455
-  },
-  "Taubaté": {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Escudo_do_Esporte_Clube_Taubat%C3%A9.svg/120px-Escudo_do_Esporte_Clube_Taubat%C3%A9.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
-   "fonte": "wikidata",
-   "ref": "Q5399139 (Esporte Clube Taubaté), Escudo do Esporte Clube Taubaté.svg",
-   "tipo": "image/png",
-   "bytes": 16281
   },
   "Tirol": {
    "url": "https://conteudo.cbf.com.br/clubes/62217/escudo.jpg",
@@ -2495,13 +2333,6 @@
    "tipo": "image/png",
    "bytes": 23332
   },
-  "União São João": {
-   "url": "https://thumb.wikimedia.org/wikipedia/pt/thumb/8/83/Uni%C3%A3o_S%C3%A3o_Jo%C3%A3o.png/120px-Uni%C3%A3o_S%C3%A3o_Jo%C3%A3o.png?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "fonte": "wikipedia",
-   "ref": "Q2329137 (União São João Esporte Clube), artigo \"União São João Esporte Clube\" (pt), União_São_João.png",
-   "tipo": "image/png",
-   "bytes": 28020
-  },
   "União-MT": {
    "url": "https://thumb.wikimedia.org/wikipedia/pt/thumb/2/28/Uni%C3%A3oRondon%C3%B3polis.png/120px-Uni%C3%A3oRondon%C3%B3polis.png?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
    "reserva": [
@@ -2519,13 +2350,6 @@
    "ref": "Q2308911 (Club Deportivo Universidad Católica del Ecuador), UCatólica.png",
    "tipo": "image/png",
    "bytes": 7556
-  },
-  "Universidad de Chile": {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Emblema_del_Club_Universidad_de_Chile.png/120px-Emblema_del_Club_Universidad_de_Chile.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
-   "fonte": "wikidata",
-   "ref": "Q737753 (Club Universidad de Chile), Emblema del Club Universidad de Chile.png",
-   "tipo": "image/png",
-   "bytes": 16501
   },
   "Universitario": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Logo_oficial_de_Universitario.png/120px-Logo_oficial_de_Universitario.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
@@ -2568,6 +2392,13 @@
    "tipo": "image/png",
    "bytes": 13847
   },
+  "Vélez Sarsfield": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Escudo_del_Club_Atl%C3%A9tico_V%C3%A9lez_Sarsfield.svg/120px-Escudo_del_Club_Atl%C3%A9tico_V%C3%A9lez_Sarsfield.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+   "fonte": "wikidata",
+   "ref": "Q215163 (Club Atlético Vélez Sársfield), Escudo del Club Atlético Vélez Sarsfield.svg",
+   "tipo": "image/png",
+   "bytes": 10797
+  },
   "Velo Clube": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Escudo_Oficial_da_Associa%C3%A7%C3%A3o_Esportiva_Velo_Clube_Rioclarense.svg/120px-Escudo_Oficial_da_Associa%C3%A7%C3%A3o_Esportiva_Velo_Clube_Rioclarense.svg.png?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
    "reserva": [
@@ -2599,7 +2430,7 @@
    "ref": "Q687712 (palavras), Villa Nova AC (Estr) - MG.svg",
    "cbf": "CB 2024, id 20083 (Villa Nova A.c.)",
    "tipo": "image/png",
-   "bytes": 10868
+   "bytes": 10885
   },
   "Vitória": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Esporte_Clube_Vit%C3%B3ria_%282024%29.svg/120px-Esporte_Clube_Vit%C3%B3ria_%282024%29.svg.png?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -2664,48 +2495,61 @@
   }
  },
  "sem": {
-  "Andraus": "wikipedia: https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Clube_Andraus_Brasil_Ltda_%282019%29.png/120px-Clube_Andraus_Brasil_Ltda_%282019%29.png?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail não respondeu com imagem (HTTP 429 text/html; charset=utf-8 0 B)",
-  "Atlético Piauiense": "Q131743681 Clube Atlético Piauiense: fora de PI",
-  "Barcelona-BA": "Q4859851 Barcelona Esporte Clube; Q30939011 Barcelona Futebol Clube; Q9648482 Barcelona Esportivo Capela; Q10335297 Nacional Foot-Ball Club; Q106325458 Feira Forte Club; Q16496820 Clube Atlético Barcelona: fora de BA",
-  "Barcelona-ECU": "wikidata: https://commons.wikimedia.org/wiki/Special:FilePath/Barcelona%20Sporting%20Club%20(Guayaquil%2C%20Ecuador)%20logo.svg?width=120 não respondeu com imagem (HTTP 429 text/html; charset=utf-8 0 B)",
-  "Bataguassu": "Q5399092 Esporte Clube Corinthians de Bataguassu; Q137325538 Associação Atlética Bataguassu: fora de MS",
-  "Capitão Poço": "Q108305484 Capitão Poço Esporte Clube: fora de PA",
-  "Carlos Renaux": "wikipedia: https://thumb.wikimedia.org/wikipedia/pt/thumb/f/f1/CACarlos_Renaux.png/120px-CACarlos_Renaux.png?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail não respondeu com imagem (HTTP 429 text/html; charset=utf-8 0 B)",
-  "Centro Oeste": "Q114045942 Centro Oeste Futebol Clube: fora de GO",
-  "Cerro Porteño": "wikidata: https://commons.wikimedia.org/wiki/Special:FilePath/Escudo%20del%20Club%20Cerro%20Porte%C3%B1o.svg?width=120 não respondeu com imagem (HTTP 429 text/html; charset=utf-8 0 B)",
-  "Corumbaense": "wikipedia: https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Escudo_do_Corumbaense_FC.png/120px-Escudo_do_Corumbaense_FC.png?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail não respondeu com imagem (HTTP 429 text/html; charset=utf-8 0 B)",
-  "Coruripe": "wikipedia: https://thumb.wikimedia.org/wikipedia/pt/thumb/b/b4/EscudoAACoruripe.png/120px-EscudoAACoruripe.png?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail não respondeu com imagem (HTTP 429 text/html; charset=utf-8 0 B)",
-  "Costa Rica": "wikipedia: https://thumb.wikimedia.org/wikipedia/pt/thumb/d/d4/CostaRicaEC.png/120px-CostaRicaEC.png?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail não respondeu com imagem (HTTP 429 text/html; charset=utf-8 0 B)",
-  "Esporte": "Q35933 Sport Club Corinthians Paulista; Q198032 Esporte Clube Bahia; Q274465 Esporte Clube Vitória; Q910453 Esporte Clube Juventude; Q1274296 Esporte Clube Santo André; Q2631312 Esporte Clube XV de Novembro; Q2986008 Esporte Clube São Bento; Q2506413 Esporte Clube Pelotas; Q2627402 Esporte Clube Noroeste; Q762353 Esporte Clube Novo Hamburgo; Q4381286 Esporte Clube Internacional; Q2508225 Esporte Clube São José; Q598834 Criciúma Esporte Clube; Q188277 Cruzeiro Esporte Clube; Q188841 Fortaleza Esporte Clube; Q816779 Goiás Esporte Clube: fora de PB",
-  "Estudiantes": "wikidata: https://commons.wikimedia.org/wiki/Special:FilePath/Estudiantes%20de%20la%20Plata%20crest%20(2025).svg?width=120 não respondeu com imagem (HTTP 429 text/html; charset=utf-8 0 B)",
-  "Foz do Iguaçu": "Q7208003 Auritânia Foz do Iguaçu Futebol Clube; Q10284405 Foz Futsal: fora de PR",
-  "Galo Maringá": "wikidata: https://commons.wikimedia.org/wiki/Special:FilePath/Galo%20maringa%20vetor%20(1).png?width=120 não respondeu com imagem (HTTP 429 text/html; charset=utf-8 0 B)",
-  "Gramadense": "Q133271735 Centro Esportivo Gramadense: fora de RS",
-  "Guaraní-PAR": "wikipedia: https://thumb.wikimedia.org/wikipedia/pt/thumb/7/7f/ClubGuaran%C3%AD.png/120px-ClubGuaran%C3%AD.png?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail não respondeu com imagem (HTTP 429 text/html; charset=utf-8 0 B)",
-  "Guarany-SE": "wikipedia: https://thumb.wikimedia.org/wikipedia/pt/thumb/4/4b/AAGuarany.png/120px-AAGuarany.png?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail não respondeu com imagem (HTTP 429 text/html; charset=utf-8 0 B)",
-  "Guayaquil City": "wikipedia: https://thumb.wikimedia.org/wikipedia/pt/thumb/6/6b/Escudo_Guayaquil_City.png/120px-Escudo_Guayaquil_City.png?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail não respondeu com imagem (HTTP 429 text/html; charset=utf-8 0 B)",
-  "Instituto": "wikidata: https://commons.wikimedia.org/wiki/Special:FilePath/Escudo%20Instituto%20ACC%20optimizado%20165.svg?width=120 não respondeu com imagem (HTTP 429 text/html; charset=utf-8 0 B)",
-  "Iporá": "wikipedia: https://thumb.wikimedia.org/wikipedia/pt/thumb/b/b6/IporaEC.png/120px-IporaEC.png?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail não respondeu com imagem (HTTP 429 text/html; charset=utf-8 0 B)",
-  "Jaguar": "Q114367469 Associação Desportiva Jaboatão dos Guararapes: fora de PE",
-  "Lanús": "wikidata: https://commons.wikimedia.org/wiki/Special:FilePath/Escudo%20de%20Lan%C3%BAs%20(sin%20estrellas).svg?width=120 não respondeu com imagem (HTTP 429 text/html; charset=utf-8 0 B)",
-  "Libertad-ECU": "wikipedia: https://thumb.wikimedia.org/wikipedia/pt/thumb/b/b8/Libertad_FC_Ecuador.png/120px-Libertad_FC_Ecuador.png?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail não respondeu com imagem (HTTP 429 text/html; charset=utf-8 0 B)",
-  "Luminense": "wikipedia: https://thumb.wikimedia.org/wikipedia/pt/thumb/7/7f/Oie_6JdHBQFezmxm.png/120px-Oie_6JdHBQFezmxm.png?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail não respondeu com imagem (HTTP 429 text/html; charset=utf-8 0 B)",
-  "Maranguape": "wikipedia: https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Escudo_do_Maranguape_com_Estrelas.png/120px-Escudo_do_Maranguape_com_Estrelas.png?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail não respondeu com imagem (HTTP 429 text/html; charset=utf-8 0 B)",
-  "Monsoon": "Q113374573 Monsoon Futebol Clube: fora de RS",
-  "North": "Q114555493 North Esporte Clube; Q10276625 Estrela do Norte Esporte Clube: fora de MG",
-  "Ñublense": "wikidata: https://commons.wikimedia.org/wiki/Special:FilePath/%C3%91ublense.png?width=120 não respondeu com imagem (HTTP 429 text/html; charset=utf-8 0 B)",
+  "Andraus": "nenhum clube de BRA na busca por Andraus",
+  "Atlético Piauiense": "Q131743681 Clube Atlético Piauiense: sem logotipo ou fora de PI",
+  "Barcelona-BA": "nenhum clube de BRA na busca por Barcelona",
+  "Bataguassu": "nenhum clube de BRA na busca por Bataguassu",
+  "Capitão Poço": "Q108305484 Capitão Poço Esporte Clube: sem logotipo ou fora de PA",
+  "Carabobo": "Q1035297 Carabobo Fútbol Club; Q29665611 Carabobo Fútbol Club: sem logotipo ou fora de VEN",
+  "Carlos Renaux": "Q2980317 Clube Atlético Carlos Renaux: sem logotipo ou fora de SC",
+  "Centro Oeste": "Q114045942 Centro Oeste Futebol Clube: sem logotipo ou fora de GO",
+  "Colo-Colo": "Q207373 Club Social y Deportivo Colo-Colo; Q5147797 Club Social y Deportivo Colo-Colo B: sem logotipo ou fora de CHI",
+  "Coquimbo Unido": "Q2407595 Club de Deportes Coquimbo Unido: sem logotipo ou fora de CHI",
+  "Corumbaense": "Q2998149 Corumbaense Futebol Clube: sem logotipo ou fora de MS",
+  "Coruripe": "Q2868223 Associação Atlética Coruripe: sem logotipo ou fora de AL",
+  "Costa Rica": "nenhum clube de BRA na busca por Costa Rica",
+  "Deportivo La Guaira": "Q628860 Real Esppor Club; Q25413227 Deportivo La Guaira Fútbol Club; Q27961390 Deportivo La Guaira B: sem logotipo ou fora de VEN",
+  "Deportivo Táchira": "Q178378 Deportivo Táchira Fútbol Club; Q29657907 Deportivo Táchira Fútbol Club; Q8354898 Deportivo Táchira \"B\": sem logotipo ou fora de VEN",
+  "Desportiva Aracaju": "nada na busca por Desportiva Aracaju",
+  "Foz do Iguaçu": "Q7208003 Auritânia Foz do Iguaçu Futebol Clube: sem logotipo ou fora de PR",
+  "Gramadense": "nada na busca por Gramadense",
+  "Guaraní-PAR": "Q605044 Club Guaraní; Q126079191 Club Guaraní de Fram; Q106668187 Club Guaraní: sem logotipo ou fora de PAR",
+  "Guarany-SE": "Q2565016 Guarany Sporting Club; Q1976519 Guarany Futebol Clube; Q7579330 Sport Club Guarany; Q3118768 Guarany Atlético Clube; Q5613938 Guarany Futebol Clube (Camaquã): sem logotipo ou fora de SE",
+  "Guayaquil City": "Q5136217 Guayaquil City F.C.; Q105823321 Guayaquil City Fútbol Club Femenino: sem logotipo ou fora de ECU",
+  "Gurupi": "Q4152511 Gurupi Esporte Clube: sem logotipo ou fora de TO",
+  "Iporá": "Q10303505 Iporá Esporte Clube: sem logotipo ou fora de GO",
+  "Jaguar": "nenhum clube de BRA na busca por Jaguar",
+  "Jataiense": "nada na busca por Jataiense",
+  "Libertad-ECU": "nenhum clube de ECU na busca por Libertad Fútbol Club Loja / Libertad",
+  "Linense": "Q5136479 Clube Atlético Linense: sem logotipo ou fora de SP",
+  "Luminense": "nenhum clube de BRA na busca por Luminense",
+  "Macará": "Q249636 Club Social y Deportivo Macará: sem logotipo ou fora de ECU",
+  "Maranguape": "Q3287445 Maranguape Futebol Clube; Q10324919 Maranguape Sport Club: sem logotipo ou fora de CE",
+  "Metropolitanos": "Q6012105 Metropolitanos Fútbol Club; Q52092167 Metropolitanos Fútbol Club B: sem logotipo ou fora de VEN",
+  "Monsoon": "nenhum clube de BRA na busca por Monsoon",
+  "Montevideo City Torque": "Q48646 Montevideo City Torque: sem logotipo ou fora de URU",
+  "Nacional-PAR": "nenhum clube de PAR na busca por Club Nacional Asunción / Nacional",
+  "Naviraiense": "Q2421932 Clube Esportivo Naviraiense: sem logotipo ou fora de MS",
+  "North": "nenhum clube de BRA na busca por North",
   "Oeirense": "nenhum clube de BRA na busca por Oeirense",
+  "Olimpia": "Q604589 Club Olimpia; Q114904668 Club Olimpia (futebol feminino); Q5774508 Club Olimpia (baloncesto); Q5774506 Club Olimpia (Itá); Q130101125 Club Olimpia: sem logotipo ou fora de PAR",
   "Parintins": "nenhum clube de BRA na busca por Parintins",
-  "Peñarol": "wikidata: https://commons.wikimedia.org/wiki/Special:FilePath/Escudo%20del%20Club%20Atl%C3%A9tico%20Pe%C3%B1arol.svg?width=120 não respondeu com imagem (HTTP 429 text/html; charset=utf-8 0 B)",
   "QFC": "nenhum clube de BRA na busca por QFC",
-  "Quixadá": "wikipedia: https://thumb.wikimedia.org/wikipedia/pt/thumb/d/d8/Quixada_logo.png/120px-Quixada_logo.png?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail não respondeu com imagem (HTTP 429 text/html; charset=utf-8 0 B)",
-  "Rio Branco-ES": "wikidata: https://commons.wikimedia.org/wiki/Special:FilePath/Logo%20Rio%20Branco.svg?width=120 não respondeu com imagem (HTTP 429 text/html; charset=utf-8 0 B)",
-  "Samambaia": "wikipedia: https://thumb.wikimedia.org/wikipedia/pt/thumb/a/a2/Samambaia_Futebol_Clube_escudo.png/120px-Samambaia_Futebol_Clube_escudo.png?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail não respondeu com imagem (HTTP 429 text/html; charset=utf-8 0 B)",
-  "Santa Cruz-AC": "Q508440 Santa Cruz Futebol Clube; Q5510505 Futebol Clube Santa Cruz; Q4407859 Sport Club Santa Cruz; Q7419428 Santa Cruz Recreativo Esporte Clube; Q9633643 Associação Atlética Santa Cruz; Q10367800 Santa Cruz Futebol Clube (Rio Grande do Norte); Q10373882 Sport Clube Santa Cruz (Estância); Q7419416 Santa Cruz Futebol Clube (Rio de Janeiro): fora de AC",
-  "Sport Sinop": "Q107349549 Clube Sport Sinop: fora de MT",
-  "Sportivo Trinidense": "wikipedia: https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Club_Sportivo_Trinidense.svg/120px-Club_Sportivo_Trinidense.svg.png?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail não respondeu com imagem (HTTP 429 text/html; charset=utf-8 0 B)",
-  "Vélez Sarsfield": "wikidata: https://commons.wikimedia.org/wiki/Special:FilePath/Escudo%20del%20Club%20Atl%C3%A9tico%20V%C3%A9lez%20Sarsfield.svg?width=120 não respondeu com imagem (HTTP 429 text/html; charset=utf-8 0 B)",
-  "Vilavelhense": "wikipedia: https://thumb.wikimedia.org/wikipedia/pt/thumb/d/d3/Vilavelhense_VV.png/120px-Vilavelhense_VV.png?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail não respondeu com imagem (HTTP 429 text/html; charset=utf-8 0 B)",
+  "Quixadá": "Q785141 Quixadá Futebol Clube: sem logotipo ou fora de CE",
+  "Recoleta": "nenhum clube de PAR na busca por Recoleta",
+  "Rondoniense": "Q25430908 Rondoniense Social Clube: sem logotipo ou fora de RO",
+  "Samambaia": "Q10367202 Samambaia Futebol Clube: sem logotipo ou fora de DF",
+  "Santa Cruz-AC": "Q508440 Santa Cruz Futebol Clube: sem logotipo ou fora de AC",
+  "Santos-AP": "Q80955 Santos Futebol Clube: sem logotipo ou fora de AP",
+  "São José-AP": "Q749603 São José Esporte Clube: sem logotipo ou fora de AP",
+  "Sertãozinho": "Q2422440 Sertãozinho Futebol Clube; Q3392447 Sertãozinho Hóquei Clube; Q18484525 Sertãozinho Futsal Clube: sem logotipo ou fora de SP",
+  "Sobradinho": "Q652528 Sobradinho Esporte Clube: sem logotipo ou fora de DF",
+  "Sport Huancayo": "Q602987 Club Social y Deportivo Sport Huancayo: sem logotipo ou fora de PER",
+  "Sport Sinop": "nada na busca por Sport Sinop",
+  "Sportivo Trinidense": "Q2980011 Club Sportivo Trinidense: sem logotipo ou fora de PAR",
+  "Taubaté": "Q20716754 Handebol Taubaté: sem logotipo ou fora de SP",
+  "União São João": "Q2329137 União São João Esporte Clube: sem logotipo ou fora de SP",
+  "Vilavelhense": "Q3558380 Vilavelhense Futebol Clube: sem logotipo ou fora de ES",
   "Vitória das Tabocas": "nada na busca por Vitória das Tabocas"
  }
 }

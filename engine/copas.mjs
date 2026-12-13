@@ -467,7 +467,10 @@ function sulAmericana(prep, rnd, rndD, registrar) {
   S.pos = new Int16Array(n).fill(-1); S.pts = new Int16Array(n);
   ev.fase1 = Object.values(E.fase1).flat();
   S.passar(prep.s.fase1);
-  const venc = Object.values(E.fase1).flatMap(doPais => sortearPares(doPais, rndD).map(([a, b]) => S.jogar(a, b, 'unico', 'fase1').vencedor));
+  // Fase 1 entre clubes do mesmo país: jogo único de 2023 a 2026, ida e volta em 2027 (vale o
+  // que a definição da competição disser). Quem decide em casa sai do sorteio dos pares.
+  const tipoDaFase1 = prep.comp.fases.find(f => f.id === 'fase1').jogos;
+  const venc = Object.values(E.fase1).flatMap(doPais => sortearPares(doPais, rndD).map(([a, b]) => S.jogar(a, b, tipoDaFase1, 'fase1').vencedor));
   const daLib = L.desce.grupos.map(i => m[i]);
   ev.grupos = E.grupos.concat(venc, daLib);
   const { T, chave, ordens } = faseDeGrupos(S, ev.grupos, daLib, prep.s.grupos, 'grupos');

@@ -304,7 +304,7 @@ const COMO = {
   serieD: () => 'Passam os quatro primeiros de cada grupo. Na 2ª fase os grupos vizinhos se cruzam: o 1º de um enfrenta o 4º do outro, e o 2º enfrenta o 3º. A 3ª fase e as oitavas seguem chave fixa; nas quartas os oito são reordenados pela campanha (1º × 8º, 4º × 5º, 2º × 7º e 3º × 6º). Sobem os quatro semifinalistas e os dois vencedores do playoff entre os eliminados das quartas. Tudo em ida e volta: decide em casa a melhor campanha e empate vai aos pênaltis.',
   copaDoBrasil: () => 'São 40 clubes na 1ª fase, já sorteada pela CBF; os 20 vencedores encontram outros 60 na 2ª, oito entram na 3ª e os 20 da Série A, na 5ª. Até a 4ª fase, jogo único contra um adversário próximo (a até 800 km, sorteado a cada temporada; na 2ª fase, sem clube do mesmo estado nem dois da Série B; na 3ª, os oito que entram nela mandam o jogo). Na 5ª, os 16 mais bem colocados no ranking da CBF enfrentam os outros 16. Ida e volta até a semifinal e final em jogo único. Os adversários abaixo, da 2ª fase em diante, são os prováveis, não os certos.',
   libertadores: () => 'Três fases preliminares em ida e volta levam quatro clubes aos grupos, onde 28 já estão. Passam os dois primeiros de cada grupo; nas oitavas o líder de um grupo enfrenta o vice de outro, por sorteio, e decide em casa. Final em jogo único. Os terceiros de grupo e os eliminados da Fase 3 descem para a Sul-Americana.',
-  sulAmericana: () => 'Oito países fazem a Fase 1 em confrontos nacionais de jogo único; Brasil e Argentina entram nos grupos. Só o líder de cada grupo vai direto às oitavas: o vice enfrenta, no playoff, um terceiro de grupo da Libertadores. Final em jogo único.'
+  sulAmericana: comp => `Oito países fazem a Fase 1 em confrontos nacionais ${comp.fases.find(f => f.id === 'fase1')?.jogos === 'idaVolta' ? 'de ida e volta (até 2026 era jogo único)' : 'de jogo único'}; Brasil e Argentina entram nos grupos. Só o líder de cada grupo vai direto às oitavas: o vice enfrenta, no playoff, um terceiro de grupo da Libertadores. Final em jogo único.`
 };
 const NOME_FASE = { quartas: 'Quartas', semis: 'Semifinal', semi: 'Semifinal', final: 'Final', playoff: 'Playoff de acesso', acesso: 'Playoff de acesso', quadrangular: 'Quadrangular', fase2: '2ª fase', fase3: '3ª fase', oitavas: 'Oitavas', grupos: 'Fase de grupos' };
 // O nome da fase: o que a competição dá (copas) ou o geral.
@@ -561,13 +561,13 @@ function Classificacao({ comp, favorito }) {
   // copas: quem entra em cada fase e, nas continentais, os potes dos grupos
   const E = comp.entradas || {}, nomeFase = id => comp.fases?.find(f => f.id === id)?.nome || ({ fase1: 'Fase 1', fase2: 'Fase 2', fase3: 'Fase 3', grupos: 'Fase de grupos' })[id] || id;
   const listas = Object.entries(E).map(([id, v]) => [id, Array.isArray(v) ? v : Object.values(v).flat()]);
-  const lista = L => <div className="lista-clubes">{L.map(t => <div key={t} className={t === favorito ? 'favorito' : ''}><Nome t={t} />{comp.potes?.ordem[t] ? <span className="apagado pequeno"> {comp.potes.ordem[t]}º</span> : null}</div>)}</div>;
+  const lista = L => <div className="lista-clubes">{L.map(t => <div key={t} className={t === favorito ? 'favorito' : ''}><Nome t={t} />{comp.potes?.ordem[t] && comp.potes.ordem[t] <= (comp.potes.ate ?? Infinity) ? <span className="apagado pequeno"> {comp.potes.ordem[t]}º</span> : null}</div>)}</div>;
   let potes = null;
   if (comp.potes && comp.formato === 'libertadores') {
     const P = potesProvaveis(comp), nG = (P.length + 4) / 4;
     potes = (<>
       <h2>Potes prováveis do sorteio dos grupos</h2>
-      <p>O campeão de 2026 ({comp.potes.campeao}) à frente e os demais que entram direto pela posição no ranking da Conmebol ({comp.potes.fonte}, {dataBR(comp.potes.publicadoEm)}); ao lado do nome, a posição. Quem não tem posição entra atrás, em ordem sorteada; os quatro que passam da Fase 3 fecham o pote 4. Sem dois clubes do mesmo país no grupo, a não ser os que vêm da Fase 3.</p>
+      <p>O campeão de 2026 ({comp.potes.campeao}) à frente e os demais que entram direto pela posição no ranking da Conmebol ({comp.potes.fonte}, {dataBR(comp.potes.publicadoEm)}); ao lado do nome, a posição{comp.potes.ate ? `, até o ${comp.potes.ate}º` : ''}. Quem vem depois entra na ordem dos potes que a imprensa montou e, sem ela, atrás de todos, em ordem sorteada; os quatro que passam da Fase 3 fecham o pote 4. Sem dois clubes do mesmo país no grupo, a não ser os que vêm da Fase 3.</p>
       <div className="cartoes estreitos">{[0, 1, 2, 3].map(k => (
         <div className="cartao" key={k}><h3>Pote {k + 1}</h3>{lista(P.slice(k * nG, k < 3 ? (k + 1) * nG : undefined))}{k === 3 && <p className="pequeno apagado" style={{ margin: '4px 0 0' }}>+ os 4 que passam da Fase 3</p>}</div>
       ))}</div>

@@ -1504,6 +1504,40 @@ Pedido do dono: atualizar já com o que é conhecido, sem esperar o sorteio das 
   da 1ª fase da Sul-Americana. O ranking da Conmebol de 2027 ainda não saiu; os potes seguem pelo
   de 15/12/2025.
 
+### Revisão de 13/12 (tarde): classificados país por país, potes pela projeção de 2027, Fase 1 da Sul-Americana em ida e volta
+
+Pedido do dono: rever os já classificados (a Argentina fechou os seis da Sul-Americana) e os
+potes de cada fase (o Grêmio deve ir ao pote 2). Substitui o que a seção acima deixou como vaga.
+
+- **Classificados.** Libertadores com 43 dos 47 nomes; Fase 1 da Sul-Americana com 29 dos 32.
+  Argentina na Sul-Americana: Gimnasia La Plata, Vélez Sarsfield, Instituto, Lanús, Estudiantes e
+  Barracas Central. Bolívia, Paraguai, Peru, Uruguai e Venezuela fecharam inteiros.
+- **Quatro trocas sobre a versão da manhã.** Peru: Sport Huancayo é o Peru 3 (Fase 2) e Melgar o
+  Peru 4 (Fase 1), e não o contrário. Paraguai: Libertad na Fase 2, Recoleta na Fase 1. Venezuela:
+  Carabobo campeão (grupos), Deportivo Táchira na Fase 2, Deportivo La Guaira na Fase 1. Bolívia 3:
+  The Strongest.
+- **Em aberto, três decisões, sete vagas.** Equador 3 (Aucas ou LDU, última rodada em 13/12: o 3º
+  vai à Fase 2 da Libertadores, o 4º à Sul-Americana). Colômbia (final Santa Fe × Bucaramanga,
+  volta em 16/12: o campeão vai aos grupos; com o Santa Fe campeão, América de Cali na Fase 2 e
+  Bucaramanga na Sul-Americana; com o Bucaramanga, Santa Fe na Fase 2 e América na Sul-Americana).
+  Chile 4 (Universidad Católica × Everton, em 14/12 ou 17/12, as fontes divergem: quem ganha vai à
+  Fase 2, quem perde à Sul-Americana).
+- **Potes.** O ranking da Conmebol de 2027 ainda não foi publicado. Entra a projeção não oficial
+  de 12/12 (`fontes/ranking_conmebol.json`, 50 primeiros), no lugar do ranking de 15/12/2025. Da
+  51ª posição em diante a projeção não mostra número: vale a ordem dos potes que a imprensa
+  argentina montou (campo `depois`), e a tela só imprime posição até a 50ª (`potes.ate`). Trocar
+  pelo ranking oficial quando sair, e apagar o `depois`.
+- **Grêmio no pote 2.** Pela projeção é o 18º; em 2025 era o 9º. Pote 1: Palmeiras (campeão),
+  Flamengo, Boca Juniors, River Plate, Peñarol, Fluminense, Independiente del Valle, Olimpia.
+  Pote 2: Grêmio, Bolívar, Cruzeiro, Colo-Colo, Universitario, Junior, Rosario Central,
+  Universidad de Chile. Bahia no pote 3. Athletico-PR e Santos cabeças na Fase 2.
+- **Sul-Americana, Fase 1 em ida e volta.** Em 2027 o confronto nacional tem dois jogos (era jogo
+  único de 2023 a 2026). `definicoes.json` passa a dizer `idaVolta` e o motor lê o tipo da
+  definição em vez de fixar jogo único. Uma data de jogo a mais no caminho: 17 datas até a final.
+- **Efeito nos brasileiros.** Grêmio: passar do grupo 65,5% → 62,3%, título 3,3% → 3,0%. Bahia:
+  passar do grupo 76,6% → 74,2%. Os demais mudam menos de 1,5 ponto em passar do grupo e menos de
+  0,5 ponto em título. Na Sul-Americana, passar do grupo cai de 1 a 3 pontos para os seis.
+
 ## Ordem do trabalho
 
 1. Feito em 03/12: este registro e a sonda de fontes.
