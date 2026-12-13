@@ -28,7 +28,7 @@ VAZIAS = {'img', 'br', 'hr', 'input', 'meta', 'link', 'wbr', 'col', 'source'}
 # Cada papel com os títulos possíveis, na ordem em que são tentados: os nomes das páginas mudaram
 # com o formato. Libertadores até 2016: "first stage" (prévia), "second stage" (os grupos) e
 # "knockout stages". Sul-Americana até 2020: sem grupos, com "second stage" (papel `segunda`).
-def paginas(copa, a):
+def paginas_de(copa, a):
     if copa == 'lib':
         if a >= 2017:
             return [('principal', [f'{a} Copa Libertadores']), ('preliminar', [f'{a} Copa Libertadores qualifying stages']),
@@ -318,7 +318,7 @@ if __name__ == '__main__':
     for copa in a.copas.split(','):
         for ano in range(int(a0), int(a1) + 1):
             jogos, eqs, paginas, cabs = [], [], [], []
-            for papel, titulos in paginas(copa, ano):
+            for papel, titulos in paginas_de(copa, ano):
                 html, real = None, None
                 for titulo in titulos:
                     html, real = ler(titulo)
