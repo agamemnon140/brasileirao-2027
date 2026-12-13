@@ -2,6 +2,7 @@
 """Coletor das copas continentais (Libertadores e Sul-Americana) na Wikipédia em inglês.
 
   python3 scripts/coleta/conmebol_wikipedia.py --anos 2022-2026
+  python3 scripts/coleta/conmebol_wikipedia.py --anos 2016-2021     (para o ranking da Conmebol)
 
 Por que a Wikipédia: o portal de jogos da Conmebol recusa a leitura direta e o site
 institucional só entrega os últimos 11 jogos de cada copa (docs/DECISOES.md, sonda de
@@ -24,12 +25,20 @@ API = 'https://en.wikipedia.org/w/api.php'
 UA = 'brasileirao-2027-coleta/1.0 (https://github.com/agamemnon140/brasileirao-2027)'
 VAZIAS = {'img', 'br', 'hr', 'input', 'meta', 'link', 'wbr', 'col', 'source'}
 
-PAGINAS = {
-    'lib': lambda a: [('principal', f'{a} Copa Libertadores'), ('preliminar', f'{a} Copa Libertadores qualifying stages'),
-                      ('grupos', f'{a} Copa Libertadores group stage'), ('finais', f'{a} Copa Libertadores final stages')],
-    'sula': lambda a: [('principal', f'{a} Copa Sudamericana'), ('preliminar', f'{a} Copa Sudamericana first stage'),
-                       ('grupos', f'{a} Copa Sudamericana group stage'), ('finais', f'{a} Copa Sudamericana final stages')],
-}
+# Cada papel com os títulos possíveis, na ordem em que são tentados: os nomes das páginas mudaram
+# com o formato. Libertadores até 2016: "first stage" (prévia), "second stage" (os grupos) e
+# "knockout stages". Sul-Americana até 2020: sem grupos, com "second stage" (papel `segunda`).
+def paginas(copa, a):
+    if copa == 'lib':
+        if a >= 2017:
+            return [('principal', [f'{a} Copa Libertadores']), ('preliminar', [f'{a} Copa Libertadores qualifying stages']),
+                    ('grupos', [f'{a} Copa Libertadores group stage']), ('finais', [f'{a} Copa Libertadores final stages'])]
+        return [('principal', [f'{a} Copa Libertadores']), ('preliminar', [f'{a} Copa Libertadores first stage']),
+                ('grupos', [f'{a} Copa Libertadores second stage', f'{a} Copa Libertadores group stage']),
+                ('finais', [f'{a} Copa Libertadores final stages', f'{a} Copa Libertadores knockout stages', f'{a} Copa Libertadores knockout stage'])]
+    meio = [('grupos', [f'{a} Copa Sudamericana group stage'])] if a >= 2021 else [('segunda', [f'{a} Copa Sudamericana second stage'])]
+    return [('principal', [f'{a} Copa Sudamericana']), ('preliminar', [f'{a} Copa Sudamericana first stage'])] + meio + \
+           [('finais', [f'{a} Copa Sudamericana final stages', f'{a} Copa Sudamericana knockout stages', f'{a} Copa Sudamericana knockout stage'])]
 
 
 def ler(titulo, tentativas=4):
@@ -309,11 +318,15 @@ if __name__ == '__main__':
     for copa in a.copas.split(','):
         for ano in range(int(a0), int(a1) + 1):
             jogos, eqs, paginas, cabs = [], [], [], []
-            for papel, titulo in PAGINAS[copa](ano):
-                html, real = ler(titulo)
-                time.sleep(1.0)
+            for papel, titulos in paginas(copa, ano):
+                html, real = None, None
+                for titulo in titulos:
+                    html, real = ler(titulo)
+                    time.sleep(1.0)
+                    if html is not None:
+                        break
                 if html is None:
-                    print(f'::warning::{copa} {ano}: página não encontrada: {titulo} ({real})')
+                    print(f'::warning::{copa} {ano}: página não encontrada: {" | ".join(titulos)} ({real})')
                     falhas += 1
                     continue
                 paginas.append(real)
