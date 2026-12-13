@@ -127,8 +127,9 @@ de 2028, sai das mesmas temporadas sorteadas.
 - Pontos de 2027: a Libertadores e a Sul-Americana da temporada sorteada, com a Sul-Americana
   recebendo quem caiu naquela Libertadores; mais 50 pontos ao campeão da Série A.
 - Campeões nacionais de 2027 dos outros nove países: sorteados a cada temporada pela chance de
-  cada clube (`fontes/campeoes_nacionais.json`, de `npm run campeoes-nacionais`): tamanho do
-  clube, força recente e nível de entrada nas copas. Medido nos títulos de 2018 a 2026.
+  cada clube (`fontes/campeoes_nacionais.json`, de `npm run campeoes-nacionais`): a força do
+  clube nas copas da Conmebol (pontos de 2016 a 2026, cada ano valendo 0,7 do seguinte, somados
+  ao coeficiente histórico) e o nível de entrada nas copas. Medido nos títulos de 2018 a 2026.
 - Limites: o sorteio do campeão nacional não conversa com as copas sorteadas; vaga sem dono não
   pontua; os campeões de 2026 da Colômbia (2º semestre), do Peru e da Bolívia ainda não entraram.
 - Quando a Conmebol publicar o ranking de 2027: trocar a âncora (`base2028` passa a ser o total

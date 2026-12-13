@@ -13,12 +13,19 @@
 //   nível     como o clube entra nas copas do ano: grupos da Libertadores, fase preliminar da
 //             Libertadores, Sul-Americana ou fora das duas. É o retrato do campeonato anterior:
 //             as vagas são dadas pela colocação
-//   pontos    o que o clube somou no ranking da Conmebol nos três anos anteriores, em milhares:
+//   pontos    o que o clube somou nas duas copas da Conmebol em cada ano anterior, de 2016 em
+//             diante, em milhares, cada ano valendo 0,7 do seguinte (o do ano passado vale 1):
 //             mede a força recente
 //   histórico o coeficiente histórico do clube no ranking da Conmebol de 2026 (tudo até 2015),
 //             em milhares: mede o tamanho do clube, e é anterior a todos os anos medidos
-// A chance é proporcional a exp(a·títulos + c·√pontos + h·√histórico + b[nível]); "outro" é o campeão que não
-// tem título nem ponto na janela e não joga as copas do ano (um clube sem nome nos dados).
+// A chance é proporcional a exp(f·√(pontos + histórico) + b[nível]); "outro" é o campeão que não
+// tem título nem ponto nos três anos anteriores e não joga as copas do ano (um clube sem nome
+// nos dados).
+//
+// Pontos e histórico entram somados, dentro da mesma raiz: são a mesma medida (pontos nas copas)
+// em duas épocas. Separados, cada um com a sua raiz, o clube forte há pouco tempo e sem passado
+// era punido duas vezes (Independiente del Valle, tricampeão do Equador de 2021 a 2026, saía com
+// 12%); somados, os pontos recentes fazem as vezes do histórico que ele não tem.
 //
 // Onde é medido: os campeões de 2018 a 2026 dos nove países, cada ano previsto com os
 // coeficientes ajustados nos outros anos. Comparado com dar a mesma chance a todo candidato.
@@ -37,10 +44,11 @@ export const PAISES = ['ARG', 'BOL', 'CHI', 'COL', 'ECU', 'PAR', 'PER', 'URU', '
 export const TITULOS_POR_ANO = { ARG: 2, BOL: 1, CHI: 1, COL: 2, ECU: 1, PAR: 2, PER: 1, URU: 1, VEN: 1 };
 export const NIVEIS = ['grupos da Libertadores', 'prévia da Libertadores', 'Sul-Americana', 'fora das copas'];
 const PRIMEIRO = 2018, ULTIMO = 2026, JANELA_PONTOS = 3;
+export const DECAIMENTO_PONTOS = 0.7;
 
 // ------------------------------------------------------------------ os dados
 
-export function montar(decaimento) {
+export function montar(decaimento, decaimentoPontos = DECAIMENTO_PONTOS) {
   const { lido } = campanhas(), { L } = campeoesLocais(lido), { clubes } = anoAAno();
   const H = Object.fromEntries(ligarOficial(JSON.parse(fs.readFileSync(path.join(RAIZ, 'data/2027/fontes/ranking_conmebol_2026_oficial.json'), 'utf8')), clubes).filter(l => l.chave).map(l => [l.chave, l.historico / 1000]));
   const nivelEm = ano => { // chave → nível nas copas do ano
@@ -51,10 +59,13 @@ export function montar(decaimento) {
   };
   // o que se sabe de cada clube antes do ano `ano`
   const antesDe = (k, ano) => {
-    let t = 0, r = 0; const [, p] = k.split('|');
+    let t = 0, r = 0, d = 0; const [, p] = k.split('|');
     for (const y of ANOS) if (y < ano && L[y][p]?.has(k)) t += decaimento ** (ano - 1 - y);
-    for (let y = ano - JANELA_PONTOS; y < ano; y++) { const a = clubes[k]?.anos[y]; if (a) r += (a.lib + a.sula) / 1000; }
-    return { t, r, h: H[k] || 0 };
+    for (const y of ANOS) { // r: os três anos anteriores, sem desconto (decide quem é candidato); d: todos, com desconto
+      const a = y < ano && clubes[k]?.anos[y]; if (!a) continue;
+      const pts = (a.lib + a.sula) / 1000; d += decaimentoPontos ** (ano - 1 - y) * pts; if (y >= ano - JANELA_PONTOS) r += pts;
+    }
+    return { t, r, h: H[k] || 0, d };
   };
   const casos = [];
   for (let ano = PRIMEIRO; ano <= ULTIMO; ano++) {
@@ -89,6 +100,9 @@ export const MODELOS = {
   // pontos e histórico pela raiz: o dobro de pontos não é o dobro de vantagem
   'títulos, nível, √pontos e √histórico': c => [c.t, Math.sqrt(c.r), Math.sqrt(c.h), ...nivel(c)],
   'nível, √pontos e √histórico': c => [Math.sqrt(c.r), Math.sqrt(c.h), ...nivel(c)],
+  // pontos (todos os anos, com desconto) e histórico somados sob a mesma raiz
+  'nível e √(pontos + histórico)': c => [Math.sqrt(c.d + c.h), ...nivel(c)],
+  'títulos, nível e √(pontos + histórico)': c => [c.t, Math.sqrt(c.d + c.h), ...nivel(c)],
 };
 export function chances(cand, X, w) {
   const nf = w.length - 1, u = cand.map(c => { const x = X(c); let s = 0; for (let j = 0; j < nf; j++) s += w[j] * x[j]; return s; });
@@ -131,10 +145,13 @@ export function foraDaAmostra(casos, X) {
 
 // ------------------------------------------------------------------ avaliação e gravação
 
-// Escolhido pela perda fora da amostra: 2,13, contra 2,71 de dar a mesma chance a todos. Os
-// títulos nacionais recentes, sozinhos, ajudam (2,40); somados ao tamanho e à força recente do
-// clube, não melhoram nada (2,14), e por isso ficam de fora: o coeficiente deles é zero.
-export const ESCOLHA = { modelo: 'nível, √pontos e √histórico', decaimento: 0.85 };
+// Escolhido pela perda fora da amostra: 2,08, contra 2,71 de dar a mesma chance a todos e 2,13
+// da primeira versão (√pontos de três anos e √histórico em parcelas separadas). Os títulos
+// nacionais recentes, sozinhos, ajudam (2,40); somados à força do clube nas copas, não melhoram
+// nada (2,09), e por isso ficam de fora. O desconto dos pontos por ano: de 0,5 a 0,8 a perda é
+// a mesma (2,08); sem desconto piora (2,12). Fica 0,7, o meio da faixa.
+export const ESCOLHA = { modelo: 'nível e √(pontos + histórico)', decaimento: 0.85, decaimentoPontos: DECAIMENTO_PONTOS };
+const ANTERIOR = 'nível, √pontos e √histórico', COM_TITULOS = 'títulos, nível e √(pontos + histórico)';
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const r3 = x => Math.round(x * 1000) / 1000;
@@ -148,34 +165,38 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
       tabela.push({ modelo: nome, decaimento: comTitulos ? d : null, perda: r3(f.perda), acerto: r3(f.acerto), titulos: f.titulos, casos: f.casos });
     }
   }
+  // o desconto dos pontos, no modelo escolhido
+  const descontos = [];
+  for (const dp of [0.5, 0.6, 0.7, 0.8, 0.9, 1]) { const f = foraDaAmostra(montar(ESCOLHA.decaimento, dp).casos, MODELOS[ESCOLHA.modelo]); descontos.push({ desconto: dp, perda: r3(f.perda), acerto: r3(f.acerto) }); }
   tabela.sort((a, b) => a.perda - b.perda);
   console.log('Fora da amostra, campeões de 2018 a 2026 (perda: −log da chance dada ao campeão, menor é melhor; acerto: o favorito foi campeão):');
   for (const t of tabela) console.log(`  ${t.modelo.padEnd(38)} decaimento ${String(t.decaimento ?? '—').padEnd(4)}  perda ${t.perda.toFixed(3)}  acerto ${(t.acerto * 100).toFixed(0)}%  (${t.titulos} títulos, ${t.casos} país-anos)`);
+  console.log(`Desconto dos pontos por ano em "${ESCOLHA.modelo}": ${descontos.map(x => `${x.desconto} → ${x.perda.toFixed(3)}`).join('; ')}`);
   if (process.argv.includes('--avaliar')) process.exit(0);
 
-  const { casos, clubes, antesDe } = montar(ESCOLHA.decaimento), w0 = ajustar(casos, MODELOS[ESCOLHA.modelo]);
-  const w = ESCOLHA.modelo.includes('títulos') ? w0 : [0, ...w0]; // na forma [títulos, pontos, histórico, três níveis, outro]
-  const escolhido = tabela.find(t => t.modelo === ESCOLHA.modelo && (t.decaimento === null || t.decaimento === ESCOLHA.decaimento)), iguais = tabela.find(t => t.modelo === 'todos iguais');
-  // o que se sabe de cada clube antes de 2027: [títulos, pontos, histórico]
+  const { casos, clubes, antesDe } = montar(ESCOLHA.decaimento), w = ajustar(casos, MODELOS[ESCOLHA.modelo]); // [força, três níveis, outro]
+  const de = nome => tabela.find(t => t.modelo === nome && (t.decaimento === null || t.decaimento === ESCOLHA.decaimento));
+  const escolhido = de(ESCOLHA.modelo), iguais = de('todos iguais');
+  // o que se sabe de cada clube antes de 2027: [títulos, pontos de três anos, histórico, pontos com desconto]
   const porClube = {};
-  for (const k of Object.keys(clubes)) { const [, p] = k.split('|'); if (!PAISES.includes(p)) continue; const f = antesDe(k, 2027); if (f.t || f.r || f.h) porClube[k] = [r3(f.t), r3(f.r), r3(f.h)]; }
+  for (const k of Object.keys(clubes)) { const [, p] = k.split('|'); if (!PAISES.includes(p)) continue; const f = antesDe(k, 2027); if (f.t || f.d || f.h) porClube[k] = [r3(f.t), r3(f.r), r3(f.h), r3(f.d)]; }
   const outroReal = casos.reduce((s, c) => s + c.campeoes.filter(i => i < 0).length, 0);
   const saida = {
-    _obs: 'Gerado por `node scripts/fontes/campeoes_nacionais.mjs`; não editar. Modelo de título nacional dos nove países: a chance de um clube é proporcional a exp(títulos·t + pontos·√r + historico·√h + nivel[n]), e "outro" é um clube sem título nem ponto recente e fora das copas do ano. `clubes`: o que se sabe de cada um antes de 2027, [t, r, h] = [títulos nacionais com decaimento, pontos no ranking da Conmebol de 2024 a 2026 em milhares, coeficiente histórico do ranking de 2026 em milhares]. Os títulos de 2026 da Colômbia (2º semestre), do Peru e da Bolívia ainda não entraram.',
-    modelo: ESCOLHA.modelo, decaimento: ESCOLHA.decaimento, niveis: NIVEIS,
-    coeficientes: { titulos: r3(w[0]), pontos: r3(w[1]), historico: r3(w[2]), nivel: [0, r3(w[3]), r3(w[4]), r3(w[5])], outro: r3(w[6]) },
+    _obs: 'Gerado por `node scripts/fontes/campeoes_nacionais.mjs`; não editar. Modelo de título nacional dos nove países: a chance de um clube é proporcional a exp(forca·√(d + h) + nivel[n]), e "outro" é um clube sem título nem ponto nos três anos anteriores e fora das copas do ano. `clubes`: o que se sabe de cada um antes de 2027, [t, r, h, d] = [títulos nacionais com decaimento, pontos nas duas copas da Conmebol de 2024 a 2026 em milhares, coeficiente histórico do ranking de 2026 em milhares, pontos de 2016 a 2026 em milhares com cada ano valendo `decaimentoPontos` do seguinte]. Os títulos de 2026 da Colômbia (2º semestre), do Peru e da Bolívia ainda não entraram.',
+    modelo: ESCOLHA.modelo, decaimento: ESCOLHA.decaimento, decaimentoPontos: ESCOLHA.decaimentoPontos, niveis: NIVEIS,
+    coeficientes: { forca: r3(w[0]), nivel: [0, r3(w[1]), r3(w[2]), r3(w[3])], outro: r3(w[4]) },
     titulosPorAno: TITULOS_POR_ANO,
-    avaliacao: { anos: [PRIMEIRO, ULTIMO], titulos: escolhido.titulos, paisAnos: escolhido.casos, perda: escolhido.perda, acerto: escolhido.acerto, todosIguais: { perda: iguais.perda, acerto: iguais.acerto }, comTitulos: tabela.find(t => t.modelo === 'títulos, nível, √pontos e √histórico' && t.decaimento === ESCOLHA.decaimento).perda, soTitulos: tabela.find(t => t.modelo === 'títulos' && t.decaimento === ESCOLHA.decaimento).perda, campeoesSemNome: outroReal },
+    avaliacao: { anos: [PRIMEIRO, ULTIMO], titulos: escolhido.titulos, paisAnos: escolhido.casos, perda: escolhido.perda, acerto: escolhido.acerto, todosIguais: { perda: iguais.perda, acerto: iguais.acerto }, anterior: { modelo: ANTERIOR, perda: de(ANTERIOR).perda, acerto: de(ANTERIOR).acerto }, comTitulos: de(COM_TITULOS).perda, soTitulos: de('títulos').perda, descontos, campeoesSemNome: outroReal },
     clubes: porClube,
   };
-  const texto = JSON.stringify(saida, null, 1).replace(/\[\n\s+([-\d.]+),\n\s+([-\d.]+),\n\s+([-\d.]+)\n\s+\]/g, '[$1, $2, $3]');
+  const texto = JSON.stringify(saida, null, 1).replace(/\[\n\s+([-\d.]+),\n\s+([-\d.]+),\n\s+([-\d.]+),\n\s+([-\d.]+)\n\s+\]/g, '[$1, $2, $3, $4]');
   fs.writeFileSync(path.join(RAIZ, 'data/2027/fontes/campeoes_nacionais.json'), texto + '\n');
   console.log(`Coeficientes: ${JSON.stringify(saida.coeficientes)}. Gravado: ${Object.keys(porClube).length} clubes.`);
 }
 
 // A chance de cada candidato com os coeficientes gravados: é o que scripts/compor2027.mjs usa.
-// `cand`: [{ t, r, h, nv }]. Devolve { p: [...], outro }.
+// `cand`: [{ d, h, nv }]. Devolve { p: [...], outro }.
 export function chancesDoModelo(M, cand) {
-  const c = M.coeficientes, w = [c.titulos, c.pontos, c.historico, c.nivel[1], c.nivel[2], c.nivel[3], c.outro];
-  return chances(cand, MODELOS['títulos, nível, √pontos e √histórico'], w);
+  const c = M.coeficientes;
+  return chances(cand, MODELOS[M.modelo], [c.forca, c.nivel[1], c.nivel[2], c.nivel[3], c.outro]);
 }

@@ -112,11 +112,18 @@ test('campeões nacionais de 2027: chances por país, medidas fora da amostra, e
   assert.equal(casos.length, 79); assert.equal(casos.reduce((s, c) => s + c.campeoes.length, 0), 95);
   assert.ok(!casos.some(c => c.ano === 2026 && (c.pais === 'PER' || c.pais === 'BOL')));
   const uru18 = casos.find(c => c.ano === 2018 && c.pais === 'URU'); assert.equal(uru18.cand[uru18.campeoes[0]].k, 'Peñarol|URU');
-  // os coeficientes gravados são os do ajuste, e o tamanho e a força recente pesam a favor
+  // os coeficientes gravados são os do ajuste, e a força nas copas pesa a favor
   const w = ajustar(casos, MODELOS[ESCOLHA.modelo]), c = M.coeficientes;
-  for (const [a, b] of [[w[0], c.pontos], [w[1], c.historico], [w[2], c.nivel[1]], [w[3], c.nivel[2]], [w[4], c.nivel[3]], [w[5], c.outro]]) assert.ok(Math.abs(a - b) < 0.002, `${a} ≠ ${b}`);
-  assert.ok(c.pontos > 0.5 && c.historico > 0.8 && c.nivel[3] < c.nivel[2] && c.nivel[2] < 0 && c.titulos === 0);
+  for (const [a, b] of [[w[0], c.forca], [w[1], c.nivel[1]], [w[2], c.nivel[2]], [w[3], c.nivel[3]], [w[4], c.outro]]) assert.ok(Math.abs(a - b) < 0.002, `${a} ≠ ${b}`);
+  assert.ok(c.forca > 1 && c.nivel[3] < c.nivel[2] && c.nivel[2] < 0 && M.decaimentoPontos === ESCOLHA.decaimentoPontos);
   assert.ok(M.avaliacao.perda < M.avaliacao.todosIguais.perda - 0.4 && M.avaliacao.acerto > 0.25 && M.avaliacao.comTitulos >= M.avaliacao.perda, 'melhor que chance igual; títulos não melhoram');
+  // pontos com desconto e histórico somados: melhor que a primeira versão, e o desconto escolhido está na faixa chata
+  assert.ok(M.avaliacao.perda < M.avaliacao.anterior.perda - 0.03, 'melhor que √pontos e √histórico separados');
+  const desc = Object.fromEntries(M.avaliacao.descontos.map(x => [x.desconto, x.perda]));
+  assert.ok(Math.abs(desc[ESCOLHA.decaimentoPontos] - Math.min(...Object.values(desc))) < 0.005 && desc[1] > desc[ESCOLHA.decaimentoPontos] + 0.02, 'sem desconto é pior');
+  // os pontos com desconto de cada clube: o ano passado inteiro, os anteriores cada vez menos
+  const valle = uru18 && casos.find(k => k.ano === 2026 && k.pais === 'ECU').cand.find(k => k.k === 'Independiente del Valle|ECU');
+  assert.ok(valle.d > valle.r * 0.7 && valle.d < valle.r * 1.6 && valle.h < 0.1, 'Independiente del Valle: força recente, quase sem histórico');
   for (const caso of casos.slice(0, 20)) { const { p, outro } = chances(caso.cand, MODELOS[ESCOLHA.modelo], w); assert.ok(Math.abs(p.reduce((s, v) => s + v, 0) + outro - 1) < 1e-9); }
   // 2027: os nove países, chances que somam 1 com o "outro", favoritos que fazem sentido
   assert.deepEqual(N.paises.map(x => x.pais), PAISES);
@@ -128,7 +135,7 @@ test('campeões nacionais de 2027: chances por país, medidas fora da amostra, e
   }
   const de = p => N.paises.find(x => x.pais === p).cand.map(v => v[0]);
   assert.deepEqual(de('URU').slice(0, 2), ['Peñarol', 'Nacional-URU']); assert.deepEqual(de('PAR').slice(0, 3), ['Olimpia', 'Cerro Porteño', 'Libertad']);
-  assert.ok(de('ECU').slice(0, 3).includes('Independiente del Valle') && de('ARG').slice(0, 2).includes('River Plate') && de('ARG').slice(0, 2).includes('Boca Juniors'));
+  assert.ok(de('ECU').slice(0, 2).includes('Independiente del Valle') && N.paises.find(x => x.pais === 'ECU').cand.find(v => v[0] === 'Independiente del Valle')[1] > 0.18 && de('ARG').slice(0, 2).includes('River Plate') && de('ARG').slice(0, 2).includes('Boca Juniors'));
   // na visão: a chance de ser campeão no ano bate com a do modelo (um título) ou com 1 − (1 − p)² (dois)
   const Y = projetar2028(E, { nS: 4000, seed: 5 }), V = Y.conmebol.nacionais;
   for (const x of V.paises) { const m = N.paises.find(k => k.pais === x.pais), f = x.favoritos[0], p = m.cand[0][1], esperado = (x.titulos === 2 ? 1 - (1 - p) ** 2 : p) * 100;

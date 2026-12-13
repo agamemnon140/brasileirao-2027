@@ -461,9 +461,9 @@ function campeoesNacionais(lista, fonteDe) {
     const cand = [];
     for (const c of lista) {
       if (c.pais !== p) continue;
-      const f = fonteDe.get(`${c.nome}|${c.pais}`), [t, r] = (f?.nosJogos && M.clubes[`${f.nosJogos}|${p}`]) || [0, 0], nv = c.app && nivel.has(c.nome) ? nivel.get(c.nome) : NIVEL_PENDENTE[`${c.nome}|${p}`] ?? 3;
+      const f = fonteDe.get(`${c.nome}|${c.pais}`), [t, r, , d] = (f?.nosJogos && M.clubes[`${f.nosJogos}|${p}`]) || [0, 0, 0, 0], nv = c.app && nivel.has(c.nome) ? nivel.get(c.nome) : NIVEL_PENDENTE[`${c.nome}|${p}`] ?? 3;
       if (nv === 3 && !t && !r) continue;
-      cand.push({ nome: c.nome, t, r, h: (f?.oficial2026?.[1] || 0) / 1000, nv });
+      cand.push({ nome: c.nome, d, h: (f?.oficial2026?.[1] || 0) / 1000, nv });
     }
     const { p: chance, outro } = chancesDoModelo(M, cand), todos = cand.map((c, i) => [c.nome, chance[i]]).sort((a, b) => b[1] - a[1]);
     const fica = todos.filter(x => x[1] >= 0.002).map(([nome, v]) => [nome, Math.round(v * 10000) / 10000]);

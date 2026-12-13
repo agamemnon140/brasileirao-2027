@@ -1620,6 +1620,7 @@ campeão nacional deixarem de ficar sem dono fora do Brasil.
   copas nos três anos anteriores) e como ele entra nas copas do ano (grupos da Libertadores,
   prévia, Sul-Americana ou fora), que é o retrato do campeonato anterior. A chance é
   proporcional a exp(0,96·√pontos + 1,40·√histórico + nível), com pontos e histórico em milhares.
+  (Forma trocada no mesmo dia; ver "Mais peso para as temporadas recentes", abaixo.)
 - **Onde foi medido.** Os 95 títulos nacionais de 2018 a 2026 dos nove países, cada ano previsto
   com os coeficientes dos outros oito. Perda (−log da chance dada ao campeão): 2,13, contra 2,71
   de dar a mesma chance a todos; o favorito foi campeão em 29% dos país-anos, contra 6%.
@@ -1640,6 +1641,37 @@ campeão nacional deixarem de ficar sem dono fora do Brasil.
 - **Vagas pendentes.** LDU, Aucas, Santa Fe, Bucaramanga, América de Cali, Universidad Católica
   do Chile e Everton jogam uma das copas de 2027 mas ainda sem vaga definida: entram pelo nível
   mais baixo que lhes cabe (`NIVEL_PENDENTE` em `compor2027.mjs`), até a vaga fechar.
+
+#### Mais peso para as temporadas recentes (13/12, 18h47)
+
+Pedido do dono: "consegue dar um peso maior para as últimas temporadas para pegar essa chance do
+Valle?". O Independiente del Valle, campeão do Equador em 2021, 2025 e 2026, saía com 12%.
+
+- **O defeito não era o peso dos anos, era a forma.** Pontos recentes e histórico entravam em
+  duas parcelas, cada uma com a sua raiz. Quem não tem passado (histórico 24 pontos, contra
+  930 da LDU e 1.014 do Barcelona) perdia a parcela inteira, por mais pontos recentes que
+  tivesse. Só aumentar o peso dos últimos anos dentro dessa forma quase não mexe: o Valle vai
+  de 12% a 15%, no máximo, e a perda fica onde estava (2,11 a 2,13).
+- **O que mudou.** Pontos e histórico entram somados sob a mesma raiz, e os pontos passam a ser
+  os de todos os anos lidos (2016 em diante), cada ano valendo 0,7 do seguinte: a chance é
+  proporcional a exp(1,83·√(pontos + histórico) + nível). São a mesma medida, pontos nas copas da
+  Conmebol, em duas épocas; os recentes fazem as vezes do histórico que o clube não tem.
+- **Medido do mesmo jeito** (95 títulos de 2018 a 2026, cada ano previsto com os outros): perda
+  2,078 contra 2,126 da forma anterior, diferença de −0,048 ± 0,022 título a título; melhora em
+  7 dos 9 anos e, por país, mais no Equador (2,31 → 2,06), no Paraguai e na Colômbia; piora um
+  pouco na Argentina e no Peru. O favorito foi campeão em 32% dos país-anos (era 29%).
+- **O desconto por ano.** De 0,5 a 0,8 a perda é a mesma (2,077 a 2,084); sem desconto piora
+  (2,120). Ficou 0,7, o meio da faixa. Os dados não separam 0,5 de 0,8, e a chance do Valle
+  depende disso: 20% com 0,5, 24% com 0,7, 30% com 0,85.
+- **Testado e fora.** Títulos nacionais recentes somados (2,09), o dono do título do ano
+  anterior (2,09), títulos dentro da raiz (2,08 a 2,10), menos peso para o histórico (2,10 com
+  metade), logaritmo no lugar da raiz (2,07, igual dentro do erro). Sem o nível de entrada nas
+  copas a perda é a mesma (2,079): ele pesa pouco, e ficou por não custar nada.
+- **2027, antes → depois.** Equador: LDU 31% → 33%, Independiente del Valle 12% → 24%, Barcelona
+  17% → 13%. Argentina: Boca 24% → 29%, River 28% → 24%. Uruguai: Peñarol 49% → 42%, Nacional
+  32% → 36%. Chile: Colo-Colo 27% → 25%, Universidad Católica 15% → 17%. Always Ready 6% → 7%.
+- **Limite.** Os pontos lidos começam em 2016: nos primeiros anos medidos a soma tem menos anos
+  do que terá em 2027.
 
 ## Ordem do trabalho
 
