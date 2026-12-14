@@ -1746,6 +1746,97 @@ maior nas copas continentais do que nas ligas (uma inclinação só, pela R1 nos
 continentais e por estas mesmas tabelas). É o "poupar jogadores" que já estava na lista de
 pendências, visto pelo outro lado.
 
+### A elite brasileira está subestimada? (13/12, 19h36)
+
+Pedido do dono, depois da conferência das copas continentais: "vamos fazer esse teste da elite
+brasileira também nos campeonatos e copas brasileiras. Parece que nos últimos anos Flamengo e
+Palmeiras têm conseguido ocupar grande destaque". Estudo em `eval/elite.mjs` (um minuto e
+meio), com a régua escrita antes de rodar. Nada muda no app.
+
+**Quem é a elite**, definida antes de cada temporada: campeão e vice do ano anterior (E2); os
+quatro primeiros (E4); e a elite persistente (EP), quem ficou no G4 em pelo menos três das
+cinco Séries A anteriores, que é a frase do dono posta em regra (de 2022 a 2026 dá Flamengo e
+Palmeiras todo ano, Internacional em 2023, Atlético-MG em 2024 e 2025). Flamengo e Palmeiras
+pelo nome ficam só ao lado: escolher os dois que mais ganharam e perguntar se foram
+subestimados é ler de trás para a frente.
+
+**O que deu.**
+
+- **Série A, antes da 1ª rodada: sim, e é coisa recente.** Pontos feitos menos previstos, por
+  temporada:
+
+  | Grupo | 2007–2018 | 2019–2026 |
+  |---|---|---|
+  | E2, campeão e vice | −1,1 [−5,2; +3,2] | +5,9 [+0,0; +11,6] |
+  | E4, quatro primeiros | −0,5 [−3,4; +2,5] | +4,2 [+0,1; +8,6] |
+  | EP, elite persistente | +0,4 [−3,0; +4,1] | +6,4 [+2,6; +10,2] |
+  | do 5º ao 12º | +0,1 [−2,2; +2,4] | −0,2 [−3,0; +2,4] |
+
+  Nos vinte anos juntos a régua não fecha para E2 (+1,7 [−1,8; +5,3]) e fecha para EP (+3,1
+  [+0,4; +5,7]). Títulos da EP: 5,5 anunciados, 8 ocorridos.
+- **Flamengo e Palmeiras, pelo nome, de 2019 a 2026:** 59,8 pontos previstos em média, 72,8
+  feitos (+13,0 [+9,3; +16,9]); fizeram mais que o previsto em 15 de 16 campanhas; 6 títulos
+  contra 2,1 anunciados, fora do intervalo.
+- **A força aprendida durante o ano corrige só em parte.** Jogo a jogo, a EP de 2019–2026 faz
+  0,09 ponto por jogo acima do esperado ([+0,03; +0,14]), quase tudo no primeiro terço do
+  campeonato (+0,19). O erro está na força de partida.
+- **Não é coisa de copa.** No motor único, 2022–2026, a EP faz +0,12 ponto por jogo acima do
+  esperado nas três copas ([−0,02; +0,27]) e +0,11 na Série A ([−0,00; +0,22]): o mesmo
+  tamanho. Os quatro primeiros do ano anterior, nas copas: +0,03 [−0,10; +0,16]. Confrontos da
+  EP contra quem não é do grupo: passou 58 de 74, anunciado 51,9, na beira do intervalo (46 a
+  58). Títulos da EP: Copa do Brasil 3 contra 1,7; Libertadores 3 contra 1,7.
+- **A memória de um ano ficou mais forte.** Ajustada em 2007–2018 vale 0,21 de ρ por ponto por
+  jogo; em 2019–2025, 0,32 (a do motor é 0,31). A tabela ficou mais parecida de um ano para o
+  outro.
+
+**Candidatas.**
+
+- **Vantagem de copa para a elite** (força a mais só nos jogos de copa, 0,10 e 0,20): não
+  passa em nenhuma forma. A hipótese levantada na conferência das copas, de que a elite rende
+  mais na copa do que na liga, não se sustenta: ela rende mais em tudo.
+- **Esticar só a ponta de cima** (quadrado do desvio): não passa, coeficiente zero.
+- **Memória longa, duas formas, as duas passam na régua P** (Série A, 2007–2025 jogo a jogo,
+  2026 confirma):
+  - `elite4`, quantas vezes o clube ficou no G4 nos quatro anos antes do último: −0,0011
+    [−0,0019; −0,0003], melhora em 16 de 19 anos, 2026 −0,0009, calibração de 0,50 para 0,45
+    ponto. Coeficiente 0,21 para quem ficou as quatro vezes; a memória de um ano cai de 0,26
+    para 0,18. O coeficiente é o mesmo nas duas épocas (0,19 e 0,22).
+  - `longo`, a média dos pontos por jogo desses quatro anos: −0,0013 [−0,0022; −0,0004], 13 de
+    19 anos, 2026 −0,0018, calibração de 0,50 para 0,55.
+  - Em 04/12 a memória de dois e de três anos não tinha passado (−0,0004 as duas). O sinal é o
+    mesmo; juntar quatro anos numa medida só é o que o tira do ruído.
+- **O que a `elite4` faz com o diagnóstico:** a EP de 2019–2026 vai de +6,4 para +2,1 pontos
+  ([−1,7; +5,8]), e os títulos anunciados da EP em vinte anos de 5,5 para 7,9 (ocorridos: 8).
+  Flamengo e Palmeiras pelo nome continuam +8,9 acima do previsto: regra nenhuma tirada só da
+  tabela pega o resto, que é dinheiro, e o repositório não tem dado de receita ou folha.
+
+**Ensaio em 2027** (a diferença entre a regra com `elite4` e a regra no ar, somada à força de
+cada clube; não é o motor):
+
+| | No ar | Com elite4 |
+|---|---|---|
+| Título da Série A, Flamengo | 23% | 28% |
+| Título da Série A, Palmeiras | 15% | 29% |
+| Título da Série A, Cruzeiro | 13% | 9% |
+| Queda, Flamengo | 2,0% | 0,9% |
+| Queda, Palmeiras | 3,6% | 0,7% |
+| Copa do Brasil, Flamengo · Palmeiras | 14% · 11% | 16% · 17% |
+| Libertadores, Flamengo · Palmeiras | 16% · 12% | 19% · 20% |
+
+O Palmeiras passa o Flamengo porque foi G4 nas quatro temporadas de 2022 a 2025 (o Flamengo,
+em três) e a campanha de 2026 passa a pesar menos. Quem sobe junto: Fortaleza, Grêmio,
+Mirassol, Corinthians e Atlético-MG, cada um com um G4 no período.
+
+**Leitura.** A elite persistente está subestimada desde 2019, na liga e nas copas, e a causa é
+a força de partida olhar só o ano anterior. Há candidata que passa na régua. Ressalva: foram
+seis formas de "mais memória" testadas em dois estudos, duas passaram; o intervalo exclui o
+zero com folga pequena.
+
+**Não adotada ainda.** Mexe na força de partida da Série A, que é a pergunta 2 fechada em
+04/12 ("a regra de um ano fica"): a decisão é do dono. Para entrar no motor falta escolher a
+forma (contagem de G4 ou média de pontos), reajustar a partida no fechamento
+(`eval/consolidado.mjs`) e passar pela porteira de calibração e pela régua do horizonte longo.
+
 ## Ordem do trabalho
 
 1. Feito em 03/12: este registro e a sonda de fontes.

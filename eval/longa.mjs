@@ -111,7 +111,7 @@ export function carregar() {
 //
 // ρ de ataque e ρ de defesa de cada clube como soma de coeficientes × variáveis. Cada variável
 // é [para o ataque, para a defesa]; na base as duas são iguais (força única).
-const VARIAVEIS = {
+export const VARIAVEIS = {
   mem1: (c, T, ano) => { const k = T[ano - 1].camp[c]; return k ? [k.dev, k.dev] : null; },
   subiu: (c, T, ano) => (T[ano - 1].camp[c] ? null : [1, 1]),
   mem2: (c, T, ano) => { const k = T[ano - 1].camp[c] && T[ano - 2].camp[c]; return k ? [k.dev, k.dev] : null; },
@@ -153,7 +153,7 @@ export const FORMAS = {
 };
 const formaDe = v => (v !== null && typeof v === 'object' ? v : { sigma: v });
 
-function projetar(T, ano, forca, forma, seed) {
+export function projetar(T, ano, forca, forma, seed) {
   const { sigma, volta = 1 } = formaDe(forma);
   const t = T[ano], n = t.clubes.length, idx = Object.fromEntries(t.clubes.map((c, i) => [c, i])), K = normalizadores(t.clubes, forca), g = golsDe(T, ano);
   const jogos = [...t.jogos].sort((a, b) => a.rodada - b.rodada).map(x => ({ c: idx[x.casa], f: idx[x.fora], r: x.rodada }));
@@ -173,7 +173,7 @@ function projetar(T, ano, forca, forma, seed) {
 }
 
 // Intervalo central de 90% do número de sucessos, dadas as chances de cada tentativa.
-function intervalo90(ps, rnd) {
+export function intervalo90(ps, rnd) {
   const n = 20000, v = new Int16Array(n);
   for (let s = 0; s < n; s++) { let k = 0; for (const p of ps) if (rnd() < p) k++; v[s] = k; }
   v.sort();
