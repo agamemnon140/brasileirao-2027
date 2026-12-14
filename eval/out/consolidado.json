@@ -433,6 +433,13 @@
    "libertadoresForaBrArg": -0.1,
    "altitudePorKm": 0.38,
    "pisoDaAltitude": 1500
+  },
+  "mataMata": {
+   "idaGols": 0.904,
+   "elastico": {
+    "a": 0.325,
+    "blocos": 18
+   }
   }
  }
 }

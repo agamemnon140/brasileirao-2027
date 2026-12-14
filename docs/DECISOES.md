@@ -2324,6 +2324,64 @@ atualizações. Além disso pode revisar a questão dos potes da Sula?"
   46,0%) e os argentinos 31,1% (33,2%). Libertadores: brasileiros 64,3% (iguais), argentinos 26,8%
   (27,6%).
 
+### O jogo de ida e o de volta (14/12, 13h16 a 14h)
+
+Pergunta do dono: "o jogo de volta de um mata-mata não é uma partida qualquer. Quem está na frente
+tende a proteger o resultado, quem está atrás do objetivo toma riscos grandes". Três estudos, no
+ramo `eval/volta-mata-mata`, com o que compartilham em `eval/lib/idavolta.mjs`. Base: os 613
+confrontos de ida e volta de 2022 a 2026 (Copa do Brasil 154, Série D 189, Libertadores 145,
+Sul-Americana 118, final da C 5, playoff da B 2), sem gol fora em nenhum deles; previsão de cada
+ano com os parâmetros dos outros, pelo motor de hoje.
+
+**1. O diagnóstico (`eval/volta_mata_mata.mjs`; regra de leitura escrita antes).** Desvio pela regra
+(soma de z² de "passa" 12,5 contra 7,8):
+- A ida é travada: 2,18 gols previstos, 1,97 reais; empates 27,6% → 34,3% (z ±3,5).
+- Na volta, quem está atrás marca mais: líder por 2, 1,04 → 1,31 gol de quem persegue, e o líder
+  passa em 81,8% contra 89,6% previstos (z −3,2); por 1, 75,4% → 72,3%; por 3+, calibrado.
+- Confronto inteiro, antes da ida: pênaltis 17,1% → 22,3% (z +3,5); favorito 66,7% → 64,0%.
+- Não é mando (o perseguidor marca a mais em casa e fora); as quatro competições não se distinguem
+  (Q abaixo do limite em todas as medidas); nas ligas, o motor acerta o reencontro de quem venceu o
+  primeiro jogo. À parte: nas prévias da Libertadores, o favorito do motor passou em 54,7% contra
+  72,4% (75 confrontos, z −4,0), achado depois de fatiar; pede estudo próprio.
+
+**2. As candidatas (`eval/volta_candidatas.mjs`; regra escrita antes).** Pela R1:
+- B, a ida com os gols × e^κ (κ por ano de fora entre −0,12 e −0,07): **passa** nos jogos de ida
+  (−0,0032 [−0,0059; −0,0005], 4/4, 2026 −0,0043) e no confronto inteiro (−0,0020, 4/4).
+- C, bônus fixo por desvantagem (seis parâmetros), e C1 (um só, escrita depois): não passam; os
+  parâmetros mudam muito de um ano de treino para outro e nada acrescentam por cima de B.
+
+**3. O elástico a fundo (`eval/volta_elastico.mjs`, pergunta do dono às 13h53: "por que apareceu no
+estudo e sumiu na simulação?").**
+- Varia de ano para ano: gols de quem está atrás ×1,03, ×1,31, ×1,13, ×0,91 e ×1,29 de 2022 a 2026.
+- O bônus fixo tinha o formato errado: mandava a chance do líder para a virada, e na vida real ela
+  vai para os pênaltis.
+- A régua não tem poder para este tamanho: nem o melhor caso (ajuste e medida nos cinco anos)
+  fecha o intervalo.
+- D, o elástico dentro do jogo: a volta em 18 blocos de 5 minutos; quem está atrás no agregado
+  naquele momento marca × e^(a·t). Acerta o formato (pênaltis com o líder por 1: 18,7% → 21,5%,
+  real 23,7%), melhora o confronto inteiro em 3 de 4 anos e em 2026 (D: −0,0035 [−0,0075;
+  +0,0002]); 2025, sem efeito, piora. Não passa na R1. D1, só o parâmetro de quem está atrás,
+  empata com D (três parâmetros) pela régua: fica a mais simples.
+
+**Decisão do dono (14h03): "gostei desse elástico que flutua durante o jogo".** Entram no motor
+(`engine/mataMata.mjs`, chamado por `confronto` em todo confronto de ida e volta: Séries B, C e D,
+Copa do Brasil, Libertadores, Sul-Americana, Recopa e os mata-matas do Paulistão em ida e volta):
+- ida com os gols × 0,904 (B, ajuste de 2022–2026; passou na régua);
+- volta com o elástico D1, a = 0,325 (×1,38 no apito final), premissa rotulada por decisão do dono;
+- pênaltis seguem 50/50; jogo único fica como estava (não foi medido).
+- Parâmetros em `data/2027/parametros.json`, campo `mataMata`, saídos de `eval/consolidado.mjs`.
+- No app ao vivo: a ida real lê a força com os gols × 0,904 onde a chave está na tabela (Recopa,
+  fases sorteadas da Copa do Brasil); a volta real atualiza como um jogo comum (é o que foi medido).
+  As chances de cada jogo na tela usam a ida × 0,904 e a volta pelos blocos.
+- Ajuste da tela "Mata-mata de ida e volta", ligado na publicada.
+
+**Efeito na projeção de 2027** (as diferenças nas chances de título ficam perto do ruído de 20 mil
+temporadas): Copa do Brasil, Flamengo 19,4% → 18,9%, Palmeiras 17,2% → 16,9%; Libertadores,
+Flamengo 20,1% → 21,0%, Palmeiras 19,0% → 19,0%; Recopa, Palmeiras 62,2% → 63,4%. O efeito aparece
+de verdade no meio do confronto: entre iguais (mandante da volta 1,4 gol, visitante 1,0), quem
+decide em casa com 1 gol de vantagem passa em 79,6% (era 81,7%) e os pênaltis vão de 17,1% para
+20,8%; com 1 gol de desvantagem, passa em 37,4% (era 34,2%).
+
 ## Ordem do trabalho
 
 1. Feito em 03/12: este registro e a sonda de fontes.

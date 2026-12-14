@@ -10,6 +10,7 @@
 //
 // Tudo em índices (0..n−1) e vetores, porque isto roda dezenas de milhões de jogos.
 import { calcL, calcProbs, poissonRandom, boxMuller } from './core.mjs';
+import { voltaEmBlocos } from './mataMata.mjs';
 
 const lim = v => Math.max(0.3, Math.min(3, v));
 
@@ -179,15 +180,26 @@ export const chaves = (n, rndD) => { const k = new Float64Array(n); for (let i =
 // pior manda a ida, o melhor decide em casa. Igualdade vai direto aos pênaltis, 50/50.
 //   T         se dado, os jogos somam à campanha (pênaltis contam como empate)
 //   reais     opcional: { ida: [gc, gf], volta: [gc, gf], unico: [gc, gf], penaltis: 'melhor'|'pior' }
-export function confronto({ melhor, pior, tipo, at, df, gols, rnd, T, reais, registro, fase }) {
-  const jogo = (c, f, real) => {
+//   mm        opcional (engine/mataMata.mjs): na ida e volta, a ida com os gols × mm.idaGols e a
+//             volta em blocos, com quem está atrás no agregado se lançando. Sem mm, os dois
+//             jogos são Poisson comuns, como até 14/12/2026.
+export function confronto({ melhor, pior, tipo, at, df, gols, rnd, T, reais, registro, fase, mm = null }) {
+  const jogo = (c, f, real, fator = 1, vantagem = null) => {
     let gc, gf;
     if (real) { gc = real[0]; gf = real[1]; }
-    else { const { lC, lF } = lambdas(at, df, c, f, gols); gc = poissonRandom(lC, rnd); gf = poissonRandom(lF, rnd); }
+    else {
+      const { lC, lF } = lambdas(at, df, c, f, gols);
+      if (vantagem !== null) [gc, gf] = voltaEmBlocos(lC, lF, vantagem, mm, rnd);
+      else { gc = poissonRandom(lC * fator, rnd); gf = poissonRandom(lF * fator, rnd); }
+    }
     if (T) somarJogo(T, c, f, gc, gf);
     return { c, f, gc, gf, real: !!real };
   };
-  const jogos = tipo === 'idaVolta' ? [jogo(pior, melhor, reais?.ida), jogo(melhor, pior, reais?.volta)] : [jogo(melhor, pior, reais?.unico)];
+  let jogos;
+  if (tipo === 'idaVolta') {
+    const ida = jogo(pior, melhor, reais?.ida, mm ? mm.idaGols : 1);
+    jogos = [ida, jogo(melhor, pior, reais?.volta, 1, mm ? ida.gf - ida.gc : null)];
+  } else jogos = [jogo(melhor, pior, reais?.unico)];
   const gm = jogos.reduce((s, j) => s + (j.c === melhor ? j.gc : j.gf), 0), gp = jogos.reduce((s, j) => s + (j.c === pior ? j.gc : j.gf), 0);
   const penaltis = gm === gp;
   const vencedor = !penaltis ? (gm > gp ? melhor : pior) : reais?.penaltis ? (reais.penaltis === 'melhor' ? melhor : pior) : rnd() < 0.5 ? melhor : pior;

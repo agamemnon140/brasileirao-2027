@@ -1,5 +1,5 @@
 {
- "_obs": "Parâmetros do fechamento de 03/12/2026, refeito em 11/12/2026 sem o degrau paulista da Série B e em 14/12/2026 com o G4 de quatro anos na Série A (que saiu no mesmo dia, trocado pelo bônus de Flamengo e Palmeiras) e os degraus dos países refeitos na escala da partida, com a força própria de cada clube estrangeiro pelo ranking da Conmebol, e −0,10 para os de fora do Brasil e da Argentina na Libertadores (docs/DECISOES.md): cópia de eval/out/consolidado.json, campo parametros2027, que sai de `node eval/consolidado.mjs`. Não editar à mão: o teste exige que os dois sejam iguais. Força em ρ (ataque = e^ρ, defesa = e^−ρ).",
+ "_obs": "Parâmetros do fechamento de 03/12/2026, refeito em 11/12/2026 sem o degrau paulista da Série B e em 14/12/2026 com o G4 de quatro anos na Série A (que saiu no mesmo dia, trocado pelo bônus de Flamengo e Palmeiras) e os degraus dos países refeitos na escala da partida, com a força própria de cada clube estrangeiro pelo ranking da Conmebol, e −0,10 para os de fora do Brasil e da Argentina na Libertadores, e em 14/12/2026 (tarde) com o mata-mata de ida e volta: ida com menos gols e o elástico na volta (docs/DECISOES.md): cópia de eval/out/consolidado.json, campo parametros2027, que sai de `node eval/consolidado.mjs`. Não editar à mão: o teste exige que os dois sejam iguais. Força em ρ (ataque = e^ρ, defesa = e^−ρ).",
  "degrau": {
   "B": -0.423,
   "C": -0.472,
@@ -84,5 +84,12 @@
   "libertadoresForaBrArg": -0.1,
   "altitudePorKm": 0.38,
   "pisoDaAltitude": 1500
+ },
+ "mataMata": {
+  "idaGols": 0.904,
+  "elastico": {
+   "a": 0.325,
+   "blocos": 18
+  }
  }
 }
