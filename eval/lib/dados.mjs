@@ -155,15 +155,20 @@ export function carregarBrasil() {
   // (eval/elite.mjs, 13/12/2026). A base da CBF começa em 2021; os anos de antes vêm da base
   // longa da Série A (eval/dados/serie_a_longa.json), com o clube traduzido pelos pontos e gols.
   const g4 = g4DaSerieA(campanha);
+  // Intervalo da Série A (14/12/2026, eval/memoria_intervalo.mjs): dias da última rodada do ano
+  // anterior à primeira do ano. Flamengo e Palmeiras: o bônus que tomou o lugar do G4.
+  const diaA = {}; for (const g of brutos) if (g.comp === 'A' && g.data) { const d = Date.parse(g.data + 'T12:00:00Z') / 864e5, x = (diaA[g.ano] ||= { ini: Infinity, ultRodada: 0, fim: 0 }); x.ini = Math.min(x.ini, d); if (g.rodada > x.ultRodada) { x.ultRodada = g.rodada; x.fim = d; } else if (g.rodada === x.ultRodada) x.fim = Math.max(x.fim, d); }
+  const intervaloDe = ano => (diaA[ano] && diaA[ano - 1] ? Math.round(diaA[ano].ini - diaA[ano - 1].fim) : null);
+  const flaPal = new Set(); for (const [re, u] of [[/^flamengo$/, 'RJ'], [/^palmeiras$/, 'SP']]) { const c = elite.filter(id => uf[id] === u && re.test(normNome(nomes[id]))); if (c.length !== 1) throw new Error(`dados: ${re} ${u} casou com ${c.length} clubes`); flaPal.add(c[0]); }
   // Situação do clube ao começar o ano: de onde veio e o que fez no ano anterior.
   const situacao = (clube, ano) => {
     const div = divisao(clube, ano), ant = divisao(clube, ano - 1), ca = campanha[ano - 1] && campanha[ano - 1][clube];
     const tipo = div === 'N' ? 'N' : ant === 'N' ? 'novo' : NIVEL[ant] < NIVEL[div] ? 'caiu' : NIVEL[ant] > NIVEL[div] ? 'subiu' : 'ficou';
     // posAnt e devAnt: posição e desvio na fase de liga do ano anterior, em qualquer série
-    return { div, ant, tipo, dev: tipo === 'ficou' && ca ? ca.dev : 0, uf: uf[clube] || null, posAnt: ca ? ca.pos : null, devAnt: ca ? ca.dev : null, g12: grandes.has(clube), g4: g4.antes(clube, ano) };
+    return { div, ant, tipo, dev: tipo === 'ficou' && ca ? ca.dev : 0, uf: uf[clube] || null, posAnt: ca ? ca.pos : null, devAnt: ca ? ca.dev : null, g12: grandes.has(clube), g4: g4.antes(clube, ano), intervalo: intervaloDe(ano), flaPal: flaPal.has(clube) };
   };
   const jogos = brutos.filter(g => g.data).sort((a, b) => a.data.localeCompare(b.data) || Number(a.idJogo) - Number(b.idJogo));
-  memo = { jogos, semData: brutos.filter(g => !g.data), nomes, uf, serieDe, campanha, divisao, situacao, aliases: al, raiz, grandes, g4 };
+  memo = { jogos, semData: brutos.filter(g => !g.data), nomes, uf, serieDe, campanha, divisao, situacao, aliases: al, raiz, grandes, g4, intervaloDe, flaPal };
   return memo;
 }
 

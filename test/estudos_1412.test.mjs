@@ -9,8 +9,8 @@ import { fileURLToPath } from 'node:url';
 const ler = a => JSON.parse(fs.readFileSync(fileURLToPath(new URL(`../${a}`, import.meta.url)), 'utf8'));
 const FE = ler('eval/out/forca_estrangeiros.json'), ML = ler('eval/out/memoria_longa.json'), LIB = ler('eval/out/libertadores.json'), BP = ler('eval/out/brasil_paises.json'), INT = ler('eval/out/integrado.json'), P = ler('data/2027/parametros.json');
 
-test('G4 de quatro anos (14/12): coeficiente do fechamento; M1 e M3 passam, M2 falha na borda', () => {
-  assert.equal(P.serieA.g4, ML.ajuste.com.g4); assert.equal(P.serieA.memoria, ML.ajuste.com.memoria);
+test('G4 de quatro anos (14/12): M1 e M3 passaram, M2 falhou na borda; saiu do motor às 11h53', () => {
+  assert.equal(ML.ajuste.com.g4, 0.226); assert.equal(P.serieA.g4, undefined);
   assert.ok(ML.M1.passa && !ML.M2.passa && ML.M2.com.h1 && !ML.M2.com.h2 && ML.M2.com.h3);
   assert.ok(ML.M2.com.quedaExata < 0.05 && ML.M2.sem.quedaExata >= 0.05, 'H2 na borda: 4,4% com a peça, 5,5% sem');
 });
@@ -37,10 +37,12 @@ test('força própria do estrangeiro (14/12): F1 passa, F2 não; o bloco "outros
   const s = n => FE.ensaio[n].LIB.semis.outros;
   assert.ok(!s('D1 com a força do clube').dentro && Math.abs(s('D1 com a força do clube').previsto - s('D1').previsto) < 0.5);
   assert.ok(FE.ensaio['D1 com a força do clube'].LIB.clubes.findIndex(([t]) => t === 'Boca Juniors') < 4, 'Boca entre os quatro mais prováveis');
-  // não passou na régua, mas entrou por decisão do dono (14/12): os degraus e o κ do motor são os dela
-  const kgf = INT.KGF['paises 2022-2026'];
-  assert.equal(P.continentais.forcaConmebol, FE.kappa[0]); assert.equal(kgf.forcaConmebol.v, FE.kappa[0]);
-  for (const [s, v] of Object.entries(FE.degraus.P3)) { assert.equal(kgf.rho[s].v, v, s); assert.equal(P.continentais.pais[s], v, s); }
+  // não passou na régua, mas entrou por decisão do dono (14/12): a KGF é a dela; desde 11h53 o motor
+  // usa a KIF (a mesma forma, com a partida sem o G4), de onde saem os degraus e o κ
+  const kgf = INT.KGF['paises 2022-2026'], kif = INT.KIF['paises 2022-2026'];
+  assert.equal(kgf.forcaConmebol.v, FE.kappa[0]);
+  for (const [s, v] of Object.entries(FE.degraus.P3)) assert.equal(kgf.rho[s].v, v, s);
+  assert.equal(P.continentais.forcaConmebol, kif.forcaConmebol.v); for (const [s, x] of Object.entries(kif.rho)) assert.equal(P.continentais.pais[s], x.v, s);
 });
 
 test('mata-mata (14/12): mando calibrado, nenhum efeito próprio passa', () => {
@@ -55,8 +57,8 @@ test('degrau do estrangeiro por copa (14/12): coeficientes perto de zero, nenhum
   assert.deepEqual(C['C1 (Argentina)'].argLibMenosSula, [0.04, 0.059]); assert.deepEqual(C['C2 (outros)'].outLibMenosSula, [0.007, 0.046]);
   for (const n of ['C1 (Argentina)', 'C2 (outros)', 'C3 (as duas)']) { assert.equal(S.E1[n].passa, false, n); assert.equal(S.E2[n].passa, false, n); }
   assert.equal(S.escolhida, null);
-  // o motor no ar é o de parametros.json, e os classificados de fora na Libertadores ficam abaixo da faixa
-  assert.deepEqual(C['motor no ar'].degraus, P.continentais.pais); assert.equal(C['motor no ar'].kappa, P.continentais.forcaConmebol);
+  // o motor no ar do estudo é o da KGF (o de então), e os classificados de fora na Libertadores ficam abaixo da faixa
+  assert.deepEqual(C['motor no ar'].degraus, Object.fromEntries(Object.entries(INT.KGF['paises 2022-2026'].rho).map(([k, x]) => [k, x.v])));
   assert.deepEqual(S.E2['motor no ar'].lib.outros.classificados, { previsto: 33.4, real: 28, faixa: [29, 38], dentro: false });
   assert.deepEqual(S.aoLado.ordemNoGrupo[1].BRA, [24, 21.1, 24]);
 });
@@ -106,4 +108,12 @@ test('memória do ano anterior e o intervalo entre campeonatos (14/12): G passa;
   assert.equal(M.G.passa, true); assert.deepEqual(M.G.g, [0.124, 0.063]); assert.equal(M.niveis['2026 (52)'].melhor, 0.5);
   assert.ok(M.aoLado.G.todo.lo > 0, 'G sozinha piora contra o G4');
   const gf = M.aoLado['G com Flamengo e Palmeiras']; assert.ok(gf.todo.lo < 0 && gf.de2019a2025.lo < 0 && gf.confirma2026.media < 0);
+});
+
+test('o G4 sai (14/12, 11h53): memória pelo intervalo e bônus de Flamengo e Palmeiras; porteira passa', () => {
+  const C = ler('eval/out/consolidado.json'), PI = ler('eval/out/porteira_intervalo.json');
+  assert.deepEqual(C.intervalo, { livre: [-0.014, 0.097], formaDaBaseLonga: false, dias2027: 56 }, 'pela regra (erro padrão até 0,10), o coeficiente do ajuste');
+  assert.deepEqual(P.serieA, C.parametros2027.serieA); assert.equal(P.serieA.flamengoPalmeiras, 0.226);
+  assert.equal(PI.leitura, true);
+  const r = C['fechamento × fechamento com o G4 (o que estava no ar até 14/12) [todos os jogos]']; assert.ok(r.agregado.lo < 0 && r.agregado.hi > 0, 'empate com o G4');
 });

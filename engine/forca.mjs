@@ -13,12 +13,13 @@ import { CFG_MODELO } from './config.mjs';
 
 // Força de partida de um clube. sit: { serie: 'A'|'B'|'C'|'D'|null, tipo: 'ficou'|'caiu'|
 // 'subiu'|'novo'|null, dev: pontos por jogo acima da média da liga no ano anterior, uf, g12,
-// g4: vezes no G4 da Série A nos quatro anos antes do último (de 2022 a 2025 para 2027) }.
+// flaPal: Flamengo ou Palmeiras }. Desde 14/12/2026, 11h53, o G4 de quatro anos saiu; a memória da
+// Série A cresce quando o intervalo entre os campeonatos encurta (P.serieA.intervalo) e Flamengo e
+// Palmeiras têm um bônus (P.serieA.flamengoPalmeiras).
 // Devolve o ρ e as peças que o compõem, para a tela mostrar de onde o número vem.
 // Clube estrangeiro (sit.pais diferente de BRA): o degrau do país (decisão 10) e, desde
 // 14/12/2026, a força própria pelo ranking da Conmebol (sit.forcaConmebol); a altitude da casa
 // não é força do clube, entra no jogo (engine/copas.mjs).
-export const JANELA_G4 = '2022 a 2025';
 export function rhoDePartida(sit, P) {
   const div = sit.serie || 'N', pecas = [];
   const soma = (rotulo, v) => { if (v) pecas.push([rotulo, v]); };
@@ -31,11 +32,10 @@ export function rhoDePartida(sit, P) {
     return { rho: pecas.reduce((s, p) => s + p[1], 0), pecas };
   }
   if (div !== 'A') soma(div === 'N' ? 'sem série nacional' : `degrau da Série ${div}`, P.degrau[div]);
-  if (div === 'A' && sit.tipo === 'ficou') soma('campanha na Série A do ano anterior', P.serieA.memoria * (sit.dev || 0));
+  if (div === 'A' && sit.tipo === 'ficou') soma('campanha na Série A do ano anterior', memoriaDaSerieA(P) * (sit.dev || 0));
   if (div === 'A' && sit.tipo === 'subiu') soma('subiu da Série B', P.serieA.promovido);
-  // 14/12/2026 (docs/DECISOES.md, "A elite brasileira está subestimada?"): vale para quem joga a
-  // Série A, tenha ficado ou subido; a campanha de 2026 é a peça de cima
-  if (div === 'A' && sit.g4) soma(`G4 da Série A de ${JANELA_G4} (${sit.g4} de 4)`, (P.serieA.g4 || 0) * sit.g4 / 4);
+  // 14/12/2026 (docs/DECISOES.md, "A memória do ano anterior e o intervalo"): no lugar do G4
+  if (div === 'A' && sit.flaPal) soma('Flamengo ou Palmeiras', P.serieA.flamengoPalmeiras || 0);
   if (div === 'B' && sit.tipo === 'caiu') soma('caiu da Série A', P.serieB.rebaixado);
   if (div === 'B' && sit.g12) soma('clube do G12 na Série B', P.serieB.g12);
   if (div === 'D' && sit.tipo === 'caiu') soma('caiu da Série C', P.serieD.rebaixado);
@@ -44,6 +44,10 @@ export function rhoDePartida(sit, P) {
   if (sit.uf === 'SP' && P.paulista[div] !== undefined) soma('degrau paulista', P.paulista[div]);
   return { rho: pecas.reduce((s, p) => s + p[1], 0), pecas };
 }
+
+// O peso da campanha do ano anterior na Série A: a memória mais o que o intervalo entre os
+// campeonatos acrescenta (por 100 dias abaixo de 150).
+export const memoriaDaSerieA = P => P.serieA.memoria + (P.serieA.intervalo ? P.serieA.intervalo.porCemDias * (150 - P.serieA.intervalo.dias) / 100 : 0);
 
 export const forcaSimetrica = rho => ({ atk: Object.fromEntries(Object.entries(rho).map(([c, r]) => [c, Math.exp(r)])), def: Object.fromEntries(Object.entries(rho).map(([c, r]) => [c, Math.exp(-r)])) });
 

@@ -193,7 +193,7 @@ export function gerar() {
   const registrar = (nome, id, serie, extra = {}) => {
     const ant = id ? B.divisao(id, 2026) : 'N', c = id ? B.campanha[2026]?.[id] : null, tipo = extra.tipo || tipoDe(ant, serie || 'N');
     clubes[nome] = { cbf: id || null, uf: (id && B.uf[id]) || extra.uf || null, serie, em2026: ant === 'N' ? null : { serie: ant, ...(c ? { pos: c.pos, de: c.n, ppj: +c.ppj.toFixed(4), j: c.j, p: c.p, gp: c.gp, gs: c.gs, ataque: c.ataque, defesa: c.defesa } : {}) },
-      tipo, dev: tipo === 'ficou' && c ? +c.dev.toFixed(4) : 0, g12: !!(id && B.grandes.has(id)), ...(id && B.g4.antes(id, 2027) ? { g4: B.g4.antes(id, 2027) } : {}), ...(extra.vaga ? { vaga: true } : {}), ...(extra.premissa ? { premissa: extra.premissa } : {}) };
+      tipo, dev: tipo === 'ficou' && c ? +c.dev.toFixed(4) : 0, g12: !!(id && B.grandes.has(id)), ...(id && B.flaPal.has(id) ? { flaPal: true } : {}), ...(extra.vaga ? { vaga: true } : {}), ...(extra.premissa ? { premissa: extra.premissa } : {}) };
   };
   for (const s of ['A', 'B', 'C']) for (const id of series[s]) {
     if (!NOMES[id]) throw new Error(`compor: clube ${id} (${B.nomes[id]}) da Série ${s} sem nome em NOMES`);
@@ -405,7 +405,7 @@ export function gerar() {
   base2028.conmebol = rankingDaConmebol(clubes, competicoes);
   return {
     base2028,
-    clubes: { _obs: 'Gerado por `node scripts/compor2027.mjs`; não editar. A situação de cada clube ao começar 2027, tirada dos jogos de 2026 da CBF: é o que a regra da força de partida lê (engine/forca.mjs). `dev` = pontos por jogo acima da média da liga em 2026, só para quem ficou na mesma série. `g4` = vezes no G4 da Série A de 2022 a 2025 (só aparece quando é mais que zero; na força, vale para quem joga a Série A). `forcaConmebol` = só nos estrangeiros das copas: √(mil pontos nas copas da Conmebol de 2016 a 2026, com desconto, mais o histórico); na vaga sem dono, a média do país.', clubes },
+    clubes: { _obs: 'Gerado por `node scripts/compor2027.mjs`; não editar. A situação de cada clube ao começar 2027, tirada dos jogos de 2026 da CBF: é o que a regra da força de partida lê (engine/forca.mjs). `dev` = pontos por jogo acima da média da liga em 2026, só para quem ficou na mesma série. `flaPal` = Flamengo ou Palmeiras (o bônus que tomou o lugar do G4 em 14/12/2026; na força, vale para quem joga a Série A). `forcaConmebol` = só nos estrangeiros das copas: √(mil pontos nas copas da Conmebol de 2016 a 2026, com desconto, mais o histórico); na vaga sem dono, a média do país.', clubes },
     competicoes: { _obs: 'Gerado por `node scripts/compor2027.mjs` a partir de definicoes.json, dos jogos de 2026 e de fontes/; não editar.', competicoes }
   };
 }

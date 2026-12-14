@@ -2221,6 +2221,41 @@ Intervalo da última rodada à primeira do ano seguinte: 121 a 174 dias de 2007 
   [−0,0008; +0,0018], 2026 −0,0012 [−0,0051; +0,0027]. Coeficientes: memória 0,229, g 0,120,
   Flamengo e Palmeiras 0,106 (em 2027, memória 0,34).
 
+### O G4 sai; memória pelo intervalo e bônus de Flamengo e Palmeiras no motor (14/12, 11h53)
+
+Decisão do dono: "vamos fazer esse ajuste e o da diferença da Libertadores e merge". O PR #24
+(−0,10 para os de fora na Libertadores, com os #22 e #23) e o #25 (estudo da memória) entraram no
+main; esta mudança vem em PR próprio.
+
+**O que muda.** Na partida da Série A, o G4 de quatro anos sai. Entram a memória pelo intervalo
+(campanha do ano anterior × (memória + intervalo × (150 − dias)/100), dias da última rodada à
+primeira; 56 para 2027) e o bônus de Flamengo e Palmeiras. Ajuste conjunto de 2022–2026
+(`eval/consolidado.mjs`); os degraus dos países e o κ refeitos com essa partida (KIF em
+`eval/integrado.mjs`). O −0,10 da Libertadores fica.
+
+**Regra escrita antes de rodar o ajuste**, no cabeçalho de `eval/consolidado.mjs`: se o erro
+padrão do coeficiente do intervalo passasse de 0,10, a forma viria da base longa. Saiu −0,014 ±
+0,097, e por ela entrou o coeficiente do ajuste conjunto: **em 2022–2026 o efeito do intervalo não
+aparece**, e a memória de 2027 fica em 0,151 − 0,013 = 0,138 (com o G4 era 0,189; sem nada, 0,310).
+O bônus de Flamengo e Palmeiras sai 0,226 ± 0,036, o mesmo que o G4 dava ao Palmeiras.
+Ao lado, conta avulsa: com a forma da base longa (intervalo = 0,524 × memória), a memória de 2027
+seria 0,173 e a calibração da Série A 1,54 pontos, contra 1,87 com o coeficiente do ajuste e 1,37
+com o G4.
+
+**Contra o motor com o G4** (2022–2025, cada ano previsto com os outros): todos os jogos +0,0002
+[−0,0003; +0,0006], 2026 −0,0002; Série A +0,0011 [−0,0009; +0,0031], 2026 −0,0019 [−0,0054;
++0,0018]; calibração da Série A 1,37 → 1,87 pontos. Empate na previsão.
+
+**2027.** Série A: Flamengo 68,1 → 70,4 pontos (título 26,8% → 33,7%), Palmeiras 69,1 → 68,7 (29,8%
+→ 27,5%), Cruzeiro 59,1 → 55,7, Fluminense 56,3 → 53,5, Atlético-MG 53,0 → 51,3, Corinthians 51,6
+→ 50,3, Mirassol 50,8 → 49,7, Fortaleza 48,7 → 45,7; os que não tinham G4 sobem cerca de 1 ponto.
+Libertadores: Flamengo 16,9% → 20,2%, Palmeiras 18,6% → 18,1%, Cruzeiro 8,2% → 6,0%; os blocos não
+mudam (brasileiros 63,5%, argentinos 27,9%, outros 8,6%).
+
+`clubes.json` troca `g4` por `flaPal`; a tela do clube diz "e do bônus de Flamengo e Palmeiras".
+`eval/porteira.mjs --intervalo` roda a porteira de calibração com a partida nova: Z1, Z2 e Z3
+passam, e o Brier das zonas da Série A fica igual ao do motor com o G4 (0,0770 contra 0,0771).
+
 ## Ordem do trabalho
 
 1. Feito em 03/12: este registro e a sonda de fontes.

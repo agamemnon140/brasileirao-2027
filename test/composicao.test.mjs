@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { gerar, serializar, composicao, NOMES } from '../scripts/compor2027.mjs';
-import { rhoDePartida } from '../engine/forca.mjs';
+import { rhoDePartida, memoriaDaSerieA } from '../engine/forca.mjs';
 
 const ler = rel => JSON.parse(fs.readFileSync(fileURLToPath(new URL('../' + rel, import.meta.url)), 'utf8'));
 const txt = rel => fs.readFileSync(fileURLToPath(new URL('../' + rel, import.meta.url)), 'utf8');
@@ -53,30 +53,36 @@ test('situação de cada clube: série, de onde veio e G12', () => {
 });
 
 test('força de partida: a regra dá os números do fechamento', () => {
-  const rho = t => +rhoDePartida(clubes[t], P).rho.toFixed(3);
-  // Série A: campanha de 2026 e, desde 14/12, as vezes no G4 de 2022 a 2025 (de 0 a 4, ÷ 4)
-  assert.equal(clubes.Flamengo.g4, 3); assert.equal(clubes.Palmeiras.g4, 4); assert.equal(clubes.Bahia.g4, undefined);
-  assert.equal(rho('Flamengo'), +(0.189 * clubes.Flamengo.dev + 0.226 * 3 / 4).toFixed(3));
-  assert.equal(rho('Palmeiras'), +(0.189 * clubes.Palmeiras.dev + 0.226).toFixed(3), 'G4 nos quatro anos');
-  assert.equal(rho('Bahia'), +(0.189 * clubes.Bahia.dev).toFixed(3), 'sem G4 de 2022 a 2025');
-  assert.equal(rho('Atlético-MG'), +(0.226 / 4).toFixed(3), 'ficou na média da Série A de 2026; um G4 (2023)');
-  assert.equal(rho('Fortaleza'), +(-0.08 + 0.226 / 4).toFixed(3), 'subiu da B, com um G4 (2024)');
-  assert.equal(rho('Novorizontino'), -0.08, 'subiu da B');
-  assert.equal(rho('Botafogo'), +(-0.39 + 0.048 + 0.261).toFixed(3), 'G12 rebaixado: degrau da B, rebaixado e G12; o G4 de 2024 só vale na Série A');
-  assert.equal(rho('Remo'), +(-0.39 + 0.048).toFixed(3));
-  assert.equal(rho('Criciúma'), -0.39, 'Série B sem ajuste');
-  assert.equal(rho('Santa Cruz'), -0.39, 'promovido à B não tem ajuste');
-  assert.equal(rho('Avaí'), -0.438, 'Série C: nenhum ajuste, nem para o rebaixado');
-  assert.equal(rho('Botafogo-SP'), -0.39, 'paulista da Série B: sem degrau paulista desde 11/12 (eval/paulistas_bc.mjs)');
-  assert.equal(rho('Guarani'), +(-0.438 + 0.098).toFixed(3), 'paulista da Série C');
-  assert.equal(rho('Portuguesa-SP'), +(-0.789 + 0.287).toFixed(3), 'paulista da Série D');
-  assert.equal(rho('Capivariano'), +(-0.789 - 0.035 + 0.287).toFixed(3), 'paulista estreante na Série D');
-  assert.equal(rho('Juventus'), +(-1.048 + 0.461).toFixed(3), 'paulista sem série nacional');
+  const rho = t => +rhoDePartida(clubes[t], P).rho.toFixed(3), r3 = x => +x.toFixed(3), D = P.degrau, A = P.serieA;
+  // Série A, desde 14/12 (11h53): campanha de 2026 com a memória pelo intervalo entre os campeonatos
+  // (56 dias até 2027) e o bônus de Flamengo e Palmeiras; o G4 saiu
+  const mem = A.memoria + A.intervalo.porCemDias * (150 - A.intervalo.dias) / 100;
+  assert.equal(A.intervalo.dias, 56); assert.equal(+mem.toFixed(4), +memoriaDaSerieA(P).toFixed(4));
+  assert.equal(clubes.Flamengo.flaPal, true); assert.equal(clubes.Palmeiras.flaPal, true); assert.equal(clubes.Bahia.flaPal, undefined);
+  for (const t of Object.keys(clubes)) assert.equal(clubes[t].g4, undefined, `${t}: o G4 saiu de clubes.json`);
+  assert.equal(rho('Flamengo'), r3(mem * clubes.Flamengo.dev + A.flamengoPalmeiras));
+  assert.equal(rho('Palmeiras'), r3(mem * clubes.Palmeiras.dev + A.flamengoPalmeiras));
+  assert.equal(rho('Bahia'), r3(mem * clubes.Bahia.dev));
+  assert.equal(rho('Atlético-MG'), 0, 'ficou na média da Série A de 2026; o G4 de 2023 não conta mais');
+  assert.equal(rho('Fortaleza'), A.promovido, 'subiu da B');
+  assert.equal(rho('Novorizontino'), A.promovido, 'subiu da B');
+  assert.equal(rho('Botafogo'), r3(D.B + P.serieB.rebaixado + P.serieB.g12), 'G12 rebaixado: degrau da B, rebaixado e G12');
+  assert.equal(rho('Remo'), r3(D.B + P.serieB.rebaixado));
+  assert.equal(rho('Criciúma'), D.B, 'Série B sem ajuste');
+  assert.equal(rho('Santa Cruz'), D.B, 'promovido à B não tem ajuste');
+  assert.equal(rho('Avaí'), D.C, 'Série C: nenhum ajuste, nem para o rebaixado');
+  assert.equal(rho('Botafogo-SP'), D.B, 'paulista da Série B: sem degrau paulista desde 11/12 (eval/paulistas_bc.mjs)');
+  assert.equal(rho('Guarani'), r3(D.C + P.paulista.C), 'paulista da Série C');
+  assert.equal(rho('Portuguesa-SP'), r3(D.D + P.paulista.D), 'paulista da Série D');
+  assert.equal(rho('Capivariano'), r3(D.D + P.serieD.estreante + P.paulista.D), 'paulista estreante na Série D');
+  assert.equal(rho('Juventus'), r3(D.N + P.paulista.N), 'paulista sem série nacional');
   // fora de São Paulo o estado entra pela metade na Série D e em quem não tem série
-  assert.equal(+rhoDePartida({ serie: 'D', tipo: 'caiu', uf: 'AC' }, P).rho.toFixed(3), +(-0.789 + 0.066 - 0.369).toFixed(3));
-  assert.equal(+rhoDePartida({ serie: null, tipo: null, uf: 'DF' }, P).rho.toFixed(3), +(-1.048 + 0.196).toFixed(3));
-  assert.equal(rhoDePartida({ serie: 'C', tipo: 'ficou', uf: 'AC', dev: 0.5 }, P).rho, -0.438, 'estado e memória não entram na Série C');
-  assert.equal(rhoDePartida({ serie: 'B', tipo: 'caiu', g4: 2 }, P).rho, +(-0.39 + 0.048).toFixed(3), 'G4 não entra fora da Série A');
+  assert.equal(+rhoDePartida({ serie: 'D', tipo: 'caiu', uf: 'AC' }, P).rho.toFixed(3), r3(D.D + P.serieD.rebaixado + P.estado.AC));
+  assert.equal(+rhoDePartida({ serie: null, tipo: null, uf: 'DF' }, P).rho.toFixed(3), r3(D.N + P.estado.DF));
+  assert.equal(rhoDePartida({ serie: 'C', tipo: 'ficou', uf: 'AC', dev: 0.5 }, P).rho, D.C, 'estado e memória não entram na Série C');
+  assert.equal(rhoDePartida({ serie: 'B', tipo: 'caiu', flaPal: true }, P).rho, r3(D.B + P.serieB.rebaixado), 'o bônus não entra fora da Série A');
+  // os números do fechamento: G4 fora, memória e o bônus
+  assert.deepEqual(A, { memoria: 0.151, intervalo: { porCemDias: -0.014, dias: 56 }, flamengoPalmeiras: 0.226, promovido: -0.102 });
 });
 
 test('Paulistão A1: a tabela publicada é o sorteio, com 4 mandos para cada um e todo time uma vez por rodada', () => {
@@ -180,7 +186,7 @@ test('copas continentais: 47 e 44 clubes, os brasileiros publicados, país e alt
     assert.deepEqual(rhoDePartida(c, P), { rho: P.continentais.pais[c.pais] + (extra[0]?.[1] || 0), pecas: [[`clube estrangeiro (${c.pais})`, P.continentais.pais[c.pais]], ...extra] }, t);
     assert.ok(c.vaga ? c.forcaConmebol > 0 : true, `${t}: vaga com a média do país`); }
   assert.deepEqual(['Boca Juniors', 'River Plate', 'Belgrano', 'Instituto'].map(t => clubes[t].forcaConmebol), [2.418, 2.315, 0.41, undefined]);
-  assert.equal(P.continentais.forcaConmebol, 0.164);
+  assert.equal(P.continentais.forcaConmebol, 0.167);
   assert.equal(clubes['Bolívar'].alt, 3640); assert.equal(clubes['Always Ready'].alt, 4090);
   assert.deepEqual(comps.LIB.gols, { total: P.continentais.total, pesoCasa: P.continentais.pesoCasa });
   assert.deepEqual([comps.LIB.altitude.porKm, comps.LIB.altitude.piso], [0.38, 1500]);

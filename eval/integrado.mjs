@@ -17,6 +17,9 @@
 // qual partida for adotada. Desde 14/12/2026 roda também KG, a KA com o G4 de quatro anos, e
 // KGF, a KG com a força própria de cada estrangeiro pelo ranking da Conmebol: é a do motor, e
 // os degraus e o κ adotados saem dela (eval/brasil_paises.mjs, eval/forca_estrangeiros.mjs).
+// Desde 14/12/2026, 11h53, o motor é a KIF: o G4 sai e entram a memória pelo intervalo entre os
+// campeonatos e o bônus de Flamengo e Palmeiras (eval/memoria_intervalo.mjs, eval/consolidado.mjs),
+// com a força própria de cada estrangeiro; os degraus e o κ adotados saem dela.
 import fs from 'node:fs';
 import path from 'node:path';
 import { carregarBrasil, SERIES, RAIZ, normNome } from './lib/dados.mjs';
@@ -134,8 +137,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(RAIZ, 'eva
   const saida = {}, ehCont = x => x.jogo.comp === 'lib' || x.jogo.comp === 'sula', ehBrasil = x => !ehCont(x), comBR = x => ehCont(x) && (x.jogo.casaBR || x.jogo.foraBR);
   const isolado = Object.fromEntries(TODOS.map(a => [a, preverIsolado(a, treino(a), { pais: true, altitude: 'lin' })]));
   console.log(`Clubes brasileiros nas copas continentais ligados ao id da CBF: ${TODOS.map(a => `${a}: ${Object.keys(mapaBR(a)).length}`).join(', ')}\n`);
-  const KG = { memoria: ['A'], troca: ['subiu|A'], elite: true };
-  for (const [rot, vK, fe] of [['KGF', KG, true], ['KG', KG, false], ['KA', { memoria: ['A'], troca: ['subiu|A'] }, false], ['K2', { memoria: true, troca: true }, false], ['K0', {}, false]]) {
+  const KG = { memoria: ['A'], troca: ['subiu|A'], elite: true }, KI = { memoria: ['A'], troca: ['subiu|A'], intervalo: true, flaPal: true };
+  for (const [rot, vK, fe] of [['KIF', KI, true], ['KGF', KG, true], ['KG', KG, false], ['KA', { memoria: ['A'], troca: ['subiu|A'] }, false], ['K2', { memoria: true, troca: true }, false], ['K0', {}, false]]) {
     const rodar = w => Object.fromEntries(TODOS.map(a => [a, preverIntegrado(a, vK, { wCont: w, forcaEstr: fe })]));
     const R1 = rodar(1), s = (saida[rot] = { comparacoes: {} });
     const cmp = (nome, cand, base, f) => { const r = regraR1(cand, base, f); s.comparacoes[nome] = r; console.log(linhaR1(nome, r)); return r; };
