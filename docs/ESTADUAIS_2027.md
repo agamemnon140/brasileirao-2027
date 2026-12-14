@@ -1,7 +1,9 @@
 # Estaduais de 2027: como o resultado real entra
 
-A visão de 2028 parte de uma premissa: os estaduais, as copas estaduais e as copas regionais
-de 2027 repetem a classificação de 2026 (`docs/VISAO_2028.md`). Este documento diz como a
+A visão de 2028 parte de uma premissa: enquanto o estadual de 2027 de um estado não tem
+resultado, a classificação dele é sorteada a cada temporada pela de 2026 e pela série de cada
+clube em 2027 (o atalho de 14/12/2026); as copas estaduais ainda sem resultado têm o campeão
+sorteado; as copas regionais repetem 2026 (`docs/VISAO_2028.md`). Este documento diz como a
 premissa sai de cena: em seis momentos do calendário, alguém (uma sessão agendada do Claude
 ou o dono) busca o que já aconteceu e escreve em **um arquivo**,
 `data/2027/fontes/estaduais_2027.json`. O resto é máquina: `npm run compor` confere e aplica,
@@ -18,7 +20,7 @@ estaduais no segundo semestre (a Copa MS, por exemplo, vai de 28/10 a 06/12).
 
 | Quando | O que buscar | Como fica o arquivo |
 |---|---|---|
-| seg 04/01/2027 | Quem joga a 1ª divisão de cada um dos 26 estaduais fora de São Paulo. De passagem: a final da Copa do Brasil de 2026, o RNC 2027 da CBF e o ranking da Conmebol de dezembro de 2026 (ver "Ranking" abaixo). | estados em `participantes` |
+| seg 04/01/2027 | Quem joga a 1ª divisão de cada um dos 26 estaduais fora de São Paulo, e a data prevista da final de cada estadual (e de cada copa estadual que já tenha data). De passagem: a final da Copa do Brasil de 2026, o RNC 2027 da CBF e o ranking da Conmebol de dezembro de 2026 (ver "Ranking" abaixo). | estados em `participantes`; `encerramentoPrevisto` |
 | seg 08/02/2027 | Classificação parcial: quem já caiu (posição final) e quem segue vivo (ordem do momento). | estados em `em_andamento` |
 | seg 08/03/2027 | Classificação final dos estaduais encerrados até 07/03 e a fila de cada federação para a Série D de 2028. | estados em `encerrado` |
 | seg 05/04/2027 | Os estaduais que acabam depois (sem clube da Série A) e o que ficou pendente. | os que faltavam em `encerrado` |
@@ -61,13 +63,27 @@ PR sem merge. O dono pode mudar a data ou apagar qualquer uma na lista de tarefa
 
 Situação de cada estado, da menos para a mais informada:
 
-- `repete2026`: nada de 2027. Nenhum outro campo (só `copas`, se alguma já foi decidida).
+- `repete2026`: nada de 2027 (o nome ficou de antes do atalho). O motor sorteia a
+  classificação a partir da de 2026. Nenhum outro campo (só `copas`, se alguma já foi
+  decidida, e `encerramentoPrevisto`).
 - `participantes`: a lista de quem joga a 1ª divisão de 2027. A ordem de 2026 fica só com
-  eles e os outros participantes entram no fim da fila.
+  eles e os outros participantes entram no fim (o compor os marca em `estadual.novos`, que o
+  sorteio trata como quem subiu); o motor continua sorteando, agora só entre eles.
 - `em_andamento`: `participantes`, `estadual.ordem` e `filaSerieD` com a classificação do dia.
   Quem já foi eliminado entra na posição final; quem segue vivo, na ordem do momento. É
-  premissa também (a parte de cima ainda muda), só que com dado de 2027.
+  premissa também (a parte de cima ainda muda), só que com dado de 2027; o motor para de
+  sortear este estado e usa a ordem como está.
 - `encerrado`: os mesmos três campos, agora finais.
+
+Datas (desde 14/12/2026), em qualquer situação:
+
+- `encerramentoPrevisto`: `{ "estadual": "AAAA-MM-DD", "copas": { "Copa Rio": "AAAA-MM-DD" },
+  "fontes": [...], "conferidoEm": "AAAA-MM-DD", "obs": "..." }`. A data da final do estadual e
+  das copas do estado que dão vaga. `"teto": true` quando a data é só o limite da CBF (07/03
+  para estadual com clube da Série A) e a federação ainda não publicou a final. A área 2028
+  mostra a tabela "Quando cada estadual de 2027 termina".
+- `regionaisPrevisto` (no alto do arquivo): `{ "fim": "AAAA-MM-DD", "teto": true, "fontes": [...],
+  "conferidoEm": "..." }`.
 
 O que cada campo decide:
 
@@ -81,14 +97,17 @@ O que cada campo decide:
   fila). Cada federação tem a sua regra (turno, copa, play-off de vagas). O guia é
   `data/2027/fontes/base_2028.json`, campo `serieD.comoEm2026`: diz de onde saiu cada lugar
   da fila em 2026. Se o regulamento de 2027 mudou, vale o de 2027, com a fonte.
-  O lugar que em 2026 foi de uma competição do segundo semestre (Copa FGF, Copa Rio, torneio
-  de vagas) continua com o clube de 2026 até a edição de 2027 acabar: é a mesma premissa
-  "repete 2026", só para aquela vaga. Clube que entra na fila sem jogar o estadual de 2027
+  O lugar que vem de uma competição do segundo semestre que ainda não acabou (Copa FGF, Copa
+  Rio, Copa Paulista...) entra como `"@<nome da copa>"`, por exemplo `"@Copa Rio"`: o motor
+  sorteia o campeão (desde 14/12/2026; antes ficava o clube de 2026). Clube que entra na fila sem jogar o estadual de 2027
   e sem estar na fila de 2026 precisa de uma linha em `outrasVias`:
   `{ "clube": "…", "via": "campeão da Copa FGF de 2027" }`.
 - `copas`: só copas que já existem nas regras do estado (os nomes estão em
-  `data/2027/base2028.json`, `copaDoBrasil.ufs.<UF>.copas`), e só depois de decididas. Em
-  São Paulo, a Copa Paulista traz também `paraSerieD`: quem ficou com a vaga da Série D.
+  `data/2027/base2028.json`, `copaDoBrasil.ufs.<UF>.copas` para as que dão vaga na Copa do
+  Brasil e `serieD.molde.<UF>` para as que dão lugar na fila da Série D), e só depois de
+  decididas. `paraSerieD` diz quem ficou com o lugar da Série D quando não é o campeão (na
+  Copa Paulista, Copa Rio e Copa Santa Catarina o campeão escolhe; o vice fica com a outra).
+  Decidida, a copa para de ser sorteada.
 - `regionais`: só as quatro das regras de 2027 (os nomes estão em `base2028.json`,
   `copaDoBrasil.regionais`).
 

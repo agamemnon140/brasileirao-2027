@@ -1,0 +1,203 @@
+{
+ "_obs": "Classificação geral dos estaduais de 2025 (para o teste do atalho sobre 2026, eval/estaduais_retro.mjs). Convenção quando a federação não publica a geral: campeão, vice, os outros semifinalistas pela campanha da 1ª fase, depois o resto pela campanha da 1ª fase (grupos juntos por pontos, vitórias, saldo). Campeão e vice conferidos com a lista da Goal de 2025. Só 10 estados: para os outros 16, a página da Wikipédia em inglês não existe e a em português (cópia de abril de 2025) traz as tabelas como imagem. Coletado em 14/12/2026.",
+ "estados": {
+  "RJ": {
+   "ordem": [
+    "Flamengo",
+    "Fluminense",
+    "Volta Redonda",
+    "Vasco",
+    "Sampaio Corrêa-RJ",
+    "Nova Iguaçu",
+    "Madureira",
+    "Boavista",
+    "Botafogo",
+    "Maricá",
+    "Portuguesa-RJ",
+    "Bangu"
+   ],
+   "fontes": [
+    "https://en.wikipedia.org/wiki/2025_Campeonato_Carioca",
+    "https://www.goal.com/br/listas/campeoes-estaduais-2025/bltd2f2551159681d3a"
+   ],
+   "obs": "Bangu caiu e voltou no mesmo ano, campeão da A2 de 2025."
+  },
+  "BA": {
+   "ordem": [
+    "Bahia",
+    "Vitória",
+    "Jacuipense",
+    "Atlético-BA",
+    "Porto-BA",
+    "Juazeirense",
+    "Jequié",
+    "Barcelona-BA",
+    "Jacobina",
+    "Colo Colo"
+   ],
+   "fontes": [
+    "https://en.wikipedia.org/wiki/2025_Campeonato_Baiano",
+    "https://www.goal.com/br/listas/campeoes-estaduais-2025/bltd2f2551159681d3a"
+   ]
+  },
+  "MG": {
+   "ordem": [
+    "Atlético-MG",
+    "América-MG",
+    "Tombense",
+    "Cruzeiro",
+    "Betim",
+    "Athletic",
+    "Democrata GV",
+    "Uberlândia",
+    "Itabirito",
+    "Pouso Alegre",
+    "Aymorés",
+    "Villa Nova-MG"
+   ],
+   "fontes": [
+    "https://en.wikipedia.org/wiki/2025_Campeonato_Mineiro",
+    "https://www.goal.com/br/listas/campeoes-estaduais-2025/bltd2f2551159681d3a"
+   ],
+   "obs": "Semifinais sem placar na página: Tombense e Cruzeiro pela campanha da 1ª fase."
+  },
+  "RS": {
+   "ordem": [
+    "Internacional",
+    "Grêmio",
+    "Juventude",
+    "Caxias",
+    "Ypiranga-RS",
+    "Guarany de Bagé",
+    "São Luiz-RS",
+    "Monsoon",
+    "Brasil de Pelotas",
+    "Pelotas",
+    "São José-RS",
+    "Avenida"
+   ],
+   "fontes": [
+    "https://en.wikipedia.org/wiki/2025_Campeonato_Ga%C3%BAcho",
+    "https://www.goal.com/br/listas/campeoes-estaduais-2025/bltd2f2551159681d3a"
+   ],
+   "obs": "9º a 12º pela convenção; o quadrangular do rebaixamento não está na página."
+  },
+  "PR": {
+   "ordem": [
+    "Operário-PR",
+    "Maringá",
+    "Athletico-PR",
+    "Londrina",
+    "Coritiba",
+    "Cianorte",
+    "Azuriz",
+    "São Joseense",
+    "FC Cascavel",
+    "Andraus",
+    "Rio Branco-PR",
+    "Paraná"
+   ],
+   "fontes": [
+    "https://en.wikipedia.org/wiki/2025_Campeonato_Paranaense",
+    "https://www.goal.com/br/listas/campeoes-estaduais-2025/bltd2f2551159681d3a"
+   ],
+   "obs": "Vice da Goal (Maringá); a página não traz as semifinais."
+  },
+  "PE": {
+   "ordem": [
+    "Sport",
+    "Retrô",
+    "Santa Cruz",
+    "Maguary",
+    "Náutico",
+    "Decisão",
+    "Jaguar",
+    "Central",
+    "Afogados",
+    "Petrolina"
+   ],
+   "fontes": [
+    "https://en.wikipedia.org/wiki/2025_Campeonato_Pernambucano",
+    "https://www.goal.com/br/listas/campeoes-estaduais-2025/bltd2f2551159681d3a"
+   ]
+  },
+  "GO": {
+   "ordem": [
+    "Vila Nova",
+    "Anápolis",
+    "Atlético-GO",
+    "Goiás",
+    "CRAC",
+    "Inhumas",
+    "Jataiense",
+    "ABECAT",
+    "Goiatuba",
+    "Aparecidense",
+    "Goianésia",
+    "Goiânia"
+   ],
+   "fontes": [
+    "https://en.wikipedia.org/wiki/2025_Campeonato_Goiano",
+    "https://www.goal.com/br/listas/campeoes-estaduais-2025/bltd2f2551159681d3a"
+   ]
+  },
+  "PA": {
+   "ordem": [
+    "Remo",
+    "Paysandu",
+    "Tuna Luso",
+    "Águia de Marabá",
+    "Bragantino-PA",
+    "Castanhal",
+    "Capitão Poço",
+    "Santa Rosa",
+    "Cametá",
+    "São Francisco-PA",
+    "Independente-PA",
+    "Caeté"
+   ],
+   "fontes": [
+    "https://en.wikipedia.org/wiki/2025_Campeonato_Paraense",
+    "https://www.goal.com/br/listas/campeoes-estaduais-2025/bltd2f2551159681d3a"
+   ]
+  },
+  "ES": {
+   "ordem": [
+    "Rio Branco-ES",
+    "Porto Vitória",
+    "Desportiva",
+    "Real Noroeste",
+    "Rio Branco de Venda Nova",
+    "Capixaba",
+    "Vitória-ES",
+    "Vilavelhense",
+    "Nova Venécia",
+    "Jaguaré"
+   ],
+   "fontes": [
+    "https://en.wikipedia.org/wiki/2025_Campeonato_Capixaba",
+    "https://www.goal.com/br/listas/campeoes-estaduais-2025/bltd2f2551159681d3a"
+   ],
+   "obs": "Campeão e vice da Goal; o resto pela 1ª fase (as semifinais não estão na página)."
+  },
+  "PB": {
+   "ordem": [
+    "Sousa",
+    "Botafogo-PB",
+    "Serra Branca",
+    "Campinense",
+    "Treze",
+    "Esporte de Patos",
+    "Pombal",
+    "Nacional de Patos",
+    "Auto Esporte",
+    "Picuiense"
+   ],
+   "fontes": [
+    "https://en.wikipedia.org/wiki/2025_Campeonato_Paraibano",
+    "https://www.goal.com/br/listas/campeoes-estaduais-2025/bltd2f2551159681d3a"
+   ],
+   "obs": "Campeão e vice da Goal; Serra Branca e Campinense, os outros semifinalistas, pela 1ª fase."
+  }
+ }
+}

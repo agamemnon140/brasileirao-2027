@@ -1,0 +1,646 @@
+{
+ "_obs": "Campeão e vice de cada estadual, 2021 a 2026 (2026: os dois primeiros da classificação em base2028.json). 2021 incompleto (a fonte é de maio de 2021). null = não informado na fonte. Nomes como no repositório. Coletado em 14/12/2026.",
+ "fontes": {
+  "2021": [
+   "https://www.tnh1.com.br/noticia/nid/estaduais-voce-sabe-quem-sao-os-campeoes-por-todo-o-brasil/",
+   "https://www.dci.com.br/esporte/futebol/saiba-quais-sao-os-campeoes-estaduais-em-2021/"
+  ],
+  "2022": [
+   "https://www.goal.com/br/listas/os-campeoes-estaduais-do-brasil-em-2022/bltc2ae1faa4bf480b3"
+  ],
+  "2023": [
+   "https://www.goal.com/br/listas/campe%C3%B5es-estaduais-2023-paulista-carioca-mineiro-ga%C3%BAcho-baiano/blt0167b8fc9682950b"
+  ],
+  "2024": [
+   "https://www.goal.com/br/listas/os-campeoes-estaduais-de-2024/blt93748afce7f3b30b"
+  ],
+  "2025": [
+   "https://www.goal.com/br/listas/campeoes-estaduais-2025/bltd2f2551159681d3a"
+  ],
+  "2026": [
+   "data/2027/base2028.json"
+  ]
+ },
+ "anos": {
+  "2021": {
+   "AL": [
+    "CSA",
+    "CRB"
+   ],
+   "AM": [
+    "Manaus",
+    "São Raimundo-AM"
+   ],
+   "BA": [
+    "Atlético-BA",
+    "Bahia de Feira"
+   ],
+   "CE": [
+    "Fortaleza",
+    "Ceará"
+   ],
+   "DF": [
+    "Brasiliense",
+    "Ceilândia"
+   ],
+   "ES": [
+    "Real Noroeste",
+    "Rio Branco de Venda Nova"
+   ],
+   "GO": [
+    "Grêmio Anápolis",
+    "Vila Nova"
+   ],
+   "MT": [
+    "Cuiabá",
+    "Operário-MT"
+   ],
+   "MS": [
+    "Costa Rica",
+    null
+   ],
+   "MA": [
+    "Sampaio Corrêa",
+    "Moto Club"
+   ],
+   "PA": [
+    "Paysandu",
+    "Tuna Luso"
+   ],
+   "PE": [
+    "Náutico",
+    "Sport"
+   ],
+   "PI": [
+    "Altos",
+    "Fluminense-PI"
+   ],
+   "SE": [
+    "Sergipe",
+    "Lagarto"
+   ],
+   "MG": [
+    "Atlético-MG",
+    null
+   ],
+   "RJ": [
+    "Flamengo",
+    null
+   ],
+   "RS": [
+    "Grêmio",
+    null
+   ],
+   "SP": [
+    "São Paulo",
+    null
+   ]
+  },
+  "2022": {
+   "AC": [
+    "Humaitá",
+    null
+   ],
+   "AL": [
+    "CRB",
+    "ASA"
+   ],
+   "AP": [
+    "Trem",
+    "Independente-AP"
+   ],
+   "AM": [
+    "Manaus",
+    "Princesa do Solimões"
+   ],
+   "BA": [
+    "Atlético-BA",
+    "Jacuipense"
+   ],
+   "DF": [
+    "Brasiliense",
+    "Ceilândia"
+   ],
+   "CE": [
+    "Fortaleza",
+    "Caucaia"
+   ],
+   "ES": [
+    "Real Noroeste",
+    "Vitória-ES"
+   ],
+   "GO": [
+    "Atlético-GO",
+    "Goiás"
+   ],
+   "MA": [
+    "Sampaio Corrêa",
+    "Cordino"
+   ],
+   "MT": [
+    "Cuiabá",
+    "União Rondonópolis"
+   ],
+   "MS": [
+    "Operário-MS",
+    null
+   ],
+   "MG": [
+    "Atlético-MG",
+    "Cruzeiro"
+   ],
+   "PB": [
+    "Campinense",
+    "Botafogo-PB"
+   ],
+   "PR": [
+    "Coritiba",
+    "Maringá"
+   ],
+   "PA": [
+    "Remo",
+    "Paysandu"
+   ],
+   "PE": [
+    "Náutico",
+    "Retrô"
+   ],
+   "PI": [
+    "Fluminense-PI",
+    "Parnahyba"
+   ],
+   "RJ": [
+    "Fluminense",
+    "Flamengo"
+   ],
+   "RN": [
+    "ABC",
+    null
+   ],
+   "RS": [
+    "Grêmio",
+    "Ypiranga-RS"
+   ],
+   "RO": [
+    "Real Ariquemes",
+    "União Cacoalense"
+   ],
+   "RR": [
+    "São Raimundo-RR",
+    null
+   ],
+   "SC": [
+    "Brusque",
+    "Camboriú"
+   ],
+   "SP": [
+    "Palmeiras",
+    "São Paulo"
+   ],
+   "SE": [
+    "Sergipe",
+    "Falcon"
+   ],
+   "TO": [
+    "Tocantinópolis",
+    "Interporto"
+   ]
+  },
+  "2023": {
+   "AC": [
+    "Rio Branco-AC",
+    "Humaitá"
+   ],
+   "AL": [
+    "CRB",
+    "ASA"
+   ],
+   "AM": [
+    "Amazonas",
+    "Manauara"
+   ],
+   "BA": [
+    "Bahia",
+    "Jacuipense"
+   ],
+   "CE": [
+    "Fortaleza",
+    "Ceará"
+   ],
+   "DF": [
+    "Real Brasília",
+    "Brasiliense"
+   ],
+   "ES": [
+    "Real Noroeste",
+    "Nova Venécia"
+   ],
+   "GO": [
+    "Atlético-GO",
+    "Goiás"
+   ],
+   "MA": [
+    "Maranhão",
+    "Moto Club"
+   ],
+   "MT": [
+    "Cuiabá",
+    "União Rondonópolis"
+   ],
+   "MS": [
+    "Costa Rica",
+    "Operário-MS"
+   ],
+   "MG": [
+    "Atlético-MG",
+    "América-MG"
+   ],
+   "PA": [
+    "Águia de Marabá",
+    "Remo"
+   ],
+   "PB": [
+    "Treze",
+    "Sousa"
+   ],
+   "PR": [
+    "Athletico-PR",
+    "FC Cascavel"
+   ],
+   "PE": [
+    "Sport",
+    "Retrô"
+   ],
+   "PI": [
+    "River-PI",
+    "Fluminense-PI"
+   ],
+   "RJ": [
+    "Fluminense",
+    "Flamengo"
+   ],
+   "RN": [
+    "América-RN",
+    "ABC"
+   ],
+   "RS": [
+    "Grêmio",
+    "Caxias"
+   ],
+   "RO": [
+    "Porto Velho",
+    "Ji-Paraná"
+   ],
+   "RR": [
+    "São Raimundo-RR",
+    null
+   ],
+   "SC": [
+    "Criciúma",
+    "Brusque"
+   ],
+   "SP": [
+    "Palmeiras",
+    "Água Santa"
+   ],
+   "SE": [
+    "Itabaiana",
+    "Confiança"
+   ],
+   "TO": [
+    "Tocantinópolis",
+    "Capital-TO"
+   ]
+  },
+  "2024": {
+   "AC": [
+    "Independência",
+    null
+   ],
+   "AL": [
+    "CRB",
+    "ASA"
+   ],
+   "AP": [
+    "Trem",
+    "Oratório"
+   ],
+   "AM": [
+    "Manaus",
+    "Amazonas"
+   ],
+   "BA": [
+    "Vitória",
+    "Bahia"
+   ],
+   "CE": [
+    "Ceará",
+    "Fortaleza"
+   ],
+   "DF": [
+    "Ceilândia",
+    "Capital-DF"
+   ],
+   "ES": [
+    "Rio Branco-ES",
+    "Rio Branco de Venda Nova"
+   ],
+   "GO": [
+    "Atlético-GO",
+    "Vila Nova"
+   ],
+   "MA": [
+    "Sampaio Corrêa",
+    "Maranhão"
+   ],
+   "MT": [
+    "Cuiabá",
+    "União Rondonópolis"
+   ],
+   "MS": [
+    "Operário-MS",
+    "Dourados"
+   ],
+   "MG": [
+    "Atlético-MG",
+    "Cruzeiro"
+   ],
+   "PA": [
+    "Paysandu",
+    "Remo"
+   ],
+   "PB": [
+    "Sousa",
+    "Botafogo-PB"
+   ],
+   "PR": [
+    "Athletico-PR",
+    "Maringá"
+   ],
+   "PE": [
+    "Sport",
+    "Náutico"
+   ],
+   "PI": [
+    "Altos",
+    "Parnahyba"
+   ],
+   "RJ": [
+    "Flamengo",
+    "Nova Iguaçu"
+   ],
+   "RN": [
+    "América-RN",
+    null
+   ],
+   "RS": [
+    "Grêmio",
+    "Juventude"
+   ],
+   "RO": [
+    "Porto Velho",
+    "Barcelona-RO"
+   ],
+   "RR": [
+    "GAS",
+    "São Raimundo-RR"
+   ],
+   "SC": [
+    "Criciúma",
+    "Brusque"
+   ],
+   "SP": [
+    "Palmeiras",
+    "Santos"
+   ],
+   "SE": [
+    "Confiança",
+    "Sergipe"
+   ],
+   "TO": [
+    "União-TO",
+    "Tocantinópolis"
+   ]
+  },
+  "2025": {
+   "AC": [
+    "Independência",
+    "Galvez"
+   ],
+   "AL": [
+    "CRB",
+    "ASA"
+   ],
+   "AP": [
+    "Trem",
+    "Oratório"
+   ],
+   "AM": [
+    "Amazonas",
+    "Nacional-AM"
+   ],
+   "BA": [
+    "Bahia",
+    "Vitória"
+   ],
+   "CE": [
+    "Ceará",
+    "Fortaleza"
+   ],
+   "DF": [
+    "Gama",
+    "Capital-DF"
+   ],
+   "ES": [
+    "Rio Branco-ES",
+    "Porto Vitória"
+   ],
+   "RJ": [
+    "Flamengo",
+    "Fluminense"
+   ],
+   "RS": [
+    "Internacional",
+    "Grêmio"
+   ],
+   "GO": [
+    "Vila Nova",
+    "Anápolis"
+   ],
+   "MA": [
+    "Maranhão",
+    "Imperatriz"
+   ],
+   "MT": [
+    "Primavera-MT",
+    "Cuiabá"
+   ],
+   "MS": [
+    "Operário-MS",
+    "Ivinhema"
+   ],
+   "MG": [
+    "Atlético-MG",
+    "América-MG"
+   ],
+   "PA": [
+    "Remo",
+    "Paysandu"
+   ],
+   "PB": [
+    "Sousa",
+    "Botafogo-PB"
+   ],
+   "PR": [
+    "Operário-PR",
+    "Maringá"
+   ],
+   "PE": [
+    "Sport",
+    "Retrô"
+   ],
+   "PI": [
+    "Piauí",
+    "Fluminense-PI"
+   ],
+   "RN": [
+    "América-RN",
+    "ABC"
+   ],
+   "RO": [
+    "Porto Velho",
+    "Guaporé"
+   ],
+   "RR": [
+    "GAS",
+    "Monte Roraima"
+   ],
+   "SC": [
+    "Avaí",
+    "Chapecoense"
+   ],
+   "SP": [
+    "Corinthians",
+    "Palmeiras"
+   ],
+   "SE": [
+    "Confiança",
+    "Itabaiana"
+   ],
+   "TO": [
+    "Araguaína",
+    "Tocantinópolis"
+   ]
+  },
+  "2026": {
+   "AC": [
+    "Santa Cruz-AC",
+    "Rio Branco-AC"
+   ],
+   "AL": [
+    "CRB",
+    "ASA"
+   ],
+   "AM": [
+    "Nacional-AM",
+    "Amazonas"
+   ],
+   "AP": [
+    "Santos-AP",
+    "São José-AP"
+   ],
+   "BA": [
+    "Bahia",
+    "Vitória"
+   ],
+   "CE": [
+    "Fortaleza",
+    "Ceará"
+   ],
+   "DF": [
+    "Gama",
+    "Sobradinho"
+   ],
+   "ES": [
+    "Porto Vitória",
+    "Serra"
+   ],
+   "GO": [
+    "Goiás",
+    "Atlético-GO"
+   ],
+   "MA": [
+    "IAPE",
+    "Maranhão"
+   ],
+   "MG": [
+    "Cruzeiro",
+    "Atlético-MG"
+   ],
+   "MS": [
+    "Operário-MS",
+    "Bataguassu"
+   ],
+   "MT": [
+    "Mixto",
+    "Luverdense"
+   ],
+   "PA": [
+    "Paysandu",
+    "Remo"
+   ],
+   "PB": [
+    "Botafogo-PB",
+    "Sousa"
+   ],
+   "PE": [
+    "Sport",
+    "Náutico"
+   ],
+   "PI": [
+    "Piauí",
+    "Atlético Piauiense"
+   ],
+   "PR": [
+    "Operário-PR",
+    "Londrina"
+   ],
+   "RJ": [
+    "Flamengo",
+    "Fluminense"
+   ],
+   "RN": [
+    "América-RN",
+    "ABC"
+   ],
+   "RO": [
+    "Guaporé",
+    "Rondoniense"
+   ],
+   "RR": [
+    "GAS",
+    "Baré"
+   ],
+   "RS": [
+    "Grêmio",
+    "Internacional"
+   ],
+   "SC": [
+    "Barra-SC",
+    "Chapecoense"
+   ],
+   "SE": [
+    "Sergipe",
+    "Confiança"
+   ],
+   "SP": [
+    "Palmeiras",
+    "Novorizontino"
+   ],
+   "TO": [
+    "Tocantinópolis",
+    "União Araguainense"
+   ]
+  }
+ }
+}

@@ -1,5 +1,5 @@
 {
- "_obs": "Preenchido à mão a cada momento do calendário; o roteiro está em docs/ESTADUAIS_2027.md. O que já se sabe dos estaduais, das copas estaduais e das copas regionais de 2027, por cima da premissa de que 2027 repete a classificação de 2026. Cada estado tem uma situação: repete2026 (nada de 2027 ainda), participantes (sabe-se quem joga a 1ª divisão de 2027) ou encerrado (classificação final e fila da federação para a Série D de 2028). São Paulo só recebe copas: o Paulistão é simulado. Todo dado traz a página de onde saiu (fontes) e o dia em que foi conferido (conferidoEm). `node scripts/compor2027.mjs` confere e aplica; nome que o repositório não conhece para a composição.",
+ "_obs": "Preenchido à mão a cada momento do calendário; o roteiro está em docs/ESTADUAIS_2027.md. O que já se sabe dos estaduais, das copas estaduais e das copas regionais de 2027, por cima da premissa de que 2027 repete a classificação de 2026. Cada estado tem uma situação: repete2026 (nada de 2027 ainda), participantes (sabe-se quem joga a 1ª divisão de 2027) ou encerrado (classificação final e fila da federação para a Série D de 2028). São Paulo só recebe copas: o Paulistão é simulado. Todo dado traz a página de onde saiu (fontes) e o dia em que foi conferido (conferidoEm). `node scripts/compor2027.mjs` confere e aplica; nome que o repositório não conhece para a composição. Desde 14/12/2026: `encerramentoPrevisto` (por estado: a data da final do estadual e das copas, com fontes; `teto: true` quando é só o limite da CBF) e `regionaisPrevisto`; na fila da Série D escrita à mão, o lugar de uma copa que ainda não acabou entra como \"@<nome da copa>\".",
  "atualizadoEm": null,
  "historico": [],
  "pendencias": [],
@@ -17,10 +17,28 @@
    "situacao": "repete2026"
   },
   "BA": {
-   "situacao": "repete2026"
+   "situacao": "repete2026",
+   "encerramentoPrevisto": {
+    "estadual": "2027-03-07",
+    "teto": true,
+    "fontes": [
+     "https://diariodonordeste.verdesmares.com.br/jogada/cbf-divulga-calendario-do-futebol-brasileiro-para-2027-veja-datas-das-competicoes-1.3797779"
+    ],
+    "conferidoEm": "2026-12-14",
+    "obs": "Teto do calendário da CBF para estadual com clube da Série A (07/03). A federação ainda não publicou a data da final."
+   }
   },
   "CE": {
-   "situacao": "repete2026"
+   "situacao": "repete2026",
+   "encerramentoPrevisto": {
+    "estadual": "2027-03-07",
+    "teto": true,
+    "fontes": [
+     "https://diariodonordeste.verdesmares.com.br/jogada/cbf-divulga-calendario-do-futebol-brasileiro-para-2027-veja-datas-das-competicoes-1.3797779"
+    ],
+    "conferidoEm": "2026-12-14",
+    "obs": "Teto do calendário da CBF para estadual com clube da Série A (07/03). A federação ainda não publicou a data da final."
+   }
   },
   "DF": {
    "situacao": "repete2026"
@@ -29,16 +47,42 @@
    "situacao": "repete2026"
   },
   "GO": {
-   "situacao": "repete2026"
+   "situacao": "repete2026",
+   "encerramentoPrevisto": {
+    "estadual": "2027-03-07",
+    "teto": true,
+    "fontes": [
+     "https://diariodonordeste.verdesmares.com.br/jogada/cbf-divulga-calendario-do-futebol-brasileiro-para-2027-veja-datas-das-competicoes-1.3797779"
+    ],
+    "conferidoEm": "2026-12-14",
+    "obs": "Teto do calendário da CBF para estadual com clube da Série A (07/03). A federação ainda não publicou a data da final."
+   }
   },
   "MA": {
    "situacao": "repete2026"
   },
   "MG": {
-   "situacao": "repete2026"
+   "situacao": "repete2026",
+   "encerramentoPrevisto": {
+    "estadual": "2027-03-07",
+    "teto": true,
+    "fontes": [
+     "https://diariodonordeste.verdesmares.com.br/jogada/cbf-divulga-calendario-do-futebol-brasileiro-para-2027-veja-datas-das-competicoes-1.3797779"
+    ],
+    "conferidoEm": "2026-12-14",
+    "obs": "Teto do calendário da CBF para estadual com clube da Série A (07/03). A federação ainda não publicou a data da final."
+   }
   },
   "MS": {
-   "situacao": "repete2026"
+   "situacao": "repete2026",
+   "encerramentoPrevisto": {
+    "estadual": "2027-03-07",
+    "fontes": [
+     "https://acritica.net/esportes/futebol/estadual-ms-calendario-2027/"
+    ],
+    "conferidoEm": "2026-12-14",
+    "obs": "Previsto de 09/01 a 07/03 (A Crítica, sobre o calendário da FFMS)."
+   }
   },
   "MT": {
    "situacao": "repete2026"
@@ -56,10 +100,28 @@
    "situacao": "repete2026"
   },
   "PR": {
-   "situacao": "repete2026"
+   "situacao": "repete2026",
+   "encerramentoPrevisto": {
+    "estadual": "2027-03-07",
+    "teto": true,
+    "fontes": [
+     "https://diariodonordeste.verdesmares.com.br/jogada/cbf-divulga-calendario-do-futebol-brasileiro-para-2027-veja-datas-das-competicoes-1.3797779"
+    ],
+    "conferidoEm": "2026-12-14",
+    "obs": "Teto do calendário da CBF para estadual com clube da Série A (07/03). A federação ainda não publicou a data da final."
+   }
   },
   "RJ": {
-   "situacao": "repete2026"
+   "situacao": "repete2026",
+   "encerramentoPrevisto": {
+    "estadual": "2027-03-07",
+    "fontes": [
+     "https://bnldata.com.br/?p=191802",
+     "https://diariodorio.com/esporte/2026/11/28/carioca-2027-ferj-divulga-tabela-completa-com-datas-dos-jogos-e-classicos-veja-os-confrontos.html"
+    ],
+    "conferidoEm": "2026-12-14",
+    "obs": "Ferj (28/11/2026): começa em 13/01 e a final, em jogo único, é em 07/03."
+   }
   },
   "RN": {
    "situacao": "repete2026"
@@ -71,7 +133,16 @@
    "situacao": "repete2026"
   },
   "RS": {
-   "situacao": "repete2026"
+   "situacao": "repete2026",
+   "encerramentoPrevisto": {
+    "estadual": "2027-03-07",
+    "teto": true,
+    "fontes": [
+     "https://diariodonordeste.verdesmares.com.br/jogada/cbf-divulga-calendario-do-futebol-brasileiro-para-2027-veja-datas-das-competicoes-1.3797779"
+    ],
+    "conferidoEm": "2026-12-14",
+    "obs": "Teto do calendário da CBF para estadual com clube da Série A (07/03). A federação ainda não publicou a data da final."
+   }
   },
   "SC": {
    "situacao": "repete2026"
@@ -80,11 +151,28 @@
    "situacao": "repete2026"
   },
   "SP": {
-   "situacao": "repete2026"
+   "situacao": "repete2026",
+   "encerramentoPrevisto": {
+    "estadual": "2027-03-07",
+    "teto": true,
+    "fontes": [
+     "https://diariodonordeste.verdesmares.com.br/jogada/cbf-divulga-calendario-do-futebol-brasileiro-para-2027-veja-datas-das-competicoes-1.3797779"
+    ],
+    "conferidoEm": "2026-12-14",
+    "obs": "Teto do calendário da CBF para estadual com clube da Série A (07/03). A federação ainda não publicou a data da final."
+   }
   },
   "TO": {
    "situacao": "repete2026"
   }
  },
- "regionais": {}
+ "regionais": {},
+ "regionaisPrevisto": {
+  "fim": "2027-06-13",
+  "teto": true,
+  "fontes": [
+   "https://diariodonordeste.verdesmares.com.br/jogada/cbf-divulga-calendario-do-futebol-brasileiro-para-2027-veja-datas-das-competicoes-1.3797779"
+  ],
+  "conferidoEm": "2026-12-14"
+ }
 }

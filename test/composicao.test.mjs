@@ -195,14 +195,14 @@ test('copas continentais: 47 e 44 clubes, os brasileiros publicados, país e alt
 });
 
 // ---------------------------------------------------------------- estaduais de 2027
-import { aplicarEstaduais2027 } from '../scripts/compor2027.mjs';
+import { aplicarEstaduais2027, moldeDaFila } from '../scripts/compor2027.mjs';
 
 const baseEst = () => {
   const ufs = {}, fila = {};
   for (const u of ['AC', 'AL', 'AM', 'AP', 'BA', 'CE', 'DF', 'ES', 'GO', 'MA', 'MG', 'MS', 'MT', 'PA', 'PB', 'PE', 'PI', 'PR', 'RJ', 'RN', 'RO', 'RR', 'RS', 'SC', 'SE', 'SP', 'TO']) { ufs[u] = { estadual: { nome: 'Estadual', vagas: 2, ordem: [`${u}1`, `${u}2`, `${u}3`, `${u}4`] }, copas: [] }; fila[u] = [`${u}2`, `${u}3`, `${u}4`]; }
   ufs.RJ.copas = [{ nome: 'Copa Rio', vagas: 1, decidida: true, ordem: ['RJ9', 'RJ3'] }]; fila.RJ = ['RJ2', 'RJ9', 'RJ3', 'RJ4'];
   ufs.SP.copas = [{ nome: 'Copa Paulista', vagas: 1, decidida: true, ordem: ['SP8', 'SP9'] }];
-  return { serieD: { cotas: {}, fila, copaPaulista: ['SP8'] }, copaDoBrasil: { ufs, regionais: [{ nome: 'Copa do Nordeste', ordem: ['BA1', 'CE1', 'PE1', 'RN1'], ufs: ['BA', 'CE', 'PE', 'RN'] }] } };
+  return { serieD: { cotas: {}, fila, copaPaulista: ['SP8'], molde: { RJ: ['e', 'Copa Rio', 'e', 'e'], RS: ['e', 'Copa FGF', 'e'] } }, copaDoBrasil: { ufs, regionais: [{ nome: 'Copa do Nordeste', ordem: ['BA1', 'CE1', 'PE1', 'RN1'], ufs: ['BA', 'CE', 'PE', 'RN'] }] } };
 };
 const vazio = () => ({ atualizadoEm: null, estados: Object.fromEntries(Object.keys(baseEst().copaDoBrasil.ufs).map(u => [u, { situacao: 'repete2026' }])), regionais: {} });
 const conhece = (n, uf) => new RegExp(`^${uf}\\d$`).test(n);
@@ -242,6 +242,40 @@ test('estaduais de 2027: encerrado troca a ordem e a fila; copa e regional entra
   const rp = aplicarEstaduais2027(baseEst(), p, conhece);
   assert.deepEqual(rp.base.copaDoBrasil.ufs.MG.estadual.ordem, ['MG3', 'MG1', 'MG2']); assert.deepEqual(rp.resumo.emAndamento, ['MG']); assert.deepEqual(rp.resumo.encerrados, []);
   assert.deepEqual(r.resumo.encerrados, ['RJ']); assert.deepEqual(r.resumo.regionaisEncerradas, ['Copa do Nordeste']); assert.deepEqual(r.resumo.copasDecididas, ['Copa Rio (RJ)', 'Copa Paulista (SP)']);
+});
+
+test('estaduais de 2027 (14/12/2026): datas previstas, lugar de copa na fila escrita à mão e copa que só dá vaga na Série D', () => {
+  const e = vazio();
+  e.estados.RJ = { situacao: 'encerrado', ...prova, participantes: ['RJ1', 'RJ2', 'RJ4', 'RJ5'], estadual: { ordem: ['RJ4', 'RJ1', 'RJ5', 'RJ2'] }, filaSerieD: ['RJ5', '@Copa Rio', 'RJ2'],
+    encerramentoPrevisto: { estadual: '2027-03-07', copas: { 'Copa Rio': '2027-09-26' }, fontes: ['https://exemplo.org/tabela'], conferidoEm: '2026-12-14' } };
+  e.estados.RS = { situacao: 'repete2026', ...prova, copas: [{ nome: 'Copa FGF', decidida: true, ordem: ['RS7', 'RS2'] }] };
+  e.estados.MG = { situacao: 'repete2026', encerramentoPrevisto: { estadual: '2027-03-07', teto: true, fontes: ['https://exemplo.org/cbf'], conferidoEm: '2026-12-14' } };
+  e.regionaisPrevisto = { fim: '2027-06-13', teto: true, fontes: ['https://exemplo.org/cbf'], conferidoEm: '2026-12-14' };
+  const r = aplicarEstaduais2027(baseEst(), e, conhece);
+  assert.deepEqual(r.base.serieD.fila.RJ, ['RJ5', '@Copa Rio', 'RJ2'], 'o lugar da copa que ainda não acabou fica marcado; o motor sorteia o campeão');
+  assert.deepEqual(r.base.serieD.copasDecididas, { 'RS|Copa FGF': ['RS7'] }, 'Copa FGF: só Série D, sem vaga na Copa do Brasil; vale o campeão');
+  assert.equal(r.base.copaDoBrasil.ufs.RS.copas.length, 0);
+  assert.deepEqual(r.resumo.datas.RJ, { estadual: '2027-03-07', teto: false, copas: { 'Copa Rio': '2027-09-26' }, fontes: ['https://exemplo.org/tabela'], conferidoEm: '2026-12-14' });
+  assert.equal(r.resumo.datas.MG.teto, true); assert.equal(r.resumo.regionaisPrevisto.fim, '2027-06-13');
+  // copa da Copa do Brasil decidida em 2027: marcada, para o motor não sorteá-la
+  const c = vazio(); c.estados.RJ = { situacao: 'repete2026', ...prova, copas: [{ nome: 'Copa Rio', decidida: true, ordem: ['RJ9', 'RJ3'], paraSerieD: ['RJ9'] }] };
+  const rc = aplicarEstaduais2027(baseEst(), c, conhece);
+  assert.equal(rc.base.copaDoBrasil.ufs.RJ.copas[0].de2027, true); assert.deepEqual(rc.base.serieD.copasDecididas, { 'RJ|Copa Rio': ['RJ9'] });
+  const com = (uf, dado, extra = {}) => { const x = vazio(); x.estados[uf] = dado; Object.assign(x, extra); return () => aplicarEstaduais2027(baseEst(), x, conhece); };
+  assert.throws(com('RJ', { situacao: 'encerrado', ...prova, participantes: ['RJ1', 'RJ2'], estadual: { ordem: ['RJ2', 'RJ1'] }, filaSerieD: ['RJ2', '@Copa Carioca'] }), /não é uma copa deste estado/);
+  assert.throws(com('MG', { situacao: 'repete2026', encerramentoPrevisto: { estadual: '07/03/2027', fontes: ['https://exemplo.org'], conferidoEm: '2026-12-14' } }), /AAAA-MM-DD/);
+  assert.throws(com('MG', { situacao: 'repete2026', encerramentoPrevisto: { estadual: '2027-03-07', conferidoEm: '2026-12-14' } }), /sem fonte/);
+  assert.throws(com('MG', { situacao: 'repete2026', encerramentoPrevisto: { copas: { 'Copa Rio': '2027-09-26' }, fontes: ['https://exemplo.org'], conferidoEm: '2026-12-14' } }), /não existe nas regras deste estado/);
+  assert.throws(com('RS', { situacao: 'repete2026', ...prova, copas: [{ nome: 'Copa Gaúcha', decidida: true, ordem: ['RS1'] }] }), /não existe nas regras de 2027/);
+});
+
+test('molde da fila da Série D: de onde veio cada lugar em 2026', () => {
+  const fila = { RJ: ['A', 'B', 'C'], SC: ['A', null] };
+  const como = { RJ: [{ via: '4º do Carioca' }, { via: 'campeão da Copa Rio 2026 (...)' }, { via: '8º do Carioca' }], SC: [{ via: 'Catarinense' }, { via: 'Copa Santa Catarina — mesma regra da Copa Paulista' }] };
+  assert.deepEqual(moldeDaFila(como, fila), { RJ: ['e', 'Copa Rio', 'e'], SC: ['e', 'Copa Santa Catarina'] }, 'vale a primeira copa citada');
+  assert.throws(() => moldeDaFila({ RJ: [{ via: 'campeão da Copa Carioca' }] }, { RJ: ['A'] }), /copa sem nome conhecido/);
+  assert.throws(() => moldeDaFila({ RJ: [] }, { RJ: ['A'] }), /explica 0/);
+  assert.deepEqual(moldeDaFila({ PI: [{ via: '3º, vaga na Copa do Brasil de 2027' }] }, { PI: ['A'] }), { PI: ['e'] }, 'citar a Copa do Brasil não faz do lugar um lugar de copa');
 });
 
 test('estaduais de 2027: o que não está certo para a composição, em vez de entrar torto', () => {

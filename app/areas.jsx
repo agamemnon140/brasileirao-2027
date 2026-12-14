@@ -175,13 +175,52 @@ const TOM_CAMINHO = (de, serie) => (de === serie ? 'fica' : de < serie ? 'cai' :
 // O que vale para os estaduais de 2027: enquanto nenhum tem dado de 2027, todos repetem 2026;
 // depois, a frase conta quantos já têm o resultado e quantos só a lista de participantes.
 export function fraseDosEstaduais(E) {
-  const fim = E ? E.encerrados.length : 0, meio = E ? (E.emAndamento || []).length : 0, part = E ? E.participantes.length : 0;
-  if (!fim && !meio && !part) return 'Os estaduais, as copas estaduais e as copas regionais de 2027 repetem a classificação de 2026, menos o Paulistão, que é simulado.';
-  const partes = [fim ? `${fim} já ${fim === 1 ? 'tem' : 'têm'} o resultado de 2027` : null, meio ? `${meio} ${meio === 1 ? 'entra' : 'entram'} com a classificação parcial` : null, part ? `${part} ${part === 1 ? 'tem' : 'têm'} só a lista de quem joga` : null].filter(Boolean);
-  const lista = partes.length > 1 ? `${partes.slice(0, -1).join(', ')} e ${partes[partes.length - 1]}` : partes[0], resto = E.repetem2026.length;
-  return `Dos 26 estaduais fora de São Paulo, ${lista}${resto ? `; ${resto === 1 ? 'o outro repete' : `os outros ${resto} repetem`} a classificação de 2026` : ''}. O Paulistão é simulado. Copas estaduais e regionais ainda sem resultado de 2027 repetem a classificação de 2026.`;
+  const fim = E ? E.encerrados.length : 0, meio = E ? (E.emAndamento || []).length : 0, part = E ? E.participantes.length : 0, sorteados = 26 - fim - meio;
+  const COPAS = ' Copas estaduais ainda sem resultado de 2027: campeão sorteado por igual entre os clubes do estado fora das Séries A a C, mais um clube de fora da lista. As copas regionais repetem 2026.';
+  const comoSorteia = 'pela classificação de 2026 e pela série de cada clube em 2027';
+  if (!fim && !meio) return `Os 26 estaduais de 2027 fora de São Paulo são sorteados a cada temporada, ${comoSorteia}${part ? ` (${part} já com a lista de quem joga)` : ''}. O Paulistão é simulado.${COPAS}`;
+  const partes = [fim ? `${fim} já ${fim === 1 ? 'tem' : 'têm'} o resultado de 2027` : null, meio ? `${meio} ${meio === 1 ? 'entra' : 'entram'} com a classificação parcial` : null].filter(Boolean);
+  const resto = sorteados ? `; ${sorteados === 1 ? 'o outro é sorteado' : `os outros ${sorteados} são sorteados`} a cada temporada, ${comoSorteia}${part ? ` (${part === sorteados ? (part === 1 ? 'já' : 'todos já') : `${part} deles já`} com a lista de quem joga)` : ''}` : '';
+  return `Dos 26 estaduais fora de São Paulo, ${partes.join(' e ')}${resto}. O Paulistão é simulado.${COPAS}`;
 }
-const ABAS_2028 = [['series', 'Séries'], ['estados', 'Estados'], ['copas', 'Copas'], ['ranking', 'Ranking']];
+// Fim previsto de cada estadual e copa de 2027 (estaduais_2027.json, `encerramentoPrevisto`):
+// quando o sorteio do atalho sai de cena, estado por estado.
+const ddmmaa = iso => iso.split('-').reverse().join('/');
+function FimDosEstaduais({ uf = '' }) {
+  const D = (Y.estaduais && Y.estaduais.datas) || {}, E = Y.estaduais || { encerrados: [], emAndamento: [], participantes: [] };
+  const situacao = u => (u === 'SP' ? 'simulado' : E.encerrados.includes(u) ? 'resultado de 2027' : (E.emAndamento || []).includes(u) ? 'classificação parcial' : E.participantes.includes(u) ? 'sorteado, com a lista de quem joga' : 'sorteado');
+  const copasDe = u => (Y.copasEstaduais || []).filter(c => c.uf === u).map(c => c.nome);
+  const linhas = Object.keys(NOME_UF).filter(u => !uf || u === uf).map(u => ({ u, d: D[u] || null })).sort((a, b) => (a.d?.estadual || '9').localeCompare(b.d?.estadual || '9') || a.u.localeCompare(b.u));
+  return (
+    <>
+      <h3>Quando cada estadual de 2027 termina</h3>
+      <p className="pequeno">Até a data, a vaga do estado sai do sorteio; depois, do resultado (as tarefas agendadas buscam). "Até" é só o teto do calendário da CBF para estadual com clube da Série A: a federação ainda não publicou a final.</p>
+      <div className="rolagem"><table className="projecao">
+        <thead><tr><th className="clube">Estado</th><th>Estadual</th><th>Copas estaduais</th><th>Hoje</th></tr></thead>
+        <tbody>{linhas.map(({ u, d }) => {
+          const copas = [...new Set([...copasDe(u), ...Object.keys(d?.copas || {})])];
+          return (<tr key={u}><th scope="row" className="clube">{NOME_UF[u]}</th>
+            <td>{d && d.estadual ? `${d.teto ? 'até ' : ''}${ddmmaa(d.estadual)}` : <span className="apagado">a publicar</span>}</td>
+            <td className="pequeno">{copas.length ? copas.map(c => `${c}${d && d.copas && d.copas[c] ? ` (${ddmmaa(d.copas[c])})` : ''}`).join(', ') : <span className="apagado">·</span>}</td>
+            <td className="pequeno apagado">{situacao(u)}</td></tr>);
+        })}</tbody>
+      </table></div>
+      {Y.estaduais && Y.estaduais.regionaisPrevisto && <p className="pequeno apagado">Copas regionais: {Y.estaduais.regionaisPrevisto.teto ? 'até ' : ''}{ddmmaa(Y.estaduais.regionaisPrevisto.fim)}, pelo calendário da CBF; até lá repetem 2026.</p>}
+    </>
+  );
+}
+// As copas estaduais do estado: chance de cada clube ser campeão em 2027 (sorteio por igual)
+function CopasDoEstado({ uf }) {
+  const L = (Y.copasEstaduais || []).filter(c => c.uf === uf);
+  if (!L.length) return null;
+  return (
+    <>
+      <h4>Copas estaduais de 2027 (sorteadas)</h4>
+      {L.map(c => <p key={c.nome} className="pequeno"><strong>{c.nome}</strong>: {c.campeoes.slice(0, 4).map(x => `${x.time} ${pct(x.p)}%`).join(', ')}{c.campeoes.length > 4 ? '…' : ''}; um clube de fora da lista, {pct(c.fora)}%. Sorteio por igual entre {c.clubes} clubes do estado fora das Séries A a C de 2027: nos campeões de 2026, a posição no estadual não ajudava a prever.</p>)}
+    </>
+  );
+}
+const ABAS_2028 = [['series', 'Séries'], ['estados', 'Estados'], ['estaduais', 'Estaduais 2027'], ['copas', 'Copas'], ['ranking', 'Ranking']];
 const Y = PUBLICADA.ano2028;
 const VIA_D = [['caiu', 'cai da Série C'], ['estadual', 'vaga do estado'], ['fase3', '3ª fase da Série D de 2027'], ['ranking', 'ranking da CBF']];
 const viaPrincipal = (x, vias) => vias.reduce((m, v) => (x[v[0]] > x[m[0]] ? v : m))[1];
@@ -363,7 +402,68 @@ function DetalheEstado({ e }) {
           {clubes.length > 30 && <p className="pequeno apagado">Mais {clubes.length - 30} clubes com pelo menos 1% de chance em alguma série.</p>}
         </>
       )}
-      {e.semDonoD > 0.005 && <p className="pequeno apagado">A Série D conta {num1(e.semDonoD)} vaga do estado ainda sem dono nos dados.</p>}
+      <CopasDoEstado uf={e.uf} />
+      {e.semDonoD > 0.005 && <p className="pequeno apagado">A Série D conta {num1(e.semDonoD)} vaga do estado sem dono, em média: a de um clube de fora da lista que ganha a copa estadual sorteada.</p>}
+    </>
+  );
+}
+
+// ------------------------------------------------------------------ Estaduais de 2027
+// A classificação de cada estadual de 2027 nas temporadas sorteadas (eval/estaduais_retro.mjs):
+// sem estado escolhido, o favorito de cada um; com estado, a tabela com chance de título, de
+// ficar entre os quatro, a posição de cada temporada (barra por posição, com o número ao passar
+// o mouse) e a vaga de 2028 que sai do estadual.
+const COMO_ESTADUAL = { sorteado: 'sorteado pela classificação de 2026 e pela série de 2027', simulado: 'simulado jogo a jogo (Paulistão)', resultado: 'resultado de 2027', parcial: 'classificação parcial de 2027' };
+function PosicoesCelula({ d }) {
+  const max = Math.max(...d, 1e-9), { foco, eventos } = usePosicaoSob(d.length);
+  return (
+    <td className="col-posicoes">
+      <div className="pos-celula">
+        <div className="posicoes mini" {...eventos}>{d.map((v, i) => <i key={i} className={`${i === 0 ? 'bom' : ''}${foco === i + 1 ? ' foco' : ''}`} style={{ height: `${Math.max(4, (v / max) * 100)}%` }} title={`${i + 1}º: ${pct(v)}%`} />)}</div>
+        <span className={`mp-num${foco ? ' lendo' : ''}`}>{foco ? <>{foco}º <b>{pct(d[foco - 1])}%</b></> : ''}</span>
+      </div>
+    </td>
+  );
+}
+function Estaduais28({ uf = '', setUf, favorito }) {
+  const L = Y.estaduais2027 || [], D = (Y.estaduais && Y.estaduais.datas) || {};
+  const via = (lista, t) => { const x = (lista || []).find(y => y.time === t); return x ? x.estadual : 0; };
+  if (!L.length) return <p>Sem a classificação dos estaduais nesta projeção.</p>;
+  const fim = u => (D[u] && D[u].estadual ? `${D[u].teto ? 'até ' : ''}${ddmmaa(D[u].estadual)}` : 'a publicar');
+  if (!uf) {
+    const linhas = [...L].sort((a, b) => NOME_UF[a.uf].localeCompare(NOME_UF[b.uf], 'pt-BR'));
+    return (
+      <>
+        <h2>Estaduais de 2027: quem é favorito</h2>
+        <p>A chance de título de cada estadual de 2027, nas temporadas sorteadas. Escolha um estado (aqui ou no seletor acima) para ver a tabela inteira.</p>
+        <div className="rolagem"><table className="projecao">
+          <thead><tr><th className="clube">Estado</th><th className="clube">Favorito</th><th className="col-chance">Título</th><th className="clube">Segundo</th><th className="col-chance">Título</th><th>Termina</th></tr></thead>
+          <tbody>{linhas.map(e => { const [a, b] = [...e.clubes].sort((x, y) => y.campeao - x.campeao);
+            return (<tr key={e.uf} className="clicavel" onClick={() => setUf && setUf(e.uf)}><th scope="row" className="clube">{NOME_UF[e.uf]}</th>
+              <td className="clube"><span className={`nome-clube${a.time === favorito ? ' favorito' : ''}`}><Escudo t={a.time} key={a.time} /><span className="n">{a.time}</span></span></td><Chance v={a.campeao} />
+              <td className="clube">{b ? <span className="nome-clube"><Escudo t={b.time} key={b.time} /><span className="n">{b.time}</span></span> : '·'}</td>{b ? <Chance v={b.campeao} tom="neutro" /> : <td>·</td>}
+              <td className="pequeno apagado">{fim(e.uf)}</td></tr>); })}</tbody>
+        </table></div>
+        <p className="estado">Fora de São Paulo, a classificação é sorteada: a posição de cada clube no estadual de 2026 e a série dele em 2027, mais o acaso, medido nos estaduais de 2025 e 2026; o campeão de 2026 repete tanto quanto repetiu de 2022 a 2026 (64% nos estados com clube da Série A, 39% nos outros). São Paulo vem do Paulistão simulado jogo a jogo.</p>
+      </>
+    );
+  }
+  const e = L.find(x => x.uf === uf);
+  if (!e) return null;
+  return (
+    <>
+      <h2>Estadual de {NOME_UF[uf]} de 2027</h2>
+      <p>{e.como === 'sorteado' ? 'Classificação sorteada a cada temporada: a posição no estadual de 2026 e a série de 2027, mais o acaso medido nos estaduais de 2025 e 2026.' : e.como === 'simulado' ? 'O Paulistão é simulado jogo a jogo; esta é a classificação geral de cada temporada.' : `Com ${COMO_ESTADUAL[e.como]}: a ordem é a que entrou nos dados.`} Termina: {fim(uf)}.</p>
+      <div className="rolagem"><table className="projecao">
+        <thead><tr><th className="clube">Clube</th><th className="col-chance" title="Campeão estadual de 2027">Título</th><th className="col-chance" title="Termina entre os quatro primeiros">Top 4</th><th title="Chance de cada posição; passe o mouse ou o dedo">Posição</th><th className="col-chance" title="Vaga na Copa do Brasil de 2028 pelo estadual">CB 28</th><th className="col-chance" title="Vaga na Série D de 2028 pelo estadual">D 28</th></tr></thead>
+        <tbody>{e.clubes.map(c => (
+          <tr key={c.time}><th scope="row" className="clube"><span className={`nome-clube${c.time === favorito ? ' favorito' : ''}`}><Escudo t={c.time} key={c.time} /><span className="n">{c.time}</span>{c.serie27 && <span className="uf" title={`Série ${c.serie27} em 2027`}>{c.serie27}</span>}</span></th>
+            <Chance v={c.campeao} /><Chance v={c.top4} tom="neutro" /><PosicoesCelula d={c.dist} />
+            {via(Y.copaDoBrasil, c.time) > 0 ? <Chance v={via(Y.copaDoBrasil, c.time)} tom="neutro" /> : <td className="apagado">·</td>}
+            {via(Y.serieD, c.time) > 0 ? <Chance v={via(Y.serieD, c.time)} tom="neutro" /> : <td className="apagado">·</td>}</tr>))}</tbody>
+      </table></div>
+      <p className="pequeno apagado">Na ordem da posição média. A letra ao lado do nome é a série de 2027. CB 28 e D 28: a chance de a vaga de 2028 vir pelo estadual (o clube da Série A de 2028 não precisa dela). {e.como === 'sorteado' ? 'Teste contra 2026, em dez estados com a tabela de 2025: a ordem sorteada acerta como o atalho da vaga (correlação 0,63) e o campeão real tinha, em média, 28% de chance.' : ''}</p>
+      <CopasDoEstado uf={uf} />
     </>
   );
 }
@@ -388,8 +488,9 @@ function Estados28({ abertoInicial, uf = '' }) {
           ))}</tbody>
         </table>
       </div>
-      <p className="estado">A Série D de cada estado é quase toda cota fixa da federação (64 das 96 vagas); o que varia é quem cai da Série C, quem sobe e quem entra pelo ranking. As cotas são as de 2027. {DICA_ORDEM}</p>
+      <p className="estado">A Série D de cada estado é quase toda cota fixa da federação (64 das 96 vagas); o que varia é quem cai da Série C, quem sobe, quem entra pelo ranking e, enquanto o estadual de 2027 não acaba, quem fica com a vaga da federação: a classificação é sorteada a cada temporada pela de 2026 e pela série de cada clube em 2027. As cotas são as de 2027. {DICA_ORDEM}</p>
       {Y.estaduais && Y.estaduais.repetem2026.length < 26 && <p className="estado">Estaduais de 2027 nos dados{Y.estaduais.atualizadoEm ? ` (até ${Y.estaduais.atualizadoEm.split('-').reverse().join('/')})` : ''}: {[Y.estaduais.encerrados.length ? `encerrados ${Y.estaduais.encerrados.join(', ')}` : null, (Y.estaduais.emAndamento || []).length ? `com classificação parcial ${Y.estaduais.emAndamento.join(', ')}` : null, Y.estaduais.participantes.length ? `só com a lista de participantes ${Y.estaduais.participantes.join(', ')}` : null].filter(Boolean).join('; ')}.</p>}
+      <FimDosEstaduais uf={uf} />
     </>
   );
 }
@@ -473,7 +574,7 @@ function Copas28({ favorito, inicial, abertoInicial, uf = '' }) {
             </table></div>
           )}</Corte>
           <p className="pequeno apagado">Colunas: vai à Copa do Brasil; pela Série A; como campeão; pela vaga do estado; pula a 1ª fase. {DICA_ORDEM}</p>
-          <p className="estado">{num1(Y.semDono.copaDoBrasil)} vagas de estado ficam sem dono: são de copas estaduais de 2026 sem campeão nos dados. As vagas dos estados e das copas regionais supõem que 2027 repete 2026; em São Paulo vale o Paulistão simulado.</p>
+          <p className="estado">{num1(Y.semDono.copaDoBrasil)} vagas de estado ficam sem dono, em média: as que um clube de fora da lista leva numa copa estadual sorteada. As vagas dos estaduais saem da classificação sorteada (ou do resultado de 2027, onde já entrou); as das copas regionais supõem que 2027 repete 2026; em São Paulo vale o Paulistão simulado.</p>
         </>
       )}
     </>
@@ -666,6 +767,7 @@ export function Ano2028({ favorito, inicial = {} }) {
       <div className="aviso"><p><strong>Premissas de 2028.</strong> Valem as regras de 2027. {fraseDosEstaduais(Y.estaduais)} Série D e copas de 2027 ainda são lista e sorteio projetados. A forma é do clube: um sorteio só por clube para todas as competições dele, pelas datas do calendário da CBF (regra de 05/12/2026, sem medida própria).</p></div>
       {aba === 'series' && <Series28 favorito={favorito} inicial={inicial.serie} abertoInicial={inicial.aberto} uf={uf} />}
       {aba === 'estados' && <Estados28 key={uf} abertoInicial={uf || inicial.aberto} uf={uf} />}
+      {aba === 'estaduais' && <Estaduais28 uf={uf} setUf={setUf} favorito={favorito} />}
       {aba === 'copas' && <Copas28 favorito={favorito} inicial={inicial.copa} abertoInicial={inicial.aberto} uf={uf} />}
       {aba === 'ranking' && <Ranking28 favorito={favorito} abertoInicial={inicial.aberto} uf={uf} qualInicial={inicial.ranking} />}
       <p className="estado">{Y.nS.toLocaleString('pt-BR')} temporadas sorteadas com as sete competições e o Paulistão juntos; as regras de vaga são aplicadas a cada uma. Em cada temporada, a fase boa ou ruim de um clube vale para todas as competições que ele joga na mesma época.</p>

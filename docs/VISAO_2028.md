@@ -8,11 +8,15 @@ têm números desde esta data.
 ## O que foi assumido
 
 1. **As regras de 2027 valem para 2028** (já era premissa do fechamento).
-2. **Os estaduais, as copas estaduais e as copas regionais de 2027 repetem a classificação
-   de 2026.** A classificação é a que o app de 2026 levantou (`EST_FILA_2027`, `CB27_UF`,
-   `CB27_REG`), extraída por `scripts/fontes/extrair_app2026.cjs`. O **Paulistão A1 é a
-   exceção**: como já é simulado, vale a classificação de cada temporada sorteada; a Copa
-   Paulista repete 2026.
+2. **Estaduais de 2027 sem resultado ainda: classificação sorteada (desde 14/12/2026).** Até
+   aquela data, os estaduais, as copas estaduais e as copas regionais de 2027 repetiam a
+   classificação de 2026 (a que o app de 2026 levantou: `EST_FILA_2027`, `CB27_UF`, `CB27_REG`).
+   Agora, nos 26 estados fora São Paulo sem resultado de 2027, a classificação é sorteada a cada
+   temporada pela de 2026 e pela série de cada clube em 2027, e a fila da Série D sai dela pelo
+   molde de 2026; as copas estaduais ainda sem resultado têm o campeão sorteado por igual entre
+   os clubes do estado fora das Séries A a C, mais um clube de fora da lista. Ver "O atalho dos
+   estaduais", abaixo. As **copas regionais** seguem repetindo 2026. O **Paulistão A1** é
+   simulado.
 3. **Ranking Nacional de Clubes: exato desde 03/12/2026** (pedido do dono: "reconstruir ano
    a ano"). Os pontos de 2023 a 2026 de cada clube são refeitos dos jogos da CBF; só os de
    2027 são simulados. Ver "Ranking ano a ano", abaixo. A final da Copa do Brasil de 2026
@@ -20,11 +24,45 @@ têm números desde esta data.
    pela fórmula bate o publicado pela CBF em 244 de 246 clubes (os dois restantes são nomes
    diferentes do mesmo clube), e não sobra premissa em 2026.
 
-Por que "repete 2026" e não um sorteio dos 27 estaduais: o simulador não tem os
+Por que, em 03/12, "repete 2026" e não um sorteio dos 27 estaduais: o simulador não tem os
 participantes nem os formatos de 2027 dos outros 26 estados, e a força que ele dá a clubes
-sem série nacional é igual dentro do estado, então o sorteio distribuiria as vagas quase por
-igual. Repetir 2026 é uma premissa só, visível, e sai de cena sozinha: os estaduais de 2027
-terminam até abril, e cada resultado real que entrar substitui a linha correspondente.
+sem série nacional é igual dentro do estado, então um sorteio jogo a jogo distribuiria as
+vagas quase por igual. O atalho de 14/12 não simula jogos: sorteia a classificação com uma
+nota medida nos dados (a seguir).
+
+## O atalho dos estaduais (14/12/2026)
+
+Pedido do dono: "vamos construir uma heurística de atalho. Talvez o ranking CBF ajude? E vale
+estimar a classificação geral e a partir dela os classificados para a D? E para Copa Paulista
+e similares?". Estudo em `eval/estaduais_atalho.mjs` (saída em `eval/out/estaduais_atalho.txt`);
+registro em `docs/DECISOES.md`.
+
+- **O que prevê a vaga do estado no ano seguinte** (vagas da Copa do Brasil de 2023 a 2027 fora
+  das Séries A e B): ter tido a vaga no ano anterior e a série nacional do clube no ano do
+  estadual. O ranking da CBF não acrescenta à série (não passa na régua, por um fio); dois
+  anos antes também não. A posição inteira na classificação do ano vizinho vale pelo menos
+  o "teve a vaga" e ordena dentro do grupo.
+- **O sorteio**: nota = (−2,09·z + série de 2027) / 2,73, mais Gumbel; z é o lugar entre os
+  clubes fora da Série A na classificação de 2026 (0 a 1); série: B +4,52, C +2,52, D +1,33.
+  Os clubes da Série A de 2027 ficam no alto. O ruído (τ = 2,73) faz o sorteio reter 55% dos
+  clubes com vaga do estado de um ano para o outro, como de 2026 para 2027.
+- **A classificação geral decide as duas vagas**: as da Copa do Brasil descem por ela; a fila
+  da Série D sai dela pelo molde de 2026 (`base2028.serieD.molde`: cada lugar veio da
+  classificação, "e", ou de uma copa). Respeita o regulamento de cada estado na medida do que
+  o molde de 2026 diz; torneio de vagas (Goiás, Ceará) e o Troféu Inconfidência (Minas) entram
+  como classificação.
+- **Copas estaduais**: sorteio por igual (a posição no estadual não ajudou a prever nenhum dos
+  sete campeões de 2026), com um clube de fora da lista que vale um participante a mais. Em São
+  Paulo, o pote da Copa Paulista é o A1 e o A2 de 2027 fora das Séries A a C.
+- **Conferência fora do ajuste**: de quem vai longe na Série D, quantos têm também a vaga do
+  estado. Nos dados, 39% a 48%; no sorteio, 42%; com "repete 2026", 66%.
+- **A tabela inteira (14/12, noite; `eval/estaduais_retro.mjs`)**: os clubes da Série A deixaram
+  de ficar presos no alto. Os lugares deles saem de um sorteio da tabela toda, ajustado nas
+  classificações de 2025 e 2026 de dez estaduais, com um bônus para o campeão de 2026 que o faz
+  repetir como de 2022 a 2026 (64% com clube da Série A no estado, 39% sem); os outros clubes
+  ficam na ordem do atalho. Contra 2026: a ordem acerta como o atalho (0,629 × 0,630) e o
+  campeão real tinha 28% de chance em média. Sai a chance de cada posição em cada estadual
+  (aba "Estaduais 2027").
 
 Desde 03/12/2026 há momentos agendados para isso (pedido do dono): seis datas do calendário
 de 2027 em que o resultado real de cada estadual, copa estadual e copa regional entra em
@@ -142,13 +180,16 @@ de 2028, sai das mesmas temporadas sorteadas.
   do Flamengo vem pelo Brasileiro em 41% das temporadas, pela Copa do Brasil em 17% e como
   campeão continental em 13%.
 - **Sul-Americana de 2028**: quase plana, com quinze clubes entre 30% e 33%.
-- **Série D de 2028**: 151 clubes com 1% ou mais. Das 96 vagas, 2 são de quem cai da Série
-  C, 62,7 das federações, 8,8 da 3ª fase da Série D e 21,2 do ranking; 1,3 fica sem dono.
-  Paulistas: São José-SP 89%, Portuguesa-SP 87%, Primavera-SP 77%, Capivariano 73%,
-  Noroeste 69%, Juventus 66%, Velo Clube 63% (pelo ranking), XV de Piracicaba e Água Santa
-  33% (pelo ranking).
-- **Copa do Brasil de 2028**: 97 clubes com 99% ou mais. Vaga do Nordeste: Sport 43%,
-  Vitória 26%, Fortaleza 22%, ABC 13% (os dois do meio só se caírem da Série A).
+- **Série D de 2028** (com o atalho dos estaduais, 14/12/2026): 247 clubes com 1% ou mais
+  (eram 151). Das 96 vagas, 2 são de quem cai da Série C, 63,4 das federações, 14,9 da 3ª
+  fase da Série D e 15,1 do ranking; 0,6 fica sem dono. Antes do atalho: 62,7, 8,8 e 21,2,
+  com 1,3 sem dono. Paulistas: Portuguesa-SP 87%, Noroeste 73%, Primavera-SP 72%,
+  Capivariano 71%, Juventus 69%, Velo Clube e XV de Piracicaba 36%, São José-SP 34% (eram
+  89%: a Copa Paulista de 2027 é sorteada), Água Santa 5% (eram 61%: a linha de corte do
+  ranking subiu de 559 para 962 pontos).
+- **Copa do Brasil de 2028**: 17 clubes com 99% ou mais (eram 98 antes do atalho: a vaga dos
+  estaduais passou a ter incerteza). Vaga do Nordeste: Sport 42%, Fortaleza 27%, Vitória 23%,
+  ABC 11% (Fortaleza e Vitória só se caírem da Série A).
 - **Estados**: São Paulo passa de 7 para 6,2 clubes na Série A, em média; Pernambuco, de 0
   para 0,5. São Paulo na Série A de 2028: 4 clubes em 5% das temporadas, 5 em 21%, 6 em 35%,
   7 em 28%, 8 em 10% e 9 em 1%.
@@ -174,13 +215,12 @@ potes nas copas continentais.
 
 ## Limites
 
-1. Com "repete 2026", a ordem da fila de cada estado é fixa: nenhum clube ganha ou perde
-   lugar por ir bem ou mal no estadual de 2027. A incerteza que aparece vem das séries
-   nacionais (a vaga desce na fila quando o dono sobe para a Série C ou já está nas Séries A
-   a C), das copas e, em São Paulo, do Paulistão.
-2. Ficam sem dono seis vagas da Copa do Brasil (copas estaduais de CE, MS, MT, PB, PR e SC
-   sem campeão nos dados do app) e 1,3 da Série D (a da Copa Santa Catarina, e filas de
-   estado que acabam antes de preencher a cota).
+1. O sorteio dos estaduais usa um ruído só para todos os estados e não tem clube novo (quem
+   sobe da 2ª divisão entra no fim da ordem quando a lista de participantes chegar). A
+   classificação parcial (em_andamento) é tomada como está, sem sortear quem segue vivo.
+2. Vaga sem dono: só a de um clube de fora da lista que ganha uma copa estadual sorteada (1,5
+   na Copa do Brasil e 0,6 na Série D, em média). Até 14/12/2026 eram seis na Copa do Brasil
+   (copas de CE, MS, MT, PB, PR e SC sem campeão nos dados) e 1,3 na Série D.
 3. A Série D e as copas de 2027 que alimentam a conta ainda são lista e sorteio projetados.
 4. No ranking, os pontos de 2027 de quem cai no mata-mata da Série D ou fica do 3º ao 8º
    na Série C entram pela média da faixa (a simulação não ordena a campanha dentro da
@@ -192,7 +232,7 @@ potes nas copas continentais.
 ## Perguntas ao dono
 
 1. Respondida em 03/12/2026: mantém "repete 2026" e agenda a entrada do resultado real
-   (`docs/ESTADUAIS_2027.md`).
+   (`docs/ESTADUAIS_2027.md`). Trocada em 14/12/2026 pelo atalho (classificação sorteada).
 2. Respondida em 03/12/2026: reconstruir ano a ano. Feito.
 
 A conferir em junho de 2027 (está no roteiro): o calendário de 2027 da CBF fala em "Copa do

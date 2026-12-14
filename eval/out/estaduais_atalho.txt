@@ -1,0 +1,99 @@
+# Atalho dos estaduais: o que prevê quem fica com as vagas de cada estado
+
+## 1. Persistência (estados fora São Paulo)
+
+De um ano para o outro, dos clubes com vaga do estado na Copa do Brasil (fora das Séries A e B):
+- 2022: 50 vagas; 19 repetem o ano anterior (38,0%); 23 de clube sem nenhuma competição nacional até 2021 (46,0%)
+- 2023: 53 vagas; 23 repetem o ano anterior (43,4%); 14 de clube sem nenhuma competição nacional até 2022 (26,4%)
+- 2024: 57 vagas; 24 repetem o ano anterior (42,1%); 10 de clube sem nenhuma competição nacional até 2023 (17,5%)
+- 2025: 55 vagas; 27 repetem o ano anterior (49,1%); 9 de clube sem nenhuma competição nacional até 2024 (16,4%)
+- 2026: 85 vagas; 32 repetem o ano anterior (37,6%); 21 de clube sem nenhuma competição nacional até 2025 (24,7%)
+- 2027: 87 vagas; 46 repetem o ano anterior (52,9%); 14 de clube sem nenhuma competição nacional até 2026 (16,1%)
+
+## 2. O que prevê a vaga do ano seguinte
+
+800 clubes-candidatos em 126 estados-ano (estaduais de 2022 a 2026, vagas de 2023 a 2027). Cada ano previsto com o modelo ajustado nos outros quatro.
+
+| Modelo | log-loss por candidato | acerto entre os k mais prováveis |
+|---|---|---|
+| base | 0.5984 | 31,4% |
+| e1 | 0.5564 | 58,9% |
+| e1+e2 | 0.5483 | 56,2% |
+| e1+série | 0.4993 | 61,9% |
+| e1+série+ranking | 0.4886 | 59,5% |
+| e1+ranking | 0.5334 | 54,4% |
+| só ranking | 0.5833 | 51,7% |
+| só série | 0.5079 | 62,8% |
+
+Coeficientes (ajuste com todos os anos):
+- e1: const -0.536 · e1 1.34
+- e1+e2: const -0.741 · e1 1.262 · e2 0.699
+- e1+série: const -1.25 · e1 0.758 · sB 4.516 · sC 2.517 · sD 1.327
+- e1+série+ranking: const -2.119 · e1 0.817 · sB 4.122 · sC 2.173 · sD 1.426 · r 1.117
+- e1+ranking: const -1.841 · e1 1.494 · r 1.616
+- só ranking: const -1.104 · r 1.409
+- só série: const -1.137 · sB 4.402 · sC 2.835 · sD 1.679
+
+Pela régua (cada um por cima do anterior; negativo = melhora):
+- e1 sobre base: −0.0420 [−0.0605; −0.0230], melhora em 5 de 5 anos → ENTRA
+- e1+e2 sobre e1: −0.0081 [−0.0199; +0.0030], melhora em 4 de 5 anos → não entra
+- e1+série sobre e1: −0.0571 [−0.0854; −0.0263], melhora em 4 de 5 anos → ENTRA
+- e1+série+ranking sobre e1+série: −0.0107 [−0.0219; +0.0002], melhora em 5 de 5 anos → não entra
+- e1+ranking sobre e1: −0.0230 [−0.0383; −0.0074], melhora em 5 de 5 anos → ENTRA
+
+## 3. A posição na classificação de 2026, por cima de "teve a vaga"
+
+222 clubes em 26 estados; cada estado previsto com o ajuste dos outros.
+
+| Como entra a classificação de 2026 | log-loss | coeficientes |
+|---|---|---|
+| sem posição | 0.5266 | const -0.557 |
+| teve a vaga (e1) | 0.5153 | const -0.874 · e1 0.816 |
+| posição linear | 0.4960 | const 0.48 · z -2.091 |
+| log da posição | 0.4970 | const 0.794 · lr -0.931 |
+| e1 + posição linear | 0.4986 | const 0.804 · e1 -0.331 · z -2.487 |
+- posição linear contra teve a vaga (e1): −0.0194 [−0.0466; +0.0134]
+- e1 + posição linear contra teve a vaga (e1): −0.0168 [−0.0482; +0.0207]
+- e1 + posição linear contra posição linear: +0.0026 [−0.0026; +0.0085]
+
+## 4. O sorteio da classificação: a temperatura do ruído
+
+- τ = 0,6: log-loss 0.5519
+- τ = 0,7: log-loss 0.5183
+- τ = 0,8: log-loss 0.4999
+- τ = 0,9: log-loss 0.4900
+- τ = 1,0: log-loss 0.4847
+- τ = 1,1: log-loss 0.4820
+- τ = 1,2: log-loss 0.4817
+- τ = 1,4: log-loss 0.4840
+- τ = 1,6: log-loss 0.4889
+
+Melhor olhando para trás: τ = 1,2. Nota: -2.09·z + série (Série B 4.52, C 2.52, D 1.33, sem série 0), dividida por τ, mais Gumbel.
+
+### Calibração para a frente (retenção)
+
+- τ = 1,2: retenção sorteada 69,5%
+- τ = 1,6: retenção sorteada 64,1%
+- τ = 2,0: retenção sorteada 60,1%
+- τ = 2,4: retenção sorteada 57,2%
+- τ = 2,8: retenção sorteada 55,0%
+- τ = 3,2: retenção sorteada 53,2%
+- τ = 3,6: retenção sorteada 51,9%
+- τ = 4,0: retenção sorteada 50,8%
+
+τ do motor: 2,73 (retenção sorteada 55,3%, alvo 55,4%). Com τ = 1,2, o da parte 4, o sorteio repetiria 69,5%: firme demais.
+Conferência: o modelo da parte 2 (teve a vaga + série, ajustado para a frente), sorteado do mesmo jeito, retém 70,4%.
+
+Conferência fora do ajuste: de quem foi longe na Série D, quantos tinham também a vaga do estado: até a 16ª, 47,8% (32 de 67); até a 32ª, 39,0% (60 de 154). No motor (data/2027/projecao.json), a "dupla" da Série D de 2028 dividida pelos clubes da 3ª fase de 2027 que não sobem dá cerca de 42% com o sorteio; com "repete 2026" dava cerca de 65%.
+
+## 5. Copas estaduais: de onde saiu o campeão de 2026
+
+- Copa Paulista (SP): São José-SP, fora da 1ª divisão do estadual de 2026
+- Copa Rio (RJ): Boavista, 8º de 12 no estadual de 2026
+- Copa FGF (RS): Gramadense, fora da 1ª divisão do estadual de 2026
+- Copa do Governador (SE): Desportiva Aracaju, 10º de 10 no estadual de 2026
+- Copa ES (ES): Rio Branco de Venda Nova, 10º de 10 no estadual de 2026
+- Copa Alagoas (AL): CSE, 8º de 8 no estadual de 2026
+- Copa Grão-Pará (PA): Capitão Poço, 6º de 12 no estadual de 2026
+
+7 campeões: 3 foram os últimos do estadual e 2 nem jogavam a 1ª divisão. A posição no estadual não ajuda a prever o campeão da copa: os mais fortes de fora das séries nacionais estão na Série D ou no Brasileiro do segundo semestre.
