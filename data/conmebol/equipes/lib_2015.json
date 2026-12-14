@@ -1,0 +1,391 @@
+{
+ "fonte": "Wikipédia em inglês (CC BY-SA), API action=parse",
+ "copa": "lib",
+ "ano": 2015,
+ "paginas": [
+  "2015 Copa Libertadores"
+ ],
+ "lidoEm": "2026-12-14T11:43:42Z",
+ "equipes": [
+  {
+   "pais": "Argentina",
+   "associacao": "Argentina 5+1 berths",
+   "clube": "San Lorenzo",
+   "clubeArtigo": "San Lorenzo de Almagro",
+   "ordem": 1,
+   "vaga": "Argentina 1; Title holders",
+   "entrada": "Second stage",
+   "metodo": "2014 Copa Libertadores champion"
+  },
+  {
+   "pais": "Argentina",
+   "associacao": "Argentina 5+1 berths",
+   "clube": "River Plate",
+   "clubeArtigo": "Club Atlético River Plate",
+   "ordem": 2,
+   "vaga": "Argentina 2",
+   "entrada": "Second stage",
+   "metodo": "2014 Copa Sudamericana champion and 2014 Torneo Final champion"
+  },
+  {
+   "pais": "Argentina",
+   "associacao": "Argentina 5+1 berths",
+   "clube": "Racing",
+   "clubeArtigo": "Racing Club de Avellaneda",
+   "ordem": 3,
+   "vaga": "Argentina 3",
+   "entrada": "Second stage",
+   "metodo": "2014 Torneo Transición champion"
+  },
+  {
+   "pais": "Argentina",
+   "associacao": "Argentina 5+1 berths",
+   "clube": "Boca Juniors",
+   "clubeArtigo": "Boca Juniors",
+   "ordem": 4,
+   "vaga": "Argentina 4",
+   "entrada": "Second stage",
+   "metodo": "2013–14 Primera División aggregate table best team not yet qualified"
+  },
+  {
+   "pais": "Argentina",
+   "associacao": "Argentina 5+1 berths",
+   "clube": "Huracán",
+   "clubeArtigo": "Club Atlético Huracán",
+   "ordem": 5,
+   "vaga": "Argentina 5",
+   "entrada": "First stage",
+   "metodo": "2013–14 Copa Argentina champion"
+  },
+  {
+   "pais": "Argentina",
+   "associacao": "Argentina 5+1 berths",
+   "clube": "Estudiantes",
+   "clubeArtigo": "Estudiantes de La Plata",
+   "ordem": 6,
+   "vaga": "Argentina 6",
+   "entrada": "First stage",
+   "metodo": "2014 Copa Sudamericana best Argentine team not yet qualified"
+  },
+  {
+   "pais": "Bolivia",
+   "associacao": "Bolivia 3 berths",
+   "clube": "Universitario de Sucre",
+   "clubeArtigo": "Universitario de Sucre",
+   "ordem": 1,
+   "vaga": "Bolivia 1",
+   "entrada": "Second stage",
+   "metodo": "2014 Clausura champion"
+  },
+  {
+   "pais": "Bolivia",
+   "associacao": "Bolivia 3 berths",
+   "clube": "San José",
+   "clubeArtigo": "Club Deportivo San José",
+   "ordem": 2,
+   "vaga": "Bolivia 2",
+   "entrada": "Second stage",
+   "metodo": "2014 Clausura runner-up"
+  },
+  {
+   "pais": "Bolivia",
+   "associacao": "Bolivia 3 berths",
+   "clube": "The Strongest",
+   "clubeArtigo": "The Strongest",
+   "ordem": 3,
+   "vaga": "Bolivia 3",
+   "entrada": "First stage",
+   "metodo": "2014 Clausura 3rd place"
+  },
+  {
+   "pais": "Brazil",
+   "associacao": "Brazil 5 berths",
+   "clube": "Cruzeiro",
+   "clubeArtigo": "Cruzeiro Esporte Clube",
+   "ordem": 1,
+   "vaga": "Brazil 1",
+   "entrada": "Second stage",
+   "metodo": "2014 Campeonato Brasileiro Série A champion"
+  },
+  {
+   "pais": "Brazil",
+   "associacao": "Brazil 5 berths",
+   "clube": "Atlético Mineiro",
+   "clubeArtigo": "Clube Atlético Mineiro",
+   "ordem": 2,
+   "vaga": "Brazil 2",
+   "entrada": "Second stage",
+   "metodo": "2014 Copa do Brasil champion"
+  },
+  {
+   "pais": "Brazil",
+   "associacao": "Brazil 5 berths",
+   "clube": "São Paulo",
+   "clubeArtigo": "São Paulo FC",
+   "ordem": 3,
+   "vaga": "Brazil 3",
+   "entrada": "Second stage",
+   "metodo": "2014 Campeonato Brasileiro Série A runner-up"
+  },
+  {
+   "pais": "Brazil",
+   "associacao": "Brazil 5 berths",
+   "clube": "Internacional",
+   "clubeArtigo": "Sport Club Internacional",
+   "ordem": 4,
+   "vaga": "Brazil 4",
+   "entrada": "Second stage",
+   "metodo": "2014 Campeonato Brasileiro Série A 3rd place"
+  },
+  {
+   "pais": "Brazil",
+   "associacao": "Brazil 5 berths",
+   "clube": "Corinthians",
+   "clubeArtigo": "Sport Club Corinthians Paulista",
+   "ordem": 5,
+   "vaga": "Brazil 5",
+   "entrada": "First stage",
+   "metodo": "2014 Campeonato Brasileiro Série A 4th place"
+  },
+  {
+   "pais": "Chile",
+   "associacao": "Chile 3 berths",
+   "clube": "Colo-Colo",
+   "clubeArtigo": "Colo-Colo",
+   "ordem": 1,
+   "vaga": "Chile 1",
+   "entrada": "Second stage",
+   "metodo": "2014 Clausura champion"
+  },
+  {
+   "pais": "Chile",
+   "associacao": "Chile 3 berths",
+   "clube": "Universidad de Chile",
+   "clubeArtigo": "Club Universidad de Chile",
+   "ordem": 2,
+   "vaga": "Chile 2",
+   "entrada": "Second stage",
+   "metodo": "2014 Apertura champion"
+  },
+  {
+   "pais": "Chile",
+   "associacao": "Chile 3 berths",
+   "clube": "Palestino",
+   "clubeArtigo": "Club Deportivo Palestino",
+   "ordem": 3,
+   "vaga": "Chile 3",
+   "entrada": "First stage",
+   "metodo": "2014 Apertura Liguilla winner"
+  },
+  {
+   "pais": "Colombia",
+   "associacao": "Colombia 3 berths",
+   "clube": "Atlético Nacional",
+   "clubeArtigo": "Atlético Nacional",
+   "ordem": 1,
+   "vaga": "Colombia 1",
+   "entrada": "Second stage",
+   "metodo": "2014 Apertura champion"
+  },
+  {
+   "pais": "Colombia",
+   "associacao": "Colombia 3 berths",
+   "clube": "Santa Fe",
+   "clubeArtigo": "Independiente Santa Fe",
+   "ordem": 2,
+   "vaga": "Colombia 2",
+   "entrada": "Second stage",
+   "metodo": "2014 Finalización champion"
+  },
+  {
+   "pais": "Colombia",
+   "associacao": "Colombia 3 berths",
+   "clube": "Once Caldas",
+   "clubeArtigo": "Once Caldas",
+   "ordem": 3,
+   "vaga": "Colombia 3",
+   "entrada": "First stage",
+   "metodo": "2014 Primera A aggregate table best team not yet qualified"
+  },
+  {
+   "pais": "Ecuador",
+   "associacao": "Ecuador 3 berths",
+   "clube": "Emelec",
+   "clubeArtigo": "Club Sport Emelec",
+   "ordem": 1,
+   "vaga": "Ecuador 1",
+   "entrada": "Second stage",
+   "metodo": "2014 Serie A champion"
+  },
+  {
+   "pais": "Ecuador",
+   "associacao": "Ecuador 3 berths",
+   "clube": "Barcelona",
+   "clubeArtigo": "Barcelona Sporting Club",
+   "ordem": 2,
+   "vaga": "Ecuador 2",
+   "entrada": "Second stage",
+   "metodo": "2014 Serie A runner-up"
+  },
+  {
+   "pais": "Ecuador",
+   "associacao": "Ecuador 3 berths",
+   "clube": "Independiente del Valle",
+   "clubeArtigo": "Independiente del Valle",
+   "ordem": 3,
+   "vaga": "Ecuador 3",
+   "entrada": "First stage",
+   "metodo": "2014 Serie A aggregate table best team not yet qualified"
+  },
+  {
+   "pais": "Mexico",
+   "associacao": "Mexico  3 invitees",
+   "clube": "Tigres UANL",
+   "clubeArtigo": "Tigres UANL",
+   "ordem": 1,
+   "vaga": "Mexico 1",
+   "entrada": "Second stage",
+   "metodo": "2014 Apertura classification table best team not qualified for 2014–15 CONCACAF Champions League"
+  },
+  {
+   "pais": "Mexico",
+   "associacao": "Mexico  3 invitees",
+   "clube": "Atlas",
+   "clubeArtigo": "Club Atlas",
+   "ordem": 2,
+   "vaga": "Mexico 2",
+   "entrada": "Second stage",
+   "metodo": "2014 Apertura classification table 2nd best team not qualified for 2014–15 CONCACAF Champions League"
+  },
+  {
+   "pais": "Mexico",
+   "associacao": "Mexico  3 invitees",
+   "clube": "Morelia",
+   "clubeArtigo": "Monarcas Morelia",
+   "ordem": 3,
+   "vaga": "Mexico 3",
+   "entrada": "First stage",
+   "metodo": "2014 Supercopa MX champion"
+  },
+  {
+   "pais": "Paraguay",
+   "associacao": "Paraguay 3 berths",
+   "clube": "Libertad",
+   "clubeArtigo": "Club Libertad",
+   "ordem": 1,
+   "vaga": "Paraguay 1",
+   "entrada": "Second stage",
+   "metodo": "2014 Apertura champion and 2014 Clausura champion"
+  },
+  {
+   "pais": "Paraguay",
+   "associacao": "Paraguay 3 berths",
+   "clube": "Guaraní",
+   "clubeArtigo": "Club Guaraní",
+   "ordem": 2,
+   "vaga": "Paraguay 2",
+   "entrada": "Second stage",
+   "metodo": "2014 Primera División aggregate table 2nd best team"
+  },
+  {
+   "pais": "Paraguay",
+   "associacao": "Paraguay 3 berths",
+   "clube": "Cerro Porteño",
+   "clubeArtigo": "Cerro Porteño",
+   "ordem": 3,
+   "vaga": "Paraguay 3",
+   "entrada": "First stage",
+   "metodo": "2014 Primera División aggregate table 3rd best team"
+  },
+  {
+   "pais": "Peru",
+   "associacao": "Peru 3 berths",
+   "clube": "Sporting Cristal",
+   "clubeArtigo": "Sporting Cristal",
+   "ordem": 1,
+   "vaga": "Peru 1",
+   "entrada": "Second stage",
+   "metodo": "2014 Descentralizado champion"
+  },
+  {
+   "pais": "Peru",
+   "associacao": "Peru 3 berths",
+   "clube": "Juan Aurich",
+   "clubeArtigo": "Juan Aurich",
+   "ordem": 2,
+   "vaga": "Peru 2",
+   "entrada": "Second stage",
+   "metodo": "2014 Descentralizado runner-up"
+  },
+  {
+   "pais": "Peru",
+   "associacao": "Peru 3 berths",
+   "clube": "Alianza Lima",
+   "clubeArtigo": "Alianza Lima",
+   "ordem": 3,
+   "vaga": "Peru 3",
+   "entrada": "First stage",
+   "metodo": "2014 Torneo del Inca champion"
+  },
+  {
+   "pais": "Uruguay",
+   "associacao": "Uruguay 3 berths",
+   "clube": "Danubio",
+   "clubeArtigo": "Danubio F.C.",
+   "ordem": 1,
+   "vaga": "Uruguay 1",
+   "entrada": "Second stage",
+   "metodo": "2013–14 Primera División champion"
+  },
+  {
+   "pais": "Uruguay",
+   "associacao": "Uruguay 3 berths",
+   "clube": "Montevideo Wanderers",
+   "clubeArtigo": "Montevideo Wanderers F.C.",
+   "ordem": 2,
+   "vaga": "Uruguay 2",
+   "entrada": "Second stage",
+   "metodo": "2013–14 Primera División runner-up"
+  },
+  {
+   "pais": "Uruguay",
+   "associacao": "Uruguay 3 berths",
+   "clube": "Nacional",
+   "clubeArtigo": "Club Nacional de Football",
+   "ordem": 3,
+   "vaga": "Uruguay 3",
+   "entrada": "First stage",
+   "metodo": "2013–14 Primera División aggregate table best team not yet qualified"
+  },
+  {
+   "pais": "Venezuela",
+   "associacao": "Venezuela 3 berths",
+   "clube": "Zamora",
+   "clubeArtigo": "Zamora FC",
+   "ordem": 1,
+   "vaga": "Venezuela 1",
+   "entrada": "Second stage",
+   "metodo": "2013–14 Primera División champion"
+  },
+  {
+   "pais": "Venezuela",
+   "associacao": "Venezuela 3 berths",
+   "clube": "Mineros de Guayana",
+   "clubeArtigo": "Mineros de Guayana",
+   "ordem": 2,
+   "vaga": "Venezuela 2",
+   "entrada": "Second stage",
+   "metodo": "2013–14 Primera División runner-up"
+  },
+  {
+   "pais": "Venezuela",
+   "associacao": "Venezuela 3 berths",
+   "clube": "Deportivo Táchira",
+   "clubeArtigo": "Deportivo Táchira",
+   "ordem": 3,
+   "vaga": "Venezuela 3",
+   "entrada": "First stage",
+   "metodo": "2013–14 Primera División aggregate table best team not yet qualified"
+  }
+ ]
+}
