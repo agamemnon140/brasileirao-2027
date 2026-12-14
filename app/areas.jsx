@@ -110,7 +110,7 @@ export function Clube({ favorito, setFavorito, abrir }) {
           {noComeco ? (
             <>
               <div className="metricas"><div className="metrica"><b>{f.rho > 0 ? '+' : f.rho < 0 ? '−' : ''}{num2(Math.abs(f.rho))}</b><span>força de partida</span></div></div>
-              <p className="pequeno apagado">No começo do ano a força é um número só, tirado dos pontos por jogo de 2026{c.serie === 'A' && c.g4 ? ` e ${c.g4 === 1 ? 'da vez' : `das ${c.g4} vezes`} no G4 da Série A de 2022 a 2025` : ''}: contra um clube médio da Série A, o modelo espera que o {favorito} marque {emPct(partidaAtk)} {f.rho >= 0 ? 'a mais' : 'a menos'} e sofra {emPct(partidaDef)} {f.rho >= 0 ? 'a menos' : 'a mais'}. Ataque e defesa só se separam com os jogos de 2027.</p>
+              <p className="pequeno apagado">No começo do ano a força é um número só, tirado dos pontos por jogo de 2026{c.serie === 'A' && c.flaPal ? ' e do bônus de Flamengo e Palmeiras' : ''}: contra um clube médio da Série A, o modelo espera que o {favorito} marque {emPct(partidaAtk)} {f.rho >= 0 ? 'a mais' : 'a menos'} e sofra {emPct(partidaDef)} {f.rho >= 0 ? 'a menos' : 'a mais'}. Ataque e defesa só se separam com os jogos de 2027.</p>
             </>
           ) : (
             <>

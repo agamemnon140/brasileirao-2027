@@ -2221,6 +2221,50 @@ Intervalo da última rodada à primeira do ano seguinte: 121 a 174 dias de 2007 
   [−0,0008; +0,0018], 2026 −0,0012 [−0,0051; +0,0027]. Coeficientes: memória 0,229, g 0,120,
   Flamengo e Palmeiras 0,106 (em 2027, memória 0,34).
 
+### O G4 sai; bônus de Flamengo e Palmeiras no motor (14/12, 11h53 a 12h38)
+
+Decisão do dono às 11h53: "vamos fazer esse ajuste e o da diferença da Libertadores e merge". O PR
+#24 (−0,10 para os de fora na Libertadores, com os #22 e #23) e o #25 (estudo da memória) entraram
+no main; a troca do G4 veio no PR #26.
+
+**Primeira versão (11h53, não foi ao ar):** memória pelo intervalo entre os campeonatos e bônus de
+Flamengo e Palmeiras, no ajuste conjunto de 2022–2026. Pela regra escrita antes de rodar (com erro
+padrão do intervalo até 0,10, vale o coeficiente do ajuste), entrou o intervalo de −0,014 ± 0,097:
+em 2022–2026, só 2026 teve intervalo curto, e o efeito não se mede. A memória de 2027 caía para
+0,14 — o dono esperava os 0,34 do estudo de 2007–2025. O merge foi barrado pelo modo automático e
+a explicação foi refeita: em 2007–2025 o bônus de Flamengo e Palmeiras sai fraco (0,11; até 2018
+os dois não eram a elite) e a memória fica com o papel dele; nos anos recentes o bônus sai 0,22 a
+0,25 e a memória cai para 0,15 a 0,17.
+
+**A conta limpa, pedida pelo dono (Série A, 2022–2026, conta avulsa):**
+- Só memória: 0,32 ± 0,04; ano a ano de 0,26 a 0,37. Pelo Brier, de 0,30 a 0,45 dá o mesmo; 2026
+  pede mais (0,45 a 0,50), 2025 menos (0,25 a 0,30).
+- Memória + bônus de Flamengo e Palmeiras: memória 0,16 ± 0,05, bônus 0,25 ± 0,04. Fora da amostra
+  (cada ano com os outros quatro), −0,0018 [−0,0039; +0,0003] contra só memória, melhora em 4 de 5
+  anos, calibração 0,75 → 0,66. Sem o bônus, os dois têm 1,78 ponto por jogo previsto e 1,93 feito;
+  com ele, 1,92.
+- Variante do dono, memória mais forte para quem vai à Libertadores no lugar do bônus: o extra sai
+  −0,12 ± 0,18 e a previsão não muda (−0,0000 [−0,0003; +0,0002]). Os outros clubes da Libertadores
+  já estão no ponto com a memória (1,45 previsto, 1,44 feito); só Flamengo e Palmeiras ficam acima.
+
+**Decisão do dono (12h38): "vamos com memória + bônus e deixamos anotado buscar receita ou folha
+depois".** No motor (ajuste conjunto de 2022–2026): memória 0,146, Flamengo e Palmeiras 0,226,
+promovido −0,102; o intervalo fica fora (continua impresso em `eval/consolidado.mjs`, para o
+registro). Degraus dos países e κ refeitos com essa partida (KIF).
+
+- Contra o motor com o G4: todos os jogos +0,0000 [−0,0003; +0,0004]; Série A +0,0005 [−0,0010;
+  +0,0020], 2026 −0,0007; calibração da Série A 1,37 → 1,43 pontos. Empate.
+- Porteira (`eval/porteira.mjs --bonus`): Z1, Z2 e Z3 passam; Brier das zonas da Série A 0,0772
+  (com o G4, 0,0771).
+- 2027, Série A: Flamengo 68,1 → 70,9 pontos (título 26,8% → 34,6%), Palmeiras 69,1 → 69,3 (29,8% →
+  28,1%), Cruzeiro 59,1 → 56,1, Fluminense 56,3 → 53,6, Atlético-MG 53,0 → 51,1, Corinthians 51,6 →
+  50,2, Mirassol 50,8 → 49,6, Fortaleza 48,7 → 45,7; os demais sobem de 1 a 2 pontos. Libertadores:
+  Flamengo 16,9% → 20,1%, Palmeiras 18,6% → 19,0%.
+- `clubes.json` troca `g4` por `flaPal`; a tela do clube diz "e do bônus de Flamengo e Palmeiras".
+
+**Pendência:** buscar receita ou folha salarial dos clubes, como critério que não dependa do nome,
+para medir no lugar do bônus.
+
 ## Ordem do trabalho
 
 1. Feito em 03/12: este registro e a sonda de fontes.

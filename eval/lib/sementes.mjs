@@ -7,7 +7,9 @@
 //                 + memória[divisão] × desvio do clube no ano anterior   (só quem ficou na divisão)
 //                 + ajuste de quem trocou de divisão                     (caiu, subiu, estreia na D)
 //                 + degrau do estado                                     (só Série D e sem série)
-//                 + G4 de quatro anos × vezes no G4 da Série A de ano−5 a ano−2, ÷ 4  (só na Série A)
+//                 + G4 de quatro anos × vezes no G4 da Série A de ano−5 a ano−2, ÷ 4  (só na Série A; fora do motor desde 14/12)
+//                 + intervalo × desvio × (150 − dias entre a última rodada do ano anterior e a primeira)/100  (Série A)
+//                 + bônus de Flamengo e Palmeiras                                (Série A)
 //
 // Dentro de uma liga o degrau da divisão se cancela: quem o identifica são os jogos entre
 // divisões, e esses só existem na Copa do Brasil. O "desvio" é pontos por jogo na fase de
@@ -35,6 +37,9 @@ export const COL = {
   // Série A, 14/12/2026 (eval/elite.mjs): vezes no G4 da Série A nos quatro anos antes do último,
   // de 0 a 1; a memória de um ano continua cuidando do último
   elite: n++,
+  // Série A, 14/12/2026 (eval/memoria_intervalo.mjs), no lugar do G4: a memória cresce quando o
+  // intervalo entre os campeonatos encurta, e um bônus para Flamengo e Palmeiras
+  intervalo: n++, flaPal: n++,
 };
 export const P = n;
 export const RIDGES_UF = [10, 30, 100, 300];
@@ -51,6 +56,10 @@ export function xClube(sit, v) {
   if (kt === 'caiu|B' && v.caiuB === 'desvio' && sit.devAnt !== null) x.push([COL.caiuBdev, sit.devAnt]);
   if (v.g12B && sit.div === 'B' && sit.g12) x.push([COL.g12B, 1]);
   if (v.elite && sit.div === 'A' && sit.g4) x.push([COL.elite, sit.g4 / 4]);
+  // intervalo: true = coeficiente próprio; número k = forma fixa, a memória vale memória × (1 + k·(150 − dias)/100)
+  if (v.intervalo && sit.tipo === 'ficou' && sit.dev && sit.div === 'A') { if (sit.intervalo === null || sit.intervalo === undefined) throw new Error('sementes: Série A sem intervalo');
+    const z = (150 - sit.intervalo) / 100; if (v.intervalo === true) x.push([COL.intervalo, sit.dev * z]); else { const k = x.findIndex(([j]) => j === COL.memoria.A); if (k < 0) throw new Error('sementes: forma fixa do intervalo sem a memória da Série A'); x[k] = [COL.memoria.A, x[k][1] * (1 + v.intervalo * z)]; } }
+  if (v.flaPal && sit.div === 'A' && sit.flaPal) x.push([COL.flaPal, 1]);
   // estado: true = só Série D e sem série; ou a lista das divisões em que o degrau do estado vale
   const ufDivs = v.uf === true ? ['D', 'N'] : Array.isArray(v.uf) ? v.uf : null;
   if (ufDivs && ufDivs.includes(sit.div) && sit.uf && COL.uf[sit.uf] !== undefined) x.push([COL.uf[sit.uf], 1]);
@@ -100,6 +109,8 @@ for (const j of Object.values(COL.sp)) GRUPO[j] = 'sp';
 for (const j of [...Object.values(COL.caiuB), COL.caiuBdev]) GRUPO[j] = 'troca|B';
 GRUPO[COL.g12B] = 'g12|B';
 GRUPO[COL.elite] = 'elite|A';
+GRUPO[COL.intervalo] = 'memoria|A';
+GRUPO[COL.flaPal] = 'flaPal|A';
 export const grupoDe = j => GRUPO[j];
 // intensidade: { peça: multiplicador } aplicado ao coeficiente ajustado na hora de montar a
 // força de partida (1 = como ajustado; 0,5 = metade do efeito). O ajuste em si não muda.

@@ -49,8 +49,10 @@ export { zonasDe };
 // 14/12/2026: com o G4 de quatro anos na Série A (eval/memoria_longa.mjs, guarda M3).
 // `node eval/porteira.mjs --sem-g4` roda sem ele, com os mesmos dados e sorteios, e grava em
 // eval/out/porteira_sem_g4.*: é a comparação limpa (a rodada de 11/12 tinha outros dados de 2026).
-const SEM_G4 = process.argv.includes('--sem-g4');
-export const N_SIMS = 2000, PASSO = 2, FINAL = { ...DESENHO, sp: true, spA: true, ...(SEM_G4 ? {} : { elite: true }) }, TODOS = [...ANOS_ESCOLHA, ANO_CONFIRMA];
+// 14/12/2026: o G4 sai do motor. `--bonus` roda com o que o substituiu (bônus de Flamengo e
+// Palmeiras) e grava em eval/out/porteira_bonus.*.
+const SEM_G4 = process.argv.includes('--sem-g4'), BONUS = process.argv.includes('--bonus');
+export const N_SIMS = 2000, PASSO = 2, FINAL = { ...DESENHO, sp: true, spA: true, ...(SEM_G4 ? {} : BONUS ? { flaPal: true } : { elite: true }) }, TODOS = [...ANOS_ESCOLHA, ANO_CONFIRMA];
 const APP_2026 = { A: { total: 2.50, pesoCasa: 0.652 }, B: { total: 2.20, pesoCasa: 0.583 }, C: { total: 2.20, pesoCasa: 0.583 }, D: { total: 2.65, pesoCasa: 0.604 } };
 const B = carregarBrasil(), P = carregarPaulistao(), treino = ano => ANOS_ESCOLHA.filter(a => a !== ano);
 
@@ -207,7 +209,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(RAIZ, 'eva
     p(`   Série ${s}, ${String(pos).padStart(2)}º: reais ${l.map(x => x.real).join(', ')} (média ${(l.reduce((a, x) => a + x.real, 0) / l.length).toFixed(1)}) · NOVO ${m('novo', 0)}–${m('novo', 1)}–${m('novo', 2)}, dentro de p10–p90 em ${l.filter(x => x.real >= x.novo[0] && x.real <= x.novo[2]).length}/${l.length} · VELHO ${m('velho', 0)}–${m('velho', 1)}–${m('velho', 2)}, dentro em ${l.filter(x => x.real >= x.velho[0] && x.real <= x.velho[2]).length}/${l.length}`);
   }
   Object.assign(saida, { z1: { novo: eN, velho: eV, passa: z1 }, z2: quartos, z3: { caudas, passa: z3 }, faixaFina: { novo: fN, velho: fV }, brier: dif, pontos, leitura: z1 && z2 && z3 });
-  const nome = SEM_G4 ? 'porteira_sem_g4' : 'porteira';
+  const nome = SEM_G4 ? 'porteira_sem_g4' : BONUS ? 'porteira_bonus' : 'porteira';
   fs.writeFileSync(path.join(RAIZ, 'eval', 'out', `${nome}.json`), JSON.stringify(saida, null, 1) + '\n');
   fs.writeFileSync(path.join(RAIZ, 'eval', 'out', `${nome}.txt`), L.join('\n') + '\n');
 }

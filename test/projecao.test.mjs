@@ -39,21 +39,24 @@ test('evolucao.json está em dia e a linha antiga do Paulistão é lida no forma
   assert.equal(txt('data/2027/evolucao.json'), JSON.stringify(evolucaoDe(previsoes, E)) + '\n');
   const ev = JSON.parse(txt('data/2027/evolucao.json')).competicoes;
   // Paulistão: a de 14/11 (semente antiga), a do fechamento, a de 05/12 (a volta é do clube), a
-  // de 11/12 (fechamento refeito sem o degrau paulista da Série B) e a de 14/12 (G4 de quatro anos)
-  assert.equal(ev.A1.length, 5); assert.ok(ev.A1[0].partida.includes('paulistao-2027'));
+  // de 11/12 (fechamento refeito sem o degrau paulista da Série B), a de 14/12 (G4 de quatro anos) e
+  // a de 14/12, 12h38 (o G4 sai; bônus de Flamengo e Palmeiras)
+  assert.equal(ev.A1.length, 6); assert.ok(ev.A1[0].partida.includes('paulistao-2027'));
   const cols = colunasDe(comps.find(c => c.id === 'A1')), i = 1 + cols.findIndex(c => c.id === 'titulo');
   assert.equal(ev.A1[0].times.Palmeiras[i], 30.47, 'título do Palmeiras na projeção de 14/11');
   assert.equal(ev.A1.at(-1).times.Palmeiras[i], proj.competicoes.A1.linhas.find(l => l.time === 'Palmeiras').ev.titulo);
-  assert.deepEqual(previsoes.filter(x => x.competicao === 'A1').map(x => x.config?.volta ?? null), [null, null, 'por clube', 'por clube', 'por clube']);
+  assert.deepEqual(previsoes.filter(x => x.competicao === 'A1').map(x => x.config?.volta ?? null), [null, null, 'por clube', 'por clube', 'por clube', 'por clube']);
   for (const id of ['CB', 'LIB', 'SULA', 'A2']) assert.equal(previsoes.filter(x => x.competicao === id).at(-1).config.volta, 'por clube', id);
   // Série A: a primeira previsão (incerteza solta) e a de 04/12, com a incerteza presa
   // e a de 05/12, com o ajuste do time sem objetivo (decisão 5), a de 11/12 (fechamento refeito)
-  // e a de 14/12 (G4 de quatro anos na força de partida)
-  assert.equal(ev.A.length, 5);
+  // a de 14/12 (G4 de quatro anos na força de partida) e a de 14/12, 12h38 (o G4 sai: bônus de
+  // Flamengo e Palmeiras)
+  assert.equal(ev.A.length, 6);
   const daA = previsoes.filter(x => x.competicao === 'A');
-  assert.deepEqual(daA.map(x => x.config.volta ?? 1), [1, 0.95, 0.95, 0.95, 0.95]);
-  assert.deepEqual(daA.map(x => x.config.semObjetivo?.m ?? null), [null, null, 1.23, 1.23, 1.23]);
-  assert.ok(daA.at(-1).config.partida.includes('G4 de quatro anos') && daA.at(-1).times.Palmeiras.zonas.titulo > daA.at(-2).times.Palmeiras.zonas.titulo * 1.5, 'com o G4, o título do Palmeiras quase dobra');
+  assert.deepEqual(daA.map(x => x.config.volta ?? 1), [1, 0.95, 0.95, 0.95, 0.95, 0.95]);
+  assert.deepEqual(daA.map(x => x.config.semObjetivo?.m ?? null), [null, null, 1.23, 1.23, 1.23, 1.23]);
+  assert.ok(daA.at(-2).config.partida.includes('G4 de quatro anos') && daA.at(-2).times.Palmeiras.zonas.titulo > daA.at(-3).times.Palmeiras.zonas.titulo * 1.5, 'com o G4, o título do Palmeiras quase dobra');
+  assert.ok(daA.at(-1).config.partida.includes('Flamengo e Palmeiras') && daA.at(-1).times.Flamengo.zonas.titulo > daA.at(-2).times.Flamengo.zonas.titulo, 'sem o G4, o Flamengo ganha o bônus inteiro');
   assert.ok(daA[1].times.Palmeiras.zonas.rebaixado < daA[0].times.Palmeiras.zonas.rebaixado / 2, 'a queda do Palmeiras cai para menos da metade');
 });
 
@@ -77,7 +80,7 @@ test('2028: clube das Séries A a C soma 100% entre as séries; as séries fecha
   assert.deepEqual(c.clubes['Portuguesa-SP'].caminhos.map(x => x[0]), ['sobe da Série D', 'não sobe: a vaga na Série D de 2028 depende do estadual']);
   assert.equal(c.clubes.Botafogo.de, 'B'); assert.ok(c.clubes.Botafogo.A > 40);
   assert.deepEqual(c.clubes.Flamengo.caminhos.map(x => x[0]), ['permanece na Série A', 'cai para a Série B']);
-  assert.equal(c.series.A[0], 'Palmeiras', 'a menor chance de queda: com o G4 de quatro anos (14/12), o Palmeiras passa o Flamengo');
+  assert.equal(c.series.A[0], 'Flamengo', 'a menor chance de queda: com o bônus igual para os dois (14/12, 11h53), o Flamengo volta à frente');
 });
 
 test('incerteza (decisões de 04/12 e 05/12): a volta é do clube, presa para quem é das Séries A, B e C e para os estrangeiros, solta para os demais; o ajuste da tela vale para todos', () => {

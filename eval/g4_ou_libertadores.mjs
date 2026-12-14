@@ -34,7 +34,7 @@
 // mesmo, uma vez vale 1/16 em vez de 1/4. Mesma régua de não piorar contra o G4.
 import fs from 'node:fs';
 import path from 'node:path';
-import { RAIZ } from './lib/dados.mjs';
+import { RAIZ, carregarBrasil } from './lib/dados.mjs';
 import { ANOS, carregar, ajustarDesenho, forcaDe, DESENHOS, VARIAVEIS } from './longa.mjs';
 import { brier, ic, media, calibracao } from './lib/metricas.mjs';
 import { replay, normalizadores } from '../engine/forca.mjs';
@@ -80,7 +80,8 @@ p(`\nRégua (B1 no lugar do G4, não piorar): (a) ${r.a ? 'sim' : 'NÃO'} (b) ${
 p(`Depois de ver, G4q no lugar do G4, mesma régua: (a) ${rq.a ? 'sim' : 'NÃO'} (b) ${rq.b ? 'sim' : 'NÃO'} (c) ${rq.c ? 'sim' : 'NÃO'} (d) ${rq.d ? 'sim' : 'NÃO'} → ${rq.naoPiora ? 'G4q PODE SUBSTITUIR O G4 (decisão do dono)' : 'o G4 fica'}`);
 
 // ---------------------------------------------------------------- 2027, clube a clube (coeficientes da base longa)
-const E = JSON.parse(fs.readFileSync(path.join(RAIZ, 'data/2027/clubes.json'), 'utf8')), CL = E.clubes || E, comps = JSON.parse(fs.readFileSync(path.join(RAIZ, 'data/2027/competicoes.json'), 'utf8'));
+// clubes.json não guarda mais o G4 (saiu do motor em 14/12, 11h53): as vezes vêm da base brasileira
+const BR = carregarBrasil(), E = JSON.parse(fs.readFileSync(path.join(RAIZ, 'data/2027/clubes.json'), 'utf8')), CL = Object.fromEntries(Object.entries(E.clubes || E).map(([t, c]) => [t, { ...c, g4: c.cbf ? BR.g4.antes(c.cbf, 2027) : 0 }])), comps = JSON.parse(fs.readFileSync(path.join(RAIZ, 'data/2027/competicoes.json'), 'utf8'));
 const lib27 = new Set((Array.isArray(comps.competicoes || comps) ? (comps.competicoes || comps) : Object.values(comps.competicoes || comps)).find(c => c.id === 'LIB').times.filter(t => !CL[t]?.pais || CL[t].pais === 'BRA'));
 const PAR = JSON.parse(fs.readFileSync(path.join(RAIZ, 'data/2027/parametros.json'), 'utf8')), por = PAR.serieA.g4 / 4;
 saida.clubes2027 = {};

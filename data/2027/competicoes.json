@@ -3751,7 +3751,7 @@
    "gols": {
     "total": 2.23,
     "pesoCasa": 0.563,
-    "descontoSerieA": -0.188
+    "descontoSerieA": -0.2
    },
    "fases": {
     "quartas": "unico",
@@ -4208,7 +4208,7 @@
    "gols": {
     "total": 2.23,
     "pesoCasa": 0.563,
-    "descontoSerieA": -0.188
+    "descontoSerieA": -0.2
    },
    "fases": {
     "quartas": "idaVolta",
