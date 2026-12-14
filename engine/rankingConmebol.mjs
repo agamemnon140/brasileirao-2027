@@ -45,6 +45,21 @@ export function pontosDaCampanha(copa, c) {
   return p;
 }
 
+// O ranking da FIFA para o Mundial de Clubes de 2029 (Conselho da FIFA, 17/12/2023, a regra do
+// Mundial de 2025, mantida para 2029): só a Libertadores de 2025 a 2028, da fase de grupos em
+// diante; 3 pontos por vitória, 1 por empate (pênaltis contam como empate) e 3 por fase alcançada
+// (grupos, oitavas, quartas, semifinal e final; o título não soma fase). Desempate: o melhor
+// resultado no período, o melhor resultado mais recente, o saldo e os gols. Vagas da Conmebol: os
+// quatro campeões de 2025 a 2028 e os dois mais bem colocados no ranking que não forem campeões,
+// com no máximo dois clubes por país (a não ser que o país tenha mais de dois campeões).
+export const MUNDIAL = { fase: 3, vitoria: 3, empate: 1, vagasRanking: 2, porPais: 2 };
+export function pontosMundialDaCampanha(c) {
+  if (!c.grupos) return 0;
+  return MUNDIAL.fase * [c.grupos, c.oitavas, c.quartas, c.semi, c.final].filter(Boolean).length + MUNDIAL.vitoria * (c.v || 0) + MUNDIAL.empate * (c.e || 0);
+}
+// a melhor fase de uma campanha da Libertadores (0 = não chegou aos grupos ... 6 = campeão): o primeiro desempate
+export const faseMundial = c => (c.campeao ? 6 : c.final ? 5 : c.semi ? 4 : c.quartas ? 3 : c.oitavas ? 2 : c.grupos ? 1 : 0);
+
 // O que a mesma campanha vale depois que o ano sai da janela.
 export function historicoDaCampanha(copa, c) {
   const H = HISTORICO[copa];

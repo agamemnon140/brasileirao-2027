@@ -2265,6 +2265,31 @@ registro). Degraus dos países e κ refeitos com essa partida (KIF).
 **Pendência:** buscar receita ou folha salarial dos clubes, como critério que não dependa do nome,
 para medir no lugar do bônus.
 
+### Ranking do Mundial de Clubes de 2029 na visão de 2028 (14/12, 12h53)
+
+Pedido do dono: "na aba de ranking de 2028 pode colocar também como deve ficar o ranking de
+classificação para o Mundial de Clubes de 2030?". A próxima edição é em junho e julho de 2029
+(a de 2030 é a Copa do Mundo de seleções).
+
+**Regra** (Conselho da FIFA, a do Mundial de 2025, mantida para 2029; `engine/rankingConmebol.mjs`,
+`MUNDIAL`): só a Libertadores de 2025 a 2028, da fase de grupos em diante; 3 por vitória, 1 por
+empate (pênaltis contam como empate), 3 por fase alcançada (grupos, oitavas, quartas, semifinal,
+final; o título não soma fase). Conmebol com seis vagas no formato de 32 clubes: os quatro
+campeões de 2025 a 2028 e os dois mais bem colocados no ranking que não forem campeões, no máximo
+dois por país (a não ser com mais de dois campeões). A FIFA estuda 48 clubes; não está confirmado.
+
+**Dados.** 2025 e 2026 refeitos dos jogos (`scripts/compor2027.mjs`, `mundial`; base2028.json,
+`conmebol.clubes[].mundial`): Palmeiras 85 (campeão de 2026), Flamengo 80 (campeão de 2025),
+Estudiantes 62, LDU 61, Independiente del Valle 40, Racing 35, Cerro Porteño 34 — os mesmos das
+tabelas publicadas depois da final. Fluminense, Peñarol, Platense, Rosario Central e Boca Juniors
+ficam 3 pontos abaixo do que a imprensa publicou; a diferença não foi achada.
+
+**2027.** Na visão de 2028 (`engine/ano2028.mjs`, `pontosMundialDaTemporada`), os pontos da
+Libertadores sorteada; a cada temporada, o campeão de 2027 e as duas vagas do ranking como se ele
+fechasse ao fim de 2027, com o limite por país. A Libertadores de 2028 ainda não é simulada. Na
+tela, a aba Ranking ganha "Mundial 2029". Ao fim de 2027: Estudiantes 93% numa das duas vagas, LDU
+54%, Independiente del Valle 34%, River 10%; campeão de 2027 brasileiro 65%, argentino 27%.
+
 ## Ordem do trabalho
 
 1. Feito em 03/12: este registro e a sonda de fontes.

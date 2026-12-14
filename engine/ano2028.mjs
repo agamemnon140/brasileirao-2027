@@ -29,7 +29,7 @@ import { mulberry32 } from './rng.mjs';
 import { preparar, temporada } from './competicoes.mjs';
 import { estadoDe, cfgDe, AJUSTES_PADRAO } from './projecao.mjs';
 import { ligarSorteioUnico, diaDe } from './forma.mjs';
-import { REGRA, CAMPEAO_LOCAL } from './rankingConmebol.mjs';
+import { REGRA, CAMPEAO_LOCAL, MUNDIAL } from './rankingConmebol.mjs';
 
 // Pontos de uma temporada sorteada da Libertadores ou da Sul-Americana no ranking da Conmebol,
 // somados em `pts` (índice do ranking; `k[i]` leva do clube da copa ao ranking, -1 = vaga sem
@@ -49,6 +49,20 @@ export function pontosConmebolDaTemporada(copa, R, k, pts, marca) {
   for (const c of R.cruz) {
     if (!c.jogos || c.fase === 'fase1' || c.fase === 'fase2' || c.fase === 'fase3') continue;
     for (const j of c.jogos) { if (j.gc > j.gf) soma(j.c, G.vitoria); else if (j.gc < j.gf) soma(j.f, G.vitoria); else { soma(j.c, G.empate); soma(j.f, G.empate); } }
+  }
+}
+
+// Pontos de uma Libertadores sorteada no ranking da FIFA para o Mundial de Clubes de 2029
+// (engine/rankingConmebol.mjs, MUNDIAL), somados em `pts`, e a melhor fase de cada clube em `fase`
+// (1 = grupos ... 6 = campeão). Mesmo desenho de `pontosConmebolDaTemporada`.
+export function pontosMundialDaTemporada(R, k, pts, fase) {
+  const ev = R.ev, soma = (i, v) => { if (k[i] >= 0) pts[k[i]] += v; }, chega = (i, f) => { if (k[i] >= 0 && f > fase[k[i]]) fase[k[i]] = f; };
+  for (const i of ev.grupos) { const v = R.vitLiga[i]; soma(i, MUNDIAL.fase + MUNDIAL.vitoria * v + MUNDIAL.empate * (R.ptsLiga[i] - 3 * v)); chega(i, 1); }
+  ['oitavas', 'quartas', 'semi', 'final'].forEach((f, n) => { for (const i of ev[f]) { soma(i, MUNDIAL.fase); chega(i, 2 + n); } });
+  for (const i of ev.titulo) chega(i, 6);
+  for (const c of R.cruz) {
+    if (!c.jogos || c.fase === 'fase1' || c.fase === 'fase2' || c.fase === 'fase3') continue;
+    for (const j of c.jogos) { if (j.gc > j.gf) soma(j.c, MUNDIAL.vitoria); else if (j.gc < j.gf) soma(j.f, MUNDIAL.vitoria); else { soma(j.c, MUNDIAL.empate); soma(j.f, MUNDIAL.empate); } }
   }
 }
 
@@ -190,6 +204,15 @@ export function projetar2028(entradas, { nS = N_SIMS_2028, seed = SEMENTE_2028, 
     return { L, nC, k: { LIB: liga('LIB'), SULA: liga('SULA'), A: liga('A') }, base: Float64Array.from(L, c => c.base), pts: new Float64Array(nC), ordem: Array.from({ length: nC }, (_, i) => i),
       soma: new Float64Array(nC), somaPos: new Float64Array(nC), histPos: new Int32Array(nC * nC), histPts: new Int32Array(nC * NFC), NFC, PC,
       marca: new Uint8Array(Math.max(P.LIB.n, P.SULA.n)),
+      // ranking do Mundial de Clubes de 2029: 2025 e 2026 refeitos dos jogos (compor2027), 2027 sorteado
+      mundial: (() => {
+        const base = Float64Array.from(L, c => (c.mundial ? c.mundial.p25 + c.mundial.p26 : 0)), lib = liga('LIB'), naLib = new Set([...lib].filter(i => i >= 0));
+        const quem = L.map((c, i) => i).filter(i => base[i] > 0 || naLib.has(i)), NF = 260;
+        return { base, quem, melhor: Int8Array.from(L, c => c.mundial?.melhor || 0), anoMelhor: Int16Array.from(L, c => c.mundial?.anoMelhor || 0),
+          campeoes: L.map((c, i) => [i, c.mundial?.campeao]).filter(x => x[1]).sort((a, b) => a[1] - b[1]),
+          pts: new Float64Array(nC), fase: new Int8Array(nC), soma: new Float64Array(nC), somaPos: new Float64Array(nC), histPts: new Int32Array(nC * NF), histPos: new Int32Array(nC * 100), NF,
+          campeao27: new Int32Array(nC), vaga: new Int32Array(nC), campeaoSemDono: 0, paisDoCampeao: {} };
+      })(),
       // campeões nacionais dos outros países: por país, quantos títulos há no ano e a chance
       // acumulada de cada candidato (o que sobra até 1 é um clube sem nome)
       paises: (base.conmebol.nacionais?.paises || []).map(x => { const porNome = new Map(L.map((c, i) => [`${c.nome}|${c.pais}`, i])); let s = 0;
@@ -283,6 +306,25 @@ export function projetar2028(entradas, { nS = N_SIMS_2028, seed = SEMENTE_2028, 
       }
       ordem.sort((a, b) => pts[b] - pts[a] || a - b);
       for (let p = 0; p < nC; p++) { const i = ordem[p]; KC.soma[i] += pts[i]; KC.somaPos[i] += p + 1; KC.histPos[i * nC + p]++; KC.histPts[i * KC.NFC + Math.min(KC.NFC - 1, Math.floor(pts[i] / KC.PC))]++; }
+
+      // --- Ranking do Mundial de Clubes de 2029 ao fim de 2027 (falta a Libertadores de 2028)
+      const W = KC.mundial, q = W.quem, L = KC.L;
+      for (const i of q) { W.pts[i] = W.base[i]; W.fase[i] = 0; }
+      pontosMundialDaTemporada(R.LIB, KC.k.LIB, W.pts, W.fase);
+      const tL = R.LIB.ev.titulo[0], c27 = KC.k.LIB[tL], paisC27 = entradas.clubes[C.LIB.times[tL]].pais || 'BRA';
+      if (c27 >= 0) W.campeao27[c27]++; else W.campeaoSemDono++;
+      W.paisDoCampeao[paisC27] = (W.paisDoCampeao[paisC27] || 0) + 1;
+      // desempate: a melhor fase no período e, nela, a mais recente; depois a ordem da lista
+      const melhor = i => Math.max(W.melhor[i], W.fase[i]), recente = i => (W.fase[i] >= W.melhor[i] && W.fase[i] > 0 ? 2027 : W.anoMelhor[i]);
+      const ordemM = [...q].sort((a, b) => W.pts[b] - W.pts[a] || melhor(b) - melhor(a) || recente(b) - recente(a) || a - b);
+      const campeao = new Set([...W.campeoes.map(x => x[0]), c27]), porPais = {};
+      for (const [i] of W.campeoes) porPais[L[i].pais] = (porPais[L[i].pais] || 0) + 1;
+      porPais[paisC27] = (porPais[paisC27] || 0) + 1;
+      let vagas = 0;
+      ordemM.forEach((i, p) => {
+        W.soma[i] += W.pts[i]; W.somaPos[i] += p + 1; W.histPos[i * 100 + Math.min(99, p)]++; W.histPts[i * W.NF + Math.min(W.NF - 1, Math.round(W.pts[i]))]++;
+        if (vagas < MUNDIAL.vagasRanking && !campeao.has(i) && (porPais[L[i].pais] || 0) < MUNDIAL.porPais) { W.vaga[i]++; vagas++; porPais[L[i].pais] = (porPais[L[i].pais] || 0) + 1; }
+      });
     }
 
     // --- Copa do Brasil de 2028: Série A, seis campeões, 102 vagas dos estados
@@ -364,6 +406,21 @@ export function projetar2028(entradas, { nS = N_SIMS_2028, seed = SEMENTE_2028, 
       const N = base.conmebol.nacionais, nacionais = N ? { modelo: N.modelo, avaliacao: N.avaliacao, paises: N.paises.map((x, k) => ({ pais: x.pais, titulos: x.titulos, outro: +(x.outro * 100).toFixed(1),
         favoritos: x.cand.slice(0, 5).map((c, j) => ({ time: c[0], p: pc(KC.paises[k].vezes[j]) })) })) } : null;
       return { clubes: linhas, total: nC, conferido: base.conmebol.conferido, pendentes2026: base.conmebol.pendentes2026, nacionais };
+    })() : null,
+    // Ranking do Mundial de Clubes de 2029 ao fim de 2027: os clubes com pontos, pela média.
+    // `campeao27`: chance de ganhar a Libertadores de 2027 (vaga direta); `vaga`: chance de estar
+    // numa das duas vagas do ranking se ele fechasse ao fim de 2027 (falta a Libertadores de 2028)
+    mundial: KC ? (() => {
+      const { L } = KC, W = KC.mundial, joga = new Set(C.LIB.times);
+      const qP = (i, f) => { let acc = 0; const alvo = nS * f; for (let x = 0; x < W.NF; x++) { acc += W.histPts[i * W.NF + x]; if (acc >= alvo) return x; } return W.NF; };
+      const qPos = (i, f) => { let acc = 0; const alvo = nS * f; for (let x = 0; x < 100; x++) { acc += W.histPos[i * 100 + x]; if (acc >= alvo) return x + 1; } return 100; };
+      const ord = [...W.quem].sort((a, b) => W.soma[b] - W.soma[a] || a - b);
+      const clubes = ord.map((i, p) => ({ i, p })).filter(({ i, p }) => p < 30 || L[i].pais === 'BRA').map(({ i, p }) => {
+        const m = L[i].mundial || { p25: 0, p26: 0 };
+        return { time: L[i].nome, pais: L[i].pais, n: p + 1, p25: m.p25, p26: m.p26, p27: +(W.soma[i] / nS - m.p25 - m.p26).toFixed(1), pts: +(W.soma[i] / nS).toFixed(1), q: [qP(i, 0.1), qP(i, 0.5), qP(i, 0.9)],
+          p10: qPos(i, 0.1), p50: qPos(i, 0.5), p90: qPos(i, 0.9), campeao27: pc(W.campeao27[i]), vaga: pc(W.vaga[i]), ...(m.campeao ? { classificado: m.campeao } : {}), ...(L[i].app && joga.has(L[i].nome) ? { joga2027: true } : {}) };
+      });
+      return { clubes, classificados: W.campeoes.map(([i, ano]) => ({ time: L[i].nome, pais: L[i].pais, ano })), campeaoDe: Object.fromEntries(Object.entries(W.paisDoCampeao).map(([k, v]) => [k, pc(v)])), campeaoSemDono: pc(W.campeaoSemDono) };
     })() : null,
     // de onde vêm os pontos de 2023 a 2026 e o que ainda falta decidir neles
     rankingBase: { conferido: base.rankingConferido || null, finalDaCopa2026: F || null },

@@ -20,6 +20,8 @@ import { carregarBrasil, normNome } from '../eval/lib/dados.mjs';
 import { carregarContinentais } from '../eval/lib/continentais.mjs';
 import { chaveDe } from '../engine/ano2028.mjs';
 import { chancesDoModelo, PAISES as PAISES_DO_TITULO } from './fontes/campeoes_nacionais.mjs';
+import { campanhas } from './fontes/ranking_conmebol.mjs';
+import { pontosMundialDaCampanha, faseMundial } from '../engine/rankingConmebol.mjs';
 
 export const RAIZ = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ler = rel => JSON.parse(fs.readFileSync(path.join(RAIZ, rel), 'utf8'));
@@ -441,7 +443,24 @@ function rankingDaConmebol(clubes, competicoes) {
   const nomes = new Set();
   for (const c of lista) { const k = `${c.nome}|${c.pais}`; if (nomes.has(k)) throw new Error(`compor: ${k} duas vezes no ranking da Conmebol`); nomes.add(k); }
   forcaConmebol(clubes, lista, fonteDe, jogam);
+  mundial(lista, fonteDe);
   return { conferido: rc.conferido, pendentes2026: rc.campeoesLocais2026.pendentes, novos, clubes: lista, nacionais: campeoesNacionais(lista, fonteDe) };
+}
+
+// Ranking da FIFA para o Mundial de Clubes de 2029 (engine/rankingConmebol.mjs, MUNDIAL): os pontos
+// da Libertadores de 2025 e de 2026 de cada clube, refeitos dos jogos, a melhor fase (desempate) e
+// o ano em que foi campeão. Todo clube das duas edições tem de estar na lista.
+function mundial(lista, fonteDe) {
+  const { C } = campanhas(), porJogo = new Map();
+  for (const c of lista) { const f = fonteDe.get(`${c.nome}|${c.pais}`); if (f?.nosJogos) porJogo.set(`${f.nosJogos}|${c.pais}`, c); }
+  for (const ano of [2025, 2026]) for (const [k, camp] of Object.entries(C[ano].lib)) {
+    const p = pontosMundialDaCampanha(camp); if (!p) continue;
+    const c = porJogo.get(k); if (!c) throw new Error(`compor: ${k} pontua no ranking do Mundial de ${ano} e não está na lista da Conmebol`);
+    const m = (c.mundial ||= { p25: 0, p26: 0, melhor: 0, anoMelhor: null });
+    m[ano === 2025 ? 'p25' : 'p26'] = p;
+    const fz = faseMundial(camp); if (fz >= m.melhor) { m.melhor = fz; m.anoMelhor = ano; }
+    if (camp.campeao) m.campeao = ano;
+  }
 }
 
 // Força própria de cada estrangeiro das copas de 2027 (14/12/2026, eval/forca_estrangeiros.mjs):

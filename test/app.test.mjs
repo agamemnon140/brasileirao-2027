@@ -152,7 +152,8 @@ test('clube, 2028 e ajustes', () => {
     [{ aba: 'copas', copa: 'cb' }, ['Copa do Brasil de 2028: 128 vagas', '2ª fase', 'Paysandu']], [{ aba: 'ranking' }, ['Ranking Nacional de Clubes de 2028', 'refeitos dos jogos', 'dá o total publicado para 235 dos 235 clubes', 'Flamengo']],
     [{ aba: 'ranking', ranking: 'conmebol' }, ['Ranking de Clubes da Conmebol de 2028', 'fecha com a publicada em 308 dos 308 clubes', 'Boca Juniors', 'Grêmio', 'Só brasileiros', 'Campeonatos nacionais de 2027: quem pode ser campeão', 'Uruguai', 'Peñarol', 'o favorito foi campeão em']],
     [{ aba: 'ranking', ranking: 'conmebol', aberto: 'Grêmio|BRA' }, ['Grêmio: os pontos no ranking de 2028', 'o que 2027 acrescenta, na Libertadores', 'hoje é a 18ª']],
-    [{ aba: 'ranking', ranking: 'conmebol', aberto: 'Internacional|BRA' }, ['não joga nenhuma das duas copas']]]) {
+    [{ aba: 'ranking', ranking: 'conmebol', aberto: 'Internacional|BRA' }, ['não joga nenhuma das duas copas']],
+    [{ aba: 'ranking', ranking: 'mundial' }, ['Ranking da Conmebol para o Mundial de Clubes de 2029', 'Flamengo (campeão de 2025) e Palmeiras (campeão de 2026)', 'classificado', 'Estudiantes', 'Vaga pelo ranking', 'A Libertadores de 2028, que fecha o ranking, ainda não é simulada']]]) {
     const t = tela({ area: '2028', ano2028: ini }); ver(t, '2028 ' + JSON.stringify(ini));
     for (const x of [...textos, 'Premissas de 2028', 'repetem a classificação de 2026']) assert.ok(t.includes(x), `2028 ${JSON.stringify(ini)}: ${x}`);
     assert.ok(!t.includes('ainda sem números'), 'nenhuma aba de 2028 fica vazia');
