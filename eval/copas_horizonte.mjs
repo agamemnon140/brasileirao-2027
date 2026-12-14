@@ -374,6 +374,8 @@ p(`\nK3' (ruído): a réplica do solto com outra semente difere em ${f4(ruido.me
 p(`Servem (não são piores em K1 e passam em K2): ${FORA.filter(c => saida.formas[c].serve).join(', ')}. Melhores que o solto em K1: ${FORA.filter(c => saida.formas[c].vereditoK1 === 'melhor').join(', ') || 'nenhuma'}.`);
 // os eventos de título com a forma que está no ar, para quem lê depois (eval/elite.mjs): corte ; ano ; clube ; chance anunciada ; foi campeão
 saida.titulosNoAr = titulos.map(x => [x.corte, x.ano, x.time, x[AR].toFixed(4), x.y].join(' ; '));
+// e os de chegar à final, para a conferência dos finalistas (14/12/2026): corte ; ano ; clube ; país ; chance anunciada ; chegou
+saida.finaisNoAr = eventos.filter(x => x.evento === 'final').map(x => [x.corte, x.ano, x.time, x.pais, x[AR].toFixed(4), x.y].join(' ; '));
 
 // ------------------------------------------------------------------ calibração por país e por confronto (13/12)
 { const rndC = mulberry32(13122026), bloco = x => (x === 'BRA' ? 'BRA' : x === 'ARG' ? 'ARG' : 'outros'), BLOCOS = ['BRA', 'ARG', 'outros'], um = x => x.toFixed(1);
