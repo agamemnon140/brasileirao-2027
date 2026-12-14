@@ -78,3 +78,10 @@ test('degrau por fase na Libertadores e só Flamengo e Palmeiras (14/12): nada e
   assert.equal(FP.escolhida, null); assert.equal(FP.comparacoes['FP × G4'].a, false); assert.ok(FP.comparacoes['E3 × G4'].recente.lo > 0);
   assert.deepEqual(FP.e3[2026], ['Flamengo', 'Palmeiras']);
 });
+
+test('confrontos de mata-mata da Libertadores, Brasil ou Argentina × os outros (14/12)', () => {
+  const C = ler('eval/out/confrontos_libertadores.json'), J = C.jogoAJogo;
+  assert.equal(C.reais.length, 62); assert.equal(C.reais.filter(x => x.endsWith('; 1')).length, 14);
+  assert.deepEqual([J['0,00 / 0,00'].todos, J['−0,10 / −0,20'].todos, J['0,00 / 0,00'].real, J['0,00 / 0,00'].n], [8.9, 5.8, 6, 30]);
+  assert.deepEqual(J['0,00 / 0,00'].porAdversario, { BRA: [6.4, 6, 22], ARG: [2.5, 0, 8] });
+});

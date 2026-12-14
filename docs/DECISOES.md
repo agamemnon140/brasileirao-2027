@@ -2126,7 +2126,7 @@ selecionar o G4". Réguas em commit antes de rodar. Para simular um degrau só n
 
 **Degrau por fase** (`eval/libertadores_fases.mjs`; prévia junto com os grupos):
 
-| Grupos / mata-mata | Brier, mata-mata 2022–25 | Confrontos 2022–26 contra BRA e ARG: os de fora passam (real 7,5 de 30) | Semis de dez temporadas (real 4) | Final (real 0) | Título dos de fora em 2027 |
+| Grupos / mata-mata | Brier, mata-mata 2022–25 | Confrontos 2022–26 contra BRA e ARG: os de fora passam (real 6 de 30; ver a correção abaixo) | Semis de dez temporadas (real 4) | Final (real 0) | Título dos de fora em 2027 |
 |---|---|---|---|---|---|
 | 0 / 0 (no ar) | — | 8,9 | 11,0 FORA | 4,3 FORA | 16% |
 | −0,10 / −0,10 | +0,0040 [−0,0031; +0,0114] | 7,4 | 7,7 | 2,7 | 9% |
@@ -2135,11 +2135,14 @@ selecionar o G4". Réguas em commit antes de rodar. Para simular um degrau só n
 
 - A candidata do dono passa em J2 e J3, mas não em J1: calibração dos jogos da Libertadores 1,42 →
   1,98 pontos (o limite é +0,5). **Não entra pela régua.**
-- O mata-mata de 2022–2026, confronto a confronto, não pede mais que −0,10: os de fora passaram 7,5
-  vezes em 30 confrontos contra brasileiros e argentinos (empate no agregado conta meio), e o motor
-  dava 8,9 no ar, 7,4 com −0,10 em tudo e 5,8 com −0,20 no mata-mata. O que falta nos de fora em cinco anos está nos grupos (28
-  classificados contra 33,4), e −0,10 já o corrige (30,1). As semis e finais de dez temporadas
-  pedem mais; esse resto vem de 2017–2021, fora do ajuste.
+- Mata-mata de 2022–2026, confronto a confronto: o motor dá 8,9 passagens dos de fora em 30
+  confrontos contra brasileiros e argentinos no ar, 7,4 com −0,10 em tudo e 5,8 com −0,20 no
+  mata-mata. CORREÇÃO (11h07): neste estudo o empate no agregado contou meio, e o real saiu 7,5;
+  com o vencedor de fato (`eval/confrontos_libertadores.mjs`), foram 6. O total bate com −0,20 no
+  mata-mata, mas não por igual: contra brasileiros, 6 de 22 (o motor no ar dá 6,4); contra
+  argentinos, 0 de 8 (2,5 no ar, 1,6 com −0,20). O que falta nos de fora em cinco anos está nos grupos (28
+  classificados contra 33,4), e −0,10 já o corrige (30,1). No mata-mata, o que falta é contra os
+  argentinos.
 
 **Só Flamengo e Palmeiras** (`eval/flamengo_palmeiras.mjs`, base longa 2007–2025):
 
@@ -2149,6 +2152,26 @@ selecionar o G4". Réguas em commit antes de rodar. Para simular um degrau só n
   piora (2019–2025 +0,0010 [+0,0002; +0,0019]).
 - **O G4 fica.** O G4 de uma vez também carrega informação: tirá-lo dos outros clubes custa mais
   do que o bônus só para os dois ganha.
+
+### Os confrontos de mata-mata da Libertadores, Brasil ou Argentina contra os outros (14/12, 11h07)
+
+Pergunta do dono: quantos foram e quanto os de fora ganhariam em cada cenário
+(`eval/confrontos_libertadores.mjs`). De oitavas a semis, 2017–2026: 62 confrontos, os de fora
+passaram 14 (oitavas 10 de 41, quartas 4 de 17, semis 0 de 4); contra brasileiros 12 de 43,
+contra argentinos 2 de 19.
+
+| Grupos / mata-mata | 2022–26, jogo a jogo (real 6 de 30) | contra BRA (6 de 22) | contra ARG (0 de 8) | 2017–26, pela taxa do campo de 2027 (real 14 de 62) | contra BRA (12 de 43) | contra ARG (2 de 19) |
+|---|---|---|---|---|---|---|
+| 0 / 0 (no ar) | 8,9 | 6,4 | 2,5 | 20,6 | 13,3 | 7,3 |
+| −0,10 / −0,10 | 7,4 | 5,3 | 2,1 | 17,7 | 11,4 | 6,3 |
+| −0,10 / −0,20 | 5,8 | 4,2 | 1,6 | 14,5 | 9,3 | 5,2 |
+| −0,10 / −0,30 | 4,4 | 3,3 | 1,2 | 11,6 | 7,3 | 4,3 |
+
+Contra os brasileiros, o mata-mata está no ponto sem corte nenhum; o que falta é contra os
+argentinos, e nenhum corte por igual chega lá.
+
+O dono também decidiu não trabalhar com o G4: "não consigo ver como um G4 em 2022 deveria
+impactar a performance esse ano. Não tem sentido real". A busca de outra medida está em aberto.
 
 ## Ordem do trabalho
 

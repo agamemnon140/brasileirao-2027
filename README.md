@@ -50,6 +50,7 @@ node eval/libertadores_degrau.mjs   # degrau só na Libertadores para os de fora
 node eval/g4_ou_libertadores.mjs    # o G4 de quatro anos contra o bônus de quem joga a Libertadores, na base longa (um minuto)
 node eval/libertadores_fases.mjs    # degrau dos de fora na Libertadores, um nos grupos e outro no mata-mata (meio minuto)
 node eval/flamengo_palmeiras.mjs    # só Flamengo e Palmeiras (ou G4 em três de quatro anos) no lugar do G4 (um minuto)
+node eval/confrontos_libertadores.mjs  # mata-mata da Libertadores, Brasil ou Argentina × os outros, 2017–2026, por cenário (meio minuto)
 node eval/drift.mjs                 # estudo do drift alternativo (cerca de sete minutos)
 node scripts/fontes/extrair_app2026.cjs ../brasileiro-2026   # Série D projetada
 npm run ranking                                              # pontos do ranking da CBF ano a ano, conferidos com o publicado

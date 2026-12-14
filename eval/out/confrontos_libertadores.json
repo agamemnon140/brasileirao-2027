@@ -1,0 +1,258 @@
+{
+ "reais": [
+  "2017 ; oitavas ; Guaraní|PAR ; River Plate|ARG ; 0",
+  "2017 ; oitavas ; Nacional|URU ; Botafogo|BRA ; 0",
+  "2017 ; oitavas ; Emelec|ECU ; San Lorenzo|ARG ; 0",
+  "2017 ; oitavas ; The Strongest|BOL ; Lanús|ARG ; 0",
+  "2017 ; oitavas ; Barcelona|ECU ; Palmeiras|BRA ; 1",
+  "2017 ; oitavas ; Jorge Wilstermann|BOL ; Atlético Mineiro|BRA ; 1",
+  "2017 ; quartas ; Jorge Wilstermann|BOL ; River Plate|ARG ; 0",
+  "2017 ; quartas ; Barcelona|ECU ; Santos|BRA ; 1",
+  "2017 ; semi ; Barcelona|ECU ; Grêmio|BRA ; 0",
+  "2018 ; oitavas ; Colo-Colo|CHI ; Corinthians|BRA ; 1",
+  "2018 ; oitavas ; Atlético Nacional|COL ; Atlético Tucumán|ARG ; 0",
+  "2018 ; oitavas ; Libertad|PAR ; Boca Juniors|ARG ; 0",
+  "2018 ; oitavas ; Cerro Porteño|PAR ; Palmeiras|BRA ; 0",
+  "2018 ; quartas ; Colo-Colo|CHI ; Palmeiras|BRA ; 0",
+  "2019 ; oitavas ; Emelec|ECU ; Flamengo|BRA ; 0",
+  "2019 ; oitavas ; Nacional|URU ; Internacional|BRA ; 0",
+  "2019 ; oitavas ; Libertad|PAR ; Grêmio|BRA ; 0",
+  "2019 ; oitavas ; Cerro Porteño|PAR ; San Lorenzo|ARG ; 1",
+  "2019 ; quartas ; Cerro Porteño|PAR ; River Plate|ARG ; 0",
+  "2019 ; quartas ; LDU Quito|ECU ; Boca Juniors|ARG ; 0",
+  "2020 ; oitavas ; Guaraní|PAR ; Grêmio|BRA ; 0",
+  "2020 ; oitavas ; Delfín|ECU ; Palmeiras|BRA ; 0",
+  "2020 ; oitavas ; LDU Quito|ECU ; Santos|BRA ; 0",
+  "2020 ; quartas ; Nacional|URU ; River Plate|ARG ; 0",
+  "2020 ; quartas ; Libertad|PAR ; Palmeiras|BRA ; 0",
+  "2021 ; oitavas ; Universidad Católica|CHI ; Palmeiras|BRA ; 0",
+  "2021 ; oitavas ; Cerro Porteño|PAR ; Fluminense|BRA ; 0",
+  "2021 ; oitavas ; Barcelona|ECU ; Vélez Sarsfield|ARG ; 1",
+  "2021 ; oitavas ; Olimpia|PAR ; Internacional|BRA ; 1",
+  "2021 ; quartas ; Olimpia|PAR ; Flamengo|BRA ; 0",
+  "2021 ; quartas ; Barcelona|ECU ; Fluminense|BRA ; 1",
+  "2021 ; semi ; Barcelona|ECU ; Flamengo|BRA ; 0",
+  "2022 ; oitavas ; Libertad|PAR ; Athletico Paranaense|BRA ; 0",
+  "2022 ; oitavas ; Deportes Tolima|COL ; Flamengo|BRA ; 0",
+  "2022 ; oitavas ; Emelec|ECU ; Atlético Mineiro|BRA ; 0",
+  "2022 ; oitavas ; Cerro Porteño|PAR ; Palmeiras|BRA ; 0",
+  "2023 ; oitavas ; Atlético Nacional|COL ; Racing|ARG ; 0",
+  "2023 ; oitavas ; Bolívar|BOL ; Athletico Paranaense|BRA ; 1",
+  "2023 ; oitavas ; Olimpia|PAR ; Flamengo|BRA ; 1",
+  "2023 ; oitavas ; Nacional|URU ; Boca Juniors|ARG ; 0",
+  "2023 ; quartas ; Bolívar|BOL ; Internacional|BRA ; 0",
+  "2023 ; quartas ; Olimpia|PAR ; Fluminense|BRA ; 0",
+  "2023 ; quartas ; Deportivo Pereira|COL ; Palmeiras|BRA ; 0",
+  "2024 ; oitavas ; Nacional|URU ; São Paulo|BRA ; 0",
+  "2024 ; oitavas ; Bolívar|BOL ; Flamengo|BRA ; 0",
+  "2024 ; quartas ; Peñarol|URU ; Flamengo|BRA ; 1",
+  "2024 ; quartas ; Colo-Colo|CHI ; River Plate|ARG ; 0",
+  "2024 ; semi ; Peñarol|URU ; Botafogo|BRA ; 0",
+  "2025 ; oitavas ; Atlético Nacional|COL ; São Paulo|BRA ; 0",
+  "2025 ; oitavas ; Universitario|PER ; Palmeiras|BRA ; 0",
+  "2025 ; oitavas ; Libertad|PAR ; River Plate|ARG ; 0",
+  "2025 ; oitavas ; Cerro Porteño|PAR ; Estudiantes|ARG ; 0",
+  "2025 ; oitavas ; Peñarol|URU ; Racing|ARG ; 0",
+  "2025 ; oitavas ; LDU Quito|ECU ; Botafogo|BRA ; 1",
+  "2025 ; quartas ; LDU Quito|ECU ; São Paulo|BRA ; 1",
+  "2025 ; semi ; LDU Quito|ECU ; Palmeiras|BRA ; 0",
+  "2026 ; oitavas ; Universidad Católica|CHI ; Estudiantes|ARG ; 0",
+  "2026 ; oitavas ; LDU Quito|ECU ; Mirassol|BRA ; 1",
+  "2026 ; oitavas ; Coquimbo Unido|CHI ; Platense|ARG ; 0",
+  "2026 ; oitavas ; Cerro Porteño|PAR ; Palmeiras|BRA ; 0",
+  "2026 ; quartas ; LDU Quito|ECU ; Palmeiras|BRA ; 0",
+  "2026 ; quartas ; Independiente del Valle|ECU ; Flamengo|BRA ; 0"
+ ],
+ "jogoAJogo": {
+  "0,00 / 0,00": {
+   "todos": 8.9,
+   "real": 6,
+   "n": 30,
+   "porFase": {
+    "oitavas": [
+     5.8,
+     4,
+     20
+    ],
+    "quartas": [
+     2.4,
+     2,
+     8
+    ],
+    "semi": [
+     0.7,
+     0,
+     2
+    ]
+   },
+   "porAdversario": {
+    "BRA": [
+     6.4,
+     6,
+     22
+    ],
+    "ARG": [
+     2.5,
+     0,
+     8
+    ]
+   }
+  },
+  "−0,10 / −0,10": {
+   "todos": 7.4,
+   "real": 6,
+   "n": 30,
+   "porFase": {
+    "oitavas": [
+     4.8,
+     4,
+     20
+    ],
+    "quartas": [
+     2.1,
+     2,
+     8
+    ],
+    "semi": [
+     0.6,
+     0,
+     2
+    ]
+   },
+   "porAdversario": {
+    "BRA": [
+     5.3,
+     6,
+     22
+    ],
+    "ARG": [
+     2.1,
+     0,
+     8
+    ]
+   }
+  },
+  "−0,10 / −0,20": {
+   "todos": 5.8,
+   "real": 6,
+   "n": 30,
+   "porFase": {
+    "oitavas": [
+     3.7,
+     4,
+     20
+    ],
+    "quartas": [
+     1.6,
+     2,
+     8
+    ],
+    "semi": [
+     0.4,
+     0,
+     2
+    ]
+   },
+   "porAdversario": {
+    "BRA": [
+     4.2,
+     6,
+     22
+    ],
+    "ARG": [
+     1.6,
+     0,
+     8
+    ]
+   }
+  },
+  "−0,10 / −0,30": {
+   "todos": 4.4,
+   "real": 6,
+   "n": 30,
+   "porFase": {
+    "oitavas": [
+     2.8,
+     4,
+     20
+    ],
+    "quartas": [
+     1.3,
+     2,
+     8
+    ],
+    "semi": [
+     0.3,
+     0,
+     2
+    ]
+   },
+   "porAdversario": {
+    "BRA": [
+     3.3,
+     6,
+     22
+    ],
+    "ARG": [
+     1.2,
+     0,
+     8
+    ]
+   }
+  }
+ },
+ "taxa": {
+  "0,00 / 0,00": {
+   "taxas": {
+    "oitavas|ARG": 0.378,
+    "oitavas|BRA": 0.296,
+    "quartas|BRA": 0.33,
+    "semi|ARG": 0.401,
+    "quartas|ARG": 0.397,
+    "semi|BRA": 0.329
+   },
+   "todos2017a2026": 20.6,
+   "de2017a2021": 10.7,
+   "de2022a2026": 9.9
+  },
+  "−0,10 / −0,10": {
+   "taxas": {
+    "oitavas|BRA": 0.25,
+    "oitavas|ARG": 0.324,
+    "quartas|ARG": 0.349,
+    "quartas|BRA": 0.286,
+    "semi|ARG": 0.353,
+    "semi|BRA": 0.298
+   },
+   "todos2017a2026": 17.7,
+   "de2017a2021": 9.2,
+   "de2022a2026": 8.5
+  },
+  "−0,10 / −0,20": {
+   "taxas": {
+    "oitavas|BRA": 0.199,
+    "oitavas|ARG": 0.267,
+    "quartas|ARG": 0.294,
+    "quartas|BRA": 0.239,
+    "semi|BRA": 0.254,
+    "semi|ARG": 0.312
+   },
+   "todos2017a2026": 14.5,
+   "de2017a2021": 7.5,
+   "de2022a2026": 6.9
+  },
+  "−0,10 / −0,30": {
+   "taxas": {
+    "oitavas|BRA": 0.157,
+    "oitavas|ARG": 0.22,
+    "quartas|ARG": 0.245,
+    "semi|ARG": 0.26,
+    "quartas|BRA": 0.189,
+    "semi|BRA": 0.205
+   },
+   "todos2017a2026": 11.6,
+   "de2017a2021": 6.1,
+   "de2022a2026": 5.6
+  }
+ }
+}
