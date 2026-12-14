@@ -521,7 +521,7 @@ function DetalheRanking({ i }) {
 
 // O Ranking de Clubes da Conmebol de 2028: os 100 primeiros pela média das temporadas sorteadas e
 // os brasileiros com pontos. A posição é a do meio das temporadas; "hoje" é a do ranking de 2027.
-const QUAIS_RANKINGS = [['cbf', 'CBF'], ['conmebol', 'Conmebol']], QUAIS_CLUBES = [['todos', 'Os 100 primeiros'], ['br', 'Só brasileiros']];
+const QUAIS_RANKINGS = [['cbf', 'CBF'], ['conmebol', 'Conmebol'], ['mundial', 'Mundial 2029']], QUAIS_CLUBES = [['todos', 'Os 100 primeiros'], ['br', 'Só brasileiros']];
 const COPA_DE_2027 = { LIB: 'Libertadores', SULA: 'Sul-Americana' };
 function Conmebol28({ favorito, abertoInicial, uf = '' }) {
   const K = Y.conmebol, [quais, setQuais] = useState('todos'), [aberto, abrir] = useAberto(abertoInicial);
@@ -584,11 +584,44 @@ function Nacionais27({ N }) {
 }
 
 function Ranking28({ favorito, abertoInicial, uf = '', qualInicial = 'cbf' }) {
-  const [qual, setQual] = useState(qualInicial === 'conmebol' ? 'conmebol' : 'cbf');
+  const [qual, setQual] = useState(QUAIS_RANKINGS.some(([k]) => k === qualInicial) ? qualInicial : 'cbf');
   return (
     <>
       <div className="ferramentas"><Troca rotulo="Ranking" valor={qual} onChange={setQual} opcoes={QUAIS_RANKINGS} /></div>
-      {qual === 'cbf' ? <RankingCbf28 favorito={favorito} abertoInicial={abertoInicial} uf={uf} /> : <Conmebol28 favorito={favorito} abertoInicial={abertoInicial} uf={uf} />}
+      {qual === 'cbf' ? <RankingCbf28 favorito={favorito} abertoInicial={abertoInicial} uf={uf} /> : qual === 'conmebol' ? <Conmebol28 favorito={favorito} abertoInicial={abertoInicial} uf={uf} /> : <Mundial29 favorito={favorito} />}
+    </>
+  );
+}
+
+// O ranking da FIFA para o Mundial de Clubes de 2029, ao fim de 2027 (engine/ano2028.mjs, `mundial`):
+// 2025 e 2026 refeitos dos jogos, 2027 das temporadas sorteadas; a Libertadores de 2028 ainda falta.
+const PAIS_EXT = { BRA: 'brasileiro', ARG: 'argentino', COL: 'colombiano', ECU: 'equatoriano', PAR: 'paraguaio', CHI: 'chileno', URU: 'uruguaio', BOL: 'boliviano', PER: 'peruano', VEN: 'venezuelano' };
+function Mundial29({ favorito }) {
+  const W = Y.mundial, [quais, setQuais] = useState('todos');
+  if (!W) return <p className="estado">Ranking do Mundial de Clubes ainda sem números.</p>;
+  const itens = W.clubes.filter(x => (quais === 'br' ? x.pais === 'BRA' : x.n <= 30)), um = v => num1(v).replace(',0', '');
+  const faixa = x => (x.p10 === x.p90 ? `${x.p10}º` : `${x.p10}º a ${x.p90}º`), qPts = x => (x.q[0] === x.q[2] ? `${x.q[0]}` : `${x.q[0]} a ${x.q[2]}`);
+  const campeao = Object.entries(W.campeaoDe).sort((a, b) => b[1] - a[1]).filter(([, v]) => v >= 0.5).map(([k, v]) => `${PAIS_EXT[k] || k} ${pct(v)}%`).join(', ');
+  return (
+    <>
+      <h2>Ranking da Conmebol para o Mundial de Clubes de 2029</h2>
+      <p>O próximo Mundial de Clubes da FIFA é em junho e julho de 2029. No formato de 32 clubes, o de 2025, a Conmebol tem seis vagas: os campeões da Libertadores de 2025 a 2028 e os dois mais bem colocados neste ranking que não forem campeões, com no máximo dois clubes por país (a não ser que o país tenha mais de dois campeões). Já classificados: {W.classificados.map(c => `${c.time} (campeão de ${c.ano})`).join(' e ')}. Com dois brasileiros dentro, outro brasileiro só entra ganhando a Libertadores de 2027 ou de 2028.</p>
+      <p>O ranking conta só a Libertadores de 2025 a 2028, da fase de grupos em diante: 3 pontos por vitória, 1 por empate (pênaltis contam como empate) e 3 por fase alcançada (grupos, oitavas, quartas, semifinal e final). Aqui está como ele fica ao fim de 2027: 2025 e 2026 são os jogos, 2027 sai das temporadas sorteadas. A Libertadores de 2028, que fecha o ranking, ainda não é simulada.</p>
+      <div className="ferramentas"><Troca rotulo="Clubes do ranking" valor={quais} onChange={setQuais} opcoes={[['todos', 'Os 30 primeiros'], ['br', 'Só brasileiros']]} /></div>
+      <div className="rolagem"><table>
+        <thead><tr><th className="pos" /><th className="clube">Clube</th><th>2025</th><th>2026</th><th title="Média das temporadas sorteadas">2027</th><th title="Em 8 de cada 10 temporadas sorteadas">Total</th><th title="Em 8 de cada 10 temporadas sorteadas">Posição</th><th title="Ganha a Libertadores de 2027: vaga direta">Campeão 2027</th><th title="Entre as duas vagas do ranking, se ele fechasse ao fim de 2027">Vaga pelo ranking</th></tr></thead>
+        <tbody>{itens.map(x => (
+          <tr key={`${x.time}|${x.pais}`} className={x.time === favorito ? 'favorito' : ''}>
+            <td className="pos">{x.n}</td>
+            <th scope="row" className="clube"><Nome t={x.time} uf={x.pais === 'BRA' ? undefined : x.pais} />{x.classificado && <span className="selo">classificado</span>}</th>
+            <td>{x.p25}</td><td>{x.p26}</td><td>{x.joga2027 ? um(x.p27) : '—'}</td><td>{qPts(x)}</td><td>{faixa(x)}</td>
+            <td>{x.classificado ? '—' : x.campeao27 >= 0.5 ? `${pct(x.campeao27)}%` : x.joga2027 ? '<1%' : '—'}</td>
+            <td>{x.classificado || x.pais === 'BRA' ? '—' : x.vaga >= 0.5 ? `${pct(x.vaga)}%` : '<1%'}</td>
+          </tr>
+        ))}</tbody>
+      </table></div>
+      <p className="estado">Campeão da Libertadores de 2027 nas temporadas sorteadas: {campeao}. "—" em 2027: o clube não joga a Libertadores de 2027 (pode ir à de 2028). A vaga pelo ranking é a chance de o clube estar entre os dois se o ranking fechasse ao fim de 2027, com o campeão de 2027 sorteado e o limite de dois por país; em 2028 os pontos de quem jogar a Libertadores ainda mudam a ordem. Desempate: a melhor fase no período e, nela, a mais recente.</p>
+      <p className="estado">Os pontos de 2025 e 2026 foram refeitos dos jogos de cada edição. Batem com as tabelas publicadas para a maioria dos clubes; para Fluminense, Peñarol, Platense, Rosario Central e Boca Juniors, ficam 3 pontos abaixo das que a imprensa publicou, e a diferença não foi achada. A FIFA ainda pode mudar o formato: estuda ampliar o Mundial para 48 clubes, o que daria mais vagas à Conmebol.</p>
     </>
   );
 }

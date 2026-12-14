@@ -112,7 +112,7 @@ test('Série D e copas: aviso de projeção sobre projeção em todas as seçõe
   const cbf = tela({ comp: 'CB', secao: 'classificacao' });
   for (const x of ['Como sai cada confronto', '40 clubes', '60 clubes', '8 clubes', 'a até 800 km', 'regulamento de 2027']) assert.ok(cbf.includes(x), 'CB fases: ' + x);
   const lib = tela({ comp: 'LIB' });
-  for (const x of ['Brasileiros', 'River Plate', 'The Strongest', 'Equador, 3ª vaga', 'Em que posição do grupo cada um termina', 'Passa do grupo: o 2º faz', 'a cada quilômetro que o visitante sobe', 'Boca Juniors']) assert.ok(lib.includes(x), 'LIB: ' + x);
+  for (const x of ['Brasileiros', 'River Plate', 'The Strongest', 'Aucas', 'Em que posição do grupo cada um termina', 'Passa do grupo: o 2º faz', 'a cada quilômetro que o visitante sobe', 'Boca Juniors']) assert.ok(lib.includes(x), 'LIB: ' + x);
   const lt = tela({ comp: 'LIB', secao: 'temporada' });
   assert.ok(lt.includes('Fase de grupos, como saiu no sorteio') && lt.includes('Grupo H') && lt.includes('Fase 2: 8 confrontos') && lt.includes('Os 96 jogos dos grupos'));
   // adversários prováveis: as duas leituras
@@ -152,7 +152,8 @@ test('clube, 2028 e ajustes', () => {
     [{ aba: 'copas', copa: 'cb' }, ['Copa do Brasil de 2028: 128 vagas', '2ª fase', 'Paysandu']], [{ aba: 'ranking' }, ['Ranking Nacional de Clubes de 2028', 'refeitos dos jogos', 'dá o total publicado para 235 dos 235 clubes', 'Flamengo']],
     [{ aba: 'ranking', ranking: 'conmebol' }, ['Ranking de Clubes da Conmebol de 2028', 'fecha com a publicada em 308 dos 308 clubes', 'Boca Juniors', 'Grêmio', 'Só brasileiros', 'Campeonatos nacionais de 2027: quem pode ser campeão', 'Uruguai', 'Peñarol', 'o favorito foi campeão em']],
     [{ aba: 'ranking', ranking: 'conmebol', aberto: 'Grêmio|BRA' }, ['Grêmio: os pontos no ranking de 2028', 'o que 2027 acrescenta, na Libertadores', 'hoje é a 18ª']],
-    [{ aba: 'ranking', ranking: 'conmebol', aberto: 'Internacional|BRA' }, ['não joga nenhuma das duas copas']]]) {
+    [{ aba: 'ranking', ranking: 'conmebol', aberto: 'Internacional|BRA' }, ['não joga nenhuma das duas copas']],
+    [{ aba: 'ranking', ranking: 'mundial' }, ['Ranking da Conmebol para o Mundial de Clubes de 2029', 'Flamengo (campeão de 2025) e Palmeiras (campeão de 2026)', 'classificado', 'Estudiantes', 'Vaga pelo ranking', 'A Libertadores de 2028, que fecha o ranking, ainda não é simulada']]]) {
     const t = tela({ area: '2028', ano2028: ini }); ver(t, '2028 ' + JSON.stringify(ini));
     for (const x of [...textos, 'Premissas de 2028', 'repetem a classificação de 2026']) assert.ok(t.includes(x), `2028 ${JSON.stringify(ini)}: ${x}`);
     assert.ok(!t.includes('ainda sem números'), 'nenhuma aba de 2028 fica vazia');
@@ -285,7 +286,9 @@ test('pedidos de 05/12 (noite): classificação atual, potes, histórico, últim
   assert.ok(d.includes('Grupo A1') && d.includes('Manaus'), 'Série D: um grupo por tabela');
   const lib = tela({ comp: 'LIB', secao: 'classificacao' });
   for (const x of ['Pote 1', 'Pote 4', 'os 4 que passam da Fase 3', 'Palmeiras', 'Quem entra em cada fase']) assert.ok(lib.includes(x), 'Libertadores: ' + x);
-  assert.ok(tela({ comp: 'SULA', secao: 'classificacao' }).includes('Ordem para os potes'), 'Sul-Americana: ordem para os potes');
+  const sp = tela({ comp: 'SULA', secao: 'classificacao' });
+  for (const x of ['Potes prováveis do sorteio dos grupos', 'os 4 eliminados da Fase 3 da Libertadores', 'Pote 1', 'Pote 4', 'LDU Quito', 'com menos de 1%']) assert.ok(sp.includes(x), 'Sul-Americana: ' + x);
+  assert.ok(!sp.includes('terceiros colocados que descem'), 'Sul-Americana: quem desce aos grupos é quem cai na Fase 3');
   assert.ok(tela({ comp: 'CB', secao: 'classificacao' }).includes('5ª fase'), 'Copa do Brasil: fases de entrada');
   const h = tela({ comp: 'A', secao: 'historico' });
   assert.ok(h.includes('Série A de 2026') && h.includes('Flamengo') && h.includes('Campeão'), 'Histórico da Série A');

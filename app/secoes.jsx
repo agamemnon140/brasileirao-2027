@@ -550,6 +550,17 @@ function potesProvaveis(comp) {
   return [...diretos].sort((a, b) => peso(a) - peso(b) || a.localeCompare(b, 'pt-BR'));
 }
 
+// A chance de cada clube em cada pote, das temporadas da projeção (eventos `pote1` a `pote4`):
+// na Sul-Americana os potes só se fecham depois da Fase 1.
+function chanceNosPotes(comp, minimo = 1) {
+  const L = PUBLICADA.competicoes[comp.id]?.linhas || [];
+  return [1, 2, 3, 4].map(k => {
+    const todos = L.map(l => [l.time, l.ev[`pote${k}`] || 0]).filter(([, v]) => v > 0);
+    const mostra = todos.filter(([, v]) => v >= minimo).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'pt-BR'));
+    return { mostra, resto: todos.length - mostra.length };
+  });
+}
+
 function Classificacao({ comp, favorito }) {
   const jogos = ENTRADAS.resultados.filter(g => g.comp === comp.id), comPlacar = jogos.filter(g => g.gc !== null && g.gc !== undefined).length;
   const aviso = <p className="estado">{comPlacar ? `${comPlacar} jogos com placar.` : 'Nenhum jogo de 2027 com placar ainda: a tabela está zerada, em ordem alfabética.'} As cores na borda marcam as zonas.</p>;
@@ -562,23 +573,32 @@ function Classificacao({ comp, favorito }) {
   // copas: quem entra em cada fase e, nas continentais, os potes dos grupos
   const E = comp.entradas || {}, nomeFase = id => comp.fases?.find(f => f.id === id)?.nome || ({ fase1: 'Fase 1', fase2: 'Fase 2', fase3: 'Fase 3', grupos: 'Fase de grupos' })[id] || id;
   const listas = Object.entries(E).map(([id, v]) => [id, Array.isArray(v) ? v : Object.values(v).flat()]);
-  const lista = L => <div className="lista-clubes">{L.map(t => <div key={t} className={t === favorito ? 'favorito' : ''}><Nome t={t} />{comp.potes?.ordem[t] && comp.potes.ordem[t] <= (comp.potes.ate ?? Infinity) ? <span className="apagado pequeno"> {comp.potes.ordem[t]}º</span> : null}</div>)}</div>;
+  const posicao = t => (comp.potes?.ordem[t] && !ENTRADAS.clubes[t]?.vaga ? <span className="apagado pequeno"> {comp.potes.ordem[t]}º</span> : null);
+  const lista = L => <div className="lista-clubes">{L.map(t => <div key={t} className={t === favorito ? 'favorito' : ''}><Nome t={t} />{posicao(t)}</div>)}</div>;
+  const fonte = comp.potes ? `${comp.potes.fonte}, com os títulos nacionais conhecidos em ${dataBR(comp.potes.publicadoEm)}` : '';
+  const regra = 'Clube que nunca pontuou vai atrás de todos, em ordem sorteada a cada simulação; vaga ainda sem dono entra com a posição do mais bem colocado dos candidatos, como a imprensa monta os potes. O ranking oficial deve sair antes do sorteio de 17/12; até lá vale este, que bate com a projeção da imprensa nas 50 primeiras posições, fora os títulos nacionais de 2026 que ela não contava.';
   let potes = null;
   if (comp.potes && comp.formato === 'libertadores') {
     const P = potesProvaveis(comp), nG = (P.length + 4) / 4;
     potes = (<>
       <h2>Potes prováveis do sorteio dos grupos</h2>
-      <p>O campeão de 2026 ({comp.potes.campeao}) à frente e os demais que entram direto pela posição no ranking da Conmebol ({comp.potes.fonte}, {dataBR(comp.potes.publicadoEm)}); ao lado do nome, a posição{comp.potes.ate ? `, até o ${comp.potes.ate}º` : ''}. Quem vem depois entra na ordem dos potes que a imprensa montou e, sem ela, atrás de todos, em ordem sorteada; os quatro que passam da Fase 3 fecham o pote 4. Sem dois clubes do mesmo país no grupo, a não ser os que vêm da Fase 3.</p>
+      <p>O campeão de 2026 ({comp.potes.campeao}) à frente e os demais que entram direto pela posição no ranking da Conmebol ({fonte}); ao lado do nome, a posição. {regra} Os quatro que passam da Fase 3 fecham o pote 4. Sem dois clubes do mesmo país no grupo, a não ser os que vêm da Fase 3.</p>
       <div className="cartoes estreitos">{[0, 1, 2, 3].map(k => (
         <div className="cartao" key={k}><h3>Pote {k + 1}</h3>{lista(P.slice(k * nG, k < 3 ? (k + 1) * nG : undefined))}{k === 3 && <p className="pequeno apagado" style={{ margin: '4px 0 0' }}>+ os 4 que passam da Fase 3</p>}</div>
       ))}</div>
     </>);
   } else if (comp.potes) {
-    const P = potesProvaveis(comp);
+    const C = chanceNosPotes(comp);
     potes = (<>
-      <h2>Ordem para os potes do sorteio dos grupos</h2>
-      <p>Os grupos têm 32 clubes: os {P.length} que entram direto, os 16 que passam da Fase 1 e os 4 terceiros colocados que descem da Libertadores, que fecham o pote 4. Os 28 primeiros enchem os potes pela posição no ranking da Conmebol ({dataBR(comp.potes.publicadoEm)}); quem passa da Fase 1 também entra por ela, então os potes só se fecham depois da Fase 1. Os que entram direto, na ordem do ranking:</p>
-      {lista(P)}
+      <h2>Potes prováveis do sorteio dos grupos</h2>
+      <p>Os grupos têm 32 clubes: os {comp.entradas.grupos.length} que entram direto, os 16 que passam da Fase 1 e os 4 eliminados da Fase 3 da Libertadores. Os 28 primeiros, pela posição no ranking da Conmebol ({fonte}), enchem os potes 1, 2 e 3 e metade do 4; os 4 que descem da Libertadores fecham o pote 4, qualquer que seja o ranking deles, e podem cair no grupo de um clube do mesmo país. {regra}</p>
+      <p>Como quem passa da Fase 1 só se sabe em março, o pote de cada clube é uma chance: a de cair naquele pote, das temporadas simuladas (somadas, dão a chance de jogar os grupos). Ao lado do nome, a posição no ranking.</p>
+      <div className="cartoes estreitos">{C.map(({ mostra, resto }, k) => (
+        <div className="cartao" key={k}><h3>Pote {k + 1}</h3>
+          <div className="lista-clubes">{mostra.map(([t, v]) => <div key={t} className={t === favorito ? 'favorito' : ''}><Nome t={t} />{posicao(t)} <span className="pequeno">{pct(v)}%</span></div>)}</div>
+          {resto > 0 && <p className="pequeno apagado" style={{ margin: '4px 0 0' }}>+ {resto} {resto === 1 ? 'clube' : 'clubes'} com menos de 1%</p>}
+        </div>
+      ))}</div>
     </>);
   }
   return (

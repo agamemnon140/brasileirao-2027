@@ -244,13 +244,12 @@ test('potes: o campeão e os mais bem colocados no ranking em cima, quem vem da 
 });
 
 test('Libertadores e Sul-Americana de 2027 com os potes prováveis: Palmeiras e os do topo do ranking nunca se cruzam nos grupos', () => {
-  const L = C.LIB, pote1 = ['Palmeiras', 'Flamengo', 'Boca Juniors', 'River Plate', 'Peñarol', 'Fluminense', 'Independiente del Valle', 'Olimpia'], pote2 = ['Grêmio', 'Bolívar', 'Cruzeiro', 'Colo-Colo', 'Universitario', 'Junior', 'Rosario Central', 'Universidad de Chile'],
-    pote3 = ['Alianza Lima', 'Argentinos Juniors', 'Always Ready', 'Platense', 'Bahia', 'Liverpool', 'Carabobo', 'Colômbia, campeão do 2º semestre'], pote4 = ['Nacional-PAR', 'Macará', 'Metropolitanos', 'Belgrano'];
-  assert.equal(L.potes.campeao, 'Palmeiras'); assert.equal(L.potes.publicadoEm, '2026-12-12'); assert.equal(L.potes.ate, 50);
-  assert.deepEqual(Object.entries(L.potes.ordem).filter(([t]) => L.entradas.grupos.includes(t)).sort((a, b) => a[1] - b[1]).slice(0, 15).map(x => x[0]), [...pote1, ...pote2].slice(0, 15));
-  // depois do 50º não há posição publicada: vale a ordem dos potes da imprensa, e os potes 3 e 4 saem dela
-  assert.deepEqual(L.entradas.grupos.filter(t => !pote1.includes(t) && !pote2.includes(t)).sort((a, b) => L.potes.ordem[a] - L.potes.ordem[b]), [...pote3, ...pote4]);
-  assert.ok(pote3.slice(1).concat(pote4).every(t => L.potes.ordem[t] > L.potes.ate), 'ordem de pote não é posição no ranking');
+  const L = C.LIB, pote1 = ['Palmeiras', 'Flamengo', 'Boca Juniors', 'River Plate', 'Peñarol', 'Fluminense', 'Independiente del Valle', 'Olimpia'], pote2 = ['Grêmio', 'Bolívar', 'Cruzeiro', 'Colo-Colo', 'Universitario', 'Junior', 'Rosario Central', 'Alianza Lima'],
+    pote3 = ['Universidad de Chile', 'Colômbia, campeão do 2º semestre', 'Argentinos Juniors', 'Always Ready', 'Platense', 'Bahia', 'Carabobo', 'Liverpool'], pote4 = ['Nacional-PAR', 'Macará', 'Metropolitanos', 'Belgrano'];
+  assert.equal(L.potes.campeao, 'Palmeiras'); assert.equal(L.potes.publicadoEm, '2026-12-14'); assert.equal(L.potes.ate, undefined);
+  // a posição de todos vem do ranking refeito: a ordem dos que entram direto dá os quatro potes
+  assert.deepEqual(L.entradas.grupos.slice().sort((a, b) => L.potes.ordem[a] - L.potes.ordem[b]), [...pote1, ...pote2, ...pote3, ...pote4]);
+  assert.ok(L.times.every(t => L.potes.ordem[t] > 0), 'na Libertadores todo clube tem posição (ou o candidato da vaga)');
   assert.ok(Object.keys(L.potes.ordem).every(t => L.times.includes(t)) && Object.keys(C.SULA.potes.ordem).every(t => C.SULA.times.includes(t)), 'só quem joga a copa tem posição');
   assert.equal(C.SULA.potes.campeao, undefined, 'o campeão da Sul-Americana vai à Libertadores: sem cabeça fixa');
   for (let seed = 1; seed <= 120; seed++) {
@@ -270,8 +269,8 @@ test('Libertadores e Sul-Americana de 2027 com os potes prováveis: Palmeiras e 
     const f2 = T.fases.filter(f => f.fase === 'fase2');
     assert.equal(f2.length, 8); assert.ok(!f2.some(f => [f.melhor, f.pior].includes('Athletico-PR') && [f.melhor, f.pior].includes('Santos')));
     for (const f of f2) if (['Athletico-PR', 'Santos'].includes(f.pior)) assert.fail(`semente ${seed}: ${f.pior} deveria decidir em casa`);
-    // as cabeças da Fase 2 pela projeção: os cinco com posição e as três vagas que a imprensa põe no pote 1
-    assert.deepEqual(f2.map(f => f.melhor).sort(), ['Athletico-PR', 'Atlético Nacional', 'Chile, 4ª vaga', 'Colômbia, 4ª vaga', 'Equador, 3ª vaga', 'Libertad', 'Santos', 'The Strongest'], `semente ${seed}: cabeças da Fase 2`);
+    // as cabeças da Fase 2: os oito mais bem colocados entre os 13 que entram nela. O Aucas (114º) não é; o Táchira (56º) é
+    assert.deepEqual(f2.map(f => f.melhor).sort(), ['Athletico-PR', 'Atlético Nacional', 'Chile, 4ª vaga', 'Colômbia, 4ª vaga', 'Deportivo Táchira', 'Libertad', 'Santos', 'The Strongest'], `semente ${seed}: cabeças da Fase 2`);
   }
   // Sul-Americana de 2027: Fase 1 em ida e volta (jogo único até 2026)
   { const T = umaTemporada(C.SULA, estado, 3), f1 = T.fases.filter(f => f.fase === 'fase1'); assert.equal(f1.length, 16); assert.ok(f1.every(f => f.jogos.length === 2), 'cada confronto da Fase 1 com dois jogos'); }

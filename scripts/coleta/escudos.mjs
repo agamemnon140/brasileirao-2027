@@ -73,6 +73,8 @@ const BUSCA = {
   'River Plate': 'Club Atlético River Plate', 'Nacional-URU': 'Club Nacional de Football', 'Liverpool': 'Liverpool Fútbol Club',
   'Real Potosí': 'Club Real Potosí', 'Universidad de Chile': 'Club Universidad de Chile', 'Deportes La Serena': 'Club de Deportes La Serena',
   'Ñublense': 'Club Deportivo Ñublense', 'Recoleta': 'Deportivo Recoleta', 'Nacional-PAR': 'Club Nacional', 'Libertad-ECU': 'Libertad Fútbol Club',
+  // os que entraram na revisão de 14/12
+  'Aucas': 'Sociedad Deportiva Aucas', 'LDU Quito': 'Liga Deportiva Universitaria de Quito',
   // os que entraram na revisão de 13/12
   'Libertad': 'Club Libertad', 'The Strongest': 'Club The Strongest', 'Gimnasia La Plata': 'Club de Gimnasia y Esgrima La Plata',
   'Barracas Central': 'Club Atlético Barracas Central', 'Nacional Potosí': 'Club Atlético Nacional Potosí', 'Aurora': 'Club Aurora',

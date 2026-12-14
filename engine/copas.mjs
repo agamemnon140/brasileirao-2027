@@ -23,7 +23,8 @@
 //              do caminho de forma do clube, o mesmo que as outras competições dele leem.
 //   potes      nas copas continentais, quando a competição traz `potes` (a posição dos clubes
 //              no ranking da Conmebol): os grupos saem de quatro potes e as fases preliminares
-//              têm cabeças de chave, como no sorteio de verdade. Sem `potes`, tudo ao acaso.
+//              têm cabeças de chave, como no sorteio de verdade. Sem `potes`, tudo ao acaso. O
+//              pote de cada clube sai nos eventos `pote1` a `pote4`.
 //   região     na Copa do Brasil, as fases de `comp.sorteio.proximidade` são sorteadas entre
 //              adversários próximos (`sorteioRegional`), e a 1ª fase, já sorteada pela CBF,
 //              vem pronta em `comp.tabela`.
@@ -347,7 +348,11 @@ const RODIZIO_4 = turnoEReturno([0, 1, 2, 3]); // seis rodadas, todo par em cada
 function faseDeGrupos(S, clubes, isentos, passos, nomeDaFase) {
   const { prep, n, at, df, gols, rnd, rndD } = S, livre = new Set(isentos);
   const paisDe = i => prep.pais[i], isento = i => livre.has(i);
-  const grupos = prep.rank ? sortearGruposComPotes(montarPotes(clubes.filter(i => !livre.has(i)), isentos, prep.rank, prep.campeao, rndD), rndD, paisDe, isento) : sortearGrupos(clubes, clubes.length / 4, 4, rndD, paisDe, isento);
+  // com potes, o pote de cada clube fica nos eventos (`pote1` a `pote4`): na Sul-Americana eles só
+  // se fecham depois da Fase 1, e a tela mostra a chance de cada clube em cada pote
+  const potes = prep.rank ? montarPotes(clubes.filter(i => !livre.has(i)), isentos, prep.rank, prep.campeao, rndD) : null;
+  if (potes) potes.forEach((p, k) => { S.ev[`pote${k + 1}`] = p; });
+  const grupos = potes ? sortearGruposComPotes(potes, rndD, paisDe, isento) : sortearGrupos(clubes, clubes.length / 4, 4, rndD, paisDe, isento);
   const T = novaCampanha(n), chave = chaves(n, rndD), reg = S.det ? [] : null;
   for (let r = 1; r <= 6; r++) {
     S.passar(passos[r - 1]);

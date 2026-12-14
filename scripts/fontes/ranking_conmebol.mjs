@@ -81,11 +81,12 @@ const LOCAL_MANUAL = {
   2025: { BRA: ['Flamengo|BRA'], MEX: ['Toluca|MEX'] },
   // 2026, da imprensa de cada país em 13/12/2026. "?" é um campeão que ainda falta decidir: fica
   // com a parte dele, sem dono. Argentina: Belgrano (Apertura) e River Plate (Clausura). Colômbia:
-  // Junior (Apertura) e a final do 2º semestre em 16/12. Peru e Bolívia ainda não tinham campeão.
+  // Junior (Apertura) e a final do 2º semestre em 16/12. Peru: Alianza Lima, nos pênaltis contra o
+  // Universitario na final de 13/12. Bolívia: Always Ready, campeão da liga encerrada em 13/12.
   2026: { BRA: ['Flamengo|BRA'], ARG: ['Belgrano|ARG', 'River Plate|ARG'], URU: ['Peñarol|URU'], PAR: ['Olimpia|PAR'], CHI: ['Colo-Colo|CHI'],
-    ECU: ['Independiente del Valle|ECU'], VEN: ['Carabobo|VEN'], COL: ['Junior|COL', '?|COL'] },
+    ECU: ['Independiente del Valle|ECU'], VEN: ['Carabobo|VEN'], COL: ['Junior|COL', '?|COL'], PER: ['Alianza Lima|PER'], BOL: ['Always Ready|BOL'] },
 };
-export const PENDENTES_2026 = ['Colômbia (2º semestre)', 'Peru', 'Bolívia'];
+export const PENDENTES_2026 = ['Colômbia (2º semestre)'], CAMPEOES_2026_EM = '2026-12-14';
 // Título decidido depois de o ranking do ano ser publicado: não está no total oficial de 2026 e
 // entra do ranking seguinte em diante. (Junior, campeão colombiano em 16/12/2025; o ranking de
 // 2026 saiu no dia 15 e deu ao Santa Fe, campeão do 1º semestre, metade dos 50 pontos.)
@@ -302,7 +303,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const saida = {
     _obs: 'Gerado por `node scripts/fontes/ranking_conmebol.mjs`; não editar. Pontos de cada clube no Ranking de Clubes da Conmebol, ano a ano, refeitos dos jogos da Libertadores e da Sul-Americana (data/conmebol) com a tabela de pontos do Manual de Clubes de 2026. `anos`: [Libertadores, Sul-Americana, campeão local, o que o ano vale como histórico], a 100%. `total2027` é o ranking que a Conmebol publica em dezembro de 2026, refeito; `base2028` é o que o clube leva para o ranking de 2028 antes da temporada de 2027 (o total publicado em 2026 mais as diferenças de peso de cada ano).',
     conferido: { ranking: oficial.ano, janela: oficial.janela, clubes: R.linhas.length, conferem: R.linhas.length - R.erradas.length },
-    campeoesLocais2026: { pendentes: PENDENTES_2026 },
+    campeoesLocais2026: { lidoEm: CAMPEOES_2026_EM, pendentes: PENDENTES_2026 },
     colunas: { oficial2026: ['pos', 'historico', 'performance', 'total'], anos: ['lib', 'sula', 'local', 'hist'] },
     clubes,
   };

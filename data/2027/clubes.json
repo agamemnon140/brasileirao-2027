@@ -3286,7 +3286,7 @@
    "vaga": true,
    "forcaConmebol": 1.083
   },
-  "Equador, 3ª vaga": {
+  "Aucas": {
    "cbf": null,
    "uf": null,
    "pais": "ECU",
@@ -3295,8 +3295,8 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "vaga": true,
-   "forcaConmebol": 0.765
+   "alt": 2800,
+   "forcaConmebol": 0.359
   },
   "Libertad": {
    "cbf": null,
@@ -3788,7 +3788,7 @@
    "alt": 5,
    "forcaConmebol": 1.427
   },
-  "Equador, 4ª vaga da Sul-Americana": {
+  "LDU Quito": {
    "cbf": null,
    "uf": null,
    "pais": "ECU",
@@ -3797,8 +3797,8 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "vaga": true,
-   "forcaConmebol": 0.765
+   "alt": 2800,
+   "forcaConmebol": 1.941
   },
   "Cerro Porteño": {
    "cbf": null,

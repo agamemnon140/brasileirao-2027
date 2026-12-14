@@ -107,10 +107,11 @@ test('ranking da Conmebol de 2028 na visão: base, pontos de 2027 e posição de
 test('campeões nacionais de 2027: chances por país, medidas fora da amostra, e o sorteio na visão de 2028', async () => {
   const { montar, ajustar, chances, MODELOS, ESCOLHA, PAISES, TITULOS_POR_ANO } = await import('../scripts/fontes/campeoes_nacionais.mjs');
   const M = ler('data/2027/fontes/campeoes_nacionais.json'), E = lerEntradas(), N = E.base2028.conmebol.nacionais;
-  // os dados do ajuste: nove países, 2018 a 2026, sem Peru e Bolívia de 2026 (ainda sem campeão)
+  // os dados do ajuste: nove países, 2018 a 2026; Peru (Alianza Lima) e Bolívia (Always Ready) de 2026 entraram em 14/12
   const { casos } = montar(ESCOLHA.decaimento);
-  assert.equal(casos.length, 79); assert.equal(casos.reduce((s, c) => s + c.campeoes.length, 0), 95);
-  assert.ok(!casos.some(c => c.ano === 2026 && (c.pais === 'PER' || c.pais === 'BOL')));
+  assert.equal(casos.length, 81); assert.equal(casos.reduce((s, c) => s + c.campeoes.length, 0), 97);
+  const de26 = p => casos.find(c => c.ano === 2026 && c.pais === p), nome26 = p => de26(p).campeoes.map(i => de26(p).cand[i].k);
+  assert.deepEqual(nome26('PER'), ['Alianza Lima|PER']); assert.deepEqual(nome26('BOL'), ['Always Ready|BOL']);
   const uru18 = casos.find(c => c.ano === 2018 && c.pais === 'URU'); assert.equal(uru18.cand[uru18.campeoes[0]].k, 'Peñarol|URU');
   // os coeficientes gravados são os do ajuste, e a força nas copas pesa a favor
   const w = ajustar(casos, MODELOS[ESCOLHA.modelo]), c = M.coeficientes;
@@ -140,5 +141,5 @@ test('campeões nacionais de 2027: chances por país, medidas fora da amostra, e
   const Y = projetar2028(E, { nS: 4000, seed: 5 }), V = Y.conmebol.nacionais;
   for (const x of V.paises) { const m = N.paises.find(k => k.pais === x.pais), f = x.favoritos[0], p = m.cand[0][1], esperado = (x.titulos === 2 ? 1 - (1 - p) ** 2 : p) * 100;
     assert.equal(f.time, m.cand[0][0]); assert.ok(Math.abs(f.p - esperado) < 3.5, `${x.pais}: ${f.p} ≠ ${esperado}`); }
-  assert.ok(V.avaliacao.titulos === 95 && V.modelo === ESCOLHA.modelo);
+  assert.ok(V.avaliacao.titulos === 97 && V.modelo === ESCOLHA.modelo);
 });
