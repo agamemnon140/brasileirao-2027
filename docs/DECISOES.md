@@ -2173,6 +2173,29 @@ argentinos, e nenhum corte por igual chega lá.
 O dono também decidiu não trabalhar com o G4: "não consigo ver como um G4 em 2022 deveria
 impactar a performance esse ano. Não tem sentido real". A busca de outra medida está em aberto.
 
+Com os pênaltis valendo meio (o motor sorteia pênalti meio a meio), o real fica: 2022–2026, 7,5 de
+30 (contra brasileiros 6 de 22, contra argentinos 1,5 de 8); 2017–2026, 15,5 de 62 (11,5 de 43 e 4
+de 19). Dos 62 confrontos, 11 foram aos pênaltis; os argentinos ganharam os 4 que tiveram contra
+os de fora. Com −0,10 em tudo, o previsto de 2022–2026 é 7,4 (5,3 e 2,1).
+
+### −0,10 para os de fora na Libertadores, no motor (14/12, 11h34)
+
+Decisão do dono: "então o 0,1 / 0,1 ganha para a Libertadores e resolve, assumindo que 1,5
+vitórias contra argentinos vá 2 esperadas está na margem de erro" (2,1 previstas em 8 confrontos;
+1 ou menos acontece em cerca de um terço das vezes). Entra por decisão do dono; pela régua de
+eval/libertadores_degrau.mjs, a calibração dos jogos da Libertadores piora 0,6 ponto (limite 0,5).
+
+- `parametros.json`: `continentais.libertadoresForaBrArg` = −0,10, escrito em
+  `eval/consolidado.mjs` (não sai do ajuste); `competicoes.json`: `LIB.degrauForaBrArg`.
+- `engine/copas.mjs` (`prepararCopa`): na copa com `degrauForaBrArg`, o clube de fora do Brasil e
+  da Argentina parte com a força somada a ele. Vale também na Libertadores que a Sul-Americana
+  sorteia para saber quem desce. A Sul-Americana, a Recopa e o resto não mudam; os degraus dos
+  países ficam como estão.
+- Tela da Libertadores: a exceção está nas premissas.
+- 2027, título da Libertadores: brasileiros 59,0% → 63,5%, argentinos 25,0% → 27,8%, outros 15,9%
+  → 8,7%. Sul-Americana: brasileiros 44,2% → 43,2%, argentinos 33,6% → 33,3%, outros 22,2% → 23,6%
+  (mais clubes de fora descem da Libertadores).
+
 ## Ordem do trabalho
 
 1. Feito em 03/12: este registro e a sonda de fontes.

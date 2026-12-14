@@ -85,3 +85,17 @@ test('confrontos de mata-mata da Libertadores, Brasil ou Argentina × os outros 
   assert.deepEqual([J['0,00 / 0,00'].todos, J['−0,10 / −0,20'].todos, J['0,00 / 0,00'].real, J['0,00 / 0,00'].n], [8.9, 5.8, 6, 30]);
   assert.deepEqual(J['0,00 / 0,00'].porAdversario, { BRA: [6.4, 6, 22], ARG: [2.5, 0, 8] });
 });
+
+test('Libertadores (14/12): −0,10 para os de fora do Brasil e da Argentina, só nela', async () => {
+  const { lerEntradas } = await import('../scripts/projecao.mjs'), { estadoDe, AJUSTES_PADRAO, cfgDe } = await import('../engine/projecao.mjs'), { preparar } = await import('../engine/competicoes.mjs');
+  const E = lerEntradas(), C = Object.fromEntries(E.competicoes.map(c => [c.id, c]));
+  assert.equal(P.continentais.libertadoresForaBrArg, -0.1); assert.equal(C.LIB.degrauForaBrArg, -0.1);
+  for (const id of ['SULA', 'RECOPA', 'CB', 'A']) assert.equal(C[id].degrauForaBrArg, undefined, id);
+  const est = estadoDe(E, { ajustes: AJUSTES_PADRAO }), cfg = cfgDe(AJUSTES_PADRAO), L = preparar(C.LIB, est, cfg), S = preparar(C.SULA, est, cfg);
+  for (const t of ['Boca Juniors', 'Independiente del Valle', 'Palmeiras']) {
+    const i = C.LIB.times.indexOf(t), k = E.clubes[t].pais && E.clubes[t].pais !== 'BRA' && E.clubes[t].pais !== 'ARG' ? Math.exp(-0.1) : 1;
+    assert.ok(Math.abs(L.at0[i] - est.forca.atk[t] * k) < 1e-12 && Math.abs(L.df0[i] - est.forca.def[t] / k) < 1e-12, t);
+    assert.ok(Math.abs(S.lib.at0[i] - L.at0[i]) < 1e-12, `${t}: a Libertadores dentro da Sul-Americana também`);
+  }
+  const j = C.SULA.times.indexOf('Independiente del Valle'); if (j >= 0) assert.equal(S.at0[j], est.forca.atk['Independiente del Valle']);
+});

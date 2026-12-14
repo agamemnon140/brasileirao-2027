@@ -42,7 +42,11 @@ const P = { degrau: Object.fromEntries(Object.entries(COL.nivel).map(([k, j]) =>
 // degrau do país passa a ser o do clube sem ponto nas copas, e cada clube soma
 // forcaConmebol·√(mil pontos + histórico) (data/2027/clubes.json, campo forcaConmebol).
 const cont = JSON.parse(fs.readFileSync(path.join(RAIZ, 'eval', 'out', 'integrado.json'), 'utf8')).KGF['paises 2022-2026'];
-P.continentais = { total: +cont.total.toFixed(2), pesoCasa: cont.pesoCasa, pais: Object.fromEntries(Object.entries(cont.rho).map(([k, v]) => [k, v.v])), forcaConmebol: cont.forcaConmebol.v, altitudePorKm: +cont.altitude.gamaPorKm.toFixed(2), pisoDaAltitude: 1500 };
+// libertadoresForaBrArg: na Libertadores (e só nela), o clube de fora do Brasil e da Argentina
+// joga com −0,10 de força. Não sai do ajuste: é calibrado nas fases finais de dez temporadas e
+// nos classificados dos grupos de 2022–2026 (eval/libertadores_degrau.mjs, eval/libertadores_fases.mjs,
+// eval/confrontos_libertadores.mjs); entrou por decisão do dono em 14/12/2026.
+P.continentais = { total: +cont.total.toFixed(2), pesoCasa: cont.pesoCasa, pais: Object.fromEntries(Object.entries(cont.rho).map(([k, v]) => [k, v.v])), forcaConmebol: cont.forcaConmebol.v, libertadoresForaBrArg: -0.1, altitudePorKm: +cont.altitude.gamaPorKm.toFixed(2), pisoDaAltitude: 1500 };
 saida.parametros2027 = P;
 console.log(`\nParâmetros para 2027 (ρ; um ajuste só com ${f.jogos} jogos de 2022–2026; já na intensidade adotada):`);
 console.log(`  degrau da divisão (A = 0): ${Object.entries(P.degrau).map(([k, v]) => `${k === 'N' ? 'sem série' : k} ${v}`).join('  ')}`);

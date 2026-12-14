@@ -6,7 +6,7 @@ import { colunasDe, valorDe, comNumeros } from '../engine/projecao.mjs';
 import { umaTemporada, chancesDoClube } from '../engine/competicoes.mjs';
 import { HistoricoSecao, temHistorico } from './historico.jsx';
 import { vagaPeloEstadual2028 } from './areas.jsx';
-import { pct, num1, comSinal, dataBR, diaBR, hojeISO, curto, seloDoClube, paisDoClube, Nome, useOrdem, ThOrd, DICA_ORDEM, Chance, Delta, Troca, EscolherClube, Barras, FaixaPontos, eixoDePontos, Escada, MiniPosicoes, CADEIA } from './pecas.jsx';
+import { pct, num1, num2, comSinal, dataBR, diaBR, hojeISO, curto, seloDoClube, paisDoClube, Nome, useOrdem, ThOrd, DICA_ORDEM, Chance, Delta, Troca, EscolherClube, Barras, FaixaPontos, eixoDePontos, Escada, MiniPosicoes, CADEIA } from './pecas.jsx';
 
 const ord = n => `${n}º`;
 const noComp = (comp, t) => (t && comp.times.includes(t) ? t : null);
@@ -158,6 +158,7 @@ function Projecao({ comp, proj, favorito }) {
           <ul className="premissas">
             {comp.premissas.map(p => <li key={p}>{p}</li>)}
             <li>Força de cada clube: uma só para todas as competições. Parte de uma regra sobre a série e a campanha de 2026 e muda a cada jogo de 2027, de qualquer competição.</li>
+            {comp.degrauForaBrArg ? <li>Exceção desta copa (14/12/2026): o clube de fora do Brasil e da Argentina joga a Libertadores com {num2(Math.abs(comp.degrauForaBrArg))} a menos de força, o que faz marcar cerca de {Math.round((1 - Math.exp(comp.degrauForaBrArg)) * 100)}% menos gols e sofrer {Math.round((Math.exp(-comp.degrauForaBrArg) - 1) * 100)}% mais. O número não sai dos jogos: foi calibrado para o motor acertar quantos desses clubes chegaram às oitavas, quartas e semifinais de 2017 a 2026 (sem ele, 69, 27 e 11 previstos contra 55, 17 e 4 reais) e quantos passaram dos grupos de 2022 a 2026.</li> : null}
             <li>{num1(comp.gols.total).replace(',0', '')} gols por jogo entre iguais, {Math.round(comp.gols.pesoCasa * 1000) / 10}% deles do mandante{comp.gols.descontoSerieA ? '; o clube de Série A rende menos dentro do estadual, e isso vale só aqui' : ''}{continental ? `; a cada quilômetro que o visitante sobe acima de ${comp.altitude.piso.toLocaleString('pt-BR')} m, os gols do mandante crescem ${Math.round((Math.exp(comp.altitude.porKm) - 1) * 100)}% e os dele caem na mesma proporção` : ''}{decisao && comp.tabela.some(j => j.neutro) ? '; em campo neutro, metade para cada lado' : ''}.</li>
             {copa && !decisao && <li>A incerteza sobre a força de cada clube cresce a cada data de jogo da copa, do mesmo tamanho que cresce a cada rodada das ligas: a final é sorteada com mais dúvida sobre cada clube do que a primeira fase.</li>}
             {((copa && !decisao) || comp.tipo === 'estadual') && <li>Premissa de 05/12/2026, a forma é do clube: {continental

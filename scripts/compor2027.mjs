@@ -320,7 +320,7 @@ export function gerar() {
   for (const [t, pais] of rkC.ranking) { const c = clubes[t]; if (c && (c.pais || 'BRA') !== pais) throw new Error(`compor: ${t} é de ${c.pais || 'BRA'} aqui e de ${pais} no ranking da Conmebol`); }
   const golsCB = defs.find(d => d.id === 'CB').gols;
   const sedesCB = Object.fromEntries(Object.entries(fCB.sedes).map(([t, x]) => [t, [x.lat, x.lon]]));
-  const extras = { D: { grupos: gruposD }, CB: { entradas: entradasCB, sedes: sedesCB, rnc: fCB.rnc2027.pontos }, LIB: { gols: golsCont, altitude, entradas: entradasLIB, potes: potesDe(timesLIB, rkC.campeaoDaLibertadores) }, SULA: { gols: golsCont, altitude, entradas: entradasSULA, potes: potesDe([...timesSULA, ...timesLIB]) },
+  const extras = { D: { grupos: gruposD }, CB: { entradas: entradasCB, sedes: sedesCB, rnc: fCB.rnc2027.pontos }, LIB: { gols: golsCont, altitude, degrauForaBrArg: P.continentais.libertadoresForaBrArg, entradas: entradasLIB, potes: potesDe(timesLIB, rkC.campeaoDaLibertadores) }, SULA: { gols: golsCont, altitude, entradas: entradasSULA, potes: potesDe([...timesSULA, ...timesLIB]) },
     SUPER: { gols: golsCB, entradas: { final: super_ } }, RECOPA: { gols: golsCont, altitude, entradas: { final: recopa } } };
   // A2: turno único da FPF (tabela básica de 11/12). Cada rodada com os 16, cada par uma vez.
   {

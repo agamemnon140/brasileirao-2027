@@ -257,6 +257,11 @@ export function prepararCopa(comp, estado, cfg, reais = []) {
   const ind = v => (Array.isArray(v) ? v.map(t => idx[t]) : Object.fromEntries(Object.entries(v).map(([k, l]) => [k, l.map(t => idx[t])])));
   const E = Object.fromEntries(Object.entries(comp.entradas).map(([k, v]) => [k, ind(v)]));
   const pais = times.map(t => C[t].pais || 'BRA');
+  // Libertadores: o clube de fora do Brasil e da Argentina joga a copa com o degrau a mais dela
+  // (comp.degrauForaBrArg, negativo; decisão de 14/12/2026). Vale também na Libertadores que a
+  // Sul-Americana simula para saber quem desce, porque ela é preparada daqui.
+  const dg = comp.degrauForaBrArg || 0;
+  if (dg) for (let i = 0; i < n; i++) if (pais[i] !== 'BRA' && pais[i] !== 'ARG') { at0[i] *= Math.exp(dg); df0[i] *= Math.exp(-dg); }
   // casa de quem ainda é vaga: sorteada a cada temporada entre as casas dos clubes do país
   const A = comp.altitude || null, casasDe = t => (A && C[t].vaga && C[t].pais ? A.casas[C[t].pais] : null);
   const alt0 = Float64Array.from(times, t => C[t].alt ?? (casasDe(t) ? mediana(casasDe(t)) : 0));
