@@ -1,5 +1,5 @@
 {
- "_obs": "Parâmetros do fechamento de 03/12/2026, refeito em 11/12/2026 sem o degrau paulista da Série B e em 14/12/2026 com o G4 de quatro anos na Série A (docs/DECISOES.md): cópia de eval/out/consolidado.json, campo parametros2027, que sai de `node eval/consolidado.mjs`. Não editar à mão: o teste exige que os dois sejam iguais. Força em ρ (ataque = e^ρ, defesa = e^−ρ).",
+ "_obs": "Parâmetros do fechamento de 03/12/2026, refeito em 11/12/2026 sem o degrau paulista da Série B e em 14/12/2026 com o G4 de quatro anos na Série A e os degraus dos países refeitos na escala dele (docs/DECISOES.md): cópia de eval/out/consolidado.json, campo parametros2027, que sai de `node eval/consolidado.mjs`. Não editar à mão: o teste exige que os dois sejam iguais. Força em ρ (ataque = e^ρ, defesa = e^−ρ).",
  "degrau": {
   "B": -0.39,
   "C": -0.438,
@@ -70,15 +70,15 @@
   "total": 2.25,
   "pesoCasa": 0.563,
   "pais": {
-   "ARG": -0.048,
-   "BOL": -0.803,
-   "CHI": -0.335,
-   "COL": -0.251,
-   "ECU": -0.273,
-   "PAR": -0.304,
-   "PER": -0.484,
-   "URU": -0.286,
-   "VEN": -0.636
+   "ARG": -0.005,
+   "BOL": -0.76,
+   "CHI": -0.291,
+   "COL": -0.206,
+   "ECU": -0.231,
+   "PAR": -0.259,
+   "PER": -0.438,
+   "URU": -0.242,
+   "VEN": -0.589
   },
   "altitudePorKm": 0.37,
   "pisoDaAltitude": 1500

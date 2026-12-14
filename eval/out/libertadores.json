@@ -1,0 +1,316 @@
+{
+ "participantes": {
+  "2007": [
+   "Internacional",
+   "Flamengo",
+   "Sao Paulo",
+   "Gremio",
+   "Santos",
+   "Parana"
+  ],
+  "2008": [
+   "Sao Paulo",
+   "Santos",
+   "Flamengo",
+   "Fluminense",
+   "Cruzeiro"
+  ],
+  "2009": [
+   "Sao Paulo",
+   "Gremio",
+   "Cruzeiro",
+   "Sport",
+   "Palmeiras"
+  ],
+  "2010": [
+   "Corinthians",
+   "Flamengo",
+   "Internacional",
+   "Sao Paulo",
+   "Cruzeiro"
+  ],
+  "2011": [
+   "Internacional",
+   "Santos",
+   "Fluminense",
+   "Cruzeiro",
+   "Corinthians",
+   "Gremio"
+  ],
+  "2012": [
+   "Santos",
+   "Corinthians",
+   "Vasco",
+   "Fluminense",
+   "Flamengo",
+   "Internacional"
+  ],
+  "2013": [
+   "Corinthians",
+   "Fluminense",
+   "Palmeiras",
+   "Atletico-MG",
+   "Gremio",
+   "Sao Paulo"
+  ],
+  "2014": [
+   "Atletico-MG",
+   "Cruzeiro",
+   "Flamengo",
+   "Gremio",
+   "Athletico-PR",
+   "Botafogo-RJ"
+  ],
+  "2015": [
+   "Cruzeiro",
+   "Atletico-MG",
+   "Sao Paulo",
+   "Internacional",
+   "Corinthians"
+  ],
+  "2016": [
+   "Corinthians",
+   "Palmeiras",
+   "Atletico-MG",
+   "Gremio",
+   "Sao Paulo"
+  ],
+  "2017": [
+   "Chapecoense",
+   "Palmeiras",
+   "Gremio",
+   "Santos",
+   "Flamengo",
+   "Atletico-MG",
+   "Botafogo-RJ",
+   "Athletico-PR"
+  ],
+  "2018": [
+   "Gremio",
+   "Corinthians",
+   "Cruzeiro",
+   "Palmeiras",
+   "Santos",
+   "Flamengo",
+   "Vasco",
+   "Chapecoense"
+  ],
+  "2019": [
+   "Athletico-PR",
+   "Palmeiras",
+   "Cruzeiro",
+   "Flamengo",
+   "Internacional",
+   "Gremio",
+   "Sao Paulo",
+   "Atletico-MG"
+  ],
+  "2020": [
+   "Flamengo",
+   "Athletico-PR",
+   "Santos",
+   "Palmeiras",
+   "Gremio",
+   "Sao Paulo",
+   "Internacional",
+   "Corinthians"
+  ],
+  "2021": [
+   "Palmeiras",
+   "Flamengo",
+   "Internacional",
+   "Atletico-MG",
+   "Sao Paulo",
+   "Fluminense",
+   "Gremio",
+   "Santos"
+  ],
+  "2022": [
+   "Palmeiras",
+   "Athletico-PR",
+   "Atletico-MG",
+   "Flamengo",
+   "Fortaleza",
+   "Corinthians",
+   "Bragantino",
+   "Fluminense",
+   "America-MG"
+  ],
+  "2023": [
+   "Flamengo",
+   "Palmeiras",
+   "Internacional",
+   "Fluminense",
+   "Corinthians",
+   "Athletico-PR",
+   "Atletico-MG",
+   "Fortaleza"
+  ],
+  "2024": [
+   "Fluminense",
+   "Sao Paulo",
+   "Palmeiras",
+   "Gremio",
+   "Atletico-MG",
+   "Flamengo",
+   "Botafogo-RJ",
+   "Bragantino"
+  ],
+  "2025": [
+   "Botafogo-RJ",
+   "Flamengo",
+   "Palmeiras",
+   "Fortaleza",
+   "Internacional",
+   "Sao Paulo",
+   "Corinthians",
+   "Bahia"
+  ],
+  "2026": [
+   "Flamengo",
+   "Corinthians",
+   "Palmeiras",
+   "Cruzeiro",
+   "Mirassol",
+   "Fluminense",
+   "Botafogo-RJ",
+   "Bahia"
+  ]
+ },
+ "candidatas": {
+  "L1": {
+   "vars": [
+    "mem1",
+    "subiu",
+    "elite4",
+    "lib1"
+   ],
+   "anos": [
+    2007,
+    2025
+   ],
+   "agregado": {
+    "n": 7219,
+    "media": 0.00003054418706733559,
+    "lo": -0.00007411302409515294,
+    "hi": 0.00013685677974644507
+   },
+   "melhoram": 9,
+   "de": 19,
+   "confirma": {
+    "n": 380,
+    "media": 0.00003676321941556817,
+    "lo": -0.0003772061249834412,
+    "hi": 0.00046588791261630366
+   },
+   "eceBase": 0.004511743529705394,
+   "eceCand": 0.005251265553395466,
+   "a": false,
+   "b": false,
+   "c": false,
+   "d": true,
+   "passa": false,
+   "coeficientes": {
+    "mem1": 0.15102603689681152,
+    "subiu": -0.061765985410942185,
+    "elite4": 0.2038640256791022,
+    "lib1": 0.0201685144137619
+   },
+   "de2019a2025": {
+    "n": 2660,
+    "media": 0.00010530875072101746,
+    "lo": -0.0000649937668504501,
+    "hi": 0.00027396839425128703
+   }
+  },
+  "L2": {
+   "vars": [
+    "mem1",
+    "subiu",
+    "elite4",
+    "lib4"
+   ],
+   "anos": [
+    2011,
+    2025
+   ],
+   "agregado": {
+    "n": 5699,
+    "media": -0.00014407890044449524,
+    "lo": -0.0006343666111934583,
+    "hi": 0.0003345816960555292
+   },
+   "melhoram": 11,
+   "de": 15,
+   "confirma": {
+    "n": 380,
+    "media": -0.0008708372669096882,
+    "lo": -0.0032218553392868933,
+    "hi": 0.0014180706391067307
+   },
+   "eceBase": 0.005278279809090014,
+   "eceCand": 0.004812063477848782,
+   "a": false,
+   "b": true,
+   "c": true,
+   "d": true,
+   "passa": false,
+   "coeficientes": {
+    "mem1": 0.16472425065700794,
+    "subiu": -0.05676006466857091,
+    "elite4": 0.07117667195597153,
+    "lib4": 0.1466641824934325
+   },
+   "de2019a2025": {
+    "n": 2660,
+    "media": 0.0005373615153368057,
+    "lo": -0.00029498030781164686,
+    "hi": 0.0013573669327457724
+   }
+  },
+  "L3": {
+   "vars": [
+    "mem1",
+    "subiu",
+    "lib4"
+   ],
+   "anos": [
+    2011,
+    2025
+   ],
+   "agregado": {
+    "n": 5699,
+    "media": -0.00015069935053724643,
+    "lo": -0.0007837704713964394,
+    "hi": 0.00047867491910866646
+   },
+   "melhoram": 11,
+   "de": 15,
+   "confirma": {
+    "n": 380,
+    "media": -0.0009556460663989531,
+    "lo": -0.004108021770736622,
+    "hi": 0.0021153487951778888
+   },
+   "eceBase": 0.005278279809090014,
+   "eceCand": 0.006932413721565253,
+   "a": false,
+   "b": true,
+   "c": true,
+   "d": true,
+   "passa": false,
+   "coeficientes": {
+    "mem1": 0.167034267784965,
+    "subiu": -0.056205595353718676,
+    "lib4": 0.19382320923456683
+   },
+   "de2019a2025": {
+    "n": 2660,
+    "media": 0.0007455638170148835,
+    "lo": -0.00025462896657074154,
+    "hi": 0.0017634938638926693
+   }
+  }
+ },
+ "correlacaoG4Lib": 0.839
+}

@@ -14,7 +14,8 @@
 //      jogos do Brasil (ligas e Copa do Brasil) e nos continentais.
 // Roda três vezes — partida KA (memória só na Série A, a que passou na régua), K2 (memória e
 // troca em todas as séries) e K0 (todos iguais na divisão) — para a conclusão não depender de
-// qual partida for adotada.
+// qual partida for adotada. Desde 14/12/2026 roda também KG, a KA com o G4 de quatro anos, que
+// é a partida do motor: os degraus adotados saem dela (eval/brasil_paises.mjs, D1).
 import fs from 'node:fs';
 import path from 'node:path';
 import { carregarBrasil, SERIES, RAIZ, normNome } from './lib/dados.mjs';
@@ -27,7 +28,9 @@ import { LIGA } from './copa_do_brasil.mjs';
 import { prever as preverIsolado, treino } from './continentais.mjs';
 
 const B = carregarBrasil(), D = carregarContinentais(), TODOS = [...ANOS_ESCOLHA, ANO_CONFIRMA];
-const ESTR = SIGLAS.filter(s => s !== 'BRA'), CP = { mu: 0, mando: 1, pais: Object.fromEntries(ESTR.map((s, i) => [s, 2 + i])), alt: 2 + ESTR.length }, NP = 3 + ESTR.length;
+// bra: candidata de 14/12 (eval/brasil_paises.mjs), força extra do clube brasileiro em cada copa
+const ESTR = SIGLAS.filter(s => s !== 'BRA'), CP = { mu: 0, mando: 1, pais: Object.fromEntries(ESTR.map((s, i) => [s, 2 + i])), alt: 2 + ESTR.length, bra: { lib: 3 + ESTR.length, sula: 4 + ESTR.length } }, NP = 5 + ESTR.length;
+export { CP, ESTR };
 
 // Nome do clube brasileiro na Wikipédia → [padrão no nome da CBF, UF]
 const BR = { Palmeiras: [/palmeiras/, 'SP'], 'Athletico Paranaense': [/athletico/, 'PR'], 'Atlético Mineiro': [/^atletico/, 'MG'], Flamengo: [/flamengo/, 'RJ'], Fortaleza: [/fortaleza/, 'CE'], Corinthians: [/corinthians/, 'SP'],
@@ -53,12 +56,15 @@ const fitK = (anos, vK) => (memo['k' + anos.join() + JSON.stringify(vK)] ||= aju
 // Degraus dos países na escala do motor: o brasileiro entra com a força de partida do ano.
 // alt: com a altitude do jogo (força extra do mandante por km de subida do visitante; a forma
 // reta, que passou na régua em eval/continentais.mjs).
-function fitPaises(anos, vK, alt = true) {
-  return (memo['p' + alt + anos.join() + JSON.stringify(vK)] ||= (() => {
+// porCopa: com a força extra do brasileiro na Sul-Americana, medida contra a Libertadores
+// (CP.bra.sula). Uma força para cada copa não se identifica: somada a todos os degraus, deixa
+// todo jogo igual. Sem porCopa, as colunas ficam sem dado e o ajuste as zera.
+export function fitPaises(anos, vK, alt = true, porCopa = false) {
+  return (memo['p' + alt + porCopa + anos.join() + JSON.stringify(vK)] ||= (() => {
     const fk = fitK(anos, vK), linhas = [];
     for (const g of D.jogos) {
       if (!anos.includes(g.ano) || g.prorrogacao) continue;
-      const mp = mapaBR(g.ano), x = [], lado = (k, p, s) => (mp[k] ? s * rhoDe(B.situacao(mp[k], g.ano), vK, fk.b) : (x.push([CP.pais[p], s]), 0));
+      const mp = mapaBR(g.ano), x = [], lado = (k, p, s) => (mp[k] ? (porCopa && g.copa === 'sula' && x.push([CP.bra.sula, s]), s * rhoDe(B.situacao(mp[k], g.ano), vK, fk.b)) : (x.push([CP.pais[p], s]), 0));
       const o = lado(g.casa, g.casaPais, 1) + lado(g.fora, g.foraPais, -1);
       if (alt && g.subida) x.push([CP.alt, g.subida]);
       linhas.push({ y: g.gc, o, x: [[CP.mu, 1], ...(g.neutro ? [] : [[CP.mando, 1]]), ...x] });
@@ -70,8 +76,8 @@ function fitPaises(anos, vK, alt = true) {
 
 // `ajuste(jogo)`: opcional, força extra do mandante só neste jogo (no log; negativa = do visitante),
 // do mesmo jeito que a altitude entra. É o que eval/elite.mjs usa para testar uma vantagem de copa.
-export function preverIntegrado(ano, vK, { wCont = 1, alt = true, ajuste = null } = {}) {
-  const T = treino(ano), fk = fitK(T, vK), fp = fitPaises(T, vK, alt), mp = mapaBR(ano);
+export function preverIntegrado(ano, vK, { wCont = 1, alt = true, ajuste = null, porCopa = false } = {}) {
+  const T = treino(ano), fk = fitK(T, vK), fp = fitPaises(T, vK, alt, porCopa), mp = mapaBR(ano);
   const doBrasil = B.jogos.filter(g => g.ano === ano);
   const cont = D.jogos.filter(g => g.ano === ano).map(g => ({ ...g, comp: g.copa, casa: mp[g.casa] ?? g.casa, fora: mp[g.fora] ?? g.fora, casaBR: !!mp[g.casa], foraBR: !!mp[g.fora], ...(g.prorrogacao ? { gc: Math.min(g.gc, g.gf), gf: Math.min(g.gc, g.gf) } : {}) }));
   const jogos = [...doBrasil.map(g => ({ ...g, ord: 0 })), ...cont.map(g => ({ ...g, ord: 1 }))].sort((a, b) => a.data.localeCompare(b.data) || a.ord - b.ord);
@@ -83,7 +89,7 @@ export function preverIntegrado(ano, vK, { wCont = 1, alt = true, ajuste = null 
     const x = ajuste ? ajuste(g) : 0;
     if (g.comp === 'CB') { if (!x) return { ...cb, w: 1 }; const mc = cb.total * cb.pesoCasa * Math.exp(x), mf = cb.total * (1 - cb.pesoCasa) * Math.exp(-x); return { total: mc + mf, pesoCasa: mc / (mc + mf), w: 1 }; }
     if (LIGA[g.comp]) return { ...LIGA[g.comp], ...K[g.comp], w: 1 };
-    const a = gama * (g.subida || 0) + x, mc = Math.exp(muC + (g.neutro ? 0 : hC) + a), mf = Math.exp(muC - a), base = { total: mc + mf, pesoCasa: mc / (mc + mf) };
+    const a = gama * (g.subida || 0) + x + (porCopa ? (g.casaBR ? fp.b[CP.bra[g.comp]] : 0) - (g.foraBR ? fp.b[CP.bra[g.comp]] : 0) : 0), mc = Math.exp(muC + (g.neutro ? 0 : hC) + a), mf = Math.exp(muC - a), base = { total: mc + mf, pesoCasa: mc / (mc + mf) };
     return g.prorrogacao ? { ...base, w: 0 } : { ...base, wCasa: g.casaBR ? wCont : 1, wFora: g.foraBR ? wCont : 1 };
   });
 }
@@ -92,7 +98,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(RAIZ, 'eva
   const saida = {}, ehCont = x => x.jogo.comp === 'lib' || x.jogo.comp === 'sula', ehBrasil = x => !ehCont(x), comBR = x => ehCont(x) && (x.jogo.casaBR || x.jogo.foraBR);
   const isolado = Object.fromEntries(TODOS.map(a => [a, preverIsolado(a, treino(a), { pais: true, altitude: 'lin' })]));
   console.log(`Clubes brasileiros nas copas continentais ligados ao id da CBF: ${TODOS.map(a => `${a}: ${Object.keys(mapaBR(a)).length}`).join(', ')}\n`);
-  for (const [rot, vK] of [['KA', { memoria: ['A'], troca: ['subiu|A'] }], ['K2', { memoria: true, troca: true }], ['K0', {}]]) {
+  for (const [rot, vK] of [['KG', { memoria: ['A'], troca: ['subiu|A'], elite: true }], ['KA', { memoria: ['A'], troca: ['subiu|A'] }], ['K2', { memoria: true, troca: true }], ['K0', {}]]) {
     const rodar = w => Object.fromEntries(TODOS.map(a => [a, preverIntegrado(a, vK, { wCont: w })]));
     const R1 = rodar(1), s = (saida[rot] = { comparacoes: {} });
     const cmp = (nome, cand, base, f) => { const r = regraR1(cand, base, f); s.comparacoes[nome] = r; console.log(linhaR1(nome, r)); return r; };
