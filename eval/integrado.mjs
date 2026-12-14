@@ -37,9 +37,21 @@ const B = carregarBrasil(), D = carregarContinentais(), TODOS = [...ANOS_ESCOLHA
 //   arg   mando extra do clube argentino em casa no mata-mata (Libertadores e Sul-Americana)
 //   casa  mando extra de todo mandante no mata-mata
 // As três entram como a altitude: somam ao lado do mandante e tiram do visitante.
+// copa: candidatas de 14/12 (eval/por_copa.mjs), o degrau do estrangeiro diferente em cada copa:
+//   arg   do clube argentino, out   do clube de fora do Brasil e da Argentina. A coluna vale +½
+//   na Libertadores e −½ na Sul-Americana: o coeficiente é a Libertadores menos a Sul-Americana,
+//   e o degrau do país fica no meio das duas.
 const ESTR = SIGLAS.filter(s => s !== 'BRA'), CP = { mu: 0, mando: 1, pais: Object.fromEntries(ESTR.map((s, i) => [s, 2 + i])), alt: 2 + ESTR.length, bra: { lib: 3 + ESTR.length, sula: 4 + ESTR.length }, forca: 5 + ESTR.length,
-  mm: { out: 6 + ESTR.length, arg: 7 + ESTR.length, casa: 8 + ESTR.length } }, NP = 9 + ESTR.length;
+  mm: { out: 6 + ESTR.length, arg: 7 + ESTR.length, casa: 8 + ESTR.length }, copa: { arg: 9 + ESTR.length, out: 10 + ESTR.length } }, NP = 11 + ESTR.length;
 const fora2 = p => p !== 'BRA' && p !== 'ARG';
+// a parcela do degrau por copa de um clube, como lista [coluna, valor] (sem o sinal do lado)
+export function termosDaCopa(pais, copa, porCopaEstr) {
+  if (!porCopaEstr || (copa !== 'lib' && copa !== 'sula')) return [];
+  const h = copa === 'lib' ? 0.5 : -0.5;
+  if (porCopaEstr.arg && pais === 'ARG') return [[CP.copa.arg, h]];
+  if (porCopaEstr.out && pais && fora2(pais)) return [[CP.copa.out, h]];
+  return [];
+}
 // a parcela das candidatas de mata-mata num jogo, como lista [coluna, valor] do lado do mandante
 export function termosDoMataMata(g, mm) {
   if (!mm || g.papel !== 'finais') return [];
@@ -78,12 +90,12 @@ const fitK = (anos, vK) => (memo['k' + anos.join() + JSON.stringify(vK)] ||= aju
 // porCopa: com a força extra do brasileiro na Sul-Americana, medida contra a Libertadores
 // (CP.bra.sula). Uma força para cada copa não se identifica: somada a todos os degraus, deixa
 // todo jogo igual. Sem porCopa, as colunas ficam sem dado e o ajuste as zera.
-export function fitPaises(anos, vK, alt = true, porCopa = false, forcaEstr = false, mm = null) {
-  return (memo['p' + alt + porCopa + forcaEstr + JSON.stringify(mm) + anos.join() + JSON.stringify(vK)] ||= (() => {
+export function fitPaises(anos, vK, alt = true, porCopa = false, forcaEstr = false, mm = null, porCopaEstr = null) {
+  return (memo['p' + alt + porCopa + forcaEstr + JSON.stringify(mm) + JSON.stringify(porCopaEstr) + anos.join() + JSON.stringify(vK)] ||= (() => {
     const fk = fitK(anos, vK), linhas = [];
     for (const g of D.jogos) {
       if (!anos.includes(g.ano) || g.prorrogacao) continue;
-      const mp = mapaBR(g.ano), x = [], lado = (k, p, s) => (mp[k] ? (porCopa && g.copa === 'sula' && x.push([CP.bra.sula, s]), s * rhoDe(B.situacao(mp[k], g.ano), vK, fk.b)) : (x.push([CP.pais[p], s]), forcaEstr && x.push([CP.forca, s * forcaDoClube(g.ano, k, forcaEstr)]), 0));
+      const mp = mapaBR(g.ano), x = [], lado = (k, p, s) => (mp[k] ? (porCopa && g.copa === 'sula' && x.push([CP.bra.sula, s]), s * rhoDe(B.situacao(mp[k], g.ano), vK, fk.b)) : (x.push([CP.pais[p], s]), forcaEstr && x.push([CP.forca, s * forcaDoClube(g.ano, k, forcaEstr)]), x.push(...termosDaCopa(p, g.copa, porCopaEstr).map(([j, u]) => [j, s * u])), 0));
       const o = lado(g.casa, g.casaPais, 1) + lado(g.fora, g.foraPais, -1);
       if (alt && g.subida) x.push([CP.alt, g.subida]);
       x.push(...termosDoMataMata(g, mm));
@@ -99,8 +111,9 @@ export function fitPaises(anos, vK, alt = true, porCopa = false, forcaEstr = fal
 // força do clube estrangeiro nas copas da Conmebol antes do ano (posta por eval/continentais.mjs):
 // forma true, √(pontos + histórico); forma 'recente', só √pontos (de 2016 em diante)
 export function forcaDoClube(ano, k, forma = true) { const v = forma === 'recente' ? D.clubes[ano][k].forcaRecente : D.clubes[ano][k].forca; if (v === undefined) throw new Error(`integrado: ${k} ${ano} sem força`); return v; }
-export function preverIntegrado(ano, vK, { wCont = 1, alt = true, ajuste = null, porCopa = false, forcaEstr = false, mm = null } = {}) {
-  const T = treino(ano), fk = fitK(T, vK), fp = fitPaises(T, vK, alt, porCopa, forcaEstr, mm), mp = mapaBR(ano);
+export function preverIntegrado(ano, vK, { wCont = 1, alt = true, ajuste = null, porCopa = false, forcaEstr = false, mm = null, porCopaEstr = null } = {}) {
+  const T = treino(ano), fk = fitK(T, vK), fp = fitPaises(T, vK, alt, porCopa, forcaEstr, mm, porCopaEstr), mp = mapaBR(ano);
+  const copaDe = (pais, comp, br) => (br ? 0 : termosDaCopa(pais, comp, porCopaEstr).reduce((s, [j, v]) => s + fp.b[j] * v, 0));
   const doBrasil = B.jogos.filter(g => g.ano === ano);
   const cont = D.jogos.filter(g => g.ano === ano).map(g => ({ ...g, comp: g.copa, casa: mp[g.casa] ?? g.casa, fora: mp[g.fora] ?? g.fora, casaBR: !!mp[g.casa], foraBR: !!mp[g.fora], ...(g.prorrogacao ? { gc: Math.min(g.gc, g.gf), gf: Math.min(g.gc, g.gf) } : {}) }));
   const jogos = [...doBrasil.map(g => ({ ...g, ord: 0 })), ...cont.map(g => ({ ...g, ord: 1 }))].sort((a, b) => a.data.localeCompare(b.data) || a.ord - b.ord);
@@ -112,7 +125,7 @@ export function preverIntegrado(ano, vK, { wCont = 1, alt = true, ajuste = null,
     const x = ajuste ? ajuste(g) : 0;
     if (g.comp === 'CB') { if (!x) return { ...cb, w: 1 }; const mc = cb.total * cb.pesoCasa * Math.exp(x), mf = cb.total * (1 - cb.pesoCasa) * Math.exp(-x); return { total: mc + mf, pesoCasa: mc / (mc + mf), w: 1 }; }
     if (LIGA[g.comp]) return { ...LIGA[g.comp], ...K[g.comp], w: 1 };
-    const a = gama * (g.subida || 0) + x + (porCopa ? (g.casaBR ? fp.b[CP.bra[g.comp]] : 0) - (g.foraBR ? fp.b[CP.bra[g.comp]] : 0) : 0) + termosDoMataMata({ ...g, copa: g.comp }, mm).reduce((s, [j, v]) => s + fp.b[j] * v, 0), mc = Math.exp(muC + (g.neutro ? 0 : hC) + a), mf = Math.exp(muC - a), base = { total: mc + mf, pesoCasa: mc / (mc + mf) };
+    const a = gama * (g.subida || 0) + x + (porCopa ? (g.casaBR ? fp.b[CP.bra[g.comp]] : 0) - (g.foraBR ? fp.b[CP.bra[g.comp]] : 0) : 0) + termosDoMataMata({ ...g, copa: g.comp }, mm).reduce((s, [j, v]) => s + fp.b[j] * v, 0) + copaDe(g.casaPais, g.comp, g.casaBR) - copaDe(g.foraPais, g.comp, g.foraBR), mc = Math.exp(muC + (g.neutro ? 0 : hC) + a), mf = Math.exp(muC - a), base = { total: mc + mf, pesoCasa: mc / (mc + mf) };
     return g.prorrogacao ? { ...base, w: 0 } : { ...base, wCasa: g.casaBR ? wCont : 1, wFora: g.foraBR ? wCont : 1 };
   });
 }
