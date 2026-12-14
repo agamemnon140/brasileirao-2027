@@ -2375,9 +2375,10 @@ Copa do Brasil, Libertadores, Sul-Americana, Recopa e os mata-matas do Paulistã
   As chances de cada jogo na tela usam a ida × 0,904 e a volta pelos blocos.
 - Ajuste da tela "Mata-mata de ida e volta", ligado na publicada.
 
-**Efeito na projeção de 2027** (as diferenças nas chances de título ficam perto do ruído de 20 mil
-temporadas): Copa do Brasil, Flamengo 19,4% → 18,9%, Palmeiras 17,2% → 16,9%; Libertadores,
-Flamengo 20,1% → 21,0%, Palmeiras 19,0% → 19,0%; Recopa, Palmeiras 62,2% → 63,4%. O efeito aparece
+**Efeito na projeção de 2027** (contra o main depois do PR #28; as diferenças nas chances de título
+ficam perto do ruído de 20 mil temporadas): Copa do Brasil, Flamengo 19,4% → 18,9%, Palmeiras
+17,2% → 16,9%; Libertadores, Flamengo 20,9% → 20,8%, Palmeiras 18,1% → 19,0%; Recopa, Palmeiras
+62,2% → 63,4%. O efeito aparece
 de verdade no meio do confronto: entre iguais (mandante da volta 1,4 gol, visitante 1,0), quem
 decide em casa com 1 gol de vantagem passa em 79,6% (era 81,7%) e os pênaltis vão de 17,1% para
 20,8%; com 1 gol de desvantagem, passa em 37,4% (era 34,2%).
