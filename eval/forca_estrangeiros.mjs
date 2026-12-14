@@ -92,7 +92,7 @@ const FORMAS = { 'motor no ar (degraus de antes)': [saida.degraus.KA, saida.alti
   'ao lado: D1 com só os pontos recentes': [saida.degraus.recente, saida.altitude.recente, fR.b[CP.forca], forca27r] };
 saida.ensaio = {}; saida.F2 = {};
 for (const [nome, [pais, alt, kappa, fz = forca27]] of Object.entries(FORMAS)) {
-  const Ex = { ...E, parametros: { ...E.parametros, continentais: { ...E.parametros.continentais, pais, altitudePorKm: +alt.toFixed(2) } } };
+  const Ex = { ...E, parametros: { ...E.parametros, continentais: { ...E.parametros.continentais, pais, forcaConmebol: 0, altitudePorKm: +alt.toFixed(2) } } };
   p(`\n${nome}`);
   for (const id of ['LIB', 'SULA']) {
     const estado = estadoDe(Ex, { ajustes: AJUSTES_PADRAO });

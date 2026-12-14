@@ -21,36 +21,36 @@ Ao lado (depois de ver): só os pontos recentes, κ = +0.187 ± 0.030; degraus A
 Força de 2027 (√ de mil pontos): Boca Juniors 2.42, River Plate 2.31, Peñarol 2.12, Estudiantes 2.09, Nacional-URU 2.00, Olimpia 1.81, Cerro Porteño 1.70, Independiente del Valle 1.63, Bolívar 1.62, Lanús 1.56. Sem ponto nem histórico: Instituto, Deportes La Serena, Deportes Limache, Albion.
 
 motor no ar (degraus de antes)
-  Libertadores  semis em dez temporadas: BRA 21.1 → 23 [16 a 26] (31.4%) · ARG 9.3 → 13 [5 a 14] (10.6%) · outros 9.6 → 4 [6 a 14] FORA (1.7%)
-                finalistas por ano BRA 1.22 [1.40] · ARG 0.41 [0.60] · outros 0.36 [0.00] · títulos BRA 0.69 [0.90] · ARG 0.19 [0.10] · outros 0.12 [0.00] · final com clube de fora 34%
-                chance de semifinal: Palmeiras 48%, Flamengo 47%, Cruzeiro 30%, Fluminense 28%, Bahia 21%, Grêmio 19%, Boca Juniors 15%, River Plate 15%, Belgrano 15%, Independiente del Valle 15%
-  Sul-Americana semis em dez temporadas: BRA 15.6 → 16 [11 a 20] (50.5%) · ARG 12.0 → 10 [8 a 17] (29.9%) · outros 12.4 → 14 [8 a 17] (34.7%)
-                finalistas por ano BRA 0.86 [0.90] · ARG 0.61 [0.70] · outros 0.54 [0.40] · títulos BRA 0.47 [0.20] · ARG 0.31 [0.50] · outros 0.21 [0.30] · final com clube de fora 47%
-                chance de semifinal: Atlético-MG 25%, Corinthians 22%, Vasco 20%, Red Bull Bragantino 20%, São Paulo 19%, Coritiba 18%, Estudiantes 16%, Vélez Sarsfield 16%, Lanús 16%, Instituto 15%
+  Libertadores  semis em dez temporadas: BRA 20.9 → 23 [16 a 26] (29.3%) · ARG 9.3 → 13 [5 a 14] (10.5%) · outros 9.7 → 4 [6 a 14] FORA (1.6%)
+                finalistas por ano BRA 1.21 [1.40] · ARG 0.41 [0.60] · outros 0.38 [0.00] · títulos BRA 0.68 [0.90] · ARG 0.19 [0.10] · outros 0.13 [0.00] · final com clube de fora 35%
+                chance de semifinal: Palmeiras 48%, Flamengo 46%, Cruzeiro 30%, Fluminense 27%, Bahia 21%, Grêmio 19%, Independiente del Valle 16%, Belgrano 15%, River Plate 15%, Boca Juniors 15%
+  Sul-Americana semis em dez temporadas: BRA 15.3 → 16 [11 a 20] (47.5%) · ARG 12.0 → 10 [8 a 17] (30.0%) · outros 12.7 → 14 [8 a 17] (37.9%)
+                finalistas por ano BRA 0.84 [0.90] · ARG 0.61 [0.70] · outros 0.55 [0.40] · títulos BRA 0.46 [0.20] · ARG 0.31 [0.50] · outros 0.22 [0.30] · final com clube de fora 48%
+                chance de semifinal: Atlético-MG 24%, Corinthians 22%, Red Bull Bragantino 20%, Vasco 19%, São Paulo 18%, Coritiba 17%, Estudiantes 16%, Vélez Sarsfield 16%, Lanús 16%, Instituto 15%
 
 D1
-  Libertadores  semis em dez temporadas: BRA 19.6 → 23 [15 a 24] (15.7%) · ARG 9.9 → 13 [6 a 14] (15.7%) · outros 10.4 → 4 [6 a 15] FORA (0.8%)
-                finalistas por ano BRA 1.13 [1.40] · ARG 0.46 [0.60] · outros 0.41 [0.00] · títulos BRA 0.63 [0.90] · ARG 0.22 [0.10] · outros 0.15 [0.00] · final com clube de fora 38%
-                chance de semifinal: Palmeiras 46%, Flamengo 44%, Cruzeiro 28%, Fluminense 25%, Bahia 19%, Grêmio 18%, River Plate 16%, Belgrano 16%, Boca Juniors 16%, Independiente del Valle 16%
-  Sul-Americana semis em dez temporadas: BRA 14.0 → 16 [9 a 19] (29.4%) · ARG 12.6 → 10 [8 a 17] (22.7%) · outros 13.4 → 14 [9 a 18] (48.1%)
-                finalistas por ano BRA 0.76 [0.90] · ARG 0.66 [0.70] · outros 0.58 [0.40] · títulos BRA 0.41 [0.20] · ARG 0.34 [0.50] · outros 0.24 [0.30] · final com clube de fora 50%
-                chance de semifinal: Atlético-MG 22%, Corinthians 20%, Red Bull Bragantino 17%, Vélez Sarsfield 17%, Vasco 17%, Lanús 17%, Estudiantes 17%, São Paulo 16%, Barracas Central 16%, Gimnasia La Plata 16%
+  Libertadores  semis em dez temporadas: BRA 19.4 → 23 [15 a 24] (14.0%) · ARG 9.9 → 13 [6 a 14] (15.7%) · outros 10.7 → 4 [6 a 15] FORA (0.7%)
+                finalistas por ano BRA 1.12 [1.40] · ARG 0.46 [0.60] · outros 0.42 [0.00] · títulos BRA 0.63 [0.90] · ARG 0.22 [0.10] · outros 0.15 [0.00] · final com clube de fora 38%
+                chance de semifinal: Palmeiras 46%, Flamengo 44%, Cruzeiro 28%, Fluminense 25%, Bahia 19%, Grêmio 17%, Independiente del Valle 17%, Boca Juniors 16%, Belgrano 16%, River Plate 16%
+  Sul-Americana semis em dez temporadas: BRA 13.9 → 16 [9 a 19] (28.5%) · ARG 12.5 → 10 [8 a 17] (24.5%) · outros 13.6 → 14 [9 a 18] (51.3%)
+                finalistas por ano BRA 0.75 [0.90] · ARG 0.64 [0.70] · outros 0.61 [0.40] · títulos BRA 0.41 [0.20] · ARG 0.34 [0.50] · outros 0.25 [0.30] · final com clube de fora 52%
+                chance de semifinal: Atlético-MG 21%, Corinthians 20%, Red Bull Bragantino 17%, Lanús 17%, Vasco 17%, Vélez Sarsfield 17%, São Paulo 16%, Gimnasia La Plata 16%, Estudiantes 16%, Barracas Central 16%
 
 D1 com a força do clube
-  Libertadores  semis em dez temporadas: BRA 19.2 → 23 [15 a 24] (12.0%) · ARG 10.5 → 13 [6 a 15] (21.9%) · outros 10.3 → 4 [6 a 15] FORA (0.9%)
-                finalistas por ano BRA 1.08 [1.40] · ARG 0.52 [0.60] · outros 0.40 [0.00] · títulos BRA 0.60 [0.90] · ARG 0.26 [0.10] · outros 0.14 [0.00] · final com clube de fora 36%
-                chance de semifinal: Palmeiras 46%, Flamengo 44%, Boca Juniors 30%, River Plate 28%, Cruzeiro 27%, Fluminense 25%, Independiente del Valle 20%, Bahia 18%, Grêmio 17%, Rosario Central 14%
-  Sul-Americana semis em dez temporadas: BRA 15.6 → 16 [11 a 20] (50.8%) · ARG 12.3 → 10 [8 a 17] (26.0%) · outros 12.1 → 14 [8 a 17] (30.7%)
-                finalistas por ano BRA 0.84 [0.90] · ARG 0.65 [0.70] · outros 0.51 [0.40] · títulos BRA 0.45 [0.20] · ARG 0.35 [0.50] · outros 0.20 [0.30] · final com clube de fora 45%
-                chance de semifinal: Estudiantes 30%, Atlético-MG 25%, Lanús 22%, Corinthians 22%, Vélez Sarsfield 20%, Red Bull Bragantino 19%, São Paulo 19%, Vasco 19%, Coritiba 17%, Barracas Central 9%
+  Libertadores  semis em dez temporadas: BRA 19.0 → 23 [14 a 24] (11.0%) · ARG 10.6 → 13 [6 a 15] (22.2%) · outros 10.4 → 4 [6 a 15] FORA (0.8%)
+                finalistas por ano BRA 1.07 [1.40] · ARG 0.52 [0.60] · outros 0.41 [0.00] · títulos BRA 0.59 [0.90] · ARG 0.26 [0.10] · outros 0.15 [0.00] · final com clube de fora 37%
+                chance de semifinal: Palmeiras 45%, Flamengo 43%, Boca Juniors 30%, River Plate 29%, Cruzeiro 27%, Fluminense 25%, Independiente del Valle 20%, Bahia 17%, Grêmio 17%, Rosario Central 14%
+  Sul-Americana semis em dez temporadas: BRA 15.5 → 16 [11 a 20] (50.2%) · ARG 12.2 → 10 [8 a 17] (26.8%) · outros 12.2 → 14 [8 a 17] (31.9%)
+                finalistas por ano BRA 0.84 [0.90] · ARG 0.64 [0.70] · outros 0.52 [0.40] · títulos BRA 0.46 [0.20] · ARG 0.34 [0.50] · outros 0.20 [0.30] · final com clube de fora 46%
+                chance de semifinal: Estudiantes 30%, Atlético-MG 25%, Corinthians 23%, Lanús 22%, Vélez Sarsfield 20%, Red Bull Bragantino 20%, São Paulo 18%, Vasco 18%, Coritiba 16%, Cienciano 9%
 
 ao lado: D1 com só os pontos recentes
-  Libertadores  semis em dez temporadas: BRA 18.9 → 23 [14 a 23] (9.9%) · ARG 10.5 → 13 [6 a 15] (21.6%) · outros 10.6 → 4 [6 a 15] FORA (0.6%)
-                finalistas por ano BRA 1.08 [1.40] · ARG 0.50 [0.60] · outros 0.42 [0.00] · títulos BRA 0.60 [0.90] · ARG 0.25 [0.10] · outros 0.15 [0.00] · final com clube de fora 39%
-                chance de semifinal: Palmeiras 45%, Flamengo 43%, Cruzeiro 27%, Boca Juniors 27%, Fluminense 25%, River Plate 25%, Independiente del Valle 24%, Bahia 18%, Grêmio 16%, Rosario Central 15%
-  Sul-Americana semis em dez temporadas: BRA 14.9 → 16 [10 a 20] (42.0%) · ARG 12.8 → 10 [8 a 17] (20.9%) · outros 12.3 → 14 [8 a 17] (32.9%)
-                finalistas por ano BRA 0.80 [0.90] · ARG 0.68 [0.70] · outros 0.52 [0.40] · títulos BRA 0.43 [0.20] · ARG 0.36 [0.50] · outros 0.20 [0.30] · final com clube de fora 46%
-                chance de semifinal: Estudiantes 30%, Lanús 26%, Atlético-MG 24%, Corinthians 21%, Red Bull Bragantino 19%, Vélez Sarsfield 19%, São Paulo 18%, Vasco 17%, Coritiba 15%, Barracas Central 10%
+  Libertadores  semis em dez temporadas: BRA 18.8 → 23 [14 a 23] (9.8%) · ARG 10.4 → 13 [6 a 15] (21.0%) · outros 10.7 → 4 [7 a 15] FORA (0.6%)
+                finalistas por ano BRA 1.07 [1.40] · ARG 0.51 [0.60] · outros 0.42 [0.00] · títulos BRA 0.60 [0.90] · ARG 0.25 [0.10] · outros 0.15 [0.00] · final com clube de fora 39%
+                chance de semifinal: Palmeiras 45%, Flamengo 43%, Cruzeiro 27%, Boca Juniors 26%, Fluminense 25%, River Plate 24%, Independiente del Valle 24%, Bahia 18%, Grêmio 17%, Rosario Central 15%
+  Sul-Americana semis em dez temporadas: BRA 14.8 → 16 [10 a 20] (39.6%) · ARG 12.6 → 10 [8 a 17] (22.2%) · outros 12.6 → 14 [8 a 17] (36.8%)
+                finalistas por ano BRA 0.79 [0.90] · ARG 0.67 [0.70] · outros 0.54 [0.40] · títulos BRA 0.43 [0.20] · ARG 0.36 [0.50] · outros 0.21 [0.30] · final com clube de fora 47%
+                chance de semifinal: Estudiantes 30%, Lanús 25%, Atlético-MG 23%, Corinthians 21%, Red Bull Bragantino 18%, Vélez Sarsfield 18%, São Paulo 18%, Vasco 17%, Coritiba 15%, Barracas Central 10%
 
 → F2 NÃO passa (semifinais de dez temporadas, três blocos dentro da faixa nas duas copas)
 F3 roda à parte: node eval/copas_horizonte.mjs --forca-estrangeiros

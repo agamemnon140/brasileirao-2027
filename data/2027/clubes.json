@@ -1,5 +1,5 @@
 {
- "_obs": "Gerado por `node scripts/compor2027.mjs`; não editar. A situação de cada clube ao começar 2027, tirada dos jogos de 2026 da CBF: é o que a regra da força de partida lê (engine/forca.mjs). `dev` = pontos por jogo acima da média da liga em 2026, só para quem ficou na mesma série. `g4` = vezes no G4 da Série A de 2022 a 2025 (só aparece quando é mais que zero; na força, vale para quem joga a Série A).",
+ "_obs": "Gerado por `node scripts/compor2027.mjs`; não editar. A situação de cada clube ao começar 2027, tirada dos jogos de 2026 da CBF: é o que a regra da força de partida lê (engine/forca.mjs). `dev` = pontos por jogo acima da média da liga em 2026, só para quem ficou na mesma série. `g4` = vezes no G4 da Série A de 2022 a 2025 (só aparece quando é mais que zero; na força, vale para quem joga a Série A). `forcaConmebol` = só nos estrangeiros das copas: √(mil pontos nas copas da Conmebol de 2016 a 2026, com desconto, mais o histórico); na vaga sem dono, a média do país.",
  "clubes": {
   "Flamengo": {
    "cbf": "20016",
@@ -3160,7 +3160,8 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "alt": 3960
+   "alt": 3960,
+   "forcaConmebol": 0.228
   },
   "Universidad Católica-ECU": {
    "cbf": null,
@@ -3171,7 +3172,8 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "alt": 2800
+   "alt": 2800,
+   "forcaConmebol": 0.754
   },
   "Recoleta": {
    "cbf": null,
@@ -3182,7 +3184,8 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "alt": 110
+   "alt": 110,
+   "forcaConmebol": 0.55
   },
   "Melgar": {
    "cbf": null,
@@ -3193,7 +3196,8 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "alt": 2335
+   "alt": 2335,
+   "forcaConmebol": 0.74
   },
   "Nacional-URU": {
    "cbf": null,
@@ -3204,7 +3208,8 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "alt": 40
+   "alt": 40,
+   "forcaConmebol": 1.998
   },
   "Deportivo La Guaira": {
    "cbf": null,
@@ -3215,7 +3220,8 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "alt": 900
+   "alt": 900,
+   "forcaConmebol": 0.55
   },
   "Independiente Rivadavia": {
    "cbf": null,
@@ -3226,7 +3232,8 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "alt": 750
+   "alt": 750,
+   "forcaConmebol": 0.849
   },
   "The Strongest": {
    "cbf": null,
@@ -3237,7 +3244,8 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "alt": 3640
+   "alt": 3640,
+   "forcaConmebol": 1.015
   },
   "Coquimbo Unido": {
    "cbf": null,
@@ -3248,7 +3256,8 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "alt": 30
+   "alt": 30,
+   "forcaConmebol": 0.847
   },
   "Chile, 4ª vaga": {
    "cbf": null,
@@ -3259,7 +3268,8 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "vaga": true
+   "vaga": true,
+   "forcaConmebol": 0.661
   },
   "Atlético Nacional": {
    "cbf": null,
@@ -3270,7 +3280,8 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "alt": 1495
+   "alt": 1495,
+   "forcaConmebol": 1.35
   },
   "Colômbia, 4ª vaga": {
    "cbf": null,
@@ -3281,7 +3292,8 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "vaga": true
+   "vaga": true,
+   "forcaConmebol": 1.083
   },
   "Equador, 3ª vaga": {
    "cbf": null,
@@ -3292,7 +3304,8 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "vaga": true
+   "vaga": true,
+   "forcaConmebol": 0.765
   },
   "Libertad": {
    "cbf": null,
@@ -3303,7 +3316,8 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "alt": 110
+   "alt": 110,
+   "forcaConmebol": 1.42
   },
   "Sport Huancayo": {
    "cbf": null,
@@ -3314,7 +3328,8 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "alt": 3260
+   "alt": 3260,
+   "forcaConmebol": 0.217
   },
   "Montevideo City Torque": {
    "cbf": null,
@@ -3325,7 +3340,8 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "alt": 40
+   "alt": 40,
+   "forcaConmebol": 0.946
   },
   "Deportivo Táchira": {
    "cbf": null,
@@ -3336,7 +3352,8 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "alt": 830
+   "alt": 830,
+   "forcaConmebol": 0.794
   },
   "Boca Juniors": {
    "cbf": null,
@@ -3347,7 +3364,8 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "alt": 25
+   "alt": 25,
+   "forcaConmebol": 2.418
   },
   "Belgrano": {
    "cbf": null,
@@ -3358,7 +3376,8 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "alt": 390
+   "alt": 390,
+   "forcaConmebol": 0.41
   },
   "Rosario Central": {
    "cbf": null,
@@ -3369,7 +3388,8 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "alt": 25
+   "alt": 25,
+   "forcaConmebol": 1.175
   },
   "Argentinos Juniors": {
    "cbf": null,
@@ -3380,7 +3400,8 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "alt": 25
+   "alt": 25,
+   "forcaConmebol": 0.861
   },
   "Platense": {
    "cbf": null,
@@ -3391,7 +3412,8 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "alt": 20
+   "alt": 20,
+   "forcaConmebol": 0.917
   },
   "River Plate": {
    "cbf": null,
@@ -3402,7 +3424,8 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "alt": 25
+   "alt": 25,
+   "forcaConmebol": 2.315
   },
   "Bolívar": {
    "cbf": null,
@@ -3413,7 +3436,8 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "alt": 3640
+   "alt": 3640,
+   "forcaConmebol": 1.622
   },
   "Always Ready": {
    "cbf": null,
@@ -3424,7 +3448,8 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "alt": 4090
+   "alt": 4090,
+   "forcaConmebol": 0.704
   },
   "Colo-Colo": {
    "cbf": null,
@@ -3435,7 +3460,8 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "alt": 550
+   "alt": 550,
+   "forcaConmebol": 1.477
   },
   "Universidad de Chile": {
    "cbf": null,
@@ -3446,7 +3472,8 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "alt": 550
+   "alt": 550,
+   "forcaConmebol": 1.23
   },
   "Junior": {
    "cbf": null,
@@ -3457,7 +3484,8 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "alt": 18
+   "alt": 18,
+   "forcaConmebol": 1.081
   },
   "Colômbia, campeão do 2º semestre": {
    "cbf": null,
@@ -3468,7 +3496,8 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "vaga": true
+   "vaga": true,
+   "forcaConmebol": 1.083
   },
   "Independiente del Valle": {
    "cbf": null,
@@ -3479,7 +3508,8 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "alt": 2800
+   "alt": 2800,
+   "forcaConmebol": 1.632
   },
   "Macará": {
    "cbf": null,
@@ -3490,7 +3520,8 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "alt": 2580
+   "alt": 2580,
+   "forcaConmebol": 0.599
   },
   "Olimpia": {
    "cbf": null,
@@ -3501,7 +3532,8 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "alt": 110
+   "alt": 110,
+   "forcaConmebol": 1.807
   },
   "Nacional-PAR": {
    "cbf": null,
@@ -3512,7 +3544,8 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "alt": 110
+   "alt": 110,
+   "forcaConmebol": 0.552
   },
   "Alianza Lima": {
    "cbf": null,
@@ -3523,7 +3556,8 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "alt": 150
+   "alt": 150,
+   "forcaConmebol": 1.108
   },
   "Universitario": {
    "cbf": null,
@@ -3534,7 +3568,8 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "alt": 150
+   "alt": 150,
+   "forcaConmebol": 1.377
   },
   "Peñarol": {
    "cbf": null,
@@ -3545,7 +3580,8 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "alt": 40
+   "alt": 40,
+   "forcaConmebol": 2.119
   },
   "Liverpool": {
    "cbf": null,
@@ -3556,7 +3592,8 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "alt": 40
+   "alt": 40,
+   "forcaConmebol": 0.469
   },
   "Metropolitanos": {
    "cbf": null,
@@ -3567,7 +3604,8 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "alt": 900
+   "alt": 900,
+   "forcaConmebol": 0.41
   },
   "Carabobo": {
    "cbf": null,
@@ -3578,7 +3616,8 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "alt": 480
+   "alt": 480,
+   "forcaConmebol": 0.59
   },
   "Nacional Potosí": {
    "cbf": null,
@@ -3589,7 +3628,8 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "alt": 3960
+   "alt": 3960,
+   "forcaConmebol": 0.522
   },
   "Oriente Petrolero": {
    "cbf": null,
@@ -3600,7 +3640,8 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "alt": 416
+   "alt": 416,
+   "forcaConmebol": 0.591
   },
   "Aurora": {
    "cbf": null,
@@ -3611,7 +3652,8 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "alt": 2560
+   "alt": 2560,
+   "forcaConmebol": 0.179
   },
   "Guabirá": {
    "cbf": null,
@@ -3622,7 +3664,8 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "alt": 300
+   "alt": 300,
+   "forcaConmebol": 0.241
   },
   "Deportes La Serena": {
    "cbf": null,
@@ -3655,7 +3698,8 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "alt": 124
+   "alt": 124,
+   "forcaConmebol": 0.415
   },
   "Chile, 4ª vaga da Sul-Americana": {
    "cbf": null,
@@ -3666,7 +3710,8 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "vaga": true
+   "vaga": true,
+   "forcaConmebol": 0.661
   },
   "Independiente Medellín": {
    "cbf": null,
@@ -3677,7 +3722,8 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "alt": 1495
+   "alt": 1495,
+   "forcaConmebol": 1.088
   },
   "Once Caldas": {
    "cbf": null,
@@ -3688,7 +3734,8 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "alt": 2150
+   "alt": 2150,
+   "forcaConmebol": 0.914
   },
   "Deportivo Cali": {
    "cbf": null,
@@ -3699,7 +3746,8 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "alt": 1000
+   "alt": 1000,
+   "forcaConmebol": 0.98
   },
   "Colômbia, 4ª vaga da Sul-Americana": {
    "cbf": null,
@@ -3710,7 +3758,8 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "vaga": true
+   "vaga": true,
+   "forcaConmebol": 1.083
   },
   "Libertad-ECU": {
    "cbf": null,
@@ -3721,7 +3770,8 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "alt": 2060
+   "alt": 2060,
+   "forcaConmebol": 0.122
   },
   "Guayaquil City": {
    "cbf": null,
@@ -3732,7 +3782,8 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "alt": 5
+   "alt": 5,
+   "forcaConmebol": 0.055
   },
   "Barcelona-ECU": {
    "cbf": null,
@@ -3743,7 +3794,8 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "alt": 5
+   "alt": 5,
+   "forcaConmebol": 1.427
   },
   "Equador, 4ª vaga da Sul-Americana": {
    "cbf": null,
@@ -3754,7 +3806,8 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "vaga": true
+   "vaga": true,
+   "forcaConmebol": 0.765
   },
   "Cerro Porteño": {
    "cbf": null,
@@ -3765,7 +3818,8 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "alt": 110
+   "alt": 110,
+   "forcaConmebol": 1.699
   },
   "Guaraní-PAR": {
    "cbf": null,
@@ -3776,7 +3830,8 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "alt": 110
+   "alt": 110,
+   "forcaConmebol": 0.967
   },
   "Sportivo Trinidense": {
    "cbf": null,
@@ -3787,7 +3842,8 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "alt": 110
+   "alt": 110,
+   "forcaConmebol": 0.283
   },
   "Sportivo Ameliano": {
    "cbf": null,
@@ -3798,7 +3854,8 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "alt": 110
+   "alt": 110,
+   "forcaConmebol": 0.459
   },
   "Deportivo Garcilaso": {
    "cbf": null,
@@ -3809,7 +3866,8 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "alt": 3400
+   "alt": 3400,
+   "forcaConmebol": 0.333
   },
   "Sporting Cristal": {
    "cbf": null,
@@ -3820,7 +3878,8 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "alt": 150
+   "alt": 150,
+   "forcaConmebol": 1.276
   },
   "Cusco FC": {
    "cbf": null,
@@ -3831,7 +3890,8 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "alt": 3400
+   "alt": 3400,
+   "forcaConmebol": 0.465
   },
   "Cienciano": {
    "cbf": null,
@@ -3842,7 +3902,8 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "alt": 3400
+   "alt": 3400,
+   "forcaConmebol": 0.992
   },
   "Racing-URU": {
    "cbf": null,
@@ -3853,7 +3914,8 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "alt": 40
+   "alt": 40,
+   "forcaConmebol": 0.54
   },
   "Deportivo Maldonado": {
    "cbf": null,
@@ -3864,7 +3926,8 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "alt": 20
+   "alt": 20,
+   "forcaConmebol": 0.095
   },
   "Montevideo Wanderers": {
    "cbf": null,
@@ -3875,7 +3938,8 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "alt": 40
+   "alt": 40,
+   "forcaConmebol": 0.489
   },
   "Albion": {
    "cbf": null,
@@ -3897,7 +3961,8 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "alt": 5
+   "alt": 5,
+   "forcaConmebol": 0.596
   },
   "Portuguesa-VEN": {
    "cbf": null,
@@ -3908,7 +3973,8 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "alt": 190
+   "alt": 190,
+   "forcaConmebol": 0.48
   },
   "Universidad Central": {
    "cbf": null,
@@ -3919,7 +3985,8 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "alt": 900
+   "alt": 900,
+   "forcaConmebol": 0.647
   },
   "Estudiantes de Mérida": {
    "cbf": null,
@@ -3930,7 +3997,8 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "alt": 1600
+   "alt": 1600,
+   "forcaConmebol": 0.429
   },
   "Gimnasia La Plata": {
    "cbf": null,
@@ -3941,7 +4009,8 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "alt": 26
+   "alt": 26,
+   "forcaConmebol": 0.326
   },
   "Vélez Sarsfield": {
    "cbf": null,
@@ -3952,7 +4021,8 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "alt": 25
+   "alt": 25,
+   "forcaConmebol": 1.401
   },
   "Instituto": {
    "cbf": null,
@@ -3974,7 +4044,8 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "alt": 15
+   "alt": 15,
+   "forcaConmebol": 1.564
   },
   "Estudiantes": {
    "cbf": null,
@@ -3985,7 +4056,8 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "alt": 26
+   "alt": 26,
+   "forcaConmebol": 2.089
   },
   "Barracas Central": {
    "cbf": null,
@@ -3996,7 +4068,8 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "alt": 25
+   "alt": 25,
+   "forcaConmebol": 0.363
   }
  }
 }

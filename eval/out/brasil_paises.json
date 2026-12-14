@@ -369,91 +369,91 @@
   "degraus de antes (partida sem o G4)": {
    "LIB": {
     "titulo": {
-     "BRA": 0.688,
-     "ARG": 0.188,
-     "outros": 0.124
+     "BRA": 0.682,
+     "ARG": 0.186,
+     "outros": 0.132
     },
     "finalistas": {
-     "BRA": 1.222,
-     "ARG": 0.415,
-     "outros": 0.363
+     "BRA": 1.21,
+     "ARG": 0.411,
+     "outros": 0.379
     },
-    "finalComClubeDeFora": 0.338,
-    "finalComBrasileiro": 0.868
+    "finalComClubeDeFora": 0.349,
+    "finalComBrasileiro": 0.859
    },
    "SULA": {
     "titulo": {
-     "BRA": 0.472,
-     "ARG": 0.315,
-     "outros": 0.214
+     "BRA": 0.465,
+     "ARG": 0.313,
+     "outros": 0.222
     },
     "finalistas": {
-     "BRA": 0.856,
-     "ARG": 0.608,
-     "outros": 0.535
+     "BRA": 0.844,
+     "ARG": 0.609,
+     "outros": 0.547
     },
-    "finalComClubeDeFora": 0.465,
-    "finalComBrasileiro": 0.681
+    "finalComClubeDeFora": 0.476,
+    "finalComBrasileiro": 0.672
    }
   },
   "D1": {
    "LIB": {
     "titulo": {
-     "BRA": 0.635,
-     "ARG": 0.217,
-     "outros": 0.148
+     "BRA": 0.632,
+     "ARG": 0.218,
+     "outros": 0.15
     },
     "finalistas": {
-     "BRA": 1.131,
-     "ARG": 0.455,
-     "outros": 0.414
+     "BRA": 1.119,
+     "ARG": 0.46,
+     "outros": 0.421
     },
-    "finalComClubeDeFora": 0.377,
-    "finalComBrasileiro": 0.829
+    "finalComClubeDeFora": 0.383,
+    "finalComBrasileiro": 0.826
    },
    "SULA": {
     "titulo": {
-     "BRA": 0.414,
-     "ARG": 0.345,
-     "outros": 0.241
+     "BRA": 0.412,
+     "ARG": 0.34,
+     "outros": 0.248
     },
     "finalistas": {
-     "BRA": 0.762,
-     "ARG": 0.657,
-     "outros": 0.582
+     "BRA": 0.748,
+     "ARG": 0.644,
+     "outros": 0.608
     },
-    "finalComClubeDeFora": 0.5,
-    "finalComBrasileiro": 0.624
+    "finalComClubeDeFora": 0.522,
+    "finalComBrasileiro": 0.617
    }
   },
   "D1 + D2": {
    "LIB": {
     "titulo": {
-     "BRA": 0.568,
-     "ARG": 0.255,
-     "outros": 0.177
+     "BRA": 0.558,
+     "ARG": 0.256,
+     "outros": 0.185
     },
     "finalistas": {
-     "BRA": 1.003,
-     "ARG": 0.522,
-     "outros": 0.475
+     "BRA": 0.991,
+     "ARG": 0.523,
+     "outros": 0.486
     },
-    "finalComClubeDeFora": 0.425,
-    "finalComBrasileiro": 0.769
+    "finalComClubeDeFora": 0.432,
+    "finalComBrasileiro": 0.759
    },
    "SULA": {
     "titulo": {
-     "BRA": 0.479,
+     "BRA": 0.481,
      "ARG": 0.31,
-     "outros": 0.211
+     "outros": 0.209
     },
     "finalistas": {
-     "BRA": 0.87,
-     "ARG": 0.601,
-     "outros": 0.529
+     "BRA": 0.874,
+     "ARG": 0.596,
+     "outros": 0.53
     },
-    "finalComClubeDeFora": 0.461,
-    "finalComBrasileiro": 0.685
+    "finalComClubeDeFora": 0.464,
+    "finalComBrasileiro": 0.689
    }
   }
  }

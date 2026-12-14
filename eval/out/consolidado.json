@@ -377,20 +377,21 @@
   "ridgeUf": 10,
   "jogos": 9361,
   "continentais": {
-   "total": 2.25,
-   "pesoCasa": 0.563,
+   "total": 2.23,
+   "pesoCasa": 0.562,
    "pais": {
-    "ARG": -0.005,
-    "BOL": -0.76,
-    "CHI": -0.291,
-    "COL": -0.206,
-    "ECU": -0.231,
-    "PAR": -0.259,
-    "PER": -0.438,
-    "URU": -0.242,
-    "VEN": -0.589
+    "ARG": -0.215,
+    "BOL": -0.888,
+    "CHI": -0.419,
+    "COL": -0.361,
+    "ECU": -0.45,
+    "PAR": -0.444,
+    "PER": -0.575,
+    "URU": -0.428,
+    "VEN": -0.676
    },
-   "altitudePorKm": 0.37,
+   "forcaConmebol": 0.164,
+   "altitudePorKm": 0.38,
    "pisoDaAltitude": 1500
   }
  }

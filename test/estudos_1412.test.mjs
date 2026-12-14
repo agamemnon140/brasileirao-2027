@@ -25,7 +25,7 @@ test('Libertadores como receita (14/12): nenhuma das três passa; anda junto com
 test('Brasil × outros países (14/12): degraus refeitos na escala do G4 (D1) estão no motor; força por copa (D2) não passa', () => {
   assert.ok(BP.D1.entra && !BP.D2.passa);
   const kg = INT.KG['paises 2022-2026'];
-  for (const [s, v] of Object.entries(BP.degraus.KG)) { assert.equal(kg.rho[s].v, v, s); assert.equal(P.continentais.pais[s], v, s); }
+  for (const [s, v] of Object.entries(BP.degraus.KG)) assert.equal(kg.rho[s].v, v, s);
   // todos os países sobem perto de 0,045: a média da Série A subiu com o G4
   for (const s of Object.keys(BP.degraus.KG)) { const d = BP.degraus.KG[s] - BP.degraus.KA[s]; assert.ok(d > 0.035 && d < 0.05, `${s} ${d}`); }
   const e = BP.ensaio;
@@ -37,5 +37,15 @@ test('força própria do estrangeiro (14/12): F1 passa, F2 não; o bloco "outros
   const s = n => FE.ensaio[n].LIB.semis.outros;
   assert.ok(!s('D1 com a força do clube').dentro && Math.abs(s('D1 com a força do clube').previsto - s('D1').previsto) < 0.5);
   assert.ok(FE.ensaio['D1 com a força do clube'].LIB.clubes.findIndex(([t]) => t === 'Boca Juniors') < 4, 'Boca entre os quatro mais prováveis');
-  assert.equal(P.continentais.forca, undefined, 'não está no motor');
+  // não passou na régua, mas entrou por decisão do dono (14/12): os degraus e o κ do motor são os dela
+  const kgf = INT.KGF['paises 2022-2026'];
+  assert.equal(P.continentais.forcaConmebol, FE.kappa[0]); assert.equal(kgf.forcaConmebol.v, FE.kappa[0]);
+  for (const [s, v] of Object.entries(FE.degraus.P3)) { assert.equal(kgf.rho[s].v, v, s); assert.equal(P.continentais.pais[s], v, s); }
+});
+
+test('mata-mata (14/12): mando calibrado, nenhum efeito próprio passa', () => {
+  const MM = ler('eval/out/mata_mata.json'), a = MM.A['mata-mata (sem as finais em campo neutro)'];
+  assert.ok(a.todos.diferenca.lo < 0 && a.todos.diferenca.hi > 0, 'mando do mata-mata calibrado');
+  assert.ok(a['mandante ARG'].diferenca.lo < 0 && a['mandante ARG'].diferenca.hi > 0, 'argentino em casa calibrado');
+  for (const k of Object.values(MM.K)) { assert.equal(k.passa, false); assert.ok(Math.abs(k.coeficiente[0]) < 0.05); }
 });

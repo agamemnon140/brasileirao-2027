@@ -2001,7 +2001,13 @@ medida do modelo de títulos nacionais. No motor único, κ = 0,164 ± 0,023.
 - **F3, backtest de 2022–2026: nenhum bloco novo fora da faixa,** mas o bloco "outros" da
   Libertadores piora (semifinais da véspera dos grupos: 4,5 → 5,2 anunciadas, 2 reais), e nos
   confrontos o favorito passa 110 vezes contra 100 anunciadas (fora da faixa).
-- **Não entra** pela régua (F2).
+- **Pela régua, não entraria** (F2). **Entra por decisão do dono** (14/12, 09h40: "faz sentido
+  mesmo que não melhore muito o resultado"): no motor, `continentais.forcaConmebol` = 0,164 e os
+  degraus dos países refeitos junto (Argentina −0,215, Bolívia −0,888, Chile −0,419, Colômbia
+  −0,361, Equador −0,450, Paraguai −0,444, Peru −0,575, Uruguai −0,428, Venezuela −0,676). Em 2027,
+  cada estrangeiro das copas leva √(pontos + histórico) do ranking de 2027 (Boca 2,42, River 2,32,
+  Peñarol 2,12, Estudiantes 2,09...); a vaga ainda sem dono leva a média do país. Os 4 clubes sem
+  pontos no ranking (Deportes La Serena, Deportes Limache, Albion, Instituto) ficam só com o degrau.
 
 **Ao lado, pensada depois de ver o resultado:** a mesma medida só com os pontos de 2016 em
 diante, sem o histórico. Prevê pior jogo a jogo que a candidata (+0,0011 [−0,0010; +0,0032]) e
@@ -2012,6 +2018,31 @@ grupos (1,14 por jogo contra 1,11 reais) e, mesmo os fortes, rendem menos no mat
 Libertadores do que a força medida em todos os jogos continentais diz. Os argentinos ganharam
 deles 17 de 19 confrontos, contra 60% anunciados. Nenhuma medida de força do clube resolve
 isso; o que sobra é um efeito do mata-mata da Libertadores, que precisa de régua própria.
+
+### O mata-mata das copas: mando e um efeito próprio (14/12, 09h40)
+
+Pedido do dono antes de mexer no motor: testar por cima da força própria um efeito do mata-mata
+(a opção 1) e conferir se o mando no mata-mata está calibrado ou é mais forte para os
+argentinos. Estudo em `eval/mata_mata.mjs`. Aviso: os coeficientes de K1 a K3 foram vistos
+antes de a régua ser escrita no arquivo; a régua é a R1 de sempre, nos jogos de mata-mata.
+
+**Mando (2022–2026, cada ano previsto com os outros).** Pontos do mandante no mata-mata, sem as
+finais em campo neutro: 1,66 esperados e 1,70 feitos, +0,04 [−0,09; +0,17] em 344 jogos. Brasileiro
+em casa +0,11 [−0,09; +0,30]; argentino +0,01 [−0,26; +0,27]; outros −0,01 [−0,23; +0,20]. O
+argentino em casa contra clube de outro país rendeu até menos que o esperado (−0,24 [−0,64;
++0,15], 29 jogos). Fase de grupos: −0,01 [−0,08; +0,06]. **O mando está calibrado e não é mais
+forte para os argentinos.**
+
+**Um parâmetro só no mata-mata, por cima da força própria:**
+
+- K1, clube de fora do Brasil e da Argentina no mata-mata da Libertadores: −0,007 ± 0,087;
+- K2, argentino em casa no mata-mata: −0,005 ± 0,082;
+- K3, todo mandante no mata-mata: +0,014 ± 0,040.
+
+Nenhum passa na R1 (K1 piora o mata-mata: +0,0023 [+0,0002; +0,0044]). **Nada entra.** O
+desvio do bloco "outros" nas semifinais da Libertadores fica sem explicação no motor: os dados
+jogo a jogo de 2022–2026 não o enxergam, e o que se vê em dez temporadas cabe na sorte só com
+1–2% de chance.
 
 ## Ordem do trabalho
 

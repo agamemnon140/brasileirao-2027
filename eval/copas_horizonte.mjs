@@ -122,11 +122,13 @@ for (const g of D.jogos) if (Number(g.data.slice(0, 4)) !== g.ano) g.data = `${g
 // --forca-estrangeiros (14/12/2026, eval/forca_estrangeiros.mjs): o estrangeiro entra com o degrau
 // do país mais κ·√(pontos + histórico) nas copas da Conmebol antes do ano, com κ e os degraus de
 // lá; grava em eval/out/copas_horizonte_forca.*. Sem a opção, nada muda.
+// Desde que a força própria entrou no motor (parametros.json, continentais.forcaConmebol), a rodada
+// sem a opção já a usa, com os números do motor; a opção fica para o registro do estudo.
 const FORCA_ESTR = process.argv.includes('--forca-estrangeiros');
 const ESTR = FORCA_ESTR ? JSON.parse(fs.readFileSync(path.join(RAIZ, 'eval/out/forca_estrangeiros.json'), 'utf8')) : null;
-if (FORCA_ESTR) { const { antesDe } = montar(0.85, DECAIMENTO_PONTOS);
+{ const { antesDe } = montar(0.85, DECAIMENTO_PONTOS);
   for (const [ano, Cs] of Object.entries(D.clubes)) for (const c of Object.values(Cs)) { const f = antesDe(chaveDoRanking(c.nome, c.pais), Number(ano)); c.forcaConmebol = Math.sqrt(f.d + f.h); } }
-const rhoEstr = (ano, c) => { const k = D.clubes[ano][c]; return FORCA_ESTR ? ESTR.degraus.P3[k.pais] + ESTR.kappa[0] * k.forcaConmebol : PAR.continentais.pais[k.pais]; };
+const rhoEstr = (ano, c) => { const k = D.clubes[ano][c]; return FORCA_ESTR ? ESTR.degraus.P3[k.pais] + ESTR.kappa[0] * k.forcaConmebol : PAR.continentais.pais[k.pais] + (PAR.continentais.forcaConmebol || 0) * k.forcaConmebol; };
 const N_SIMS = 20000;
 const FORMAS = { 'solto 15 (até 05/12)': { sigma: 15, volta: 1 }, 'por clube (no ar)': { sigma: 15, volta: 'clube', estrangeiroPreso: true }, 'por clube, estrangeiro solto': { sigma: 15, volta: 'clube' }, 'preso 0,95': { sigma: 15, volta: 0.95 }, 'preso 0,90': { sigma: 15, volta: 0.90 }, 'drift 30': { sigma: 30, volta: 1 }, 'drift 10': { sigma: 10, volta: 1 }, 'drift 5': { sigma: 5, volta: 1 }, 'sem drift': { sigma: 0, volta: 1 } };
 const REPLICA = 'solto 15 (réplica)';

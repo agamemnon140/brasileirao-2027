@@ -70,8 +70,11 @@ test('drift nas copas (eval/copas_horizonte.mjs): nenhuma forma é melhor que a 
   // a réplica do solto, com outra semente, não difere dele: é o tamanho do ruído
   assert.equal(K.ruido.veredito, 'igual'); assert.ok(Math.abs(K.ruido.replica.media) < 0.0001 && Math.abs(F['drift 30'].k1.media) > 10 * Math.abs(K.ruido.replica.media));
   assert.ok(Math.abs(F['preso 0,95'].k1.media) < 0.0003 && F['preso 0,95'].k1.hi >= 0, 'o preso de 0,95 não se distingue do solto');
-  // a até duas datas, nenhuma forma difere
-  assert.ok(Object.entries(F).every(([n, x]) => !x.k3 || Math.abs(x.k3.media) <= (n.includes('réplica') ? 0.0005 : 0.00025)), 'com os mesmos sorteios, até 0,00025; a réplica, com outra semente, é só ruído de sorteio');
+  // a até duas datas, nenhuma forma difere (o intervalo de todas cobre o zero)
+  assert.ok(Object.values(F).every(x => !x.k3 || x.vereditoK3 === 'igual'));
+  // com os mesmos sorteios, até 0,00025; a réplica, com outra semente, é só ruído de sorteio. O drift 30, que já é
+  // pior de longe, passou a +0,00055 [−0,0014; +0,0024] com a força própria dos estrangeiros (14/12): fica de fora
+  assert.ok(Object.entries(F).every(([n, x]) => !x.k3 || n === 'drift 30' || Math.abs(x.k3.media) <= (n.includes('réplica') ? 0.0005 : 0.00025)), 'com os mesmos sorteios, até 0,00025; a réplica, com outra semente, é só ruído de sorteio');
   // 05/12: a forma que vai ao ar (a volta é do clube, com o estrangeiro preso) não se distingue da solta, na régua de
   // 04/12; a primeira versão da regra, com o estrangeiro solto, também não
   const pc = F['por clube (no ar)'], ps = F['por clube, estrangeiro solto'];

@@ -81,7 +81,7 @@ p('\nAo lado: as copas de 2027 no motor, com os degraus de cada forma (20.000 te
   const formas = { 'degraus de antes (partida sem o G4)': [saida.degraus.KA, null], 'D1': [saida.degraus.KG, null], 'D1 + D2': [saida.degraus.porCopa, saida.degraus.bra] };
   saida.ensaio = {};
   for (const [nome, [pais, bra]] of Object.entries(formas)) {
-    const Ex = { ...E, parametros: { ...E.parametros, continentais: { ...E.parametros.continentais, pais, altitudePorKm: +(nome === 'degraus de antes (partida sem o G4)' ? saida.degraus.altitude.KA : (bra ? saida.degraus.altitude.porCopa : saida.degraus.altitude.KG)).toFixed(2) } } };
+    const Ex = { ...E, parametros: { ...E.parametros, continentais: { ...E.parametros.continentais, pais, forcaConmebol: 0, altitudePorKm: +(nome === 'degraus de antes (partida sem o G4)' ? saida.degraus.altitude.KA : (bra ? saida.degraus.altitude.porCopa : saida.degraus.altitude.KG)).toFixed(2) } } };
     const linha = [];
     for (const id of ['LIB', 'SULA']) {
       const estado = estadoDe(Ex, { ajustes: AJUSTES_PADRAO });

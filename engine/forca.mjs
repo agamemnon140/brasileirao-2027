@@ -15,8 +15,9 @@ import { CFG_MODELO } from './config.mjs';
 // 'subiu'|'novo'|null, dev: pontos por jogo acima da média da liga no ano anterior, uf, g12,
 // g4: vezes no G4 da Série A nos quatro anos antes do último (de 2022 a 2025 para 2027) }.
 // Devolve o ρ e as peças que o compõem, para a tela mostrar de onde o número vem.
-// Clube estrangeiro (sit.pais diferente de BRA): só o degrau do país (decisão 10); a
-// altitude da casa não é força do clube, entra no jogo (engine/copas.mjs).
+// Clube estrangeiro (sit.pais diferente de BRA): o degrau do país (decisão 10) e, desde
+// 14/12/2026, a força própria pelo ranking da Conmebol (sit.forcaConmebol); a altitude da casa
+// não é força do clube, entra no jogo (engine/copas.mjs).
 export const JANELA_G4 = '2022 a 2025';
 export function rhoDePartida(sit, P) {
   const div = sit.serie || 'N', pecas = [];
@@ -24,6 +25,9 @@ export function rhoDePartida(sit, P) {
   if (sit.pais && sit.pais !== 'BRA') {
     if (P.continentais.pais[sit.pais] === undefined) throw new Error(`força de partida: país sem degrau: ${sit.pais}`);
     soma(`clube estrangeiro (${sit.pais})`, P.continentais.pais[sit.pais]);
+    // 14/12/2026 (docs/DECISOES.md, "A força própria de cada clube estrangeiro"): pontos nas
+    // copas da Conmebol de 2016 a 2026 (cada ano 0,7 do seguinte) mais o histórico do ranking
+    if (sit.forcaConmebol) soma(`pontos nas copas da Conmebol (${String(sit.forcaConmebol.toFixed(2)).replace('.', ',')})`, (P.continentais.forcaConmebol || 0) * sit.forcaConmebol);
     return { rho: pecas.reduce((s, p) => s + p[1], 0), pecas };
   }
   if (div !== 'A') soma(div === 'N' ? 'sem série nacional' : `degrau da Série ${div}`, P.degrau[div]);

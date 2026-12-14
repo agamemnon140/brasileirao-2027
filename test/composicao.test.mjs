@@ -175,10 +175,15 @@ test('copas continentais: 47 e 44 clubes, os brasileiros publicados, país e alt
   assert.deepEqual(porPais, { BRA: 6, ARG: 6, BOL: 2, CHI: 2, COL: 2, ECU: 2, PAR: 2, PER: 2, URU: 2, VEN: 2 });
   for (const t of [...comps.LIB.times, ...comps.SULA.times]) { const c = clubes[t]; if (!c.pais) continue;
     assert.ok(c.vaga ? c.alt === undefined : typeof c.alt === 'number', `${t}: altitude ou vaga`);
-    assert.deepEqual(rhoDePartida(c, P), { rho: P.continentais.pais[c.pais], pecas: [[`clube estrangeiro (${c.pais})`, P.continentais.pais[c.pais]]] }, t); }
+    // desde 14/12: o degrau do país e a força própria pelo ranking da Conmebol (a vaga leva a média do país)
+    const extra = c.forcaConmebol ? [[`pontos nas copas da Conmebol (${c.forcaConmebol.toFixed(2).replace('.', ',')})`, P.continentais.forcaConmebol * c.forcaConmebol]] : [];
+    assert.deepEqual(rhoDePartida(c, P), { rho: P.continentais.pais[c.pais] + (extra[0]?.[1] || 0), pecas: [[`clube estrangeiro (${c.pais})`, P.continentais.pais[c.pais]], ...extra] }, t);
+    assert.ok(c.vaga ? c.forcaConmebol > 0 : true, `${t}: vaga com a média do país`); }
+  assert.deepEqual(['Boca Juniors', 'River Plate', 'Belgrano', 'Instituto'].map(t => clubes[t].forcaConmebol), [2.418, 2.315, 0.41, undefined]);
+  assert.equal(P.continentais.forcaConmebol, 0.164);
   assert.equal(clubes['Bolívar'].alt, 3640); assert.equal(clubes['Always Ready'].alt, 4090);
   assert.deepEqual(comps.LIB.gols, { total: P.continentais.total, pesoCasa: P.continentais.pesoCasa });
-  assert.deepEqual([comps.LIB.altitude.porKm, comps.LIB.altitude.piso], [0.37, 1500]);
+  assert.deepEqual([comps.LIB.altitude.porKm, comps.LIB.altitude.piso], [0.38, 1500]);
   // casas possíveis de uma vaga: as dos clubes do país em 2022–2026; na Bolívia, quase todas na altitude
   const bo = comps.LIB.altitude.casas.BOL; assert.ok(bo.length >= 20 && bo.filter(a => a > 2500).length > bo.length / 2 && bo.includes(416));
 });

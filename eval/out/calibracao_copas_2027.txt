@@ -2,26 +2,26 @@ Libertadores e Sul-Americana: 20000 temporadas de 2027 sorteadas pelo motor que 
 
 LIBERTADORES
   Clubes por fase, por temporada (simulado | real):
-    oitavas  BRA 5.29 | 6.10   ARG 4.04 | 4.40   outros 6.68 | 5.50
-    quartas  BRA 3.32 | 3.80   ARG 2.07 | 2.50   outros 2.61 | 1.70
-    semi     BRA 1.96 | 2.30   ARG 0.99 | 1.30   outros 1.04 | 0.40
-    final    BRA 1.13 | 1.40   ARG 0.46 | 0.60   outros 0.41 | 0.00
-    título   BRA 0.63 | 0.90   ARG 0.22 | 0.10   outros 0.15 | 0.00
-  Final com clube de fora do Brasil e da Argentina: simulado em 37.7% das temporadas; real em 0 de 10. Chance de ver nenhuma em 10 se a frequência simulada valesse: 0.9%.
-  Final só com clubes de fora: 3.8% (uma em 27). Colômbia × Equador: 0.77% (uma em 131). Final brasileira: simulado 30.2%, real 5 de 10.
-  Finalistas por país, por temporada (simulado): BRA 1.13, ARG 0.46, ECU 0.19, COL 0.07, URU 0.04, PAR 0.04, CHI 0.03, PER 0.02, BOL 0.02, VEN 0.00
-  Confrontos de oitavas a semifinal entre blocos, passa o primeiro (simulado | real): ARG × outros 60% | 89% (17 de 19) · BRA × ARG 61% | 62% (23 de 37) · BRA × outros 70% | 72% (31 de 43)
-  Pontos por jogo na fase de grupos (simulado | real): BRA 1.85 | 1.88 · ARG 1.58 | 1.70 · outros 1.15 | 1.11
+    oitavas  BRA 5.20 | 6.10   ARG 3.90 | 4.40   outros 6.90 | 5.50
+    quartas  BRA 3.22 | 3.80   ARG 2.04 | 2.50   outros 2.73 | 1.70
+    semi     BRA 1.87 | 2.30   ARG 1.03 | 1.30   outros 1.10 | 0.40
+    final    BRA 1.06 | 1.40   ARG 0.51 | 0.60   outros 0.43 | 0.00
+    título   BRA 0.59 | 0.90   ARG 0.25 | 0.10   outros 0.16 | 0.00
+  Final com clube de fora do Brasil e da Argentina: simulado em 38.9% das temporadas; real em 0 de 10. Chance de ver nenhuma em 10 se a frequência simulada valesse: 0.7%.
+  Final só com clubes de fora: 4.0% (uma em 25). Colômbia × Equador: 0.50% (uma em 200). Final brasileira: simulado 26.6%, real 5 de 10.
+  Finalistas por país, por temporada (simulado): BRA 1.06, ARG 0.51, ECU 0.15, COL 0.08, URU 0.06, CHI 0.04, PAR 0.04, BOL 0.03, PER 0.02, VEN 0.00
+  Confrontos de oitavas a semifinal entre blocos, passa o primeiro (simulado | real): ARG × outros 61% | 89% (17 de 19) · BRA × ARG 58% | 62% (23 de 37) · BRA × outros 69% | 72% (31 de 43)
+  Pontos por jogo na fase de grupos (simulado | real): BRA 1.82 | 1.88 · ARG 1.57 | 1.70 · outros 1.17 | 1.11
 
 SUL-AMERICANA
   Clubes por fase, por temporada (simulado | real):
-    oitavas  BRA 4.46 | 4.50   ARG 4.36 | 3.80   outros 7.19 | 7.70
-    quartas  BRA 2.54 | 3.20   ARG 2.38 | 1.60   outros 3.08 | 3.20
-    semi     BRA 1.40 | 1.60   ARG 1.26 | 1.00   outros 1.34 | 1.40
-    final    BRA 0.76 | 0.90   ARG 0.66 | 0.70   outros 0.58 | 0.40
-    título   BRA 0.41 | 0.20   ARG 0.34 | 0.50   outros 0.24 | 0.30
-  Final com clube de fora do Brasil e da Argentina: simulado em 50.0% das temporadas; real em 4 de 10 (2018 (BRA × COL), 2019 (ARG × ECU), 2022 (BRA × ECU), 2023 (ECU × BRA)). Chance de ver 4 ou menos em 10 se a frequência simulada valesse: 37.6%.
-  Final só com clubes de fora: 8.1% (uma em 12). Colômbia × Equador: 0.95% (uma em 106). Final brasileira: simulado 13.7%, real 1 de 10.
-  Finalistas por país, por temporada (simulado): BRA 0.76, ARG 0.66, ECU 0.17, COL 0.12, PER 0.12, URU 0.06, PAR 0.05, CHI 0.04, BOL 0.02, VEN 0.00
-  Confrontos de oitavas a semifinal entre blocos, passa o primeiro (simulado | real): ARG × outros 60% | 53% (16 de 30) · BRA × ARG 52% | 50% (11 de 22) · BRA × outros 62% | 78% (29 de 37)
-  Pontos por jogo na fase de grupos (simulado | real): BRA 1.68 | 1.87 · ARG 1.65 | 1.61 · outros 1.19 | 1.09
+    oitavas  BRA 4.79 | 4.50   ARG 4.10 | 3.80   outros 7.11 | 7.70
+    quartas  BRA 2.74 | 3.20   ARG 2.24 | 1.60   outros 3.02 | 3.20
+    semi     BRA 1.51 | 1.60   ARG 1.19 | 1.00   outros 1.30 | 1.40
+    final    BRA 0.81 | 0.90   ARG 0.62 | 0.70   outros 0.57 | 0.40
+    título   BRA 0.43 | 0.20   ARG 0.34 | 0.50   outros 0.23 | 0.30
+  Final com clube de fora do Brasil e da Argentina: simulado em 49.4% das temporadas; real em 4 de 10 (2018 (BRA × COL), 2019 (ARG × ECU), 2022 (BRA × ECU), 2023 (ECU × BRA)). Chance de ver 4 ou menos em 10 se a frequência simulada valesse: 39.2%.
+  Final só com clubes de fora: 7.4% (uma em 14). Colômbia × Equador: 0.90% (uma em 112). Final brasileira: simulado 15.8%, real 1 de 10.
+  Finalistas por país, por temporada (simulado): BRA 0.81, ARG 0.62, COL 0.15, ECU 0.12, PER 0.10, PAR 0.06, URU 0.05, CHI 0.05, BOL 0.03, VEN 0.00
+  Confrontos de oitavas a semifinal entre blocos, passa o primeiro (simulado | real): ARG × outros 60% | 53% (16 de 30) · BRA × ARG 52% | 50% (11 de 22) · BRA × outros 63% | 78% (29 de 37)
+  Pontos por jogo na fase de grupos (simulado | real): BRA 1.76 | 1.87 · ARG 1.62 | 1.61 · outros 1.18 | 1.09
