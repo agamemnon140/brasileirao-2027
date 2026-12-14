@@ -99,3 +99,11 @@ test('Libertadores (14/12): −0,10 para os de fora do Brasil e da Argentina, s�
   }
   const j = C.SULA.times.indexOf('Independiente del Valle'); if (j >= 0) assert.equal(S.at0[j], est.forca.atk['Independiente del Valle']);
 });
+
+test('memória do ano anterior e o intervalo entre campeonatos (14/12): G passa; com Flamengo e Palmeiras empata com o G4', () => {
+  const M = ler('eval/out/memoria_intervalo.json');
+  assert.deepEqual([M.intervalo[2025], M.intervalo[2026], M.intervalo[2027]], [111, 52, 56]);
+  assert.equal(M.G.passa, true); assert.deepEqual(M.G.g, [0.124, 0.063]); assert.equal(M.niveis['2026 (52)'].melhor, 0.5);
+  assert.ok(M.aoLado.G.todo.lo > 0, 'G sozinha piora contra o G4');
+  const gf = M.aoLado['G com Flamengo e Palmeiras']; assert.ok(gf.todo.lo < 0 && gf.de2019a2025.lo < 0 && gf.confirma2026.media < 0);
+});

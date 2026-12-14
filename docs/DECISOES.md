@@ -2196,6 +2196,31 @@ eval/libertadores_degrau.mjs, a calibração dos jogos da Libertadores piora 0,6
   → 8,7%. Sul-Americana: brasileiros 44,2% → 43,2%, argentinos 33,6% → 33,3%, outros 22,2% → 23,6%
   (mais clubes de fora descem da Libertadores).
 
+### A memória do ano anterior e o intervalo entre os campeonatos (14/12, 11h44)
+
+O dono decidiu não trabalhar com o G4 e pediu para comparar níveis de memória do ano anterior,
+"separando em especial que no passado recente o fim de um campeonato e o começo do outro se
+aproximaram e deveriam ter mais memória entre si". Estudo em `eval/memoria_intervalo.mjs`, base
+longa da Série A, sem G4 (campanha do ano anterior e promovido); régua em commit antes de rodar.
+
+Intervalo da última rodada à primeira do ano seguinte: 121 a 174 dias de 2007 a 2019 e de 2022 a
+2024; 244 em 2020; 93 em 2021; 111 em 2025; 52 em 2026; 56 em 2027.
+
+- **O nível que cada ano pede** (coeficiente da campanha ajustado só com os jogos dele): anos de
+  intervalo longo 0,25 ± 0,03; 2020 0,22 ± 0,07; 2021 0,35 ± 0,11; 2025 0,38 ± 0,09; 2026 0,33 ±
+  0,08. Os anos de intervalo curto pedem mais memória.
+- **Níveis fixos, pelo Brier:** nos anos de intervalo longo, 0,25 a 0,35 dão o mesmo (melhor 0,30);
+  em 2021 e 2025, também 0,30; em 2026, o melhor é 0,45 a 0,50 (−0,0013 contra 0,26).
+- **Candidata G**, memória m + g·(150 − dias)/100: m 0,26 ± 0,02, g 0,12 ± 0,06. Dá 0,26 com 150
+  dias, 0,31 com 111, 0,38 com os 56 de 2027 e 0,15 com 244. Contra a memória fixa, 2007–2025
+  +0,0002 [−0,0002; +0,0006], 2026 −0,0011 [−0,0036; +0,0015], calibração 0,50 → 0,47.
+  **Passa na régua** (o intervalo de g fica acima de zero por pouco).
+- **Ao lado, depois de ver, contra o motor de hoje (com G4):** só a memória fixa piora (+0,0011
+  [+0,0003; +0,0019]); G sozinha também (+0,0013 [+0,0004; +0,0022]; 2026 −0,0002). G com o bônus
+  de Flamengo e Palmeiras empata: 2007–2025 +0,0007 [−0,0002; +0,0016], 2019–2025 +0,0005
+  [−0,0008; +0,0018], 2026 −0,0012 [−0,0051; +0,0027]. Coeficientes: memória 0,229, g 0,120,
+  Flamengo e Palmeiras 0,106 (em 2027, memória 0,34).
+
 ## Ordem do trabalho
 
 1. Feito em 03/12: este registro e a sonda de fontes.
