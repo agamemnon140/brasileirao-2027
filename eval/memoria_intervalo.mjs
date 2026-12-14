@@ -25,6 +25,10 @@
 //   (b) 2007–2025, cada ano previsto sem ele: não piora (intervalo de 95% não todo acima de zero);
 //   (c) 2026, o ano de intervalo curto que confirma: melhora (média abaixo de zero);
 //   (d) a calibração não piora mais de 0,5 ponto.
+//
+// DEPOIS DE VER (acrescentado na mesma manhã, fora da régua): G passa. Ao lado, G sozinha e G com o
+// bônus de Flamengo e Palmeiras contra o motor de hoje (campanha, promovido e G4), para saber o
+// que se perde ou ganha ao tirar o G4.
 import fs from 'node:fs';
 import path from 'node:path';
 import { RAIZ } from './lib/dados.mjs';
@@ -93,6 +97,16 @@ const r = { a: cG.memgap[0] - 1.96 * cG.memgap[1] > 0, b: !(todo.lo > 0), c: con
 saida.G = { ...saida.G, todo, confirma2026: conf, curtos2021e2025: curtos, eceBase: eceB, eceCand: eceC, ...r, passa: r.a && r.b && r.c && r.d, porAno: Object.fromEntries([...ANOS_P, 2026].map(a => [a, +media(dif(a)).toFixed(5)])) };
 p(`  2007–25 ${f4(todo.media)} [${f4(todo.lo)}; ${f4(todo.hi)}] · 2021 e 2025 (intervalos curtos) ${f4(curtos.media)} [${f4(curtos.lo)}; ${f4(curtos.hi)}] · 2026 ${f4(conf.media)} [${f4(conf.lo)}; ${f4(conf.hi)}] · calibração ${(100 * eceB).toFixed(2)} → ${(100 * eceC).toFixed(2)} pp`);
 p(`  Régua: (a) ${r.a ? 'sim' : 'NÃO'} (b) ${r.b ? 'sim' : 'NÃO'} (c) ${r.c ? 'sim' : 'NÃO'} (d) ${r.d ? 'sim' : 'NÃO'} → ${saida.G.passa ? 'G PASSA (decisão do dono)' : 'G não passa'}`);
+
+p('\nAo lado, depois de ver: contra o motor de hoje (campanha, promovido e G4), cada ano previsto sem ele:');
+VARIAVEIS.fp = (c) => (c === 'Flamengo' || c === 'Palmeiras' ? [1, 1] : null);
+const P4 = prever(['mem1', 'subiu', 'elite4']), PGF = prever([...G, 'fp']);
+saida.aoLado = {};
+for (const [n, X] of [['só a memória fixa', PB], ['G', PG], ['G com Flamengo e Palmeiras', PGF]]) {
+  const d = a => X[a].map((r, i) => brier(r, r.gc, r.gf) - brier(P4[a][i], r.gc, r.gf)), t = ic(ANOS_P.flatMap(d)), rec = ic(ANOS_P.filter(a => a >= 2019).flatMap(d)), c = ic(d(2026));
+  saida.aoLado[n] = { todo: t, de2019a2025: rec, confirma2026: c };
+  p(`  ${n.padEnd(28)} 2007–25 ${f4(t.media)} [${f4(t.lo)}; ${f4(t.hi)}] · 2019–25 ${f4(rec.media)} [${f4(rec.lo)}; ${f4(rec.hi)}] · 2026 ${f4(c.media)} [${f4(c.lo)}; ${f4(c.hi)}]`); }
+saida.coefGF = ajustarDesenho(T, ANOS_P, [...G, 'fp']); p('  G com Flamengo e Palmeiras, ajuste de 2007–2025: ' + Object.entries(saida.coefGF).map(([k, v]) => `${k} ${v.toFixed(3)}`).join(' · '));
 
 fs.writeFileSync(path.join(RAIZ, 'eval/out/memoria_intervalo.txt'), L.join('\n') + '\n');
 fs.writeFileSync(path.join(RAIZ, 'eval/out/memoria_intervalo.json'), JSON.stringify(saida, null, 1) + '\n');
