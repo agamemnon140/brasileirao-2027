@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const ler = a => JSON.parse(fs.readFileSync(fileURLToPath(new URL(`../${a}`, import.meta.url)), 'utf8'));
-const ML = ler('eval/out/memoria_longa.json'), LIB = ler('eval/out/libertadores.json'), BP = ler('eval/out/brasil_paises.json'), INT = ler('eval/out/integrado.json'), P = ler('data/2027/parametros.json');
+const FE = ler('eval/out/forca_estrangeiros.json'), ML = ler('eval/out/memoria_longa.json'), LIB = ler('eval/out/libertadores.json'), BP = ler('eval/out/brasil_paises.json'), INT = ler('eval/out/integrado.json'), P = ler('data/2027/parametros.json');
 
 test('G4 de quatro anos (14/12): coeficiente do fechamento; M1 e M3 passam, M2 falha na borda', () => {
   assert.equal(P.serieA.g4, ML.ajuste.com.g4); assert.equal(P.serieA.memoria, ML.ajuste.com.memoria);
@@ -30,4 +30,12 @@ test('Brasil × outros países (14/12): degraus refeitos na escala do G4 (D1) es
   for (const s of Object.keys(BP.degraus.KG)) { const d = BP.degraus.KG[s] - BP.degraus.KA[s]; assert.ok(d > 0.035 && d < 0.05, `${s} ${d}`); }
   const e = BP.ensaio;
   assert.ok(e.D1.SULA.titulo.BRA < e['degraus de antes (partida sem o G4)'].SULA.titulo.BRA - 0.04, 'Sul-Americana: menos título brasileiro');
+});
+
+test('força própria do estrangeiro (14/12): F1 passa, F2 não; o bloco "outros" da Libertadores não se mexe', () => {
+  assert.ok(FE.F1.passa && !FE.F2.passa && FE.kappa[0] > 0.1);
+  const s = n => FE.ensaio[n].LIB.semis.outros;
+  assert.ok(!s('D1 com a força do clube').dentro && Math.abs(s('D1 com a força do clube').previsto - s('D1').previsto) < 0.5);
+  assert.ok(FE.ensaio['D1 com a força do clube'].LIB.clubes.findIndex(([t]) => t === 'Boca Juniors') < 4, 'Boca entre os quatro mais prováveis');
+  assert.equal(P.continentais.forca, undefined, 'não está no motor');
 });

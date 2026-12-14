@@ -46,7 +46,7 @@ import { chave as chaveDoRanking } from '../scripts/fontes/ranking_conmebol.mjs'
 const D = carregarContinentais();
 // força do clube nas copas da Conmebol antes de cada ano (candidata P3)
 { const { antesDe } = montar(0.85, DECAIMENTO_PONTOS);
-  for (const [ano, C] of Object.entries(D.clubes)) for (const c of Object.values(C)) { const f = antesDe(chaveDoRanking(c.nome, c.pais), Number(ano)); c.forca = Math.sqrt(f.d + f.h); } }
+  for (const [ano, C] of Object.entries(D.clubes)) for (const c of Object.values(C)) { const f = antesDe(chaveDoRanking(c.nome, c.pais), Number(ano)); c.forca = Math.sqrt(f.d + f.h); c.forcaRecente = Math.sqrt(f.d); } }
 const PAIS_LIVRES = SIGLAS.filter(s => s !== 'BRA');
 const RIDGE_MANDO = 40; // desvio a priori de 0,16 no log do mando de cada país, fixado antes de rodar
 // colunas: 0 mu, 1 mando, 2..10 países, 11 inclinação da ordem, 12..21 mando por país, 22 e 23 altitude, 24 força do clube estrangeiro

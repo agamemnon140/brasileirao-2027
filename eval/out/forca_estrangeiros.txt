@@ -1,0 +1,56 @@
+A FORÇA PRÓPRIA DE CADA CLUBE ESTRANGEIRO, PELO RANKING DA CONMEBOL
+
+Ajuste 2022–2026: κ = +0.164 ± 0.023 por √(mil pontos) (só 2022–2025: +0.195 ± 0.026; na P3 das copas isoladas, 0,155).
+Degraus dos países (D1 → com a força do clube; o degrau passa a ser o do clube sem ponto nenhum): ARG −0.005 → −0.215 · BOL −0.760 → −0.888 · CHI −0.291 → −0.419 · COL −0.206 → −0.361 · ECU −0.231 → −0.450 · PAR −0.259 → −0.444 · PER −0.438 → −0.575 · URU −0.242 → −0.428 · VEN −0.589 → −0.676
+
+F1. Jogo a jogo, com a força do clube × D1 (cada ano previsto com os outros):
+  jogos continentais: 2022–25 −0.0076 [−0.0134; −0.0018] n=1248 · anos 4/4 (−0.0078 −0.0114 −0.0081 −0.0031) · 2026 −0.0020 [−0.0150; +0.0113] n=312 · calib 1.67→1.01 pp · ADOTA (passa em tudo)
+  com brasileiro: 2022–25 +0.0020 [−0.0051; +0.0089] n=546 · anos 2/4 (+0.0048 −0.0032 −0.0057 +0.0127) · 2026 −0.0041 [−0.0188; +0.0114] n=136 · calib 1.85→0.97 pp · não adota (falha a, falha b)
+  sem brasileiro: 2022–25 −0.0151 [−0.0235; −0.0067] n=702 · anos 4/4 (−0.0178 −0.0181 −0.0100 −0.0144) · 2026 −0.0003 [−0.0196; +0.0192] n=176 · calib 1.67→1.10 pp · ADOTA (passa em tudo)
+  Libertadores: 2022–25 −0.0074 [−0.0159; +0.0007] n=620 · anos 4/4 (−0.0058 −0.0138 −0.0083 −0.0016) · 2026 +0.0084 [−0.0092; +0.0263] n=155 · calib 1.66→1.42 pp · não adota (falha a, falha c)
+  Sul-Americana: 2022–25 −0.0078 [−0.0154; +0.0002] n=628 · anos 4/4 (−0.0098 −0.0091 −0.0079 −0.0045) · 2026 −0.0122 [−0.0310; +0.0065] n=157 · calib 2.62→2.28 pp · não adota (falha a)
+  mata-mata: 2022–25 −0.0102 [−0.0206; +0.0001] n=280 · anos 3/4 (−0.0042 +0.0001 −0.0206 −0.0147) · 2026 −0.0133 [−0.0350; +0.0097] n=74 · calib 2.90→3.24 pp · não adota (falha a)
+  → F1 passa
+
+Ao lado (depois de ver): só os pontos recentes, κ = +0.187 ± 0.030; degraus ARG −0.187 · BOL −0.869 · CHI −0.391 · COL −0.323 · ECU −0.431 · PAR −0.412 · PER −0.544 · URU −0.378 · VEN −0.673
+  × D1, jogos continentais: 2022–25 −0.0065 [−0.0117; −0.0014] n=1248 · anos 3/4 (−0.0087 −0.0110 −0.0073 +0.0010) · 2026 +0.0001 [−0.0110; +0.0116] n=312 · calib 1.67→1.57 pp · não adota (falha c)
+  × D1, com brasileiro: 2022–25 +0.0008 [−0.0053; +0.0067] n=546 · anos 2/4 (+0.0023 −0.0061 −0.0047 +0.0124) · 2026 −0.0022 [−0.0154; +0.0114] n=136 · calib 1.85→1.06 pp · não adota (falha a, falha b)
+  × a candidata, jogos continentais: 2022–25 +0.0011 [−0.0010; +0.0032] n=1248 · anos 1/4 (−0.0009 +0.0005 +0.0008 +0.0041) · 2026 +0.0020 [−0.0018; +0.0059] n=312 · calib 1.01→1.57 pp · não adota (falha a, falha b, falha c, falha d)
+  × a candidata, mata-mata: 2022–25 +0.0013 [−0.0028; +0.0055] n=280 · anos 2/4 (−0.0008 −0.0032 +0.0053 +0.0036) · 2026 +0.0007 [−0.0058; +0.0072] n=74 · calib 3.24→1.57 pp · não adota (falha a, falha b, falha c)
+
+Força de 2027 (√ de mil pontos): Boca Juniors 2.42, River Plate 2.31, Peñarol 2.12, Estudiantes 2.09, Nacional-URU 2.00, Olimpia 1.81, Cerro Porteño 1.70, Independiente del Valle 1.63, Bolívar 1.62, Lanús 1.56. Sem ponto nem histórico: Instituto, Deportes La Serena, Deportes Limache, Albion.
+
+motor no ar (degraus de antes)
+  Libertadores  semis em dez temporadas: BRA 21.1 → 23 [16 a 26] (31.4%) · ARG 9.3 → 13 [5 a 14] (10.6%) · outros 9.6 → 4 [6 a 14] FORA (1.7%)
+                finalistas por ano BRA 1.22 [1.40] · ARG 0.41 [0.60] · outros 0.36 [0.00] · títulos BRA 0.69 [0.90] · ARG 0.19 [0.10] · outros 0.12 [0.00] · final com clube de fora 34%
+                chance de semifinal: Palmeiras 48%, Flamengo 47%, Cruzeiro 30%, Fluminense 28%, Bahia 21%, Grêmio 19%, Boca Juniors 15%, River Plate 15%, Belgrano 15%, Independiente del Valle 15%
+  Sul-Americana semis em dez temporadas: BRA 15.6 → 16 [11 a 20] (50.5%) · ARG 12.0 → 10 [8 a 17] (29.9%) · outros 12.4 → 14 [8 a 17] (34.7%)
+                finalistas por ano BRA 0.86 [0.90] · ARG 0.61 [0.70] · outros 0.54 [0.40] · títulos BRA 0.47 [0.20] · ARG 0.31 [0.50] · outros 0.21 [0.30] · final com clube de fora 47%
+                chance de semifinal: Atlético-MG 25%, Corinthians 22%, Vasco 20%, Red Bull Bragantino 20%, São Paulo 19%, Coritiba 18%, Estudiantes 16%, Vélez Sarsfield 16%, Lanús 16%, Instituto 15%
+
+D1
+  Libertadores  semis em dez temporadas: BRA 19.6 → 23 [15 a 24] (15.7%) · ARG 9.9 → 13 [6 a 14] (15.7%) · outros 10.4 → 4 [6 a 15] FORA (0.8%)
+                finalistas por ano BRA 1.13 [1.40] · ARG 0.46 [0.60] · outros 0.41 [0.00] · títulos BRA 0.63 [0.90] · ARG 0.22 [0.10] · outros 0.15 [0.00] · final com clube de fora 38%
+                chance de semifinal: Palmeiras 46%, Flamengo 44%, Cruzeiro 28%, Fluminense 25%, Bahia 19%, Grêmio 18%, River Plate 16%, Belgrano 16%, Boca Juniors 16%, Independiente del Valle 16%
+  Sul-Americana semis em dez temporadas: BRA 14.0 → 16 [9 a 19] (29.4%) · ARG 12.6 → 10 [8 a 17] (22.7%) · outros 13.4 → 14 [9 a 18] (48.1%)
+                finalistas por ano BRA 0.76 [0.90] · ARG 0.66 [0.70] · outros 0.58 [0.40] · títulos BRA 0.41 [0.20] · ARG 0.34 [0.50] · outros 0.24 [0.30] · final com clube de fora 50%
+                chance de semifinal: Atlético-MG 22%, Corinthians 20%, Red Bull Bragantino 17%, Vélez Sarsfield 17%, Vasco 17%, Lanús 17%, Estudiantes 17%, São Paulo 16%, Barracas Central 16%, Gimnasia La Plata 16%
+
+D1 com a força do clube
+  Libertadores  semis em dez temporadas: BRA 19.2 → 23 [15 a 24] (12.0%) · ARG 10.5 → 13 [6 a 15] (21.9%) · outros 10.3 → 4 [6 a 15] FORA (0.9%)
+                finalistas por ano BRA 1.08 [1.40] · ARG 0.52 [0.60] · outros 0.40 [0.00] · títulos BRA 0.60 [0.90] · ARG 0.26 [0.10] · outros 0.14 [0.00] · final com clube de fora 36%
+                chance de semifinal: Palmeiras 46%, Flamengo 44%, Boca Juniors 30%, River Plate 28%, Cruzeiro 27%, Fluminense 25%, Independiente del Valle 20%, Bahia 18%, Grêmio 17%, Rosario Central 14%
+  Sul-Americana semis em dez temporadas: BRA 15.6 → 16 [11 a 20] (50.8%) · ARG 12.3 → 10 [8 a 17] (26.0%) · outros 12.1 → 14 [8 a 17] (30.7%)
+                finalistas por ano BRA 0.84 [0.90] · ARG 0.65 [0.70] · outros 0.51 [0.40] · títulos BRA 0.45 [0.20] · ARG 0.35 [0.50] · outros 0.20 [0.30] · final com clube de fora 45%
+                chance de semifinal: Estudiantes 30%, Atlético-MG 25%, Lanús 22%, Corinthians 22%, Vélez Sarsfield 20%, Red Bull Bragantino 19%, São Paulo 19%, Vasco 19%, Coritiba 17%, Barracas Central 9%
+
+ao lado: D1 com só os pontos recentes
+  Libertadores  semis em dez temporadas: BRA 18.9 → 23 [14 a 23] (9.9%) · ARG 10.5 → 13 [6 a 15] (21.6%) · outros 10.6 → 4 [6 a 15] FORA (0.6%)
+                finalistas por ano BRA 1.08 [1.40] · ARG 0.50 [0.60] · outros 0.42 [0.00] · títulos BRA 0.60 [0.90] · ARG 0.25 [0.10] · outros 0.15 [0.00] · final com clube de fora 39%
+                chance de semifinal: Palmeiras 45%, Flamengo 43%, Cruzeiro 27%, Boca Juniors 27%, Fluminense 25%, River Plate 25%, Independiente del Valle 24%, Bahia 18%, Grêmio 16%, Rosario Central 15%
+  Sul-Americana semis em dez temporadas: BRA 14.9 → 16 [10 a 20] (42.0%) · ARG 12.8 → 10 [8 a 17] (20.9%) · outros 12.3 → 14 [8 a 17] (32.9%)
+                finalistas por ano BRA 0.80 [0.90] · ARG 0.68 [0.70] · outros 0.52 [0.40] · títulos BRA 0.43 [0.20] · ARG 0.36 [0.50] · outros 0.20 [0.30] · final com clube de fora 46%
+                chance de semifinal: Estudiantes 30%, Lanús 26%, Atlético-MG 24%, Corinthians 21%, Red Bull Bragantino 19%, Vélez Sarsfield 19%, São Paulo 18%, Vasco 17%, Coritiba 15%, Barracas Central 10%
+
+→ F2 NÃO passa (semifinais de dez temporadas, três blocos dentro da faixa nas duas copas)
+F3 roda à parte: node eval/copas_horizonte.mjs --forca-estrangeiros

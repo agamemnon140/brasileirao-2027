@@ -1977,6 +1977,42 @@ títulos, em cinco edições: é pouco para medir, e o candidato natural é o cl
 competição na reta final (a elite, a Libertadores; o meio da tabela, o Brasileirão), que é a
 pendência de "poupar jogadores".
 
+### A força própria de cada clube estrangeiro, pelo ranking da Conmebol (14/12, 09h22)
+
+Conferência pedida pelo dono antes: os finalistas e os semifinalistas da Libertadores, real
+contra esperado. Semifinalistas em dez temporadas (campo de 2027 contra 2017–2026): Brasil 21,2
+previstos e 23 reais; Argentina 9,3 e 13; outros países 9,5 e 4 (chance de 1,8% se o motor
+estivesse certo). Na Sul-Americana, os três blocos dentro da faixa. Hipótese do dono: "o ajuste
+dos times de cada país fora do Brasil pelo ranking da Conmebol pode resolver as duas coisas de
+uma vez (fortalecendo os argentinos fortes)". Estudo em `eval/forca_estrangeiros.mjs`, régua
+escrita antes de rodar.
+
+**A candidata.** O estrangeiro entra com o degrau do país mais κ·√(pontos + histórico), a
+medida do modelo de títulos nacionais. No motor único, κ = 0,164 ± 0,023.
+
+- **F1, jogo a jogo: passa com folga.** −0,0076 [−0,0134; −0,0018], 4 anos em 4, calibração de
+  1,67 para 1,01 ponto. O ganho está nos jogos sem brasileiro (−0,0151); com brasileiro,
+  +0,0020 [−0,0051; +0,0089].
+- **F2, semifinais de dez temporadas: não passa.** Libertadores, outros países: 10,4 com D1,
+  10,3 com a força do clube, 4 reais. Argentina 9,9 → 10,5 (13 reais); Brasil 19,6 → 19,2 (23).
+  A ordem dentro de cada país muda como o dono esperava (semifinal em 2027: Boca 16% → 30%,
+  River 16% → 28%; Belgrano sai do topo), mas o bloco não: Peñarol, Nacional e Olimpia sobem
+  junto, porque o histórico anterior a 2016 os põe no nível de Boca e River.
+- **F3, backtest de 2022–2026: nenhum bloco novo fora da faixa,** mas o bloco "outros" da
+  Libertadores piora (semifinais da véspera dos grupos: 4,5 → 5,2 anunciadas, 2 reais), e nos
+  confrontos o favorito passa 110 vezes contra 100 anunciadas (fora da faixa).
+- **Não entra** pela régua (F2).
+
+**Ao lado, pensada depois de ver o resultado:** a mesma medida só com os pontos de 2016 em
+diante, sem o histórico. Prevê pior jogo a jogo que a candidata (+0,0011 [−0,0010; +0,0032]) e
+também não mexe no bloco (outros 10,6 semifinais contra 4).
+
+**Leitura.** Os clubes de fora do Brasil e da Argentina somam os pontos esperados na fase de
+grupos (1,14 por jogo contra 1,11 reais) e, mesmo os fortes, rendem menos no mata-mata da
+Libertadores do que a força medida em todos os jogos continentais diz. Os argentinos ganharam
+deles 17 de 19 confrontos, contra 60% anunciados. Nenhuma medida de força do clube resolve
+isso; o que sobra é um efeito do mata-mata da Libertadores, que precisa de régua própria.
+
 ## Ordem do trabalho
 
 1. Feito em 03/12: este registro e a sonda de fontes.

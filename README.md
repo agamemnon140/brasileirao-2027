@@ -43,6 +43,7 @@ node eval/elite.mjs                 # a elite brasileira está subestimada? Sér
 node eval/memoria_longa.mjs         # o G4 de quatro anos no motor: ajuste conjunto e guardas M1 e M2 (um minuto); M3 é a porteira
 node eval/libertadores.mjs          # a Libertadores como medida de receita na força de partida (dez segundos)
 node eval/brasil_paises.mjs         # Brasil × outros países depois do G4: degraus refeitos e força por copa (um minuto)
+node eval/forca_estrangeiros.mjs    # força própria de cada estrangeiro pelo ranking da Conmebol (um minuto); backtest: copas_horizonte.mjs --forca-estrangeiros
 node eval/drift.mjs                 # estudo do drift alternativo (cerca de sete minutos)
 node scripts/fontes/extrair_app2026.cjs ../brasileiro-2026   # Série D projetada
 npm run ranking                                              # pontos do ranking da CBF ano a ano, conferidos com o publicado

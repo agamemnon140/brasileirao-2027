@@ -107,6 +107,8 @@ import { novaCampanha, somarJogo, lambdas, ordenar, chaves } from '../engine/sim
 import { driftLog, sortearPares, golsComAltitude } from '../engine/copas.mjs';
 import { embaralhar, turnoEReturno } from '../engine/sorteio.mjs';
 import { mulberry32 } from '../engine/rng.mjs';
+import { montar, DECAIMENTO_PONTOS } from '../scripts/fontes/campeoes_nacionais.mjs';
+import { chave as chaveDoRanking } from '../scripts/fontes/ranking_conmebol.mjs';
 
 const RAIZ = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PAR = JSON.parse(fs.readFileSync(path.join(RAIZ, 'data/2027/parametros.json'), 'utf8'));
@@ -117,6 +119,14 @@ const B = carregarBrasil(), P = carregarPaulistao(), D = carregarContinentais();
 // e trocar o mando da volta nesse confronto; valia igual para todas as formas. Corrigido aqui
 // (os outros estudos leem a base como está: é um jogo em 1.560).
 for (const g of D.jogos) if (Number(g.data.slice(0, 4)) !== g.ano) g.data = `${g.ano}${g.data.slice(4)}`;
+// --forca-estrangeiros (14/12/2026, eval/forca_estrangeiros.mjs): o estrangeiro entra com o degrau
+// do país mais κ·√(pontos + histórico) nas copas da Conmebol antes do ano, com κ e os degraus de
+// lá; grava em eval/out/copas_horizonte_forca.*. Sem a opção, nada muda.
+const FORCA_ESTR = process.argv.includes('--forca-estrangeiros');
+const ESTR = FORCA_ESTR ? JSON.parse(fs.readFileSync(path.join(RAIZ, 'eval/out/forca_estrangeiros.json'), 'utf8')) : null;
+if (FORCA_ESTR) { const { antesDe } = montar(0.85, DECAIMENTO_PONTOS);
+  for (const [ano, Cs] of Object.entries(D.clubes)) for (const c of Object.values(Cs)) { const f = antesDe(chaveDoRanking(c.nome, c.pais), Number(ano)); c.forcaConmebol = Math.sqrt(f.d + f.h); } }
+const rhoEstr = (ano, c) => { const k = D.clubes[ano][c]; return FORCA_ESTR ? ESTR.degraus.P3[k.pais] + ESTR.kappa[0] * k.forcaConmebol : PAR.continentais.pais[k.pais]; };
 const N_SIMS = 20000;
 const FORMAS = { 'solto 15 (até 05/12)': { sigma: 15, volta: 1 }, 'por clube (no ar)': { sigma: 15, volta: 'clube', estrangeiroPreso: true }, 'por clube, estrangeiro solto': { sigma: 15, volta: 'clube' }, 'preso 0,95': { sigma: 15, volta: 0.95 }, 'preso 0,90': { sigma: 15, volta: 0.90 }, 'drift 30': { sigma: 30, volta: 1 }, 'drift 10': { sigma: 10, volta: 1 }, 'drift 5': { sigma: 5, volta: 1 }, 'sem drift': { sigma: 0, volta: 1 } };
 const REPLICA = 'solto 15 (réplica)';
@@ -266,7 +276,7 @@ for (const ano of TODOS) {
   for (const copa of ['lib', 'sula']) {
     const C = continental(copa, ano), T = PAR.continentais, base = { mc: T.total * T.pesoCasa, mf: T.total * (1 - T.pesoCasa) }, COPA = copa.toUpperCase();
     const comum = { copa: COPA, ano, real: C, continental: true, ordem: ['oitavas', 'quartas', 'semi', 'final'], pais: c => D.clubes[ano][c].pais, serie: c => (mp[c] ? B.divisao(mp[c], ano) : null), neutro: { mc: T.total / 2, mf: T.total / 2 },
-      forcaDe: (f, c) => (mp[c] ? [f.atk[mp[c]], f.def[mp[c]]] : [Math.exp(T.pais[D.clubes[ano][c].pais]), Math.exp(-T.pais[D.clubes[ano][c].pais])]),
+      forcaDe: (f, c) => (mp[c] ? [f.atk[mp[c]], f.def[mp[c]]] : [Math.exp(rhoEstr(ano, c)), Math.exp(-rhoEstr(ano, c))]),
       gols: clubes => golsComAltitude(Float64Array.from(clubes, c => casaDe(ano, c)), base, T.altitudePorKm, T.pisoDaAltitude) };
     doAno.push({ ...comum, corte: COPA + 'g', data: C.primeiroJogoDosGrupos, ids: copa === 'lib' ? ['grupos', 'oitavas', 'quartas', 'semi', 'final'] : ['grupos'] });
     doAno.push({ ...comum, corte: COPA + '16', data: C.fases.oitavas.reduce((m, c) => (c.data < m ? c.data : m), '9999'), ids: ['oitavas', 'quartas', 'semi', 'final'] });
@@ -408,5 +418,6 @@ saida.finaisNoAr = eventos.filter(x => x.evento === 'final').map(x => [x.corte, 
     saida.confrontos.porPar[par] = r; p(`  ${par} (passa o primeiro): ` + Object.entries(r).map(([rot, x]) => `${rot} n=${x.n}: ${mostra(x)}`).join(' · ')); }
   { const k = cont.filter(c => c.par !== 'BRA × ARG'), r = linha(k.map(c => c.p), k.map(c => c.y)); saida.confrontos.brasilOuArgentinaContraOutros = r; p(`  Brasil ou Argentina contra os outros oito: n=${r.n}: ${mostra(r)}`); }
 }
-fs.writeFileSync(path.join(RAIZ, 'eval/out/copas_horizonte.txt'), L.join('\n') + '\n');
-fs.writeFileSync(path.join(RAIZ, 'eval/out/copas_horizonte.json'), JSON.stringify(saida, null, 1) + '\n');
+const SUFIXO = FORCA_ESTR ? '_forca' : '';
+fs.writeFileSync(path.join(RAIZ, `eval/out/copas_horizonte${SUFIXO}.txt`), L.join('\n') + '\n');
+fs.writeFileSync(path.join(RAIZ, `eval/out/copas_horizonte${SUFIXO}.json`), JSON.stringify(saida, null, 1) + '\n');

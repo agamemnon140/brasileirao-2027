@@ -29,7 +29,9 @@ import { prever as preverIsolado, treino } from './continentais.mjs';
 
 const B = carregarBrasil(), D = carregarContinentais(), TODOS = [...ANOS_ESCOLHA, ANO_CONFIRMA];
 // bra: candidata de 14/12 (eval/brasil_paises.mjs), força extra do clube brasileiro em cada copa
-const ESTR = SIGLAS.filter(s => s !== 'BRA'), CP = { mu: 0, mando: 1, pais: Object.fromEntries(ESTR.map((s, i) => [s, 2 + i])), alt: 2 + ESTR.length, bra: { lib: 3 + ESTR.length, sula: 4 + ESTR.length } }, NP = 5 + ESTR.length;
+// forca: candidata de 14/12 (eval/forca_estrangeiros.mjs), κ·√(pontos + histórico) do clube
+// estrangeiro nas copas da Conmebol (a medida de eval/continentais.mjs, P3)
+const ESTR = SIGLAS.filter(s => s !== 'BRA'), CP = { mu: 0, mando: 1, pais: Object.fromEntries(ESTR.map((s, i) => [s, 2 + i])), alt: 2 + ESTR.length, bra: { lib: 3 + ESTR.length, sula: 4 + ESTR.length }, forca: 5 + ESTR.length }, NP = 6 + ESTR.length;
 export { CP, ESTR };
 
 // Nome do clube brasileiro na Wikipédia → [padrão no nome da CBF, UF]
@@ -59,12 +61,12 @@ const fitK = (anos, vK) => (memo['k' + anos.join() + JSON.stringify(vK)] ||= aju
 // porCopa: com a força extra do brasileiro na Sul-Americana, medida contra a Libertadores
 // (CP.bra.sula). Uma força para cada copa não se identifica: somada a todos os degraus, deixa
 // todo jogo igual. Sem porCopa, as colunas ficam sem dado e o ajuste as zera.
-export function fitPaises(anos, vK, alt = true, porCopa = false) {
-  return (memo['p' + alt + porCopa + anos.join() + JSON.stringify(vK)] ||= (() => {
+export function fitPaises(anos, vK, alt = true, porCopa = false, forcaEstr = false) {
+  return (memo['p' + alt + porCopa + forcaEstr + anos.join() + JSON.stringify(vK)] ||= (() => {
     const fk = fitK(anos, vK), linhas = [];
     for (const g of D.jogos) {
       if (!anos.includes(g.ano) || g.prorrogacao) continue;
-      const mp = mapaBR(g.ano), x = [], lado = (k, p, s) => (mp[k] ? (porCopa && g.copa === 'sula' && x.push([CP.bra.sula, s]), s * rhoDe(B.situacao(mp[k], g.ano), vK, fk.b)) : (x.push([CP.pais[p], s]), 0));
+      const mp = mapaBR(g.ano), x = [], lado = (k, p, s) => (mp[k] ? (porCopa && g.copa === 'sula' && x.push([CP.bra.sula, s]), s * rhoDe(B.situacao(mp[k], g.ano), vK, fk.b)) : (x.push([CP.pais[p], s]), forcaEstr && x.push([CP.forca, s * forcaDoClube(g.ano, k, forcaEstr)]), 0));
       const o = lado(g.casa, g.casaPais, 1) + lado(g.fora, g.foraPais, -1);
       if (alt && g.subida) x.push([CP.alt, g.subida]);
       linhas.push({ y: g.gc, o, x: [[CP.mu, 1], ...(g.neutro ? [] : [[CP.mando, 1]]), ...x] });
@@ -76,13 +78,16 @@ export function fitPaises(anos, vK, alt = true, porCopa = false) {
 
 // `ajuste(jogo)`: opcional, força extra do mandante só neste jogo (no log; negativa = do visitante),
 // do mesmo jeito que a altitude entra. É o que eval/elite.mjs usa para testar uma vantagem de copa.
-export function preverIntegrado(ano, vK, { wCont = 1, alt = true, ajuste = null, porCopa = false } = {}) {
-  const T = treino(ano), fk = fitK(T, vK), fp = fitPaises(T, vK, alt, porCopa), mp = mapaBR(ano);
+// força do clube estrangeiro nas copas da Conmebol antes do ano (posta por eval/continentais.mjs):
+// forma true, √(pontos + histórico); forma 'recente', só √pontos (de 2016 em diante)
+export function forcaDoClube(ano, k, forma = true) { const v = forma === 'recente' ? D.clubes[ano][k].forcaRecente : D.clubes[ano][k].forca; if (v === undefined) throw new Error(`integrado: ${k} ${ano} sem força`); return v; }
+export function preverIntegrado(ano, vK, { wCont = 1, alt = true, ajuste = null, porCopa = false, forcaEstr = false } = {}) {
+  const T = treino(ano), fk = fitK(T, vK), fp = fitPaises(T, vK, alt, porCopa, forcaEstr), mp = mapaBR(ano);
   const doBrasil = B.jogos.filter(g => g.ano === ano);
   const cont = D.jogos.filter(g => g.ano === ano).map(g => ({ ...g, comp: g.copa, casa: mp[g.casa] ?? g.casa, fora: mp[g.fora] ?? g.fora, casaBR: !!mp[g.casa], foraBR: !!mp[g.fora], ...(g.prorrogacao ? { gc: Math.min(g.gc, g.gf), gf: Math.min(g.gc, g.gf) } : {}) }));
   const jogos = [...doBrasil.map(g => ({ ...g, ord: 0 })), ...cont.map(g => ({ ...g, ord: 1 }))].sort((a, b) => a.data.localeCompare(b.data) || a.ord - b.ord);
   const brasileiros = [...new Set(doBrasil.flatMap(g => [g.casa, g.fora]))], rho = Object.fromEntries(brasileiros.map(c => [c, rhoDe(B.situacao(c, ano), vK, fk.b)]));
-  for (const [k, c] of Object.entries(D.clubes[ano])) if (!mp[k]) rho[k] = fp.b[CP.pais[c.pais]];
+  for (const [k, c] of Object.entries(D.clubes[ano])) if (!mp[k]) rho[k] = fp.b[CP.pais[c.pais]] + (forcaEstr ? fp.b[CP.forca] * forcaDoClube(ano, k, forcaEstr) : 0);
   const forca = forcaSimetrica(rho), K = Object.fromEntries(SERIES.map(s => [s, normalizadores(brasileiros.filter(c => B.divisao(c, ano) === s), forca)]));
   const cb = contextoDe(fk.b, 'CB'), muC = fp.b[CP.mu], hC = fp.b[CP.mando], gama = alt ? fp.b[CP.alt] : 0;
   return replay(jogos, forca, g => {
