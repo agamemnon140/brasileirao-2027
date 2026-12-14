@@ -155,7 +155,7 @@ test('clube, 2028 e ajustes', () => {
     [{ aba: 'ranking', ranking: 'conmebol', aberto: 'Internacional|BRA' }, ['não joga nenhuma das duas copas']],
     [{ aba: 'ranking', ranking: 'mundial' }, ['Ranking da Conmebol para o Mundial de Clubes de 2029', 'Flamengo (campeão de 2025) e Palmeiras (campeão de 2026)', 'classificado', 'Estudiantes', 'Vaga pelo ranking', 'A Libertadores de 2028, que fecha o ranking, ainda não é simulada']]]) {
     const t = tela({ area: '2028', ano2028: ini }); ver(t, '2028 ' + JSON.stringify(ini));
-    for (const x of [...textos, 'Premissas de 2028', 'repetem a classificação de 2026']) assert.ok(t.includes(x), `2028 ${JSON.stringify(ini)}: ${x}`);
+    for (const x of [...textos, 'Premissas de 2028', 'são sorteados a cada temporada']) assert.ok(t.includes(x), `2028 ${JSON.stringify(ini)}: ${x}`);
     assert.ok(!t.includes('ainda sem números'), 'nenhuma aba de 2028 fica vazia');
   }
   const nor = tela({ area: 'clube', favorito: 'Noroeste' });
@@ -218,10 +218,10 @@ test('o que a tela ganhou em 04/12: sigla do estado, ordenar pelo cabeçalho, o 
 test('premissa dos estaduais na área 2028: a frase acompanha o que já entrou de 2027', () => {
   const f = app.fraseDosEstaduais, todos = ['AC', 'AL', 'AM', 'AP', 'BA', 'CE', 'DF', 'ES', 'GO', 'MA', 'MG', 'MS', 'MT', 'PA', 'PB', 'PE', 'PI', 'PR', 'RJ', 'RN', 'RO', 'RR', 'RS', 'SC', 'SE', 'TO'];
   const nada = f({ encerrados: [], emAndamento: [], participantes: [], repetem2026: todos });
-  assert.equal(nada, f(null)); assert.match(nada, /repetem a classificação de 2026, menos o Paulistão/);
-  assert.equal(nada, 'Os estaduais, as copas estaduais e as copas regionais de 2027 repetem a classificação de 2026, menos o Paulistão, que é simulado.');
+  assert.equal(nada, f(null)); assert.match(nada, /^Os 26 estaduais de 2027 fora de São Paulo são sorteados a cada temporada, pela classificação de 2026 e pela série de cada clube em 2027\. O Paulistão é simulado\./);
+  assert.match(nada, /Copas estaduais ainda sem resultado de 2027: campeão sorteado por igual/); assert.match(nada, /As copas regionais repetem 2026\.$/);
   const meio = f({ encerrados: ['RJ', 'MG'], emAndamento: ['PA'], participantes: ['RS'], repetem2026: todos.filter(u => !['RJ', 'MG', 'RS', 'PA'].includes(u)) });
-  assert.match(meio, /^Dos 26 estaduais fora de São Paulo, 2 já têm o resultado de 2027, 1 entra com a classificação parcial e 1 tem só a lista de quem joga; os outros 22 repetem a classificação de 2026\. O Paulistão é simulado\./);
+  assert.match(meio, /^Dos 26 estaduais fora de São Paulo, 2 já têm o resultado de 2027 e 1 entra com a classificação parcial; os outros 23 são sorteados a cada temporada, pela classificação de 2026 e pela série de cada clube em 2027 \(1 deles já com a lista de quem joga\)\. O Paulistão é simulado\./);
   const fim = f({ encerrados: todos, emAndamento: [], participantes: [], repetem2026: [] });
   assert.match(fim, /^Dos 26 estaduais fora de São Paulo, 26 já têm o resultado de 2027\. O Paulistão é simulado\./);
   assert.equal(app.PUBLICADA.ano2028.estaduais.encerrados.length + app.PUBLICADA.ano2028.estaduais.emAndamento.length + app.PUBLICADA.ano2028.estaduais.participantes.length + app.PUBLICADA.ano2028.estaduais.repetem2026.length, 26);
@@ -298,7 +298,8 @@ test('pedidos de 05/12 (noite): classificação atual, potes, histórico, últim
   assert.ok(c.includes('Últimas temporadas') && c.includes('2021') && c.includes('Campeão'), 'Clube: últimas temporadas (Corinthians campeão da Copa do Brasil de 2025)');
   assert.ok(c.includes('mais provável'), 'Clube: leitura da posição');
   const y = tela({ area: '2028', ano2028: { serie: 'D' } });
-  for (const x of ['Como as 96 vagas se dividem', 'Classificados duas vezes', 'Na linha de corte do ranking', 'Água Santa']) assert.ok(y.includes(x), '2028, Série D: ' + x);
+  // o primeiro da fila do ranking aparece (até 14/12/2026 era o Água Santa; com os estaduais sorteados, a linha de corte subiu)
+  for (const x of ['Como as 96 vagas se dividem', 'Classificados duas vezes', 'Na linha de corte do ranking', app.PUBLICADA.ano2028.serieDVagas.naFila[0].time]) assert.ok(y.includes(x), '2028, Série D: ' + x);
 });
 
 test('filtro por estado na área 2028 e a vaga pelo estadual no Paulistão', () => {

@@ -252,7 +252,221 @@
   },
   "copaPaulista": [
    "São José-SP"
-  ]
+  ],
+  "molde": {
+   "SP": [
+    "e",
+    "e",
+    "e",
+    "Copa Paulista",
+    "e",
+    "e"
+   ],
+   "RJ": [
+    "e",
+    "e",
+    "Copa Rio",
+    "e",
+    "e",
+    "e",
+    "e"
+   ],
+   "MG": [
+    "e",
+    "e",
+    "e",
+    "e",
+    "e",
+    "e"
+   ],
+   "RS": [
+    "e",
+    "e",
+    "Copa FGF",
+    "e",
+    "e",
+    "e",
+    "e",
+    "e"
+   ],
+   "PR": [
+    "e",
+    "e",
+    "e",
+    "e",
+    "e"
+   ],
+   "CE": [
+    "e",
+    "e",
+    "e",
+    "e",
+    "e",
+    "e",
+    "e"
+   ],
+   "GO": [
+    "e",
+    "e",
+    "e",
+    "e",
+    "e",
+    "e",
+    "e",
+    "e"
+   ],
+   "SC": [
+    "e",
+    "e",
+    "Copa Santa Catarina",
+    "e",
+    "e",
+    "e"
+   ],
+   "BA": [
+    "e",
+    "e",
+    "e",
+    "e",
+    "e",
+    "e",
+    "e",
+    "e"
+   ],
+   "PE": [
+    "e",
+    "e",
+    "e",
+    "e",
+    "e"
+   ],
+   "AL": [
+    "e",
+    "e",
+    "e",
+    "e",
+    "e",
+    "e",
+    "e"
+   ],
+   "RN": [
+    "e",
+    "e",
+    "e"
+   ],
+   "PB": [
+    "e",
+    "e",
+    "e",
+    "e",
+    "e",
+    "e"
+   ],
+   "AM": [
+    "e",
+    "e",
+    "e",
+    "e",
+    "e",
+    "e"
+   ],
+   "DF": [
+    "e",
+    "e",
+    "e",
+    "e"
+   ],
+   "SE": [
+    "e",
+    "Copa do Governador",
+    "e",
+    "e",
+    "e"
+   ],
+   "ES": [
+    "e",
+    "Copa ES"
+   ],
+   "PA": [
+    "e",
+    "e",
+    "e",
+    "e",
+    "e",
+    "e"
+   ],
+   "MT": [
+    "e",
+    "e",
+    "e",
+    "e",
+    "e",
+    "e"
+   ],
+   "MA": [
+    "e",
+    "e",
+    "e",
+    "e",
+    "e"
+   ],
+   "PI": [
+    "e",
+    "e",
+    "e",
+    "e",
+    "e",
+    "e"
+   ],
+   "TO": [
+    "e",
+    "e",
+    "e",
+    "e",
+    "e",
+    "e"
+   ],
+   "AC": [
+    "e",
+    "e",
+    "e",
+    "e",
+    "e",
+    "e"
+   ],
+   "RO": [
+    "e",
+    "e",
+    "e",
+    "e",
+    "e",
+    "e"
+   ],
+   "RR": [
+    "e",
+    "e",
+    "e",
+    "e",
+    "e",
+    "e"
+   ],
+   "MS": [
+    "e",
+    "e",
+    "e",
+    "e",
+    "e",
+    "e"
+   ],
+   "AP": [
+    "e",
+    "e",
+    "e",
+    "e",
+    "e",
+    "e"
+   ]
+  }
  },
  "copaDoBrasil": {
   "regionais": [
@@ -2792,7 +3006,108 @@
   ],
   "regionaisEncerradas": [],
   "copasDecididas": [],
-  "pendencias": []
+  "pendencias": [],
+  "datas": {
+   "BA": {
+    "estadual": "2027-03-07",
+    "teto": true,
+    "copas": {},
+    "fontes": [
+     "https://diariodonordeste.verdesmares.com.br/jogada/cbf-divulga-calendario-do-futebol-brasileiro-para-2027-veja-datas-das-competicoes-1.3797779"
+    ],
+    "conferidoEm": "2026-12-14",
+    "obs": "Teto do calendário da CBF para estadual com clube da Série A (07/03). A federação ainda não publicou a data da final."
+   },
+   "CE": {
+    "estadual": "2027-03-07",
+    "teto": true,
+    "copas": {},
+    "fontes": [
+     "https://diariodonordeste.verdesmares.com.br/jogada/cbf-divulga-calendario-do-futebol-brasileiro-para-2027-veja-datas-das-competicoes-1.3797779"
+    ],
+    "conferidoEm": "2026-12-14",
+    "obs": "Teto do calendário da CBF para estadual com clube da Série A (07/03). A federação ainda não publicou a data da final."
+   },
+   "GO": {
+    "estadual": "2027-03-07",
+    "teto": true,
+    "copas": {},
+    "fontes": [
+     "https://diariodonordeste.verdesmares.com.br/jogada/cbf-divulga-calendario-do-futebol-brasileiro-para-2027-veja-datas-das-competicoes-1.3797779"
+    ],
+    "conferidoEm": "2026-12-14",
+    "obs": "Teto do calendário da CBF para estadual com clube da Série A (07/03). A federação ainda não publicou a data da final."
+   },
+   "MG": {
+    "estadual": "2027-03-07",
+    "teto": true,
+    "copas": {},
+    "fontes": [
+     "https://diariodonordeste.verdesmares.com.br/jogada/cbf-divulga-calendario-do-futebol-brasileiro-para-2027-veja-datas-das-competicoes-1.3797779"
+    ],
+    "conferidoEm": "2026-12-14",
+    "obs": "Teto do calendário da CBF para estadual com clube da Série A (07/03). A federação ainda não publicou a data da final."
+   },
+   "MS": {
+    "estadual": "2027-03-07",
+    "teto": false,
+    "copas": {},
+    "fontes": [
+     "https://acritica.net/esportes/futebol/estadual-ms-calendario-2027/"
+    ],
+    "conferidoEm": "2026-12-14",
+    "obs": "Previsto de 09/01 a 07/03 (A Crítica, sobre o calendário da FFMS)."
+   },
+   "PR": {
+    "estadual": "2027-03-07",
+    "teto": true,
+    "copas": {},
+    "fontes": [
+     "https://diariodonordeste.verdesmares.com.br/jogada/cbf-divulga-calendario-do-futebol-brasileiro-para-2027-veja-datas-das-competicoes-1.3797779"
+    ],
+    "conferidoEm": "2026-12-14",
+    "obs": "Teto do calendário da CBF para estadual com clube da Série A (07/03). A federação ainda não publicou a data da final."
+   },
+   "RJ": {
+    "estadual": "2027-03-07",
+    "teto": false,
+    "copas": {},
+    "fontes": [
+     "https://bnldata.com.br/?p=191802",
+     "https://diariodorio.com/esporte/2026/11/28/carioca-2027-ferj-divulga-tabela-completa-com-datas-dos-jogos-e-classicos-veja-os-confrontos.html"
+    ],
+    "conferidoEm": "2026-12-14",
+    "obs": "Ferj (28/11/2026): começa em 13/01 e a final, em jogo único, é em 07/03."
+   },
+   "RS": {
+    "estadual": "2027-03-07",
+    "teto": true,
+    "copas": {},
+    "fontes": [
+     "https://diariodonordeste.verdesmares.com.br/jogada/cbf-divulga-calendario-do-futebol-brasileiro-para-2027-veja-datas-das-competicoes-1.3797779"
+    ],
+    "conferidoEm": "2026-12-14",
+    "obs": "Teto do calendário da CBF para estadual com clube da Série A (07/03). A federação ainda não publicou a data da final."
+   },
+   "SP": {
+    "estadual": "2027-03-07",
+    "teto": true,
+    "copas": {},
+    "fontes": [
+     "https://diariodonordeste.verdesmares.com.br/jogada/cbf-divulga-calendario-do-futebol-brasileiro-para-2027-veja-datas-das-competicoes-1.3797779"
+    ],
+    "conferidoEm": "2026-12-14",
+    "obs": "Teto do calendário da CBF para estadual com clube da Série A (07/03). A federação ainda não publicou a data da final."
+   }
+  },
+  "regionaisPrevisto": {
+   "fim": "2027-06-13",
+   "teto": true,
+   "fontes": [
+    "https://diariodonordeste.verdesmares.com.br/jogada/cbf-divulga-calendario-do-futebol-brasileiro-para-2027-veja-datas-das-competicoes-1.3797779"
+   ],
+   "conferidoEm": "2026-12-14"
+  }
  },
  "conmebol": {
   "conferido": {

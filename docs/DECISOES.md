@@ -2434,6 +2434,76 @@ toda temporada, mesmo com jogo real. Agora:
   das Séries precisam entrar na tabela (ou numa lista própria) quando a CBF os marcar, para a
   Action ir buscá-los. Primeiro deles: o mata-mata do Paulistão A1 (fase de liga até 14/02).
 
+### O atalho dos estaduais na visão de 2028 (14/12, 15h08 a 16h)
+
+Pedido do dono: para os estaduais e as copas estaduais fora o Paulista, "algum nível de
+estimativa para poder simular melhor em 2028 ao invés de assumir simplesmente que será igual a
+2026"; depois, "vamos construir uma heurística de atalho. Talvez o ranking CBF ajude? E vale
+estimar a classificação geral e a partir dela os classificados para a D? E para Copa Paulista
+e similares?"; e acompanhar a data prevista de encerramento de cada um.
+
+**Medida (`eval/estaduais_atalho.mjs`, régua escrita antes).** A vaga do estado na Copa do Brasil
+fora das Séries A e B (de 2021 a 2027, nos dados da CBF) é o pedaço da tabela que decide a fila
+da Série D. Logística, um ano de fora de cada vez (vagas de 2023 a 2027, 800 candidatos em 126
+estados-ano); entra o que melhora o log-loss com IC todo abaixo de zero e em 4 dos 5 anos:
+- ter tido a vaga no ano anterior: −0,0420 [−0,0605; −0,0230], 5/5. **Entra.**
+- dois anos antes: −0,0081 [−0,0199; +0,0030]. Não entra.
+- a série nacional do clube no ano do estadual: −0,0571 [−0,0854; −0,0263], 4/5. **Entra**
+  (Série C +2,5, Série D +1,3 no logit).
+- **o ranking da CBF, por cima da série: −0,0107 [−0,0219; +0,0002], 5/5. Não entra, por um fio.**
+  Sozinho, sobre "teve a vaga", ele passa (−0,0230); o que ele sabe é, quase tudo, a série.
+- a posição inteira na classificação de 2026 (do estado vizinho: a de 2026 contra a vaga de 2026)
+  vale pelo menos o "teve a vaga" (−0,0194 [−0,0466; +0,0134]) e dá a ordem dentro do grupo:
+  entra como nota linear (−2,09 do primeiro ao último fora da Série A).
+
+**O motor (`engine/ano2028.mjs`, `ATALHO_ESTADUAIS`).** Em cada temporada, nos estados sem
+resultado de 2027 (repete2026 e participantes), a classificação é sorteada: nota = (−2,09·z +
+série de 2027) / τ, mais Gumbel (Plackett–Luce); os clubes da Série A de 2027 ficam no alto. As
+vagas da Copa do Brasil descem por essa ordem, e a fila da Série D sai dela pelo **molde de
+2026** (de onde veio cada lugar, `base2028.serieD.molde`: da classificação ou de uma copa).
+τ = 2,73: o ruído que faz o sorteio reter, de um ano para o outro, a fração de clubes com vaga
+do estado vista de 2026 para 2027 (55,4%; de 2021 a 2027, 50,1%). Com o τ que olha para trás
+(1,2), o sorteio reteria 70%: a série de 2027 e a posição de 2026 contam a mesma coisa duas
+vezes, porque a Série D de 2027 sai do estadual de 2026.
+
+Conferência que o ajuste não viu: de quem foi longe na Série D, quantos tinham também a vaga do
+estado (o estadual do mesmo ano). Nos dados: 47,8% (até a 16ª) e 39,0% (até a 32ª). No motor,
+a "dupla" da Série D de 2028 sobre os clubes da 3ª fase de 2027 que não sobem: 42% com o
+sorteio; **66% com "repete 2026"**.
+
+**Copas estaduais.** Os campeões de 2026 de sete copas que dão vaga: três foram os últimos do
+estadual (Copa ES, Copa do Governador, Copa Alagoas), dois nem jogavam a 1ª divisão (Copa FGF,
+Copa Paulista), os outros 6º e 8º. A posição no estadual não ajuda. Regra, sem medida própria
+(um ano só): campeão sorteado por igual entre os clubes do estado fora das Séries A a C de 2027
+(em São Paulo, o A1 e o A2), mais um "clube de fora da lista" que vale um participante a mais
+(vaga sem dono). Na copa que dá as duas vagas (Copa Paulista, Copa Rio, Copa Santa Catarina),
+o campeão fica com a da Série D e a da Copa do Brasil desce ao vice, como em 2026. As copas
+sem campeão de 2026 nos dados (CE, MS, MT, PB, PR, SC) deixam de ser vaga sem dono.
+
+**Resultado real.** Estado em em_andamento ou encerrado sai do sorteio: valem a ordem e a fila
+escritas à mão. Na fila escrita, o lugar de uma copa que ainda não acabou entra como
+`"@<copa>"` e é sorteado; copa decidida em 2027 marca `de2027` (Copa do Brasil) e
+`copasDecididas` (Série D: `paraSerieD` ou o campeão), e para de ser sorteada. Copa que só dá
+vaga na Série D (Copa FGF, Copa do Governador, Copa ES) agora pode entrar decidida.
+
+**Datas.** `encerramentoPrevisto` por estado em `estaduais_2027.json` (estadual e copas, com
+fontes; `teto: true` quando é só o limite da CBF, 07/03, para estadual com clube da Série A) e
+`regionaisPrevisto` (13/06, teto da CBF). Hoje: Carioca 07/03 (Ferj); SP, MG, RS, PR, BA, GO e
+CE até 07/03; os outros 19 a publicar (o momento de 04/01 busca). Na área 2028, aba Estados,
+a tabela "Quando cada estadual de 2027 termina".
+
+**O que muda na visão de 2028** (20 mil temporadas, contra o main com o PR #30):
+- Série D de 2028: clubes com 90% ou mais, 82 → 23; entre 10% e 90%, 29 → 189. Pelo ranking,
+  21,2 → 15,1 vagas (a 3ª fase, 8,8 → 14,9): a linha de corte sobe de 559 para 962 pontos
+  (mediana). Água Santa 61% → 5%; Rio Branco-ES 97% → 19%; São José-SP 89% → 34% (a Copa
+  Paulista de 2027 é sorteada); Portuguesa-SP 87%.
+- Copa do Brasil de 2028: clubes com 99% ou mais, 98 → 17; vagas sem dono 6 → 1,5.
+- Por estado, o total de cada série quase não muda: as cotas da federação são fixas.
+
+Limites: o mesmo τ para todos os estados; sem clube novo (quem sobe da 2ª divisão entra no fim
+da ordem quando a lista de participantes chegar); a classificação parcial (em_andamento) é
+tomada como está, sem sortear quem segue vivo; a regra das copas é de um ano só de dado.
+
 ## Ordem do trabalho
 
 1. Feito em 03/12: este registro e a sonda de fontes.

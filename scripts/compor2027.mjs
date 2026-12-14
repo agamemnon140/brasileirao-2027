@@ -124,6 +124,29 @@ const tipoDe = (ant, div) => (div === 'N' ? null : ant === 'N' ? 'novo' : NIVEL[
 // dele entra por data/2027/resultados.json. Copas estaduais e regionais entram quando acabam.
 // Nada é adivinhado: nome desconhecido, estado faltando ou campo fora do lugar param a composição.
 export const SITUACOES_DO_ESTADUAL = ['repete2026', 'participantes', 'em_andamento', 'encerrado'];
+// Desde 14/12/2026 (eval/estaduais_atalho.mjs) a visão de 2028 não repete 2026: nos estados em
+// repete2026 e em participantes, o motor sorteia a classificação de 2027 a cada temporada a
+// partir da ordem daqui e monta a fila da Série D pelo MOLDE de 2026 (de onde saiu cada lugar:
+// 'e' = da classificação do estadual, ou o nome da copa estadual que deu o lugar). Copas ainda
+// não decididas em 2027 são sorteadas também. Na fila escrita à mão (em_andamento, encerrado),
+// o lugar de uma copa que ainda não acabou entra como "@<nome da copa>".
+const COPAS_DA_FILA = [[/Copa Paulista/, 'Copa Paulista'], [/Copa Rio\b/, 'Copa Rio'], [/Copa FGF/, 'Copa FGF'], [/Copa Santa Catarina/, 'Copa Santa Catarina'], [/Copa do Governador/, 'Copa do Governador'], [/Copa ES\b/, 'Copa ES']];
+export function moldeDaFila(comoEm2026, fila) {
+  const molde = {};
+  for (const [uf, f] of Object.entries(fila)) {
+    const como = comoEm2026[uf] || [];
+    if (como.length !== f.length) throw new Error(`compor: a fila da Série D de ${uf} tem ${f.length} lugares e comoEm2026 explica ${como.length}`);
+    molde[uf] = como.map(x => {
+      // a primeira copa citada (o texto às vezes compara com outra: "mesma regra da Copa Paulista")
+      const c = COPAS_DA_FILA.map(([re, nome]) => [x.via.search(re), nome]).filter(([i]) => i >= 0).sort((a, b) => a[0] - b[0])[0];
+      if (c) return c[1];
+      if (/Copa (?!do Brasil)/.test(x.via)) throw new Error(`compor: ${uf}, "${x.via}": copa sem nome conhecido em COPAS_DA_FILA`);
+      return 'e';
+    });
+  }
+  return molde;
+}
+const DATA = /^\d{4}-\d{2}-\d{2}$/;
 const UFS_27 = ['AC', 'AL', 'AM', 'AP', 'BA', 'CE', 'DF', 'ES', 'GO', 'MA', 'MG', 'MS', 'MT', 'PA', 'PB', 'PE', 'PI', 'PR', 'RJ', 'RN', 'RO', 'RR', 'RS', 'SC', 'SE', 'SP', 'TO'];
 export function aplicarEstaduais2027(base, est, conhece) {
   const erro = m => { throw new Error(`estaduais de 2027: ${m}`); };
@@ -132,7 +155,7 @@ export function aplicarEstaduais2027(base, est, conhece) {
   if (!est || typeof est.estados !== 'object') erro('falta o bloco `estados`');
   const ufs = Object.keys(est.estados).sort();
   if (ufs.join() !== UFS_27.join()) erro(`os estados têm de ser exatamente os 27 (faltam ${UFS_27.filter(u => !ufs.includes(u)).join(', ') || 'nenhum'}; sobram ${ufs.filter(u => !UFS_27.includes(u)).join(', ') || 'nenhum'})`);
-  const novo = JSON.parse(JSON.stringify(base)), porUF = {};
+  const novo = JSON.parse(JSON.stringify(base)), porUF = {}, datas = {};
   for (const uf of UFS_27) {
     const e = est.estados[uf], U = novo.copaDoBrasil.ufs[uf], onde = `${uf}`;
     if (!SITUACOES_DO_ESTADUAL.includes(e.situacao)) erro(`${onde}: situação "${e.situacao}" não existe (use ${SITUACOES_DO_ESTADUAL.join(', ')})`);
@@ -144,6 +167,16 @@ export function aplicarEstaduais2027(base, est, conhece) {
     // Quem está na fila de 2026 sem ter jogado o estadual de 2026 chegou por outra via (copa do
     // segundo semestre, torneio de vagas): fica onde está até o resultado de 2027 dessa via entrar.
     const daCopa = new Set(U.copas.flatMap(c => c.ordem)), noEstadualDe2026 = new Set(U.estadual.ordem), filaDe2026 = new Set(novo.serieD.fila[uf].filter(Boolean));
+    const copasDoEstado = new Set([...U.copas.map(c => c.nome), ...((novo.serieD.molde || {})[uf] || []).filter(x => x !== 'e')]);
+    if (e.encerramentoPrevisto !== undefined) {
+      const d = e.encerramentoPrevisto, o = `${onde}: encerramentoPrevisto`;
+      if (!d || typeof d !== 'object') erro(`${o} tem de ser um objeto`);
+      if (d.estadual !== undefined && d.estadual !== null && !DATA.test(d.estadual)) erro(`${o}.estadual tem de ser AAAA-MM-DD`);
+      for (const [nome, v] of Object.entries(d.copas || {})) { if (!copasDoEstado.has(nome)) erro(`${o}: copa "${nome}" não existe nas regras deste estado (${[...copasDoEstado].join(', ') || 'nenhuma'})`); if (!DATA.test(v)) erro(`${o}.copas["${nome}"] tem de ser AAAA-MM-DD`); }
+      if (!Array.isArray(d.fontes) || !d.fontes.length || d.fontes.some(f => !/^https?:\/\//.test(f))) erro(`${o} sem fonte (fontes: endereços das páginas)`);
+      if (!DATA.test(d.conferidoEm || '')) erro(`${o} sem conferidoEm (AAAA-MM-DD)`);
+      datas[uf] = { estadual: d.estadual || null, teto: !!d.teto, copas: d.copas || {}, fontes: d.fontes, conferidoEm: d.conferidoEm, ...(d.obs ? { obs: d.obs } : {}) };
+    }
     const outrasVias = new Map((e.outrasVias || []).map(v => { if (!v || typeof v.clube !== 'string' || typeof v.via !== 'string' || !v.via.trim()) erro(`${onde}: outrasVias pede clube e via`); return [v.clube, v.via]; }));
     if (e.situacao !== 'repete2026') {
       const part = lista(e.participantes, `${onde}: participantes`); part.forEach(n => nomeOk(n, 'participantes'));
@@ -158,6 +191,7 @@ export function aplicarEstaduais2027(base, est, conhece) {
         if (ordem.length !== part.length || ordem.some(n => !dentro.has(n))) erro(`${onde}: a classificação tem de trazer os mesmos clubes de participantes, uma vez cada`);
         const fila = lista(e.filaSerieD, `${onde}: filaSerieD`);
         for (const n of fila) {
+          if (n.startsWith('@')) { if (!copasDoEstado.has(n.slice(1))) erro(`${onde}: "${n}" na fila da Série D não é uma copa deste estado (${[...copasDoEstado].join(', ') || 'nenhuma'})`); continue; }
           nomeOk(n, 'filaSerieD');
           const porFora = (filaDe2026.has(n) && !noEstadualDe2026.has(n)) || daCopa.has(n) || (e.copas || []).some(c => (c.ordem || []).includes(n)) || outrasVias.has(n);
           if (!dentro.has(n) && !porFora) erro(`${onde}: "${n}" está na fila da Série D sem ter jogado o estadual de 2027; se a vaga vem de outra competição, diga qual em outrasVias`);
@@ -167,10 +201,13 @@ export function aplicarEstaduais2027(base, est, conhece) {
     }
     for (const c of e.copas || []) {
       const alvo = U.copas.find(x => x.nome === c.nome);
-      if (!alvo) erro(`${onde}: copa "${c.nome}" não existe nas regras de 2027 deste estado (${U.copas.map(x => x.nome).join(', ') || 'nenhuma'}); se a regra mudou, registre em pendencias`);
+      if (!copasDoEstado.has(c.nome)) erro(`${onde}: copa "${c.nome}" não existe nas regras de 2027 deste estado (${[...copasDoEstado].join(', ') || 'nenhuma'}); se a regra mudou, registre em pendencias`);
       if (c.decidida !== true) erro(`${onde}: copa "${c.nome}" só entra aqui depois de decidida`);
       lista(c.ordem, `${onde}: ordem da ${c.nome}`).forEach(n => nomeOk(n, c.nome));
-      alvo.ordem = c.ordem; alvo.decidida = true;
+      if (alvo) { alvo.ordem = c.ordem; alvo.decidida = true; alvo.de2027 = true; }
+      // quem fica com o lugar da copa na fila da Série D: `paraSerieD`, ou o campeão
+      const paraD = c.paraSerieD ? lista(c.paraSerieD, `${onde}: ${c.nome}, paraSerieD`) : [c.ordem[0]]; paraD.forEach(n => nomeOk(n, `${c.nome}, paraSerieD`));
+      (novo.serieD.copasDecididas ||= {})[`${uf}|${c.nome}`] = paraD;
       if (uf === 'SP' && /Copa Paulista/.test(c.nome)) { const d = lista(c.paraSerieD, 'SP: Copa Paulista, paraSerieD (quem fica com a vaga da Série D)'); d.forEach(n => nomeOk(n, 'paraSerieD')); novo.serieD.copaPaulista = d; }
     }
     porUF[uf] = uf === 'SP' ? 'simulado' : e.situacao;
@@ -185,8 +222,14 @@ export function aplicarEstaduais2027(base, est, conhece) {
     alvo.ordem = r.ordem; alvo.ufs = r.ufs; regionais[nome] = 'encerrado';
   }
   const conta = s => UFS_27.filter(u => porUF[u] === s);
+  let regionaisPrevisto = null;
+  if (est.regionaisPrevisto) {
+    const r = est.regionaisPrevisto;
+    if (!DATA.test(r.fim || '') || !Array.isArray(r.fontes) || !r.fontes.length || !DATA.test(r.conferidoEm || '')) erro('regionaisPrevisto pede fim (AAAA-MM-DD), fontes e conferidoEm');
+    regionaisPrevisto = { fim: r.fim, teto: !!r.teto, fontes: r.fontes, conferidoEm: r.conferidoEm };
+  }
   return { base: novo, resumo: { atualizadoEm: est.atualizadoEm || null, encerrados: conta('encerrado'), emAndamento: conta('em_andamento'), participantes: conta('participantes'), repetem2026: conta('repete2026'), regionaisEncerradas: Object.keys(regionais),
-    copasDecididas: UFS_27.flatMap(u => (est.estados[u].copas || []).map(c => `${c.nome} (${u})`)), pendencias: est.pendencias || [] } };
+    copasDecididas: UFS_27.flatMap(u => (est.estados[u].copas || []).map(c => `${c.nome} (${u})`)), pendencias: est.pendencias || [], datas, regionaisPrevisto } };
 }
 
 export function gerar() {
@@ -397,7 +440,7 @@ export function gerar() {
     finalDaCopa2026 = { pontosAMaisDoCampeao: pend[0].pontosAMaisSeCampeao, finalistas };
   }
   const base2028 = { _obs: 'Gerado por `node scripts/compor2027.mjs` a partir de fontes/base_2028.json (app de 2026) e de fontes/ranking_ano_a_ano.json (jogos da CBF); não editar. Filas e ordens que decidem vagas em 2028 (as de 2026, trocadas pelo resultado de 2027 onde fontes/estaduais_2027.json já o traz) e os pontos de 2023 a 2026 de cada clube no Ranking Nacional de Clubes. Ver engine/ano2028.mjs.', origem: b28.origem,
-    serieD: { cotas: b28.serieD.cotas, fila: Object.fromEntries(Object.entries(b28.serieD.fila).map(([u, f]) => [u, f.map(t => n28(t, u))])), copaPaulista: b28.serieD.copaPaulista.map(t => n28(t, 'SP')) },
+    serieD: { cotas: b28.serieD.cotas, fila: Object.fromEntries(Object.entries(b28.serieD.fila).map(([u, f]) => [u, f.map(t => n28(t, u))])), copaPaulista: b28.serieD.copaPaulista.map(t => n28(t, 'SP')), molde: moldeDaFila(b28.serieD.comoEm2026, b28.serieD.fila) },
     copaDoBrasil: { regionais: b28.copaDoBrasil.regionais.map(r => ({ ...r, ordem: r.ordem.map((t, k) => n28(t, r.ufs[k])) })),
       ufs: Object.fromEntries(Object.entries(b28.copaDoBrasil.ufs).map(([u, U]) => [u, { estadual: { ...U.estadual, ordem: U.estadual.ordem.map(t => n28(t, u)) }, copas: U.copas.map(c => ({ ...c, ordem: c.ordem.map(t => n28(t, u)) })) }])) },
     rankingConferido: rk.conferencia.rnc2026, finalDaCopa2026, ranking };

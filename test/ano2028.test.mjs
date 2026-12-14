@@ -45,19 +45,19 @@ test('2028 fecha: 20, 20, 28 e 96 clubes nas séries, 128 na Copa do Brasil, sei
   for (const x of R.libertadores) { const s = R.sulAmericana.find(y => y.time === x.time); assert.ok(x.p + (s ? s.p : 0) <= 100.01, x.time); }
 });
 
-test('2028, o que a premissa "repete 2026" dá: campeões regionais, cotas dos estados e São Paulo pelo Paulistão simulado', () => {
+test('2028: campeões regionais (repetem 2026), cotas dos estados e São Paulo pelo Paulistão simulado', () => {
   const cb = Object.fromEntries(R.copaDoBrasil.map(x => [x.time, x])), d = Object.fromEntries(R.serieD.map(x => [x.time, x]));
   for (const t of ['Paysandu', 'Anápolis', 'Avaí']) assert.equal(cb[t].p, 100, t + ': campeão regional de 2026 fora da Série A');
   // Copa do Nordeste: Vitória e Fortaleza estão na Série A; a vaga é deles só se caírem, senão é do Sport
   // (e do ABC, quarto de 2026, quando o Sport sobe para a Série A; o ABC também pode levar a vaga de campeão da Série C)
   { const v = cb.Sport.campeao + cb['Vitória'].campeao + cb.Fortaleza.campeao; assert.ok(v > 70 && v <= 100.01 && v + cb.ABC.campeao >= 99.9, 'vaga do Nordeste: ' + v); }
   assert.ok(cb.Sport.campeao > 30 && cb.Flamengo.serieA > 85 && cb.Flamengo.p === 100);
-  // estado com cota 2 e fila estável: os dois primeiros da fila de 2026 entram quase sempre
   const sp = R.estados.find(e => e.uf === 'SP'), ac = R.estados.find(e => e.uf === 'AC');
   assert.ok(sp.D >= 4 && ac.D >= 2, 'cotas: SP 4, AC 2');
-  // São Paulo: a vaga vem do Paulistão simulado, então mais de quatro clubes disputam, e a Copa Paulista de 2026 vale para o São José
+  // São Paulo: a vaga vem do Paulistão simulado, então mais de quatro clubes disputam; a Copa
+  // Paulista de 2027 é sorteada (desde 14/12/2026), e o São José, campeão de 2026, não leva de novo
   assert.ok(R.serieD.filter(x => x.uf === 'SP' && x.estadual > 1).length > 4);
-  assert.ok(d['São José-SP'].p > 80);
+  assert.ok(d['São José-SP'].estadual < 20, 'São José-SP pela vaga do estado: ' + d['São José-SP'].estadual);
   // quem cai da Série C entra pela primeira via; clube da Série A não aparece na Série D
   assert.ok(!d.Flamengo && R.serieD.filter(x => x.caiu > 0).every(x => E.clubes[x.time].serie === 'C'));
   // ranking: Flamengo e Palmeiras no alto, e a posição do meio dentro da faixa
@@ -69,6 +69,30 @@ test('2028, o que a premissa "repete 2026" dá: campeões regionais, cotas dos e
   if (F) { assert.deepEqual(R.rankingBase.finalDaCopa2026, F); assert.equal(F.finalistas.length, 2); perto(F.finalistas[0].pTitulo + F.finalistas[1].pTitulo, 1, 1e-9, 'chances da final'); }
   else assert.equal(R.rankingBase.finalDaCopa2026, null);
   assert.deepEqual(projetar2028(E, { nS: 30, seed: 5 }), projetar2028(E, { nS: 30, seed: 5 }), 'mesma semente, mesmo resultado');
+});
+
+test('atalho dos estaduais (14/12/2026): classificação sorteada, posição e série contam, copas sorteadas, resultado de 2027 fixo', () => {
+  assert.equal(R.atalho.sorteados.length, 26, 'sem resultado de 2027, os 26 estados fora de São Paulo são sorteados'); assert.ok(!R.atalho.sorteados.includes('SP'));
+  const d = Object.fromEntries(R.serieD.map(x => [x.time, x])), est = t => (d[t] ? d[t].estadual : 0);
+  // a vaga do estado se espalha: no Rio, mais de quatro clubes com chance de verdade
+  assert.ok(R.serieD.filter(x => x.uf === 'RJ' && x.estadual > 10).length > 4);
+  // a posição de 2026 conta: o primeiro fora das séries no Carioca de 2026 (Madureira, 4º) contra o último (Maricá, 12º), os dois da Série D de 2027
+  assert.ok(est('Madureira') > est('Maricá') + 5, `Madureira ${est('Madureira')} × Maricá ${est('Maricá')}`);
+  // copas estaduais: campeões mais "clube de fora" somam 100%, e o de fora vale um participante a mais
+  for (const c of R.copasEstaduais) {
+    const soma = c.campeoes.reduce((a, x) => a + x.p, 0) + c.fora; assert.ok(soma <= 100.01 && (c.clubes > 6 || soma > 99.9), `${c.nome}: ${soma}`);
+    perto(c.fora, 100 / (c.clubes + 1), 8, `${c.nome}: clube de fora`);
+  }
+  assert.ok(R.copasEstaduais.some(c => c.nome === 'Copa Paulista') && R.copasEstaduais.some(c => c.nome === 'Copa FGF'), 'as copas da Copa do Brasil e as do molde da Série D');
+  assert.ok(R.semDono.copaDoBrasil < 3, 'a vaga de copa sem campeão nos dados deixou de ficar sem dono: ' + R.semDono.copaDoBrasil);
+  // com o resultado de 2027, o estado sai do sorteio: a fila escrita à mão vale, e o lugar "@" da copa é sorteado
+  const E2 = structuredClone(E), b = E2.base2028;
+  b.estaduais2027 = { ...b.estaduais2027, repetem2026: b.estaduais2027.repetem2026.filter(u => u !== 'RJ'), encerrados: ['RJ'] };
+  b.serieD.fila.RJ = ['Maricá', '@Copa Rio', 'Sampaio Corrêa-RJ', 'Madureira'];
+  const R2 = projetar2028(E2, { nS: 300, seed: 7 }), d2 = Object.fromEntries(R2.serieD.map(x => [x.time, x]));
+  assert.ok(!R2.atalho.sorteados.includes('RJ'));
+  assert.ok(d2['Maricá'].estadual > 80, 'Maricá, primeiro da fila escrita: ' + d2['Maricá'].estadual);
+  assert.ok(d2.Bangu.estadual < 20, 'Bangu, fora da fila escrita, só pela Copa Rio: ' + d2.Bangu.estadual);
 });
 
 test('detalhe de 2028: a distribuição de clubes por estado, a faixa de pontos do ranking e o caminho até a Libertadores', () => {
