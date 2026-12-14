@@ -3,6 +3,9 @@
 
   python3 scripts/coleta/conmebol_wikipedia.py --anos 2022-2026
   python3 scripts/coleta/conmebol_wikipedia.py --anos 2016-2021     (para o ranking da Conmebol)
+  python3 scripts/coleta/conmebol_wikipedia.py --anos 2002-2015 --copas lib --so-equipes
+      só a tabela de equipes de cada edição, em data/conmebol/equipes/<copa>_<ano>.json (14/12/2026:
+      quem jogou a Libertadores, para eval/libertadores.mjs)
 
 Por que a Wikipédia: o portal de jogos da Conmebol recusa a leitura direta e o site
 institucional só entrega os últimos 11 jogos de cada copa (docs/DECISOES.md, sonda de
@@ -312,6 +315,7 @@ if __name__ == '__main__':
     ap.add_argument('--copas', default='lib,sula')
     ap.add_argument('--saida', default=os.path.join(RAIZ, 'data', 'conmebol'))
     ap.add_argument('--amostra', action='store_true', help='imprime trechos do HTML para depuração')
+    ap.add_argument('--so-equipes', action='store_true', help='só a tabela de equipes da página principal')
     a = ap.parse_args()
     a0, a1 = (a.anos.split('-') + [a.anos])[:2]
     falhas = 0
@@ -319,6 +323,8 @@ if __name__ == '__main__':
         for ano in range(int(a0), int(a1) + 1):
             jogos, eqs, paginas, cabs = [], [], [], []
             for papel, titulos in paginas_de(copa, ano):
+                if a.so_equipes and papel != 'principal':
+                    continue
                 html, real = None, None
                 for titulo in titulos:
                     html, real = ler(titulo)
@@ -354,6 +360,18 @@ if __name__ == '__main__':
             if a.amostra:
                 for e in eqs[:3]:
                     print('     ' + json.dumps(e, ensure_ascii=False)[:420])
+            if a.so_equipes:
+                if not eqs:
+                    print(f'::warning::{copa} {ano}: tabela de equipes não encontrada; tabelas: {cabs[:12]}')
+                    falhas += 1
+                    continue
+                destino = os.path.join(a.saida, 'equipes', f'{copa}_{ano}.json')
+                os.makedirs(os.path.dirname(destino), exist_ok=True)
+                with open(destino, 'w', encoding='utf-8') as f:
+                    json.dump({'fonte': 'Wikipédia em inglês (CC BY-SA), API action=parse', 'copa': copa, 'ano': ano, 'paginas': paginas,
+                               'lidoEm': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'equipes': eqs}, f, ensure_ascii=False, indent=1)
+                    f.write('\n')
+                continue
             if not jogos:
                 falhas += 1
                 continue
