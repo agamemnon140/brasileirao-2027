@@ -183,7 +183,9 @@ export function aplicarEstaduais2027(base, est, conhece) {
       const dentro = new Set(part);
       if (e.situacao === 'participantes') {
         if (e.estadual || e.filaSerieD) erro(`${onde}: classificação e fila só entram com situação em_andamento ou encerrado`);
-        U.estadual.ordem = [...U.estadual.ordem.filter(n => dentro.has(n)), ...part.filter(n => !U.estadual.ordem.includes(n))];
+        const novosNoEstadual = part.filter(n => !U.estadual.ordem.includes(n));
+        U.estadual.ordem = [...U.estadual.ordem.filter(n => dentro.has(n)), ...novosNoEstadual];
+        if (novosNoEstadual.length) U.estadual.novos = novosNoEstadual; // não jogaram a 1ª divisão de 2026 (o sorteio dá a nota de "novo")
         const fila = novo.serieD.fila[uf].filter(n => n === null || dentro.has(n) || !noEstadualDe2026.has(n));
         novo.serieD.fila[uf] = [...fila, ...part.filter(n => !fila.includes(n))];
       } else {

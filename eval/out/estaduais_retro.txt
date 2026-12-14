@@ -1,0 +1,55 @@
+# Estaduais: o atalho contra 2026 e a classificação inteira
+
+## 1. Os campeões de 2021 a 2026 (fora São Paulo)
+
+- O campeão repete o do ano anterior: 55 de 119 (46,2%; IC 95% 37,3% a 55,2%).
+- O campeão é o campeão ou o vice do ano anterior: 70 de 108 (64,8%).
+- Em 2026, nos 7 estados com clube da Série A, o campeão foi um deles em 4 (57,1%).
+- Separado: com clube da Série A no ano, o campeão repete 23 de 36 (63,9%); sem, 32 de 83 (38,6%).
+
+## 2. De 2025 para 2026, nos 10 estados com a classificação de 2025
+
+Estados: RJ, BA, MG, RS, PR, PE, GO, PA, ES, PB. Cada um previsto com a nota ajustada nos outros nove.
+
+| Modelo | Spearman médio (ordem esperada × real) | log da chance do campeão real | Brier da vaga do estado (fora da Série A) |
+|---|---|---|---|
+| uniforme | 0,347 | -2,35 (média 9,6%) | 0,227 |
+| repete 2025 | 0,558 | -4,15 (média 40,0%) | 0,313 |
+| atalho de 14/12 | 0,630 | -3,41 (média 28,8%) | 0,190 |
+| classificação inteira (nova) | 0,587 | -1,68 (média 23,5%) | 0,201 |
+
+Por estado (Spearman; chance do campeão real):
+- RJ: atalho 0,62 / 100,0%; nova 0,62 / 30,3% (campeão: Flamengo)
+- BA: atalho 0,71 / 100,0%; nova 0,58 / 48,2% (campeão: Bahia)
+- MG: atalho 0,33 / 0,1%; nova 0,16 / 14,8% (campeão: Cruzeiro)
+- RS: atalho 0,80 / 0,1%; nova 0,76 / 36,8% (campeão: Grêmio)
+- PR: atalho 0,78 / 0,1%; nova 0,77 / 7,4% (campeão: Operário-PR)
+- PE: atalho 0,93 / 35,1%; nova 0,98 / 41,4% (campeão: Sport)
+- GO: atalho 0,52 / 18,7%; nova 0,57 / 16,6% (campeão: Goiás)
+- PA: atalho 0,62 / 0,1%; nova 0,65 / 4,0% (campeão: Paysandu)
+- ES: atalho 0,18 / 10,8%; nova -0,01 / 18,3% (campeão: Porto Vitória)
+- PB: atalho 0,82 / 22,8%; nova 0,78 / 17,7% (campeão: Botafogo-PB)
+
+## 3. A nota da classificação inteira, ajustada nos 10 estados
+
+Nota = z -1,44 · A 2,78 · B 1,43 · C 0,30 · D 0,16 · novo 0,20 (z de 0, o primeiro do ano anterior, a 1, o último; série do ano do estadual; novo = não jogou a 1ª divisão no ano anterior). Mais Gumbel.
+Faixa entre os ajustes sem um estado: z -1,85 a -1,13 · A 2,49 a 3,43 · B 1,01 a 4,20 · C -0,06 a 0,72 · D -0,05 a 0,39 · novo 0,04 a 0,30.
+
+### As variantes, contra 2026 (10 estados) e contra a história dos campeões
+
+| Variante | κ (com Série A / sem) | Spearman | log da chance do campeão real | Brier da vaga | repetição do campeão em 2027 (com / sem Série A) | campeão ou vice de 2026 | retenção das vagas |
+|---|---|---|---|---|---|---|---|
+| nova | 0,00 / 0,00 | 0,587 | -1,68 (média 23,5%) | 0,201 | 27,6% (37,6% / 24,0%) | 48,5% | 57,1% |
+| nova + κ | 1,23 / 0,71 | 0,594 | -1,70 (média 28,9%) | 0,201 | 45,1% (63,4% / 38,4%) | 60,2% | 59,6% |
+| híbrida | 1,51 / 2,21 | 0,629 | -1,80 (média 28,2%) | 0,190 | 45,2% (63,1% / 38,6%) | 59,7% | 59,0% |
+
+Nos dados: repetição do campeão 46,2% (IC 37,3% a 55,2%; com Série A 63,9%, sem 38,6%); campeão ou vice do ano anterior 64,8%; retenção das vagas 55,4%. O atalho de 14/12, para comparar: Spearman 0,630, campeão -3,41, Brier 0,190.
+
+Ruído do sorteio no Spearman (cinco sementes): atalho 0,630 a 0,630; híbrida 0,629 a 0,629; diferença (híbrida − atalho) de -0,001 a -0,001.
+
+Régua (a: Spearman ≥ atalho; b: campeão melhor; c: repetição dentro do IC):
+- nova: a não, b passa, c não → não entra
+- nova + κ: a não, b passa, c passa → não entra
+- híbrida: a não, b passa, c passa → não entra
+
+Pela régua, nenhuma variante substitui o atalho: na ordem, a melhor (a híbrida) fica 0,001 abaixo (0,629 × 0,630), uma diferença que não é ruído do sorteio. Decisão do Claude, para o dono confirmar: a híbrida entra no motor. Ela guarda a ordem e a vaga do estado do atalho (Brier 0,190 × 0,190) e é a única das três que dá chance de título com a repetição do campeão dentro da que se viu nos dois grupos; o atalho dá ao campeão 100% ou 0%.

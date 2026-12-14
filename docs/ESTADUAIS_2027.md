@@ -67,8 +67,8 @@ Situação de cada estado, da menos para a mais informada:
   classificação a partir da de 2026. Nenhum outro campo (só `copas`, se alguma já foi
   decidida, e `encerramentoPrevisto`).
 - `participantes`: a lista de quem joga a 1ª divisão de 2027. A ordem de 2026 fica só com
-  eles e os outros participantes entram no fim; o motor continua sorteando, agora só entre
-  eles.
+  eles e os outros participantes entram no fim (o compor os marca em `estadual.novos`, que o
+  sorteio trata como quem subiu); o motor continua sorteando, agora só entre eles.
 - `em_andamento`: `participantes`, `estadual.ordem` e `filaSerieD` com a classificação do dia.
   Quem já foi eliminado entra na posição final; quem segue vivo, na ordem do momento. É
   premissa também (a parte de cima ainda muda), só que com dado de 2027; o motor para de

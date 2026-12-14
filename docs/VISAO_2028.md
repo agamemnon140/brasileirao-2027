@@ -56,6 +56,13 @@ registro em `docs/DECISOES.md`.
   Paulo, o pote da Copa Paulista é o A1 e o A2 de 2027 fora das Séries A a C.
 - **Conferência fora do ajuste**: de quem vai longe na Série D, quantos têm também a vaga do
   estado. Nos dados, 39% a 48%; no sorteio, 42%; com "repete 2026", 66%.
+- **A tabela inteira (14/12, noite; `eval/estaduais_retro.mjs`)**: os clubes da Série A deixaram
+  de ficar presos no alto. Os lugares deles saem de um sorteio da tabela toda, ajustado nas
+  classificações de 2025 e 2026 de dez estaduais, com um bônus para o campeão de 2026 que o faz
+  repetir como de 2022 a 2026 (64% com clube da Série A no estado, 39% sem); os outros clubes
+  ficam na ordem do atalho. Contra 2026: a ordem acerta como o atalho (0,629 × 0,630) e o
+  campeão real tinha 28% de chance em média. Sai a chance de cada posição em cada estadual
+  (aba "Estaduais 2027").
 
 Desde 03/12/2026 há momentos agendados para isso (pedido do dono): seis datas do calendário
 de 2027 em que o resultado real de cada estadual, copa estadual e copa regional entra em

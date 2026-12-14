@@ -95,6 +95,23 @@ test('atalho dos estaduais (14/12/2026): classificação sorteada, posição e s
   assert.ok(d2.Bangu.estadual < 20, 'Bangu, fora da fila escrita, só pela Copa Rio: ' + d2.Bangu.estadual);
 });
 
+test('estaduais de 2027 (14/12/2026, noite): a classificação inteira, com a Série A sorteada também', () => {
+  assert.equal(R.estaduais2027.length, 27);
+  for (const e of R.estaduais2027) {
+    const t = e.clubes.reduce((a, c) => a + c.campeao, 0); perto(t, 100, 0.5, `${e.uf}: chance de título soma ${t}`);
+    for (const c of e.clubes) perto(c.dist.reduce((a, v) => a + v, 0), 100, 0.5, `${e.uf}, ${c.time}: posições somam 100`);
+  }
+  const rj = R.estaduais2027.find(e => e.uf === 'RJ'), fla = rj.clubes.find(c => c.time === 'Flamengo');
+  assert.equal(rj.como, 'sorteado'); assert.ok(fla.campeao > 40 && fla.campeao < 95, 'Flamengo, campeão de 2026, favorito sem estar preso no alto: ' + fla.campeao);
+  assert.ok(rj.clubes.filter(c => c.campeao >= 5).length >= 3, 'mais de um candidato ao título no Rio');
+  assert.equal(R.estaduais2027.find(e => e.uf === 'SP').como, 'simulado');
+  // o campeão de 2026 repete, na média dos 26 estados, perto do que se viu de 2022 a 2026 (46%)
+  const rep = R.estaduais2027.filter(e => e.uf !== 'SP').map(e => e.clubes.find(c => c.pos2026 === 1).campeao);
+  perto(rep.reduce((a, b) => a + b, 0) / rep.length, 46, 8, 'repetição do campeão');
+  // sem Série A no estado, o sorteio é o do atalho e o favorito é o campeão de 2026 (Amapá: Santos-AP)
+  const ap = R.estaduais2027.find(e => e.uf === 'AP'); assert.equal([...ap.clubes].sort((a, b) => b.campeao - a.campeao)[0].time, 'Santos-AP');
+});
+
 test('detalhe de 2028: a distribuição de clubes por estado, a faixa de pontos do ranking e o caminho até a Libertadores', () => {
   // estados: as chances de cada número de clubes somam 100% e dão a média publicada
   for (const e of R.estados) for (const s of 'ABCD') {

@@ -54,5 +54,7 @@ export function carregarVagas() {
   // cada nome ligado ao ranking como acima. `ordem26[uf]` = índices, do campeão ao último.
   const base = ler('data/2027/base2028.json'), ordem26 = {};
   for (const [uf, U] of Object.entries(base.copaDoBrasil.ufs)) ordem26[uf] = U.estadual.ordem.map(nome => ligar(nome, uf, clubes27[nome]?.uf === uf ? clubes27[nome].cbf : null));
-  return { L, E, div, naCB, pts, rncInicio, conhecido, semNome, ordem26 };
+  // índice de um nome qualquer (ligado ao ranking, ou um clube novo)
+  const indice = (nome, uf) => ligar(nome, uf, clubes27[nome]?.uf === uf ? clubes27[nome].cbf : null);
+  return { L, E, div, naCB, pts, rncInicio, conhecido, semNome, ordem26, indice };
 }

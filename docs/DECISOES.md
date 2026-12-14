@@ -2504,6 +2504,53 @@ Limites: o mesmo τ para todos os estados; sem clube novo (quem sobe da 2ª divi
 da ordem quando a lista de participantes chegar); a classificação parcial (em_andamento) é
 tomada como está, sem sortear quem segue vivo; a regra das copas é de um ano só de dado.
 
+### Estaduais: o teste contra 2026 e a classificação inteira (14/12, 19h a 22h)
+
+Perguntas do dono: "Você chegou a rodar a simulação desse tipo no ano anterior para ver como
+fica? Teria algum lugar no app que eu consigo olhar a chance estimada de cada time? Será que
+não poderia simular a classificação geral também? Ex quem ganha o campeonato carioca?". Depois,
+"Sim" a estender o atalho ao topo da tabela e ao teste completo sobre 2026 com as tabelas de 2025.
+
+**Dados novos.** `data/2027/fontes/estaduais_2025.json`: a classificação geral de 2025 de dez
+estaduais (RJ, BA, MG, RS, PR, PE, GO, PA, ES e PB; Wikipédia em inglês, campeão e vice
+conferidos com a Goal). Os outros 16 ficaram de fora: a página em inglês não existe e a em
+português (cópia de abril de 2025) traz as tabelas como imagem. `campeoes_estaduais.json`:
+campeão e vice de 2021 a 2026 (2021 incompleto).
+
+**Medida (`eval/estaduais_retro.mjs`, régua escrita antes).** Campeões, fora São Paulo: o de um
+ano repete o do anterior em 46% (55 de 119); 64% nos estados com clube da Série A, 39% nos
+outros. De 2025 para 2026, nos dez estados, cada um previsto com a nota ajustada nos outros nove:
+
+| Modelo | Spearman | log da chance do campeão real | Brier da vaga do estado |
+|---|---|---|---|
+| uniforme | 0,347 | −2,35 | 0,227 |
+| repete 2025 | 0,558 | −4,15 | 0,313 |
+| atalho de 14/12 (Série A presa no alto) | 0,630 | −3,41 (100% ou 0%) | 0,190 |
+| tabela inteira (Plackett–Luce) | 0,587 | −1,68 | 0,201 |
+| tabela inteira + bônus do campeão | 0,594 | −1,70 | 0,201 |
+| **híbrida** | **0,629** | **−1,80** | **0,190** |
+
+Híbrida: os lugares dos clubes da Série A saem do sorteio da tabela inteira (nota z −1,44 · A
++2,78 · B +1,43 · C +0,30 · D +0,17 · novo +0,20, mais κ para o campeão anterior); os outros
+clubes ocupam os lugares que sobram na ordem do atalho. κ = 1,51 nos estados com clube da Série
+A e 2,21 nos outros: o campeão de 2026 repete 63% e 39% no sorteio de 2027, como nos dados.
+Retenção das vagas do estado: 59% (55% nos dados).
+
+**Régua e decisão.** A régua pedia Spearman ao menos igual ao do atalho: nenhuma variante passa
+(a híbrida fica 0,001 abaixo, e não é ruído do sorteio). Decisão do Claude, para o dono
+confirmar: a híbrida entra, porque guarda a ordem e a vaga do estado do atalho e é a única que
+dá chance de título com a repetição do campeão como a vista; o atalho dá 100% ou 0%.
+
+**Motor e tela.** `TOPO_ESTADUAIS` em `engine/ano2028.mjs`; a projeção traz `estaduais2027`
+(chance de cada posição por clube, nos 27 estados; São Paulo pelo Paulistão simulado). Área
+2028, aba nova "Estaduais 2027": sem estado, o favorito de cada um; com estado, título, top 4,
+a barra de posições (número ao passar o mouse) e a vaga de 2028 pelo estadual. O compor marca
+em `estadual.novos` quem entra na lista de participantes sem ter jogado a 1ª divisão de 2026.
+
+Limite: em estado com um clube da Série A contra o rival na Série B (Ceará: Fortaleza 91%;
+Rio Grande do Sul), a diferença de série pesa muito e o favorito pode estar exagerado; a nota
+foi ajustada em dez estados e um ano só de mudança de tabela.
+
 ## Ordem do trabalho
 
 1. Feito em 03/12: este registro e a sonda de fontes.
