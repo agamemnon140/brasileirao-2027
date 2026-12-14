@@ -22,6 +22,13 @@
 // desses anos tem intervalo curto), a forma vem da base longa (intervalo = 0,524 × memória, a
 // razão 0,120/0,229 do ajuste de 2007–2025 com Flamengo e Palmeiras) e o ajuste conjunto dá só
 // o nível. A linha "fechamento × fechamento com o G4" é a comparação com o que estava no ar.
+//
+// 14/12/2026, 12h38: o intervalo sai antes de ir ao ar, por decisão do dono. No ajuste de 2022–2026
+// ele deu −0,014 ± 0,097 (só 2026 teve intervalo curto); na Série A de 2022–2026 sozinha, a
+// memória que melhor prevê é 0,32 sem o bônus. Ficam a memória de um ano e o bônus de Flamengo e
+// Palmeiras (Série A 2022–2026: memória 0,16 e bônus 0,25; fora da amostra −0,0018 [−0,0039;
+// +0,0003] contra só memória). O ajuste livre com o intervalo continua impresso, para o registro.
+// Pendência: medir receita ou folha salarial no lugar do bônus por nome.
 import fs from 'node:fs';
 import path from 'node:path';
 import { RAIZ, carregarBrasil } from './lib/dados.mjs';
@@ -33,8 +40,8 @@ import { regraR1, linhaR1, ANOS_ESCOLHA, ANO_CONFIRMA } from './lib/metricas.mjs
 // 11/12/2026: o degrau paulista da Série B sai (eval/paulistas_bc.mjs: o intervalo do coeficiente
 // inclui o zero e a régua R1 não melhora); C, D e sem série ficam.
 const TODOS = [...ANOS_ESCOLHA, ANO_CONFIRMA], ANTES = { ...DESENHO, sp: true, spDivs: ['C', 'D', 'N'], spA: true }, COM_G4 = { ...ANTES, elite: true };
-const fLivre = fitDe(TODOS, { ...ANTES, intervalo: true, flaPal: true }), formaLonga = fLivre.ep[COL.intervalo] > 0.10, FINAL = { ...ANTES, intervalo: formaLonga ? 0.524 : true, flaPal: true };
-console.log(`Intervalo no ajuste livre de 2022–2026: ${fLivre.b[COL.intervalo].toFixed(3)} ± ${fLivre.ep[COL.intervalo].toFixed(3)} (memória ${fLivre.b[COL.memoria.A].toFixed(3)}) → ${formaLonga ? 'forma da base longa (0,524 × memória)' : 'coeficiente próprio'}`);
+const fLivre = fitDe(TODOS, { ...ANTES, intervalo: true, flaPal: true }), FINAL = { ...ANTES, flaPal: true };
+console.log(`Registro: o intervalo no ajuste livre de 2022–2026 dá ${fLivre.b[COL.intervalo].toFixed(3)} ± ${fLivre.ep[COL.intervalo].toFixed(3)} (memória ${fLivre.b[COL.memoria.A].toFixed(3)}); fora do motor desde 14/12, 12h38`);
 const rodar = (v, opt) => Object.fromEntries(TODOS.map(a => [a, preverEstadual(a, v, opt)]));
 const F = rodar(FINAL, { intensidade: INTENSIDADE }), minima = rodar({}), anterior = rodar({ memoria: ['A'], troca: ['subiu|A'], sp: true }), saida = {};
 const l = (n, b, f) => { const r = regraR1(F, b, f); saida[n] = r; console.log(linhaR1(n, r)); };
@@ -43,12 +50,11 @@ l('fechamento × base mínima [todos os jogos]', minima); l('fechamento × base 
 { const g4 = rodar(COM_G4, { intensidade: INTENSIDADE }); l('fechamento × fechamento com o G4 (o que estava no ar até 14/12) [todos os jogos]', g4); l('   idem [Série A]', g4, x => x.jogo.comp === 'A'); }
 for (const [n, f] of [['Série A', 'A'], ['Série B', 'B'], ['Série C', 'C'], ['Série D', 'D'], ['Copa do Brasil', 'CB'], ['Paulistão', 'SP']]) l(`   fechamento × base mínima [${n}]`, minima, x => x.jogo.comp === f);
 const f = fitDe(TODOS, FINAL), c = (j, k = 1) => `${f.b[j] * k >= 0 ? '+' : ''}${(f.b[j] * k).toFixed(3)}`, cb = contextoDe(f.b, 'CB'), sp = contextoDe(f.b, 'SP');
-// o intervalo de 2027: da última rodada da Série A de 2026 à primeira de 2027 (tabela da CBF em data/2027/competicoes.json)
+// o intervalo de 2027, só para o registro: da última rodada da Série A de 2026 à primeira de 2027
 const BR = carregarBrasil(), fim2026 = Math.max(...BR.jogos.filter(g => g.comp === 'A' && g.ano === 2026 && g.rodada === 38).map(g => Date.parse(g.data + 'T12:00:00Z') / 864e5));
 const ini2027 = Date.parse(JSON.parse(fs.readFileSync(path.join(RAIZ, 'data/2027/competicoes.json'), 'utf8')).competicoes.find(c => c.id === 'A').datas.rodadas[0] + 'T12:00:00Z') / 864e5, DIAS_2027 = Math.round(ini2027 - fim2026);
-const gIntervalo = formaLonga ? 0.524 * f.b[COL.memoria.A] : f.b[COL.intervalo];
-saida.intervalo = { livre: [+fLivre.b[COL.intervalo].toFixed(3), +fLivre.ep[COL.intervalo].toFixed(3)], formaDaBaseLonga: formaLonga, dias2027: DIAS_2027 };
-const P = { degrau: Object.fromEntries(Object.entries(COL.nivel).map(([k, j]) => [k, +f.b[j].toFixed(3)])), serieA: { memoria: +f.b[COL.memoria.A].toFixed(3), intervalo: { porCemDias: +gIntervalo.toFixed(3), dias: DIAS_2027 }, flamengoPalmeiras: +f.b[COL.flaPal].toFixed(3), promovido: +f.b[COL.troca['subiu|A']].toFixed(3) },
+saida.intervalo = { livre: [+fLivre.b[COL.intervalo].toFixed(3), +fLivre.ep[COL.intervalo].toFixed(3)], noMotor: false, dias2027: DIAS_2027 };
+const P = { degrau: Object.fromEntries(Object.entries(COL.nivel).map(([k, j]) => [k, +f.b[j].toFixed(3)])), serieA: { memoria: +f.b[COL.memoria.A].toFixed(3), flamengoPalmeiras: +f.b[COL.flaPal].toFixed(3), promovido: +f.b[COL.troca['subiu|A']].toFixed(3) },
   serieB: { g12: +f.b[COL.g12B].toFixed(3), rebaixado: +(f.b[COL.troca['caiu|B']] * 0.5).toFixed(3) }, serieD: { rebaixado: +(f.b[COL.troca['caiu|D']] * 0.5).toFixed(3), estreante: +(f.b[COL.troca['novo|D']] * 0.5).toFixed(3) },
   estado: Object.fromEntries(Object.entries(COL.uf).map(([k, j]) => [k, +(f.b[j] * 0.5).toFixed(3)])), paulista: Object.fromEntries(Object.entries(COL.sp).map(([k, j]) => [k, +f.b[j].toFixed(3)])), descontoSerieANoPaulistao: +f.b[COL.spA].toFixed(3),
   copaDoBrasil: { total: +cb.total.toFixed(2), pesoCasaPelosGols: +cb.pesoCasa.toFixed(3), pesoCasaAdotado: 0.60 }, paulistao: { total: +sp.total.toFixed(2), pesoCasa: +sp.pesoCasa.toFixed(3) }, ridgeUf: f.ridgeUf, jogos: f.jogos };
@@ -69,7 +75,7 @@ P.continentais = { total: +cont.total.toFixed(2), pesoCasa: cont.pesoCasa, pais:
 saida.parametros2027 = P;
 console.log(`\nParâmetros para 2027 (ρ; um ajuste só com ${f.jogos} jogos de 2022–2026; já na intensidade adotada):`);
 console.log(`  degrau da divisão (A = 0): ${Object.entries(P.degrau).map(([k, v]) => `${k === 'N' ? 'sem série' : k} ${v}`).join('  ')}`);
-console.log(`  Série A: memória ${P.serieA.memoria} por ponto por jogo, mais ${P.serieA.intervalo.porCemDias} × (150 − dias)/100 (em 2027, ${P.serieA.intervalo.dias} dias: ${(P.serieA.memoria + P.serieA.intervalo.porCemDias * (150 - P.serieA.intervalo.dias) / 100).toFixed(3)}); Flamengo e Palmeiras ${P.serieA.flamengoPalmeiras}; promovido ${P.serieA.promovido}`);
+console.log(`  Série A: memória ${P.serieA.memoria} por ponto por jogo; Flamengo e Palmeiras ${P.serieA.flamengoPalmeiras}; promovido ${P.serieA.promovido}`);
 console.log(`  Série B: G12 ${P.serieB.g12} (inteiro); rebaixado ${P.serieB.rebaixado} (metade)`);
 console.log(`  Série D: rebaixado ${P.serieD.rebaixado}; estreante ${P.serieD.estreante} (metades)`);
 console.log(`  estado, Série D e sem série (metade): ${Object.entries(P.estado).map(([k, v]) => `${k} ${v}`).join(' ')}`);

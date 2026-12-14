@@ -118,7 +118,7 @@ test('Série D e copas: aviso de projeção sobre projeção em todas as seçõe
   // adversários prováveis: as duas leituras
   const ag = tela({ comp: 'CB', secao: 'matamata', favorito: 'Palmeiras' }), as = tela({ comp: 'CB', secao: 'matamata', favorito: 'Palmeiras', leituraAdv: 'se' });
   assert.ok(ag.includes('Em todas as temporadas') && ag.includes('Se chegar à fase') && ag.includes('contando as em que ele não chega lá') && !ag.includes('Joga a fase em'));
-  assert.ok(as.includes('Só as temporadas em que o Palmeiras chega a cada fase') && as.includes('Joga a fase em 29% das temporadas') && !as.includes('número instável'), 'CB, se chegar: a base de cada fase');
+  assert.ok(as.includes('Só as temporadas em que o Palmeiras chega a cada fase') && as.includes('Joga a fase em 28% das temporadas') && !as.includes('número instável'), 'CB, se chegar: a base de cada fase');
   assert.ok(tela({ comp: 'CB', secao: 'matamata', favorito: 'Capivariano', leituraAdv: 'se' }).includes('poucas, número instável'), 'fase rara: aviso de amostra pequena');
   const cq = tela({ comp: 'C', secao: 'matamata', favorito: 'Guarani', leituraAdv: 'se' });
   assert.ok(cq.includes('a soma passa de 100%'), 'quadrangular: três adversários');

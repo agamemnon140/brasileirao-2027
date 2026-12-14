@@ -54,10 +54,10 @@ test('situação de cada clube: série, de onde veio e G12', () => {
 
 test('força de partida: a regra dá os números do fechamento', () => {
   const rho = t => +rhoDePartida(clubes[t], P).rho.toFixed(3), r3 = x => +x.toFixed(3), D = P.degrau, A = P.serieA;
-  // Série A, desde 14/12 (11h53): campanha de 2026 com a memória pelo intervalo entre os campeonatos
-  // (56 dias até 2027) e o bônus de Flamengo e Palmeiras; o G4 saiu
-  const mem = A.memoria + A.intervalo.porCemDias * (150 - A.intervalo.dias) / 100;
-  assert.equal(A.intervalo.dias, 56); assert.equal(+mem.toFixed(4), +memoriaDaSerieA(P).toFixed(4));
+  // Série A, desde 14/12: campanha de 2026 e o bônus de Flamengo e Palmeiras; o G4 saiu (a memória pelo
+  // intervalo entre os campeonatos chegou a entrar e saiu antes de ir ao ar)
+  const mem = A.memoria;
+  assert.equal(A.intervalo, undefined); assert.equal(memoriaDaSerieA(P), A.memoria);
   assert.equal(clubes.Flamengo.flaPal, true); assert.equal(clubes.Palmeiras.flaPal, true); assert.equal(clubes.Bahia.flaPal, undefined);
   for (const t of Object.keys(clubes)) assert.equal(clubes[t].g4, undefined, `${t}: o G4 saiu de clubes.json`);
   assert.equal(rho('Flamengo'), r3(mem * clubes.Flamengo.dev + A.flamengoPalmeiras));
@@ -82,7 +82,7 @@ test('força de partida: a regra dá os números do fechamento', () => {
   assert.equal(rhoDePartida({ serie: 'C', tipo: 'ficou', uf: 'AC', dev: 0.5 }, P).rho, D.C, 'estado e memória não entram na Série C');
   assert.equal(rhoDePartida({ serie: 'B', tipo: 'caiu', flaPal: true }, P).rho, r3(D.B + P.serieB.rebaixado), 'o bônus não entra fora da Série A');
   // os números do fechamento: G4 fora, memória e o bônus
-  assert.deepEqual(A, { memoria: 0.151, intervalo: { porCemDias: -0.014, dias: 56 }, flamengoPalmeiras: 0.226, promovido: -0.102 });
+  assert.deepEqual(A, { memoria: 0.146, flamengoPalmeiras: 0.226, promovido: -0.102 });
 });
 
 test('Paulistão A1: a tabela publicada é o sorteio, com 4 mandos para cada um e todo time uma vez por rodada', () => {

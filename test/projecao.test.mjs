@@ -40,7 +40,7 @@ test('evolucao.json está em dia e a linha antiga do Paulistão é lida no forma
   const ev = JSON.parse(txt('data/2027/evolucao.json')).competicoes;
   // Paulistão: a de 14/11 (semente antiga), a do fechamento, a de 05/12 (a volta é do clube), a
   // de 11/12 (fechamento refeito sem o degrau paulista da Série B), a de 14/12 (G4 de quatro anos) e
-  // a de 14/12, 11h53 (o G4 sai; memória pelo intervalo e bônus de Flamengo e Palmeiras)
+  // a de 14/12, 12h38 (o G4 sai; bônus de Flamengo e Palmeiras)
   assert.equal(ev.A1.length, 6); assert.ok(ev.A1[0].partida.includes('paulistao-2027'));
   const cols = colunasDe(comps.find(c => c.id === 'A1')), i = 1 + cols.findIndex(c => c.id === 'titulo');
   assert.equal(ev.A1[0].times.Palmeiras[i], 30.47, 'título do Palmeiras na projeção de 14/11');
@@ -49,8 +49,8 @@ test('evolucao.json está em dia e a linha antiga do Paulistão é lida no forma
   for (const id of ['CB', 'LIB', 'SULA', 'A2']) assert.equal(previsoes.filter(x => x.competicao === id).at(-1).config.volta, 'por clube', id);
   // Série A: a primeira previsão (incerteza solta) e a de 04/12, com a incerteza presa
   // e a de 05/12, com o ajuste do time sem objetivo (decisão 5), a de 11/12 (fechamento refeito)
-  // a de 14/12 (G4 de quatro anos na força de partida) e a de 14/12, 11h53 (o G4 sai: memória pelo
-  // intervalo e bônus de Flamengo e Palmeiras)
+  // a de 14/12 (G4 de quatro anos na força de partida) e a de 14/12, 12h38 (o G4 sai: bônus de
+  // Flamengo e Palmeiras)
   assert.equal(ev.A.length, 6);
   const daA = previsoes.filter(x => x.competicao === 'A');
   assert.deepEqual(daA.map(x => x.config.volta ?? 1), [1, 0.95, 0.95, 0.95, 0.95, 0.95]);

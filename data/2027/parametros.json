@@ -1,17 +1,13 @@
 {
- "_obs": "Parâmetros do fechamento de 03/12/2026, refeito em 11/12/2026 sem o degrau paulista da Série B e em 14/12/2026 com o G4 de quatro anos na Série A (que saiu no mesmo dia, trocado pela memória pelo intervalo entre os campeonatos e pelo bônus de Flamengo e Palmeiras) e os degraus dos países refeitos na escala da partida, com a força própria de cada clube estrangeiro pelo ranking da Conmebol, e −0,10 para os de fora do Brasil e da Argentina na Libertadores (docs/DECISOES.md): cópia de eval/out/consolidado.json, campo parametros2027, que sai de `node eval/consolidado.mjs`. Não editar à mão: o teste exige que os dois sejam iguais. Força em ρ (ataque = e^ρ, defesa = e^−ρ).",
+ "_obs": "Parâmetros do fechamento de 03/12/2026, refeito em 11/12/2026 sem o degrau paulista da Série B e em 14/12/2026 com o G4 de quatro anos na Série A (que saiu no mesmo dia, trocado pelo bônus de Flamengo e Palmeiras) e os degraus dos países refeitos na escala da partida, com a força própria de cada clube estrangeiro pelo ranking da Conmebol, e −0,10 para os de fora do Brasil e da Argentina na Libertadores (docs/DECISOES.md): cópia de eval/out/consolidado.json, campo parametros2027, que sai de `node eval/consolidado.mjs`. Não editar à mão: o teste exige que os dois sejam iguais. Força em ρ (ataque = e^ρ, defesa = e^−ρ).",
  "degrau": {
   "B": -0.423,
-  "C": -0.471,
+  "C": -0.472,
   "D": -0.823,
   "N": -1.081
  },
  "serieA": {
-  "memoria": 0.151,
-  "intervalo": {
-   "porCemDias": -0.014,
-   "dias": 56
-  },
+  "memoria": 0.146,
   "flamengoPalmeiras": 0.226,
   "promovido": -0.102
  },
@@ -28,7 +24,7 @@
   "AL": 0.055,
   "AM": -0.023,
   "AP": -0.222,
-  "BA": 0.003,
+  "BA": 0.004,
   "CE": -0.002,
   "DF": 0.196,
   "ES": 0.089,
@@ -76,7 +72,7 @@
   "pais": {
    "ARG": -0.25,
    "BOL": -0.922,
-   "CHI": -0.455,
+   "CHI": -0.454,
    "COL": -0.397,
    "ECU": -0.484,
    "PAR": -0.476,

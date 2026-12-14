@@ -110,10 +110,10 @@ test('memória do ano anterior e o intervalo entre campeonatos (14/12): G passa;
   const gf = M.aoLado['G com Flamengo e Palmeiras']; assert.ok(gf.todo.lo < 0 && gf.de2019a2025.lo < 0 && gf.confirma2026.media < 0);
 });
 
-test('o G4 sai (14/12, 11h53): memória pelo intervalo e bônus de Flamengo e Palmeiras; porteira passa', () => {
-  const C = ler('eval/out/consolidado.json'), PI = ler('eval/out/porteira_intervalo.json');
-  assert.deepEqual(C.intervalo, { livre: [-0.014, 0.097], formaDaBaseLonga: false, dias2027: 56 }, 'pela regra (erro padrão até 0,10), o coeficiente do ajuste');
-  assert.deepEqual(P.serieA, C.parametros2027.serieA); assert.equal(P.serieA.flamengoPalmeiras, 0.226);
+test('o G4 sai (14/12): bônus de Flamengo e Palmeiras; o intervalo ficou fora; porteira passa', () => {
+  const C = ler('eval/out/consolidado.json'), PI = ler('eval/out/porteira_bonus.json');
+  assert.deepEqual(C.intervalo, { livre: [-0.014, 0.097], noMotor: false, dias2027: 56 });
+  assert.deepEqual(P.serieA, C.parametros2027.serieA); assert.deepEqual(P.serieA, { memoria: 0.146, flamengoPalmeiras: 0.226, promovido: -0.102 });
   assert.equal(PI.leitura, true);
   const r = C['fechamento × fechamento com o G4 (o que estava no ar até 14/12) [todos os jogos]']; assert.ok(r.agregado.lo < 0 && r.agregado.hi > 0, 'empate com o G4');
 });

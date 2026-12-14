@@ -13,9 +13,9 @@ import { CFG_MODELO } from './config.mjs';
 
 // Força de partida de um clube. sit: { serie: 'A'|'B'|'C'|'D'|null, tipo: 'ficou'|'caiu'|
 // 'subiu'|'novo'|null, dev: pontos por jogo acima da média da liga no ano anterior, uf, g12,
-// flaPal: Flamengo ou Palmeiras }. Desde 14/12/2026, 11h53, o G4 de quatro anos saiu; a memória da
-// Série A cresce quando o intervalo entre os campeonatos encurta (P.serieA.intervalo) e Flamengo e
-// Palmeiras têm um bônus (P.serieA.flamengoPalmeiras).
+// flaPal: Flamengo ou Palmeiras }. Desde 14/12/2026 o G4 de quatro anos saiu, e Flamengo e
+// Palmeiras têm um bônus (P.serieA.flamengoPalmeiras). P.serieA.intervalo (memória que cresce
+// quando o intervalo entre os campeonatos encurta) é lido se existir; hoje não está no motor.
 // Devolve o ρ e as peças que o compõem, para a tela mostrar de onde o número vem.
 // Clube estrangeiro (sit.pais diferente de BRA): o degrau do país (decisão 10) e, desde
 // 14/12/2026, a força própria pelo ranking da Conmebol (sit.forcaConmebol); a altitude da casa
