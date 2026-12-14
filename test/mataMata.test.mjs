@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { voltaEmBlocos, distribuicaoVolta, vantagemDaIda, mmDe } from '../engine/mataMata.mjs';
+import { voltaEmBlocos, distribuicaoVolta, vantagemDaIda, mmDe, chancesDaIda } from '../engine/mataMata.mjs';
 import { confronto } from '../engine/simulacao.mjs';
 import { calcProbs } from '../engine/core.mjs';
 import { mulberry32 } from '../engine/rng.mjs';
@@ -17,6 +17,8 @@ test('os parâmetros publicados são os dos estudos (ida × e^κ; elástico de q
   assert.equal(MM.elastico.a, +VE.D1_todos.a.toFixed(3));
   assert.equal(MM.elastico.blocos, 18);
   assert.ok(MM.idaGols > 0.85 && MM.idaGols < 0.95 && MM.elastico.a > 0.2 && MM.elastico.a < 0.45);
+  const IE = JSON.parse(fs.readFileSync(new URL('../eval/out/ida_empates.json', import.meta.url), 'utf8')).parametros.todos.I3;
+  assert.equal(MM.idaElastica.gols, +Math.exp(IE.d).toFixed(3)); assert.equal(IE.a, VE.D1_todos.a, 'a ida usa o mesmo elástico da volta');
 });
 
 test('sem elástico, os blocos são o Poisson de hoje', () => {
@@ -51,19 +53,25 @@ test('o sorteio da volta em blocos bate com a distribuição exata', () => {
   assert.ok(Math.abs(s / n - lC) < 0.01, `média ${s / n}`);
 });
 
-test('confronto: a ida tem os gols × idaGols; sem mm, nada muda', () => {
-  const at = Float64Array.from([1, 1]), df = Float64Array.from([1, 1]), gols = { mc: 1.3, mf: 1.0 }, n = 100000;
-  let ida = 0, ida0 = 0;
-  const r = mulberry32(11), r0 = mulberry32(11);
-  for (let i = 0; i < n; i++) { const c = confronto({ melhor: 0, pior: 1, tipo: 'idaVolta', at, df, gols, rnd: r, mm: MM }); ida += c.jogos[0].gc + c.jogos[0].gf; const c0 = confronto({ melhor: 0, pior: 1, tipo: 'idaVolta', at, df, gols, rnd: r0 }); ida0 += c0.jogos[0].gc + c0.jogos[0].gf; }
-  assert.ok(Math.abs(ida / n - 2.3 * MM.idaGols) < 0.03, `ida ${ida / n}`);
+test('confronto: a ida em blocos tem menos gols e mais empates; sem idaElastica, Poisson × idaGols; sem mm, nada muda', () => {
+  const at = Float64Array.from([1, 1]), df = Float64Array.from([1, 1]), gols = { mc: 1.3, mf: 1.0 }, n = 100000, SEM_IE = { idaGols: MM.idaGols, elastico: MM.elastico };
+  let ida = 0, ida0 = 0, ida1 = 0, emp = 0, emp1 = 0;
+  const r = mulberry32(11), r0 = mulberry32(11), r1 = mulberry32(12);
+  for (let i = 0; i < n; i++) {
+    const c = confronto({ melhor: 0, pior: 1, tipo: 'idaVolta', at, df, gols, rnd: r, mm: MM }); ida += c.jogos[0].gc + c.jogos[0].gf; emp += c.jogos[0].gc === c.jogos[0].gf ? 1 : 0;
+    const c1 = confronto({ melhor: 0, pior: 1, tipo: 'idaVolta', at, df, gols, rnd: r1, mm: SEM_IE }); ida1 += c1.jogos[0].gc + c1.jogos[0].gf; emp1 += c1.jogos[0].gc === c1.jogos[0].gf ? 1 : 0;
+    const c0 = confronto({ melhor: 0, pior: 1, tipo: 'idaVolta', at, df, gols, rnd: r0 }); ida0 += c0.jogos[0].gc + c0.jogos[0].gf; }
+  assert.ok(Math.abs(ida1 / n - 2.3 * MM.idaGols) < 0.03, `ida Poisson × idaGols ${ida1 / n}`);
   assert.ok(Math.abs(ida0 / n - 2.3) < 0.03, `ida sem mm ${ida0 / n}`);
+  assert.ok(Math.abs(ida / n - 2.3 * MM.idaGols) < 0.08, `a ida em blocos fica no nível de gols da ida (${ida / n})`);
+  assert.ok(emp / n > emp1 / n + 0.01, `mais empates na ida em blocos: ${emp / n} contra ${emp1 / n}`);
+  const d = chancesDaIda(1.0, 1.3, MM); assert.ok(Math.abs(emp / n - d.pD) < 0.006, `empates ${emp / n} × exato ${d.pD}`);
   // com a ida real, a volta usa o agregado real
   const c = confronto({ melhor: 0, pior: 1, tipo: 'idaVolta', at, df, gols, rnd: mulberry32(3), mm: MM, reais: { ida: [2, 0] } });
   assert.deepEqual([c.jogos[0].gc, c.jogos[0].gf], [2, 0]);
 });
 
-test('vantagem da ida por jogar: distribuição que soma 1, com a ida × idaGols', () => {
+test('vantagem da ida por jogar: distribuição que soma 1, com a ida em blocos', () => {
   const d = vantagemDaIda(1.3, 1.0, MM), s = Object.values(d).reduce((a, b) => a + b, 0);
   assert.ok(Math.abs(s - 1) < 1e-6);
   const e0 = Object.values(vantagemDaIda(1.3, 1.0, null)).reduce((a, b) => a + b, 0); assert.ok(Math.abs(e0 - 1) < 1e-6);
@@ -80,4 +88,59 @@ test('ida real numa copa com a chave na tabela: a força lê o jogo com os gols 
   const d = montarEstado({ clubes, P, comps: [comp], cfg: { mataMata: false, alphas: { conservador: { atk: 0.05, def: 0.08, kElo: 16 } }, defaultAlpha: 'conservador' } });
   assert.equal(contextoDoJogo(comp, d, 'Y', 'X', { comp: 'RECOPA' }).total, 2.2, 'desligado');
   assert.equal(mmDe(d, { mataMata: false }), null);
+});
+
+// ------------------------------------------------------------ placares reais de mata-mata nos formatos de liga
+import { umaTemporada, tiposDasFases } from '../engine/competicoes.mjs';
+const ler = rel => JSON.parse(fs.readFileSync(new URL('../' + rel, import.meta.url), 'utf8'));
+const CL = ler('data/2027/clubes.json').clubes, TODAS = ler('data/2027/competicoes.json').competicoes.filter(c => !c.aguardando), CC = Object.fromEntries(TODAS.map(c => [c.id, c]));
+const EST = montarEstado({ clubes: CL, P, comps: TODAS });
+
+test('Série B: o placar real do playoff decide o confronto; os pênaltis reais decidem o empate', () => {
+  const s0 = umaTemporada(CC.B, EST, 7), [a] = s0.fases; // o par que a temporada 7 sorteia
+  const reais = [{ comp: 'B', fase: 'playoff', casa: a.pior, fora: a.melhor, gc: 0, gf: 3, data: '2027-11-23' }, { comp: 'B', fase: 'playoff', casa: a.melhor, fora: a.pior, gc: 0, gf: 1, data: '2027-11-27' }];
+  const s1 = umaTemporada(CC.B, EST, 7, { reais }), [b] = s1.fases;
+  assert.deepEqual(b.jogos.map(j => [j.casa, j.gc, j.gf, j.real]), [[a.pior, 0, 3, true], [a.melhor, 0, 1, true]]);
+  assert.equal(b.vencedor, a.melhor, '3 a 1 no agregado');
+  // agregado empatado: os pênaltis reais da volta
+  const emp = [{ ...reais[0], gc: 1, gf: 0 }, { ...reais[1], gc: 1, gf: 0, penC: 3, penF: 4 }];
+  const s2 = umaTemporada(CC.B, EST, 7, { reais: emp });
+  assert.equal(s2.fases[0].penaltis, true); assert.equal(s2.fases[0].vencedor, a.pior, 'o visitante da volta ganhou nos pênaltis');
+});
+
+test('Série D: só a ida real; a volta é sorteada a partir do agregado real', () => {
+  const s0 = umaTemporada(CC.D, EST, 3), f2 = s0.fases.find(f => f.fase === 'fase2');
+  const reais = [{ comp: 'D', fase: 'fase2', casa: f2.pior, fora: f2.melhor, gc: 4, gf: 0, data: '2027-06-13' }];
+  for (const seed of [3]) {
+    const s1 = umaTemporada(CC.D, EST, seed, { reais }), c = s1.fases.find(f => f.fase === 'fase2' && f.melhor === f2.melhor && f.pior === f2.pior);
+    assert.ok(c, 'o mesmo par'); assert.deepEqual([c.jogos[0].gc, c.jogos[0].gf, c.jogos[0].real, c.jogos[1].real], [4, 0, true, false]);
+  }
+  // quem decide em casa precisa tirar 4 gols: quase sempre cai, e o elástico o empurra
+  const at = Float64Array.from([1, 1]), df = Float64Array.from([1, 1]), gols = { mc: 1.3, mf: 1.0 }, r = mulberry32(5), n = 20000;
+  let com = 0, sem = 0; for (let i = 0; i < n; i++) { com += confronto({ melhor: 0, pior: 1, tipo: 'idaVolta', at, df, gols, rnd: r, mm: MM, reais: { ida: [4, 0] } }).vencedor === 0 ? 1 : 0; sem += confronto({ melhor: 0, pior: 1, tipo: 'idaVolta', at, df, gols, rnd: r, reais: { ida: [4, 0] } }).vencedor === 0 ? 1 : 0; }
+  assert.ok(com / n < 0.05 && com > sem, `passa ${com / n} com o elástico, ${sem / n} sem`);
+});
+
+test('Série C: placar real do quadrangular entra na tabela do grupo; fase que o formato não tem é erro', () => {
+  const s0 = umaTemporada(CC.C, EST, 5), q = s0.fases[0], j = q.grupos[0].jogos[0];
+  const s1 = umaTemporada(CC.C, EST, 5, { reais: [{ comp: 'C', fase: 'quadrangular', casa: j.casa, fora: j.fora, gc: 7, gf: 0 }] });
+  const k = s1.fases[0].grupos[0].jogos.find(x => x.casa === j.casa && x.fora === j.fora);
+  assert.deepEqual([k.gc, k.gf, k.real], [7, 0, true]);
+  assert.throws(() => umaTemporada(CC.C, EST, 5, { reais: [{ comp: 'C', fase: 'oitavas', casa: j.casa, fora: j.fora, gc: 1, gf: 0 }] }), /não tem/);
+  assert.deepEqual(tiposDasFases(CC.C), { quadrangular: 'grupos', final: 'idaVolta' });
+  assert.deepEqual(tiposDasFases(CC.A1), { quartas: 'unico', semis: 'unico', final: 'idaVolta' });
+});
+
+test('a ida real de um mata-mata das Séries lê a força com os gols × idaGols; o jogo da fase de liga entre os mesmos clubes, não', () => {
+  const [x, y] = CC.D.times, r = [{ comp: 'D', fase: 'fase2', casa: x, fora: y, gc: 1, gf: 1, data: '2027-06-13' }];
+  const e = montarEstado({ clubes: CL, P, comps: TODAS, resultados: r });
+  const base = contextoDoJogo(CC.D, e, x, y, { comp: 'D', fase: 'liga' }).total;
+  assert.ok(Math.abs(contextoDoJogo(CC.D, e, x, y, { comp: 'D', fase: 'fase2' }).total - base * MM.idaGols) < 1e-12, 'ida');
+  assert.equal(contextoDoJogo(CC.D, e, y, x, { comp: 'D', fase: 'fase2' }).total, base, 'a volta');
+});
+
+test('Paulistão: quartas em jogo único com o placar real e os pênaltis reais', () => {
+  const s0 = umaTemporada(CC.A1, EST, 2), q = s0.fases[0];
+  const s1 = umaTemporada(CC.A1, EST, 2, { reais: [{ comp: 'A1', fase: 'quartas', casa: q.melhor, fora: q.pior, gc: 2, gf: 2, penC: 2, penF: 4, data: '2027-02-21' }] }), c = s1.fases[0];
+  assert.deepEqual([c.jogos.length, c.jogos[0].gc, c.jogos[0].gf, c.jogos[0].real, c.penaltis, c.vencedor], [1, 2, 2, true, true, q.pior]);
 });

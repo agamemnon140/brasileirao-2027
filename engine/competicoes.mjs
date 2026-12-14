@@ -18,7 +18,7 @@ import { novaCampanha, faseDeLiga, ordenar, chaves, confronto, probsDoJogo, lamb
 import { turnoEReturno, turnoUnico, sortearMandos } from './sorteio.mjs';
 import { COPAS, prepararCopa, serieD } from './copas.mjs';
 import { diaDe, voltaDasSeries, voltasDe } from './forma.mjs';
-import { mmDe, distribuicaoVolta, vantagemDaIda } from './mataMata.mjs';
+import { mmDe, distribuicaoVolta, vantagemDaIda, indexarDepoisDaLiga, doConfronto, fatorDaIda, chancesDaIda } from './mataMata.mjs';
 
 // ------------------------------------------------------------------------ contexto
 
@@ -27,21 +27,39 @@ import { mmDe, distribuicaoVolta, vantagemDaIda } from './mataMata.mjs';
 // normalizador e com o desconto do clube de Série A, que vale só dentro do estadual e não é
 // força do clube (docs/DECISOES.md, fechamento).
 export function contextoDoJogo(comp, estado, casa, fora, jogo = null) {
-  const c = contextoBase(comp, estado, casa, fora, jogo), f = estado.idaGols && jogo && estado.idas?.has(`${comp.id}|${casa}|${fora}`) ? estado.idaGols : 1;
+  const c = contextoBase(comp, estado, casa, fora, jogo), f = estado.idaGols && jogo && estado.idas?.has(`${comp.id}|${faseDoJogo(comp, jogo)}|${casa}|${fora}`) ? estado.idaGols : 1;
   return f === 1 ? c : { ...c, total: c.total * f };
 }
-// A ida real de um confronto de ida e volta (engine/mataMata.mjs): com os gols esperados × idaGols
-// também na atualização da força, como foi medido. Hoje só as copas com a chave na tabela
-// (Recopa, fases sorteadas da Copa do Brasil) sabem qual jogo real é ida; a Série D, o playoff da
-// B e a final da C ainda não recebem placar de mata-mata.
-function idasDe(comps) {
-  const idas = new Set();
+// As fases depois da fase de liga, por formato, e o tipo de cada uma ('unico' | 'idaVolta' |
+// 'grupos'): são os nomes que um placar real de mata-mata traz no campo `fase`
+// (data/2027/resultados.json). Nas copas, as fases vêm de comp.fases.
+export const FASES_DEPOIS_DA_LIGA = {
+  pontosCorridos: {},
+  acessoComPlayoff: { playoff: 'idaVolta' },
+  quadrangulares: { quadrangular: 'grupos', final: 'idaVolta' },
+  serieD: { fase2: 'idaVolta', fase3: 'idaVolta', oitavas: 'idaVolta', quartas: 'idaVolta', semi: 'idaVolta', acesso: 'idaVolta', final: 'idaVolta' },
+};
+export function tiposDasFases(comp) {
+  if (Array.isArray(comp.fases)) return Object.fromEntries(comp.fases.map(f => [f.id, f.jogos]));
+  if (comp.formato === 'mataMata8') return Object.fromEntries(['quartas', 'semis', 'final'].map(k => [k, comp.fases[k]]));
+  return FASES_DEPOIS_DA_LIGA[comp.formato] || {};
+}
+const faseDoJogo = (comp, g) => g.fase || (Array.isArray(comp.fases) && comp.fases.length === 1 ? comp.fases[0].id : 'liga');
+// A ida real de um confronto de ida e volta (engine/mataMata.mjs) lê a força com os gols ×
+// idaGols, como foi medido. A ida é o primeiro jogo do par na fase, pela tabela (copas com a
+// chave marcada) ou pelos placares reais (mata-matas das Séries B, C e D e do Paulistão): com
+// só um jogo do par jogado numa fase de ida e volta, ele é a ida.
+function idasDe(comps, resultados) {
+  const idas = new Set(), porPar = {};
+  const juntar = (comp, fase, j) => { if (tiposDasFases(comp)[fase] !== 'idaVolta') return; const k = `${comp.id}|${fase}|${[j.casa, j.fora].sort().join('~')}`; ((porPar[k] ||= { comp, fase, jogos: [] }).jogos).push(j); };
   for (const comp of comps) {
-    if (!comp.tabela || !Array.isArray(comp.fases)) continue; // estaduais: fases é um mapa e o mata-mata não está na tabela
-    const iv = new Set(comp.fases.filter(f => f.jogos === 'idaVolta').map(f => f.id)), unica = comp.fases.length === 1;
-    const porPar = {};
-    for (const j of comp.tabela) { const fase = j.fase || (unica ? comp.fases[0].id : null); if (!iv.has(fase)) continue; (porPar[`${fase}|${[j.casa, j.fora].sort().join('~')}`] ||= []).push(j); }
-    for (const v of Object.values(porPar)) if (v.length === 2) { const [ida] = [...v].sort((a, b) => String(a.data).localeCompare(String(b.data))); idas.add(`${comp.id}|${ida.casa}|${ida.fora}`); }
+    if (comp.tabela && Array.isArray(comp.fases)) for (const j of comp.tabela) juntar(comp, faseDoJogo(comp, j), j);
+    for (const g of resultados) if (g.comp === comp.id && !(comp.tabela && Array.isArray(comp.fases))) juntar(comp, faseDoJogo(comp, g), g);
+  }
+  for (const { comp, fase, jogos } of Object.values(porPar)) {
+    const vistos = new Map(); for (const j of jogos) vistos.set(`${j.casa}|${j.fora}`, j); // o mesmo jogo pela tabela e pelo placar conta uma vez
+    const [ida] = [...vistos.values()].sort((a, b) => String(a.data).localeCompare(String(b.data)));
+    idas.add(`${comp.id}|${fase}|${ida.casa}|${ida.fora}`);
   }
   return idas;
 }
@@ -94,7 +112,7 @@ export function montarEstado({ clubes, P, comps, resultados = [], extras = [], c
   // voltaDaSerie: a volta do drift de cada série (a forma é do clube: engine/forma.mjs)
   const estado = { partida, serie, forca, K, clubes, comps: porId, voltaDaSerie: voltaDasSeries(comps), mataMata: P.mataMata || null };
   // a ida real com os gols × idaGols na atualização da força, a menos que o ajuste da tela desligue o mata-mata
-  const mm = mmDe(estado, cfg); if (mm) { estado.idaGols = mm.idaGols; estado.idas = idasDe(comps.filter(c => porId[c.id])); }
+  const mm = mmDe(estado, cfg); if (mm) { estado.idaGols = mm.idaGols; estado.idas = idasDe(comps.filter(c => porId[c.id]), resultados.filter(g => g.gc !== null && g.gf !== null)); }
   estado.previsoes = replay(jogos, forca, g => contextoDoJogo(porId[g.comp], estado, g.casa, g.fora, g), { alpha: cfg.alphas[cfg.defaultAlpha] });
   return estado;
 }
@@ -139,6 +157,10 @@ export function preparar(comp, estado, cfg = CFG_MODELO, reais = []) {
     if (achados !== daLiga.length) throw new Error(`${comp.id}: ${daLiga.length - achados} placar(es) sem jogo correspondente na tabela`);
     rodadaReal = Math.max(...daLiga.map(g => { const j = comp.tabela.find(x => x.casa === g.casa && x.fora === g.fora); return j.rodada; }));
   }
+  // placares reais depois da fase de liga (mata-mata e o quadrangular da Série C), pela fase e
+  // pelo par de clubes: a chave sai da tabela pelo regulamento, e o confronto sorteado de cada
+  // temporada usa o placar real quando o par é o mesmo (engine/mataMata.mjs, doConfronto)
+  const { reaisMM, reaisGrupos } = indexarDepoisDaLiga(comp, idx, reais.filter(g => g.fase && g.fase !== 'liga' && g.gc !== null && g.gf !== null), tiposDasFases(comp));
   const porTime = new Int16Array(n);
   for (const j of jogos || pares) { porTime[j.c ?? j.a]++; porTime[j.f ?? j.b]++; }
   const rodadas = Math.max(...(jogos || pares).map(j => j.r));
@@ -155,7 +177,7 @@ export function preparar(comp, estado, cfg = CFG_MODELO, reais = []) {
     diaDaRodada, diaDaFase, dias: [...diaDaRodada, ...Object.values(diaDaFase)].filter(d => d !== undefined),
     // só com turno e returno em pontos corridos: rodadas = jogos por time, e a ordem dos jogos é a das rodadas
     semObj: jogos && !grupos && semObjDe(comp, cfg) ? { ...semObjDe(comp, cfg), rodadas } : null,
-    mm: mmDe(estado, cfg) };
+    mm: mmDe(estado, cfg), reaisMM, reaisGrupos };
 }
 
 // ------------------------------------------------------------------------- formatos
@@ -170,7 +192,7 @@ const FORMATOS = {
   // com a volta na casa do melhor colocado (formato de 2026, conferido nos quatro jogos do
   // playoff daquele ano).
   acessoComPlayoff(S) {
-    const { ord } = S, C = (m, p) => confronto({ melhor: m, pior: p, tipo: 'idaVolta', at: S.at, df: S.df, gols: S.gols, rnd: S.rnd, registro: S.det?.fases, fase: 'playoff', mm: S.prep.mm });
+    const { ord } = S, C = (m, p) => confronto({ ...doConfronto(S.prep.reaisMM, 'playoff', m, p, 'idaVolta'), tipo: 'idaVolta', at: S.at, df: S.df, gols: S.gols, rnd: S.rnd, registro: S.det?.fases, fase: 'playoff', mm: S.prep.mm });
     const a = C(ord[2], ord[5]), b = C(ord[3], ord[4]);
     return { ev: { titulo: [ord[0]], acesso: [ord[0], ord[1], a.vencedor, b.vencedor] }, cruz: [a, b] };
   },
@@ -183,12 +205,15 @@ const FORMATOS = {
     const T2 = novaCampanha(n), ch2 = chaves(n, S.rndD);
     const jogos = grupos.flatMap((g, gi) => turnoEReturno(g).map(j => ({ c: j.casa, f: j.fora, r: S.rodadas + j.rodada, grupo: gi }))).sort((a, b) => a.r - b.r);
     const reg = S.det ? [] : null;
-    faseDeLiga({ n, jogos, fixos: null, at: S.at, df: S.df, gols: S.gols, sigma: S.sigma, volta: S.volta, base: S.base, rodadaReal: S.rodadaReal, rnd: S.rnd, T: T2, registro: reg, dias: S.prep.diaDaRodada, cur: S.cur });
+    // placares reais do quadrangular, pelo mandante e pelo visitante; o drift não passa pelas rodadas já jogadas
+    const RG = S.prep.reaisGrupos?.quadrangular, fixos = RG ? jogos.map(j => RG.get(`${j.c}|${j.f}`) || null) : null;
+    const rodadaReal = fixos ? Math.max(S.rodadaReal, ...jogos.filter((j, k) => fixos[k]).map(j => j.r)) : S.rodadaReal;
+    faseDeLiga({ n, jogos, fixos, at: S.at, df: S.df, gols: S.gols, sigma: S.sigma, volta: S.volta, base: S.base, rodadaReal, rnd: S.rnd, T: T2, registro: reg, dias: S.prep.diaDaRodada, cur: S.cur });
     const final2 = grupos.map(g => ordenar(T2, g, 'cbf', ch2));
     // a final: decide em casa quem somou mais pontos nas duas fases; no empate, a 1ª fase
     const [x, y] = [final2[0][0], final2[1][0]], tot = i => S.T.P[i] + T2.P[i], pos = i => ord.indexOf(i);
     const [melhor, pior] = tot(x) > tot(y) || (tot(x) === tot(y) && pos(x) < pos(y)) ? [x, y] : [y, x];
-    const fin = confronto({ melhor, pior, tipo: 'idaVolta', at: S.at, df: S.df, gols: S.gols, rnd: S.rnd, fase: 'final', mm: S.prep.mm });
+    const fin = confronto({ ...doConfronto(S.prep.reaisMM, 'final', melhor, pior, 'idaVolta'), tipo: 'idaVolta', at: S.at, df: S.df, gols: S.gols, rnd: S.rnd, fase: 'final', mm: S.prep.mm });
     if (S.det) S.det.fases.push({ fase: 'quadrangulares', grupos: final2.map((o, gi) => ({ ordem: o, pts: o.map(i => T2.P[i]), sg: o.map(i => T2.SG[i]), jogos: reg.filter((j, k) => jogos[k].grupo === gi) })) }, fin);
     const cruz = [fin];
     for (const g of grupos) for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++) cruz.push({ fase: 'quadrangular', melhor: g[i], pior: g[j] });
@@ -202,7 +227,7 @@ const FORMATOS = {
   // ACUMULADAS; final. Na A2 o prêmio é o acesso, que vai para os dois finalistas.
   mataMata8(S) {
     const { ord, T, chave, comp } = S, f = comp.fases;
-    const C = (m, p, tipo, fase) => confronto({ melhor: m, pior: p, tipo, at: S.at, df: S.df, gols: S.gols, rnd: S.rnd, T, registro: S.det?.fases, fase, mm: S.prep.mm });
+    const C = (m, p, tipo, fase) => confronto({ ...doConfronto(S.prep.reaisMM, fase, m, p, tipo), tipo, at: S.at, df: S.df, gols: S.gols, rnd: S.rnd, T, registro: S.det?.fases, fase, mm: S.prep.mm });
     const porCampanha = lista => ordenar(T, lista, 'sorteio', chave);
     const quartas = [0, 1, 2, 3].map(i => C(ord[i], ord[7 - i], f.quartas, 'quartas'));
     const s4 = porCampanha(quartas.map(q => q.vencedor));
@@ -322,12 +347,12 @@ export function umaTemporada(comp, estado, seed, { reais = [], cfg = CFG_MODELO 
 export function jogosComChances(comp, estado, { reais = [], cfg = CFG_MODELO } = {}) {
   const prep = preparar(comp, estado, cfg, reais);
   if (!comp.tabela) return [];
-  // ida e volta (engine/mataMata.mjs): a ida com os gols × idaGols; a volta pelos blocos, com o
+  // ida e volta (engine/mataMata.mjs): a ida com os gols × idaGols, em blocos com o elástico; a volta pelos blocos, com o
   // agregado da ida real ou, sem ela, de todas as idas possíveis
   const mm = prep.mm, par = mm ? paresIdaVolta(comp, prep.jogos) : {}, chanceDe = (j, k) => {
     const g = j.neutro ? prep.neutro : prep.gols, x = par[k];
     if (!x) return probsDoJogo(prep.at0, prep.df0, j.c, j.f, g);
-    if (x.tipo === 'ida') { const gg = (c, f) => { const b = typeof g === 'function' ? g(c, f) : g; return { mc: b.mc * mm.idaGols, mf: b.mf * mm.idaGols }; }; return probsDoJogo(prep.at0, prep.df0, j.c, j.f, gg); }
+    if (x.tipo === 'ida') { const { lC, lF } = lambdas(prep.at0, prep.df0, j.c, j.f, g), f = fatorDaIda(mm); return { lC: lC * f, lF: lF * f, ...chancesDaIda(lC, lF, mm) }; }
     const { lC, lF } = lambdas(prep.at0, prep.df0, j.c, j.f, g), fi = prep.fixos && prep.fixos[x.ida], ji = prep.jogos[x.ida];
     const v = fi ? fi[1] - fi[0] : (() => { const l = lambdas(prep.at0, prep.df0, ji.c, ji.f, g); return vantagemDaIda(l.lC, l.lF, mm); })();
     const d = distribuicaoVolta(lC, lF, v, mm);

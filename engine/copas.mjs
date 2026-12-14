@@ -32,7 +32,7 @@
 import { boxMuller, poissonRandom } from './core.mjs';
 import { novaCampanha, somarJogo, lambdas, ordenar, chaves, confronto, driftDe } from './simulacao.mjs';
 import { diaDe, voltaDoClube } from './forma.mjs';
-import { mmDe } from './mataMata.mjs';
+import { mmDe, doConfronto } from './mataMata.mjs';
 import { embaralhar, turnoEReturno } from './sorteio.mjs';
 
 // ------------------------------------------------------------------------ relógio
@@ -552,7 +552,7 @@ export function serieD(S) {
   if (det) det.grupos = ordens.map((o, g) => ({ nome: `Grupo ${prep.comp.grupos[g].id}`, linhas: o.map(i => ({ i, P: T.P[i], J: T.J[i], V: T.V[i], SG: T.SG[i], GP: T.GP[i] })) }));
   const ev = {}, cruz = [];
   // cada fase são duas rodadas: o drift das duas entra antes da ida
-  const fase = (nome, pares) => { passar(dia[nome]); return pares.map(([m, p]) => { const c = confronto({ melhor: m, pior: p, tipo: 'idaVolta', at, df, gols, rnd, T, registro: det?.fases, fase: nome, mm: prep.mm }); cruz.push(c); return c; }); };
+  const fase = (nome, pares) => { passar(dia[nome]); return pares.map(([m, p]) => { const c = confronto({ ...doConfronto(prep.reaisMM, nome, m, p, 'idaVolta'), tipo: 'idaVolta', at, df, gols, rnd, T, registro: det?.fases, fase: nome, mm: prep.mm }); cruz.push(c); return c; }); };
   const campanha = (a, b) => (ordenar(T, [a, b], 'sorteio', chave)[0] === a ? [a, b] : [b, a]);
   const cruzar = (lista, nome) => { const pares = []; for (let b = 0; b < lista.length; b += 8) for (const [x, y] of CRUZ_8) pares.push(campanha(lista[b + x].vencedor, lista[b + y].vencedor)); return fase(nome, pares); };
   const f2pares = [];
@@ -570,7 +570,7 @@ export function serieD(S) {
   const par = (x, y) => campanha(x, y);
   // semifinais e playoff de acesso são da mesma data: um drift só para os oito
   passar(dia.semi);
-  const jogar = (nome, [m, p]) => { const c = confronto({ melhor: m, pior: p, tipo: 'idaVolta', at, df, gols, rnd, T, registro: det?.fases, fase: nome, mm: prep.mm }); cruz.push(c); return c; };
+  const jogar = (nome, [m, p]) => { const c = confronto({ ...doConfronto(prep.reaisMM, nome, m, p, 'idaVolta'), tipo: 'idaVolta', at, df, gols, rnd, T, registro: det?.fases, fase: nome, mm: prep.mm }); cruz.push(c); return c; };
   const semis = [jogar('semi', par(qf[0].vencedor, qf[1].vencedor)), jogar('semi', par(qf[2].vencedor, qf[3].vencedor))];
   const acesso = [jogar('acesso', par(qf[0].perdedor, qf[1].perdedor)), jogar('acesso', par(qf[2].perdedor, qf[3].perdedor))];
   ev.final = semis.map(c => c.vencedor);

@@ -78,7 +78,11 @@ P.continentais = { total: +cont.total.toFixed(2), pesoCasa: cont.pesoCasa, pais:
 // momento marca × e^(a·t) na volta, em 18 blocos de 5 minutos (eval/volta_elastico.mjs, D1); não
 // passou na R1 e entrou por decisão do dono, como premissa rotulada.
 const VC = JSON.parse(fs.readFileSync(path.join(RAIZ, 'eval', 'out', 'volta_candidatas.json'), 'utf8')), VE = JSON.parse(fs.readFileSync(path.join(RAIZ, 'eval', 'out', 'volta_elastico.json'), 'utf8'));
-P.mataMata = { idaGols: +Math.exp(VC.parametros['2022-2026'].kappa).toFixed(3), elastico: { a: +VE.D1_todos.a.toFixed(3), blocos: 18 } };
+// idaElastica (14/12/2026, 14h52; eval/ida_empates.mjs, I3): a ida também em blocos, com o mesmo
+// elástico; gols = e^δ acerta o nível de gols da ida com ele. Não passou na R1; decisão do dono.
+const IE = JSON.parse(fs.readFileSync(path.join(RAIZ, 'eval', 'out', 'ida_empates.json'), 'utf8')).parametros.todos.I3;
+if (Math.abs(IE.a - VE.D1_todos.a) > 1e-9) throw new Error('consolidado: o elástico da ida (I3) foi ajustado com outro a que o da volta');
+P.mataMata = { idaGols: +Math.exp(VC.parametros['2022-2026'].kappa).toFixed(3), elastico: { a: +VE.D1_todos.a.toFixed(3), blocos: 18 }, idaElastica: { gols: +Math.exp(IE.d).toFixed(3) } };
 saida.parametros2027 = P;
 console.log(`\nParâmetros para 2027 (ρ; um ajuste só com ${f.jogos} jogos de 2022–2026; já na intensidade adotada):`);
 console.log(`  degrau da divisão (A = 0): ${Object.entries(P.degrau).map(([k, v]) => `${k === 'N' ? 'sem série' : k} ${v}`).join('  ')}`);
@@ -89,5 +93,5 @@ console.log(`  estado, Série D e sem série (metade): ${Object.entries(P.estado
 console.log(`  degrau paulista: ${Object.entries(P.paulista).map(([k, v]) => `${k === 'N' ? 'sem série' : k} ${v}`).join('  ')} | desconto do clube de Série A dentro do Paulistão: ${P.descontoSerieANoPaulistao}`);
 console.log(`  estrangeiros (média da Série A = 0): ${Object.entries(P.continentais.pais).map(([k, v]) => `${k} ${v}`).join(' ')} | altitude ${P.continentais.altitudePorKm} por km acima de ${P.continentais.pisoDaAltitude} m | jogo continental entre iguais: ${P.continentais.total} gols, mandante ${P.continentais.pesoCasa}`);
 console.log(`  Copa do Brasil entre iguais: ${P.copaDoBrasil.total} gols (mando pelos gols ${P.copaDoBrasil.pesoCasaPelosGols}; adotado 0,60) | Paulistão entre iguais: ${P.paulistao.total} gols, mandante ${P.paulistao.pesoCasa}`);
-console.log(`  ida e volta: ida com os gols × ${P.mataMata.idaGols}; na volta, quem está atrás no agregado × e^(${P.mataMata.elastico.a}·t) em ${P.mataMata.elastico.blocos} blocos`);
+console.log(`  ida e volta: ida com os gols × ${P.mataMata.idaGols} × ${P.mataMata.idaElastica.gols}; nos dois jogos, quem está atrás no placar do confronto × e^(${P.mataMata.elastico.a}·t) em ${P.mataMata.elastico.blocos} blocos`);
 fs.writeFileSync(path.join(RAIZ, 'eval', 'out', 'consolidado.json'), JSON.stringify(saida, null, 1) + '\n');

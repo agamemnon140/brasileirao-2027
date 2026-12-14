@@ -439,6 +439,9 @@
    "elastico": {
     "a": 0.325,
     "blocos": 18
+   },
+   "idaElastica": {
+    "gols": 0.945
    }
   }
  }
