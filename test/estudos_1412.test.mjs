@@ -69,3 +69,12 @@ test('degrau só na Libertadores e G4 contra o bônus da Libertadores (14/12): n
   assert.equal(G.passa, false); assert.equal(G.passaG4q, false); assert.ok(G.comparacoes['B1 × G4 (a régua)'].todo.lo > 0);
   assert.deepEqual(G.clubes2027.Mirassol, { g4: 1, libertadores2027: false, sai: 0.057, entra: 0, g4q: G.clubes2027.Mirassol.g4q });
 });
+
+test('degrau por fase na Libertadores e só Flamengo e Palmeiras (14/12): nada entra pela régua', () => {
+  const F = ler('eval/out/libertadores_fases.json'), FP = ler('eval/out/flamengo_palmeiras.json');
+  assert.deepEqual(F.dono, { J1: false, J2: true, J3: true, entra: false });
+  const c = n => { const a = F.formas[n].confrontos.porAdversario; return [+(a.BRA.previsto + a.ARG.previsto).toFixed(1), a.BRA.real + a.ARG.real, a.BRA.n + a.ARG.n]; };
+  assert.deepEqual(c('+0,00 / +0,00'), [8.9, 7.5, 30]); assert.deepEqual(c('−0,10 / −0,10'), [7.4, 7.5, 30]); assert.deepEqual(c('−0,10 / −0,20'), [5.8, 7.5, 30]);
+  assert.equal(FP.escolhida, null); assert.equal(FP.comparacoes['FP × G4'].a, false); assert.ok(FP.comparacoes['E3 × G4'].recente.lo > 0);
+  assert.deepEqual(FP.e3[2026], ['Flamengo', 'Palmeiras']);
+});

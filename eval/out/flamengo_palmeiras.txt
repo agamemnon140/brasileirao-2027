@@ -1,0 +1,14 @@
+SÓ FLAMENGO E PALMEIRAS NO LUGAR DO G4 DE QUATRO ANOS?
+
+Coeficientes (2007–2025): G4: mem1 0.179, subiu -0.067, elite4 0.206 · FP: mem1 0.224, subiu -0.093, fp 0.107 · E3: mem1 0.234, subiu -0.094, elite3 0.102 · base: mem1 0.257, subiu -0.101
+E3 escolhe: 2007 — · 2008 Santos, Sao Paulo · 2009 Santos, Sao Paulo · 2010 Sao Paulo · 2011 Sao Paulo · 2012 Sao Paulo · 2013 — · 2014 Fluminense · 2015 Fluminense, Gremio · 2016 — · 2017 Gremio, Sao Paulo · 2018 — · 2019 Corinthians · 2020 Gremio, Palmeiras · 2021 Flamengo, Gremio, Palmeiras, Santos · 2022 Flamengo, Palmeiras · 2023 Flamengo, Palmeiras · 2024 Flamengo, Palmeiras · 2025 Atletico-MG, Flamengo, Palmeiras · 2026 Flamengo, Palmeiras
+
+Brier, jogo a jogo (negativo = a candidata prevê melhor):
+  FP × G4    2007–25 +0.0006 [−0.0002; +0.0015] · melhora em 7 de 19 · 2019–25 +0.0003 [−0.0009; +0.0015] · 2026 −0.0005 [−0.0030; +0.0021] · calibração 0.45 → 0.52 pp
+  E3 × G4    2007–25 +0.0009 [+0.0003; +0.0016] · melhora em 4 de 19 · 2019–25 +0.0010 [+0.0002; +0.0019] · 2026 −0.0005 [−0.0031; +0.0021] · calibração 0.45 → 0.49 pp
+  G4 × base  2007–25 −0.0011 [−0.0019; −0.0003] · melhora em 16 de 19 · 2019–25 −0.0015 [−0.0029; −0.0001] · 2026 −0.0009 [−0.0046; +0.0027] · calibração 0.50 → 0.45 pp
+  FP × base  2007–25 −0.0005 [−0.0010; +0.0001] · melhora em 13 de 19 · 2019–25 −0.0012 [−0.0019; −0.0004] · 2026 −0.0014 [−0.0033; +0.0006] · calibração 0.50 → 0.52 pp
+  E3 × base  2007–25 −0.0001 [−0.0006; +0.0003] · melhora em 11 de 19 · 2019–25 −0.0004 [−0.0013; +0.0004] · 2026 −0.0014 [−0.0033; +0.0006] · calibração 0.50 → 0.49 pp
+
+Régua (melhorar contra o G4): FP (a) NÃO (b) sim (c) sim (d) sim → não passa · E3 (a) NÃO (b) NÃO (c) sim (d) sim → não passa
+→ o G4 fica

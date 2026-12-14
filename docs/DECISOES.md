@@ -2117,6 +2117,39 @@ joga a Libertadores no ano.
   cerca de 1,5 ponto no Brasileirão. Corinthians está em 7º e Mirassol em 11º na projeção, num meio
   de tabela em que do 5º (53,0) ao 17º (47,6) cabem 5,4 pontos.
 
+### Um degrau nos grupos e outro no mata-mata; só Flamengo e Palmeiras (14/12, 10h54)
+
+Perguntas do dono: "e se o corte for 0,1 na fase de grupos e 0,2 no mata-mata?"; e "se pegar só
+Flamengo e Palmeiras e der um boost na previsão desses dois vai performar melhor do que
+selecionar o G4". Réguas em commit antes de rodar. Para simular um degrau só no mata-mata,
+`engine/copas.mjs` ganhou `ajusteMataMata` (opcional; sem ele, nada muda).
+
+**Degrau por fase** (`eval/libertadores_fases.mjs`; prévia junto com os grupos):
+
+| Grupos / mata-mata | Brier, mata-mata 2022–25 | Confrontos 2022–26 contra BRA e ARG: os de fora passam (real 7,5 de 30) | Semis de dez temporadas (real 4) | Final (real 0) | Título dos de fora em 2027 |
+|---|---|---|---|---|---|
+| 0 / 0 (no ar) | — | 8,9 | 11,0 FORA | 4,3 FORA | 16% |
+| −0,10 / −0,10 | +0,0040 [−0,0031; +0,0114] | 7,4 | 7,7 | 2,7 | 9% |
+| −0,10 / −0,20 (do dono) | +0,0130 [−0,0029; +0,0297] | 5,8 | 6,1 | 1,8 | 5% |
+| −0,10 / −0,30 | +0,0253 [+0,0005; +0,0515] | 4,5 | 4,6 | 1,2 | 3% |
+
+- A candidata do dono passa em J2 e J3, mas não em J1: calibração dos jogos da Libertadores 1,42 →
+  1,98 pontos (o limite é +0,5). **Não entra pela régua.**
+- O mata-mata de 2022–2026, confronto a confronto, não pede mais que −0,10: os de fora passaram 7,5
+  vezes em 30 confrontos contra brasileiros e argentinos (empate no agregado conta meio), e o motor
+  dava 8,9 no ar, 7,4 com −0,10 em tudo e 5,8 com −0,20 no mata-mata. O que falta nos de fora em cinco anos está nos grupos (28
+  classificados contra 33,4), e −0,10 já o corrige (30,1). As semis e finais de dez temporadas
+  pedem mais; esse resto vem de 2017–2021, fora do ajuste.
+
+**Só Flamengo e Palmeiras** (`eval/flamengo_palmeiras.mjs`, base longa 2007–2025):
+
+- FP, bônus fixo para os dois em todos os anos (nomes escolhidos hoje): contra o G4, 2019–2025
+  +0,0003 [−0,0009; +0,0015], 2007–2025 +0,0006 [−0,0002; +0,0015], 2026 −0,0005. Não melhora.
+- E3, a mesma ideia como regra (G4 em três dos quatro anos; em 2027, Palmeiras e Flamengo):
+  piora (2019–2025 +0,0010 [+0,0002; +0,0019]).
+- **O G4 fica.** O G4 de uma vez também carrega informação: tirá-lo dos outros clubes custa mais
+  do que o bônus só para os dois ganha.
+
 ## Ordem do trabalho
 
 1. Feito em 03/12: este registro e a sonda de fontes.
