@@ -2290,6 +2290,40 @@ fechasse ao fim de 2027, com o limite por país. A Libertadores de 2028 ainda n�
 tela, a aba Ranking ganha "Mundial 2029". Ao fim de 2027: Estudiantes 93% numa das duas vagas, LDU
 54%, Independiente del Valle 34%, River 10%; campeão de 2027 brasileiro 65%, argentino 27%.
 
+### Copas de 2027: Equador fechado, campeões do Peru e da Bolívia, potes pelo ranking refeito (14/12, 13h13)
+
+Pedido do dono: "pode atualizar os times que jogam a libertadores e sula? Creio que houve
+atualizações. Além disso pode revisar a questão dos potes da Sula?"
+
+- **Classificados.** Equador fechado em 13/12: Aucas 3º (64 pontos) vai à Fase 2 da Libertadores
+  e a LDU Quito, 4ª (63), à Fase 1 da Sul-Americana. Argentina confirmada (River campeão do
+  Clausura; Independiente Rivadavia na Fase 2, Gimnasia na Sul-Americana). Seguem como vaga:
+  Chile 4 (Universidad Católica × Everton, jogo único em 14/12, 20h) e Colômbia (final Santa Fe ×
+  Bucaramanga, volta em 16/12; a quarta da Sul-Americana depende também da Copa BetPlay, até 19/12).
+- **Campeões nacionais de 2026 no ranking.** Peru: Alianza Lima (final de 13/12, nos pênaltis
+  contra o Universitario). Bolívia: Always Ready (liga encerrada em 13/12). Só falta o colombiano
+  do 2º semestre. Com o título, o Alianza passa a Universidad de Chile: 41º e 42º.
+- **Potes pelo ranking refeito.** Antes, só os 50 da projeção da imprensa tinham posição; depois
+  do 50º valia uma ordem montada pela imprensa para a Libertadores, e na Sul-Americana quase toda a
+  Fase 1 ficava sem posição, em ordem sorteada. Agora a posição de todo clube que já pontuou vem do
+  ranking de 2027 refeito dos jogos (`pos2027`), que bate com a projeção nas 50 posições, fora o
+  título peruano. Vaga sem dono na Libertadores: a posição do mais bem colocado dos candidatos,
+  como a imprensa monta os potes. `depois` saiu de `fontes/ranking_conmebol.json`, que fica de
+  conferência (`test/potes.test.mjs`).
+- **Libertadores.** Alianza Lima no pote 2 e Universidad de Chile no 3. Fase 2: o Aucas (114º) não é
+  cabeça de chave; entra o Deportivo Táchira (56º).
+- **Sul-Americana.** A regra conferida com o sorteio de 2026: os 28 que não vêm da Libertadores
+  (12 diretos e 16 da Fase 1) enchem os potes pelo ranking; os 4 eliminados da Fase 3 da
+  Libertadores fecham o pote 4 e podem cair com clube do mesmo país (como o Botafogo em 2026). A
+  Fase 1 é sorteio dentro de cada país, e o mando também. O motor já fazia isso; o texto da tela
+  dizia "terceiros colocados" e foi corrigido. Novo: como os potes só se fecham depois da Fase 1,
+  o motor guarda o pote de cada clube (`pote1` a `pote4` nos eventos) e a tela mostra a chance de
+  cada um em cada pote. Pote 1: Atlético-MG, São Paulo, Corinthians, Estudiantes e Lanús sempre;
+  LDU 81%, Vélez 78%, Cerro Porteño 64%, Barcelona 50%, Bragantino 18% (82% no pote 2).
+- **Efeito.** Sul-Americana: a LDU entra com 5,6% de título; os brasileiros somam 43,3% (eram
+  46,0%) e os argentinos 31,1% (33,2%). Libertadores: brasileiros 64,3% (iguais), argentinos 26,8%
+  (27,6%).
+
 ## Ordem do trabalho
 
 1. Feito em 03/12: este registro e a sonda de fontes.

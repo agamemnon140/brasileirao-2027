@@ -304,19 +304,23 @@ export function gerar() {
   // competições: definição (à mão) + participantes e tabela (daqui)
   const defs = ler('data/2027/definicoes.json').competicoes, nomesDe = s => series[s].map(id => NOMES[id]);
   const times = { A: nomesDe('A'), B: nomesDe('B'), C: nomesDe('C'), D: gruposD.flatMap(g => g.times), CB: Object.values(entradasCB).flat(), LIB: timesLIB, SULA: [...timesSULA, ...timesLIB], SUPER: super_, RECOPA: recopa, A1: sorteio.times, A2: a2.times };
-  // Potes dos sorteios continentais: a posição de cada participante no ranking de clubes da
-  // Conmebol (fontes/ranking_conmebol.json). Só entra quem joga a copa; quem não está na lista
-  // fica sem posição e vai para trás no sorteio. `depois`: quem vem logo atrás das posições
-  // publicadas, numa ordem que só serve para encher os potes (o app não a mostra como posição;
-  // `ate` diz até onde a posição é de verdade).
-  const rkC = ler('data/2027/fontes/ranking_conmebol.json'), posC = new Map(rkC.ranking.map((x, k) => [x[0], k + 1]));
-  if (posC.size !== rkC.ranking.length) throw new Error('compor: nome repetido no ranking da Conmebol');
-  (rkC.depois?.ordem || []).forEach((t, k) => {
-    if (posC.has(t)) throw new Error(`compor: ${t} aparece duas vezes na ordem dos potes (fontes/ranking_conmebol.json)`);
-    if (!clubes[t]) throw new Error(`compor: ${t}, da ordem dos potes, não é clube de nenhuma competição`);
-    posC.set(t, rkC.ranking.length + 1 + k);
-  });
-  const potesDe = (lista, campeao) => ({ fonte: rkC.fonte, publicadoEm: rkC.publicadoEm, ate: rkC.ranking.length, ...(campeao ? { campeao } : {}), ordem: Object.fromEntries(lista.filter(t => posC.has(t)).map(t => [t, posC.get(t)])) });
+  // Potes dos sorteios continentais: a posição de cada participante no Ranking de Clubes da
+  // Conmebol de 2027 refeito dos jogos (fontes/ranking_conmebol_ano_a_ano.json, `pos2027`), que dá
+  // a posição de todo clube que já pontuou, e não só dos 50 da projeção da imprensa
+  // (fontes/ranking_conmebol.json fica como conferência: test/potes.test.mjs). Clube que nunca
+  // pontuou fica sem posição e vai para trás no sorteio, em ordem sorteada. Vaga sem dono: a
+  // posição do mais bem colocado dos `candidatos` (continentais_participantes.json), como a
+  // imprensa monta os potes; sem candidatos, sem posição. Troca pelo ranking oficial quando sair.
+  const rkC = ler('data/2027/fontes/ranking_conmebol.json'), rc = ler('data/2027/fontes/ranking_conmebol_ano_a_ano.json');
+  const posC = new Map(), pos27 = new Map(rc.clubes.filter(c => c.pos2027).map(c => [`${c.nome}|${c.pais}`, c.pos2027]));
+  for (const c of ligarRanking(clubes).lista) if (c.app && c.pos27) posC.set(c.nome, c.pos27);
+  for (const x of [...Object.values(cont.libertadores).flat(), ...Object.values(cont.sulAmericana).flat()]) {
+    if (!x.candidatos) continue;
+    if (!x.vaga) throw new Error(`compor: ${x.nome} tem candidatos e não é vaga`);
+    const p = x.candidatos.map(k => { if (!pos27.has(k)) throw new Error(`compor: candidato ${k}, de ${x.nome}, sem posição no ranking refeito`); return pos27.get(k); });
+    posC.set(x.nome, Math.min(...p));
+  }
+  const potesDe = (lista, campeao) => ({ fonte: 'ranking de 2027 refeito dos jogos', publicadoEm: rc.campeoesLocais2026.lidoEm, ...(campeao ? { campeao } : {}), ordem: Object.fromEntries(lista.filter(t => posC.has(t)).map(t => [t, posC.get(t)])) });
   if (!timesLIB.includes(rkC.campeaoDaLibertadores)) throw new Error(`compor: o campeão da Libertadores (${rkC.campeaoDaLibertadores}) não está na edição de 2027`);
   if (R.campeaoDaLibertadores !== rkC.campeaoDaLibertadores) throw new Error('compor: o campeão da Libertadores da Recopa não bate com o de fontes/ranking_conmebol.json');
   for (const [t, pais] of rkC.ranking) { const c = clubes[t]; if (c && (c.pais || 'BRA') !== pais) throw new Error(`compor: ${t} é de ${c.pais || 'BRA'} aqui e de ${pais} no ranking da Conmebol`); }
@@ -417,9 +421,10 @@ export function gerar() {
 // lista: o que nunca pontuou entra com zero (`novo`).
 const NOME_NO_APP = { // "nome oficial|PAÍS" → nome no app, quando não bate sozinho
   'Atlético Mineiro|BRA': 'Atlético-MG', 'Athletico Paranaense|BRA': 'Athletico-PR', 'Vasco da Gama|BRA': 'Vasco', 'Fortaleza EC|BRA': 'Fortaleza', 'América Mineiro|BRA': 'América-MG',
-  'Atlético Goianiense|BRA': 'Atlético-GO', 'Guarani FC|BRA': 'Guarani', 'Cusco|PER': 'Cusco FC', 'LDU Quito|ECU': 'LDU',
+  'Atlético Goianiense|BRA': 'Atlético-GO', 'Guarani FC|BRA': 'Guarani', 'Cusco|PER': 'Cusco FC',
 };
-function rankingDaConmebol(clubes, competicoes) {
+// Liga cada linha do ranking refeito ao nome do clube no app, quando o app o conhece.
+function ligarRanking(clubes) {
   const rc = ler('data/2027/fontes/ranking_conmebol_ano_a_ano.json');
   const n = x => String(x).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   const doApp = new Map();
@@ -437,6 +442,11 @@ function rankingDaConmebol(clubes, competicoes) {
     fonteDe.set(`${r.nome}|${r.pais}`, c);
     return r;
   });
+  return { rc, lista, fonteDe, usados };
+}
+
+function rankingDaConmebol(clubes, competicoes) {
+  const { rc, lista, fonteDe, usados } = ligarRanking(clubes);
   const jogam = new Set(competicoes.filter(c => c.id === 'LIB' || c.id === 'SULA').flatMap(c => c.times).filter(t => !clubes[t].vaga));
   const novos = [...jogam].filter(t => !usados.has(t));
   for (const t of novos) lista.push({ nome: t, pais: clubes[t].pais || 'BRA', base: 0, pos27: null, app: true, novo: true });

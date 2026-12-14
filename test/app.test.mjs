@@ -112,7 +112,7 @@ test('Série D e copas: aviso de projeção sobre projeção em todas as seçõe
   const cbf = tela({ comp: 'CB', secao: 'classificacao' });
   for (const x of ['Como sai cada confronto', '40 clubes', '60 clubes', '8 clubes', 'a até 800 km', 'regulamento de 2027']) assert.ok(cbf.includes(x), 'CB fases: ' + x);
   const lib = tela({ comp: 'LIB' });
-  for (const x of ['Brasileiros', 'River Plate', 'The Strongest', 'Equador, 3ª vaga', 'Em que posição do grupo cada um termina', 'Passa do grupo: o 2º faz', 'a cada quilômetro que o visitante sobe', 'Boca Juniors']) assert.ok(lib.includes(x), 'LIB: ' + x);
+  for (const x of ['Brasileiros', 'River Plate', 'The Strongest', 'Aucas', 'Em que posição do grupo cada um termina', 'Passa do grupo: o 2º faz', 'a cada quilômetro que o visitante sobe', 'Boca Juniors']) assert.ok(lib.includes(x), 'LIB: ' + x);
   const lt = tela({ comp: 'LIB', secao: 'temporada' });
   assert.ok(lt.includes('Fase de grupos, como saiu no sorteio') && lt.includes('Grupo H') && lt.includes('Fase 2: 8 confrontos') && lt.includes('Os 96 jogos dos grupos'));
   // adversários prováveis: as duas leituras
@@ -286,7 +286,9 @@ test('pedidos de 05/12 (noite): classificação atual, potes, histórico, últim
   assert.ok(d.includes('Grupo A1') && d.includes('Manaus'), 'Série D: um grupo por tabela');
   const lib = tela({ comp: 'LIB', secao: 'classificacao' });
   for (const x of ['Pote 1', 'Pote 4', 'os 4 que passam da Fase 3', 'Palmeiras', 'Quem entra em cada fase']) assert.ok(lib.includes(x), 'Libertadores: ' + x);
-  assert.ok(tela({ comp: 'SULA', secao: 'classificacao' }).includes('Ordem para os potes'), 'Sul-Americana: ordem para os potes');
+  const sp = tela({ comp: 'SULA', secao: 'classificacao' });
+  for (const x of ['Potes prováveis do sorteio dos grupos', 'os 4 eliminados da Fase 3 da Libertadores', 'Pote 1', 'Pote 4', 'LDU Quito', 'com menos de 1%']) assert.ok(sp.includes(x), 'Sul-Americana: ' + x);
+  assert.ok(!sp.includes('terceiros colocados que descem'), 'Sul-Americana: quem desce aos grupos é quem cai na Fase 3');
   assert.ok(tela({ comp: 'CB', secao: 'classificacao' }).includes('5ª fase'), 'Copa do Brasil: fases de entrada');
   const h = tela({ comp: 'A', secao: 'historico' });
   assert.ok(h.includes('Série A de 2026') && h.includes('Flamengo') && h.includes('Campeão'), 'Histórico da Série A');

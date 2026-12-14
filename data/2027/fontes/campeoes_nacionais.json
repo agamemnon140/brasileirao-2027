@@ -1,5 +1,5 @@
 {
- "_obs": "Gerado por `node scripts/fontes/campeoes_nacionais.mjs`; não editar. Modelo de título nacional dos nove países: a chance de um clube é proporcional a exp(forca·√(d + h) + nivel[n]), e \"outro\" é um clube sem título nem ponto nos três anos anteriores e fora das copas do ano. `clubes`: o que se sabe de cada um antes de 2027, [t, r, h, d] = [títulos nacionais com decaimento, pontos nas duas copas da Conmebol de 2024 a 2026 em milhares, coeficiente histórico do ranking de 2026 em milhares, pontos de 2016 a 2026 em milhares com cada ano valendo `decaimentoPontos` do seguinte]. Os títulos de 2026 da Colômbia (2º semestre), do Peru e da Bolívia ainda não entraram.",
+ "_obs": "Gerado por `node scripts/fontes/campeoes_nacionais.mjs`; não editar. Modelo de título nacional dos nove países: a chance de um clube é proporcional a exp(forca·√(d + h) + nivel[n]), e \"outro\" é um clube sem título nem ponto nos três anos anteriores e fora das copas do ano. `clubes`: o que se sabe de cada um antes de 2027, [t, r, h, d] = [títulos nacionais com decaimento, pontos nas duas copas da Conmebol de 2024 a 2026 em milhares, coeficiente histórico do ranking de 2026 em milhares, pontos de 2016 a 2026 em milhares com cada ano valendo `decaimentoPontos` do seguinte]. O título colombiano do 2º semestre de 2026 (final em 16/12) ainda não entrou; os do Peru (Alianza Lima) e da Bolívia (Always Ready) entraram em 14/12.",
  "modelo": "nível e √(pontos + histórico)",
  "decaimento": 0.85,
  "decaimentoPontos": 0.7,
@@ -10,9 +10,9 @@
   "fora das copas"
  ],
  "coeficientes": {
-  "forca": 1.826,
-  "nivel": [0, 0.062, -0.253, -0.563],
-  "outro": 0.823
+  "forca": 1.8,
+  "nivel": [0, 0.072, -0.282, -0.601],
+  "outro": 0.762
  },
  "titulosPorAno": {
   "ARG": 2,
@@ -30,51 +30,51 @@
    2018,
    2026
   ],
-  "titulos": 95,
-  "paisAnos": 79,
-  "perda": 2.078,
-  "acerto": 0.316,
+  "titulos": 97,
+  "paisAnos": 81,
+  "perda": 2.08,
+  "acerto": 0.309,
   "todosIguais": {
    "perda": 2.712,
-   "acerto": 0.063
+   "acerto": 0.062
   },
   "anterior": {
    "modelo": "nível, √pontos e √histórico",
-   "perda": 2.126,
-   "acerto": 0.291
+   "perda": 2.131,
+   "acerto": 0.284
   },
-  "comTitulos": 2.092,
-  "soTitulos": 2.398,
+  "comTitulos": 2.095,
+  "soTitulos": 2.391,
   "descontos": [
    {
     "desconto": 0.5,
-    "perda": 2.077,
-    "acerto": 0.291
+    "perda": 2.08,
+    "acerto": 0.284
    },
    {
     "desconto": 0.6,
-    "perda": 2.077,
-    "acerto": 0.304
+    "perda": 2.079,
+    "acerto": 0.296
    },
    {
     "desconto": 0.7,
-    "perda": 2.078,
-    "acerto": 0.316
+    "perda": 2.08,
+    "acerto": 0.309
    },
    {
     "desconto": 0.8,
-    "perda": 2.084,
-    "acerto": 0.329
+    "perda": 2.085,
+    "acerto": 0.321
    },
    {
     "desconto": 0.9,
-    "perda": 2.097,
-    "acerto": 0.316
+    "perda": 2.098,
+    "acerto": 0.309
    },
    {
     "desconto": 1,
-    "perda": 2.12,
-    "acerto": 0.304
+    "perda": 2.121,
+    "acerto": 0.296
    }
   ],
   "campeoesSemNome": 4
@@ -161,7 +161,7 @@
   "Patriotas|COL": [0, 0, 0, 0.001],
   "Estudiantes de Caracas|VEN": [0, 0, 0, 0.001],
   "Deportivo Cuenca|ECU": [0, 0.21, 0.124, 0.212],
-  "Alianza Lima|PER": [1.197, 0.942, 0.469, 0.758],
+  "Alianza Lima|PER": [2.197, 0.942, 0.469, 0.758],
   "Gimnasia y Esgrima|ARG": [0, 0, 0.06, 0.046],
   "Boston River|URU": [0, 0.328, 0, 0.277],
   "Comerciantes Unidos|PER": [0, 0, 0, 0.001],
@@ -211,7 +211,7 @@
   "Aragua|VEN": [0, 0, 0, 0.018],
   "Atlético Grau|PER": [0, 0.171, 0, 0.121],
   "Vélez Sarsfield|ARG": [0.722, 0.84, 0.927, 1.036],
-  "Always Ready|BOL": [1.227, 0.565, 0.004, 0.492],
+  "Always Ready|BOL": [2.227, 0.565, 0.004, 0.492],
   "River Plate|PAR": [0, 0, 0, 0.043],
   "Huachipato|CHI": [0.614, 0.473, 0.048, 0.283],
   "Deportivo Pasto|COL": [0, 0, 0.005, 0.004],
