@@ -119,8 +119,10 @@ export const VARIAVEIS = {
   mem3: (c, T, ano) => { const k = T[ano - 1].camp[c] && T[ano - 3].camp[c]; return k ? [k.dev, k.dev] : null; },
   fora3: (c, T, ano) => (T[ano - 1].camp[c] && !T[ano - 3].camp[c] ? [1, 1] : null),
   estilo: (c, T, ano) => { const k = T[ano - 1].camp[c]; return k ? [k.estilo / 2, -k.estilo / 2] : null; },
+  // 13/12/2026 (eval/elite.mjs): vezes no G4 nos quatro anos antes do último, de 0 a 1
+  elite4: (c, T, ano) => { let n = 0; for (let y = ano - 5; y <= ano - 2; y++) if (T[y]?.camp[c]?.pos <= 4) n++; return n ? [n / 4, n / 4] : null; },
 };
-export const DESENHOS = { base: ['mem1', 'subiu'], M2: ['mem1', 'subiu', 'mem2', 'fora2'], M3: ['mem1', 'subiu', 'mem2', 'fora2', 'mem3', 'fora3'], E: ['mem1', 'subiu', 'estilo'], 'M2+E': ['mem1', 'subiu', 'mem2', 'fora2', 'estilo'] };
+export const DESENHOS = { base: ['mem1', 'subiu'], G4: ['mem1', 'subiu', 'elite4'], M2: ['mem1', 'subiu', 'mem2', 'fora2'], M3: ['mem1', 'subiu', 'mem2', 'fora2', 'mem3', 'fora3'], E: ['mem1', 'subiu', 'estilo'], 'M2+E': ['mem1', 'subiu', 'mem2', 'fora2', 'estilo'] };
 
 // Ajuste por Poisson nos jogos dos anos de treino, com a força parada o ano inteiro:
 // gols do mandante = exp(mu + casa + ρa[mandante] − ρd[visitante]), e o espelho para o visitante.

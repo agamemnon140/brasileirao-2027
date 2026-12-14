@@ -206,7 +206,8 @@ test('força nas copas: Série A acima da Série D na Copa do Brasil, brasileiro
   assert.ok(x.casa[0] > 80 && x.fora[0] > 65, JSON.stringify(x));
   const [b] = chancesDoClube(C.LIB, estado, 'Flamengo', ['Bolívar']);
   // La Paz tira metade da vantagem, mas o boliviano entra como clube médio do país: o Flamengo segue à frente
-  assert.ok(b.casa[0] > 85 && b.fora[0] < 50 && b.fora[2] > 25, 'em casa, muito favorito; em La Paz, jogo aberto: ' + JSON.stringify(b));
+  // (o Bolívar ganha em casa uma vez em quatro: era 26%, 25% desde que o G4 de quatro anos entrou, em 14/12)
+  assert.ok(b.casa[0] > 85 && b.fora[0] < 50 && b.fora[2] > 22, 'em casa, muito favorito; em La Paz, jogo aberto: ' + JSON.stringify(b));
   const [o] = chancesDoClube(C.LIB, estado, 'Flamengo', ['Olimpia']); assert.ok(o.fora[0] > b.fora[0] && o.casa[0] < b.casa[0], 'fora da altitude, o paraguaio é mais forte em Assunção do que o boliviano seria');
   // placar de copa só entra em jogo da chave sorteada: a simulação recusa em vez de ignorar
   assert.throws(() => simMC(C.CB, estado, { nS: 5, reais: [{ comp: 'CB', casa: 'Baré', fora: 'ABECAT', gc: 1, gf: 0 }] }), /chave sorteada/);

@@ -151,14 +151,53 @@ export function carregarBrasil() {
   // G12: entre os clubes que já jogaram Série A ou B no período, um por padrão
   const grandes = new Set(), elite = [...new Set(Object.values(serieDe).flatMap(o => Object.keys(o).filter(c => o[c] === 'A' || o[c] === 'B')))];
   for (const [re, u] of G12) { const c = elite.filter(id => uf[id] === u && re.test(normNome(nomes[id]))); if (c.length !== 1) throw new Error(`dados: G12 ${re} ${u} casou com ${c.length} clubes`); grandes.add(c[0]); }
+  // G4 da Série A nos quatro anos antes do último (de ano−5 a ano−2), para a força de partida
+  // (eval/elite.mjs, 13/12/2026). A base da CBF começa em 2021; os anos de antes vêm da base
+  // longa da Série A (eval/dados/serie_a_longa.json), com o clube traduzido pelos pontos e gols.
+  const g4 = g4DaSerieA(campanha);
   // Situação do clube ao começar o ano: de onde veio e o que fez no ano anterior.
   const situacao = (clube, ano) => {
     const div = divisao(clube, ano), ant = divisao(clube, ano - 1), ca = campanha[ano - 1] && campanha[ano - 1][clube];
     const tipo = div === 'N' ? 'N' : ant === 'N' ? 'novo' : NIVEL[ant] < NIVEL[div] ? 'caiu' : NIVEL[ant] > NIVEL[div] ? 'subiu' : 'ficou';
     // posAnt e devAnt: posição e desvio na fase de liga do ano anterior, em qualquer série
-    return { div, ant, tipo, dev: tipo === 'ficou' && ca ? ca.dev : 0, uf: uf[clube] || null, posAnt: ca ? ca.pos : null, devAnt: ca ? ca.dev : null, g12: grandes.has(clube) };
+    return { div, ant, tipo, dev: tipo === 'ficou' && ca ? ca.dev : 0, uf: uf[clube] || null, posAnt: ca ? ca.pos : null, devAnt: ca ? ca.dev : null, g12: grandes.has(clube), g4: g4.antes(clube, ano) };
   };
   const jogos = brutos.filter(g => g.data).sort((a, b) => a.data.localeCompare(b.data) || Number(a.idJogo) - Number(b.idJogo));
-  memo = { jogos, semData: brutos.filter(g => !g.data), nomes, uf, serieDe, campanha, divisao, situacao, aliases: al, raiz, grandes };
+  memo = { jogos, semData: brutos.filter(g => !g.data), nomes, uf, serieDe, campanha, divisao, situacao, aliases: al, raiz, grandes, g4 };
   return memo;
+}
+
+// Posições da Série A de cada ano na base longa e a tradução do clube da CBF para o nome de lá.
+// A ordem é a da base longa e a da campanha acima: pontos, saldo, gols pró. A tradução casa,
+// em cada ano de 2021 a 2026, os pontos, gols pró e gols contra de cada clube; tem de casar
+// os vinte, um a um, e o mesmo id não pode virar dois nomes.
+export const G4_ANOS = 4;
+function g4DaSerieA(campanha) {
+  const bruto = JSON.parse(fs.readFileSync(path.join(RAIZ, 'eval', 'dados', 'serie_a_longa.json'), 'utf8')), pos = {}, tabela = {};
+  for (const t of bruto.temporadas) {
+    const c = Object.fromEntries(t.clubes.map(n => [n, { p: 0, gp: 0, gs: 0 }]));
+    for (const [, , i, j, gc, gf] of t.jogos) { const a = c[t.clubes[i]], b = c[t.clubes[j]]; a.gp += gc; a.gs += gf; b.gp += gf; b.gs += gc; if (gc > gf) a.p += 3; else if (gc < gf) b.p += 3; else { a.p++; b.p++; } }
+    const ordem = [...t.clubes].sort((x, y) => c[y].p - c[x].p || (c[y].gp - c[y].gs) - (c[x].gp - c[x].gs) || c[y].gp - c[x].gp);
+    pos[t.ano] = Object.fromEntries(ordem.map((n, k) => [n, k + 1])); tabela[t.ano] = c;
+  }
+  // Dois clubes com os mesmos pontos e gols no mesmo ano (acontece) se resolvem pelos outros anos:
+  // primeiro os casos únicos, depois os empatados com o que já se sabe de cada um.
+  const nomeDe = {}, pendentes = [];
+  for (const [ano, cs] of Object.entries(campanha)) {
+    if (!tabela[ano]) continue;
+    for (const [id, x] of Object.entries(cs).filter(([, y]) => y.serie === 'A')) {
+      const k = Object.entries(tabela[ano]).filter(([, y]) => y.p === x.p && y.gp === x.gp && y.gs === x.gs).map(([n]) => n);
+      if (k.length === 1) { if (nomeDe[id] && nomeDe[id] !== k[0]) throw new Error(`dados: G4 — clube ${id} virou ${nomeDe[id]} e ${k[0]}`); nomeDe[id] = k[0]; }
+      else pendentes.push({ id, ano, k });
+    }
+  }
+  for (const { id, ano, k } of pendentes) {
+    const usados = new Set(Object.entries(nomeDe).filter(([i]) => i !== id).map(([, n]) => n)), r = nomeDe[id] ? k.filter(n => n === nomeDe[id]) : k.filter(n => !usados.has(n));
+    if (r.length !== 1) throw new Error(`dados: G4 — clube ${id} de ${ano} casou com ${r.length} da base longa (${k.join(', ')})`);
+    nomeDe[id] = r[0];
+  }
+  if (new Set(Object.values(nomeDe)).size !== Object.keys(nomeDe).length) throw new Error('dados: G4 — dois clubes da CBF com o mesmo nome na base longa');
+  // vezes no G4 de ano−5 a ano−2; clube que nunca jogou a Série A de 2021 a 2026 não tem nome e conta 0
+  const antes = (clube, ano) => { const n = nomeDe[clube]; if (!n) return 0; let k = 0; for (let y = ano - 1 - G4_ANOS; y <= ano - 2; y++) if (pos[y]?.[n] <= 4) k++; return k; };
+  return { antes, nomeDe, pos };
 }

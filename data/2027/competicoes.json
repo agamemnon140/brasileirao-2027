@@ -3748,9 +3748,9 @@
    "turnos": 1,
    "desempate": "sorteio",
    "gols": {
-    "total": 2.24,
+    "total": 2.23,
     "pesoCasa": 0.563,
-    "descontoSerieA": -0.182
+    "descontoSerieA": -0.188
    },
    "fases": {
     "quartas": "unico",
@@ -4205,9 +4205,9 @@
    "turnos": 1,
    "desempate": "sorteio",
    "gols": {
-    "total": 2.24,
+    "total": 2.23,
     "pesoCasa": 0.563,
-    "descontoSerieA": -0.182
+    "descontoSerieA": -0.188
    },
    "fases": {
     "quartas": "idaVolta",

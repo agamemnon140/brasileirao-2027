@@ -7,6 +7,7 @@
 //                 + memória[divisão] × desvio do clube no ano anterior   (só quem ficou na divisão)
 //                 + ajuste de quem trocou de divisão                     (caiu, subiu, estreia na D)
 //                 + degrau do estado                                     (só Série D e sem série)
+//                 + G4 de quatro anos × vezes no G4 da Série A de ano−5 a ano−2, ÷ 4  (só na Série A)
 //
 // Dentro de uma liga o degrau da divisão se cancela: quem o identifica são os jogos entre
 // divisões, e esses só existem na Copa do Brasil. O "desvio" é pontos por jogo na fase de
@@ -31,6 +32,9 @@ export const COL = {
   // Série B, testes de 03/12: rebaixado separado pela posição na Série A do ano anterior
   // (17º–18º e 19º–20º), inclinação no desvio que o rebaixado teve na A, e clube do G12 na B
   caiuB: { '17-18': n++, '19-20': n++ }, caiuBdev: n++, g12B: n++,
+  // Série A, 14/12/2026 (eval/elite.mjs): vezes no G4 da Série A nos quatro anos antes do último,
+  // de 0 a 1; a memória de um ano continua cuidando do último
+  elite: n++,
 };
 export const P = n;
 export const RIDGES_UF = [10, 30, 100, 300];
@@ -46,6 +50,7 @@ export function xClube(sit, v) {
   else if (COL.troca[kt] !== undefined && vale(v.troca, kt)) x.push([COL.troca[kt], 1]);
   if (kt === 'caiu|B' && v.caiuB === 'desvio' && sit.devAnt !== null) x.push([COL.caiuBdev, sit.devAnt]);
   if (v.g12B && sit.div === 'B' && sit.g12) x.push([COL.g12B, 1]);
+  if (v.elite && sit.div === 'A' && sit.g4) x.push([COL.elite, sit.g4 / 4]);
   // estado: true = só Série D e sem série; ou a lista das divisões em que o degrau do estado vale
   const ufDivs = v.uf === true ? ['D', 'N'] : Array.isArray(v.uf) ? v.uf : null;
   if (ufDivs && ufDivs.includes(sit.div) && sit.uf && COL.uf[sit.uf] !== undefined) x.push([COL.uf[sit.uf], 1]);
@@ -94,6 +99,7 @@ for (const j of Object.values(COL.uf)) GRUPO[j] = 'uf';
 for (const j of Object.values(COL.sp)) GRUPO[j] = 'sp';
 for (const j of [...Object.values(COL.caiuB), COL.caiuBdev]) GRUPO[j] = 'troca|B';
 GRUPO[COL.g12B] = 'g12|B';
+GRUPO[COL.elite] = 'elite|A';
 export const grupoDe = j => GRUPO[j];
 // intensidade: { peça: multiplicador } aplicado ao coeficiente ajustado na hora de montar a
 // força de partida (1 = como ajustado; 0,5 = metade do efeito). O ajuste em si não muda.
