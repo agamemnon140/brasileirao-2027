@@ -50,7 +50,7 @@ test('altitude: La Paz dobra os gols do mandante contra quem vem do nível do ma
   perto(g(0, 2).mc / base.mc, Math.exp(0.37 * 0.84), 'quem mora em Quito sobe só a diferença');
   // o mesmo no replay dos jogos reais
   const c = contextoDoJogo(C.LIB, estado, 'Bolívar', 'Flamengo'), v = contextoDoJogo(C.LIB, estado, 'Flamengo', 'Bolívar'), n = contextoDoJogo(C.LIB, estado, 'Flamengo', 'Bolívar', { neutro: true });
-  assert.ok(c.total > 2.9 && c.pesoCasa > 0.85); assert.deepEqual(v, { total: 2.25, pesoCasa: 0.563, w: 1 }); assert.deepEqual(n, { total: 2.25, pesoCasa: 0.5, w: 1 });
+  assert.ok(c.total > 2.9 && c.pesoCasa > 0.85); assert.deepEqual(v, { total: 2.23, pesoCasa: 0.562, w: 1 }); assert.deepEqual(n, { total: 2.23, pesoCasa: 0.5, w: 1 });
   assert.deepEqual(contextoDoJogo(C.CB, estado, 'Flamengo', 'Bahia'), { total: 2.1, pesoCasa: 0.6, w: 1 });
 });
 

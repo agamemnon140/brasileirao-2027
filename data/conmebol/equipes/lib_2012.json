@@ -1,0 +1,391 @@
+{
+ "fonte": "Wikipédia em inglês (CC BY-SA), API action=parse",
+ "copa": "lib",
+ "ano": 2012,
+ "paginas": [
+  "2012 Copa Libertadores"
+ ],
+ "lidoEm": "2026-12-14T11:43:38Z",
+ "equipes": [
+  {
+   "pais": "Argentina",
+   "associacao": "Argentina 5 berths",
+   "clube": "Vélez Sársfield",
+   "clubeArtigo": "Club Atlético Vélez Sársfield",
+   "ordem": 1,
+   "vaga": "Argentina 1",
+   "entrada": "Second Stage",
+   "metodo": "2011 Clausura champion"
+  },
+  {
+   "pais": "Argentina",
+   "associacao": "Argentina 5 berths",
+   "clube": "Boca Juniors",
+   "clubeArtigo": "Boca Juniors",
+   "ordem": 2,
+   "vaga": "Argentina 2",
+   "entrada": "Second Stage",
+   "metodo": "2011 Apertura champion"
+  },
+  {
+   "pais": "Argentina",
+   "associacao": "Argentina 5 berths",
+   "clube": "Lanús",
+   "clubeArtigo": "Club Atlético Lanús",
+   "ordem": 3,
+   "vaga": "Argentina 3",
+   "entrada": "Second Stage",
+   "metodo": "2011 tournaments aggregate table best non-champion"
+  },
+  {
+   "pais": "Argentina",
+   "associacao": "Argentina 5 berths",
+   "clube": "Godoy Cruz",
+   "clubeArtigo": "Godoy Cruz Antonio Tomba",
+   "ordem": 4,
+   "vaga": "Argentina 4",
+   "entrada": "Second Stage",
+   "metodo": "2011 tournaments aggregate table 2nd best non-champion"
+  },
+  {
+   "pais": "Argentina",
+   "associacao": "Argentina 5 berths",
+   "clube": "Arsenal",
+   "clubeArtigo": "Arsenal de Sarandí",
+   "ordem": 5,
+   "vaga": "Argentina 5",
+   "entrada": "First Stage",
+   "metodo": "2011 Copa Sudamericana best performing team not yet qualified"
+  },
+  {
+   "pais": "Bolivia",
+   "associacao": "Bolivia 3 berths",
+   "clube": "Bolívar",
+   "clubeArtigo": "Club Bolívar",
+   "ordem": 1,
+   "vaga": "Bolivia 1",
+   "entrada": "Second Stage",
+   "metodo": "2011 Adecuación champion"
+  },
+  {
+   "pais": "Bolivia",
+   "associacao": "Bolivia 3 berths",
+   "clube": "The Strongest",
+   "clubeArtigo": "The Strongest",
+   "ordem": 2,
+   "vaga": "Bolivia 2",
+   "entrada": "Second Stage",
+   "metodo": "2011 Apertura champion"
+  },
+  {
+   "pais": "Bolivia",
+   "associacao": "Bolivia 3 berths",
+   "clube": "Real Potosí",
+   "clubeArtigo": "Club Bamin Real Potosí",
+   "ordem": 3,
+   "vaga": "Bolivia 3",
+   "entrada": "First Stage",
+   "metodo": "2011 Adecuación runner-up"
+  },
+  {
+   "pais": "Brazil",
+   "associacao": "Brazil 5+1 berths",
+   "clube": "Santos",
+   "clubeArtigo": "Santos FC",
+   "ordem": 1,
+   "vaga": "Brazil 1",
+   "entrada": "Second Stage",
+   "metodo": "2011 Copa Libertadores de América champion"
+  },
+  {
+   "pais": "Brazil",
+   "associacao": "Brazil 5+1 berths",
+   "clube": "Corinthians",
+   "clubeArtigo": "Sport Club Corinthians Paulista",
+   "ordem": 2,
+   "vaga": "Brazil 2",
+   "entrada": "Second Stage",
+   "metodo": "2011 Campeonato Brasileiro Série A champion"
+  },
+  {
+   "pais": "Brazil",
+   "associacao": "Brazil 5+1 berths",
+   "clube": "Vasco da Gama",
+   "clubeArtigo": "CR Vasco da Gama",
+   "ordem": 3,
+   "vaga": "Brazil 3",
+   "entrada": "Second Stage",
+   "metodo": "2011 Copa do Brasil champion"
+  },
+  {
+   "pais": "Brazil",
+   "associacao": "Brazil 5+1 berths",
+   "clube": "Fluminense",
+   "clubeArtigo": "Fluminense Football Club",
+   "ordem": 4,
+   "vaga": "Brazil 4",
+   "entrada": "Second Stage",
+   "metodo": "2011 Campeonato Brasileiro Série A 3rd place"
+  },
+  {
+   "pais": "Brazil",
+   "associacao": "Brazil 5+1 berths",
+   "clube": "Flamengo",
+   "clubeArtigo": "Clube de Regatas do Flamengo",
+   "ordem": 5,
+   "vaga": "Brazil 5",
+   "entrada": "First Stage",
+   "metodo": "2011 Campeonato Brasileiro Série A 4th place"
+  },
+  {
+   "pais": "Brazil",
+   "associacao": "Brazil 5+1 berths",
+   "clube": "Internacional",
+   "clubeArtigo": "Sport Club Internacional",
+   "ordem": 6,
+   "vaga": "Brazil 6",
+   "entrada": "First Stage",
+   "metodo": "2011 Campeonato Brasileiro Série A 5th place"
+  },
+  {
+   "pais": "Chile",
+   "associacao": "Chile 3 berths",
+   "clube": "Universidad de Chile",
+   "clubeArtigo": "Club Universidad de Chile",
+   "ordem": 1,
+   "vaga": "Chile 1",
+   "entrada": "Second Stage",
+   "metodo": "2011 Apertura champion and 2011 Copa Sudamericana champion"
+  },
+  {
+   "pais": "Chile",
+   "associacao": "Chile 3 berths",
+   "clube": "Universidad Católica",
+   "clubeArtigo": "Club Deportivo Universidad Católica",
+   "ordem": 2,
+   "vaga": "Chile 2",
+   "entrada": "Second Stage",
+   "metodo": "2011 Primera División aggregate table best non-champion"
+  },
+  {
+   "pais": "Chile",
+   "associacao": "Chile 3 berths",
+   "clube": "Unión Española",
+   "clubeArtigo": "Unión Española",
+   "ordem": 3,
+   "vaga": "Chile 3",
+   "entrada": "First Stage",
+   "metodo": "2011 Primera División aggregate table 2nd best non-champion"
+  },
+  {
+   "pais": "Colombia",
+   "associacao": "Colombia 3 berths",
+   "clube": "Atlético Nacional",
+   "clubeArtigo": "Atlético Nacional",
+   "ordem": 1,
+   "vaga": "Colombia 1",
+   "entrada": "Second Stage",
+   "metodo": "2011 Apertura champion"
+  },
+  {
+   "pais": "Colombia",
+   "associacao": "Colombia 3 berths",
+   "clube": "Junior",
+   "clubeArtigo": "Junior de Barranquilla",
+   "ordem": 2,
+   "vaga": "Colombia 2",
+   "entrada": "Second Stage",
+   "metodo": "2011 Finalización champion"
+  },
+  {
+   "pais": "Colombia",
+   "associacao": "Colombia 3 berths",
+   "clube": "Once Caldas",
+   "clubeArtigo": "Once Caldas",
+   "ordem": 3,
+   "vaga": "Colombia 3",
+   "entrada": "First Stage",
+   "metodo": "2011 Primera A aggregate table best non-champion"
+  },
+  {
+   "pais": "Ecuador",
+   "associacao": "Ecuador 3 berths",
+   "clube": "Deportivo Quito",
+   "clubeArtigo": "Sociedad Deportivo Quito",
+   "ordem": 1,
+   "vaga": "Ecuador 1",
+   "entrada": "Second Stage",
+   "metodo": "2011 Serie A champion"
+  },
+  {
+   "pais": "Ecuador",
+   "associacao": "Ecuador 3 berths",
+   "clube": "Emelec",
+   "clubeArtigo": "Club Sport Emelec",
+   "ordem": 2,
+   "vaga": "Ecuador 2",
+   "entrada": "Second Stage",
+   "metodo": "2011 Serie A runner-up"
+  },
+  {
+   "pais": "Ecuador",
+   "associacao": "Ecuador 3 berths",
+   "clube": "El Nacional",
+   "clubeArtigo": "Club Deportivo El Nacional",
+   "ordem": 3,
+   "vaga": "Ecuador 3",
+   "entrada": "First Stage",
+   "metodo": "2011 Serie A 3rd place"
+  },
+  {
+   "pais": "Paraguay",
+   "associacao": "Paraguay 3 berths",
+   "clube": "Olimpia",
+   "clubeArtigo": "Club Olimpia",
+   "ordem": 1,
+   "vaga": "Paraguay 1",
+   "entrada": "Second Stage",
+   "metodo": "2011 Primera División aggregate table best champion"
+  },
+  {
+   "pais": "Paraguay",
+   "associacao": "Paraguay 3 berths",
+   "clube": "Nacional",
+   "clubeArtigo": "Club Nacional",
+   "ordem": 2,
+   "vaga": "Paraguay 2",
+   "entrada": "Second Stage",
+   "metodo": "2011 Primera División aggregate table 2nd best champion"
+  },
+  {
+   "pais": "Paraguay",
+   "associacao": "Paraguay 3 berths",
+   "clube": "Libertad",
+   "clubeArtigo": "Club Libertad",
+   "ordem": 3,
+   "vaga": "Paraguay 3",
+   "entrada": "First Stage",
+   "metodo": "2011 Primera División aggregate table best non-champion"
+  },
+  {
+   "pais": "Peru",
+   "associacao": "Peru 3 berths",
+   "clube": "Juan Aurich",
+   "clubeArtigo": "Juan Aurich",
+   "ordem": 1,
+   "vaga": "Peru 1",
+   "entrada": "Second Stage",
+   "metodo": "2011 Descentralizado champion"
+  },
+  {
+   "pais": "Peru",
+   "associacao": "Peru 3 berths",
+   "clube": "Alianza Lima",
+   "clubeArtigo": "Alianza Lima",
+   "ordem": 2,
+   "vaga": "Peru 2",
+   "entrada": "Second Stage",
+   "metodo": "2011 Descentralizado runner-up"
+  },
+  {
+   "pais": "Peru",
+   "associacao": "Peru 3 berths",
+   "clube": "Sport Huancayo",
+   "clubeArtigo": "Sport Huancayo",
+   "ordem": 3,
+   "vaga": "Peru 3",
+   "entrada": "First Stage",
+   "metodo": "2011 Descentralizado 3rd place"
+  },
+  {
+   "pais": "Uruguay",
+   "associacao": "Uruguay 3 berths",
+   "clube": "Nacional",
+   "clubeArtigo": "Club Nacional de Football",
+   "ordem": 1,
+   "vaga": "Uruguay 1",
+   "entrada": "Second Stage",
+   "metodo": "2010–11 Primera División champion"
+  },
+  {
+   "pais": "Uruguay",
+   "associacao": "Uruguay 3 berths",
+   "clube": "Defensor Sporting",
+   "clubeArtigo": "Defensor Sporting",
+   "ordem": 2,
+   "vaga": "Uruguay 2",
+   "entrada": "Second Stage",
+   "metodo": "2010–11 Primera División runner-up"
+  },
+  {
+   "pais": "Uruguay",
+   "associacao": "Uruguay 3 berths",
+   "clube": "Peñarol",
+   "clubeArtigo": "Peñarol",
+   "ordem": 3,
+   "vaga": "Uruguay 3",
+   "entrada": "First Stage",
+   "metodo": "2010–11 Primera División aggregate table 3rd place"
+  },
+  {
+   "pais": "Venezuela",
+   "associacao": "Venezuela 3 berths",
+   "clube": "Deportivo Táchira",
+   "clubeArtigo": "Deportivo Táchira",
+   "ordem": 1,
+   "vaga": "Venezuela 1",
+   "entrada": "Second Stage",
+   "metodo": "2010–11 Primera División champion"
+  },
+  {
+   "pais": "Venezuela",
+   "associacao": "Venezuela 3 berths",
+   "clube": "Zamora",
+   "clubeArtigo": "Zamora FC",
+   "ordem": 2,
+   "vaga": "Venezuela 2",
+   "entrada": "Second Stage",
+   "metodo": "2010–11 Primera División runner-up"
+  },
+  {
+   "pais": "Venezuela",
+   "associacao": "Venezuela 3 berths",
+   "clube": "Caracas",
+   "clubeArtigo": "Caracas FC",
+   "ordem": 3,
+   "vaga": "Venezuela 3",
+   "entrada": "First Stage",
+   "metodo": "2010–11 Primera División aggregate table best non-finalist"
+  },
+  {
+   "pais": "Mexico",
+   "associacao": "Mexico  3 invitees",
+   "clube": "Guadalajara",
+   "clubeArtigo": "C.D. Guadalajara",
+   "ordem": 1,
+   "vaga": "Mexico 1",
+   "entrada": "Second Stage",
+   "metodo": "2011 Apertura classification phase best eligible team"
+  },
+  {
+   "pais": "Mexico",
+   "associacao": "Mexico  3 invitees",
+   "clube": "Cruz Azul",
+   "clubeArtigo": "Cruz Azul",
+   "ordem": 2,
+   "vaga": "Mexico 2",
+   "entrada": "Second Stage",
+   "metodo": "2011 Apertura classification phase 2nd best eligible team"
+  },
+  {
+   "pais": "Mexico",
+   "associacao": "Mexico  3 invitees",
+   "clube": "UANL",
+   "clubeArtigo": "Tigres de la UANL",
+   "ordem": 3,
+   "vaga": "Mexico 3",
+   "entrada": "First Stage",
+   "metodo": "2011 Apertura classification phase 3rd best eligible team"
+  }
+ ]
+}

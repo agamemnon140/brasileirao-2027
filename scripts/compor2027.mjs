@@ -405,7 +405,7 @@ export function gerar() {
   base2028.conmebol = rankingDaConmebol(clubes, competicoes);
   return {
     base2028,
-    clubes: { _obs: 'Gerado por `node scripts/compor2027.mjs`; não editar. A situação de cada clube ao começar 2027, tirada dos jogos de 2026 da CBF: é o que a regra da força de partida lê (engine/forca.mjs). `dev` = pontos por jogo acima da média da liga em 2026, só para quem ficou na mesma série. `g4` = vezes no G4 da Série A de 2022 a 2025 (só aparece quando é mais que zero; na força, vale para quem joga a Série A).', clubes },
+    clubes: { _obs: 'Gerado por `node scripts/compor2027.mjs`; não editar. A situação de cada clube ao começar 2027, tirada dos jogos de 2026 da CBF: é o que a regra da força de partida lê (engine/forca.mjs). `dev` = pontos por jogo acima da média da liga em 2026, só para quem ficou na mesma série. `g4` = vezes no G4 da Série A de 2022 a 2025 (só aparece quando é mais que zero; na força, vale para quem joga a Série A). `forcaConmebol` = só nos estrangeiros das copas: √(mil pontos nas copas da Conmebol de 2016 a 2026, com desconto, mais o histórico); na vaga sem dono, a média do país.', clubes },
     competicoes: { _obs: 'Gerado por `node scripts/compor2027.mjs` a partir de definicoes.json, dos jogos de 2026 e de fontes/; não editar.', competicoes }
   };
 }
@@ -440,7 +440,27 @@ function rankingDaConmebol(clubes, competicoes) {
   for (const t of novos) lista.push({ nome: t, pais: clubes[t].pais || 'BRA', base: 0, pos27: null, app: true, novo: true });
   const nomes = new Set();
   for (const c of lista) { const k = `${c.nome}|${c.pais}`; if (nomes.has(k)) throw new Error(`compor: ${k} duas vezes no ranking da Conmebol`); nomes.add(k); }
+  forcaConmebol(clubes, lista, fonteDe, jogam);
   return { conferido: rc.conferido, pendentes2026: rc.campeoesLocais2026.pendentes, novos, clubes: lista, nacionais: campeoesNacionais(lista, fonteDe) };
+}
+
+// Força própria de cada estrangeiro das copas de 2027 (14/12/2026, eval/forca_estrangeiros.mjs):
+// √(pontos nas duas copas de 2016 a 2026, cada ano valendo 0,7 do seguinte, mais o histórico do
+// ranking de 2026), em milhares, de fontes/campeoes_nacionais.json. Clube sem ponto nem histórico
+// fica sem o campo (vale o degrau do país). A vaga ainda sem dono leva a média dos clubes do
+// mesmo país já classificados para as copas de 2027.
+function forcaConmebol(clubes, lista, fonteDe, jogam) {
+  const M = ler('data/2027/fontes/campeoes_nacionais.json'), porPais = {};
+  for (const c of lista) {
+    if (!c.app || c.pais === 'BRA' || !jogam.has(c.nome)) continue;
+    const f = fonteDe.get(`${c.nome}|${c.pais}`), k = f?.nosJogos && M.clubes[`${f.nosJogos}|${c.pais}`], v = k ? Math.sqrt(k[3] + k[2]) : 0;
+    (porPais[c.pais] ||= []).push(v);
+    if (v > 0) clubes[c.nome].forcaConmebol = +v.toFixed(3);
+  }
+  for (const [nome, c] of Object.entries(clubes)) if (c.vaga && c.pais && c.pais !== 'BRA') {
+    const vs = porPais[c.pais]; if (!vs?.length) throw new Error(`compor: vaga de ${c.pais} sem clube do país para a força média`);
+    c.forcaConmebol = +(vs.reduce((s, x) => s + x, 0) / vs.length).toFixed(3);
+  }
 }
 
 // A chance de cada clube ganhar o campeonato nacional do seu país em 2027, pelo modelo de

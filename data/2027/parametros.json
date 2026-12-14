@@ -1,5 +1,5 @@
 {
- "_obs": "Parâmetros do fechamento de 03/12/2026, refeito em 11/12/2026 sem o degrau paulista da Série B e em 14/12/2026 com o G4 de quatro anos na Série A (docs/DECISOES.md): cópia de eval/out/consolidado.json, campo parametros2027, que sai de `node eval/consolidado.mjs`. Não editar à mão: o teste exige que os dois sejam iguais. Força em ρ (ataque = e^ρ, defesa = e^−ρ).",
+ "_obs": "Parâmetros do fechamento de 03/12/2026, refeito em 11/12/2026 sem o degrau paulista da Série B e em 14/12/2026 com o G4 de quatro anos na Série A e os degraus dos países refeitos na escala dele, com a força própria de cada clube estrangeiro pelo ranking da Conmebol (docs/DECISOES.md): cópia de eval/out/consolidado.json, campo parametros2027, que sai de `node eval/consolidado.mjs`. Não editar à mão: o teste exige que os dois sejam iguais. Força em ρ (ataque = e^ρ, defesa = e^−ρ).",
  "degrau": {
   "B": -0.39,
   "C": -0.438,
@@ -67,20 +67,21 @@
  "ridgeUf": 10,
  "jogos": 9361,
  "continentais": {
-  "total": 2.25,
-  "pesoCasa": 0.563,
+  "total": 2.23,
+  "pesoCasa": 0.562,
   "pais": {
-   "ARG": -0.048,
-   "BOL": -0.803,
-   "CHI": -0.335,
-   "COL": -0.251,
-   "ECU": -0.273,
-   "PAR": -0.304,
-   "PER": -0.484,
-   "URU": -0.286,
-   "VEN": -0.636
+   "ARG": -0.215,
+   "BOL": -0.888,
+   "CHI": -0.419,
+   "COL": -0.361,
+   "ECU": -0.45,
+   "PAR": -0.444,
+   "PER": -0.575,
+   "URU": -0.428,
+   "VEN": -0.676
   },
-  "altitudePorKm": 0.37,
+  "forcaConmebol": 0.164,
+  "altitudePorKm": 0.38,
   "pisoDaAltitude": 1500
  }
 }

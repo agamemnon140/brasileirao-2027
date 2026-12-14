@@ -1910,6 +1910,140 @@ e Colômbia × Equador de 0,62% para 0,42%.
 Junto: o Paulistão entre iguais passa de 2,24 para 2,23 gols (`data/2027/definicoes.json`
 acompanha o fechamento); o registro de previsões ganha uma linha por competição.
 
+### A Libertadores como medida de receita (14/12, 08h41)
+
+Sugestão do dono, ao aprovar o G4 de quatro anos no motor: "uma alternativa seria ver quais
+times classificaram para a Libertadores, que é uma fonte extra de renda e justificaria essa
+performance melhorada". Estudo em `eval/libertadores.mjs`, régua P escrita antes de rodar.
+
+- **Dados.** Brasileiros na Libertadores de 2007 a 2026: de 2016 em diante, das copas já lidas;
+  de 2007 a 2015, a tabela de equipes de cada edição na Wikipédia, coletada agora
+  (`data/conmebol/equipes/`, `conmebol_wikipedia.py --so-equipes`). De 2002 a 2006 a página
+  não tem essa tabela; por isso a medida de quatro anos só existe de 2011 em diante.
+- **Candidatas, contra o motor no ar (com o G4):**
+
+  | | Período | Diferença de Brier | Anos que melhoram | 2026 | Passa? |
+  |---|---|---|---|---|---|
+  | L1, joga a Libertadores no ano, somada | 2007–2025 | +0,0000 [−0,0001; +0,0001] | 9 de 19 | +0,0000 | não |
+  | L2, vezes na Libertadores nos 4 anos anteriores, somada | 2011–2025 | −0,0001 [−0,0006; +0,0003] | 11 de 15 | −0,0009 | não |
+  | L3, a L2 no lugar do G4 | 2011–2025 | −0,0002 [−0,0008; +0,0005] | 11 de 15 | −0,0010 | não |
+
+- **Leitura.** A Libertadores e o G4 dizem a mesma coisa: correlação de 0,84 entre as vezes
+  no G4 e as vezes na Libertadores. Jogar a copa no próprio ano não acrescenta nada (peso
+  0,02). Posta no lugar do G4 (L3), a Libertadores prevê igual, mas a calibração piora (0,53
+  para 0,69 ponto). Somada ao G4 (L2), divide o peso com ele (G4 0,07, Libertadores 0,15) sem
+  ganho. O G4 fica.
+
+### Brasil × outros países, depois do G4 (14/12, 08h41)
+
+Pergunta do dono: "se a diferença de Brasil para outros países também deveria mudar para
+refletir a concentração na elite e impactar a expectativa sobre as finais da Sul-Americana".
+Estudo em `eval/brasil_paises.mjs`, régua escrita antes de rodar.
+
+**Como o motor trata isso.** O brasileiro entra nas copas com a força dele no motor; o
+estrangeiro, com o degrau do país. Os degraus tinham sido medidos com a partida de antes do G4.
+Com o G4, a elite subiu e a média da Série A subiu 0,035: todo brasileiro ganhou um pouco
+diante dos estrangeiros, sem que nenhum jogo dissesse isso.
+
+- **D1, os degraus refeitos na escala do G4: entra** (pela régua, não piorar nos jogos
+  continentais). Todos os países sobem perto de 0,045 (Argentina −0,048 → −0,005; Bolívia
+  −0,803 → −0,760; Equador −0,273 → −0,231). Jogo a jogo é neutro: −0,0001 [−0,0014; +0,0011]
+  nos continentais, 2026 +0,0003; calibração 1,56 → 1,67 ponto. A elite segue acima do meio da
+  tabela brasileiro; o que sai é a vantagem de todo brasileiro diante de todo estrangeiro.
+- **D2, uma força do Brasil diferente em cada copa: não passa.** A forma com uma força por
+  copa não se identifica (anda junto com todos os degraus); fica a diferença entre as duas:
+  o brasileiro rende +0,10 ± 0,05 a mais na Sul-Americana do que na Libertadores, jogo a jogo.
+  É o contrário do que os títulos sugerem, e a R1 não passa (−0,0001 [−0,0034; +0,0033]).
+
+**O que muda nas copas de 2027** (20.000 temporadas; real 2017–2026 entre colchetes):
+
+| | Degraus de antes | D1 (no motor) | D1 + D2 |
+|---|---|---|---|
+| Sul-Americana, título brasileiro [0,20 por ano] | 47% | 41% | 48% |
+| Sul-Americana, final com brasileiro | 68% | 62% | 69% |
+| Libertadores, título brasileiro [0,90] | 69% | 64% | 57% |
+| Libertadores, final com clube de fora do Brasil e da Argentina [0 de 10] | 34% | 38% | 43% |
+
+**Leitura.** Sim, a diferença muda: refeita na escala nova, ela volta a ser a de antes para o
+clube médio, e a elite continua à frente do resto do Brasil. Na Sul-Americana isso aproxima o
+anunciado do real; na Libertadores afasta (a final aberta volta a 38%, como antes do G4).
+
+**O que não fecha.** No backtest de 2022–2026 (`eval/copas_horizonte.mjs`, refeito com o motor
+novo), nada mudou nas fases: a força da véspera das oitavas já aprendeu a temporada. Na
+Sul-Americana os brasileiros seguem com 2,9 títulos anunciados e nenhum ganho (fora do
+intervalo); na Libertadores, 3,9 anunciados e 5 ganhos. Jogo a jogo, o brasileiro está bem
+calibrado nas duas copas (confrontos: 32 de 44 contra 33,1 anunciados). O desvio está nos
+títulos, em cinco edições: é pouco para medir, e o candidato natural é o clube priorizar uma
+competição na reta final (a elite, a Libertadores; o meio da tabela, o Brasileirão), que é a
+pendência de "poupar jogadores".
+
+### A força própria de cada clube estrangeiro, pelo ranking da Conmebol (14/12, 09h22)
+
+Conferência pedida pelo dono antes: os finalistas e os semifinalistas da Libertadores, real
+contra esperado. Semifinalistas em dez temporadas (campo de 2027 contra 2017–2026): Brasil 21,2
+previstos e 23 reais; Argentina 9,3 e 13; outros países 9,5 e 4 (chance de 1,8% se o motor
+estivesse certo). Na Sul-Americana, os três blocos dentro da faixa. Hipótese do dono: "o ajuste
+dos times de cada país fora do Brasil pelo ranking da Conmebol pode resolver as duas coisas de
+uma vez (fortalecendo os argentinos fortes)". Estudo em `eval/forca_estrangeiros.mjs`, régua
+escrita antes de rodar.
+
+**A candidata.** O estrangeiro entra com o degrau do país mais κ·√(pontos + histórico), a
+medida do modelo de títulos nacionais. No motor único, κ = 0,164 ± 0,023.
+
+- **F1, jogo a jogo: passa com folga.** −0,0076 [−0,0134; −0,0018], 4 anos em 4, calibração de
+  1,67 para 1,01 ponto. O ganho está nos jogos sem brasileiro (−0,0151); com brasileiro,
+  +0,0020 [−0,0051; +0,0089].
+- **F2, semifinais de dez temporadas: não passa.** Libertadores, outros países: 10,4 com D1,
+  10,3 com a força do clube, 4 reais. Argentina 9,9 → 10,5 (13 reais); Brasil 19,6 → 19,2 (23).
+  A ordem dentro de cada país muda como o dono esperava (semifinal em 2027: Boca 16% → 30%,
+  River 16% → 28%; Belgrano sai do topo), mas o bloco não: Peñarol, Nacional e Olimpia sobem
+  junto, porque o histórico anterior a 2016 os põe no nível de Boca e River.
+- **F3, backtest de 2022–2026: nenhum bloco novo fora da faixa,** mas o bloco "outros" da
+  Libertadores piora (semifinais da véspera dos grupos: 4,5 → 5,2 anunciadas, 2 reais), e nos
+  confrontos o favorito passa 110 vezes contra 100 anunciadas (fora da faixa).
+- **Pela régua, não entraria** (F2). **Entra por decisão do dono** (14/12, 09h40: "faz sentido
+  mesmo que não melhore muito o resultado"): no motor, `continentais.forcaConmebol` = 0,164 e os
+  degraus dos países refeitos junto (Argentina −0,215, Bolívia −0,888, Chile −0,419, Colômbia
+  −0,361, Equador −0,450, Paraguai −0,444, Peru −0,575, Uruguai −0,428, Venezuela −0,676). Em 2027,
+  cada estrangeiro das copas leva √(pontos + histórico) do ranking de 2027 (Boca 2,42, River 2,32,
+  Peñarol 2,12, Estudiantes 2,09...); a vaga ainda sem dono leva a média do país. Os 4 clubes sem
+  pontos no ranking (Deportes La Serena, Deportes Limache, Albion, Instituto) ficam só com o degrau.
+
+**Ao lado, pensada depois de ver o resultado:** a mesma medida só com os pontos de 2016 em
+diante, sem o histórico. Prevê pior jogo a jogo que a candidata (+0,0011 [−0,0010; +0,0032]) e
+também não mexe no bloco (outros 10,6 semifinais contra 4).
+
+**Leitura.** Os clubes de fora do Brasil e da Argentina somam os pontos esperados na fase de
+grupos (1,14 por jogo contra 1,11 reais) e, mesmo os fortes, rendem menos no mata-mata da
+Libertadores do que a força medida em todos os jogos continentais diz. Os argentinos ganharam
+deles 17 de 19 confrontos, contra 60% anunciados. Nenhuma medida de força do clube resolve
+isso; o que sobra é um efeito do mata-mata da Libertadores, que precisa de régua própria.
+
+### O mata-mata das copas: mando e um efeito próprio (14/12, 09h40)
+
+Pedido do dono antes de mexer no motor: testar por cima da força própria um efeito do mata-mata
+(a opção 1) e conferir se o mando no mata-mata está calibrado ou é mais forte para os
+argentinos. Estudo em `eval/mata_mata.mjs`. Aviso: os coeficientes de K1 a K3 foram vistos
+antes de a régua ser escrita no arquivo; a régua é a R1 de sempre, nos jogos de mata-mata.
+
+**Mando (2022–2026, cada ano previsto com os outros).** Pontos do mandante no mata-mata, sem as
+finais em campo neutro: 1,66 esperados e 1,70 feitos, +0,04 [−0,09; +0,17] em 344 jogos. Brasileiro
+em casa +0,11 [−0,09; +0,30]; argentino +0,01 [−0,26; +0,27]; outros −0,01 [−0,23; +0,20]. O
+argentino em casa contra clube de outro país rendeu até menos que o esperado (−0,24 [−0,64;
++0,15], 29 jogos). Fase de grupos: −0,01 [−0,08; +0,06]. **O mando está calibrado e não é mais
+forte para os argentinos.**
+
+**Um parâmetro só no mata-mata, por cima da força própria:**
+
+- K1, clube de fora do Brasil e da Argentina no mata-mata da Libertadores: −0,007 ± 0,087;
+- K2, argentino em casa no mata-mata: −0,005 ± 0,082;
+- K3, todo mandante no mata-mata: +0,014 ± 0,040.
+
+Nenhum passa na R1 (K1 piora o mata-mata: +0,0023 [+0,0002; +0,0044]). **Nada entra.** O
+desvio do bloco "outros" nas semifinais da Libertadores fica sem explicação no motor: os dados
+jogo a jogo de 2022–2026 não o enxergam, e o que se vê em dez temporadas cabe na sorte só com
+1–2% de chance.
+
 ## Ordem do trabalho
 
 1. Feito em 03/12: este registro e a sonda de fontes.

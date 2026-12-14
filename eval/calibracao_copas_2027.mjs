@@ -34,6 +34,9 @@ import { campanhas, chave, pais as paisDe } from '../scripts/fontes/ranking_conm
 const RAIZ = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), NS = 20000, DE = 2017, ATE = 2026;
 const E = lerEntradas(), C = Object.fromEntries(E.competicoes.map(c => [c.id, c])), estado = estadoDe(E, { ajustes: AJUSTES_PADRAO }), cfg = cfgDe(AJUSTES_PADRAO);
 const ENSAIO = process.argv.includes('--forca-do-clube'), ler = a => JSON.parse(fs.readFileSync(path.join(RAIZ, a), 'utf8'));
+// Desde 14/12 a força própria do estrangeiro está no motor (P.continentais.forcaConmebol): o
+// ensaio somaria duas vezes. Fica para o registro de 13/12 (eval/out/calibracao_copas_2027_forca_do_clube.txt).
+if (ENSAIO && E.parametros.continentais.forcaConmebol) { console.log('O motor já tem a força própria do estrangeiro (14/12/2026): o ensaio não se aplica.'); process.exit(0); }
 if (ENSAIO) {
   const K = ler('eval/out/continentais.json'), com = K.forcaDoClube.coeficientes['2022-2026'], sem = K.coeficientes['2022-2026'].pais, M = ler('data/2027/fontes/campeoes_nacionais.json'), rc = ler('data/2027/fontes/ranking_conmebol_ano_a_ano.json');
   const n = x => String(x).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(), OUTRO_NOME = { 'Cusco FC': 'Cusco', LDU: 'LDU Quito' }, feito = {};

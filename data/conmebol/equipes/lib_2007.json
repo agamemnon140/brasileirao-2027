@@ -1,0 +1,391 @@
+{
+ "fonte": "Wikipédia em inglês (CC BY-SA), API action=parse",
+ "copa": "lib",
+ "ano": 2007,
+ "paginas": [
+  "2007 Copa Libertadores"
+ ],
+ "lidoEm": "2026-12-14T11:43:31Z",
+ "equipes": [
+  {
+   "pais": "Argentina",
+   "associacao": "Argentina 5 berths",
+   "clube": "Boca Juniors",
+   "clubeArtigo": "Boca Juniors",
+   "ordem": 1,
+   "vaga": null,
+   "entrada": null,
+   "metodo": "2005 Apertura and 2006 Clausura champion"
+  },
+  {
+   "pais": "Argentina",
+   "associacao": "Argentina 5 berths",
+   "clube": "Gimnasia y Esgrima",
+   "clubeArtigo": "Club de Gimnasia y Esgrima La Plata",
+   "ordem": 2,
+   "vaga": null,
+   "entrada": null,
+   "metodo": "2005–06 best placed team on aggregate table"
+  },
+  {
+   "pais": "Argentina",
+   "associacao": "Argentina 5 berths",
+   "clube": "River Plate",
+   "clubeArtigo": "Club Atlético River Plate",
+   "ordem": 3,
+   "vaga": null,
+   "entrada": null,
+   "metodo": "2005–06 2nd best placed team on aggregate table"
+  },
+  {
+   "pais": "Argentina",
+   "associacao": "Argentina 5 berths",
+   "clube": "Banfield",
+   "clubeArtigo": "Club Atlético Banfield",
+   "ordem": 4,
+   "vaga": null,
+   "entrada": null,
+   "metodo": "2005–06 3rd best placed team on aggregate table"
+  },
+  {
+   "pais": "Argentina",
+   "associacao": "Argentina 5 berths",
+   "clube": "Vélez Sársfield",
+   "clubeArtigo": "Club Atlético Vélez Sársfield",
+   "ordem": 5,
+   "vaga": null,
+   "entrada": null,
+   "metodo": "2005–06 4th best placed team on aggregate table"
+  },
+  {
+   "pais": "Bolivia",
+   "associacao": "Bolivia 3 berths",
+   "clube": "Blooming",
+   "clubeArtigo": "Club Blooming",
+   "ordem": 1,
+   "vaga": null,
+   "entrada": null,
+   "metodo": "2005–06 Apertura champion"
+  },
+  {
+   "pais": "Bolivia",
+   "associacao": "Bolivia 3 berths",
+   "clube": "Bolívar",
+   "clubeArtigo": "Club Bolívar",
+   "ordem": 2,
+   "vaga": null,
+   "entrada": null,
+   "metodo": "2005–06 Clausura champion"
+  },
+  {
+   "pais": "Bolivia",
+   "associacao": "Bolivia 3 berths",
+   "clube": "Real Potosí",
+   "clubeArtigo": "Club Real Potosí",
+   "ordem": 3,
+   "vaga": null,
+   "entrada": null,
+   "metodo": "2005–06 Clausura runner-up"
+  },
+  {
+   "pais": "Brazil",
+   "associacao": "Brazil 5 + 1 berths",
+   "clube": "Internacional",
+   "clubeArtigo": "Sport Club Internacional",
+   "ordem": 1,
+   "vaga": null,
+   "entrada": null,
+   "metodo": "2006 Copa Libertadores champion"
+  },
+  {
+   "pais": "Brazil",
+   "associacao": "Brazil 5 + 1 berths",
+   "clube": "Flamengo",
+   "clubeArtigo": "Clube de Regatas do Flamengo",
+   "ordem": 2,
+   "vaga": null,
+   "entrada": null,
+   "metodo": "2006 Copa do Brasil champion"
+  },
+  {
+   "pais": "Brazil",
+   "associacao": "Brazil 5 + 1 berths",
+   "clube": "São Paulo",
+   "clubeArtigo": "São Paulo FC",
+   "ordem": 3,
+   "vaga": null,
+   "entrada": null,
+   "metodo": "2006 Série A champion"
+  },
+  {
+   "pais": "Brazil",
+   "associacao": "Brazil 5 + 1 berths",
+   "clube": "Grêmio",
+   "clubeArtigo": "Grêmio Foot-Ball Porto Alegrense",
+   "ordem": 4,
+   "vaga": null,
+   "entrada": null,
+   "metodo": "2006 Série A 3rd place"
+  },
+  {
+   "pais": "Brazil",
+   "associacao": "Brazil 5 + 1 berths",
+   "clube": "Santos",
+   "clubeArtigo": "Santos FC",
+   "ordem": 5,
+   "vaga": null,
+   "entrada": null,
+   "metodo": "2006 Série A 4th place"
+  },
+  {
+   "pais": "Brazil",
+   "associacao": "Brazil 5 + 1 berths",
+   "clube": "Paraná",
+   "clubeArtigo": "Paraná Clube",
+   "ordem": 6,
+   "vaga": null,
+   "entrada": null,
+   "metodo": "2006 Série A 5th place"
+  },
+  {
+   "pais": "Chile",
+   "associacao": "Chile 3 berths",
+   "clube": "Colo-Colo",
+   "clubeArtigo": "Colo-Colo",
+   "ordem": 1,
+   "vaga": null,
+   "entrada": null,
+   "metodo": "2006 Apertura and 2006 Clausura champion"
+  },
+  {
+   "pais": "Chile",
+   "associacao": "Chile 3 berths",
+   "clube": "Audax Italiano",
+   "clubeArtigo": "Audax Italiano",
+   "ordem": 2,
+   "vaga": null,
+   "entrada": null,
+   "metodo": "2006 Clausura finalist"
+  },
+  {
+   "pais": "Chile",
+   "associacao": "Chile 3 berths",
+   "clube": "Cobreloa",
+   "clubeArtigo": "Cobreloa",
+   "ordem": 3,
+   "vaga": null,
+   "entrada": null,
+   "metodo": "Best-placed team in the 2006 Clausura classification stage"
+  },
+  {
+   "pais": "Colombia",
+   "associacao": "Colombia 3 berths",
+   "clube": "Deportivo Pasto",
+   "clubeArtigo": "Deportivo Pasto",
+   "ordem": 1,
+   "vaga": null,
+   "entrada": null,
+   "metodo": "2006 Apertura champion"
+  },
+  {
+   "pais": "Colombia",
+   "associacao": "Colombia 3 berths",
+   "clube": "Cúcuta Deportivo",
+   "clubeArtigo": "Cúcuta Deportivo",
+   "ordem": 2,
+   "vaga": null,
+   "entrada": null,
+   "metodo": "2006 Clausura champion"
+  },
+  {
+   "pais": "Colombia",
+   "associacao": "Colombia 3 berths",
+   "clube": "Deportes Tolima",
+   "clubeArtigo": "Deportes Tolima",
+   "ordem": 3,
+   "vaga": null,
+   "entrada": null,
+   "metodo": "2006 best placed team on aggregate table"
+  },
+  {
+   "pais": "Ecuador",
+   "associacao": "Ecuador 3 berths",
+   "clube": "El Nacional",
+   "clubeArtigo": "Club Deportivo El Nacional",
+   "ordem": 1,
+   "vaga": null,
+   "entrada": null,
+   "metodo": "2006 Seria A champion"
+  },
+  {
+   "pais": "Ecuador",
+   "associacao": "Ecuador 3 berths",
+   "clube": "Emelec",
+   "clubeArtigo": "Club Sport Emelec",
+   "ordem": 2,
+   "vaga": null,
+   "entrada": null,
+   "metodo": "2006 Seria A runner-up"
+  },
+  {
+   "pais": "Ecuador",
+   "associacao": "Ecuador 3 berths",
+   "clube": "LDU Quito",
+   "clubeArtigo": "Liga Deportiva Universitaria de Quito",
+   "ordem": 3,
+   "vaga": null,
+   "entrada": null,
+   "metodo": "2006 Seria A 3rd place"
+  },
+  {
+   "pais": "Paraguay",
+   "associacao": "Paraguay 3 berths",
+   "clube": "Libertad",
+   "clubeArtigo": "Club Libertad",
+   "ordem": 1,
+   "vaga": null,
+   "entrada": null,
+   "metodo": "2006 Primera División champion"
+  },
+  {
+   "pais": "Paraguay",
+   "associacao": "Paraguay 3 berths",
+   "clube": "Cerro Porteño",
+   "clubeArtigo": "Cerro Porteño",
+   "ordem": 2,
+   "vaga": null,
+   "entrada": null,
+   "metodo": "2006 Primera División runner-up"
+  },
+  {
+   "pais": "Paraguay",
+   "associacao": "Paraguay 3 berths",
+   "clube": "Tacuary",
+   "clubeArtigo": "Tacuary",
+   "ordem": 3,
+   "vaga": null,
+   "entrada": null,
+   "metodo": "2006 best placed team on aggregate table"
+  },
+  {
+   "pais": "Peru",
+   "associacao": "Peru 3 berths",
+   "clube": "Alianza Lima",
+   "clubeArtigo": "Alianza Lima",
+   "ordem": 1,
+   "vaga": null,
+   "entrada": null,
+   "metodo": "2006 Apertura winner"
+  },
+  {
+   "pais": "Peru",
+   "associacao": "Peru 3 berths",
+   "clube": "Cienciano",
+   "clubeArtigo": "Cienciano",
+   "ordem": 2,
+   "vaga": null,
+   "entrada": null,
+   "metodo": "2006 Clausura winner"
+  },
+  {
+   "pais": "Peru",
+   "associacao": "Peru 3 berths",
+   "clube": "Sporting Cristal",
+   "clubeArtigo": "Sporting Cristal",
+   "ordem": 3,
+   "vaga": null,
+   "entrada": null,
+   "metodo": "2006 best placed team on aggregate table"
+  },
+  {
+   "pais": "Uruguay",
+   "associacao": "Uruguay 3 berths",
+   "clube": "Nacional",
+   "clubeArtigo": "Club Nacional de Football",
+   "ordem": 1,
+   "vaga": null,
+   "entrada": null,
+   "metodo": "2005–06 Primera División champion"
+  },
+  {
+   "pais": "Uruguay",
+   "associacao": "Uruguay 3 berths",
+   "clube": "Defensor Sporting",
+   "clubeArtigo": "Defensor Sporting",
+   "ordem": 2,
+   "vaga": null,
+   "entrada": null,
+   "metodo": "2006 Liguilla Pre-Libertadores winner"
+  },
+  {
+   "pais": "Uruguay",
+   "associacao": "Uruguay 3 berths",
+   "clube": "Danubio",
+   "clubeArtigo": "Danubio F.C.",
+   "ordem": 3,
+   "vaga": null,
+   "entrada": null,
+   "metodo": "2006 Liguilla Pre-Libertadores runner-up"
+  },
+  {
+   "pais": "Venezuela",
+   "associacao": "Venezuela 3 berths",
+   "clube": "Caracas",
+   "clubeArtigo": "Caracas FC",
+   "ordem": 1,
+   "vaga": null,
+   "entrada": null,
+   "metodo": "2005–06 Primera División champion"
+  },
+  {
+   "pais": "Venezuela",
+   "associacao": "Venezuela 3 berths",
+   "clube": "Unión Atlético Maracaibo",
+   "clubeArtigo": "Unión Atlético Maracaibo",
+   "ordem": 2,
+   "vaga": null,
+   "entrada": null,
+   "metodo": "2005–06 Primera División runner-up"
+  },
+  {
+   "pais": "Venezuela",
+   "associacao": "Venezuela 3 berths",
+   "clube": "Deportivo Táchira",
+   "clubeArtigo": "Deportivo Táchira",
+   "ordem": 3,
+   "vaga": null,
+   "entrada": null,
+   "metodo": "2005–06 best placed team on aggregate table"
+  },
+  {
+   "pais": "Mexico",
+   "associacao": "Mexico  3 invitees",
+   "clube": "Toluca",
+   "clubeArtigo": "Deportivo Toluca F.C.",
+   "ordem": 1,
+   "vaga": null,
+   "entrada": null,
+   "metodo": "2005 Apertura champion"
+  },
+  {
+   "pais": "Mexico",
+   "associacao": "Mexico  3 invitees",
+   "clube": "Necaxa",
+   "clubeArtigo": "Club Necaxa",
+   "ordem": 2,
+   "vaga": null,
+   "entrada": null,
+   "metodo": "2007 InterLiga winner"
+  },
+  {
+   "pais": "Mexico",
+   "associacao": "Mexico  3 invitees",
+   "clube": "América",
+   "clubeArtigo": "Club América",
+   "ordem": 3,
+   "vaga": null,
+   "entrada": null,
+   "metodo": "2007 InterLiga runner-up"
+  }
+ ]
+}

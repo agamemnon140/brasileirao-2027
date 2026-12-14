@@ -1,0 +1,14 @@
+A LIBERTADORES COMO MEDIDA DE RECEITA NA FORÇA DE PARTIDA
+
+Brasileiros na Libertadores: 2007 6 · 2008 5 · 2009 5 · 2010 5 · 2011 6 · 2012 6 · 2013 6 · 2014 6 · 2015 5 · 2016 5 · 2017 8 · 2018 8 · 2019 8 · 2020 8 · 2021 8 · 2022 9 · 2023 8 · 2024 8 · 2025 8 · 2026 8
+  Jogaram a Libertadores sem estar na Série A do mesmo ano: Palmeiras 2013.
+
+Régua P contra o motor no ar (mem1, subiu, elite4):
+  L1 (2007–2025) +0.0000 [−0.0001; +0.0001] · melhora em 9 de 19 anos · 2026 +0.0000 [−0.0004; +0.0005] · calibração 0.45 → 0.53 pp · (a) NÃO (b) NÃO (c) NÃO (d) sim → não passa
+       2019–2025: +0.0001 [−0.0001; +0.0003] · coeficientes: mem1 0.151 · subiu -0.062 · elite4 0.204 · lib1 0.020
+  L2 (2011–2025) −0.0001 [−0.0006; +0.0003] · melhora em 11 de 15 anos · 2026 −0.0009 [−0.0032; +0.0014] · calibração 0.53 → 0.48 pp · (a) NÃO (b) sim (c) sim (d) sim → não passa
+       2019–2025: +0.0005 [−0.0003; +0.0014] · coeficientes: mem1 0.165 · subiu -0.057 · elite4 0.071 · lib4 0.147
+  L3 (2011–2025) −0.0002 [−0.0008; +0.0005] · melhora em 11 de 15 anos · 2026 −0.0010 [−0.0041; +0.0021] · calibração 0.53 → 0.69 pp · (a) NÃO (b) sim (c) sim (d) sim → não passa
+       2019–2025: +0.0007 [−0.0003; +0.0018] · coeficientes: mem1 0.167 · subiu -0.056 · lib4 0.194
+
+Ao lado: correlação entre as vezes no G4 (ano−5 a ano−2) e as vezes na Libertadores (ano−4 a ano−1), clubes da Série A de 2011 a 2025: 0.84.

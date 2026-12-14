@@ -1,0 +1,51 @@
+// Estudos de 14/12/2026 (eval/memoria_longa.mjs, eval/libertadores.mjs, eval/brasil_paises.mjs):
+// levam de segundos a minutos e não rodam aqui. O teste fixa o que docs/DECISOES.md afirma sobre
+// os resultados guardados em eval/out e confere que o motor usa o que eles mandam usar.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { fileURLToPath } from 'node:url';
+
+const ler = a => JSON.parse(fs.readFileSync(fileURLToPath(new URL(`../${a}`, import.meta.url)), 'utf8'));
+const FE = ler('eval/out/forca_estrangeiros.json'), ML = ler('eval/out/memoria_longa.json'), LIB = ler('eval/out/libertadores.json'), BP = ler('eval/out/brasil_paises.json'), INT = ler('eval/out/integrado.json'), P = ler('data/2027/parametros.json');
+
+test('G4 de quatro anos (14/12): coeficiente do fechamento; M1 e M3 passam, M2 falha na borda', () => {
+  assert.equal(P.serieA.g4, ML.ajuste.com.g4); assert.equal(P.serieA.memoria, ML.ajuste.com.memoria);
+  assert.ok(ML.M1.passa && !ML.M2.passa && ML.M2.com.h1 && !ML.M2.com.h2 && ML.M2.com.h3);
+  assert.ok(ML.M2.com.quedaExata < 0.05 && ML.M2.sem.quedaExata >= 0.05, 'H2 na borda: 4,4% com a peça, 5,5% sem');
+});
+
+test('Libertadores como receita (14/12): nenhuma das três passa; anda junto com o G4', () => {
+  for (const k of ['L1', 'L2', 'L3']) assert.equal(LIB.candidatas[k].passa, false, k);
+  assert.ok(LIB.candidatas.L1.coeficientes.lib1 < 0.05, 'jogar a Libertadores no ano não acrescenta');
+  assert.ok(LIB.correlacaoG4Lib > 0.8);
+  assert.equal(LIB.participantes[2007].length, 6); assert.equal(LIB.participantes[2026].length, 8);
+});
+
+test('Brasil × outros países (14/12): degraus refeitos na escala do G4 (D1) estão no motor; força por copa (D2) não passa', () => {
+  assert.ok(BP.D1.entra && !BP.D2.passa);
+  const kg = INT.KG['paises 2022-2026'];
+  for (const [s, v] of Object.entries(BP.degraus.KG)) assert.equal(kg.rho[s].v, v, s);
+  // todos os países sobem perto de 0,045: a média da Série A subiu com o G4
+  for (const s of Object.keys(BP.degraus.KG)) { const d = BP.degraus.KG[s] - BP.degraus.KA[s]; assert.ok(d > 0.035 && d < 0.05, `${s} ${d}`); }
+  const e = BP.ensaio;
+  assert.ok(e.D1.SULA.titulo.BRA < e['degraus de antes (partida sem o G4)'].SULA.titulo.BRA - 0.04, 'Sul-Americana: menos título brasileiro');
+});
+
+test('força própria do estrangeiro (14/12): F1 passa, F2 não; o bloco "outros" da Libertadores não se mexe', () => {
+  assert.ok(FE.F1.passa && !FE.F2.passa && FE.kappa[0] > 0.1);
+  const s = n => FE.ensaio[n].LIB.semis.outros;
+  assert.ok(!s('D1 com a força do clube').dentro && Math.abs(s('D1 com a força do clube').previsto - s('D1').previsto) < 0.5);
+  assert.ok(FE.ensaio['D1 com a força do clube'].LIB.clubes.findIndex(([t]) => t === 'Boca Juniors') < 4, 'Boca entre os quatro mais prováveis');
+  // não passou na régua, mas entrou por decisão do dono (14/12): os degraus e o κ do motor são os dela
+  const kgf = INT.KGF['paises 2022-2026'];
+  assert.equal(P.continentais.forcaConmebol, FE.kappa[0]); assert.equal(kgf.forcaConmebol.v, FE.kappa[0]);
+  for (const [s, v] of Object.entries(FE.degraus.P3)) { assert.equal(kgf.rho[s].v, v, s); assert.equal(P.continentais.pais[s], v, s); }
+});
+
+test('mata-mata (14/12): mando calibrado, nenhum efeito próprio passa', () => {
+  const MM = ler('eval/out/mata_mata.json'), a = MM.A['mata-mata (sem as finais em campo neutro)'];
+  assert.ok(a.todos.diferenca.lo < 0 && a.todos.diferenca.hi > 0, 'mando do mata-mata calibrado');
+  assert.ok(a['mandante ARG'].diferenca.lo < 0 && a['mandante ARG'].diferenca.hi > 0, 'argentino em casa calibrado');
+  for (const k of Object.values(MM.K)) { assert.equal(k.passa, false); assert.ok(Math.abs(k.coeficiente[0]) < 0.05); }
+});

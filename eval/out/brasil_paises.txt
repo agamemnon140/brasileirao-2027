@@ -1,0 +1,42 @@
+A DIFERENÇA ENTRE O BRASIL E OS OUTROS PAÍSES, DEPOIS DO G4 DE QUATRO ANOS
+
+Degraus dos países, ajuste 2022–2026 (ρ; o brasileiro entra com a força do motor):
+  país   partida de antes   com o G4 (D1)    com o G4 e força por copa (D2)
+  ARG    −0.048 ± 0.034   −0.005 ± 0.034   +0.047 ± 0.043
+  BOL    −0.803 ± 0.056   −0.760 ± 0.056   −0.710 ± 0.062
+  CHI    −0.335 ± 0.048   −0.291 ± 0.048   −0.237 ± 0.055
+  COL    −0.251 ± 0.049   −0.206 ± 0.049   −0.157 ± 0.054
+  ECU    −0.273 ± 0.049   −0.231 ± 0.049   −0.183 ± 0.054
+  PAR    −0.304 ± 0.048   −0.259 ± 0.048   −0.208 ± 0.055
+  PER    −0.484 ± 0.050   −0.438 ± 0.050   −0.386 ± 0.057
+  URU    −0.286 ± 0.051   −0.242 ± 0.051   −0.192 ± 0.057
+  VEN    −0.635 ± 0.053   −0.589 ± 0.053   −0.536 ± 0.060
+  Força extra do brasileiro na Sul-Americana, contra a Libertadores (D2): +0.103 ± 0.051.
+  Só 2022–2025: +0.110 ± 0.057.
+
+D1. Degraus refeitos com a partida do motor × os de antes (jogos de 2022–2026, cada ano previsto com os outros):
+  jogos continentais: 2022–25 −0.0001 [−0.0014; +0.0011] n=1248 · anos 2/4 (−0.0007 +0.0015 +0.0007 −0.0020) · 2026 +0.0003 [−0.0015; +0.0022] n=312 · calib 1.56→1.67 pp · não adota (falha a, falha b, falha c)
+  com brasileiro: 2022–25 −0.0008 [−0.0036; +0.0020] n=546 · anos 2/4 (−0.0023 +0.0030 +0.0006 −0.0048) · 2026 +0.0008 [−0.0033; +0.0049] n=136 · calib 2.02→1.85 pp · não adota (falha a, falha b, falha c)
+  Libertadores: 2022–25 −0.0012 [−0.0032; +0.0007] n=620 · anos 3/4 (−0.0030 +0.0016 −0.0014 −0.0021) · 2026 +0.0001 [−0.0031; +0.0033] n=155 · calib 1.85→1.66 pp · não adota (falha a, falha c)
+  Sul-Americana: 2022–25 +0.0009 [−0.0005; +0.0024] n=628 · anos 1/4 (+0.0015 +0.0015 +0.0027 −0.0020) · 2026 +0.0005 [−0.0014; +0.0023] n=157 · calib 2.32→2.62 pp · não adota (falha a, falha b, falha c)
+  sem brasileiro: 2022–25 +0.0004 [+0.0001; +0.0007] n=702 · anos 1/4 (+0.0005 +0.0004 +0.0007 −0.0000) · 2026 −0.0001 [−0.0004; +0.0003] n=176 · calib 1.59→1.67 pp · não adota (falha a, falha b)
+  jogos do Brasil: 2022–25 −0.0003 [−0.0008; +0.0001] n=6432 · anos 4/4 (−0.0002 −0.0008 −0.0004 −0.0000) · 2026 −0.0004 [−0.0012; +0.0004] n=1745 · calib 0.99→0.87 pp · não adota (falha a)
+  → D1 entra (média ≤ 0 e critério d, nos jogos continentais)
+
+D2. Força extra do brasileiro na Sul-Americana × D1:
+  com brasileiro: 2022–25 −0.0001 [−0.0034; +0.0033] n=546 · anos 3/4 (−0.0012 −0.0015 −0.0023 +0.0048) · 2026 −0.0010 [−0.0075; +0.0056] n=136 · calib 1.85→1.56 pp · não adota (falha a)
+  Libertadores com brasileiro: 2022–25 −0.0001 [−0.0043; +0.0041] n=284 · anos 2/4 (+0.0010 −0.0009 +0.0024 −0.0030) · 2026 −0.0010 [−0.0102; +0.0084] n=65 · calib 2.70→2.26 pp · não adota (falha a, falha b)
+  Sul-Americana com brasileiro: 2022–25 −0.0002 [−0.0053; +0.0048] n=262 · anos 3/4 (−0.0041 −0.0021 −0.0069 +0.0137) · 2026 −0.0009 [−0.0099; +0.0083] n=71 · calib 2.96→3.20 pp · não adota (falha a)
+  jogos continentais: 2022–25 −0.0000 [−0.0015; +0.0014] n=1248 · anos 3/4 (−0.0005 −0.0007 −0.0013 +0.0023) · 2026 −0.0004 [−0.0031; +0.0024] n=312 · calib 1.67→1.62 pp · não adota (falha a)
+  → D2 NÃO passa (R1 inteira nos jogos continentais com brasileiro)
+
+Ao lado: as copas de 2027 no motor, com os degraus de cada forma (20.000 temporadas; real 2017–2026 entre colchetes):
+  degraus de antes (partida sem o G4)
+     Libertadores: título BRA 0.68 · ARG 0.19 · outros 0.13 [BRA 0,90 · ARG 0,10 · outros 0]; final com brasileiro 86%; com clube de fora 35% [0 de 10]
+     Sul-Americana: título BRA 0.47 · ARG 0.31 · outros 0.22 [BRA 0,20 · ARG 0,50 · outros 0,30]; final com brasileiro 67%; com clube de fora 48% [4 de 10]
+  D1
+     Libertadores: título BRA 0.63 · ARG 0.22 · outros 0.15 [BRA 0,90 · ARG 0,10 · outros 0]; final com brasileiro 83%; com clube de fora 38% [0 de 10]
+     Sul-Americana: título BRA 0.41 · ARG 0.34 · outros 0.25 [BRA 0,20 · ARG 0,50 · outros 0,30]; final com brasileiro 62%; com clube de fora 52% [4 de 10]
+  D1 + D2
+     Libertadores: título BRA 0.56 · ARG 0.26 · outros 0.18 [BRA 0,90 · ARG 0,10 · outros 0]; final com brasileiro 76%; com clube de fora 43% [0 de 10]
+     Sul-Americana: título BRA 0.48 · ARG 0.31 · outros 0.21 [BRA 0,20 · ARG 0,50 · outros 0,30]; final com brasileiro 69%; com clube de fora 46% [4 de 10]

@@ -1,0 +1,391 @@
+{
+ "fonte": "Wikipédia em inglês (CC BY-SA), API action=parse",
+ "copa": "lib",
+ "ano": 2013,
+ "paginas": [
+  "2013 Copa Libertadores"
+ ],
+ "lidoEm": "2026-12-14T11:43:39Z",
+ "equipes": [
+  {
+   "pais": "Argentina",
+   "associacao": "Argentina 5 berths",
+   "clube": "Arsenal",
+   "clubeArtigo": "Arsenal de Sarandí",
+   "ordem": 1,
+   "vaga": "Argentina 1",
+   "entrada": "Second stage",
+   "metodo": "2012 Clausura champion"
+  },
+  {
+   "pais": "Argentina",
+   "associacao": "Argentina 5 berths",
+   "clube": "Vélez Sarsfield",
+   "clubeArtigo": "Club Atlético Vélez Sarsfield",
+   "ordem": 2,
+   "vaga": "Argentina 2",
+   "entrada": "Second stage",
+   "metodo": "2012 Torneo Inicial champion"
+  },
+  {
+   "pais": "Argentina",
+   "associacao": "Argentina 5 berths",
+   "clube": "Newell's Old Boys",
+   "clubeArtigo": "Newell's Old Boys",
+   "ordem": 3,
+   "vaga": "Argentina 3",
+   "entrada": "Second stage",
+   "metodo": "2012 tournaments aggregate table best team not yet qualified"
+  },
+  {
+   "pais": "Argentina",
+   "associacao": "Argentina 5 berths",
+   "clube": "Boca Juniors",
+   "clubeArtigo": "Boca Juniors",
+   "ordem": 4,
+   "vaga": "Argentina 4",
+   "entrada": "Second stage",
+   "metodo": "2012 tournaments aggregate table 2nd best team not yet qualified"
+  },
+  {
+   "pais": "Argentina",
+   "associacao": "Argentina 5 berths",
+   "clube": "Tigre",
+   "clubeArtigo": "Club Atlético Tigre",
+   "ordem": 5,
+   "vaga": "Argentina 5",
+   "entrada": "First stage",
+   "metodo": "2012 Copa Sudamericana best Argentine team not yet qualified"
+  },
+  {
+   "pais": "Bolivia",
+   "associacao": "Bolivia 3 berths",
+   "clube": "The Strongest",
+   "clubeArtigo": "The Strongest",
+   "ordem": 1,
+   "vaga": "Bolivia 1",
+   "entrada": "Second stage",
+   "metodo": "2012 Clausura champion and 2012 Apertura champion"
+  },
+  {
+   "pais": "Bolivia",
+   "associacao": "Bolivia 3 berths",
+   "clube": "San José",
+   "clubeArtigo": "Club Deportivo San José",
+   "ordem": 2,
+   "vaga": "Bolivia 2",
+   "entrada": "Second stage",
+   "metodo": "2012 Clausura runner-up and 2012 Apertura runner-up"
+  },
+  {
+   "pais": "Bolivia",
+   "associacao": "Bolivia 3 berths",
+   "clube": "Bolívar",
+   "clubeArtigo": "Club Bolívar",
+   "ordem": 3,
+   "vaga": "Bolivia 3",
+   "entrada": "First stage",
+   "metodo": "Playoff winner between 2012 Clausura 3rd place and 2012 Apertura 3rd place"
+  },
+  {
+   "pais": "Brazil",
+   "associacao": "Brazil 5 + 1 berths",
+   "clube": "Corinthians",
+   "clubeArtigo": "Sport Club Corinthians Paulista",
+   "ordem": 1,
+   "vaga": "Brazil 1; Title holders",
+   "entrada": "Second stage",
+   "metodo": "2012 Copa Libertadores champion"
+  },
+  {
+   "pais": "Brazil",
+   "associacao": "Brazil 5 + 1 berths",
+   "clube": "Fluminense",
+   "clubeArtigo": "Fluminense FC",
+   "ordem": 2,
+   "vaga": "Brazil 2",
+   "entrada": "Second stage",
+   "metodo": "2012 Campeonato Brasileiro Série A champion"
+  },
+  {
+   "pais": "Brazil",
+   "associacao": "Brazil 5 + 1 berths",
+   "clube": "Palmeiras",
+   "clubeArtigo": "Sociedade Esportiva Palmeiras",
+   "ordem": 3,
+   "vaga": "Brazil 3",
+   "entrada": "Second stage",
+   "metodo": "2012 Copa do Brasil champion"
+  },
+  {
+   "pais": "Brazil",
+   "associacao": "Brazil 5 + 1 berths",
+   "clube": "Atlético Mineiro",
+   "clubeArtigo": "Clube Atlético Mineiro",
+   "ordem": 4,
+   "vaga": "Brazil 4",
+   "entrada": "Second stage",
+   "metodo": "2012 Campeonato Brasileiro Série A runner-up"
+  },
+  {
+   "pais": "Brazil",
+   "associacao": "Brazil 5 + 1 berths",
+   "clube": "Grêmio",
+   "clubeArtigo": "Grêmio Foot-Ball Porto Alegrense",
+   "ordem": 5,
+   "vaga": "Brazil 5",
+   "entrada": "First stage",
+   "metodo": "2012 Campeonato Brasileiro Série A 3rd place"
+  },
+  {
+   "pais": "Brazil",
+   "associacao": "Brazil 5 + 1 berths",
+   "clube": "São Paulo",
+   "clubeArtigo": "São Paulo FC",
+   "ordem": 6,
+   "vaga": "Brazil 6",
+   "entrada": "First stage",
+   "metodo": "2012 Campeonato Brasileiro Série A 4th place and 2012 Copa Sudamericana champion"
+  },
+  {
+   "pais": "Chile",
+   "associacao": "Chile 3 berths",
+   "clube": "Universidad de Chile",
+   "clubeArtigo": "Club Universidad de Chile",
+   "ordem": 1,
+   "vaga": "Chile 1",
+   "entrada": "Second stage",
+   "metodo": "2012 Apertura champion"
+  },
+  {
+   "pais": "Chile",
+   "associacao": "Chile 3 berths",
+   "clube": "Huachipato",
+   "clubeArtigo": "Huachipato",
+   "ordem": 2,
+   "vaga": "Chile 2",
+   "entrada": "Second stage",
+   "metodo": "2012 Clausura champion"
+  },
+  {
+   "pais": "Chile",
+   "associacao": "Chile 3 berths",
+   "clube": "Iquique",
+   "clubeArtigo": "Deportes Iquique",
+   "ordem": 3,
+   "vaga": "Chile 3",
+   "entrada": "First stage",
+   "metodo": "2012 Primera División aggregate table best team not yet qualified"
+  },
+  {
+   "pais": "Colombia",
+   "associacao": "Colombia 3 berths",
+   "clube": "Santa Fe",
+   "clubeArtigo": "Independiente Santa Fe",
+   "ordem": 1,
+   "vaga": "Colombia 1",
+   "entrada": "Second stage",
+   "metodo": "2012 Apertura champion"
+  },
+  {
+   "pais": "Colombia",
+   "associacao": "Colombia 3 berths",
+   "clube": "Millonarios",
+   "clubeArtigo": "Millonarios Fútbol Club",
+   "ordem": 2,
+   "vaga": "Colombia 2",
+   "entrada": "Second stage",
+   "metodo": "2012 Finalización champion"
+  },
+  {
+   "pais": "Colombia",
+   "associacao": "Colombia 3 berths",
+   "clube": "Deportes Tolima",
+   "clubeArtigo": "Deportes Tolima",
+   "ordem": 3,
+   "vaga": "Colombia 3",
+   "entrada": "First stage",
+   "metodo": "2012 Primera A aggregate table best team not yet qualified"
+  },
+  {
+   "pais": "Ecuador",
+   "associacao": "Ecuador 3 berths",
+   "clube": "Barcelona",
+   "clubeArtigo": "Barcelona Sporting Club",
+   "ordem": 1,
+   "vaga": "Ecuador 1",
+   "entrada": "Second stage",
+   "metodo": "2012 Serie A champion"
+  },
+  {
+   "pais": "Ecuador",
+   "associacao": "Ecuador 3 berths",
+   "clube": "Emelec",
+   "clubeArtigo": "Club Sport Emelec",
+   "ordem": 2,
+   "vaga": "Ecuador 2",
+   "entrada": "Second stage",
+   "metodo": "2012 Serie A second-place playoffs winner"
+  },
+  {
+   "pais": "Ecuador",
+   "associacao": "Ecuador 3 berths",
+   "clube": "LDU Quito",
+   "clubeArtigo": "LDU Quito",
+   "ordem": 3,
+   "vaga": "Ecuador 3",
+   "entrada": "First stage",
+   "metodo": "2012 Serie A second-place playoffs loser"
+  },
+  {
+   "pais": "Mexico",
+   "associacao": "Mexico  3 invitees",
+   "clube": "Toluca",
+   "clubeArtigo": "Deportivo Toluca F.C.",
+   "ordem": 1,
+   "vaga": "Mexico 1",
+   "entrada": "Second stage",
+   "metodo": "2012 Apertura classification phase best team not qualified for 2012–13 CONCACAF Champions League"
+  },
+  {
+   "pais": "Mexico",
+   "associacao": "Mexico  3 invitees",
+   "clube": "Tijuana",
+   "clubeArtigo": "Club Tijuana",
+   "ordem": 2,
+   "vaga": "Mexico 2",
+   "entrada": "Second stage",
+   "metodo": "2012 Apertura classification phase 2nd best team not qualified for 2012–13 CONCACAF Champions League"
+  },
+  {
+   "pais": "Mexico",
+   "associacao": "Mexico  3 invitees",
+   "clube": "León",
+   "clubeArtigo": "Club León",
+   "ordem": 3,
+   "vaga": "Mexico 3",
+   "entrada": "First stage",
+   "metodo": "2012 Apertura classification phase 3rd best team not qualified for 2012–13 CONCACAF Champions League"
+  },
+  {
+   "pais": "Paraguay",
+   "associacao": "Paraguay 3 berths",
+   "clube": "Libertad",
+   "clubeArtigo": "Club Libertad",
+   "ordem": 1,
+   "vaga": "Paraguay 1",
+   "entrada": "Second stage",
+   "metodo": "2012 Primera División tournament champion with better record in aggregate table"
+  },
+  {
+   "pais": "Paraguay",
+   "associacao": "Paraguay 3 berths",
+   "clube": "Cerro Porteño",
+   "clubeArtigo": "Cerro Porteño",
+   "ordem": 2,
+   "vaga": "Paraguay 2",
+   "entrada": "Second stage",
+   "metodo": "2012 Primera División tournament champion with worse record in aggregate table"
+  },
+  {
+   "pais": "Paraguay",
+   "associacao": "Paraguay 3 berths",
+   "clube": "Olimpia",
+   "clubeArtigo": "Club Olimpia",
+   "ordem": 3,
+   "vaga": "Paraguay 3",
+   "entrada": "First stage",
+   "metodo": "2012 Primera División aggregate table best team not yet qualified"
+  },
+  {
+   "pais": "Peru",
+   "associacao": "Peru 3 berths",
+   "clube": "Sporting Cristal",
+   "clubeArtigo": "Sporting Cristal",
+   "ordem": 1,
+   "vaga": "Peru 1",
+   "entrada": "Second stage",
+   "metodo": "2012 Descentralizado champion"
+  },
+  {
+   "pais": "Peru",
+   "associacao": "Peru 3 berths",
+   "clube": "Real Garcilaso",
+   "clubeArtigo": "Real Garcilaso",
+   "ordem": 2,
+   "vaga": "Peru 2",
+   "entrada": "Second stage",
+   "metodo": "2012 Descentralizado runner-up"
+  },
+  {
+   "pais": "Peru",
+   "associacao": "Peru 3 berths",
+   "clube": "Universidad César Vallejo",
+   "clubeArtigo": "Club Deportivo Universidad César Vallejo",
+   "ordem": 3,
+   "vaga": "Peru 3",
+   "entrada": "First stage",
+   "metodo": "2012 Descentralizado aggregate table best team not yet qualified"
+  },
+  {
+   "pais": "Uruguay",
+   "associacao": "Uruguay 3 berths",
+   "clube": "Nacional",
+   "clubeArtigo": "Club Nacional de Football",
+   "ordem": 1,
+   "vaga": "Uruguay 1",
+   "entrada": "Second stage",
+   "metodo": "2011–12 Primera División champion"
+  },
+  {
+   "pais": "Uruguay",
+   "associacao": "Uruguay 3 berths",
+   "clube": "Peñarol",
+   "clubeArtigo": "Peñarol",
+   "ordem": 2,
+   "vaga": "Uruguay 2",
+   "entrada": "Second stage",
+   "metodo": "2011–12 Primera División runner-up"
+  },
+  {
+   "pais": "Uruguay",
+   "associacao": "Uruguay 3 berths",
+   "clube": "Defensor Sporting",
+   "clubeArtigo": "Defensor Sporting",
+   "ordem": 3,
+   "vaga": "Uruguay 3",
+   "entrada": "First stage",
+   "metodo": "2011–12 Primera División aggregate table best team not yet qualified"
+  },
+  {
+   "pais": "Venezuela",
+   "associacao": "Venezuela 3 berths",
+   "clube": "Deportivo Lara",
+   "clubeArtigo": "Deportivo Lara",
+   "ordem": 1,
+   "vaga": "Venezuela 1",
+   "entrada": "Second stage",
+   "metodo": "2011–12 Primera División champion"
+  },
+  {
+   "pais": "Venezuela",
+   "associacao": "Venezuela 3 berths",
+   "clube": "Caracas",
+   "clubeArtigo": "Caracas FC",
+   "ordem": 2,
+   "vaga": "Venezuela 2",
+   "entrada": "Second stage",
+   "metodo": "2011–12 Primera División runner-up"
+  },
+  {
+   "pais": "Venezuela",
+   "associacao": "Venezuela 3 berths",
+   "clube": "Deportivo Anzoátegui",
+   "clubeArtigo": "Deportivo Anzoátegui",
+   "ordem": 3,
+   "vaga": "Venezuela 3",
+   "entrada": "First stage",
+   "metodo": "2011–12 Primera División aggregate table best team not yet qualified"
+  }
+ ]
+}

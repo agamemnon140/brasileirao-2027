@@ -1,0 +1,1184 @@
+{
+ "kappa": [
+  0.164,
+  0.023
+ ],
+ "degraus": {
+  "KA": {
+   "ARG": -0.048,
+   "BOL": -0.803,
+   "CHI": -0.335,
+   "COL": -0.251,
+   "ECU": -0.273,
+   "PAR": -0.304,
+   "PER": -0.484,
+   "URU": -0.286,
+   "VEN": -0.635
+  },
+  "D1": {
+   "ARG": -0.005,
+   "BOL": -0.76,
+   "CHI": -0.291,
+   "COL": -0.206,
+   "ECU": -0.231,
+   "PAR": -0.259,
+   "PER": -0.438,
+   "URU": -0.242,
+   "VEN": -0.589
+  },
+  "P3": {
+   "ARG": -0.215,
+   "BOL": -0.888,
+   "CHI": -0.419,
+   "COL": -0.361,
+   "ECU": -0.45,
+   "PAR": -0.444,
+   "PER": -0.575,
+   "URU": -0.428,
+   "VEN": -0.676
+  },
+  "recente": {
+   "ARG": -0.187,
+   "BOL": -0.869,
+   "CHI": -0.391,
+   "COL": -0.323,
+   "ECU": -0.431,
+   "PAR": -0.412,
+   "PER": -0.544,
+   "URU": -0.378,
+   "VEN": -0.673
+  }
+ },
+ "altitude": {
+  "KA": 0.371,
+  "D1": 0.373,
+  "P3": 0.377,
+  "recente": 0.373
+ },
+ "kappaRecente": [
+  0.187,
+  0.03
+ ],
+ "F1": {
+  "jogos continentais": {
+   "adota": true,
+   "a": true,
+   "b": true,
+   "c": true,
+   "cFrouxa": true,
+   "d": true,
+   "agregado": {
+    "n": 1248,
+    "media": -0.007609041593986692,
+    "lo": -0.013372543220926634,
+    "hi": -0.0018277382859605263
+   },
+   "anos": {
+    "2022": -0.007798311835988845,
+    "2023": -0.011448597455017825,
+    "2024": -0.00810376181134938,
+    "2025": -0.003085495273590715
+   },
+   "melhoram": 4,
+   "confirma": {
+    "n": 312,
+    "media": -0.001970717653709893,
+    "lo": -0.014956564314885967,
+    "hi": 0.011262924502480114
+   },
+   "eceCand": 0.010083266331844377,
+   "eceBase": 0.016700343520671148,
+   "brierBase": 0.5733033624112668,
+   "brierBase2026": 0.6138442437378612
+  },
+  "com brasileiro": {
+   "adota": false,
+   "a": false,
+   "b": false,
+   "c": true,
+   "cFrouxa": true,
+   "d": true,
+   "agregado": {
+    "n": 546,
+    "media": 0.001975807183275126,
+    "lo": -0.005144003137916934,
+    "hi": 0.008862246189579844
+   },
+   "anos": {
+    "2022": 0.004820761477922815,
+    "2023": -0.0032216302136082015,
+    "2024": -0.005705798975577835,
+    "2025": 0.01270733943576739
+   },
+   "melhoram": 2,
+   "confirma": {
+    "n": 136,
+    "media": -0.004072283924112602,
+    "lo": -0.018754050683492837,
+    "hi": 0.011416769477687912
+   },
+   "eceCand": 0.009658277809183437,
+   "eceBase": 0.018526668910035623,
+   "brierBase": 0.5628419848523857,
+   "brierBase2026": 0.5878262719928843
+  },
+  "sem brasileiro": {
+   "adota": true,
+   "a": true,
+   "b": true,
+   "c": true,
+   "cFrouxa": true,
+   "d": true,
+   "agregado": {
+    "n": 702,
+    "media": -0.01506392397630142,
+    "lo": -0.02346797725713218,
+    "hi": -0.006710029374902967
+   },
+   "anos": {
+    "2022": -0.01780654239529808,
+    "2023": -0.018144966139886105,
+    "2024": -0.010005594405237165,
+    "2025": -0.014366091494560796
+   },
+   "melhoram": 4,
+   "confirma": {
+    "n": 176,
+    "media": -0.0003467800811259825,
+    "lo": -0.019558652114798316,
+    "hi": 0.019159411244758163
+   },
+   "eceCand": 0.010958456406242606,
+   "eceBase": 0.016692957500002808,
+   "brierBase": 0.5814399894015059,
+   "brierBase2026": 0.6339490400862524
+  },
+  "Libertadores": {
+   "adota": false,
+   "a": false,
+   "b": true,
+   "c": false,
+   "cFrouxa": true,
+   "d": true,
+   "agregado": {
+    "n": 620,
+    "media": -0.007379339932477687,
+    "lo": -0.015865182888811485,
+    "hi": 0.0007344030945955314
+   },
+   "anos": {
+    "2022": -0.005770573863217364,
+    "2023": -0.013802878717278814,
+    "2024": -0.008322463312937803,
+    "2025": -0.001621443836476761
+   },
+   "melhoram": 4,
+   "confirma": {
+    "n": 155,
+    "media": 0.008390854963632632,
+    "lo": -0.009158930243308962,
+    "hi": 0.026296233794653758
+   },
+   "eceCand": 0.014231544088707446,
+   "eceBase": 0.01664405665029405,
+   "brierBase": 0.5532017143885315,
+   "brierBase2026": 0.6117614312404872
+  },
+  "Sul-Americana": {
+   "adota": false,
+   "a": false,
+   "b": true,
+   "c": true,
+   "cFrouxa": true,
+   "d": true,
+   "agregado": {
+    "n": 628,
+    "media": -0.007835817119680304,
+    "lo": -0.015375130327848534,
+    "hi": 0.0001517003728626112
+   },
+   "anos": {
+    "2022": -0.00980021875178234,
+    "2023": -0.009124307036862038,
+    "2024": -0.007887846316150623,
+    "2025": -0.004530896373926159
+   },
+   "melhoram": 4,
+   "confirma": {
+    "n": 157,
+    "media": -0.012200295715417479,
+    "lo": -0.03101885298298481,
+    "hi": 0.006539268796607016
+   },
+   "eceCand": 0.02282479507492272,
+   "eceBase": 0.02618316556268945,
+   "brierBase": 0.5931489384846661,
+   "brierBase2026": 0.6159005235919562
+  },
+  "mata-mata": {
+   "adota": false,
+   "a": false,
+   "b": true,
+   "c": true,
+   "cFrouxa": true,
+   "d": true,
+   "agregado": {
+    "n": 280,
+    "media": -0.010166008034265999,
+    "lo": -0.02059888868044301,
+    "hi": 0.00011252222483303604
+   },
+   "anos": {
+    "2022": -0.0041679644880537065,
+    "2023": 0.00009124825407613293,
+    "2024": -0.020562421007412252,
+    "2025": -0.014728020615412065
+   },
+   "melhoram": 3,
+   "confirma": {
+    "n": 74,
+    "media": -0.013255378743301864,
+    "lo": -0.03503309897638836,
+    "hi": 0.0097146773898249
+   },
+   "eceCand": 0.032364844700504575,
+   "eceBase": 0.029039264875840114,
+   "brierBase": 0.615445291642287,
+   "brierBase2026": 0.6268420852951837
+  },
+  "passa": true
+ },
+ "recente": {
+  "× D1, jogos continentais": {
+   "adota": false,
+   "a": true,
+   "b": true,
+   "c": false,
+   "cFrouxa": true,
+   "d": true,
+   "agregado": {
+    "n": 1248,
+    "media": -0.006492028126729854,
+    "lo": -0.011653820671860052,
+    "hi": -0.0013529665089773509
+   },
+   "anos": {
+    "2022": -0.008680779452528403,
+    "2023": -0.010998327492395668,
+    "2024": -0.007279698931162344,
+    "2025": 0.0009906933691669834
+   },
+   "melhoram": 3,
+   "confirma": {
+    "n": 312,
+    "media": 0.00005873311105216213,
+    "lo": -0.011042575165289711,
+    "hi": 0.011552952954743194
+   },
+   "eceCand": 0.015652179821254098,
+   "eceBase": 0.016700343520671148,
+   "brierBase": 0.5733033624112668,
+   "brierBase2026": 0.6138442437378612
+  },
+  "× D1, com brasileiro": {
+   "adota": false,
+   "a": false,
+   "b": false,
+   "c": true,
+   "cFrouxa": true,
+   "d": true,
+   "agregado": {
+    "n": 546,
+    "media": 0.0008003239284388467,
+    "lo": -0.005281334353000548,
+    "hi": 0.006705774600329153
+   },
+   "anos": {
+    "2022": 0.0022858403586907923,
+    "2023": -0.006074018991145595,
+    "2024": -0.004652734611478854,
+    "2025": 0.012415161004405735
+   },
+   "melhoram": 2,
+   "confirma": {
+    "n": 136,
+    "media": -0.0022010503334588447,
+    "lo": -0.015440491245731536,
+    "hi": 0.011404706176825319
+   },
+   "eceCand": 0.010609423112775046,
+   "eceBase": 0.018526668910035623,
+   "brierBase": 0.5628419848523857,
+   "brierBase2026": 0.5878262719928843
+  },
+  "× a candidata, jogos continentais": {
+   "adota": false,
+   "a": false,
+   "b": false,
+   "c": false,
+   "cFrouxa": true,
+   "d": false,
+   "agregado": {
+    "n": 1248,
+    "media": 0.0011170134672568285,
+    "lo": -0.001015044635770152,
+    "hi": 0.0031687341427307073
+   },
+   "anos": {
+    "2022": -0.0008824676165395581,
+    "2023": 0.0004502699626221328,
+    "2024": 0.0008240628801870417,
+    "2025": 0.004076188642757702
+   },
+   "melhoram": 1,
+   "confirma": {
+    "n": 312,
+    "media": 0.0020294507647620566,
+    "lo": -0.0017718201371941156,
+    "hi": 0.005940391470327637
+   },
+   "eceCand": 0.015652179821254098,
+   "eceBase": 0.010083266331844377,
+   "brierBase": 0.5656943208172799,
+   "brierBase2026": 0.6118735260841515
+  },
+  "× a candidata, mata-mata": {
+   "adota": false,
+   "a": false,
+   "b": false,
+   "c": false,
+   "cFrouxa": true,
+   "d": true,
+   "agregado": {
+    "n": 280,
+    "media": 0.0013112906695131646,
+    "lo": -0.0027617231100733187,
+    "hi": 0.0055062508521211435
+   },
+   "anos": {
+    "2022": -0.0008426241185174252,
+    "2023": -0.003232277393355858,
+    "2024": 0.005251199373557785,
+    "2025": 0.0036031535108480292
+   },
+   "melhoram": 2,
+   "confirma": {
+    "n": 74,
+    "media": 0.0007395927348638744,
+    "lo": -0.0058308214509949895,
+    "hi": 0.0071735058708240545
+   },
+   "eceCand": 0.01572916830914853,
+   "eceBase": 0.032364844700504575,
+   "brierBase": 0.6052792836080209,
+   "brierBase2026": 0.613586706551882
+  }
+ },
+ "forca2027": {
+  "Real Potosí": 0.228,
+  "Universidad Católica-ECU": 0.754,
+  "Recoleta": 0.55,
+  "Melgar": 0.74,
+  "Nacional-URU": 1.998,
+  "Deportivo La Guaira": 0.55,
+  "Independiente Rivadavia": 0.849,
+  "The Strongest": 1.015,
+  "Coquimbo Unido": 0.847,
+  "Atlético Nacional": 1.35,
+  "Libertad": 1.42,
+  "Sport Huancayo": 0.217,
+  "Montevideo City Torque": 0.946,
+  "Deportivo Táchira": 0.794,
+  "Boca Juniors": 2.418,
+  "Belgrano": 0.41,
+  "Rosario Central": 1.175,
+  "Argentinos Juniors": 0.861,
+  "Platense": 0.917,
+  "River Plate": 2.315,
+  "Bolívar": 1.622,
+  "Always Ready": 0.704,
+  "Colo-Colo": 1.477,
+  "Universidad de Chile": 1.23,
+  "Junior": 1.081,
+  "Independiente del Valle": 1.632,
+  "Macará": 0.599,
+  "Olimpia": 1.807,
+  "Nacional-PAR": 0.552,
+  "Alianza Lima": 1.108,
+  "Universitario": 1.377,
+  "Peñarol": 2.119,
+  "Liverpool": 0.469,
+  "Metropolitanos": 0.41,
+  "Carabobo": 0.59,
+  "Gimnasia La Plata": 0.326,
+  "Vélez Sarsfield": 1.401,
+  "Instituto": 0,
+  "Lanús": 1.564,
+  "Estudiantes": 2.089,
+  "Barracas Central": 0.363,
+  "Nacional Potosí": 0.522,
+  "Oriente Petrolero": 0.591,
+  "Aurora": 0.179,
+  "Guabirá": 0.241,
+  "Deportes La Serena": 0,
+  "Deportes Limache": 0,
+  "Ñublense": 0.415,
+  "Independiente Medellín": 1.088,
+  "Once Caldas": 0.914,
+  "Deportivo Cali": 0.98,
+  "Libertad-ECU": 0.122,
+  "Guayaquil City": 0.055,
+  "Barcelona-ECU": 1.427,
+  "Cerro Porteño": 1.699,
+  "Guaraní-PAR": 0.967,
+  "Sportivo Trinidense": 0.283,
+  "Sportivo Ameliano": 0.459,
+  "Deportivo Garcilaso": 0.333,
+  "Sporting Cristal": 1.276,
+  "Cusco FC": 0.465,
+  "Cienciano": 0.992,
+  "Racing-URU": 0.54,
+  "Deportivo Maldonado": 0.095,
+  "Montevideo Wanderers": 0.489,
+  "Albion": 0,
+  "Academia Puerto Cabello": 0.596,
+  "Portuguesa-VEN": 0.48,
+  "Universidad Central": 0.647,
+  "Estudiantes de Mérida": 0.429
+ },
+ "ensaio": {
+  "motor no ar (degraus de antes)": {
+   "LIB": {
+    "semis": {
+     "BRA": {
+      "previsto": 20.9,
+      "real": 23,
+      "faixa": [
+       16,
+       26
+      ],
+      "dentro": true,
+      "pMenor": 0.816,
+      "pMaior": 0.293
+     },
+     "ARG": {
+      "previsto": 9.3,
+      "real": 13,
+      "faixa": [
+       5,
+       14
+      ],
+      "dentro": true,
+      "pMenor": 0.948,
+      "pMaior": 0.105
+     },
+     "outros": {
+      "previsto": 9.7,
+      "real": 4,
+      "faixa": [
+       6,
+       14
+      ],
+      "dentro": false,
+      "pMenor": 0.016,
+      "pMaior": 0.996
+     }
+    },
+    "finalistas": {
+     "BRA": 1.21,
+     "ARG": 0.41,
+     "outros": 0.38
+    },
+    "titulos": {
+     "BRA": 0.68,
+     "ARG": 0.19,
+     "outros": 0.13
+    },
+    "finalComClubeDeFora": 0.349,
+    "clubes": [
+     [
+      "Palmeiras",
+      0.478
+     ],
+     [
+      "Flamengo",
+      0.458
+     ],
+     [
+      "Cruzeiro",
+      0.298
+     ],
+     [
+      "Fluminense",
+      0.269
+     ],
+     [
+      "Bahia",
+      0.21
+     ],
+     [
+      "Grêmio",
+      0.19
+     ],
+     [
+      "Independiente del Valle",
+      0.155
+     ],
+     [
+      "Belgrano",
+      0.15
+     ],
+     [
+      "River Plate",
+      0.15
+     ],
+     [
+      "Boca Juniors",
+      0.149
+     ]
+    ]
+   },
+   "SULA": {
+    "semis": {
+     "BRA": {
+      "previsto": 15.3,
+      "real": 16,
+      "faixa": [
+       11,
+       20
+      ],
+      "dentro": true,
+      "pMenor": 0.657,
+      "pMaior": 0.475
+     },
+     "ARG": {
+      "previsto": 12,
+      "real": 10,
+      "faixa": [
+       8,
+       17
+      ],
+      "dentro": true,
+      "pMenor": 0.3,
+      "pMaior": 0.815
+     },
+     "outros": {
+      "previsto": 12.7,
+      "real": 14,
+      "faixa": [
+       8,
+       17
+      ],
+      "dentro": true,
+      "pMenor": 0.743,
+      "pMaior": 0.379
+     }
+    },
+    "finalistas": {
+     "BRA": 0.84,
+     "ARG": 0.61,
+     "outros": 0.55
+    },
+    "titulos": {
+     "BRA": 0.46,
+     "ARG": 0.31,
+     "outros": 0.22
+    },
+    "finalComClubeDeFora": 0.476,
+    "clubes": [
+     [
+      "Atlético-MG",
+      0.238
+     ],
+     [
+      "Corinthians",
+      0.222
+     ],
+     [
+      "Red Bull Bragantino",
+      0.199
+     ],
+     [
+      "Vasco",
+      0.192
+     ],
+     [
+      "São Paulo",
+      0.182
+     ],
+     [
+      "Coritiba",
+      0.167
+     ],
+     [
+      "Estudiantes",
+      0.163
+     ],
+     [
+      "Vélez Sarsfield",
+      0.162
+     ],
+     [
+      "Lanús",
+      0.161
+     ],
+     [
+      "Instituto",
+      0.152
+     ]
+    ]
+   }
+  },
+  "D1": {
+   "LIB": {
+    "semis": {
+     "BRA": {
+      "previsto": 19.4,
+      "real": 23,
+      "faixa": [
+       15,
+       24
+      ],
+      "dentro": true,
+      "pMenor": 0.923,
+      "pMaior": 0.14
+     },
+     "ARG": {
+      "previsto": 9.9,
+      "real": 13,
+      "faixa": [
+       6,
+       14
+      ],
+      "dentro": true,
+      "pMenor": 0.916,
+      "pMaior": 0.157
+     },
+     "outros": {
+      "previsto": 10.7,
+      "real": 4,
+      "faixa": [
+       6,
+       15
+      ],
+      "dentro": false,
+      "pMenor": 0.007,
+      "pMaior": 0.998
+     }
+    },
+    "finalistas": {
+     "BRA": 1.12,
+     "ARG": 0.46,
+     "outros": 0.42
+    },
+    "titulos": {
+     "BRA": 0.63,
+     "ARG": 0.22,
+     "outros": 0.15
+    },
+    "finalComClubeDeFora": 0.383,
+    "clubes": [
+     [
+      "Palmeiras",
+      0.455
+     ],
+     [
+      "Flamengo",
+      0.437
+     ],
+     [
+      "Cruzeiro",
+      0.281
+     ],
+     [
+      "Fluminense",
+      0.246
+     ],
+     [
+      "Bahia",
+      0.187
+     ],
+     [
+      "Grêmio",
+      0.17
+     ],
+     [
+      "Independiente del Valle",
+      0.168
+     ],
+     [
+      "Boca Juniors",
+      0.162
+     ],
+     [
+      "Belgrano",
+      0.159
+     ],
+     [
+      "River Plate",
+      0.159
+     ]
+    ]
+   },
+   "SULA": {
+    "semis": {
+     "BRA": {
+      "previsto": 13.9,
+      "real": 16,
+      "faixa": [
+       9,
+       19
+      ],
+      "dentro": true,
+      "pMenor": 0.818,
+      "pMaior": 0.285
+     },
+     "ARG": {
+      "previsto": 12.5,
+      "real": 10,
+      "faixa": [
+       8,
+       17
+      ],
+      "dentro": true,
+      "pMenor": 0.245,
+      "pMaior": 0.855
+     },
+     "outros": {
+      "previsto": 13.6,
+      "real": 14,
+      "faixa": [
+       9,
+       18
+      ],
+      "dentro": true,
+      "pMenor": 0.621,
+      "pMaior": 0.513
+     }
+    },
+    "finalistas": {
+     "BRA": 0.75,
+     "ARG": 0.64,
+     "outros": 0.61
+    },
+    "titulos": {
+     "BRA": 0.41,
+     "ARG": 0.34,
+     "outros": 0.25
+    },
+    "finalComClubeDeFora": 0.522,
+    "clubes": [
+     [
+      "Atlético-MG",
+      0.212
+     ],
+     [
+      "Corinthians",
+      0.197
+     ],
+     [
+      "Red Bull Bragantino",
+      0.173
+     ],
+     [
+      "Lanús",
+      0.17
+     ],
+     [
+      "Vasco",
+      0.169
+     ],
+     [
+      "Vélez Sarsfield",
+      0.167
+     ],
+     [
+      "São Paulo",
+      0.164
+     ],
+     [
+      "Gimnasia La Plata",
+      0.163
+     ],
+     [
+      "Estudiantes",
+      0.161
+     ],
+     [
+      "Barracas Central",
+      0.16
+     ]
+    ]
+   }
+  },
+  "D1 com a força do clube": {
+   "LIB": {
+    "semis": {
+     "BRA": {
+      "previsto": 19,
+      "real": 23,
+      "faixa": [
+       14,
+       24
+      ],
+      "dentro": true,
+      "pMenor": 0.943,
+      "pMaior": 0.11
+     },
+     "ARG": {
+      "previsto": 10.6,
+      "real": 13,
+      "faixa": [
+       6,
+       15
+      ],
+      "dentro": true,
+      "pMenor": 0.874,
+      "pMaior": 0.222
+     },
+     "outros": {
+      "previsto": 10.4,
+      "real": 4,
+      "faixa": [
+       6,
+       15
+      ],
+      "dentro": false,
+      "pMenor": 0.008,
+      "pMaior": 0.998
+     }
+    },
+    "finalistas": {
+     "BRA": 1.07,
+     "ARG": 0.52,
+     "outros": 0.41
+    },
+    "titulos": {
+     "BRA": 0.59,
+     "ARG": 0.26,
+     "outros": 0.15
+    },
+    "finalComClubeDeFora": 0.371,
+    "clubes": [
+     [
+      "Palmeiras",
+      0.452
+     ],
+     [
+      "Flamengo",
+      0.432
+     ],
+     [
+      "Boca Juniors",
+      0.299
+     ],
+     [
+      "River Plate",
+      0.29
+     ],
+     [
+      "Cruzeiro",
+      0.267
+     ],
+     [
+      "Fluminense",
+      0.248
+     ],
+     [
+      "Independiente del Valle",
+      0.2
+     ],
+     [
+      "Bahia",
+      0.173
+     ],
+     [
+      "Grêmio",
+      0.167
+     ],
+     [
+      "Rosario Central",
+      0.139
+     ]
+    ]
+   },
+   "SULA": {
+    "semis": {
+     "BRA": {
+      "previsto": 15.5,
+      "real": 16,
+      "faixa": [
+       11,
+       20
+      ],
+      "dentro": true,
+      "pMenor": 0.632,
+      "pMaior": 0.502
+     },
+     "ARG": {
+      "previsto": 12.2,
+      "real": 10,
+      "faixa": [
+       8,
+       17
+      ],
+      "dentro": true,
+      "pMenor": 0.268,
+      "pMaior": 0.84
+     },
+     "outros": {
+      "previsto": 12.2,
+      "real": 14,
+      "faixa": [
+       8,
+       17
+      ],
+      "dentro": true,
+      "pMenor": 0.793,
+      "pMaior": 0.319
+     }
+    },
+    "finalistas": {
+     "BRA": 0.84,
+     "ARG": 0.64,
+     "outros": 0.52
+    },
+    "titulos": {
+     "BRA": 0.46,
+     "ARG": 0.34,
+     "outros": 0.2
+    },
+    "finalComClubeDeFora": 0.455,
+    "clubes": [
+     [
+      "Estudiantes",
+      0.299
+     ],
+     [
+      "Atlético-MG",
+      0.248
+     ],
+     [
+      "Corinthians",
+      0.227
+     ],
+     [
+      "Lanús",
+      0.222
+     ],
+     [
+      "Vélez Sarsfield",
+      0.199
+     ],
+     [
+      "Red Bull Bragantino",
+      0.196
+     ],
+     [
+      "São Paulo",
+      0.184
+     ],
+     [
+      "Vasco",
+      0.182
+     ],
+     [
+      "Coritiba",
+      0.163
+     ],
+     [
+      "Cienciano",
+      0.089
+     ]
+    ]
+   }
+  },
+  "ao lado: D1 com só os pontos recentes": {
+   "LIB": {
+    "semis": {
+     "BRA": {
+      "previsto": 18.8,
+      "real": 23,
+      "faixa": [
+       14,
+       23
+      ],
+      "dentro": true,
+      "pMenor": 0.95,
+      "pMaior": 0.098
+     },
+     "ARG": {
+      "previsto": 10.4,
+      "real": 13,
+      "faixa": [
+       6,
+       15
+      ],
+      "dentro": true,
+      "pMenor": 0.881,
+      "pMaior": 0.21
+     },
+     "outros": {
+      "previsto": 10.7,
+      "real": 4,
+      "faixa": [
+       7,
+       15
+      ],
+      "dentro": false,
+      "pMenor": 0.006,
+      "pMaior": 0.999
+     }
+    },
+    "finalistas": {
+     "BRA": 1.07,
+     "ARG": 0.51,
+     "outros": 0.42
+    },
+    "titulos": {
+     "BRA": 0.6,
+     "ARG": 0.25,
+     "outros": 0.15
+    },
+    "finalComClubeDeFora": 0.386,
+    "clubes": [
+     [
+      "Palmeiras",
+      0.447
+     ],
+     [
+      "Flamengo",
+      0.428
+     ],
+     [
+      "Cruzeiro",
+      0.268
+     ],
+     [
+      "Boca Juniors",
+      0.258
+     ],
+     [
+      "Fluminense",
+      0.246
+     ],
+     [
+      "River Plate",
+      0.244
+     ],
+     [
+      "Independiente del Valle",
+      0.237
+     ],
+     [
+      "Bahia",
+      0.178
+     ],
+     [
+      "Grêmio",
+      0.165
+     ],
+     [
+      "Rosario Central",
+      0.146
+     ]
+    ]
+   },
+   "SULA": {
+    "semis": {
+     "BRA": {
+      "previsto": 14.8,
+      "real": 16,
+      "faixa": [
+       10,
+       20
+      ],
+      "dentro": true,
+      "pMenor": 0.727,
+      "pMaior": 0.396
+     },
+     "ARG": {
+      "previsto": 12.6,
+      "real": 10,
+      "faixa": [
+       8,
+       17
+      ],
+      "dentro": true,
+      "pMenor": 0.222,
+      "pMaior": 0.873
+     },
+     "outros": {
+      "previsto": 12.6,
+      "real": 14,
+      "faixa": [
+       8,
+       17
+      ],
+      "dentro": true,
+      "pMenor": 0.753,
+      "pMaior": 0.368
+     }
+    },
+    "finalistas": {
+     "BRA": 0.79,
+     "ARG": 0.67,
+     "outros": 0.54
+    },
+    "titulos": {
+     "BRA": 0.43,
+     "ARG": 0.36,
+     "outros": 0.21
+    },
+    "finalComClubeDeFora": 0.471,
+    "clubes": [
+     [
+      "Estudiantes",
+      0.299
+     ],
+     [
+      "Lanús",
+      0.251
+     ],
+     [
+      "Atlético-MG",
+      0.232
+     ],
+     [
+      "Corinthians",
+      0.209
+     ],
+     [
+      "Red Bull Bragantino",
+      0.183
+     ],
+     [
+      "Vélez Sarsfield",
+      0.183
+     ],
+     [
+      "São Paulo",
+      0.18
+     ],
+     [
+      "Vasco",
+      0.171
+     ],
+     [
+      "Coritiba",
+      0.152
+     ],
+     [
+      "Barracas Central",
+      0.102
+     ]
+    ]
+   }
+  }
+ },
+ "F2": {
+  "LIB": false,
+  "SULA": true,
+  "passa": false
+ }
+}

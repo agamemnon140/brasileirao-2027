@@ -46,7 +46,8 @@ jobs:
         continue-on-error: true
         run: |
           anos=$(node -e 'const p = JSON.parse(require("fs").readFileSync("scripts/coleta/pedido.json", "utf8")); process.stdout.write((p.conmebol && p.conmebol.anos) || "")')
-          if [ -n "$anos" ]; then python3 scripts/coleta/conmebol_wikipedia.py --anos "$anos" --amostra; else echo "Nada pedido."; fi
+          extra=$(node -e 'const c = JSON.parse(require("fs").readFileSync("scripts/coleta/pedido.json", "utf8")).conmebol || {}; process.stdout.write([c.copas ? "--copas " + c.copas : "", c.soEquipes ? "--so-equipes" : ""].join(" "))')
+          if [ -n "$anos" ]; then python3 scripts/coleta/conmebol_wikipedia.py --anos "$anos" $extra --amostra; else echo "Nada pedido."; fi
 
       - name: Escudos (endereços na CBF e no Wikidata)
         id: escudos
