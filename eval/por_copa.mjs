@@ -32,6 +32,11 @@
 //   Entra a que passar nas três. Se mais de uma passar, a de maior ganho na E1 (2022–2025); se a
 //   diferença for menor que 0,0005, a de um parâmetro (C1, depois C2) antes de C3.
 //   Ao lado, sem decidir: oitavas e quartas de dez temporadas e os títulos de 2027 por bloco.
+//
+// DEPOIS DE VER O RESULTADO (acrescentado na mesma manhã, fora da régua): nenhuma passa, e os
+// coeficientes por copa ficam perto de zero. Para ver onde os clubes de fora perdem a vaga nos
+// grupos da Libertadores, com o motor no ar: classificados por faixa de chance e pela ordem de
+// favoritismo dentro do grupo. Leitura, sem decisão.
 import fs from 'node:fs';
 import path from 'node:path';
 import { RAIZ } from './lib/dados.mjs';
@@ -92,6 +97,15 @@ for (const n of NOMES) {
     const r = Object.fromEntries(BL.map(b => { const v = [...sims[b]].sort((x, y) => x - y), lo = v[Math.floor(0.05 * NS)], hi = v[Math.floor(0.95 * NS)];
       return [b, { pontosPorJogo: [+(pts[b][0] / pts[b][2]).toFixed(2), +(pts[b][1] / pts[b][2]).toFixed(2)], classificados: { previsto: +(v.reduce((s, x) => s + x, 0) / NS).toFixed(1), real: real[b], faixa: [lo, hi], dentro: real[b] >= lo && real[b] <= hi } }]; }));
     o[copa] = { grupos: GS.length, ...r };
+    if (n === 'motor no ar' && copa === 'lib') { // o ao lado de depois de ver
+      const cl = GS.flatMap(js => { const ch = {}; for (let s = 0; s < NS; s++) for (const x of tab(js, true).slice(0, 2)) ch[x] = (ch[x] || 0) + 1;
+        const re = tab(js, false), ord = re.slice().sort((a, b) => (ch[b] || 0) - (ch[a] || 0)); return re.map(x => ({ b: bloco(PA[x]), p: (ch[x] || 0) / NS, y: re.indexOf(x) < 2 ? 1 : 0, ordem: ord.indexOf(x) + 1 })); });
+      const soma = k => `n=${k.length} ${k.reduce((s, c) => s + c.p, 0).toFixed(1)} → ${k.reduce((s, c) => s + c.y, 0)}`;
+      saida.aoLado.ordemNoGrupo = {};
+      for (let ordem = 1; ordem <= 4; ordem++) saida.aoLado.ordemNoGrupo[ordem] = Object.fromEntries(BL.map(b => { const k = cl.filter(c => c.b === b && c.ordem === ordem); return [b, [k.length, +k.reduce((s, c) => s + c.p, 0).toFixed(1), k.reduce((s, c) => s + c.y, 0)]]; }));
+      p('  ao lado, motor no ar, Libertadores: classificados pela ordem de favoritismo no grupo (n · previsto → real)');
+      for (let ordem = 1; ordem <= 4; ordem++) p(`     ${ordem}º favorito: ` + BL.map(b => `${b} ${soma(cl.filter(c => c.b === b && c.ordem === ordem))}`).join(' · '));
+    }
     p(`  ${n.padEnd(15)} ${copa === 'lib' ? 'Libertadores ' : 'Sul-Americana'} ` + BL.map(b => `${b} ${r[b].pontosPorJogo[0].toFixed(2)} → ${r[b].pontosPorJogo[1].toFixed(2)} pts, ${r[b].classificados.previsto.toFixed(1)} → ${r[b].classificados.real} [${r[b].classificados.faixa[0]} a ${r[b].classificados.faixa[1]}]${r[b].classificados.dentro ? '' : ' FORA'}`).join(' · '));
   }
   o.passa = ['lib', 'sula'].every(c => BL.every(b => o[c][b].classificados.dentro));

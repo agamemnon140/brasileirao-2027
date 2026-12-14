@@ -2044,6 +2044,38 @@ desvio do bloco "outros" nas semifinais da Libertadores fica sem explicação no
 jogo a jogo de 2022–2026 não o enxergam, e o que se vê em dez temporadas cabe na sorte só com
 1–2% de chance.
 
+### Os de fora do Brasil e da Argentina nos grupos da Libertadores, e o degrau por copa (14/12, 10h)
+
+Depois do merge do PR #21, o dono pediu a quebra por fase. Em dez temporadas (campo de 2027
+contra 2017–2026), os clubes de fora do Brasil e da Argentina chegam menos que o previsto a todas
+as fases da Libertadores: oitavas 69 previstas e 55 reais, quartas 27 e 17, semis 11 e 4, final
+4,3 e 0, todas fora da faixa de 90%. Na Sul-Americana, os quatro números dentro. Por país, na
+Libertadores: Colômbia (oitavas 11,5 → 7) e Peru (6 → 1) abaixo; Equador no ponto. O campo é
+comparável: de 2017 a 2026, 19,2 clubes de fora por ano na fase de grupos.
+
+Pergunta do dono: "certeza que o jogo a jogo não está enviesado?". Estudo em `eval/por_copa.mjs`,
+régua no cabeçalho, registrada em commit antes de rodar.
+
+**Jogo a jogo, grupos de 2022–2026, cada ano previsto com os outros.** Os de fora fazem 1,09 ponto
+por jogo contra 1,14 previstos (−0,05 [−0,14; +0,04]; nenhum ano acima); os argentinos 1,77
+contra 1,62 (+0,15 [−0,03; +0,33]); os brasileiros 1,88 contra 1,86. Cada desvio cabe no ruído,
+mas todos vão no mesmo sentido, e na tabela do grupo somam: simulando cada grupo com as chances
+de cada jogo, classificam-se 28 de fora contra 33,4 (faixa de 29 a 38). Na Sul-Americana, os de
+fora estão no ponto (1,10 contra 1,10; 31 classificados contra 29,2) e os argentinos abaixo.
+
+**A candidata: um degrau do estrangeiro em cada copa** (Libertadores menos Sul-Americana; o do
+país fica no meio). C1, Argentina: +0,040 ± 0,059. C2, os outros oito: +0,007 ± 0,046. C3, as duas:
++0,063 ± 0,069 e +0,033 ± 0,054. Em gols, a diferença entre as copas não existe; nenhuma passa na
+R1 (C1 +0,0004 [−0,0001; +0,0009] nos jogos continentais), nenhuma põe os de fora dentro da faixa
+de classificados. **Nada entra; o motor não muda.**
+
+**Ao lado, depois de ver.** Pela ordem de favoritismo dentro do grupo, o brasileiro que era o
+favorito do grupo se classificou em 24 de 24 vezes, contra 21,1 previstas; os de fora que eram o
+3º ou o 4º favorito, 13 contra 16,8. A vaga que os de fora perdem vai sobretudo para o favorito
+brasileiro que não tropeça. Com os jogos de 2022–2026, isso não se separa do acaso; os de
+2017–2021, onde o desvio de dez temporadas também aparece, ficam fora do motor (não há a força
+de partida dos brasileiros desses anos).
+
 ## Ordem do trabalho
 
 1. Feito em 03/12: este registro e a sonda de fontes.

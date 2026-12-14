@@ -49,3 +49,14 @@ test('mata-mata (14/12): mando calibrado, nenhum efeito próprio passa', () => {
   assert.ok(a['mandante ARG'].diferenca.lo < 0 && a['mandante ARG'].diferenca.hi > 0, 'argentino em casa calibrado');
   for (const k of Object.values(MM.K)) { assert.equal(k.passa, false); assert.ok(Math.abs(k.coeficiente[0]) < 0.05); }
 });
+
+test('degrau do estrangeiro por copa (14/12): coeficientes perto de zero, nenhuma entra, o motor não muda', () => {
+  const S = ler('eval/out/por_copa.json'), C = S.coeficientes;
+  assert.deepEqual(C['C1 (Argentina)'].argLibMenosSula, [0.04, 0.059]); assert.deepEqual(C['C2 (outros)'].outLibMenosSula, [0.007, 0.046]);
+  for (const n of ['C1 (Argentina)', 'C2 (outros)', 'C3 (as duas)']) { assert.equal(S.E1[n].passa, false, n); assert.equal(S.E2[n].passa, false, n); }
+  assert.equal(S.escolhida, null);
+  // o motor no ar é o de parametros.json, e os classificados de fora na Libertadores ficam abaixo da faixa
+  assert.deepEqual(C['motor no ar'].degraus, P.continentais.pais); assert.equal(C['motor no ar'].kappa, P.continentais.forcaConmebol);
+  assert.deepEqual(S.E2['motor no ar'].lib.outros.classificados, { previsto: 33.4, real: 28, faixa: [29, 38], dentro: false });
+  assert.deepEqual(S.aoLado.ordemNoGrupo[1].BRA, [24, 21.1, 24]);
+});

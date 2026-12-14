@@ -45,6 +45,7 @@ node eval/libertadores.mjs          # a Libertadores como medida de receita na f
 node eval/brasil_paises.mjs         # Brasil × outros países depois do G4: degraus refeitos e força por copa (um minuto)
 node eval/forca_estrangeiros.mjs    # força própria de cada estrangeiro pelo ranking da Conmebol (um minuto); no motor desde 14/12
 node eval/mata_mata.mjs             # mata-mata das copas: mando por país e um efeito próprio, por cima da força própria
+node eval/por_copa.mjs              # degrau do estrangeiro diferente na Libertadores e na Sul-Americana; grupos da Libertadores (um minuto e meio)
 node eval/drift.mjs                 # estudo do drift alternativo (cerca de sete minutos)
 node scripts/fontes/extrair_app2026.cjs ../brasileiro-2026   # Série D projetada
 npm run ranking                                              # pontos do ranking da CBF ano a ano, conferidos com o publicado
