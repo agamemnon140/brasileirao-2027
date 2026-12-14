@@ -2076,6 +2076,47 @@ brasileiro que não tropeça. Com os jogos de 2022–2026, isso não se separa d
 2017–2021, onde o desvio de dez temporadas também aparece, ficam fora do motor (não há a força
 de partida dos brasileiros desses anos).
 
+### Um degrau só na Libertadores para os de fora, e o G4 contra o bônus da Libertadores (14/12, 10h35)
+
+Pedido do dono: "precisamos conseguir fazer algum ajuste de degrau entre os países que faça
+sentido aqui"; e, sobre o G4, "o Mirassol e o Corinthians parecem estar supervalorizados para
+2027. Uma alternativa seria só trazer a memória do ano anterior e dar um bônus para os times
+classificados para a Libertadores". Dois estudos, réguas em commit antes de rodar.
+
+**Degrau só na Libertadores** (`eval/libertadores_degrau.mjs`). λ somado à força de todo clube de
+fora do Brasil e da Argentina nos jogos da Libertadores; o resto do motor como está. λ calibrado
+nas oitavas, quartas e semis de dez temporadas.
+
+| λ | Oitavas (real 55) | Quartas (17) | Semis (4) | Brier, Libertadores 2022–26 | Classificados de fora nos grupos 2022–26 (real 28) |
+|---|---|---|---|---|---|
+| 0 (no ar) | 69,0 FORA | 27,3 FORA | 11,0 FORA | — | 33,4 FORA |
+| −0,10 | 61,4 | 21,6 | 7,7 | +0,0013 [−0,0022; +0,0049] | 30,1 [26 a 34] |
+| −0,15 | 57,9 | 19,1 | 6,4 | +0,0033 [−0,0018; +0,0088] | 28,6 [25 a 33] |
+| −0,20 (escolhido pela régua) | 54,1 | 16,4 | 5,1 | +0,0062 [−0,0006; +0,0134] | 27,1 [23 a 31] |
+
+- Pela régua, −0,20 **não entra**: acerta as dez temporadas e os grupos (J2 e J3), mas jogo a jogo
+  exagera o brasileiro (1,88 ponto por jogo nos grupos de 2022–2026, previstos 2,04) e a calibração
+  dos jogos da Libertadores piora de 1,42 para 2,72 pontos (J1).
+- Ao lado, depois de ver: com −0,10, os pontos dos de fora nos grupos batem (1,09 previstos, 1,09
+  feitos), as três fases de dez temporadas e os classificados ficam dentro da faixa, e o Brier não
+  piora com significância; a calibração piora 0,6 ponto (1,42 → 2,04) e o brasileiro passa a ter
+  1,95 ponto previsto nos grupos, contra 1,88. Título de 2027: Brasil 59% → 64%, Argentina 25% →
+  28%, outros 16% → 9%. Decisão do dono.
+
+**G4 ou bônus da Libertadores** (`eval/g4_ou_libertadores.mjs`, base longa 2007–2025, 2026
+confirma). A memória já é só do ano anterior; a troca é o G4 de ano−5 a ano−2 pelo bônus de quem
+joga a Libertadores no ano.
+
+- B1 (bônus da Libertadores no lugar do G4) **piora**: +0,0011 [+0,0003; +0,0019] contra o G4,
+  +0,0015 [+0,0002; +0,0029] em 2019–2025. Contra o motor sem os dois, o bônus não acrescenta nada
+  (−0,0000 [−0,0002; +0,0002]; peso 0,030): quem joga a Libertadores já tem a campanha do ano
+  anterior na memória. **O G4 fica.**
+- Depois de ver, G4q (vezes no G4 ao quadrado, uma vez valendo 1/16 em vez de 1/4): piora na borda
+  em 2007–2025 (+0,0004 [+0,0000; +0,0007]), melhora 2026 (−0,0007). Pela mesma régua, o G4 fica.
+- O que isso vale em 2027: o G4 de uma vez (Corinthians, de 2022; Mirassol, de 2025) dá +0,057,
+  cerca de 1,5 ponto no Brasileirão. Corinthians está em 7º e Mirassol em 11º na projeção, num meio
+  de tabela em que do 5º (53,0) ao 17º (47,6) cabem 5,4 pontos.
+
 ## Ordem do trabalho
 
 1. Feito em 03/12: este registro e a sonda de fontes.

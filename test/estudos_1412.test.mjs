@@ -60,3 +60,12 @@ test('degrau do estrangeiro por copa (14/12): coeficientes perto de zero, nenhum
   assert.deepEqual(S.E2['motor no ar'].lib.outros.classificados, { previsto: 33.4, real: 28, faixa: [29, 38], dentro: false });
   assert.deepEqual(S.aoLado.ordemNoGrupo[1].BRA, [24, 21.1, 24]);
 });
+
+test('degrau só na Libertadores e G4 contra o bônus da Libertadores (14/12): nada entra pela régua', () => {
+  const D = ler('eval/out/libertadores_degrau.json'), G = ler('eval/out/g4_ou_libertadores.json');
+  assert.equal(D.escolhido, -0.2); assert.equal(D.entra, false); assert.equal(D.J1.passa, false); assert.equal(D.J2.passa, true); assert.equal(D.J3.passa, true);
+  assert.deepEqual([0, -0.1, -0.2].map(l => D.grade[l].oitavas.outros.previsto), [69, 61.4, 54.1]);
+  assert.equal(D.aoLado['-0.1'].J3, true); assert.deepEqual(D.aoLado['-0.1'].J2.outros.pontosPorJogo, [1.09, 1.09]);
+  assert.equal(G.passa, false); assert.equal(G.passaG4q, false); assert.ok(G.comparacoes['B1 × G4 (a régua)'].todo.lo > 0);
+  assert.deepEqual(G.clubes2027.Mirassol, { g4: 1, libertadores2027: false, sai: 0.057, entra: 0, g4q: G.clubes2027.Mirassol.g4q });
+});

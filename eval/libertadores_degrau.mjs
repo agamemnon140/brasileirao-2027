@@ -32,6 +32,10 @@
 //       nas oitavas, quartas e semis.
 //   Entra (se o dono aprovar) com J1, J2 e J3. Ao lado: o λ que o jogo a jogo prefere (Brier por
 //   λ na grade) e os títulos de 2027.
+//
+// DEPOIS DE VER (acrescentado na mesma manhã, fora da régua): o λ escolhido (−0,20) acerta as dez
+// temporadas e os classificados, mas exagera o brasileiro jogo a jogo. Ao lado, J1 e J2 dos λ
+// menores que já põem as dez temporadas dentro da faixa (−0,10 e −0,15).
 import fs from 'node:fs';
 import path from 'node:path';
 import { RAIZ } from './lib/dados.mjs';
@@ -121,6 +125,13 @@ saida.J3 = { passa: FASES.every(f => BL.every(b => g[f][b].dentro)) };
 p(`  título de 2027: ${BL.map(b => `${b} ${(100 * g0.titulos2027[b]).toFixed(0)}% → ${(100 * g.titulos2027[b]).toFixed(0)}%`).join(' · ')}`);
 p(`  favoritos de 2027: ${g.clubes2027.map(([t, v]) => `${t} ${(100 * v).toFixed(1)}%`).join(', ')}`);
 saida.entra = !!(lamE && saida.J1.passa && saida.J2.passa && saida.J3.passa);
+p('\nAo lado, depois de ver: λ menores, J1 (Libertadores) e J2 (classificados de fora), e as dez temporadas:');
+saida.aoLado = {};
+for (const lam of [-0.1, -0.15]) { const Rx = saida.jogoAJogo[lam]?.R || rodar(lam), j = regraR1(Rx, R0, ehLib), c = classificados(Rx), gx = saida.grade[lam];
+  saida.aoLado[lam] = { J1: { agregado: j.agregado, confirma: j.confirma, eceBase: j.eceBase, eceCand: j.eceCand, naoPiora: !(j.agregado.lo > 0) && !(j.confirma.lo > 0) && j.d }, J2: c, J3: FASES.every(f => BL.every(b => gx[f][b].dentro)), titulos2027: gx.titulos2027 };
+  p(`  λ ${sn(lam)}  ${linhaR1('Libertadores', j)}`);
+  p(`            grupos: ` + BL.map(b => `${b} ${c[b].pontosPorJogo[0].toFixed(2)} → ${c[b].pontosPorJogo[1].toFixed(2)} pts, ${c[b].previsto.toFixed(1)} → ${c[b].real} [${c[b].faixa[0]} a ${c[b].faixa[1]}]${c[b].dentro ? '' : ' FORA'}`).join(' · '));
+  p(`            dez temporadas, os três blocos dentro em oitavas, quartas e semis: ${saida.aoLado[lam].J3 ? 'sim' : 'NÃO'} · título de 2027 ${BL.map(b => `${b} ${(100 * gx.titulos2027[b]).toFixed(0)}%`).join(' · ')}`); }
 p(`\nVeredito: J1 ${saida.J1.passa ? 'passa' : 'não'} · J2 ${saida.J2.passa ? 'passa' : 'não'} · J3 ${saida.J3.passa ? 'passa' : 'não'} → ${saida.entra ? `λ ${sn(lamE)} pode entrar (decisão do dono)` : 'não entra'}`);
 for (const k of Object.keys(saida.jogoAJogo)) delete saida.jogoAJogo[k].R;
 fs.writeFileSync(path.join(RAIZ, 'eval/out/libertadores_degrau.txt'), L.join('\n') + '\n');

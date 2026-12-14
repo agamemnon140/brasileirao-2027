@@ -46,6 +46,8 @@ node eval/brasil_paises.mjs         # Brasil × outros países depois do G4: deg
 node eval/forca_estrangeiros.mjs    # força própria de cada estrangeiro pelo ranking da Conmebol (um minuto); no motor desde 14/12
 node eval/mata_mata.mjs             # mata-mata das copas: mando por país e um efeito próprio, por cima da força própria
 node eval/por_copa.mjs              # degrau do estrangeiro diferente na Libertadores e na Sul-Americana; grupos da Libertadores (um minuto e meio)
+node eval/libertadores_degrau.mjs   # degrau só na Libertadores para os de fora do Brasil e da Argentina, calibrado em dez temporadas (um minuto e meio)
+node eval/g4_ou_libertadores.mjs    # o G4 de quatro anos contra o bônus de quem joga a Libertadores, na base longa (um minuto)
 node eval/drift.mjs                 # estudo do drift alternativo (cerca de sete minutos)
 node scripts/fontes/extrair_app2026.cjs ../brasileiro-2026   # Série D projetada
 npm run ranking                                              # pontos do ranking da CBF ano a ano, conferidos com o publicado
