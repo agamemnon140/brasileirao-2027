@@ -18,7 +18,7 @@ test('clubes.json e competicoes.json estão em dia com o gerador', () => {
   assert.equal(txt('data/2027/base2028.json'), serializar(G.base2028), 'rode `npm run compor`');
 });
 
-test('parametros.json é o fechamento (03/12/2026, refeito em 11/12 sem o degrau paulista da B), número por número', () => {
+test('parametros.json é o fechamento (03/12/2026, refeito em 11/12 sem o degrau paulista da B e em 14/12 com o G4 de quatro anos), número por número', () => {
   const { _obs, ...p } = P;
   assert.deepEqual(p, ler('eval/out/consolidado.json').parametros2027);
 });
@@ -54,23 +54,29 @@ test('situação de cada clube: série, de onde veio e G12', () => {
 
 test('força de partida: a regra dá os números do fechamento', () => {
   const rho = t => +rhoDePartida(clubes[t], P).rho.toFixed(3);
-  assert.equal(rho('Flamengo'), +(P.serieA.memoria * clubes.Flamengo.dev).toFixed(3));
-  assert.equal(rho('Atlético-MG'), 0, 'ficou na média da Série A de 2026');
-  assert.equal(rho('Fortaleza'), -0.112, 'subiu da B');
-  assert.equal(rho('Botafogo'), +(-0.433 + 0.047 + 0.262).toFixed(3), 'G12 rebaixado: degrau da B, rebaixado e G12');
-  assert.equal(rho('Remo'), +(-0.433 + 0.047).toFixed(3));
-  assert.equal(rho('Criciúma'), -0.433, 'Série B sem ajuste');
-  assert.equal(rho('Santa Cruz'), -0.433, 'promovido à B não tem ajuste');
-  assert.equal(rho('Avaí'), -0.479, 'Série C: nenhum ajuste, nem para o rebaixado');
-  assert.equal(rho('Botafogo-SP'), -0.433, 'paulista da Série B: sem degrau paulista desde 11/12 (eval/paulistas_bc.mjs)');
-  assert.equal(rho('Guarani'), +(-0.479 + 0.098).toFixed(3), 'paulista da Série C');
-  assert.equal(rho('Portuguesa-SP'), +(-0.832 + 0.288).toFixed(3), 'paulista da Série D');
-  assert.equal(rho('Capivariano'), +(-0.832 - 0.035 + 0.288).toFixed(3), 'paulista estreante na Série D');
-  assert.equal(rho('Juventus'), +(-1.09 + 0.462).toFixed(3), 'paulista sem série nacional');
+  // Série A: campanha de 2026 e, desde 14/12, as vezes no G4 de 2022 a 2025 (de 0 a 4, ÷ 4)
+  assert.equal(clubes.Flamengo.g4, 3); assert.equal(clubes.Palmeiras.g4, 4); assert.equal(clubes.Bahia.g4, undefined);
+  assert.equal(rho('Flamengo'), +(0.189 * clubes.Flamengo.dev + 0.226 * 3 / 4).toFixed(3));
+  assert.equal(rho('Palmeiras'), +(0.189 * clubes.Palmeiras.dev + 0.226).toFixed(3), 'G4 nos quatro anos');
+  assert.equal(rho('Bahia'), +(0.189 * clubes.Bahia.dev).toFixed(3), 'sem G4 de 2022 a 2025');
+  assert.equal(rho('Atlético-MG'), +(0.226 / 4).toFixed(3), 'ficou na média da Série A de 2026; um G4 (2023)');
+  assert.equal(rho('Fortaleza'), +(-0.08 + 0.226 / 4).toFixed(3), 'subiu da B, com um G4 (2024)');
+  assert.equal(rho('Novorizontino'), -0.08, 'subiu da B');
+  assert.equal(rho('Botafogo'), +(-0.39 + 0.048 + 0.261).toFixed(3), 'G12 rebaixado: degrau da B, rebaixado e G12; o G4 de 2024 só vale na Série A');
+  assert.equal(rho('Remo'), +(-0.39 + 0.048).toFixed(3));
+  assert.equal(rho('Criciúma'), -0.39, 'Série B sem ajuste');
+  assert.equal(rho('Santa Cruz'), -0.39, 'promovido à B não tem ajuste');
+  assert.equal(rho('Avaí'), -0.438, 'Série C: nenhum ajuste, nem para o rebaixado');
+  assert.equal(rho('Botafogo-SP'), -0.39, 'paulista da Série B: sem degrau paulista desde 11/12 (eval/paulistas_bc.mjs)');
+  assert.equal(rho('Guarani'), +(-0.438 + 0.098).toFixed(3), 'paulista da Série C');
+  assert.equal(rho('Portuguesa-SP'), +(-0.789 + 0.287).toFixed(3), 'paulista da Série D');
+  assert.equal(rho('Capivariano'), +(-0.789 - 0.035 + 0.287).toFixed(3), 'paulista estreante na Série D');
+  assert.equal(rho('Juventus'), +(-1.048 + 0.461).toFixed(3), 'paulista sem série nacional');
   // fora de São Paulo o estado entra pela metade na Série D e em quem não tem série
-  assert.equal(+rhoDePartida({ serie: 'D', tipo: 'caiu', uf: 'AC' }, P).rho.toFixed(3), +(-0.832 + 0.065 - 0.369).toFixed(3));
-  assert.equal(+rhoDePartida({ serie: null, tipo: null, uf: 'DF' }, P).rho.toFixed(3), +(-1.09 + 0.198).toFixed(3));
-  assert.equal(rhoDePartida({ serie: 'C', tipo: 'ficou', uf: 'AC', dev: 0.5 }, P).rho, -0.479, 'estado e memória não entram na Série C');
+  assert.equal(+rhoDePartida({ serie: 'D', tipo: 'caiu', uf: 'AC' }, P).rho.toFixed(3), +(-0.789 + 0.066 - 0.369).toFixed(3));
+  assert.equal(+rhoDePartida({ serie: null, tipo: null, uf: 'DF' }, P).rho.toFixed(3), +(-1.048 + 0.196).toFixed(3));
+  assert.equal(rhoDePartida({ serie: 'C', tipo: 'ficou', uf: 'AC', dev: 0.5 }, P).rho, -0.438, 'estado e memória não entram na Série C');
+  assert.equal(rhoDePartida({ serie: 'B', tipo: 'caiu', g4: 2 }, P).rho, +(-0.39 + 0.048).toFixed(3), 'G4 não entra fora da Série A');
 });
 
 test('Paulistão A1: a tabela publicada é o sorteio, com 4 mandos para cada um e todo time uma vez por rodada', () => {

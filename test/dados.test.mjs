@@ -66,7 +66,7 @@ test('Paulistão: 1.184 jogos, clubes ligados ao id da CBF sem confundir homôni
   assert.equal(P.ids['Red Bull Bragantino II'], 'sp:Red Bull Bragantino II'); // time B não é o clube
   assert.equal(B.uf[P.ids['Botafogo-SP']], 'SP');
   assert.equal(P.situacao(P.ids.Palmeiras, 2025).div, 'A');
-  assert.deepEqual(P.situacao('sp:Juventus', 2025), { div: 'N', ant: 'N', tipo: 'N', dev: 0, uf: 'SP', posAnt: null, devAnt: null, g12: false });
+  assert.deepEqual(P.situacao('sp:Juventus', 2025), { div: 'N', ant: 'N', tipo: 'N', dev: 0, uf: 'SP', posAnt: null, devAnt: null, g12: false, g4: 0 });
   assert.ok(P.jogos.every(g => /^\d{4}-\d{2}-\d{2}$/.test(g.data) && g.data.slice(0, 4) === String(g.ano)));
 });
 

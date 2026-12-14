@@ -284,7 +284,7 @@ ataque = e^ρ, defesa = e^−ρ); os valores brasileiros vêm de um ajuste só, 
 | Parâmetro | Valor | Como foi fechado |
 |---|---|---|
 | Degrau da divisão (Série A = 0) | B −0,43, C −0,48, D −0,84, sem série −1,09 | medido |
-| Série A | memória 0,31 por ponto por jogo acima da média; promovido −0,11 | passou na régua |
+| Série A | memória 0,31 por ponto por jogo acima da média; promovido −0,11 (desde 14/12, com o G4 de quatro anos: memória 0,19, promovido −0,08, G4 0,23; seção "Memória longa no motor") | passou na régua |
 | Série B | G12 +0,26 (efeito inteiro); rebaixado +0,045 (metade); promovido sem ajuste | G12 a 100%: decisão do dono. Rebaixado mantido por recomendação, sem objeção |
 | Série C | nenhum ajuste | nada passou |
 | Série D | rebaixado +0,065, estreante −0,035, estado pela metade (de −0,37 no AC a +0,20 no DF) | desenho aprovado pelo dono; passa na régua com a meia intensidade |
@@ -581,7 +581,9 @@ substitui o sorteio simulado, fase a fase.
    solto na D (seção "Queda dos favoritos, potes e a tela"). Nas copas, o teste pedido pelo
    dono não achou forma melhor que a solta: ficam como estão, salvo decisão em contrário.
 2. Respondida em 04/12/2026 pela medida: memória de dois ou três anos e estilo herdado não
-   passam na régua. A regra de um ano fica.
+   passam na régua. A regra de um ano fica. Reaberta em 13/12 (`eval/elite.mjs`: o G4 de
+   quatro anos passa na régua P) e levada ao motor em 14/12, com a guarda M2 falhando na
+   borda (seção "Memória longa no motor").
 3. A porteira de mata-mata: a parte do drift foi feita em 04/12 (`eval/copas_horizonte.mjs`).
    Falta a parte do sorteio (potes e vantagens das primeiras fases), que só cabe quando a
    chave oficial entrar.
@@ -1836,6 +1838,77 @@ zero com folga pequena.
 04/12 ("a regra de um ano fica"): a decisão é do dono. Para entrar no motor falta escolher a
 forma (contagem de G4 ou média de pontos), reajustar a partida no fechamento
 (`eval/consolidado.mjs`) e passar pela porteira de calibração e pela régua do horizonte longo.
+O dono aprovou levar ao motor em 14/12: ver a seção seguinte.
+
+### Memória longa no motor (14/12, 06h52)
+
+Pedido do dono: "sim" a pôr a memória longa no motor, num PR separado para revisar. Ficou a
+contagem de G4 (`elite4`), a que tem a calibração jogo a jogo melhor e é a mais fácil de ler.
+Estudo da passagem em `eval/memoria_longa.mjs`, com as guardas escritas antes de rodar.
+
+**A peça.** Na Série A, além da campanha do ano anterior, as vezes no G4 da Série A nos quatro
+anos antes do último (de ano−5 a ano−2), de 0 a 1. Vale para quem joga a Série A, tenha ficado
+ou subido; o rebaixado não leva para a B (a medida foi só na A). Para 2027: Palmeiras 4,
+Flamengo 3; Corinthians, Atlético-MG, Grêmio, Fluminense, Cruzeiro, Mirassol e Fortaleza 1. A
+base da CBF começa em 2021; os anos de antes vêm da base longa (`eval/dados/serie_a_longa.json`),
+com o clube da CBF traduzido pelos pontos e gols de cada ano de 2021 a 2026
+(`eval/lib/dados.mjs`, `g4DaSerieA`).
+
+**O ajuste conjunto** (Séries A a D, Copa do Brasil e Paulistão, 2022–2026, 9.361 jogos):
+
+| | No ar até 13/12 | Com a peça |
+|---|---|---|
+| Memória de um ano (ρ por ponto por jogo) | 0,310 | 0,189 |
+| Promovido à A | −0,112 | −0,080 |
+| G4 de quatro anos | — | 0,226 ± 0,040 |
+| Degrau da B, C, D, sem série | −0,43 · −0,48 · −0,83 · −1,09 | −0,39 · −0,44 · −0,79 · −1,05 |
+
+O coeficiente bate com o da base longa (0,207 em 2007–2026). Os degraus sobem porque a média
+da Série A sobe (o clube médio da A de 2027 vai de +0,005 para +0,040): a distância entre as
+divisões fica a mesma. Os degraus dos países estrangeiros (`eval/integrado.mjs`) não foram
+refeitos: os brasileiros da Libertadores sobem, em média, 0,03 diante deles, que é o sentido
+que a conferência das copas pedia.
+
+**As guardas.**
+
+- **M1, jogo a jogo, passa.** Calibração de 0,84 para 0,92 ponto (folga de 0,5). Todos os jogos:
+  −0,0003 [−0,0008; +0,0001], 4 anos em 4. Série A: −0,0018 [−0,0035; +0,0000], 4 em 4. Jogos
+  com um clube que tem a peça: −0,0022 [−0,0042; −0,0002], 4 em 4, 2026 −0,0014, passa na R1
+  inteira. Séries B, C e D, controle: +0,0001.
+- **M2, horizonte longo, NÃO passa, na borda.** H1 (cobertura 85% e 84%) e H3 (título do
+  favorito: 3,8 anunciados, 5 ocorridos, intervalo 1 a 7; sem a peça 3,4 e 6, na borda de 1 a 6)
+  passam. H2, queda dos quatro primeiros do ano anterior, não: 6,3 quedas anunciadas em vinte
+  anos, 2 ocorridas; a chance exata de 2 ou menos é 4,4%, e a régua pede 5%. Sem a peça era 6,0
+  anunciadas e 5,5%, também na borda. A peça tira força de quem foi G4 uma vez só e dá a quem é
+  G4 sempre; os dois rebaixados (Botafogo 2014 e Fortaleza 2025, 4º no ano anterior) eram desse
+  primeiro grupo e ganharam chance (11% → 17% e 8% → 9%). O excesso de queda dos primeiros é o
+  do drift, que já estava na borda. Ao lado: Brier de zona −0,0121 [−0,0198; −0,0048]; título
+  anunciado entre 10% e 20%, 14,0% contra 12,8% ocorrido (sem a peça, 13,0% contra 21,3%).
+- **M3, porteira, passa.** Z1 1,04 contra 1,05 do motor de 2026 (sem a peça, 1,02); Z2 e Z3
+  passam. Brier de zona contra o motor de 2026: −0,0048 (sem a peça −0,0036); na Série A −0,0060
+  (−0,0036); antes da 1ª rodada −0,0151 (−0,0123). A rodada sem a peça, com os mesmos dados e
+  sorteios, está em `eval/out/porteira_sem_g4.*` e é a de 11/12, número por número.
+
+**Pela regra escrita antes, a peça não entraria: falha em M2, na borda.** Ela entra se o dono
+aceitar essa falha; o merge deste trabalho no main é essa decisão.
+
+**O que muda em 2027** (20.000 temporadas):
+
+| | Até 13/12 | Com a peça |
+|---|---|---|
+| Título da Série A: Palmeiras · Flamengo · Cruzeiro | 15% · 23% · 13% | 30% · 27% · 8% |
+| Queda: Palmeiras · Flamengo | 3,6% · 2,0% | 1,0% · 1,1% |
+| Queda: Fortaleza · Grêmio · Mirassol | 35% · 28% · 27% | 25% · 20% · 20% |
+| Copa do Brasil: Palmeiras · Flamengo | 11% · 14% | 18% · 16% |
+| Libertadores: Palmeiras · Flamengo | 12% · 16% | 20% · 18% |
+| Libertadores: brasileiros · argentinos | 62% · 23% | 69% · 19% |
+
+Na conferência das copas (`eval/calibracao_copas_2027.mjs`), a final da Libertadores com clube
+de fora do Brasil e da Argentina vai de 37,8% para 33,8% das temporadas (real: nenhuma em dez),
+e Colômbia × Equador de 0,62% para 0,42%.
+
+Junto: o Paulistão entre iguais passa de 2,24 para 2,23 gols (`data/2027/definicoes.json`
+acompanha o fechamento); o registro de previsões ganha uma linha por competição.
 
 ## Ordem do trabalho
 

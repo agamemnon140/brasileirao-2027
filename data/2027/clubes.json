@@ -1,5 +1,5 @@
 {
- "_obs": "Gerado por `node scripts/compor2027.mjs`; não editar. A situação de cada clube ao começar 2027, tirada dos jogos de 2026 da CBF: é o que a regra da força de partida lê (engine/forca.mjs). `dev` = pontos por jogo acima da média da liga em 2026, só para quem ficou na mesma série.",
+ "_obs": "Gerado por `node scripts/compor2027.mjs`; não editar. A situação de cada clube ao começar 2027, tirada dos jogos de 2026 da CBF: é o que a regra da força de partida lê (engine/forca.mjs). `dev` = pontos por jogo acima da média da liga em 2026, só para quem ficou na mesma série. `g4` = vezes no G4 da Série A de 2022 a 2025 (só aparece quando é mais que zero; na força, vale para quem joga a Série A).",
  "clubes": {
   "Flamengo": {
    "cbf": "20016",
@@ -19,7 +19,8 @@
    },
    "tipo": "ficou",
    "dev": 0.7895,
-   "g12": true
+   "g12": true,
+   "g4": 3
   },
   "Palmeiras": {
    "cbf": "20002",
@@ -39,7 +40,8 @@
    },
    "tipo": "ficou",
    "dev": 0.6053,
-   "g12": true
+   "g12": true,
+   "g4": 4
   },
   "Cruzeiro": {
    "cbf": "20021",
@@ -59,7 +61,8 @@
    },
    "tipo": "ficou",
    "dev": 0.5263,
-   "g12": true
+   "g12": true,
+   "g4": 1
   },
   "Fluminense": {
    "cbf": "20014",
@@ -79,7 +82,8 @@
    },
    "tipo": "ficou",
    "dev": 0.2895,
-   "g12": true
+   "g12": true,
+   "g4": 1
   },
   "Bahia": {
    "cbf": "20006",
@@ -199,7 +203,8 @@
    },
    "tipo": "ficou",
    "dev": 0,
-   "g12": true
+   "g12": true,
+   "g4": 1
   },
   "São Paulo": {
    "cbf": "20005",
@@ -239,7 +244,8 @@
    },
    "tipo": "ficou",
    "dev": -0.1316,
-   "g12": true
+   "g12": true,
+   "g4": 1
   },
   "Coritiba": {
    "cbf": "20025",
@@ -299,7 +305,8 @@
    },
    "tipo": "ficou",
    "dev": -0.2105,
-   "g12": true
+   "g12": true,
+   "g4": 1
   },
   "Mirassol": {
    "cbf": "20385",
@@ -319,7 +326,8 @@
    },
    "tipo": "ficou",
    "dev": -0.2105,
-   "g12": false
+   "g12": false,
+   "g4": 1
   },
   "Novorizontino": {
    "cbf": "31514",
@@ -399,7 +407,8 @@
    },
    "tipo": "subiu",
    "dev": 0,
-   "g12": false
+   "g12": false,
+   "g4": 1
   },
   "Botafogo": {
    "cbf": "20004",
@@ -419,7 +428,8 @@
    },
    "tipo": "caiu",
    "dev": 0,
-   "g12": true
+   "g12": true,
+   "g4": 1
   },
   "Internacional": {
    "cbf": "20011",
@@ -439,7 +449,8 @@
    },
    "tipo": "caiu",
    "dev": 0,
-   "g12": true
+   "g12": true,
+   "g4": 1
   },
   "Remo": {
    "cbf": "20022",

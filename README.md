@@ -40,6 +40,7 @@ node eval/porteira.mjs              # porteira de calibração (cerca de dois mi
 node eval/calibracao_copas_2027.mjs # Libertadores e Sul-Americana sorteadas contra 2017–2026, por bloco de país (15 segundos)
 node eval/copas_horizonte.mjs       # backtest das copas, 2022–2026: drift, e calibração por país e por confronto (quatro minutos)
 node eval/elite.mjs                 # a elite brasileira está subestimada? Série A 2007–2026 e copas 2022–2026 (um minuto e meio)
+node eval/memoria_longa.mjs         # o G4 de quatro anos no motor: ajuste conjunto e guardas M1 e M2 (um minuto); M3 é a porteira
 node eval/drift.mjs                 # estudo do drift alternativo (cerca de sete minutos)
 node scripts/fontes/extrair_app2026.cjs ../brasileiro-2026   # Série D projetada
 npm run ranking                                              # pontos do ranking da CBF ano a ano, conferidos com o publicado

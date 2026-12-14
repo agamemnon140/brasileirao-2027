@@ -12,10 +12,12 @@ import { calcL, calcProbs, updR, mlDe } from './core.mjs';
 import { CFG_MODELO } from './config.mjs';
 
 // Força de partida de um clube. sit: { serie: 'A'|'B'|'C'|'D'|null, tipo: 'ficou'|'caiu'|
-// 'subiu'|'novo'|null, dev: pontos por jogo acima da média da liga no ano anterior, uf, g12 }.
+// 'subiu'|'novo'|null, dev: pontos por jogo acima da média da liga no ano anterior, uf, g12,
+// g4: vezes no G4 da Série A nos quatro anos antes do último (de 2022 a 2025 para 2027) }.
 // Devolve o ρ e as peças que o compõem, para a tela mostrar de onde o número vem.
 // Clube estrangeiro (sit.pais diferente de BRA): só o degrau do país (decisão 10); a
 // altitude da casa não é força do clube, entra no jogo (engine/copas.mjs).
+export const JANELA_G4 = '2022 a 2025';
 export function rhoDePartida(sit, P) {
   const div = sit.serie || 'N', pecas = [];
   const soma = (rotulo, v) => { if (v) pecas.push([rotulo, v]); };
@@ -27,6 +29,9 @@ export function rhoDePartida(sit, P) {
   if (div !== 'A') soma(div === 'N' ? 'sem série nacional' : `degrau da Série ${div}`, P.degrau[div]);
   if (div === 'A' && sit.tipo === 'ficou') soma('campanha na Série A do ano anterior', P.serieA.memoria * (sit.dev || 0));
   if (div === 'A' && sit.tipo === 'subiu') soma('subiu da Série B', P.serieA.promovido);
+  // 14/12/2026 (docs/DECISOES.md, "A elite brasileira está subestimada?"): vale para quem joga a
+  // Série A, tenha ficado ou subido; a campanha de 2026 é a peça de cima
+  if (div === 'A' && sit.g4) soma(`G4 da Série A de ${JANELA_G4} (${sit.g4} de 4)`, (P.serieA.g4 || 0) * sit.g4 / 4);
   if (div === 'B' && sit.tipo === 'caiu') soma('caiu da Série A', P.serieB.rebaixado);
   if (div === 'B' && sit.g12) soma('clube do G12 na Série B', P.serieB.g12);
   if (div === 'D' && sit.tipo === 'caiu') soma('caiu da Série C', P.serieD.rebaixado);

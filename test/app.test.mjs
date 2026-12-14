@@ -118,7 +118,7 @@ test('Série D e copas: aviso de projeção sobre projeção em todas as seçõe
   // adversários prováveis: as duas leituras
   const ag = tela({ comp: 'CB', secao: 'matamata', favorito: 'Palmeiras' }), as = tela({ comp: 'CB', secao: 'matamata', favorito: 'Palmeiras', leituraAdv: 'se' });
   assert.ok(ag.includes('Em todas as temporadas') && ag.includes('Se chegar à fase') && ag.includes('contando as em que ele não chega lá') && !ag.includes('Joga a fase em'));
-  assert.ok(as.includes('Só as temporadas em que o Palmeiras chega a cada fase') && as.includes('Joga a fase em 20% das temporadas') && !as.includes('número instável'), 'CB, se chegar: a base de cada fase');
+  assert.ok(as.includes('Só as temporadas em que o Palmeiras chega a cada fase') && as.includes('Joga a fase em 29% das temporadas') && !as.includes('número instável'), 'CB, se chegar: a base de cada fase');
   assert.ok(tela({ comp: 'CB', secao: 'matamata', favorito: 'Capivariano', leituraAdv: 'se' }).includes('poucas, número instável'), 'fase rara: aviso de amostra pequena');
   const cq = tela({ comp: 'C', secao: 'matamata', favorito: 'Guarani', leituraAdv: 'se' });
   assert.ok(cq.includes('a soma passa de 100%'), 'quadrangular: três adversários');
@@ -189,7 +189,10 @@ test('o que a tela ganhou em 04/12: sigla do estado, ordenar pelo cabeçalho, o 
   assert.ok(vazio.includes('aria-label="Série do clube"') && vazio.includes('Escolher entre 20 clubes') && vazio.includes('<option value="Flamengo">Flamengo (RJ)</option>') && !vazio.includes('<option value="Botafogo">'), 'a lista abre na Série A');
   assert.ok(app.renderizar({ area: 'clube', favorito: 'Botafogo' }).includes('<option value="Botafogo" selected="">Botafogo (RJ)</option>'), 'com clube escolhido, a lista abre na série dele');
   const sp = tela({ area: 'clube', favorito: 'São Paulo' });
-  assert.ok(sp.includes('No começo do ano a força é um número só') && sp.includes('marque 2% a menos e sofra 2% a mais'), 'São Paulo: um número, não ataque e defesa');
+  assert.ok(sp.includes('No começo do ano a força é um número só, tirado dos pontos por jogo de 2026:') && sp.includes('marque 1% a menos e sofra 2% a mais'), 'São Paulo: um número, não ataque e defesa');
+  const flaG4 = tela({ area: 'clube', favorito: 'Flamengo' }), gre = tela({ area: 'clube', favorito: 'Grêmio' });
+  assert.ok(flaG4.includes('tirado dos pontos por jogo de 2026 e das 3 vezes no G4 da Série A de 2022 a 2025') && flaG4.includes('G4 da Série A de 2022 a 2025 (3 de 4) +0,17'), 'Flamengo: a peça do G4 de quatro anos');
+  assert.ok(gre.includes('e da vez no G4 da Série A de 2022 a 2025'), 'Grêmio: uma vez');
   assert.ok(sp.includes('Em 2026, na Série A: 49 pontos em 38 jogos, 44 gols marcados (13º ataque) e 43 sofridos (3ª defesa) entre 20 clubes') && sp.includes('O modelo não herda esse perfil'), 'São Paulo: o que foi 2026');
   assert.ok(!sp.includes('gols marcados −') && sp.includes('Em que posição termina'));
   // 2028: toda linha abre um detalhe
@@ -226,7 +229,7 @@ test('premissa dos estaduais na área 2028: a frase acompanha o que já entrou d
 test('clube: faixa de pontos, até onde vai nas copas e o cartão de cansaço e motivação com o que foi medido', () => {
   const pal = tela({ area: 'clube', favorito: 'Palmeiras' }), l = app.PUBLICADA.competicoes.A.linhas.find(x => x.time === 'Palmeiras');
   assert.ok(pal.includes(`de ${l.p10} a ${l.p90} em 8 de cada 10 temporadas; ${l.p50} na do meio`), 'faixa de pontos do clube');
-  assert.ok(pal.includes('Salva 42') && pal.includes('Título 77'), 'linhas do que costuma bastar');
+  assert.ok(pal.includes('Salva 42') && pal.includes('Título 78'), 'linhas do que costuma bastar');
   const f2 = v => (v < 0 ? '−' : '+') + Math.abs(v).toFixed(2).replace('.', ','), ler = f => JSON.parse(fs.readFileSync(path.join(RAIZ, 'eval', 'out', f), 'utf8'));
   // motivação: a regra decidida em novembro, a frequência simulada e a conferência na base longa (eval/motivacao.mjs)
   const M = ler('motivacao.json').regraDeNovembro.morto;

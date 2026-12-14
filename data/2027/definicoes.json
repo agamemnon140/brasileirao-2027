@@ -177,7 +177,7 @@
     },
     {
       "id": "A1", "nome": "Paulistão A1", "grupo": "estadual", "tipo": "estadual", "formato": "mataMata8", "turnos": 1, "desempate": "sorteio",
-      "gols": { "total": 2.24, "pesoCasa": 0.563 },
+      "gols": { "total": 2.23, "pesoCasa": 0.563 },
       "fases": { "quartas": "unico", "semis": "unico", "final": "idaVolta", "premio": "titulo" },
       "zonas": [
         { "id": "classificado", "rotulo": "Entre os 8", "de": 1, "ate": 8, "tom": "bom" },
@@ -193,7 +193,7 @@
     },
     {
       "id": "A2", "nome": "Paulistão A2", "grupo": "estadual", "tipo": "estadual", "formato": "mataMata8", "turnos": 1, "desempate": "sorteio",
-      "gols": { "total": 2.24, "pesoCasa": 0.563 },
+      "gols": { "total": 2.23, "pesoCasa": 0.563 },
       "fases": { "quartas": "idaVolta", "semis": "idaVolta", "final": "idaVolta", "premio": "acesso" },
       "zonas": [
         { "id": "classificado", "rotulo": "Entre os 8", "de": 1, "ate": 8, "tom": "bom" },

@@ -7,22 +7,29 @@ import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const R = JSON.parse(fs.readFileSync(fileURLToPath(new URL('../eval/out/porteira.json', import.meta.url)), 'utf8'));
+// a mesma porteira sem o G4 de quatro anos (14/12/2026): é a de antes, número por número
+const S = JSON.parse(fs.readFileSync(fileURLToPath(new URL('../eval/out/porteira_sem_g4.json', import.meta.url)), 'utf8'));
 const pp = x => +(x * 100).toFixed(2);
 
 test('a leitura fecha: zonas não pioram no agregado, em nenhum quarto e nas caudas', () => {
   assert.equal(R.leitura, true);
-  assert.deepEqual([pp(R.z1.novo), pp(R.z1.velho)], [1.02, 1.05]);
+  assert.deepEqual([pp(R.z1.novo), pp(R.z1.velho)], [1.04, 1.05]);
   assert.ok(R.z2.every(q => q.passa) && R.z3.passa);
-  assert.deepEqual(R.z2.map(q => [pp(q.novo), pp(q.velho)]), [[1.72, 1.82], [1.95, 2.11], [0.88, 0.65], [0.86, 0.92]]);
+  assert.deepEqual(R.z2.map(q => [pp(q.novo), pp(q.velho)]), [[1.91, 1.82], [1.53, 2.11], [0.85, 0.65], [0.84, 0.92]]);
   assert.equal(R.previsoes, 16052);
+  // sem o G4: a porteira de antes, idêntica
+  assert.equal(S.leitura, true);
+  assert.deepEqual([pp(S.z1.novo), pp(S.z1.velho)], [1.02, 1.05]);
+  assert.deepEqual(S.z2.map(q => [pp(q.novo), pp(q.velho)]), [[1.72, 1.82], [1.95, 2.11], [0.88, 0.65], [0.86, 0.92]]);
 });
 
 test('o que o registro diz ao lado: Brier de zona melhora, mais ainda antes da 1ª rodada; a cauda de 2 a 5% superestima', () => {
   const b = R.brier;
   assert.ok(b['2022–2026'].hi < 0 && b['2026'].hi < 0 && b['antes da 1ª rodada'].hi < 0);
-  assert.deepEqual([b['2022–2026'].media, b['antes da 1ª rodada'].media].map(x => +x.toFixed(4)), [-0.0036, -0.0123]);
+  assert.deepEqual([b['2022–2026'].media, b['antes da 1ª rodada'].media, b['Série A'].media].map(x => +x.toFixed(4)), [-0.0048, -0.0151, -0.006]);
+  assert.deepEqual([S.brier['2022–2026'].media, S.brier['antes da 1ª rodada'].media, S.brier['Série A'].media].map(x => +x.toFixed(4)), [-0.0036, -0.0123, -0.0036], 'sem o G4');
   const f = R.faixaFina.novo.find(x => x.de === 0.02);
-  assert.deepEqual([pp(f.anunciado), pp(f.ocorrido)], [3.36, 2.24]);
+  assert.deepEqual([pp(f.anunciado), pp(f.ocorrido)], [3.34, 2.32]);
 });
 
 test('o aviso da tela sobre os pontos antes da 1ª rodada sai destes números', () => {

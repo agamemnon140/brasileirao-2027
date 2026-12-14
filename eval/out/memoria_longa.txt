@@ -1,0 +1,25 @@
+MEMÓRIA LONGA NA FORÇA DE PARTIDA: a passagem para o motor.
+
+Ajuste conjunto 2022–2026 (9361 jogos). Sem a peça: memória 0.310, promovido -0.112. Com ela: memória 0.189, promovido -0.080, G4 de quatro anos 0.226 ± 0.040.
+  Só 2022–2025: G4 0.234 ± 0.046. Na base longa, só a Série A: 0,207 (2007–2026), 0,255 (2022–2026).
+  Quem tem a peça em cada ano (vezes no G4 de ano−5 a ano−2): 2022: Corinthians 1, Palmeiras 3, Atlético Mineiro 1, São Paulo 1, Santos FC 2, Internacional 2, Flamengo 3 | 2023: Palmeiras 3, Atlético Mineiro 2, São Paulo 1, Santos FC 1, Internacional 2, Grêmio 2, Flamengo 4, Fortaleza SAF 1 | 2024: Corinthians 1, Palmeiras 3, Atlético Mineiro 2, São Paulo 1, Internacional 2, Grêmio 1, Fluminense 1, Flamengo 3, Fortaleza SAF 1 | 2025: Corinthians 1, Palmeiras 3, Atlético Mineiro 3, São Paulo 1, Internacional 2, Grêmio 1, Fluminense 1, Flamengo 3, Fortaleza SAF 1 | 2026: Corinthians 1, Palmeiras 4, Atlético Mineiro 2, Botafogo 1, Internacional 1, Grêmio 1, Fluminense 1, Flamengo 3
+
+M1. Jogo a jogo, 2022–2026, motor com a peça × sem ela (R1; cada ano previsto com os outros):
+  todos os jogos: 2022–25 −0.0003 [−0.0008; +0.0001] n=7394 · anos 4/4 (−0.0003 −0.0007 −0.0002 −0.0000) · 2026 −0.0004 [−0.0012; +0.0003] n=1967 · calib 0.84→0.92 pp · não adota (falha a)
+  Série A: 2022–25 −0.0018 [−0.0035; +0.0000] n=1520 · anos 4/4 (−0.0030 −0.0024 −0.0013 −0.0003) · 2026 −0.0003 [−0.0035; +0.0031] n=380 · calib 1.48→1.37 pp · não adota (falha a)
+  Copa do Brasil: 2022–25 −0.0005 [−0.0030; +0.0020] n=488 · anos 2/4 (+0.0032 −0.0039 −0.0013 +0.0002) · 2026 −0.0015 [−0.0035; +0.0005] n=155 · calib 1.72→2.02 pp · não adota (falha a, falha b)
+  jogos com clube que tem a peça: 2022–25 −0.0022 [−0.0042; −0.0002] n=1436 · anos 4/4 (−0.0028 −0.0030 −0.0022 −0.0007) · 2026 −0.0014 [−0.0052; +0.0024] n=351 · calib 0.94→0.93 pp · ADOTA (passa em tudo)
+  Séries B, C e D (controle): 2022–25 +0.0001 [−0.0000; +0.0003] n=4424 · anos 1/4 (+0.0001 +0.0000 +0.0004 −0.0000) · 2026 −0.0000 [−0.0002; +0.0001] n=1210 · calib 0.62→0.65 pp · não adota (falha a, falha b)
+  → M1 passa (critério d da R1 nos jogos todos: calibração 0.84 → 0.92 pp)
+
+M2. Horizonte longo, Série A 2007–2026, antes da 1ª rodada, forma no ar (drift 15 que volta 0,95), mesmos sorteios:
+  sem a peça  cobertura p10–p90 84.0% (2007–21) e 84.0% (2022–26) · queda dos 4 primeiros 6.0 → 2 [2 a 10] · título do favorito 3.4 → 6 [1 a 6] · Brier de zona 0.3320 · H1 sim · H2 sim · H3 sim
+  com a peça  cobertura p10–p90 85.0% (2007–21) e 84.0% (2022–26) · queda dos 4 primeiros 6.3 → 2 [3 a 10] · título do favorito 3.8 → 5 [1 a 7] · Brier de zona 0.3199 · H1 sim · H2 NÃO · H3 sim
+  Ao lado, sem a peça: chance exata de 2 ou menos quedas entre os quatro primeiros, 5.5% (a H2 pede 5% ou mais). Caíram: Botafogo-RJ 2014, 4º no ano anterior, 11.3% anunciado; Fortaleza 2025, 4º no ano anterior, 8.0% anunciado.
+  Ao lado, com a peça: chance exata de 2 ou menos quedas entre os quatro primeiros, 4.4% (a H2 pede 5% ou mais). Caíram: Botafogo-RJ 2014, 4º no ano anterior, 17.0% anunciado; Fortaleza 2025, 4º no ano anterior, 9.1% anunciado.
+  Brier de zona, com − sem: -0.0121 [-0.0198; -0.0048]
+  Título por faixa, sem a peça: 0–5%: 2.7 → 1.6 (n=258) · 5–10%: 6.9 → 5.4 (n=92) · 10–20%: 13.0 → 21.3 (n=47) · 20–40%: 23.3 → 33.3 (n=3)
+  Título por faixa, com a peça: 0–5%: 2.3 → 1.5 (n=261) · 5–10%: 6.9 → 7.1 (n=85) · 10–20%: 14.0 → 12.8 (n=47) · 20–40%: 23.3 → 57.1 (n=7)
+  → M2 NÃO passa
+
+M3 roda à parte: node eval/porteira.mjs

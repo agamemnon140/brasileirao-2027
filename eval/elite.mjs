@@ -185,7 +185,7 @@ for (const g of Object.keys(ROT)) {
 // ------------------------------------------------------------------ PARTE C: candidatas
 
 VARIAVEIS.topo = (c, T, ano) => { const k = T[ano - 1].camp[c]; return k && k.dev > 0 ? [k.dev ** 2, k.dev ** 2] : null; };
-VARIAVEIS.elite4 = (c, T, ano) => { const n = g4Entre(c, ano - 5, ano - 2); return n ? [n / 4, n / 4] : null; };
+// elite4 está em eval/longa.mjs (VARIAVEIS), desde que foi para o motor
 VARIAVEIS.longo = (c, T, ano) => { let s = 0; for (let y = ano - 5; y <= ano - 2; y++) s += T[y]?.camp[c]?.dev ?? 0; return s ? [s / 4, s / 4] : null; };
 VARIAVEIS.foraLongo = (c, T, ano) => { let n = 0; for (let y = ano - 5; y <= ano - 2; y++) if (T[y] && !T[y].camp[c]) n++; return n ? [n / 4, n / 4] : null; };
 const CAND = { topo: ['mem1', 'subiu', 'topo'], elite4: ['mem1', 'subiu', 'elite4'], longo: ['mem1', 'subiu', 'longo', 'foraLongo'] };
@@ -224,7 +224,10 @@ p(`\nC2. Vantagem de copa para a elite, no motor único, pela régua R1 (2022–
 // ------------------------------------------------------------------ PARTE D: ensaio no motor de 2027
 
 p(`\nD. Ensaio: a candidata elite4 na força de partida da Série A de 2027 (chances em %, no ar → com ela; 20.000 temporadas)`);
-{ const E = lerEntradas(), A = E.competicoes.find(c => c.id === 'A'), epoca = ANOS.filter(a => a >= 2019), cb = ajustarDesenho(T, epoca, DESENHOS.base), ce = ajustarDesenho(T, epoca, CAND.elite4);
+// Em 14/12/2026 a peça foi para o motor (eval/memoria_longa.mjs): somá-la de novo aqui seria
+// contar duas vezes. A saída gravada em eval/out/elite.* é a de 13/12, com o motor de antes.
+if (lerEntradas().parametros.serieA.g4) p('  O motor já tem a peça (14/12/2026): o ensaio não se aplica. A leitura de 13/12 está em docs/DECISOES.md.');
+else { const E = lerEntradas(), A = E.competicoes.find(c => c.id === 'A'), epoca = ANOS.filter(a => a >= 2019), cb = ajustarDesenho(T, epoca, DESENHOS.base), ce = ajustarDesenho(T, epoca, CAND.elite4);
   const n = x => String(x).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace('red bull ', ''), longo = Object.fromEntries([2022, 2023, 2024, 2025, 2026].flatMap(y => T[y].clubes).map(c => [n(c), c]));
   const e0 = estadoDe(E, { ajustes: AJUSTES_PADRAO }), e1 = estadoDe(E, { ajustes: AJUSTES_PADRAO }), delta = {};
   for (const t of A.times) { const nl = longo[n(t)], k = nl && T[2026].camp[nl], g4 = nl ? g4Entre(nl, 2022, 2025) : 0;

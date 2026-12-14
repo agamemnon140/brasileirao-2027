@@ -98,12 +98,12 @@ test('Paulistão, uma temporada: A1 com a tabela oficial, quartas 1 × 8 em jogo
 
 test('desconto do clube de Série A vale só dentro do Paulistão e só contra quem não é da Série A', () => {
   const base = contextoDoJogo(C.A1, estado, 'Palmeiras', 'Santos'), d = P.descontoSerieANoPaulistao;
-  perto(base.total, 2.24, 'entre dois da Série A'); perto(base.pesoCasa, 0.563, 'entre dois da Série A');
-  perto(contextoDoJogo(C.A1, estado, 'Juventus', 'Noroeste').total, 2.24, 'entre dois de fora da Série A');
+  perto(base.total, 2.23, 'entre dois da Série A'); perto(base.pesoCasa, 0.563, 'entre dois da Série A');
+  perto(contextoDoJogo(C.A1, estado, 'Juventus', 'Noroeste').total, 2.23, 'entre dois de fora da Série A');
   const casaA = contextoDoJogo(C.A1, estado, 'Palmeiras', 'Juventus'), foraA = contextoDoJogo(C.A1, estado, 'Juventus', 'Palmeiras');
-  perto(casaA.total * casaA.pesoCasa, 2.24 * 0.563 * Math.exp(d), 'Série A em casa: menos gols marcados');
-  perto(casaA.total * (1 - casaA.pesoCasa), 2.24 * 0.437 * Math.exp(-d), 'Série A em casa: mais gols sofridos');
-  perto(foraA.total * foraA.pesoCasa, 2.24 * 0.563 * Math.exp(-d), 'Série A fora');
+  perto(casaA.total * casaA.pesoCasa, 2.23 * 0.563 * Math.exp(d), 'Série A em casa: menos gols marcados');
+  perto(casaA.total * (1 - casaA.pesoCasa), 2.23 * 0.437 * Math.exp(-d), 'Série A em casa: mais gols sofridos');
+  perto(foraA.total * foraA.pesoCasa, 2.23 * 0.563 * Math.exp(-d), 'Série A fora');
   assert.equal(casaA.Ka, undefined, 'estadual sem normalizador, como nos backtests');
   const liga = contextoDoJogo(C.A, estado, 'Palmeiras', 'Santos');
   assert.deepEqual([liga.total, liga.pesoCasa, liga.w], [2.46, 0.6, 1]); assert.ok(liga.Ka > 0.9 && liga.Ka < 1.1);
