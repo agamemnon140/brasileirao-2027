@@ -114,7 +114,8 @@ export function fitPaises(anos, vK, alt = true, porCopa = false, forcaEstr = fal
 // força do clube estrangeiro nas copas da Conmebol antes do ano (posta por eval/continentais.mjs):
 // forma true, √(pontos + histórico); forma 'recente', só √pontos (de 2016 em diante)
 export function forcaDoClube(ano, k, forma = true) { const v = forma === 'recente' ? D.clubes[ano][k].forcaRecente : D.clubes[ano][k].forca; if (v === undefined) throw new Error(`integrado: ${k} ${ano} sem força`); return v; }
-export function preverIntegrado(ano, vK, { wCont = 1, alt = true, ajuste = null, porCopa = false, forcaEstr = false, mm = null, porCopaEstr = null } = {}) {
+// semAtualizar e mexer: como em eval/estadual.mjs
+export function preverIntegrado(ano, vK, { wCont = 1, alt = true, ajuste = null, porCopa = false, forcaEstr = false, mm = null, porCopaEstr = null, semAtualizar = null, mexer = null } = {}) {
   const T = treino(ano), fk = fitK(T, vK), fp = fitPaises(T, vK, alt, porCopa, forcaEstr, mm, porCopaEstr), mp = mapaBR(ano);
   const copaDe = (pais, comp, br) => (br ? 0 : termosDaCopa(pais, comp, porCopaEstr).reduce((s, [j, v]) => s + fp.b[j] * v, 0));
   const doBrasil = B.jogos.filter(g => g.ano === ano);
@@ -124,13 +125,14 @@ export function preverIntegrado(ano, vK, { wCont = 1, alt = true, ajuste = null,
   for (const [k, c] of Object.entries(D.clubes[ano])) if (!mp[k]) rho[k] = fp.b[CP.pais[c.pais]] + (forcaEstr ? fp.b[CP.forca] * forcaDoClube(ano, k, forcaEstr) : 0);
   const forca = forcaSimetrica(rho), K = Object.fromEntries(SERIES.map(s => [s, normalizadores(brasileiros.filter(c => B.divisao(c, ano) === s), forca)]));
   const cb = contextoDe(fk.b, 'CB'), muC = fp.b[CP.mu], hC = fp.b[CP.mando], gama = alt ? fp.b[CP.alt] : 0;
-  return replay(jogos, forca, g => {
+  const ctx0 = g => {
     const x = ajuste ? ajuste(g) : 0;
     if (g.comp === 'CB') { if (!x) return { ...cb, w: 1 }; const mc = cb.total * cb.pesoCasa * Math.exp(x), mf = cb.total * (1 - cb.pesoCasa) * Math.exp(-x); return { total: mc + mf, pesoCasa: mc / (mc + mf), w: 1 }; }
     if (LIGA[g.comp]) return { ...LIGA[g.comp], ...K[g.comp], w: 1 };
     const a = gama * (g.subida || 0) + x + (porCopa ? (g.casaBR ? fp.b[CP.bra[g.comp]] : 0) - (g.foraBR ? fp.b[CP.bra[g.comp]] : 0) : 0) + termosDoMataMata({ ...g, copa: g.comp }, mm).reduce((s, [j, v]) => s + fp.b[j] * v, 0) + copaDe(g.casaPais, g.comp, g.casaBR) - copaDe(g.foraPais, g.comp, g.foraBR), mc = Math.exp(muC + (g.neutro ? 0 : hC) + a), mf = Math.exp(muC - a), base = { total: mc + mf, pesoCasa: mc / (mc + mf) };
     return g.prorrogacao ? { ...base, w: 0 } : { ...base, wCasa: g.casaBR ? wCont : 1, wFora: g.foraBR ? wCont : 1 };
-  });
+  }, ctx = mexer ? g => mexer(g, ctx0(g)) : ctx0;
+  return replay(jogos, forca, semAtualizar ? g => (semAtualizar(g) ? { ...ctx(g), w: 0, wCasa: 0, wFora: 0 } : ctx(g)) : ctx);
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(RAIZ, 'eval', 'integrado.mjs')) {

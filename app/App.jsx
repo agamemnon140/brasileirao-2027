@@ -37,7 +37,7 @@ export default function App({ inicial = {} }) {
   useEffect(() => {
     // '' guardado: a pessoa tirou o favorito de propósito; sem nada guardado, vale o padrão
     const f = lerGuardado('br27-favorito', FAVORITO_PADRAO); if (f && ENTRADAS.clubes[f]) setFav(f);
-    const a = lerGuardado('br27-ajustes2', null); if (a && ['conservador', 'base', 'agressivo'].includes(a.preset) && [0, 15, 30].includes(a.drift) && VOLTAS.includes(a.volta ?? null)) setAj({ preset: a.preset, drift: a.drift, volta: a.volta ?? null, semObj: a.semObj !== false });
+    const a = lerGuardado('br27-ajustes2', null); if (a && ['conservador', 'base', 'agressivo'].includes(a.preset) && [0, 15, 30].includes(a.drift) && VOLTAS.includes(a.volta ?? null)) setAj({ preset: a.preset, drift: a.drift, volta: a.volta ?? null, semObj: a.semObj !== false, mataMata: a.mataMata !== false });
     const p = lerGuardado('br27-placares', null); if (p && typeof p === 'object') setPlacares(p);
     try { const t = localStorage.getItem('br27-tema'); if (t === 'claro' || t === 'escuro') setTemaEstado(t); const d = localStorage.getItem('br27-direcao'); if (d === 'gramado' || d === 'sumula' || d === 'canarinho') setDirecaoEstado(d); } catch { /* idem */ }
   }, []);

@@ -1,0 +1,59 @@
+O ELÁSTICO: POR QUE APARECEU NO DIAGNÓSTICO E SUMIU NA RÉGUA
+
+1a. Ano a ano, voltas com o agregado desequilibrado (previsto→real; z dos gols de quem está atrás):
+  2022: n= 80 · gols de quem está atrás ×1.03 (z +0.3) · de quem lidera ×1.10 · líder passa sem pênaltis 79.1→75.0 · pênaltis 12.3→15.0 · virada 8.7→10.0
+  2023: n= 75 · gols de quem está atrás ×1.31 (z +2.8) · de quem lidera ×0.89 · líder passa sem pênaltis 72.3→60.0 · pênaltis 15.1→20.0 · virada 12.6→20.0
+  2024: n= 75 · gols de quem está atrás ×1.13 (z +1.1) · de quem lidera ×1.01 · líder passa sem pênaltis 73.2→72.0 · pênaltis 15.0→17.3 · virada 11.7→10.7
+  2025: n= 79 · gols de quem está atrás ×0.91 (z −0.8) · de quem lidera ×1.03 · líder passa sem pênaltis 73.6→73.4 · pênaltis 14.6→19.0 · virada 11.8→7.6
+  2026: n= 94 · gols de quem está atrás ×1.29 (z +2.8) · de quem lidera ×0.86 · líder passa sem pênaltis 74.5→62.8 · pênaltis 14.4→21.3 · virada 11.1→16.0
+  os cinco anos diferem entre si nos gols de quem está atrás? Q = 8.4 (qui-quadrado com 4 graus, limite 9,49)
+
+1b. Formato: o bônus de gols de quem está atrás com o tamanho dos cinco anos (×1.14), previsto→real:
+  líder por 1 (n=253): passa sem pênaltis hoje 66.0 · com bônus 62.3 · real 60.5 | pênaltis 18.7 · 19.3 · 23.7 | virada 15.3 · 18.4 · 15.8
+  líder por 2 (n=99): passa sem pênaltis hoje 85.0 · com bônus 82.0 · real 74.7 | pênaltis 9.1 · 10.3 · 14.1 | virada 5.9 · 7.7 · 11.1
+
+1c. O melhor caso: ajuste com os cinco anos, medido nos mesmos cinco anos (desfecho do confronto na volta; Brier, negativo = melhor):
+  C1, bônus fixo de quem está atrás: −0.0025 [−0.0062; +0.0014] em 613 voltas (Brier de hoje 0.4722)
+  D, elástico dentro do jogo: −0.0039 [−0.0089; +0.0013] em 613 voltas (Brier de hoje 0.4722)
+  D com os cinco anos: quem está atrás ×e^(0.33·t), quem lidera ×e^(-0.05·t), agregado empatado ×e^(−0.05·t); no fim do jogo ×1.38, ×0.95, ×0.95; log-verossimilhança +6.9
+
+2. O elástico dentro do jogo (D), cada ano com os outros:
+  D1, só quem está atrás: 2022 ×e^(0.33·t) · 2023 ×e^(0.18·t) · 2024 ×e^(0.23·t) · 2025 ×e^(0.38·t) · 2026 ×e^(0.28·t) · 2022–2026 ×e^(0.33·t), no fim ×1.38, log-verossimilhança +6.5 (D: +6.9)
+  2022: atrás ×e^(0.33·t), lidera ×e^(-0.03·t), empatado ×e^(−-0.03·t) · no fim ×1.38 / ×0.98 / ×1.03 · log-verossimilhança no treino +3.8
+  2023: atrás ×e^(0.18·t), lidera ×e^(0.05·t), empatado ×e^(−0.28·t) · no fim ×1.19 / ×1.05 / ×0.76 · log-verossimilhança no treino +2.6
+  2024: atrás ×e^(0.23·t), lidera ×e^(0.00·t), empatado ×e^(−0.03·t) · no fim ×1.25 / ×1.00 / ×0.98 · log-verossimilhança no treino +2.0
+  2025: atrás ×e^(0.38·t), lidera ×e^(0.00·t), empatado ×e^(−0.05·t) · no fim ×1.45 / ×1.00 / ×0.95 · log-verossimilhança no treino +5.6
+  2026: atrás ×e^(0.28·t), lidera ×e^(0.00·t), empatado ×e^(−0.08·t) · no fim ×1.32 / ×1.00 / ×0.93 · log-verossimilhança no treino +4.0
+
+Calibração, previsto→real, 2022–2026:
+  hoje  líder por 1: passa 75.4→72.3%, pênaltis 18.7→23.7%, virada 15.2→15.8% · por 2: passa 89.6→81.8%, pênaltis 9.1→14.1%, virada 5.9→11.1% · confronto inteiro: pênaltis 17.1→22.3%
+  D     líder por 1: passa 73.5→72.3%, pênaltis 22.3→23.7%, virada 15.4→15.8% · por 2: passa 87.8→81.8%, pênaltis 11.7→14.1%, virada 6.4→11.1% · confronto inteiro: pênaltis 20.3→22.3%
+  B     líder por 1: passa 75.4→72.3%, pênaltis 18.6→23.7%, virada 15.3→15.8% · por 2: passa 89.6→81.8%, pênaltis 9.1→14.1%, virada 5.9→11.1% · confronto inteiro: pênaltis 17.6→22.3%
+  B+D   líder por 1: passa 73.5→72.3%, pênaltis 22.2→23.7%, virada 15.4→15.8% · por 2: passa 87.7→81.8%, pênaltis 11.6→14.1%, virada 6.4→11.1% · confronto inteiro: pênaltis 20.8→22.3%
+  D1    líder por 1: passa 73.4→72.3%, pênaltis 21.5→23.7%, virada 15.8→15.8% · por 2: passa 87.7→81.8%, pênaltis 11.3→14.1%, virada 6.6→11.1% · confronto inteiro: pênaltis 19.6→22.3%
+  B+D1  líder por 1: passa 73.4→72.3%, pênaltis 21.4→23.7%, virada 15.9→15.8% · por 2: passa 87.7→81.8%, pênaltis 11.3→14.1%, virada 6.7→11.1% · confronto inteiro: pênaltis 20.1→22.3%
+
+Régua R1 (Brier; negativo = melhor):
+  D contra hoje    voltas, jogo      : 2022–25 −0.0002 [−0.0058; +0.0052] n=464 · anos 3/4 (−0.0008 −0.0029 −0.0049 +0.0076) · 2026 −0.0093 [−0.0185; +0.0003] n=149 · calib 1.69→2.66 pp · não adota (falha a, falha d)
+  D contra hoje    desfecho na volta : 2022–25 −0.0011 [−0.0066; +0.0042] n=464 · anos 3/4 (−0.0057 −0.0026 −0.0029 +0.0070) · 2026 −0.0055 [−0.0144; +0.0036] n=149 · calib 3.27→2.26 pp · não adota (falha a)
+  D contra hoje    confronto inteiro : 2022–25 −0.0035 [−0.0075; +0.0002] n=464 · anos 3/4 (−0.0058 −0.0050 −0.0047 +0.0016) · 2026 −0.0044 [−0.0113; +0.0027] n=149 · calib 3.79→2.34 pp · não adota (falha a)
+  B+D contra B     voltas, jogo      : 2022–25 −0.0004 [−0.0059; +0.0051] n=464 · anos 3/4 (−0.0010 −0.0030 −0.0050 +0.0074) · 2026 −0.0095 [−0.0187; +0.0001] n=149 · calib 2.22→3.01 pp · não adota (falha a, falha d)
+  B+D contra B     desfecho na volta : 2022–25 −0.0012 [−0.0067; +0.0041] n=464 · anos 3/4 (−0.0058 −0.0027 −0.0030 +0.0068) · 2026 −0.0056 [−0.0145; +0.0035] n=149 · calib 3.22→2.37 pp · não adota (falha a)
+  B+D contra B     confronto inteiro : 2022–25 −0.0029 [−0.0070; +0.0009] n=464 · anos 3/4 (−0.0050 −0.0045 −0.0042 +0.0021) · 2026 −0.0038 [−0.0108; +0.0033] n=149 · calib 3.27→2.11 pp · não adota (falha a)
+  B+D contra hoje  voltas, jogo      : 2022–25 −0.0003 [−0.0057; +0.0049] n=464 · anos 3/4 (−0.0016 −0.0028 −0.0045 +0.0077) · 2026 −0.0085 [−0.0175; +0.0007] n=149 · calib 1.69→3.01 pp · não adota (falha a, falha d)
+  B+D contra hoje  desfecho na volta : 2022–25 −0.0012 [−0.0067; +0.0039] n=464 · anos 3/4 (−0.0056 −0.0029 −0.0030 +0.0069) · 2026 −0.0056 [−0.0144; +0.0032] n=149 · calib 3.27→2.37 pp · não adota (falha a)
+  B+D contra hoje  confronto inteiro : 2022–25 −0.0049 [−0.0097; −0.0002] n=464 · anos 3/4 (−0.0080 −0.0069 −0.0055 +0.0010) · 2026 −0.0070 [−0.0156; +0.0019] n=149 · calib 3.79→2.11 pp · ADOTA (passa em tudo)
+  D1 contra hoje   voltas, jogo      : 2022–25 −0.0011 [−0.0060; +0.0037] n=464 · anos 3/4 (−0.0016 −0.0048 −0.0046 +0.0065) · 2026 −0.0093 [−0.0174; −0.0009] n=149 · calib 1.69→2.92 pp · não adota (falha a, falha d)
+  D1 contra hoje   desfecho na volta : 2022–25 −0.0019 [−0.0064; +0.0025] n=464 · anos 3/4 (−0.0057 −0.0055 −0.0026 +0.0064) · 2026 −0.0054 [−0.0129; +0.0020] n=149 · calib 3.27→2.55 pp · não adota (falha a)
+  D1 contra hoje   confronto inteiro : 2022–25 −0.0030 [−0.0062; +0.0001] n=464 · anos 3/4 (−0.0058 −0.0031 −0.0044 +0.0014) · 2026 −0.0038 [−0.0094; +0.0020] n=149 · calib 3.79→2.79 pp · não adota (falha a)
+  B+D1 contra B    voltas, jogo      : 2022–25 −0.0012 [−0.0061; +0.0036] n=464 · anos 3/4 (−0.0017 −0.0048 −0.0047 +0.0063) · 2026 −0.0094 [−0.0175; −0.0011] n=149 · calib 2.22→2.90 pp · não adota (falha a, falha d)
+  B+D1 contra B    desfecho na volta : 2022–25 −0.0020 [−0.0065; +0.0024] n=464 · anos 3/4 (−0.0058 −0.0056 −0.0026 +0.0063) · 2026 −0.0055 [−0.0130; +0.0019] n=149 · calib 3.22→2.39 pp · não adota (falha a)
+  B+D1 contra B    confronto inteiro : 2022–25 −0.0025 [−0.0057; +0.0006] n=464 · anos 3/4 (−0.0049 −0.0028 −0.0039 +0.0018) · 2026 −0.0032 [−0.0089; +0.0026] n=149 · calib 3.27→2.76 pp · não adota (falha a)
+  B+D1 contra hoje voltas, jogo      : 2022–25 −0.0012 [−0.0059; +0.0034] n=464 · anos 3/4 (−0.0023 −0.0047 −0.0042 +0.0065) · 2026 −0.0085 [−0.0164; −0.0004] n=149 · calib 1.69→2.90 pp · não adota (falha a, falha d)
+  B+D1 contra hoje desfecho na volta : 2022–25 −0.0020 [−0.0064; +0.0023] n=464 · anos 3/4 (−0.0057 −0.0058 −0.0027 +0.0064) · 2026 −0.0055 [−0.0129; +0.0017] n=149 · calib 3.27→2.39 pp · não adota (falha a)
+  B+D1 contra hoje confronto inteiro : 2022–25 −0.0045 [−0.0085; −0.0005] n=464 · anos 3/4 (−0.0079 −0.0052 −0.0052 +0.0007) · 2026 −0.0065 [−0.0139; +0.0011] n=149 · calib 3.79→2.76 pp · ADOTA (passa em tudo)
+  D1 contra D      voltas, jogo      : 2022–25 −0.0009 [−0.0026; +0.0011] n=464 · anos 3/4 (−0.0008 −0.0019 +0.0003 −0.0011) · 2026 +0.0000 [−0.0018; +0.0019] n=149 · calib 2.66→2.92 pp · não adota (falha a, falha c)
+  D1 contra D      desfecho na volta : 2022–25 −0.0008 [−0.0030; +0.0015] n=464 · anos 3/4 (−0.0000 −0.0029 +0.0003 −0.0005) · 2026 +0.0000 [−0.0021; +0.0022] n=149 · calib 2.26→2.55 pp · não adota (falha a, falha c)
+  D1 contra D      confronto inteiro : 2022–25 +0.0005 [−0.0011; +0.0022] n=464 · anos 1/4 (+0.0000 +0.0020 +0.0004 −0.0003) · 2026 +0.0006 [−0.0010; +0.0023] n=149 · calib 2.34→2.79 pp · não adota (falha a, falha b, falha c)
+
+→ pela regra: D não passa · B+D sobre B não passa

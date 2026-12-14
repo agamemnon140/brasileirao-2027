@@ -1,0 +1,2413 @@
+{
+ "n": 613,
+ "porComp": {
+  "CB": 154,
+  "D": 189,
+  "C": 5,
+  "lib": 145,
+  "sula": 118,
+  "B": 2
+ },
+ "faixas": {
+  "0": {
+   "n": 210,
+   "L": {
+    "real": 0.5476,
+    "prev": 0.519,
+    "z": 0.8614
+   },
+   "P": {
+    "real": 0.2952,
+    "prev": 0.2696,
+    "z": 0.8444
+   },
+   "T": {
+    "real": 0.1571,
+    "prev": 0.2114,
+    "z": -1.9814
+   },
+   "passa": {
+    "real": 0.6952,
+    "prev": 0.6538,
+    "z": 1.5717
+   },
+   "golsLider": {
+    "real": 1.4524,
+    "prev": 1.4171,
+    "razao": 1.0249,
+    "z": 0.429
+   },
+   "golsPerseguidor": {
+    "real": 0.7143,
+    "prev": 0.7505,
+    "razao": 0.9517,
+    "z": -0.6064
+   },
+   "golsTotal": {
+    "real": 2.1667,
+    "prev": 2.1677,
+    "razao": 0.9995,
+    "z": -0.0099
+   }
+  },
+  "1": {
+   "n": 253,
+   "L": {
+    "real": 0.6047,
+    "prev": 0.6604,
+    "z": -2.0388
+   },
+   "P": {
+    "real": 0.2372,
+    "prev": 0.187,
+    "z": 2.0788
+   },
+   "T": {
+    "real": 0.1581,
+    "prev": 0.1526,
+    "z": 0.2623
+   },
+   "passa": {
+    "real": 0.7233,
+    "prev": 0.7539,
+    "z": -1.4459
+   },
+   "golsLider": {
+    "real": 1.1502,
+    "prev": 1.176,
+    "razao": 0.978,
+    "z": -0.3787
+   },
+   "golsPerseguidor": {
+    "real": 1.1581,
+    "prev": 1.0457,
+    "razao": 1.1075,
+    "z": 1.7477
+   },
+   "golsTotal": {
+    "real": 2.3083,
+    "prev": 2.2218,
+    "razao": 1.039,
+    "z": 0.9236
+   }
+  },
+  "2": {
+   "n": 99,
+   "L": {
+    "real": 0.7475,
+    "prev": 0.8505,
+    "z": -3.119
+   },
+   "P": {
+    "real": 0.1414,
+    "prev": 0.0908,
+    "z": 1.7998
+   },
+   "T": {
+    "real": 0.1111,
+    "prev": 0.0588,
+    "z": 2.3536
+   },
+   "passa": {
+    "real": 0.8182,
+    "prev": 0.8959,
+    "z": -3.1853
+   },
+   "golsLider": {
+    "real": 1.1919,
+    "prev": 1.2494,
+    "razao": 0.954,
+    "z": -0.5115
+   },
+   "golsPerseguidor": {
+    "real": 1.3131,
+    "prev": 1.0357,
+    "razao": 1.2678,
+    "z": 2.7119
+   },
+   "golsTotal": {
+    "real": 2.5051,
+    "prev": 2.2851,
+    "razao": 1.0962,
+    "z": 1.4476
+   }
+  },
+  "3+": {
+   "n": 51,
+   "L": {
+    "real": 0.9608,
+    "prev": 0.968,
+    "z": -0.3051
+   },
+   "P": {
+    "real": 0.0196,
+    "prev": 0.0217,
+    "z": -0.1065
+   },
+   "T": {
+    "real": 0.0196,
+    "prev": 0.0103,
+    "z": 0.6737
+   },
+   "passa": {
+    "real": 0.9706,
+    "prev": 0.9789,
+    "z": -0.4983
+   },
+   "golsLider": {
+    "real": 1.549,
+    "prev": 1.5186,
+    "razao": 1.0201,
+    "z": 0.1765
+   },
+   "golsPerseguidor": {
+    "real": 0.9804,
+    "prev": 0.9249,
+    "razao": 1.06,
+    "z": 0.4122
+   },
+   "golsTotal": {
+    "real": 2.5294,
+    "prev": 2.4435,
+    "razao": 1.0352,
+    "z": 0.3927
+   }
+  }
+ },
+ "qui2Passa": 12.48,
+ "cortes": {
+  "2026": {
+   "um": {
+    "n": 58,
+    "L": {
+     "real": 0.4828,
+     "prev": 0.6547,
+     "z": -3.0028
+    },
+    "P": {
+     "real": 0.3103,
+     "prev": 0.189,
+     "z": 2.3955
+    },
+    "T": {
+     "real": 0.2069,
+     "prev": 0.1563,
+     "z": 1.1541
+    },
+    "passa": {
+     "real": 0.6379,
+     "prev": 0.7492,
+     "z": -2.5146
+    },
+    "golsLider": {
+     "real": 0.931,
+     "prev": 1.1318,
+     "razao": 0.8226,
+     "z": -1.4374
+    },
+    "golsPerseguidor": {
+     "real": 1.3276,
+     "prev": 1.0596,
+     "razao": 1.2529,
+     "z": 1.9826
+    },
+    "golsTotal": {
+     "real": 2.2586,
+     "prev": 2.1914,
+     "razao": 1.0307,
+     "z": 0.3456
+    }
+   },
+   "todos": {
+    "n": 94,
+    "L": {
+     "real": 0.6277,
+     "prev": 0.7453,
+     "z": -2.9478
+    },
+    "P": {
+     "real": 0.2128,
+     "prev": 0.1435,
+     "z": 1.9759
+    },
+    "T": {
+     "real": 0.1596,
+     "prev": 0.1111,
+     "z": 1.6412
+    },
+    "passa": {
+     "real": 0.734,
+     "prev": 0.8171,
+     "z": -2.7304
+    },
+    "golsLider": {
+     "real": 1.0319,
+     "prev": 1.1964,
+     "razao": 0.8625,
+     "z": -1.4582
+    },
+    "golsPerseguidor": {
+     "real": 1.3298,
+     "prev": 1.0315,
+     "razao": 1.2892,
+     "z": 2.848
+    },
+    "golsTotal": {
+     "real": 2.3617,
+     "prev": 2.2279,
+     "razao": 1.0601,
+     "z": 0.8693
+    }
+   }
+  },
+  "Brasil": {
+   "um": {
+    "n": 143,
+    "L": {
+     "real": 0.6084,
+     "prev": 0.6728,
+     "z": -1.7618
+    },
+    "P": {
+     "real": 0.2098,
+     "prev": 0.1895,
+     "z": 0.6301
+    },
+    "T": {
+     "real": 0.1818,
+     "prev": 0.1377,
+     "z": 1.6064
+    },
+    "passa": {
+     "real": 0.7133,
+     "prev": 0.7675,
+     "z": -1.936
+    },
+    "golsLider": {
+     "real": 1.1189,
+     "prev": 1.146,
+     "razao": 0.9764,
+     "z": -0.3026
+    },
+    "golsPerseguidor": {
+     "real": 1.1608,
+     "prev": 0.9781,
+     "razao": 1.1868,
+     "z": 2.2098
+    },
+    "golsTotal": {
+     "real": 2.2797,
+     "prev": 2.1241,
+     "razao": 1.0733,
+     "z": 1.2772
+    }
+   },
+   "todos": {
+    "n": 224,
+    "L": {
+     "real": 0.6964,
+     "prev": 0.7547,
+     "z": -2.2606
+    },
+    "P": {
+     "real": 0.1696,
+     "prev": 0.1438,
+     "z": 1.1421
+    },
+    "T": {
+     "real": 0.1339,
+     "prev": 0.1015,
+     "z": 1.716
+    },
+    "passa": {
+     "real": 0.7813,
+     "prev": 0.8266,
+     "z": -2.3177
+    },
+    "golsLider": {
+     "real": 1.1563,
+     "prev": 1.2197,
+     "razao": 0.948,
+     "z": -0.8602
+    },
+    "golsPerseguidor": {
+     "real": 1.1161,
+     "prev": 0.946,
+     "razao": 1.1798,
+     "z": 2.6178
+    },
+    "golsTotal": {
+     "real": 2.2723,
+     "prev": 2.1657,
+     "razao": 1.0492,
+     "z": 1.0845
+    }
+   }
+  },
+  "continental": {
+   "um": {
+    "n": 110,
+    "L": {
+     "real": 0.6,
+     "prev": 0.6442,
+     "z": -1.079
+    },
+    "P": {
+     "real": 0.2727,
+     "prev": 0.1838,
+     "z": 2.4463
+    },
+    "T": {
+     "real": 0.1273,
+     "prev": 0.1719,
+     "z": -1.3754
+    },
+    "passa": {
+     "real": 0.7364,
+     "prev": 0.7361,
+     "z": 0.0068
+    },
+    "golsLider": {
+     "real": 1.1909,
+     "prev": 1.2151,
+     "razao": 0.9801,
+     "z": -0.2299
+    },
+    "golsPerseguidor": {
+     "real": 1.1545,
+     "prev": 1.1337,
+     "razao": 1.0184,
+     "z": 0.2055
+    },
+    "golsTotal": {
+     "real": 2.3455,
+     "prev": 2.3488,
+     "razao": 0.9986,
+     "z": -0.0226
+    }
+   },
+   "todos": {
+    "n": 179,
+    "L": {
+     "real": 0.6704,
+     "prev": 0.7351,
+     "z": -2.2531
+    },
+    "P": {
+     "real": 0.2067,
+     "prev": 0.1408,
+     "z": 2.6181
+    },
+    "T": {
+     "real": 0.1229,
+     "prev": 0.1241,
+     "z": -0.0552
+    },
+    "passa": {
+     "real": 0.7737,
+     "prev": 0.8055,
+     "z": -1.424
+    },
+    "golsLider": {
+     "real": 1.2793,
+     "prev": 1.2595,
+     "razao": 1.0158,
+     "z": 0.2366
+    },
+    "golsPerseguidor": {
+     "real": 1.2458,
+     "prev": 1.1306,
+     "razao": 1.1019,
+     "z": 1.449
+    },
+    "golsTotal": {
+     "real": 2.5251,
+     "prev": 2.3901,
+     "razao": 1.0565,
+     "z": 1.1684
+    }
+   }
+  },
+  "Série D": {
+   "um": {
+    "n": 73,
+    "L": {
+     "real": 0.6027,
+     "prev": 0.672,
+     "z": -1.3284
+    },
+    "P": {
+     "real": 0.2055,
+     "prev": 0.1965,
+     "z": 0.1945
+    },
+    "T": {
+     "real": 0.1918,
+     "prev": 0.1314,
+     "z": 1.5817
+    },
+    "passa": {
+     "real": 0.7055,
+     "prev": 0.7703,
+     "z": -1.6405
+    },
+    "golsLider": {
+     "real": 0.9315,
+     "prev": 1.0735,
+     "razao": 0.8677,
+     "z": -1.1711
+    },
+    "golsPerseguidor": {
+     "real": 1.1781,
+     "prev": 0.9556,
+     "razao": 1.2328,
+     "z": 1.9446
+    },
+    "golsTotal": {
+     "real": 2.1096,
+     "prev": 2.0291,
+     "razao": 1.0397,
+     "z": 0.4827
+    }
+   },
+   "todos": {
+    "n": 110,
+    "L": {
+     "real": 0.6909,
+     "prev": 0.7427,
+     "z": -1.346
+    },
+    "P": {
+     "real": 0.1727,
+     "prev": 0.1561,
+     "z": 0.4933
+    },
+    "T": {
+     "real": 0.1364,
+     "prev": 0.1012,
+     "z": 1.2791
+    },
+    "passa": {
+     "real": 0.7773,
+     "prev": 0.8207,
+     "z": -1.505
+    },
+    "golsLider": {
+     "real": 0.9636,
+     "prev": 1.11,
+     "razao": 0.8682,
+     "z": -1.4567
+    },
+    "golsPerseguidor": {
+     "real": 1.1273,
+     "prev": 0.9636,
+     "razao": 1.1699,
+     "z": 1.7489
+    },
+    "golsTotal": {
+     "real": 2.0909,
+     "prev": 2.0736,
+     "razao": 1.0084,
+     "z": 0.1264
+    }
+   }
+  },
+  "Copa do Brasil": {
+   "um": {
+    "n": 68,
+    "L": {
+     "real": 0.6176,
+     "prev": 0.6783,
+     "z": -1.1743
+    },
+    "P": {
+     "real": 0.2206,
+     "prev": 0.1801,
+     "z": 0.8876
+    },
+    "T": {
+     "real": 0.1618,
+     "prev": 0.1416,
+     "z": 0.5071
+    },
+    "passa": {
+     "real": 0.7279,
+     "prev": 0.7683,
+     "z": -1.0092
+    },
+    "golsLider": {
+     "real": 1.3235,
+     "prev": 1.2332,
+     "razao": 1.0732,
+     "z": 0.6706
+    },
+    "golsPerseguidor": {
+     "real": 1.1471,
+     "prev": 0.9904,
+     "razao": 1.1581,
+     "z": 1.2978
+    },
+    "golsTotal": {
+     "real": 2.4706,
+     "prev": 2.2237,
+     "razao": 1.111,
+     "z": 1.3655
+    }
+   },
+   "todos": {
+    "n": 112,
+    "L": {
+     "real": 0.7054,
+     "prev": 0.7709,
+     "z": -1.8955
+    },
+    "P": {
+     "real": 0.1696,
+     "prev": 0.1298,
+     "z": 1.3099
+    },
+    "T": {
+     "real": 0.125,
+     "prev": 0.0993,
+     "z": 0.9882
+    },
+    "passa": {
+     "real": 0.7902,
+     "prev": 0.8358,
+     "z": -1.7194
+    },
+    "golsLider": {
+     "real": 1.3482,
+     "prev": 1.3346,
+     "razao": 1.0102,
+     "z": 0.1248
+    },
+    "golsPerseguidor": {
+     "real": 1.1071,
+     "prev": 0.9209,
+     "razao": 1.2022,
+     "z": 2.0538
+    },
+    "golsTotal": {
+     "real": 2.4554,
+     "prev": 2.2555,
+     "razao": 1.0886,
+     "z": 1.4083
+    }
+   }
+  },
+  "Libertadores": {
+   "um": {
+    "n": 63,
+    "L": {
+     "real": 0.5873,
+     "prev": 0.6352,
+     "z": -0.9122
+    },
+    "P": {
+     "real": 0.2698,
+     "prev": 0.1768,
+     "z": 1.972
+    },
+    "T": {
+     "real": 0.1429,
+     "prev": 0.188,
+     "z": -1.0512
+    },
+    "passa": {
+     "real": 0.7222,
+     "prev": 0.7236,
+     "z": -0.034
+    },
+    "golsLider": {
+     "real": 1.2222,
+     "prev": 1.2352,
+     "razao": 0.9895,
+     "z": -0.0925
+    },
+    "golsPerseguidor": {
+     "real": 1.2063,
+     "prev": 1.1839,
+     "razao": 1.019,
+     "z": 0.1638
+    },
+    "golsTotal": {
+     "real": 2.4286,
+     "prev": 2.4191,
+     "razao": 1.0039,
+     "z": 0.0485
+    }
+   },
+   "todos": {
+    "n": 94,
+    "L": {
+     "real": 0.6489,
+     "prev": 0.7136,
+     "z": -1.6417
+    },
+    "P": {
+     "real": 0.2128,
+     "prev": 0.1425,
+     "z": 2.0109
+    },
+    "T": {
+     "real": 0.1383,
+     "prev": 0.1439,
+     "z": -0.1783
+    },
+    "passa": {
+     "real": 0.7553,
+     "prev": 0.7849,
+     "z": -0.9526
+    },
+    "golsLider": {
+     "real": 1.1809,
+     "prev": 1.2836,
+     "razao": 0.9199,
+     "z": -0.8794
+    },
+    "golsPerseguidor": {
+     "real": 1.2553,
+     "prev": 1.1702,
+     "razao": 1.0727,
+     "z": 0.7629
+    },
+    "golsTotal": {
+     "real": 2.4362,
+     "prev": 2.4538,
+     "razao": 0.9928,
+     "z": -0.1092
+    }
+   }
+  },
+  "Sul-Americana": {
+   "um": {
+    "n": 47,
+    "L": {
+     "real": 0.617,
+     "prev": 0.6563,
+     "z": -0.6026
+    },
+    "P": {
+     "real": 0.2766,
+     "prev": 0.1933,
+     "z": 1.4654
+    },
+    "T": {
+     "real": 0.1064,
+     "prev": 0.1504,
+     "z": -0.8871
+    },
+    "passa": {
+     "real": 0.7553,
+     "prev": 0.7529,
+     "z": 0.0479
+    },
+    "golsLider": {
+     "real": 1.1489,
+     "prev": 1.1881,
+     "razao": 0.967,
+     "z": -0.2465
+    },
+    "golsPerseguidor": {
+     "real": 1.0851,
+     "prev": 1.0664,
+     "razao": 1.0176,
+     "z": 0.1243
+    },
+    "golsTotal": {
+     "real": 2.234,
+     "prev": 2.2545,
+     "razao": 0.9909,
+     "z": -0.0935
+    }
+   },
+   "todos": {
+    "n": 85,
+    "L": {
+     "real": 0.6941,
+     "prev": 0.7588,
+     "z": -1.5433
+    },
+    "P": {
+     "real": 0.2,
+     "prev": 0.1389,
+     "z": 1.6832
+    },
+    "T": {
+     "real": 0.1059,
+     "prev": 0.1023,
+     "z": 0.1171
+    },
+    "passa": {
+     "real": 0.7941,
+     "prev": 0.8283,
+     "z": -1.0662
+    },
+    "golsLider": {
+     "real": 1.3882,
+     "prev": 1.2328,
+     "razao": 1.1261,
+     "z": 1.2907
+    },
+    "golsPerseguidor": {
+     "real": 1.2353,
+     "prev": 1.0869,
+     "razao": 1.1365,
+     "z": 1.3122
+    },
+    "golsTotal": {
+     "real": 2.6235,
+     "prev": 2.3197,
+     "razao": 1.131,
+     "z": 1.8392
+    }
+   }
+  },
+  "líder decide em casa": {
+   "um": {
+    "n": 105,
+    "L": {
+     "real": 0.7905,
+     "prev": 0.8197,
+     "z": -0.7999
+    },
+    "P": {
+     "real": 0.1905,
+     "prev": 0.1256,
+     "z": 2.0301
+    },
+    "T": {
+     "real": 0.019,
+     "prev": 0.0547,
+     "z": -1.6291
+    },
+    "passa": {
+     "real": 0.8857,
+     "prev": 0.8825,
+     "z": 0.1257
+    },
+    "golsLider": {
+     "real": 1.5619,
+     "prev": 1.5833,
+     "razao": 0.9865,
+     "z": -0.1744
+    },
+    "golsPerseguidor": {
+     "real": 0.8,
+     "prev": 0.7068,
+     "razao": 1.1319,
+     "z": 1.1365
+    },
+    "golsTotal": {
+     "real": 2.3619,
+     "prev": 2.2901,
+     "razao": 1.0314,
+     "z": 0.4863
+    }
+   },
+   "todos": {
+    "n": 161,
+    "L": {
+     "real": 0.8385,
+     "prev": 0.8724,
+     "z": -1.3556
+    },
+    "P": {
+     "real": 0.1491,
+     "prev": 0.0897,
+     "z": 2.7087
+    },
+    "T": {
+     "real": 0.0124,
+     "prev": 0.0379,
+     "z": -1.7275
+    },
+    "passa": {
+     "real": 0.913,
+     "prev": 0.9173,
+     "z": -0.2438
+    },
+    "golsLider": {
+     "real": 1.677,
+     "prev": 1.7114,
+     "razao": 0.9799,
+     "z": -0.3339
+    },
+    "golsPerseguidor": {
+     "real": 0.7826,
+     "prev": 0.6766,
+     "razao": 1.1566,
+     "z": 1.6345
+    },
+    "golsTotal": {
+     "real": 2.4596,
+     "prev": 2.3881,
+     "razao": 1.03,
+     "z": 0.5874
+    }
+   }
+  },
+  "líder decide fora": {
+   "um": {
+    "n": 148,
+    "L": {
+     "real": 0.473,
+     "prev": 0.5473,
+     "z": -1.9178
+    },
+    "P": {
+     "real": 0.2703,
+     "prev": 0.2306,
+     "z": 1.152
+    },
+    "T": {
+     "real": 0.2568,
+     "prev": 0.2221,
+     "z": 1.0735
+    },
+    "passa": {
+     "real": 0.6081,
+     "prev": 0.6626,
+     "z": -1.7437
+    },
+    "golsLider": {
+     "real": 0.8581,
+     "prev": 0.887,
+     "razao": 0.9674,
+     "z": -0.3738
+    },
+    "golsPerseguidor": {
+     "real": 1.4122,
+     "prev": 1.2862,
+     "razao": 1.0979,
+     "z": 1.3508
+    },
+    "golsTotal": {
+     "real": 2.2703,
+     "prev": 2.1733,
+     "razao": 1.0446,
+     "z": 0.8004
+    }
+   },
+   "todos": {
+    "n": 242,
+    "L": {
+     "real": 0.5826,
+     "prev": 0.6619,
+     "z": -2.9058
+    },
+    "P": {
+     "real": 0.2107,
+     "prev": 0.1776,
+     "z": 1.3856
+    },
+    "T": {
+     "real": 0.2066,
+     "prev": 0.1605,
+     "z": 2.1116
+    },
+    "passa": {
+     "real": 0.688,
+     "prev": 0.7507,
+     "z": -2.9005
+    },
+    "golsLider": {
+     "real": 0.9008,
+     "prev": 0.922,
+     "razao": 0.977,
+     "z": -0.3431
+    },
+    "golsPerseguidor": {
+     "real": 1.4339,
+     "prev": 1.2617,
+     "razao": 1.1364,
+     "z": 2.3841
+    },
+    "golsTotal": {
+     "real": 2.3347,
+     "prev": 2.1837,
+     "razao": 1.0691,
+     "z": 1.5893
+    }
+   }
+  },
+  "2022–2025": {
+   "um": {
+    "n": 195,
+    "L": {
+     "real": 0.641,
+     "prev": 0.6621,
+     "z": -0.6777
+    },
+    "P": {
+     "real": 0.2154,
+     "prev": 0.1865,
+     "z": 1.0553
+    },
+    "T": {
+     "real": 0.1436,
+     "prev": 0.1515,
+     "z": -0.3306
+    },
+    "passa": {
+     "real": 0.7487,
+     "prev": 0.7553,
+     "z": -0.2729
+    },
+    "golsLider": {
+     "real": 1.2154,
+     "prev": 1.1892,
+     "razao": 1.0221,
+     "z": 0.3359
+    },
+    "golsPerseguidor": {
+     "real": 1.1077,
+     "prev": 1.0416,
+     "razao": 1.0634,
+     "z": 0.9042
+    },
+    "golsTotal": {
+     "real": 2.3231,
+     "prev": 2.2308,
+     "razao": 1.0414,
+     "z": 0.8631
+    }
+   },
+   "todos": {
+    "n": 309,
+    "L": {
+     "real": 0.7023,
+     "prev": 0.7462,
+     "z": -2.0083
+    },
+    "P": {
+     "real": 0.178,
+     "prev": 0.1421,
+     "z": 1.8683
+    },
+    "T": {
+     "real": 0.1197,
+     "prev": 0.1117,
+     "z": 0.4919
+    },
+    "passa": {
+     "real": 0.7913,
+     "prev": 0.8173,
+     "z": -1.5478
+    },
+    "golsLider": {
+     "real": 1.2654,
+     "prev": 1.2498,
+     "razao": 1.0124,
+     "z": 0.2441
+    },
+    "golsPerseguidor": {
+     "real": 1.1262,
+     "prev": 1.0269,
+     "razao": 1.0967,
+     "z": 1.7221
+    },
+    "golsTotal": {
+     "real": 2.3916,
+     "prev": 2.2768,
+     "razao": 1.0504,
+     "z": 1.3374
+    }
+   }
+  }
+ },
+ "controles": {
+  "idas": {
+   "n": 613,
+   "gols": [
+    2.183,
+    1.972,
+    -3.52
+   ],
+   "empate": [
+    0.276,
+    0.343,
+    3.73
+   ]
+  },
+  "voltas": {
+   "n": 613,
+   "gols": [
+    2.232,
+    2.31,
+    1.29
+   ],
+   "empate": [
+    0.262,
+    0.263,
+    0.05
+   ]
+  },
+  "voltasEmpatadas": {
+   "n": 210,
+   "gols": [
+    2.168,
+    2.167,
+    -0.01
+   ],
+   "empate": [
+    0.27,
+    0.295,
+    0.84
+   ]
+  },
+  "outros": {
+   "n": 6601,
+   "gols": [
+    2.215,
+    2.296,
+    4.42
+   ],
+   "empate": [
+    0.274,
+    0.287,
+    2.26
+   ]
+  }
+ },
+ "semIda": {
+  "0": {
+   "n": 210,
+   "L": {
+    "real": 0.5476,
+    "prev": 0.5252,
+    "z": 0.6771
+   },
+   "P": {
+    "real": 0.2952,
+    "prev": 0.2605,
+    "z": 1.1555
+   },
+   "T": {
+    "real": 0.1571,
+    "prev": 0.2143,
+    "z": -2.0826
+   },
+   "passa": {
+    "real": 0.6952,
+    "prev": 0.6555,
+    "z": 1.5064
+   },
+   "golsLider": {
+    "real": 1.4524,
+    "prev": 1.4755,
+    "razao": 0.9843,
+    "z": -0.2764
+   },
+   "golsPerseguidor": {
+    "real": 0.7143,
+    "prev": 0.7843,
+    "razao": 0.9107,
+    "z": -1.1455
+   },
+   "golsTotal": {
+    "real": 2.1667,
+    "prev": 2.2598,
+    "razao": 0.9588,
+    "z": -0.8982
+   }
+  },
+  "1": {
+   "n": 253,
+   "L": {
+    "real": 0.6047,
+    "prev": 0.6429,
+    "z": -1.3885
+   },
+   "P": {
+    "real": 0.2372,
+    "prev": 0.1906,
+    "z": 1.918
+   },
+   "T": {
+    "real": 0.1581,
+    "prev": 0.1666,
+    "z": -0.3921
+   },
+   "passa": {
+    "real": 0.7233,
+    "prev": 0.7381,
+    "z": -0.6887
+   },
+   "golsLider": {
+    "real": 1.1502,
+    "prev": 1.1628,
+    "razao": 0.9892,
+    "z": -0.1852
+   },
+   "golsPerseguidor": {
+    "real": 1.1581,
+    "prev": 1.1019,
+    "razao": 1.0511,
+    "z": 0.8524
+   },
+   "golsTotal": {
+    "real": 2.3083,
+    "prev": 2.2646,
+    "razao": 1.0193,
+    "z": 0.4619
+   }
+  },
+  "2": {
+   "n": 99,
+   "L": {
+    "real": 0.7475,
+    "prev": 0.8242,
+    "z": -2.196
+   },
+   "P": {
+    "real": 0.1414,
+    "prev": 0.1024,
+    "z": 1.3139
+   },
+   "T": {
+    "real": 0.1111,
+    "prev": 0.0734,
+    "z": 1.5405
+   },
+   "passa": {
+    "real": 0.8182,
+    "prev": 0.8754,
+    "z": -2.1793
+   },
+   "golsLider": {
+    "real": 1.1919,
+    "prev": 1.1719,
+    "razao": 1.0171,
+    "z": 0.1837
+   },
+   "golsPerseguidor": {
+    "real": 1.3131,
+    "prev": 1.1263,
+    "razao": 1.1659,
+    "z": 1.7518
+   },
+   "golsTotal": {
+    "real": 2.5051,
+    "prev": 2.2982,
+    "razao": 1.09,
+    "z": 1.3575
+   }
+  },
+  "3+": {
+   "n": 51,
+   "L": {
+    "real": 0.9608,
+    "prev": 0.959,
+    "z": 0.0664
+   },
+   "P": {
+    "real": 0.0196,
+    "prev": 0.0267,
+    "z": -0.3232
+   },
+   "T": {
+    "real": 0.0196,
+    "prev": 0.0143,
+    "z": 0.3321
+   },
+   "passa": {
+    "real": 0.9706,
+    "prev": 0.9724,
+    "z": -0.0962
+   },
+   "golsLider": {
+    "real": 1.549,
+    "prev": 1.3885,
+    "razao": 1.1156,
+    "z": 0.9726
+   },
+   "golsPerseguidor": {
+    "real": 0.9804,
+    "prev": 0.9921,
+    "razao": 0.9882,
+    "z": -0.084
+   },
+   "golsTotal": {
+    "real": 2.5294,
+    "prev": 2.3806,
+    "razao": 1.0625,
+    "z": 0.6885
+   }
+  }
+ },
+ "inteiro": {
+  "2026": {
+   "n": 149,
+   "prev": 0.6543,
+   "real": 0.6007,
+   "z": -1.5894,
+   "penaltisPrev": 0.177,
+   "penaltisReal": 0.2349,
+   "zPen": 1.8583
+  },
+  "favorito de 50 a 60%": {
+   "n": 232,
+   "prev": 0.5474,
+   "real": 0.5366,
+   "z": -0.371,
+   "penaltisPrev": 0.2018,
+   "penaltisReal": 0.2371,
+   "zPen": 1.3384
+  },
+  "favorito de 60 a 70%": {
+   "n": 160,
+   "prev": 0.6465,
+   "real": 0.6125,
+   "z": -1.0096,
+   "penaltisPrev": 0.186,
+   "penaltisReal": 0.225,
+   "zPen": 1.2684
+  },
+  "favorito de 70 a 80%": {
+   "n": 120,
+   "prev": 0.7523,
+   "real": 0.7042,
+   "z": -1.3786,
+   "penaltisPrev": 0.1564,
+   "penaltisReal": 0.225,
+   "zPen": 2.0711
+  },
+  "favorito de 80 a 90%": {
+   "n": 68,
+   "prev": 0.8437,
+   "real": 0.7941,
+   "z": -1.2758,
+   "penaltisPrev": 0.1137,
+   "penaltisReal": 0.2353,
+   "zPen": 3.1647
+  },
+  "favorito de 90 a 100%": {
+   "n": 33,
+   "prev": 0.9397,
+   "real": 0.9545,
+   "z": 0.4152,
+   "penaltisPrev": 0.0553,
+   "penaltisReal": 0.0909,
+   "zPen": 0.8975
+  },
+  "todos": {
+   "n": 613,
+   "prev": 0.6674,
+   "real": 0.6403,
+   "z": -1.6557,
+   "penaltisPrev": 0.1711,
+   "penaltisReal": 0.2235,
+   "zPen": 3.4636
+  },
+  "Brasil": {
+   "n": 350,
+   "prev": 0.6541,
+   "real": 0.6486,
+   "z": -0.2547,
+   "penaltisPrev": 0.1776,
+   "penaltisReal": 0.2229,
+   "zPen": 2.2284
+  },
+  "continental": {
+   "n": 263,
+   "prev": 0.685,
+   "real": 0.6293,
+   "z": -2.2525,
+   "penaltisPrev": 0.1625,
+   "penaltisReal": 0.2243,
+   "zPen": 2.7336
+  },
+  "2022–2025": {
+   "n": 464,
+   "prev": 0.6716,
+   "real": 0.653,
+   "z": -0.9921,
+   "penaltisPrev": 0.1692,
+   "penaltisReal": 0.2198,
+   "zPen": 2.9264
+  }
+ },
+ "ligas": {
+  "1": {
+   "n": 1295,
+   "L": {
+    "real": 0.3683,
+    "prev": 0.3682,
+    "z": 0.011
+   },
+   "P": {
+    "real": 0.2834,
+    "prev": 0.2769,
+    "z": 0.5273
+   },
+   "T": {
+    "real": 0.3483,
+    "prev": 0.3549,
+    "z": -0.5277
+   },
+   "passa": {
+    "real": 0.51,
+    "prev": 0.5066,
+    "z": 0.3086
+   },
+   "golsLider": {
+    "real": 1.2185,
+    "prev": 1.1228,
+    "razao": 1.0853,
+    "z": 3.2519
+   },
+   "golsPerseguidor": {
+    "real": 1.1452,
+    "prev": 1.0846,
+    "razao": 1.0559,
+    "z": 2.0932
+   },
+   "golsTotal": {
+    "real": 2.3637,
+    "prev": 2.2074,
+    "razao": 1.0708,
+    "z": 3.7865
+   }
+  },
+  "2": {
+   "n": 551,
+   "L": {
+    "real": 0.3739,
+    "prev": 0.3766,
+    "z": -0.1369
+   },
+   "P": {
+    "real": 0.2777,
+    "prev": 0.2746,
+    "z": 0.1601
+   },
+   "T": {
+    "real": 0.3485,
+    "prev": 0.3488,
+    "z": -0.0176
+   },
+   "passa": {
+    "real": 0.5127,
+    "prev": 0.5139,
+    "z": -0.0687
+   },
+   "golsLider": {
+    "real": 1.3339,
+    "prev": 1.1646,
+    "razao": 1.1454,
+    "z": 3.6834
+   },
+   "golsPerseguidor": {
+    "real": 1.1942,
+    "prev": 1.0979,
+    "razao": 1.0877,
+    "z": 2.1573
+   },
+   "golsTotal": {
+    "real": 2.5281,
+    "prev": 2.2625,
+    "razao": 1.1174,
+    "z": 4.1455
+   }
+  },
+  "3+": {
+   "n": 298,
+   "L": {
+    "real": 0.443,
+    "prev": 0.4193,
+    "z": 0.879
+   },
+   "P": {
+    "real": 0.2685,
+    "prev": 0.2666,
+    "z": 0.0748
+   },
+   "T": {
+    "real": 0.2886,
+    "prev": 0.3142,
+    "z": -0.9989
+   },
+   "passa": {
+    "real": 0.5772,
+    "prev": 0.5525,
+    "z": 1.0711
+   },
+   "golsLider": {
+    "real": 1.4463,
+    "prev": 1.2926,
+    "razao": 1.119,
+    "z": 2.3345
+   },
+   "golsPerseguidor": {
+    "real": 0.9631,
+    "prev": 1.0421,
+    "razao": 0.9242,
+    "z": -1.3365
+   },
+   "golsTotal": {
+    "real": 2.4094,
+    "prev": 2.3347,
+    "razao": 1.032,
+    "z": 0.8441
+   }
+  }
+ },
+ "porCompeticao": {
+  "ida: gols, real/previsto ÷ outros jogos": {
+   "grupos": {
+    "Série D": {
+     "n": 189,
+     "desvio": -0.0899,
+     "ep": 0.0469,
+     "z": -1.91,
+     "leitura": "0.94 ÷ 1.03"
+    },
+    "Copa do Brasil": {
+     "n": 154,
+     "desvio": -0.1042,
+     "ep": 0.048,
+     "z": -2.17,
+     "leitura": "0.92 ÷ 1.03"
+    },
+    "Libertadores": {
+     "n": 145,
+     "desvio": -0.1787,
+     "ep": 0.0451,
+     "z": -3.96,
+     "leitura": "0.83 ÷ 1.01"
+    },
+    "Sul-Americana": {
+     "n": 118,
+     "desvio": -0.089,
+     "ep": 0.0556,
+     "z": -1.6,
+     "leitura": "0.93 ÷ 1.03"
+    },
+    "Séries B e C": {
+     "n": 7,
+     "desvio": -0.5957,
+     "ep": 0.1073,
+     "z": -5.55,
+     "leitura": "0.42 ÷ 1.05"
+    }
+   },
+   "media": -0.119,
+   "Q": 2.53,
+   "gl": 3,
+   "difere": false
+  },
+  "ida: empates, pontos": {
+   "grupos": {
+    "Série D": {
+     "n": 189,
+     "desvio": 0.1116,
+     "ep": 0.0335,
+     "z": 3.33,
+     "leitura": "30.6→41.8%"
+    },
+    "Copa do Brasil": {
+     "n": 154,
+     "desvio": 0.0183,
+     "ep": 0.0347,
+     "z": 0.53,
+     "leitura": "25.4→27.3%"
+    },
+    "Libertadores": {
+     "n": 145,
+     "desvio": 0.0881,
+     "ep": 0.0364,
+     "z": 2.42,
+     "leitura": "26.4→35.2%"
+    },
+    "Sul-Americana": {
+     "n": 118,
+     "desvio": 0.0122,
+     "ep": 0.0406,
+     "z": 0.3,
+     "leitura": "26.7→28.0%"
+    },
+    "Séries B e C": {
+     "n": 7,
+     "desvio": 0.4084,
+     "ep": 0.1736,
+     "z": 2.35,
+     "leitura": "30.6→71.4%"
+    }
+   },
+   "media": 0.0612,
+   "Q": 5.79,
+   "gl": 3,
+   "difere": false
+  },
+  "volta, líder por 1+: passa, pontos": {
+   "grupos": {
+    "Série D": {
+     "n": 110,
+     "desvio": -0.0435,
+     "ep": 0.0289,
+     "z": -1.5,
+     "leitura": "82.1→77.7%"
+    },
+    "Copa do Brasil": {
+     "n": 112,
+     "desvio": -0.0456,
+     "ep": 0.0265,
+     "z": -1.72,
+     "leitura": "83.6→79.0%"
+    },
+    "Libertadores": {
+     "n": 94,
+     "desvio": -0.0295,
+     "ep": 0.031,
+     "z": -0.95,
+     "leitura": "78.5→75.5%"
+    },
+    "Sul-Americana": {
+     "n": 85,
+     "desvio": -0.0342,
+     "ep": 0.032,
+     "z": -1.07,
+     "leitura": "82.8→79.4%"
+    },
+    "Séries B e C": {
+     "n": 2,
+     "desvio": -0.1387,
+     "ep": 0.2848,
+     "z": -0.49,
+     "leitura": "63.9→50.0%"
+    }
+   },
+   "media": -0.039,
+   "Q": 0.2,
+   "gl": 3,
+   "difere": false
+  },
+  "volta, líder por 1+: gols de quem persegue, razão": {
+   "grupos": {
+    "Série D": {
+     "n": 110,
+     "desvio": 0.1699,
+     "ep": 0.0971,
+     "z": 1.75,
+     "leitura": "0.96→1.13"
+    },
+    "Copa do Brasil": {
+     "n": 112,
+     "desvio": 0.2022,
+     "ep": 0.0985,
+     "z": 2.05,
+     "leitura": "0.92→1.11"
+    },
+    "Libertadores": {
+     "n": 94,
+     "desvio": 0.0727,
+     "ep": 0.0953,
+     "z": 0.76,
+     "leitura": "1.17→1.26"
+    },
+    "Sul-Americana": {
+     "n": 85,
+     "desvio": 0.1365,
+     "ep": 0.104,
+     "z": 1.31,
+     "leitura": "1.09→1.24"
+    },
+    "Séries B e C": {
+     "n": 2,
+     "desvio": -0.2749,
+     "ep": 0.6021,
+     "z": -0.46,
+     "leitura": "1.38→1.00"
+    }
+   },
+   "media": 0.1445,
+   "Q": 0.98,
+   "gl": 3,
+   "difere": false
+  },
+  "confronto inteiro: pênaltis, pontos": {
+   "grupos": {
+    "Série D": {
+     "n": 189,
+     "desvio": 0.0517,
+     "ep": 0.0289,
+     "z": 1.79,
+     "leitura": "19.7→24.9%"
+    },
+    "Copa do Brasil": {
+     "n": 154,
+     "desvio": 0.0486,
+     "ep": 0.0287,
+     "z": 1.69,
+     "leitura": "15.3→20.1%"
+    },
+    "Libertadores": {
+     "n": 145,
+     "desvio": 0.0936,
+     "ep": 0.0298,
+     "z": 3.14,
+     "leitura": "15.5→24.8%"
+    },
+    "Sul-Americana": {
+     "n": 118,
+     "desvio": 0.0228,
+     "ep": 0.0346,
+     "z": 0.66,
+     "leitura": "17.2→19.5%"
+    },
+    "Séries B e C": {
+     "n": 7,
+     "desvio": -0.2044,
+     "ep": 0.1522,
+     "z": -1.34,
+     "leitura": "20.4→0.0%"
+    }
+   },
+   "media": 0.0561,
+   "Q": 2.59,
+   "gl": 3,
+   "difere": false
+  },
+  "confronto inteiro: favorito passa, pontos": {
+   "grupos": {
+    "Série D": {
+     "n": 189,
+     "desvio": 0.015,
+     "ep": 0.0313,
+     "z": 0.48,
+     "leitura": "60.1→61.6%"
+    },
+    "Copa do Brasil": {
+     "n": 154,
+     "desvio": -0.0248,
+     "ep": 0.0304,
+     "z": -0.82,
+     "leitura": "72.3→69.8%"
+    },
+    "Libertadores": {
+     "n": 145,
+     "desvio": -0.0857,
+     "ep": 0.0323,
+     "z": -2.65,
+     "leitura": "71.3→62.8%"
+    },
+    "Sul-Americana": {
+     "n": 118,
+     "desvio": -0.0189,
+     "ep": 0.0383,
+     "z": -0.49,
+     "leitura": "65.0→63.1%"
+    },
+    "Séries B e C": {
+     "n": 7,
+     "desvio": -0.1357,
+     "ep": 0.1661,
+     "z": -0.82,
+     "leitura": "56.4→42.9%"
+    }
+   },
+   "media": -0.0284,
+   "Q": 5.15,
+   "gl": 3,
+   "difere": false
+  }
+ },
+ "libertadoresPorCorte": {
+  "com clube de fora de BRA/ARG": {
+   "n": 54,
+   "favorito": [
+    0.782,
+    0.704,
+    -1.62
+   ],
+   "penaltis": [
+    0.132,
+    0.259
+   ]
+  },
+  "  idem, prévias": {
+   "n": 24,
+   "favorito": [
+    0.802,
+    0.646,
+    -2.28
+   ],
+   "penaltis": [
+    0.118,
+    0.292
+   ]
+  },
+  "  idem, oitavas a semis": {
+   "n": 30,
+   "favorito": [
+    0.765,
+    0.75,
+    -0.23
+   ],
+   "penaltis": [
+    0.142,
+    0.233
+   ]
+  },
+  "só BRA, ARG ou só de fora": {
+   "n": 91,
+   "favorito": [
+    0.673,
+    0.582,
+    -2.11
+   ],
+   "penaltis": [
+    0.168,
+    0.242
+   ]
+  },
+  "prévias, todas": {
+   "n": 75,
+   "favorito": [
+    0.724,
+    0.547,
+    -4
+   ],
+   "penaltis": [
+    0.146,
+    0.24
+   ]
+  },
+  "oitavas a semis, todas": {
+   "n": 70,
+   "favorito": [
+    0.702,
+    0.714,
+    0.25
+   ],
+   "penaltis": [
+    0.164,
+    0.257
+   ]
+  }
+ },
+ "desvios": [
+  "líder por 1, L: z −2.0",
+  "líder por 1, P: z +2.1",
+  "líder por 2, L: z −3.1",
+  "líder por 2, passa: z −3.2",
+  "soma de z² de \"passa\" 12.48 > 7,8"
+ ],
+ "confrontos": [
+  "2022|CB|GRUPO 65 ; Esporte Clube Bahia 0–0 Azuriz ; Azuriz 1–1 Esporte Clube Bahia ; 0 ; P",
+  "2022|CB|GRUPO 73 ; Csa 0–3 América ; América 2–0 Csa ; 3 ; L",
+  "2022|CB|GRUPO 64 ; Fluminense 3–2 Vila Nova ; Vila Nova 0–2 Fluminense ; 1 ; L",
+  "2022|CB|GRUPO 74 ; Remo 2–1 Cruzeiro ; Cruzeiro 1–0 Remo ; 1 ; P",
+  "2022|CB|GRUPO 61 ; Goiás 1–2 Red Bull Bragantino ; Red Bull Bragantino 0–1 Goiás ; 1 ; P",
+  "2022|CB|GRUPO 69 ; Atlético Mineiro 3–0 Brasiliense ; Brasiliense 0–1 Atlético Mineiro ; 3 ; L",
+  "2022|CB|GRUPO 70 ; Fortaleza Esporte Clube 3–0 Vitória ; Vitória 0–1 Fortaleza Esporte Clube ; 3 ; L",
+  "2022|CB|GRUPO 71 ; Tocantinopolis 2–5 Athletico Paranaense ; Athletico Paranaense 4–0 Tocantinopolis ; 3 ; L",
+  "2022|CB|GRUPO 66 ; Juventude 2–2 São Paulo ; São Paulo 2–0 Juventude ; 0 ; L",
+  "2022|CB|GRUPO 76 ; Coritiba 1–0 Santos FC ; Santos FC 3–0 Coritiba ; 1 ; T",
+  "2022|CB|GRUPO 63 ; Tombense 0–2 Ceará ; Ceará 2–0 Tombense ; 2 ; L",
+  "2022|CB|GRUPO 67 ; Portuguesa 1–1 Corinthians ; Corinthians 2–0 Portuguesa ; 0 ; L",
+  "2022|CB|GRUPO 68 ; Ceilândia 0–3 Botafogo ; Botafogo 3–0 Ceilândia ; 3 ; L",
+  "2022|CB|GRUPO 62 ; Atlético 1–1 Cuiabá ; Cuiabá 0–0 Atlético ; 0 ; P",
+  "2022|CB|GRUPO 72 ; Palmeiras 2–1 Juazeirense ; Juazeirense 1–2 Palmeiras ; 1 ; L",
+  "2022|CB|GRUPO 75 ; Altos 1–2 Flamengo ; Flamengo 2–0 Altos ; 1 ; L",
+  "2022|CB|GRUPO 77 ; Corinthians 4–0 Santos FC ; Santos FC 1–0 Corinthians ; 4 ; L",
+  "2022|CB|GRUPO 79 ; Esporte Clube Bahia 1–2 Athletico Paranaense ; Athletico Paranaense 2–1 Esporte Clube Bahia ; 1 ; L",
+  "2022|CB|GRUPO 80 ; Atlético 0–0 Goiás ; Goiás 0–3 Atlético ; 0 ; T",
+  "2022|CB|GRUPO 81 ; Fortaleza Esporte Clube 2–0 Ceará ; Ceará 1–0 Fortaleza Esporte Clube ; 2 ; L",
+  "2022|CB|GRUPO 84 ; Atlético Mineiro 2–1 Flamengo ; Flamengo 2–0 Atlético Mineiro ; 1 ; T",
+  "2022|CB|GRUPO 78 ; São Paulo 1–0 Palmeiras ; Palmeiras 2–1 São Paulo ; 1 ; P",
+  "2022|CB|GRUPO 82 ; Fluminense 2–1 Cruzeiro ; Cruzeiro 0–3 Fluminense ; 1 ; L",
+  "2022|CB|GRUPO 83 ; América 3–0 Botafogo ; Botafogo 0–2 América ; 3 ; L",
+  "2022|D|GRUPO B1 ; Juventude Samas 0–0 Amazonas Fc ; Amazonas Fc 2–1 Juventude Samas ; 0 ; L",
+  "2022|D|GRUPO B2 ; São Raimundo 2–2 Tocantinopolis ; Tocantinopolis 4–1 São Raimundo ; 0 ; L",
+  "2022|D|GRUPO B3 ; São Raimundo 0–0 Moto Club ; Moto Club 1–1 São Raimundo ; 0 ; P",
+  "2022|D|GRUPO B7 ; Afogados 1–2 Asa ; Asa 2–0 Afogados ; 1 ; L",
+  "2022|D|GRUPO B12 ; Real Noroeste Capixaba F. C. 5–2 Anápolis ; Anápolis 3–0 Real Noroeste Capixaba F. C. ; 3 ; P",
+  "2022|D|GRUPO B13 ; Azuriz 1–1 São Bernardo SAF ; São Bernardo SAF 2–0 Azuriz ; 0 ; L",
+  "2022|D|GRUPO B14 ; Portuguesa 0–1 Aimoré ; Aimoré 0–1 Portuguesa ; 1 ; P",
+  "2022|D|GRUPO B16 ; Cascavel 0–0 Parana ; Parana 0–0 Cascavel ; 0 ; P",
+  "2022|D|GRUPO B4 ; Pacajus 1–1 Rio Branco ; Rio Branco 0–0 Pacajus ; 0 ; P",
+  "2022|D|GRUPO B5 ; Santa Cruz 0–0 Retrô ; Retrô 1–2 Santa Cruz ; 0 ; T",
+  "2022|D|GRUPO B6 ; Sousa 0–1 Lagarto F.C. ; Lagarto F.C. 2–1 Sousa ; 1 ; L",
+  "2022|D|GRUPO B8 ; Jacuipense 0–1 América ; América 0–0 Jacuipense ; 1 ; L",
+  "2022|D|GRUPO B9 ; A. D. Richarlison de Andrade 3–1 Brasiliense ; Brasiliense 1–1 A. D. Richarlison de Andrade ; 2 ; L",
+  "2022|D|GRUPO B10 ; CREC 0–0 Bahia de Feira ; Bahia de Feira 2–1 CREC ; 0 ; L",
+  "2022|D|GRUPO B11 ; Operário 0–0 Pouso Alegre ; Pouso Alegre 2–0 Operário ; 0 ; L",
+  "2022|D|GRUPO B15 ; Osasco Sporting 1–1 Caxias ; Caxias 1–1 Osasco Sporting ; 0 ; P",
+  "2022|CB|GRUPO 85 ; Atlético 2–0 Corinthians ; Corinthians 4–1 Atlético ; 2 ; T",
+  "2022|CB|GRUPO 88 ; Flamengo 0–0 Athletico Paranaense ; Athletico Paranaense 0–1 Flamengo ; 0 ; T",
+  "2022|CB|GRUPO 87 ; São Paulo 1–0 América ; América 2–2 São Paulo ; 1 ; L",
+  "2022|CB|GRUPO 86 ; Fortaleza Esporte Clube 0–1 Fluminense ; Fluminense 2–2 Fortaleza Esporte Clube ; 1 ; L",
+  "2022|D|GRUPO C5 ; Portuguesa 2–1 A. D. Richarlison de Andrade ; A. D. Richarlison de Andrade 2–2 Portuguesa ; 1 ; L",
+  "2022|D|GRUPO C6 ; Bahia de Feira 0–1 São Bernardo SAF ; São Bernardo SAF 1–1 Bahia de Feira ; 1 ; L",
+  "2022|D|GRUPO C1 ; Lagarto F.C. 1–1 Amazonas Fc ; Amazonas Fc 2–1 Lagarto F.C. ; 0 ; L",
+  "2022|D|GRUPO C2 ; Santa Cruz 0–0 Tocantinopolis ; Tocantinopolis 1–0 Santa Cruz ; 0 ; L",
+  "2022|D|GRUPO C3 ; América 2–1 Moto Club ; Moto Club 0–1 América ; 1 ; L",
+  "2022|D|GRUPO C4 ; Rio Branco 0–0 Asa ; Asa 0–0 Rio Branco ; 0 ; P",
+  "2022|D|GRUPO C7 ; Real Noroeste Capixaba F. C. 1–1 Caxias ; Caxias 0–0 Real Noroeste Capixaba F. C. ; 0 ; P",
+  "2022|D|GRUPO C8 ; Parana 1–1 Pouso Alegre ; Pouso Alegre 1–0 Parana ; 0 ; L",
+  "2022|D|GRUPO D1 ; Portuguesa 1–1 Amazonas Fc ; Amazonas Fc 3–2 Portuguesa ; 0 ; L",
+  "2022|D|GRUPO D4 ; Caxias 1–0 América ; América 3–1 Caxias ; 1 ; T",
+  "2022|D|GRUPO D2 ; Asa 0–2 Pouso Alegre ; Pouso Alegre 1–0 Asa ; 2 ; L",
+  "2022|D|GRUPO D3 ; Tocantinopolis 0–3 São Bernardo SAF ; São Bernardo SAF 2–0 Tocantinopolis ; 3 ; L",
+  "2022|CB|GRUPO 89 ; Fluminense 2–2 Corinthians ; Corinthians 3–0 Fluminense ; 0 ; L",
+  "2022|CB|GRUPO 90 ; São Paulo 1–3 Flamengo ; Flamengo 1–0 São Paulo ; 2 ; L",
+  "2022|D|GRUPO E1 ; Pouso Alegre 1–0 Amazonas Fc ; Amazonas Fc 0–1 Pouso Alegre ; 1 ; L",
+  "2022|D|GRUPO E2 ; América 2–0 São Bernardo SAF ; São Bernardo SAF 0–1 América ; 2 ; L",
+  "2022|D|GRUPO F1 ; América 2–0 Pouso Alegre ; Pouso Alegre 1–0 América ; 2 ; L",
+  "2022|C|GRUPO D ; Abc F. C. 0–0 Mirassol ; Mirassol 2–0 Abc F. C. ; 0 ; L",
+  "2022|CB|GRUPO 91 ; Corinthians 0–0 Flamengo ; Flamengo 1–1 Corinthians ; 0 ; P",
+  "2022|lib|First stage / Match E1 ; Montevideo City Torque 1–1 Barcelona ; Barcelona 0–0 Montevideo City Torque ; 0 ; P",
+  "2022|lib|First stage / Match E2 ; Deportivo Lara 2–3 Bolívar ; Bolívar 4–0 Deportivo Lara ; 1 ; L",
+  "2022|lib|First stage / Match E3 ; Universidad César Vallejo 0–1 Olimpia ; Olimpia 2–0 Universidad César Vallejo ; 1 ; L",
+  "2022|lib|Second stage / Match C1 ; Millonarios 1–2 Fluminense ; Fluminense 2–0 Millonarios ; 1 ; L",
+  "2022|lib|Second stage / Match C6 ; Plaza Colonia 2–0 The Strongest ; The Strongest 3–0 Plaza Colonia ; 2 ; T",
+  "2022|lib|Second stage / Match C7 ; Everton 3–0 Monagas ; Monagas 1–0 Everton ; 3 ; L",
+  "2022|lib|Second stage / Match C2 ; Audax Italiano 1–0 Estudiantes ; Estudiantes 2–0 Audax Italiano ; 1 ; T",
+  "2022|lib|Second stage / Match C3 ; Bolívar 1–1 Universidad Católica ; Universidad Católica 2–0 Bolívar ; 0 ; L",
+  "2022|lib|Second stage / Match C4 ; América Mineiro 0–1 Guaraní ; Guaraní 2–3 América Mineiro ; 1 ; P",
+  "2022|lib|Second stage / Match C5 ; Barcelona 2–0 Universitario ; Universitario 0–1 Barcelona ; 2 ; L",
+  "2022|lib|Second stage / Match C8 ; Olimpia 3–1 Atlético Nacional ; Atlético Nacional 1–1 Olimpia ; 2 ; L",
+  "2022|lib|Third stage / Match G4 ; América Mineiro 0–0 Barcelona ; Barcelona 0–0 América Mineiro ; 0 ; P",
+  "2022|sula|Matches / Match BOL 2 ; Royal Pari 2–3 Oriente Petrolero ; Oriente Petrolero 3–0 Royal Pari ; 1 ; L",
+  "2022|sula|Matches / Match CHI 2 ; Ñublense 0–0 Unión La Calera ; Unión La Calera 2–1 Ñublense ; 0 ; L",
+  "2022|sula|Matches / Match PAR 2 ; Sol de América 0–3 General Caballero (JLM) ; General Caballero (JLM) 2–1 Sol de América ; 3 ; L",
+  "2022|sula|Matches / Match PER 2 ; Cienciano 1–1 Melgar ; Melgar 1–0 Cienciano ; 0 ; L",
+  "2022|sula|Matches / Match VEN 1 ; Estudiantes de Mérida 0–2 Metropolitanos ; Metropolitanos 4–0 Estudiantes de Mérida ; 2 ; L",
+  "2022|lib|Third stage / Match G1 ; Fluminense 3–1 Olimpia ; Olimpia 2–0 Fluminense ; 2 ; P",
+  "2022|lib|Third stage / Match G2 ; Everton 0–1 Estudiantes ; Estudiantes 1–0 Everton ; 1 ; L",
+  "2022|sula|Matches / Match COL 2 ; Independiente Medellín 2–1 América de Cali ; América de Cali 2–1 Independiente Medellín ; 1 ; P",
+  "2022|sula|Matches / Match ECU 2 ; Mushuc Runa 0–2 LDU Quito ; LDU Quito 1–1 Mushuc Runa ; 2 ; L",
+  "2022|sula|Matches / Match PER 1 ; Ayacucho 2–0 Sport Boys ; Sport Boys 3–2 Ayacucho ; 2 ; L",
+  "2022|sula|Matches / Match URU 2 ; Liverpool 0–1 River Plate ; River Plate 2–0 Liverpool ; 1 ; L",
+  "2022|lib|Third stage / Match G3 ; Universidad Católica 0–0 The Strongest ; The Strongest 2–1 Universidad Católica ; 0 ; L",
+  "2022|sula|Matches / Match BOL 1 ; Jorge Wilstermann 4–0 Guabirá ; Guabirá 3–0 Jorge Wilstermann ; 4 ; L",
+  "2022|sula|Matches / Match CHI 1 ; Unión Española 1–2 Deportes Antofagasta ; Deportes Antofagasta 0–1 Unión Española ; 1 ; P",
+  "2022|sula|Matches / Match COL 1 ; La Equidad 0–0 Junior ; Junior 3–1 La Equidad ; 0 ; L",
+  "2022|sula|Matches / Match ECU 1 ; Delfín 1–1 9 de Octubre ; 9 de Octubre 2–0 Delfín ; 0 ; L",
+  "2022|sula|Matches / Match PAR 1 ; Nacional 0–1 Guaireña ; Guaireña 0–0 Nacional ; 1 ; L",
+  "2022|sula|Matches / Match URU 1 ; Montevideo Wanderers 2–1 Cerro Largo ; Cerro Largo 0–1 Montevideo Wanderers ; 1 ; L",
+  "2022|sula|Matches / Match VEN 2 ; Hermanos Colmenarez 2–0 Deportivo La Guaira ; Deportivo La Guaira 3–0 Hermanos Colmenarez ; 2 ; T",
+  "2022|lib|Round of 16 / Match A ; Athletico Paranaense 2–1 Libertad ; Libertad 1–1 Athletico Paranaense ; 1 ; L",
+  "2022|lib|Round of 16 / Match D ; Emelec 1–1 Atlético Mineiro ; Atlético Mineiro 1–0 Emelec ; 0 ; L",
+  "2022|lib|Round of 16 / Match G ; Corinthians 0–0 Boca Juniors ; Boca Juniors 0–0 Corinthians ; 0 ; P",
+  "2022|sula|Round of 16 / Match B ; Nacional 2–0 Unión ; Unión 1–2 Nacional ; 2 ; L",
+  "2022|sula|Round of 16 / Match D ; Colo-Colo 2–0 Internacional ; Internacional 4–1 Colo-Colo ; 2 ; T",
+  "2022|lib|Round of 16 / Match B ; Deportes Tolima 0–1 Flamengo ; Flamengo 7–1 Deportes Tolima ; 1 ; L",
+  "2022|lib|Round of 16 / Match C ; Vélez Sarsfield 1–0 River Plate ; River Plate 0–0 Vélez Sarsfield ; 1 ; L",
+  "2022|lib|Round of 16 / Match E ; Cerro Porteño 0–3 Palmeiras ; Palmeiras 5–0 Cerro Porteño ; 3 ; L",
+  "2022|lib|Round of 16 / Match F ; Talleres 1–1 Colón ; Colón 0–2 Talleres ; 0 ; T",
+  "2022|sula|Round of 16 / Match A ; Deportivo Táchira 1–1 Santos ; Santos 1–1 Deportivo Táchira ; 0 ; P",
+  "2022|sula|Round of 16 / Match E ; Deportivo Cali 0–0 Melgar ; Melgar 2–1 Deportivo Cali ; 0 ; L",
+  "2022|sula|Round of 16 / Match F ; The Strongest 1–2 Ceará ; Ceará 3–0 The Strongest ; 1 ; L",
+  "2022|lib|Round of 16 / Match H ; Fortaleza 1–1 Estudiantes ; Estudiantes 3–0 Fortaleza ; 0 ; L",
+  "2022|sula|Round of 16 / Match C ; Universidad Católica 2–4 São Paulo ; São Paulo 4–1 Universidad Católica ; 2 ; L",
+  "2022|sula|Round of 16 / Match G ; Olimpia 2–0 Atlético Goianiense ; Atlético Goianiense 2–0 Olimpia ; 2 ; P",
+  "2022|sula|Round of 16 / Match H ; Independiente del Valle 2–1 Lanús ; Lanús 0–0 Independiente del Valle ; 1 ; L",
+  "2022|lib|Quarter-finals / Match S2 ; Corinthians 0–2 Flamengo ; Flamengo 1–0 Corinthians ; 2 ; L",
+  "2022|sula|Quarter-finals / Match S1 ; Deportivo Táchira 0–1 Independiente del Valle ; Independiente del Valle 4–1 Deportivo Táchira ; 1 ; L",
+  "2022|sula|Quarter-finals / Match S2 ; Nacional 0–1 Atlético Goianiense ; Atlético Goianiense 3–0 Nacional ; 1 ; L",
+  "2022|lib|Quarter-finals / Match S3 ; Vélez Sarsfield 3–2 Talleres ; Talleres 0–1 Vélez Sarsfield ; 1 ; L",
+  "2022|lib|Quarter-finals / Match S4 ; Atlético Mineiro 2–2 Palmeiras ; Palmeiras 0–0 Atlético Mineiro ; 0 ; P",
+  "2022|sula|Quarter-finals / Match S3 ; São Paulo 1–0 Ceará ; Ceará 2–1 São Paulo ; 1 ; P",
+  "2022|lib|Quarter-finals / Match S1 ; Athletico Paranaense 0–0 Estudiantes ; Estudiantes 0–1 Athletico Paranaense ; 0 ; T",
+  "2022|sula|Quarter-finals / Match S4 ; Melgar 0–0 Internacional ; Internacional 0–0 Melgar ; 0 ; P",
+  "2022|lib|Semi-finals / Match F1 ; Athletico Paranaense 1–0 Palmeiras ; Palmeiras 2–2 Athletico Paranaense ; 1 ; L",
+  "2022|lib|Semi-finals / Match F2 ; Vélez Sarsfield 0–4 Flamengo ; Flamengo 2–1 Vélez Sarsfield ; 4 ; L",
+  "2022|sula|Semi-finals / Match F1 ; Independiente del Valle 3–0 Melgar ; Melgar 0–3 Independiente del Valle ; 3 ; L",
+  "2022|sula|Semi-finals / Match F2 ; Atlético Goianiense 3–1 São Paulo ; São Paulo 2–0 Atlético Goianiense ; 2 ; P",
+  "2023|CB|GRUPO 61 ; Botafogo 0–2 Santos FC ; Santos FC 1–0 Botafogo ; 2 ; L",
+  "2023|CB|GRUPO 66 ; Voltaço 1–2 Bahia ; Bahia 4–0 Voltaço ; 1 ; L",
+  "2023|CB|GRUPO 70 ; São Paulo 0–0 Ituano ; Ituano 0–1 São Paulo ; 0 ; T",
+  "2023|CB|GRUPO 73 ; Internacional 2–1 Csa ; Csa 2–1 Internacional ; 1 ; P",
+  "2023|CB|GRUPO 74 ; Fortaleza Esporte Clube 6–1 Aguia de Maraba ; Aguia de Maraba 0–2 Fortaleza Esporte Clube ; 5 ; L",
+  "2023|CB|GRUPO 62 ; Nova Iguaçu 1–2 América ; América 5–0 Nova Iguaçu ; 1 ; L",
+  "2023|CB|GRUPO 63 ; Coritiba 3–3 Sport Recife ; Sport Recife 2–0 Coritiba ; 0 ; L",
+  "2023|CB|GRUPO 65 ; Atlético Mineiro 2–1 Brasil ; Brasil 1–1 Atlético Mineiro ; 1 ; L",
+  "2023|CB|GRUPO 67 ; Ypiranga 0–2 Botafogo ; Botafogo 2–0 Ypiranga ; 2 ; L",
+  "2023|CB|GRUPO 71 ; Fluminense 3–0 Paysandu ; Paysandu 0–3 Fluminense ; 3 ; L",
+  "2023|CB|GRUPO 72 ; Remo 2–0 Corinthians ; Corinthians 2–0 Remo ; 2 ; P",
+  "2023|CB|GRUPO 75 ; CRB 1–0 Athletico Paranaense ; Athletico Paranaense 2–1 CRB ; 1 ; P",
+  "2023|CB|GRUPO 76 ; Palmeiras 4–2 Tombense ; Tombense 1–1 Palmeiras ; 2 ; L",
+  "2023|CB|GRUPO 64 ; Náutico 1–0 Cruzeiro ; Cruzeiro 2–0 Náutico ; 1 ; T",
+  "2023|CB|GRUPO 68 ; Abc F. C. 0–2 Grêmio ; Grêmio 1–1 Abc F. C. ; 2 ; L",
+  "2023|CB|GRUPO 69 ; Maringá FC SAF 2–0 Flamengo ; Flamengo 8–2 Maringá FC SAF ; 2 ; T",
+  "2023|CB|GRUPO 80 ; Fluminense 0–0 Flamengo ; Flamengo 2–0 Fluminense ; 0 ; L",
+  "2023|CB|GRUPO 77 ; América 2–0 Internacional ; Internacional 3–1 América ; 2 ; P",
+  "2023|CB|GRUPO 78 ; Sport Recife 0–2 São Paulo ; São Paulo 1–3 Sport Recife ; 2 ; P",
+  "2023|CB|GRUPO 79 ; Athletico Paranaense 3–2 Botafogo ; Botafogo 1–0 Athletico Paranaense ; 1 ; P",
+  "2023|CB|GRUPO 81 ; Santos FC 0–0 Bahia ; Bahia 1–1 Santos FC ; 0 ; P",
+  "2023|CB|GRUPO 82 ; Palmeiras 3–0 Fortaleza Esporte Clube ; Fortaleza Esporte Clube 1–0 Palmeiras ; 3 ; L",
+  "2023|CB|GRUPO 83 ; Atlético Mineiro 2–0 Corinthians ; Corinthians 2–0 Atlético Mineiro ; 2 ; P",
+  "2023|CB|GRUPO 84 ; Grêmio 1–1 Cruzeiro ; Cruzeiro 0–1 Grêmio ; 0 ; T",
+  "2023|CB|GRUPO 87 ; Bahia 1–1 Grêmio ; Grêmio 1–1 Bahia ; 0 ; P",
+  "2023|CB|GRUPO 85 ; América 1–0 Corinthians ; Corinthians 3–2 América ; 1 ; P",
+  "2023|CB|GRUPO 86 ; São Paulo 1–0 Palmeiras ; Palmeiras 1–2 São Paulo ; 1 ; L",
+  "2023|CB|GRUPO 88 ; Flamengo 2–1 Athletico Paranaense ; Athletico Paranaense 0–2 Flamengo ; 1 ; L",
+  "2023|CB|GRUPO 89 ; Corinthians 2–1 São Paulo ; São Paulo 2–0 Corinthians ; 1 ; T",
+  "2023|CB|GRUPO 90 ; Grêmio 0–2 Flamengo ; Flamengo 1–0 Grêmio ; 2 ; L",
+  "2023|D|GRUPO B4 ; Maranhão 2–3 Tuna Luso ; Tuna Luso 0–1 Maranhão ; 1 ; P",
+  "2023|D|GRUPO B5 ; Falcon Futebol Clube 1–1 Sousa ; Sousa 2–1 Falcon Futebol Clube ; 0 ; L",
+  "2023|D|GRUPO B8 ; Asa 1–0 Nacional ; Nacional 3–1 Asa ; 1 ; T",
+  "2023|D|GRUPO B9 ; Vitoria F. C. 1–0 Ceilândia ; Ceilândia 3–0 Vitoria F. C. ; 1 ; T",
+  "2023|D|GRUPO B14 ; Inter de Limeira 0–1 Caxias ; Caxias 1–1 Inter de Limeira ; 1 ; L",
+  "2023|D|GRUPO B15 ; Ferroviária 1–1 Hercílio Luz ; Hercílio Luz 2–2 Ferroviária ; 0 ; P",
+  "2023|D|GRUPO B16 ; Camboriu Futebol Clube 0–0 Maringá FC SAF ; Maringá FC SAF 1–1 Camboriu Futebol Clube ; 0 ; P",
+  "2023|D|GRUPO B1 ; Parnahyba 2–0 Nacional ; Nacional 3–0 Parnahyba ; 2 ; T",
+  "2023|D|GRUPO B6 ; Potiguar 1–0 Bahia de Feira ; Bahia de Feira 1–0 Potiguar ; 1 ; P",
+  "2023|D|GRUPO B7 ; Pacajus 1–2 Retrô ; Retrô 2–1 Pacajus ; 1 ; L",
+  "2023|D|GRUPO B10 ; Operário 1–0 Portuguesa ; Portuguesa 4–0 Operário ; 1 ; T",
+  "2023|D|GRUPO B11 ; Brasiliense 0–2 Athletic SAF ; Athletic SAF 0–0 Brasiliense ; 2 ; L",
+  "2023|D|GRUPO B13 ; Brasil 0–0 Ca Patrocinense ; Ca Patrocinense 2–1 Brasil ; 0 ; L",
+  "2023|D|GRUPO B2 ; Aguia de Maraba 1–1 Fc Atlético Cearense ; Fc Atlético Cearense 3–0 Aguia de Maraba ; 0 ; L",
+  "2023|D|GRUPO B3 ; Princesa do Solimões 1–1 Ferroviário ; Ferroviário 3–0 Princesa do Solimões ; 0 ; L",
+  "2023|D|GRUPO B12 ; EC Democrata 0–0 Anápolis ; Anápolis 3–1 EC Democrata ; 0 ; L",
+  "2023|D|GRUPO C2 ; Fc Atlético Cearense 1–2 Sousa ; Sousa 2–1 Fc Atlético Cearense ; 1 ; L",
+  "2023|D|GRUPO C6 ; Ca Patrocinense 0–0 Portuguesa ; Portuguesa 3–1 Ca Patrocinense ; 0 ; L",
+  "2023|D|GRUPO C7 ; Camboriu Futebol Clube 1–0 Athletic SAF ; Athletic SAF 2–0 Camboriu Futebol Clube ; 1 ; T",
+  "2023|D|GRUPO C8 ; Ferroviária 1–0 Anápolis ; Anápolis 0–1 Ferroviária ; 1 ; L",
+  "2023|D|GRUPO C3 ; Nacional 0–0 Ferroviário ; Ferroviário 3–1 Nacional ; 0 ; L",
+  "2023|D|GRUPO C4 ; Maranhão 0–0 Retrô ; Retrô 2–2 Maranhão ; 0 ; P",
+  "2023|D|GRUPO C5 ; Caxias 0–0 Ceilândia ; Ceilândia 0–0 Caxias ; 0 ; P",
+  "2023|D|GRUPO C1 ; Bahia de Feira 2–0 Nacional ; Nacional 3–2 Bahia de Feira ; 2 ; L",
+  "2023|D|GRUPO D03 ; Bahia de Feira 0–2 Athletic SAF ; Athletic SAF 0–1 Bahia de Feira ; 2 ; L",
+  "2023|D|GRUPO D04 ; Ferroviária 1–0 Sousa ; Sousa 1–1 Ferroviária ; 1 ; L",
+  "2023|D|GRUPO D01 ; Maranhão 1–1 Ferroviário ; Ferroviário 1–1 Maranhão ; 0 ; P",
+  "2023|D|GRUPO D02 ; Caxias 1–1 Portuguesa ; Portuguesa 0–1 Caxias ; 0 ; T",
+  "2023|D|E02 ; Ferroviária 1–0 Athletic SAF ; Athletic SAF 1–2 Ferroviária ; 1 ; L",
+  "2023|D|E01 ; Caxias 1–1 Ferroviário ; Ferroviário 1–0 Caxias ; 0 ; L",
+  "2023|D|GRUPO F01 ; Ferroviária 0–0 Ferroviário ; Ferroviário 2–1 Ferroviária ; 0 ; L",
+  "2023|CB|GRUPO 91 ; Flamengo 0–1 São Paulo ; São Paulo 1–1 Flamengo ; 1 ; L",
+  "2023|C|GRUPO D ; Amazonas Fc 0–0 Brusque ; Brusque 1–2 Amazonas Fc ; 0 ; T",
+  "2023|sula|Round of 16 / Matches ; Defensa y Justicia 1–0 Emelec ; Emelec 1–2 Defensa y Justicia ; 1 ; L",
+  "2023|sula|Round of 16 / Matches ; Libertad 0–1 Fortaleza ; Fortaleza 1–1 Libertad ; 1 ; L",
+  "2023|sula|Round of 16 / Matches ; Corinthians 2–1 Newell's Old Boys ; Newell's Old Boys 0–0 Corinthians ; 1 ; L",
+  "2023|sula|Round of 16 / Matches ; Estudiantes 3–0 Goiás ; Goiás 0–2 Estudiantes ; 3 ; L",
+  "2023|sula|Round of 16 / Matches ; Botafogo 2–1 Guaraní ; Guaraní 0–0 Botafogo ; 1 ; L",
+  "2023|sula|Round of 16 / Matches ; América Mineiro 1–1 Red Bull Bragantino ; Red Bull Bragantino 3–3 América Mineiro ; 0 ; P",
+  "2023|sula|Round of 16 / Matches ; San Lorenzo 1–0 São Paulo ; São Paulo 2–0 San Lorenzo ; 1 ; T",
+  "2023|sula|Round of 16 / Matches ; Ñublense 0–1 LDU Quito ; LDU Quito 2–3 Ñublense ; 1 ; P",
+  "2023|lib|First stage / Matches ; Sport Huancayo 2–1 Nacional ; Nacional 3–1 Sport Huancayo ; 1 ; T",
+  "2023|lib|First stage / Matches ; Nacional Potosí 1–6 El Nacional ; El Nacional 3–1 Nacional Potosí ; 5 ; L",
+  "2023|lib|First stage / Matches ; Boston River 3–1 Zamora ; Zamora 0–1 Boston River ; 2 ; L",
+  "2023|lib|Second stage / Matches ; Nacional 2–0 Sporting Cristal ; Sporting Cristal 5–1 Nacional ; 2 ; T",
+  "2023|lib|Second stage / Matches ; Curicó Unido 0–1 Cerro Porteño ; Cerro Porteño 1–0 Curicó Unido ; 1 ; L",
+  "2023|lib|Second stage / Matches ; Carabobo 0–0 Atlético Mineiro ; Atlético Mineiro 3–1 Carabobo ; 0 ; L",
+  "2023|lib|Second stage / Matches ; El Nacional 2–2 Independiente Medellín ; Independiente Medellín 2–1 El Nacional ; 0 ; L",
+  "2023|lib|Second stage / Matches ; Boston River 0–0 Huracán ; Huracán 1–0 Boston River ; 0 ; L",
+  "2023|lib|Second stage / Matches ; Deportivo Maldonado 0–0 Fortaleza ; Fortaleza 4–0 Deportivo Maldonado ; 0 ; L",
+  "2023|lib|Second stage / Matches ; Magallanes 3–0 Always Ready ; Always Ready 1–3 Magallanes ; 3 ; L",
+  "2023|lib|Second stage / Matches ; Universidad Católica 0–0 Millonarios ; Millonarios 2–1 Universidad Católica ; 0 ; L",
+  "2023|lib|Third stage / Matches ; Millonarios 1–1 Atlético Mineiro ; Atlético Mineiro 3–1 Millonarios ; 0 ; L",
+  "2023|lib|Third stage / Matches ; Magallanes 1–1 Independiente Medellín ; Independiente Medellín 2–0 Magallanes ; 0 ; L",
+  "2023|lib|Third stage / Matches ; Huracán 0–0 Sporting Cristal ; Sporting Cristal 1–0 Huracán ; 0 ; L",
+  "2023|lib|Third stage / Matches ; Fortaleza 0–1 Cerro Porteño ; Cerro Porteño 2–1 Fortaleza ; 1 ; L",
+  "2023|sula|Knockout round play-offs / Matches ; Barcelona 2–1 Estudiantes ; Estudiantes 4–0 Barcelona ; 1 ; T",
+  "2023|sula|Knockout round play-offs / Matches ; Colo-Colo 2–1 América Mineiro ; América Mineiro 5–1 Colo-Colo ; 1 ; T",
+  "2023|sula|Knockout round play-offs / Matches ; Corinthians 1–0 Universitario ; Universitario 1–2 Corinthians ; 1 ; L",
+  "2023|sula|Knockout round play-offs / Matches ; Patronato 0–2 Botafogo ; Botafogo 1–1 Patronato ; 2 ; L",
+  "2023|sula|Knockout round play-offs / Matches ; Sporting Cristal 0–1 Emelec ; Emelec 0–0 Sporting Cristal ; 1 ; L",
+  "2023|sula|Knockout round play-offs / Matches ; Independiente Medellín 0–1 San Lorenzo ; San Lorenzo 2–0 Independiente Medellín ; 1 ; L",
+  "2023|sula|Knockout round play-offs / Matches ; Ñublense 0–0 Audax Italiano ; Audax Italiano 0–1 Ñublense ; 0 ; T",
+  "2023|sula|Knockout round play-offs / Matches ; Libertad 2–1 Tigre ; Tigre 0–1 Libertad ; 1 ; L",
+  "2023|lib|Round of 16 / Matches ; Bolívar 3–1 Athletico Paranaense ; Athletico Paranaense 2–0 Bolívar ; 2 ; P",
+  "2023|lib|Round of 16 / Matches ; Argentinos Juniors 1–1 Fluminense ; Fluminense 2–0 Argentinos Juniors ; 0 ; L",
+  "2023|lib|Round of 16 / Matches ; River Plate 2–1 Internacional ; Internacional 2–1 River Plate ; 1 ; P",
+  "2023|lib|Round of 16 / Matches ; Atlético Mineiro 0–1 Palmeiras ; Palmeiras 0–0 Atlético Mineiro ; 1 ; L",
+  "2023|lib|Round of 16 / Matches ; Deportivo Pereira 1–0 Independiente del Valle ; Independiente del Valle 1–1 Deportivo Pereira ; 1 ; L",
+  "2023|lib|Round of 16 / Matches ; Nacional 0–0 Boca Juniors ; Boca Juniors 2–2 Nacional ; 0 ; P",
+  "2023|lib|Round of 16 / Matches ; Atlético Nacional 4–2 Racing ; Racing 3–0 Atlético Nacional ; 2 ; T",
+  "2023|lib|Round of 16 / Matches ; Flamengo 1–0 Olimpia ; Olimpia 3–1 Flamengo ; 1 ; T",
+  "2023|lib|Quarter-finals / Matches ; Bolívar 0–1 Internacional ; Internacional 2–0 Bolívar ; 1 ; L",
+  "2023|lib|Quarter-finals / Matches ; Boca Juniors 0–0 Racing ; Racing 0–0 Boca Juniors ; 0 ; P",
+  "2023|lib|Quarter-finals / Matches ; Deportivo Pereira 0–4 Palmeiras ; Palmeiras 0–0 Deportivo Pereira ; 4 ; L",
+  "2023|lib|Quarter-finals / Matches ; Fluminense 2–0 Olimpia ; Olimpia 1–3 Fluminense ; 2 ; L",
+  "2023|sula|Quarter-finals / Matches ; Corinthians 1–0 Estudiantes ; Estudiantes 1–0 Corinthians ; 1 ; P",
+  "2023|sula|Quarter-finals / Matches ; Botafogo 1–1 Defensa y Justicia ; Defensa y Justicia 2–1 Botafogo ; 0 ; L",
+  "2023|sula|Quarter-finals / Matches ; América Mineiro 1–3 Fortaleza ; Fortaleza 2–1 América Mineiro ; 2 ; L",
+  "2023|sula|Quarter-finals / Matches ; LDU Quito 2–1 São Paulo ; São Paulo 1–0 LDU Quito ; 1 ; P",
+  "2023|sula|Semi-finals / Matches ; Corinthians 1–1 Fortaleza ; Fortaleza 2–0 Corinthians ; 0 ; L",
+  "2023|sula|Semi-finals / Matches ; LDU Quito 3–0 Defensa y Justicia ; Defensa y Justicia 0–0 LDU Quito ; 3 ; L",
+  "2023|lib|Semi-finals / Matches ; Fluminense 2–2 Internacional ; Internacional 1–2 Fluminense ; 0 ; T",
+  "2023|lib|Semi-finals / Matches ; Boca Juniors 0–0 Palmeiras ; Palmeiras 1–1 Boca Juniors ; 0 ; P",
+  "2024|CB|GRUPO 61 ; Operário 0–0 Grêmio ; Grêmio 3–1 Operário ; 0 ; L",
+  "2024|CB|GRUPO 62 ; Bahia 1–0 Criciúma ; Criciúma 0–2 Bahia ; 1 ; L",
+  "2024|CB|GRUPO 76 ; Atlético Mineiro 2–0 Sport Recife ; Sport Recife 1–0 Atlético Mineiro ; 2 ; L",
+  "2024|CB|GRUPO 63 ; Sampaio Corrêa 0–2 Fluminense ; Fluminense 2–0 Sampaio Corrêa ; 2 ; L",
+  "2024|CB|GRUPO 64 ; Sousa 1–1 Red Bull Bragantino ; Red Bull Bragantino 3–0 Sousa ; 0 ; L",
+  "2024|CB|GRUPO 67 ; Fortaleza Esporte Clube 0–0 Vasco da Gama Saf ; Vasco da Gama Saf 3–3 Fortaleza Esporte Clube ; 0 ; P",
+  "2024|CB|GRUPO 68 ; Flamengo 1–0 Amazonas Fc ; Amazonas Fc 0–1 Flamengo ; 1 ; L",
+  "2024|CB|GRUPO 71 ; Ypiranga 2–1 Athletico Paranaense ; Athletico Paranaense 3–0 Ypiranga ; 1 ; T",
+  "2024|CB|GRUPO 74 ; America F.c. Saf 1–2 Corinthians ; Corinthians 2–1 America F.c. Saf ; 1 ; L",
+  "2024|CB|GRUPO 75 ; Brusque 0–1 Atlético Goianiense Saf ; Atlético Goianiense Saf 4–2 Brusque ; 1 ; L",
+  "2024|CB|GRUPO 65 ; Goiás 1–0 Cuiabá ; Cuiabá 1–0 Goiás ; 1 ; P",
+  "2024|CB|GRUPO 66 ; Botafogo 1–0 Vitória ; Vitória 1–2 Botafogo ; 1 ; L",
+  "2024|CB|GRUPO 69 ; Aguia de Maraba 1–3 São Paulo ; São Paulo 2–0 Aguia de Maraba ; 2 ; L",
+  "2024|CB|GRUPO 70 ; Palmeiras 2–1 Botafogo ; Botafogo 0–0 Palmeiras ; 1 ; L",
+  "2024|CB|GRUPO 73 ; CRB 1–0 Ceará ; Ceará 0–1 CRB ; 1 ; L",
+  "2024|CB|GRUPO 72 ; Internacional 1–2 Juventude ; Juventude 1–1 Internacional ; 1 ; L",
+  "2024|D|GRUPO B01 ; Tocantinopolis 0–0 Manauara ; Manauara 5–2 Tocantinopolis ; 0 ; L",
+  "2024|D|GRUPO B02 ; Princesa do Solimões 1–1 Altos ; Altos 0–0 Princesa do Solimões ; 0 ; P",
+  "2024|D|GRUPO B03 ; Manaus 1–1 Maranhão ; Maranhão 0–0 Manaus ; 0 ; P",
+  "2024|D|GRUPO B06 ; America F.c. Saf 1–1 Retrô ; Retrô 0–0 America F.c. Saf ; 0 ; P",
+  "2024|D|GRUPO B08 ; Jacuipense 0–0 Iguatu ; Iguatu 2–1 Jacuipense ; 0 ; L",
+  "2024|D|GRUPO B09 ; Real Noroeste Capixaba F. C. 0–2 Brasiliense ; Brasiliense 2–2 Real Noroeste Capixaba F. C. ; 2 ; L",
+  "2024|D|GRUPO B10 ; Mixto 0–0 Portuguesa ; Portuguesa 2–0 Mixto ; 0 ; L",
+  "2024|D|GRUPO B13 ; Novo Hamburgo 2–4 Maringá FC SAF ; Maringá FC SAF 1–0 Novo Hamburgo ; 2 ; L",
+  "2024|D|GRUPO B14 ; Água Santa 1–2 Brasil ; Brasil 3–0 Água Santa ; 1 ; L",
+  "2024|D|GRUPO B16 ; Avenida 0–0 Inter de Limeira ; Inter de Limeira 1–1 Avenida ; 0 ; P",
+  "2024|D|GRUPO B04 ; River 2–2 Gazin Porto Velho ; Gazin Porto Velho 0–0 River ; 0 ; P",
+  "2024|D|GRUPO B05 ; Asa 1–1 Treze ; Treze 3–0 Asa ; 0 ; L",
+  "2024|D|GRUPO B07 ; Fc Atlético Cearense 1–0 Itabaiana ; Itabaiana 3–0 Fc Atlético Cearense ; 1 ; T",
+  "2024|D|GRUPO B11 ; Crac 0–1 Nova Iguaçu ; Nova Iguaçu 2–2 Crac ; 1 ; L",
+  "2024|D|GRUPO B12 ; Itabuna 1–0 Anápolis ; Anápolis 3–0 Itabuna ; 1 ; T",
+  "2024|D|GRUPO B15 ; CREC 1–3 Leão do Vale - Cianorte ; Leão do Vale - Cianorte 2–1 CREC ; 2 ; L",
+  "2024|CB|GRUPO 80 ; São Paulo 2–0 Goiás ; Goiás 0–0 São Paulo ; 2 ; L",
+  "2024|CB|GRUPO 82 ; Botafogo 1–1 Bahia ; Bahia 1–0 Botafogo ; 0 ; L",
+  "2024|CB|GRUPO 77 ; Flamengo 2–0 Palmeiras ; Palmeiras 1–0 Flamengo ; 2 ; L",
+  "2024|CB|GRUPO 78 ; Atlético Goianiense Saf 1–1 Vasco da Gama Saf ; Vasco da Gama Saf 1–0 Atlético Goianiense Saf ; 0 ; L",
+  "2024|CB|GRUPO 79 ; Athletico Paranaense 2–0 Red Bull Bragantino ; Red Bull Bragantino 2–3 Athletico Paranaense ; 2 ; L",
+  "2024|CB|GRUPO 81 ; CRB 2–2 Atlético Mineiro ; Atlético Mineiro 3–0 CRB ; 0 ; L",
+  "2024|CB|GRUPO 83 ; Corinthians 0–0 Grêmio ; Grêmio 0–0 Corinthians ; 0 ; P",
+  "2024|CB|GRUPO 84 ; Juventude 3–2 Fluminense ; Fluminense 2–2 Juventude ; 1 ; L",
+  "2024|D|GRUPO C02 ; Altos 0–1 Treze ; Treze 1–2 Altos ; 1 ; P",
+  "2024|D|GRUPO C07 ; Inter de Limeira 0–0 Nova Iguaçu ; Nova Iguaçu 0–1 Inter de Limeira ; 0 ; T",
+  "2024|D|GRUPO C06 ; Portuguesa 1–3 Maringá FC SAF ; Maringá FC SAF 3–1 Portuguesa ; 2 ; L",
+  "2024|D|GRUPO C03 ; Manaus 2–2 Iguatu ; Iguatu 2–1 Manaus ; 0 ; L",
+  "2024|D|GRUPO C04 ; Itabaiana 2–2 Gazin Porto Velho ; Gazin Porto Velho 1–1 Itabaiana ; 0 ; P",
+  "2024|D|GRUPO C05 ; Brasil 1–4 Brasiliense ; Brasiliense 5–0 Brasil ; 3 ; L",
+  "2024|D|GRUPO C01 ; Retrô 2–0 Manauara ; Manauara 2–0 Retrô ; 2 ; P",
+  "2024|D|GRUPO C08 ; Leão do Vale - Cianorte 1–2 Anápolis ; Anápolis 1–1 Leão do Vale - Cianorte ; 1 ; L",
+  "2024|D|GRUPO D01 ; Inter de Limeira 0–1 Maringá FC SAF ; Maringá FC SAF 1–1 Inter de Limeira ; 1 ; L",
+  "2024|D|GRUPO D02 ; Anápolis 1–1 Iguatu ; Iguatu 3–3 Anápolis ; 0 ; P",
+  "2024|D|GRUPO D03 ; Retrô 1–0 Brasiliense ; Brasiliense 1–0 Retrô ; 1 ; P",
+  "2024|D|GRUPO D04 ; Itabaiana 3–1 Treze ; Treze 0–0 Itabaiana ; 2 ; L",
+  "2024|CB|GRUPO 86 ; São Paulo 0–1 Atlético Mineiro ; Atlético Mineiro 0–0 São Paulo ; 1 ; L",
+  "2024|CB|GRUPO 87 ; Bahia 0–1 Flamengo ; Flamengo 1–0 Bahia ; 1 ; L",
+  "2024|CB|GRUPO 85 ; Vasco da Gama Saf 2–1 Athletico Paranaense ; Athletico Paranaense 2–1 Vasco da Gama Saf ; 1 ; P",
+  "2024|CB|GRUPO 88 ; Juventude 2–1 Corinthians ; Corinthians 3–1 Juventude ; 1 ; T",
+  "2024|D|GRUPO E01 ; Anápolis 1–1 Maringá FC SAF ; Maringá FC SAF 0–0 Anápolis ; 0 ; P",
+  "2024|D|GRUPO E02 ; Retrô 0–1 Itabaiana ; Itabaiana 0–1 Retrô ; 1 ; P",
+  "2024|D|GRUPO F01 ; Anápolis 2–1 Retrô ; Retrô 3–1 Anápolis ; 1 ; T",
+  "2024|CB|GRUPO 89 ; Atlético Mineiro 2–1 Vasco da Gama Saf ; Vasco da Gama Saf 1–1 Atlético Mineiro ; 1 ; L",
+  "2024|CB|GRUPO 90 ; Flamengo 1–0 Corinthians ; Corinthians 0–0 Flamengo ; 1 ; L",
+  "2024|C|GRUPO D ; Voltaço 1–0 Athletic SAF ; Athletic SAF 0–2 Voltaço ; 1 ; L",
+  "2024|CB|GRUPO 91 ; Flamengo 3–1 Atlético Mineiro ; Atlético Mineiro 0–1 Flamengo ; 2 ; L",
+  "2024|lib|First stage / Matches ; Academia Puerto Cabello 3–2 Defensor Sporting ; Defensor Sporting 1–0 Academia Puerto Cabello ; 1 ; P",
+  "2024|lib|First stage / Matches ; Aurora 1–0 Melgar ; Melgar 1–1 Aurora ; 1 ; L",
+  "2024|lib|First stage / Matches ; Aucas 1–0 Nacional ; Nacional 3–0 Aucas ; 1 ; T",
+  "2024|lib|Second stage / Matches ; Águilas Doradas 0–0 Red Bull Bragantino ; Red Bull Bragantino 0–0 Águilas Doradas ; 0 ; P",
+  "2024|lib|Second stage / Matches ; Always Ready 6–1 Sporting Cristal ; Sporting Cristal 3–1 Always Ready ; 5 ; L",
+  "2024|lib|Second stage / Matches ; Portuguesa 1–2 Palestino ; Palestino 2–1 Portuguesa ; 1 ; L",
+  "2024|lib|Second stage / Matches ; Nacional 1–0 Atlético Nacional ; Atlético Nacional 0–3 Nacional ; 1 ; L",
+  "2024|lib|Second stage / Matches ; Academia Puerto Cabello 0–2 Nacional ; Nacional 2–0 Academia Puerto Cabello ; 2 ; L",
+  "2024|lib|Second stage / Matches ; Aurora 1–1 Botafogo ; Botafogo 6–0 Aurora ; 0 ; L",
+  "2024|lib|Second stage / Matches ; Godoy Cruz 0–1 Colo-Colo ; Colo-Colo 0–0 Godoy Cruz ; 1 ; L",
+  "2024|lib|Second stage / Matches ; Sportivo Trinidense 1–1 El Nacional ; El Nacional 0–1 Sportivo Trinidense ; 0 ; T",
+  "2024|lib|Third stage / Matches ; Nacional 0–2 Palestino ; Palestino 1–3 Nacional ; 2 ; P",
+  "2024|lib|Third stage / Matches ; Botafogo 2–1 Red Bull Bragantino ; Red Bull Bragantino 1–1 Botafogo ; 1 ; L",
+  "2024|lib|Third stage / Matches ; Sportivo Trinidense 1–1 Colo-Colo ; Colo-Colo 2–1 Sportivo Trinidense ; 0 ; L",
+  "2024|lib|Third stage / Matches ; Always Ready 1–0 Nacional ; Nacional 2–1 Always Ready ; 1 ; P",
+  "2024|sula|Knockout round play-offs / Matches ; Rosario Central 1–0 Internacional ; Internacional 1–1 Rosario Central ; 1 ; L",
+  "2024|sula|Knockout round play-offs / Matches ; Huachipato 2–3 Racing ; Racing 0–1 Huachipato ; 1 ; P",
+  "2024|sula|Knockout round play-offs / Matches ; Barcelona 1–1 Red Bull Bragantino ; Red Bull Bragantino 3–2 Barcelona ; 0 ; L",
+  "2024|sula|Knockout round play-offs / Matches ; Libertad 2–0 Universidad Católica ; Universidad Católica 1–1 Libertad ; 2 ; L",
+  "2024|sula|Knockout round play-offs / Matches ; Independiente del Valle 0–0 Boca Juniors ; Boca Juniors 1–0 Independiente del Valle ; 0 ; L",
+  "2024|sula|Knockout round play-offs / Matches ; Cerro Porteño 1–1 Athletico Paranaense ; Athletico Paranaense 2–1 Cerro Porteño ; 0 ; L",
+  "2024|sula|Knockout round play-offs / Matches ; Palestino 1–1 Cuiabá ; Cuiabá 1–2 Palestino ; 0 ; T",
+  "2024|sula|Knockout round play-offs / Matches ; LDU Quito 3–0 Always Ready ; Always Ready 3–1 LDU Quito ; 3 ; L",
+  "2024|lib|Round of 16 / Matches ; San Lorenzo 1–1 Atlético Mineiro ; Atlético Mineiro 1–0 San Lorenzo ; 0 ; L",
+  "2024|lib|Round of 16 / Matches ; Colo-Colo 1–0 Junior ; Junior 1–2 Colo-Colo ; 1 ; L",
+  "2024|lib|Round of 16 / Matches ; Grêmio 2–1 Fluminense ; Fluminense 2–1 Grêmio ; 1 ; P",
+  "2024|lib|Round of 16 / Matches ; Talleres 0–1 River Plate ; River Plate 2–1 Talleres ; 1 ; L",
+  "2024|lib|Round of 16 / Matches ; Peñarol 4–0 The Strongest ; The Strongest 1–0 Peñarol ; 4 ; L",
+  "2024|lib|Round of 16 / Matches ; Botafogo 2–1 Palmeiras ; Palmeiras 2–2 Botafogo ; 1 ; L",
+  "2024|lib|Round of 16 / Matches ; Nacional 0–0 São Paulo ; São Paulo 2–0 Nacional ; 0 ; L",
+  "2024|lib|Round of 16 / Matches ; Flamengo 2–0 Bolívar ; Bolívar 1–0 Flamengo ; 2 ; L",
+  "2024|sula|Round of 16 / Matches ; Huachipato 0–2 Racing ; Racing 6–1 Huachipato ; 2 ; L",
+  "2024|sula|Round of 16 / Matches ; Red Bull Bragantino 1–2 Corinthians ; Corinthians 1–2 Red Bull Bragantino ; 1 ; P",
+  "2024|sula|Round of 16 / Matches ; Rosario Central 1–1 Fortaleza ; Fortaleza 3–1 Rosario Central ; 0 ; L",
+  "2024|sula|Round of 16 / Matches ; LDU Quito 1–2 Lanús ; Lanús 3–1 LDU Quito ; 1 ; L",
+  "2024|sula|Round of 16 / Matches ; Palestino 2–2 Independiente Medellín ; Independiente Medellín 4–0 Palestino ; 0 ; L",
+  "2024|sula|Round of 16 / Matches ; Libertad 1–1 Sportivo Ameliano ; Sportivo Ameliano 0–0 Libertad ; 0 ; P",
+  "2024|sula|Round of 16 / Matches ; Athletico Paranaense 2–1 Belgrano ; Belgrano 0–2 Athletico Paranaense ; 1 ; L",
+  "2024|sula|Round of 16 / Matches ; Boca Juniors 1–0 Cruzeiro ; Cruzeiro 2–1 Boca Juniors ; 1 ; P",
+  "2024|lib|Quarter-finals / Matches ; Colo-Colo 1–1 River Plate ; River Plate 1–0 Colo-Colo ; 0 ; L",
+  "2024|lib|Quarter-finals / Matches ; Fluminense 1–0 Atlético Mineiro ; Atlético Mineiro 2–0 Fluminense ; 1 ; T",
+  "2024|lib|Quarter-finals / Matches ; Botafogo 0–0 São Paulo ; São Paulo 1–1 Botafogo ; 0 ; P",
+  "2024|lib|Quarter-finals / Matches ; Flamengo 0–1 Peñarol ; Peñarol 0–0 Flamengo ; 1 ; L",
+  "2024|sula|Quarter-finals / Matches ; Fortaleza 0–2 Corinthians ; Corinthians 3–0 Fortaleza ; 2 ; L",
+  "2024|sula|Quarter-finals / Matches ; Lanús 0–0 Independiente Medellín ; Independiente Medellín 1–1 Lanús ; 0 ; P",
+  "2024|sula|Quarter-finals / Matches ; Libertad 0–2 Cruzeiro ; Cruzeiro 1–1 Libertad ; 2 ; L",
+  "2024|sula|Quarter-finals / Matches ; Athletico Paranaense 1–0 Racing ; Racing 4–1 Athletico Paranaense ; 1 ; T",
+  "2024|lib|Semi-finals / Matches ; Atlético Mineiro 3–0 River Plate ; River Plate 0–0 Atlético Mineiro ; 3 ; L",
+  "2024|lib|Semi-finals / Matches ; Botafogo 5–0 Peñarol ; Peñarol 3–1 Botafogo ; 5 ; L",
+  "2024|sula|Semi-finals / Matches ; Cruzeiro 1–1 Lanús ; Lanús 0–1 Cruzeiro ; 0 ; T",
+  "2024|sula|Semi-finals / Matches ; Corinthians 2–2 Racing ; Racing 2–1 Corinthians ; 0 ; L",
+  "2025|CB|GRUPO 62 ; Fluminense 1–0 Aparecidense ; Aparecidense 1–4 Fluminense ; 1 ; L",
+  "2025|CB|GRUPO 65 ; Internacional 1–0 Maracana ; Maracana 0–3 Internacional ; 1 ; L",
+  "2025|CB|GRUPO 66 ; Retrô 1–1 Fortaleza SAF ; Fortaleza SAF 1–1 Retrô ; 0 ; P",
+  "2025|CB|GRUPO 69 ; Maringá FC SAF 2–2 Atlético Mineiro ; Atlético Mineiro 4–0 Maringá FC SAF ; 0 ; L",
+  "2025|CB|GRUPO 71 ; São Paulo 2–1 Náutico ; Náutico 1–2 São Paulo ; 1 ; L",
+  "2025|CB|GRUPO 63 ; Paysandu 0–1 Bahia ; Bahia 4–0 Paysandu ; 1 ; L",
+  "2025|CB|GRUPO 64 ; Botafogo 4–0 Capital ; Capital 1–0 Botafogo ; 4 ; L",
+  "2025|CB|GRUPO 68 ; Ceará 0–1 Palmeiras ; Palmeiras 3–0 Ceará ; 1 ; L",
+  "2025|CB|GRUPO 74 ; Gremio Novorizontino - Saf 0–1 Corinthians ; Corinthians 1–0 Gremio Novorizontino - Saf ; 1 ; L",
+  "2025|CB|GRUPO 76 ; Csa 3–2 Grêmio ; Grêmio 0–0 Csa ; 1 ; L",
+  "2025|CB|GRUPO 61 ; Operário 1–1 Vasco da Gama Saf ; Vasco da Gama Saf 1–1 Operário ; 0 ; P",
+  "2025|CB|GRUPO 67 ; Brusque 0–0 Athletico Paranaense ; Athletico Paranaense 1–0 Brusque ; 0 ; L",
+  "2025|CB|GRUPO 70 ; Botafogo Pb Saf 0–1 Flamengo ; Flamengo 4–2 Botafogo Pb Saf ; 1 ; L",
+  "2025|CB|GRUPO 72 ; Cruzeiro 2–0 Vila Nova ; Vila Nova 0–3 Cruzeiro ; 2 ; L",
+  "2025|CB|GRUPO 73 ; Santos FC 1–1 CRB ; CRB 0–0 Santos FC ; 0 ; P",
+  "2025|CB|GRUPO 75 ; Criciúma 1–0 Red Bull Bragantino ; Red Bull Bragantino 6–0 Criciúma ; 1 ; T",
+  "2025|CB|GRUPO 84 ; Botafogo 2–0 Red Bull Bragantino ; Red Bull Bragantino 0–1 Botafogo ; 2 ; L",
+  "2025|CB|GRUPO 79 ; Bahia 3–2 Retrô ; Retrô 0–0 Bahia ; 1 ; L",
+  "2025|CB|GRUPO 80 ; Internacional 1–2 Fluminense ; Fluminense 1–1 Internacional ; 1 ; L",
+  "2025|CB|GRUPO 81 ; Cruzeiro 0–0 CRB ; CRB 0–2 Cruzeiro ; 0 ; T",
+  "2025|CB|GRUPO 82 ; Csa 0–0 Vasco da Gama Saf ; Vasco da Gama Saf 3–1 Csa ; 0 ; L",
+  "2025|CB|GRUPO 83 ; Corinthians 1–0 Palmeiras ; Palmeiras 0–2 Corinthians ; 1 ; L",
+  "2025|CB|GRUPO 77 ; São Paulo 2–1 Athletico Paranaense ; Athletico Paranaense 1–0 São Paulo ; 1 ; P",
+  "2025|CB|GRUPO 78 ; Flamengo 0–1 Atlético Mineiro ; Atlético Mineiro 0–1 Flamengo ; 1 ; P",
+  "2025|D|GRUPO B07 ; Ferroviário 0–1 Asa ; Asa 2–0 Ferroviário ; 1 ; L",
+  "2025|D|GRUPO B01 ; Maranhão 4–1 Tuna Luso ; Tuna Luso 2–0 Maranhão ; 3 ; L",
+  "2025|D|GRUPO B09 ; Maricá 1–2 Aparecidense ; Aparecidense 2–2 Maricá ; 1 ; L",
+  "2025|D|GRUPO B10 ; Luverdense 0–0 Rio Branco A.C. SAF ; Rio Branco A.C. SAF 3–0 Luverdense ; 0 ; L",
+  "2025|D|GRUPO B11 ; Mixto 1–0 Portuguesa SAF ; Portuguesa SAF 1–0 Mixto ; 1 ; P",
+  "2025|D|GRUPO B12 ; Água Santa 1–1 Ceilândia Saf ; Ceilândia Saf 1–0 Água Santa ; 0 ; L",
+  "2025|D|GRUPO B14 ; Goiatuba 1–1 São José ; São José 1–2 Goiatuba ; 0 ; T",
+  "2025|D|GRUPO B15 ; Cascavel 0–1 Barra Futebol Clube ; Barra Futebol Clube 3–0 Cascavel ; 1 ; L",
+  "2025|D|GRUPO B02 ; Manaus 0–2 Imperatriz ; Imperatriz 0–2 Manaus ; 2 ; P",
+  "2025|D|GRUPO B03 ; Independência 1–5 Altos ; Altos 3–1 Independência ; 4 ; L",
+  "2025|D|GRUPO B05 ; Juazeirense 1–1 America F.c. Saf ; America F.c. Saf 2–0 Juazeirense ; 0 ; L",
+  "2025|D|GRUPO B06 ; Central de Caruaru 1–0 Lagarto F.C. ; Lagarto F.C. 2–2 Central de Caruaru ; 1 ; L",
+  "2025|D|GRUPO B08 ; Sergipe 2–1 Santa Cruz ; Santa Cruz 2–1 Sergipe ; 1 ; P",
+  "2025|D|GRUPO B13 ; Marcílio Dias 0–0 Inter de Limeira ; Inter de Limeira 2–1 Marcílio Dias ; 0 ; L",
+  "2025|D|GRUPO B16 ; Joinville 1–1 Leão do Vale - Cianorte ; Leão do Vale - Cianorte 4–0 Joinville ; 0 ; L",
+  "2025|D|GRUPO B04 ; Sampaio Corrêa 1–1 Manauara ; Manauara 1–0 Sampaio Corrêa ; 0 ; L",
+  "2025|D|GRUPO C01 ; Maranhão 2–1 Central de Caruaru ; Central de Caruaru 0–0 Maranhão ; 1 ; L",
+  "2025|D|GRUPO C04 ; Manauara 0–1 Asa ; Asa 0–0 Manauara ; 1 ; L",
+  "2025|D|GRUPO C06 ; Rio Branco A.C. SAF 0–1 Inter de Limeira ; Inter de Limeira 0–0 Rio Branco A.C. SAF ; 1 ; L",
+  "2025|D|GRUPO C08 ; Ceilândia Saf 1–1 Barra Futebol Clube ; Barra Futebol Clube 1–0 Ceilândia Saf ; 0 ; L",
+  "2025|D|GRUPO C02 ; Imperatriz 0–1 America F.c. Saf ; America F.c. Saf 0–0 Imperatriz ; 1 ; L",
+  "2025|D|GRUPO C05 ; Goiatuba 2–3 Aparecidense ; Aparecidense 0–2 Goiatuba ; 1 ; T",
+  "2025|D|GRUPO C07 ; Leão do Vale - Cianorte 1–1 Mixto ; Mixto 0–2 Leão do Vale - Cianorte ; 0 ; T",
+  "2025|D|GRUPO C03 ; Santa Cruz 1–1 Altos ; Altos 0–0 Santa Cruz ; 0 ; P",
+  "2025|CB|GRUPO 85 ; Atlético Mineiro 0–2 Cruzeiro ; Cruzeiro 2–0 Atlético Mineiro ; 2 ; L",
+  "2025|CB|GRUPO 86 ; Athletico Paranaense 0–1 Corinthians ; Corinthians 2–0 Athletico Paranaense ; 1 ; L",
+  "2025|CB|GRUPO 87 ; Vasco da Gama Saf 1–1 Botafogo ; Botafogo 1–1 Vasco da Gama Saf ; 0 ; P",
+  "2025|CB|GRUPO 88 ; Bahia 1–0 Fluminense ; Fluminense 2–0 Bahia ; 1 ; T",
+  "2025|D|GRUPO D01 ; Maranhão 1–0 Asa ; Asa 0–3 Maranhão ; 1 ; L",
+  "2025|D|GRUPO D02 ; Santa Cruz 1–0 America F.c. Saf ; America F.c. Saf 1–1 Santa Cruz ; 1 ; L",
+  "2025|D|GRUPO D03 ; Goiatuba 0–0 Inter de Limeira ; Inter de Limeira 1–0 Goiatuba ; 0 ; L",
+  "2025|D|GRUPO D04 ; Leão do Vale - Cianorte 0–0 Barra Futebol Clube ; Barra Futebol Clube 1–0 Leão do Vale - Cianorte ; 0 ; L",
+  "2025|D|GRUPO E02 ; Barra Futebol Clube 2–0 Inter de Limeira ; Inter de Limeira 2–3 Barra Futebol Clube ; 2 ; L",
+  "2025|D|GRUPO E01 ; Maranhão 0–1 Santa Cruz ; Santa Cruz 0–0 Maranhão ; 1 ; L",
+  "2025|D|GRUPO F01 ; Santa Cruz 1–2 Barra Futebol Clube ; Barra Futebol Clube 0–0 Santa Cruz ; 1 ; L",
+  "2025|C|GRUPO D ; Londrina SAF 0–0 Ponte Preta ; Ponte Preta 2–0 Londrina SAF ; 0 ; L",
+  "2025|CB|GRUPO 89 ; Cruzeiro 0–1 Corinthians ; Corinthians 1–2 Cruzeiro ; 1 ; P",
+  "2025|CB|GRUPO 90 ; Vasco da Gama Saf 2–1 Fluminense ; Fluminense 1–0 Vasco da Gama Saf ; 1 ; P",
+  "2025|CB|GRUPO 91 ; Corinthians 0–0 Vasco da Gama Saf ; Vasco da Gama Saf 1–2 Corinthians ; 0 ; T",
+  "2025|lib|First stage / Matches ; Monagas 2–0 Defensor Sporting ; Defensor Sporting 0–2 Monagas ; 2 ; L",
+  "2025|lib|First stage / Matches ; Nacional 1–1 Alianza Lima ; Alianza Lima 3–1 Nacional ; 0 ; L",
+  "2025|lib|First stage / Matches ; Blooming 3–2 El Nacional ; El Nacional 2–1 Blooming ; 1 ; P",
+  "2025|lib|Second stage / Matches ; Deportes Iquique 2–1 Santa Fe ; Santa Fe 2–1 Deportes Iquique ; 1 ; P",
+  "2025|lib|Second stage / Matches ; The Strongest 1–1 Bahia ; Bahia 3–0 The Strongest ; 0 ; L",
+  "2025|lib|Second stage / Matches ; Alianza Lima 1–0 Boca Juniors ; Boca Juniors 2–1 Alianza Lima ; 1 ; P",
+  "2025|lib|Second stage / Matches ; El Nacional 0–1 Barcelona ; Barcelona 1–1 El Nacional ; 1 ; L",
+  "2025|lib|Second stage / Matches ; Universidad Central 1–1 Corinthians ; Corinthians 3–2 Universidad Central ; 0 ; L",
+  "2025|lib|Second stage / Matches ; Boston River 1–0 Ñublense ; Ñublense 1–1 Boston River ; 1 ; L",
+  "2025|lib|Second stage / Matches ; Monagas 0–4 Cerro Porteño ; Cerro Porteño 3–1 Monagas ; 4 ; L",
+  "2025|lib|Second stage / Matches ; Deportes Tolima 0–1 Melgar ; Melgar 1–0 Deportes Tolima ; 1 ; L",
+  "2025|lib|Third stage / Matches ; Deportes Iquique 1–2 Alianza Lima ; Alianza Lima 1–1 Deportes Iquique ; 1 ; L",
+  "2025|lib|Third stage / Matches ; Melgar 0–1 Cerro Porteño ; Cerro Porteño 4–2 Melgar ; 1 ; L",
+  "2025|lib|Third stage / Matches ; Barcelona 3–0 Corinthians ; Corinthians 2–0 Barcelona ; 3 ; L",
+  "2025|lib|Third stage / Matches ; Boston River 0–0 Bahia ; Bahia 1–0 Boston River ; 0 ; L",
+  "2025|sula|Knockout round play-offs / Matches ; Bahia 0–0 América de Cali ; América de Cali 2–0 Bahia ; 0 ; L",
+  "2025|sula|Knockout round play-offs / Matches ; Independiente del Valle 4–0 Vasco da Gama ; Vasco da Gama 1–1 Independiente del Valle ; 4 ; L",
+  "2025|sula|Knockout round play-offs / Matches ; Central Córdoba 0–0 Cerro Largo ; Cerro Largo 0–3 Central Córdoba ; 0 ; T",
+  "2025|sula|Knockout round play-offs / Matches ; Alianza Lima 2–0 Grêmio ; Grêmio 1–1 Alianza Lima ; 2 ; L",
+  "2025|sula|Knockout round play-offs / Matches ; San Antonio Bulo Bulo 0–3 Once Caldas ; Once Caldas 4–0 San Antonio Bulo Bulo ; 3 ; L",
+  "2025|sula|Knockout round play-offs / Matches ; Bolívar 3–0 Palestino ; Palestino 0–3 Bolívar ; 3 ; L",
+  "2025|sula|Knockout round play-offs / Matches ; Atlético Bucaramanga 0–1 Atlético Mineiro ; Atlético Mineiro 0–1 Atlético Bucaramanga ; 1 ; P",
+  "2025|sula|Knockout round play-offs / Matches ; Universidad de Chile 5–0 Guaraní ; Guaraní 2–1 Universidad de Chile ; 5 ; L",
+  "2025|lib|Round of 16 / Matches ; Atlético Nacional 0–0 São Paulo ; São Paulo 1–1 Atlético Nacional ; 0 ; P",
+  "2025|lib|Round of 16 / Matches ; Fortaleza 0–0 Vélez Sarsfield ; Vélez Sarsfield 2–0 Fortaleza ; 0 ; L",
+  "2025|lib|Round of 16 / Matches ; Peñarol 1–0 Racing ; Racing 3–1 Peñarol ; 1 ; T",
+  "2025|lib|Round of 16 / Matches ; Flamengo 1–0 Internacional ; Internacional 0–2 Flamengo ; 1 ; L",
+  "2025|lib|Round of 16 / Matches ; Cerro Porteño 0–1 Estudiantes ; Estudiantes 0–0 Cerro Porteño ; 1 ; L",
+  "2025|lib|Round of 16 / Matches ; Universitario 0–4 Palmeiras ; Palmeiras 0–0 Universitario ; 4 ; L",
+  "2025|lib|Round of 16 / Matches ; Libertad 0–0 River Plate ; River Plate 1–1 Libertad ; 0 ; P",
+  "2025|lib|Round of 16 / Matches ; Botafogo 1–0 LDU Quito ; LDU Quito 2–0 Botafogo ; 1 ; T",
+  "2025|sula|Round of 16 / Matches ; Once Caldas 1–0 Huracán ; Huracán 1–3 Once Caldas ; 1 ; L",
+  "2025|sula|Round of 16 / Matches ; América de Cali 1–2 Fluminense ; Fluminense 2–0 América de Cali ; 1 ; L",
+  "2025|sula|Round of 16 / Matches ; Independiente del Valle 1–0 Mushuc Runa ; Mushuc Runa 2–1 Independiente del Valle ; 1 ; P",
+  "2025|sula|Round of 16 / Matches ; Alianza Lima 2–0 Universidad Católica ; Universidad Católica 1–2 Alianza Lima ; 2 ; L",
+  "2025|sula|Round of 16 / Matches ; Bolívar 2–0 Cienciano ; Cienciano 0–2 Bolívar ; 2 ; L",
+  "2025|sula|Round of 16 / Matches ; Universidad de Chile 1–0 Independiente ; Independiente 1–1 Universidad de Chile ; 1 ; L",
+  "2025|sula|Round of 16 / Matches ; Central Córdoba 1–0 Lanús ; Lanús 1–0 Central Córdoba ; 1 ; P",
+  "2025|sula|Round of 16 / Matches ; Atlético Mineiro 2–1 Godoy Cruz ; Godoy Cruz 0–1 Atlético Mineiro ; 1 ; L",
+  "2025|lib|Quarter-finals / Matches ; Vélez Sarsfield 0–1 Racing ; Racing 1–0 Vélez Sarsfield ; 1 ; L",
+  "2025|lib|Quarter-finals / Matches ; River Plate 1–2 Palmeiras ; Palmeiras 3–1 River Plate ; 1 ; L",
+  "2025|lib|Quarter-finals / Matches ; LDU Quito 2–0 São Paulo ; São Paulo 0–1 LDU Quito ; 2 ; L",
+  "2025|lib|Quarter-finals / Matches ; Flamengo 2–1 Estudiantes ; Estudiantes 1–0 Flamengo ; 1 ; P",
+  "2025|sula|Quarter-finals / Matches ; Lanús 1–0 Fluminense ; Fluminense 1–1 Lanús ; 1 ; L",
+  "2025|sula|Quarter-finals / Matches ; Bolívar 2–2 Atlético Mineiro ; Atlético Mineiro 1–0 Bolívar ; 0 ; L",
+  "2025|sula|Quarter-finals / Matches ; Independiente del Valle 0–2 Once Caldas ; Once Caldas 0–2 Independiente del Valle ; 2 ; P",
+  "2025|sula|Quarter-finals / Matches ; Alianza Lima 0–0 Universidad de Chile ; Universidad de Chile 2–1 Alianza Lima ; 0 ; L",
+  "2025|sula|Semi-finals / Matches ; Independiente del Valle 1–1 Atlético Mineiro ; Atlético Mineiro 3–1 Independiente del Valle ; 0 ; L",
+  "2025|sula|Semi-finals / Matches ; Universidad de Chile 2–2 Lanús ; Lanús 1–0 Universidad de Chile ; 0 ; L",
+  "2025|lib|Semi-finals / Matches ; Flamengo 1–0 Racing ; Racing 0–0 Flamengo ; 1 ; L",
+  "2025|lib|Semi-finals / Matches ; LDU Quito 3–0 Palmeiras ; Palmeiras 4–0 LDU Quito ; 3 ; T",
+  "2026|CB|GRUPO 99 ; Grêmio 2–0 Confiança ; Confiança 0–3 Grêmio ; 2 ; L",
+  "2026|CB|GRUPO 100 ; Paysandu 0–2 Vasco da Gama Saf ; Vasco da Gama Saf 2–2 Paysandu ; 2 ; L",
+  "2026|CB|GRUPO 103 ; Botafogo 1–0 Chapecoense ; Chapecoense 2–0 Botafogo ; 1 ; T",
+  "2026|CB|GRUPO 105 ; Barra Futebol Clube 0–1 Corinthians ; Corinthians 1–0 Barra Futebol Clube ; 1 ; L",
+  "2026|CB|GRUPO 110 ; São Paulo 1–0 Juventude ; Juventude 3–1 São Paulo ; 1 ; T",
+  "2026|CB|GRUPO 96 ; Goiás 2–2 Cruzeiro ; Cruzeiro 1–0 Goiás ; 0 ; L",
+  "2026|CB|GRUPO 98 ; Flamengo 2–1 Vitória ; Vitória 2–0 Flamengo ; 1 ; T",
+  "2026|CB|GRUPO 101 ; Fortaleza SAF 2–1 CRB ; CRB 0–0 Fortaleza SAF ; 1 ; L",
+  "2026|CB|GRUPO 102 ; Bahia 1–3 Remo ; Remo 2–1 Bahia ; 2 ; L",
+  "2026|CB|GRUPO 104 ; Red Bull Bragantino 1–1 Mirassol ; Mirassol 2–1 Red Bull Bragantino ; 0 ; L",
+  "2026|CB|GRUPO 108 ; Athletic SAF 1–2 Internacional ; Internacional 3–2 Athletic SAF ; 1 ; L",
+  "2026|CB|GRUPO 109 ; Santos FC 0–0 Coritiba SAF ; Coritiba SAF 0–2 Santos FC ; 0 ; T",
+  "2026|CB|GRUPO 95 ; Atlético Mineiro 2–1 Ceará ; Ceará 2–1 Atlético Mineiro ; 1 ; P",
+  "2026|CB|GRUPO 97 ; Athletico Paranaense 0–0 Atlético Goianiense Saf ; Atlético Goianiense Saf 0–0 Athletico Paranaense ; 0 ; P",
+  "2026|CB|GRUPO 106 ; Operário 0–0 Fluminense ; Fluminense 2–1 Operário ; 0 ; L",
+  "2026|CB|GRUPO 107 ; Palmeiras 3–0 Jacuipense ; Jacuipense 1–4 Palmeiras ; 3 ; L",
+  "2026|D|GRUPO B03 ; Monte Roraima 3–2 Guaporé F.c. ; Guaporé F.c. 2–0 Monte Roraima ; 1 ; T",
+  "2026|D|GRUPO B05 ; Mixto 1–2 Gama ; Gama 1–0 Mixto ; 1 ; L",
+  "2026|D|GRUPO B07 ; Aparecidense 1–1 Capital ; Capital 4–0 Aparecidense ; 0 ; L",
+  "2026|D|GRUPO B08 ; Ceilândia Saf 1–2 Luverdense ; Luverdense 1–1 Ceilândia Saf ; 1 ; L",
+  "2026|D|GRUPO B10 ; Imperatriz 1–1 Maracana ; Maracana 0–0 Imperatriz ; 0 ; P",
+  "2026|D|GRUPO B14 ; Fluminense 0–3 America F.c. Saf ; America F.c. Saf 1–0 Fluminense ; 3 ; L",
+  "2026|D|GRUPO B24 ; Vitoria F. C. 1–0 Betim Futebol ; Betim Futebol 2–0 Vitoria F. C. ; 1 ; T",
+  "2026|D|GRUPO B25 ; Sampaio Correa 1–1 Portuguesa SAF ; Portuguesa SAF 1–0 Sampaio Correa ; 0 ; L",
+  "2026|D|GRUPO B27 ; América 1–1 XV de Piracicaba ; XV de Piracicaba 2–0 América ; 0 ; L",
+  "2026|D|GRUPO B28 ; Velo Clube 0–0 Água Santa ; Água Santa 1–1 Velo Clube ; 0 ; P",
+  "2026|D|GRUPO B31 ; São Luiz 1–1 Blumenau ; Blumenau 1–1 São Luiz ; 0 ; P",
+  "2026|D|GRUPO B32 ; Sãojoseense 0–1 Leão do Vale - Cianorte ; Leão do Vale - Cianorte 0–1 Sãojoseense ; 1 ; P",
+  "2026|D|GRUPO B01 ; Independência 0–2 Manauara ; Manauara 1–1 Independência ; 2 ; L",
+  "2026|D|GRUPO B02 ; São Raimundo 1–1 Gazin Porto Velho ; Gazin Porto Velho 1–1 São Raimundo ; 0 ; P",
+  "2026|D|GRUPO B04 ; Araguaina Futebol E Regatas 0–1 Nacional ; Nacional 0–0 Araguaina Futebol E Regatas ; 1 ; L",
+  "2026|D|GRUPO B06 ; Brasiliense 0–0 Goiatuba ; Goiatuba 1–0 Brasiliense ; 0 ; L",
+  "2026|D|GRUPO B09 ; Sampaio Corrêa 0–2 Trem ; Trem 1–2 Sampaio Corrêa ; 2 ; L",
+  "2026|D|GRUPO B11 ; Tuna Luso 1–2 Iguatu ; Iguatu 1–1 Tuna Luso ; 1 ; L",
+  "2026|D|GRUPO B12 ; Parnahyba 2–1 Aguia de Maraba ; Aguia de Maraba 2–0 Parnahyba ; 1 ; T",
+  "2026|D|GRUPO B13 ; Central de Caruaru 1–1 Ferroviário ; Ferroviário 2–0 Central de Caruaru ; 0 ; L",
+  "2026|D|GRUPO B15 ; Altos 0–1 Abc F. C. ; Abc F. C. 1–1 Altos ; 1 ; L",
+  "2026|D|GRUPO B16 ; Maguary 2–0 Piauí ; Piauí 1–0 Maguary ; 2 ; L",
+  "2026|D|GRUPO B17 ; Jacuipense 1–3 Treze ; Treze 0–0 Jacuipense ; 2 ; L",
+  "2026|D|GRUPO B18 ; SERRA BRANCA ESPORTE CLUBE - SAF 2–0 Juazeirense ; Juazeirense 0–1 SERRA BRANCA ESPORTE CLUBE - SAF ; 2 ; L",
+  "2026|D|GRUPO B19 ; Lagarto F.C. 1–1 Csa ; Csa 2–0 Lagarto F.C. ; 0 ; L",
+  "2026|D|GRUPO B20 ; Asa 1–1 Sergipe ; Sergipe 0–1 Asa ; 0 ; T",
+  "2026|D|GRUPO B21 ; Rio Branco A.C. SAF 0–2 Uberlândia Saf ; Uberlândia Saf 2–2 Rio Branco A.C. SAF ; 2 ; L",
+  "2026|D|GRUPO B22 ; CRAC 1–0 Tombense ; Tombense 0–0 CRAC ; 1 ; L",
+  "2026|D|GRUPO B23 ; Ivinhema Futebol Clube 3–1 EC Democrata ; EC Democrata 1–1 Ivinhema Futebol Clube ; 2 ; L",
+  "2026|D|GRUPO B26 ; Portuguesa 1–1 Noroeste ; Noroeste 1–3 Portuguesa ; 0 ; T",
+  "2026|D|GRUPO B29 ; São José 1–1 Santa Catarina Clube ; Santa Catarina Clube 1–1 São José ; 0 ; P",
+  "2026|D|GRUPO B30 ; Cascavel 2–2 Marcílio Dias ; Marcílio Dias 2–1 Cascavel ; 0 ; L",
+  "2026|D|GRUPO C01 ; Goiatuba 0–1 Manauara ; Manauara 1–2 Goiatuba ; 1 ; P",
+  "2026|D|GRUPO C02 ; Gazin Porto Velho 2–0 Gama ; Gama 2–0 Gazin Porto Velho ; 2 ; P",
+  "2026|D|GRUPO C03 ; Luverdense 1–0 Guaporé F.c. ; Guaporé F.c. 0–0 Luverdense ; 1 ; L",
+  "2026|D|GRUPO C04 ; Nacional 1–0 Capital ; Capital 1–0 Nacional ; 1 ; P",
+  "2026|D|GRUPO C05 ; Trem 1–4 America F.c. Saf ; America F.c. Saf 2–1 Trem ; 3 ; L",
+  "2026|D|GRUPO C06 ; Imperatriz 1–1 Ferroviário ; Ferroviário 3–0 Imperatriz ; 0 ; L",
+  "2026|D|GRUPO C07 ; Maguary 2–3 Iguatu ; Iguatu 2–1 Maguary ; 1 ; L",
+  "2026|D|GRUPO C08 ; Aguia de Maraba 2–1 Abc F. C. ; Abc F. C. 3–0 Aguia de Maraba ; 1 ; T",
+  "2026|D|GRUPO C09 ; CRAC 2–1 Treze ; Treze 1–0 CRAC ; 1 ; P",
+  "2026|D|GRUPO C10 ; SERRA BRANCA ESPORTE CLUBE - SAF 0–1 Uberlândia Saf ; Uberlândia Saf 2–2 SERRA BRANCA ESPORTE CLUBE - SAF ; 1 ; L",
+  "2026|D|GRUPO C11 ; Betim Futebol 1–0 Csa ; Csa 4–0 Betim Futebol ; 1 ; T",
+  "2026|D|GRUPO C13 ; Marcílio Dias 1–1 Portuguesa SAF ; Portuguesa SAF 2–0 Marcílio Dias ; 0 ; L",
+  "2026|D|GRUPO C14 ; São José 1–0 Portuguesa ; Portuguesa 0–0 São José ; 1 ; L",
+  "2026|D|GRUPO C15 ; Leão do Vale - Cianorte 4–0 XV de Piracicaba ; XV de Piracicaba 0–0 Leão do Vale - Cianorte ; 4 ; L",
+  "2026|D|GRUPO C16 ; Velo Clube 2–1 São Luiz ; São Luiz 2–1 Velo Clube ; 1 ; P",
+  "2026|D|GRUPO C12 ; Ivinhema Futebol Clube 1–2 Asa ; Asa 4–0 Ivinhema Futebol Clube ; 1 ; L",
+  "2026|D|GRUPO D01 ; Goiatuba 3–0 Ferroviário ; Ferroviário 1–2 Goiatuba ; 3 ; L",
+  "2026|D|GRUPO D03 ; Luverdense 0–0 Abc F. C. ; Abc F. C. 4–1 Luverdense ; 0 ; L",
+  "2026|D|GRUPO D04 ; Nacional 1–1 Iguatu ; Iguatu 1–1 Nacional ; 0 ; P",
+  "2026|D|GRUPO D05 ; São José 2–1 Treze ; Treze 1–0 São José ; 1 ; P",
+  "2026|D|GRUPO D06 ; Uberlândia Saf 2–0 Portuguesa SAF ; Portuguesa SAF 1–0 Uberlândia Saf ; 2 ; L",
+  "2026|D|GRUPO D08 ; Leão do Vale - Cianorte 0–1 Asa ; Asa 5–1 Leão do Vale - Cianorte ; 1 ; L",
+  "2026|D|GRUPO D02 ; America F.c. Saf 1–0 Gama ; Gama 3–2 America F.c. Saf ; 1 ; P",
+  "2026|D|GRUPO D07 ; São Luiz 0–0 Csa ; Csa 2–1 São Luiz ; 0 ; L",
+  "2026|CB|GRUPO 111 ; Vasco da Gama Saf 0–0 Fluminense ; Fluminense 1–3 Vasco da Gama Saf ; 0 ; T",
+  "2026|CB|GRUPO 115 ; Atlético Mineiro 0–0 Juventude ; Juventude 0–1 Atlético Mineiro ; 0 ; T",
+  "2026|CB|GRUPO 116 ; Santos FC 0–0 Remo ; Remo 0–1 Santos FC ; 0 ; T",
+  "2026|CB|GRUPO 112 ; Internacional 2–0 Corinthians ; Corinthians 2–1 Internacional ; 2 ; L",
+  "2026|CB|GRUPO 113 ; Mirassol 1–1 Grêmio ; Grêmio 1–0 Mirassol ; 0 ; L",
+  "2026|CB|GRUPO 117 ; Chapecoense 0–0 Cruzeiro ; Cruzeiro 2–0 Chapecoense ; 0 ; L",
+  "2026|CB|GRUPO 118 ; Palmeiras 3–0 Fortaleza SAF ; Fortaleza SAF 3–2 Palmeiras ; 3 ; L",
+  "2026|CB|GRUPO 114 ; Athletico Paranaense 2–0 Vitória ; Vitória 4–0 Athletico Paranaense ; 2 ; T",
+  "2026|D|GRUPO E01 ; São José 1–1 Gama ; Gama 4–0 São José ; 0 ; L",
+  "2026|D|GRUPO E02 ; Goiatuba 0–0 Asa ; Asa 1–1 Goiatuba ; 0 ; P",
+  "2026|D|GRUPO E03 ; Nacional 1–2 Abc F. C. ; Abc F. C. 1–0 Nacional ; 1 ; L",
+  "2026|D|GRUPO E04 ; Uberlândia Saf 1–0 Csa ; Csa 0–2 Uberlândia Saf ; 1 ; L",
+  "2026|D|GRUPO F02 ; Uberlândia Saf 1–0 Abc F. C. ; Abc F. C. 1–1 Uberlândia Saf ; 1 ; L",
+  "2026|D|GRUPO F01 ; Asa 2–0 Gama ; Gama 0–0 Asa ; 2 ; L",
+  "2026|CB|GRUPO 120 ; Cruzeiro 1–1 Atlético Mineiro ; Atlético Mineiro 2–1 Cruzeiro ; 0 ; L",
+  "2026|CB|GRUPO 121 ; Vasco da Gama Saf 1–0 Vitória ; Vitória 0–2 Vasco da Gama Saf ; 1 ; L",
+  "2026|CB|GRUPO 122 ; Palmeiras 3–0 Santos FC ; Santos FC 0–0 Palmeiras ; 3 ; L",
+  "2026|D|GRUPO F03 ; São José 0–0 Goiatuba ; Goiatuba 1–1 São José ; 0 ; P",
+  "2026|CB|GRUPO 119 ; Internacional 0–0 Grêmio ; Grêmio 3–1 Internacional ; 0 ; L",
+  "2026|D|GRUPO F04 ; Nacional 3–1 Csa ; Csa 0–0 Nacional ; 2 ; L",
+  "2026|D|GRUPO G01 ; Asa 0–2 Uberlândia Saf ; Uberlândia Saf 1–1 Asa ; 2 ; L",
+  "2026|C|GRUPO D ; Maringá FC SAF 1–1 Ferroviária ; Ferroviária 1–2 Maringá FC SAF ; 0 ; T",
+  "2026|CB|GRUPO 123 ; Grêmio 2–0 Atlético Mineiro ; Atlético Mineiro 1–1 Grêmio ; 2 ; L",
+  "2026|CB|GRUPO 124 ; Palmeiras 1–0 Vasco da Gama Saf ; Vasco da Gama Saf 2–1 Palmeiras ; 1 ; P",
+  "2026|B|PLAYOFF DE ACESSO ; Atlético Goianiense Saf 1–1 Vila Nova ; Vila Nova 2–0 Atlético Goianiense Saf ; 0 ; L",
+  "2026|B|PLAYOFF DE ACESSO ; Criciúma 1–0 Fortaleza SAF ; Fortaleza SAF 2–0 Criciúma ; 1 ; T",
+  "2026|lib|First stage / Matches ; The Strongest 2–1 Deportivo Táchira ; Deportivo Táchira 1–0 The Strongest ; 1 ; P",
+  "2026|lib|First stage / Matches ; 2 de Mayo 1–0 Alianza Lima ; Alianza Lima 1–1 2 de Mayo ; 1 ; L",
+  "2026|lib|First stage / Matches ; Juventud 0–1 Universidad Católica ; Universidad Católica 3–4 Juventud ; 1 ; P",
+  "2026|lib|Second stage / Matches ; 2 de Mayo 2–2 Sporting Cristal ; Sporting Cristal 0–0 2 de Mayo ; 0 ; P",
+  "2026|lib|Second stage / Matches ; Carabobo 1–0 Huachipato ; Huachipato 1–2 Carabobo ; 1 ; L",
+  "2026|lib|Second stage / Matches ; Liverpool 1–2 Independiente Medellín ; Independiente Medellín 0–0 Liverpool ; 1 ; L",
+  "2026|lib|Second stage / Matches ; Barcelona 0–1 Argentinos Juniors ; Argentinos Juniors 0–1 Barcelona ; 1 ; P",
+  "2026|lib|Second stage / Matches ; Nacional Potosí 1–0 Botafogo ; Botafogo 2–0 Nacional Potosí ; 1 ; T",
+  "2026|lib|Second stage / Matches ; O'Higgins 1–0 Bahia ; Bahia 2–1 O'Higgins ; 1 ; P",
+  "2026|lib|Second stage / Matches ; Juventud 0–0 Guaraní ; Guaraní 1–2 Juventud ; 0 ; T",
+  "2026|lib|Second stage / Matches ; Deportivo Táchira 0–1 Deportes Tolima ; Deportes Tolima 0–1 Deportivo Táchira ; 1 ; P",
+  "2026|lib|Third stage / Matches ; Barcelona 1–1 Botafogo ; Botafogo 0–1 Barcelona ; 0 ; T",
+  "2026|lib|Third stage / Matches ; O'Higgins 1–0 Deportes Tolima ; Deportes Tolima 2–0 O'Higgins ; 1 ; T",
+  "2026|lib|Third stage / Matches ; Carabobo 0–1 Sporting Cristal ; Sporting Cristal 1–2 Carabobo ; 1 ; P",
+  "2026|lib|Third stage / Matches ; Juventud 1–1 Independiente Medellín ; Independiente Medellín 2–1 Juventud ; 0 ; L",
+  "2026|sula|Knockout round play-offs / Matches ; Nacional 0–3 Tigre ; Tigre 1–2 Nacional ; 3 ; L",
+  "2026|sula|Knockout round play-offs / Matches ; Universidad Central 1–4 Santos ; Santos 4–2 Universidad Central ; 3 ; L",
+  "2026|sula|Knockout round play-offs / Matches ; Sporting Cristal 0–0 Red Bull Bragantino ; Red Bull Bragantino 1–0 Sporting Cristal ; 0 ; L",
+  "2026|sula|Knockout round play-offs / Matches ; Independiente Medellín 2–2 Vasco da Gama ; Vasco da Gama 1–0 Independiente Medellín ; 0 ; L",
+  "2026|sula|Knockout round play-offs / Matches ; Lanús 2–0 Cienciano ; Cienciano 4–0 Lanús ; 2 ; T",
+  "2026|sula|Knockout round play-offs / Matches ; Bolívar 3–2 Grêmio ; Grêmio 0–1 Bolívar ; 1 ; L",
+  "2026|sula|Knockout round play-offs / Matches ; Boca Juniors 1–0 O'Higgins ; O'Higgins 1–0 Boca Juniors ; 1 ; P",
+  "2026|sula|Knockout round play-offs / Matches ; Santa Fe 2–0 Caracas ; Caracas 0–3 Santa Fe ; 2 ; L",
+  "2026|lib|Round of 16 / Matches ; Estudiantes 1–1 Universidad Católica ; Universidad Católica 0–3 Estudiantes ; 0 ; T",
+  "2026|lib|Round of 16 / Matches ; Fluminense 0–0 Independiente Rivadavia ; Independiente Rivadavia 1–1 Fluminense ; 0 ; P",
+  "2026|lib|Round of 16 / Matches ; Cruzeiro 1–1 Flamengo ; Flamengo 2–1 Cruzeiro ; 0 ; L",
+  "2026|lib|Round of 16 / Matches ; Platense 1–1 Coquimbo Unido ; Coquimbo Unido 0–0 Platense ; 0 ; P",
+  "2026|lib|Round of 16 / Matches ; Palmeiras 1–1 Cerro Porteño ; Cerro Porteño 0–1 Palmeiras ; 0 ; T",
+  "2026|lib|Round of 16 / Matches ; Mirassol 1–1 LDU Quito ; LDU Quito 0–0 Mirassol ; 0 ; P",
+  "2026|lib|Round of 16 / Matches ; Rosario Central 0–0 Corinthians ; Corinthians 1–0 Rosario Central ; 0 ; L",
+  "2026|lib|Round of 16 / Matches ; Deportes Tolima 0–1 Independiente del Valle ; Independiente del Valle 3–1 Deportes Tolima ; 1 ; L",
+  "2026|sula|Round of 16 / Matches ; Boca Juniors 3–1 Recoleta ; Recoleta 0–4 Boca Juniors ; 2 ; L",
+  "2026|sula|Round of 16 / Matches ; Bolívar 1–1 São Paulo ; São Paulo 3–1 Bolívar ; 0 ; L",
+  "2026|sula|Round of 16 / Matches ; Red Bull Bragantino 0–1 Atlético Mineiro ; Atlético Mineiro 2–2 Red Bull Bragantino ; 1 ; L",
+  "2026|sula|Round of 16 / Matches ; Tigre 0–1 Montevideo City Torque ; Montevideo City Torque 2–1 Tigre ; 1 ; L",
+  "2026|sula|Round of 16 / Matches ; Cienciano 6–1 Botafogo ; Botafogo 1–0 Cienciano ; 5 ; L",
+  "2026|sula|Round of 16 / Matches ; Vasco da Gama 0–0 Olimpia ; Olimpia 1–4 Vasco da Gama ; 0 ; T",
+  "2026|sula|Round of 16 / Matches ; Santos 2–1 Macará ; Macará 0–0 Santos ; 1 ; L",
+  "2026|sula|Round of 16 / Matches ; Santa Fe 0–0 River Plate ; River Plate 1–1 Santa Fe ; 0 ; P",
+  "2026|lib|Quarter-finals / Matches ; Fluminense 2–0 Platense ; Platense 2–1 Fluminense ; 2 ; L",
+  "2026|lib|Quarter-finals / Matches ; Estudiantes 1–1 Corinthians ; Corinthians 0–1 Estudiantes ; 0 ; T",
+  "2026|lib|Quarter-finals / Matches ; Palmeiras 1–0 LDU Quito ; LDU Quito 3–2 Palmeiras ; 1 ; P",
+  "2026|lib|Quarter-finals / Matches ; Independiente del Valle 0–2 Flamengo ; Flamengo 1–1 Independiente del Valle ; 2 ; L",
+  "2026|sula|Quarter-finals / Matches ; Boca Juniors 1–0 São Paulo ; São Paulo 1–1 Boca Juniors ; 1 ; L",
+  "2026|sula|Quarter-finals / Matches ; Santa Fe 0–0 Vasco da Gama ; Vasco da Gama 2–0 Santa Fe ; 0 ; L",
+  "2026|sula|Quarter-finals / Matches ; Santos 2–0 Atlético Mineiro ; Atlético Mineiro 4–2 Santos ; 2 ; P",
+  "2026|sula|Quarter-finals / Matches ; Cienciano 2–0 Montevideo City Torque ; Montevideo City Torque 3–0 Cienciano ; 2 ; T",
+  "2026|sula|Semi-finals / Matches ; Boca Juniors 0–1 Vasco da Gama ; Vasco da Gama 1–3 Boca Juniors ; 1 ; T",
+  "2026|sula|Semi-finals / Matches ; Atlético Mineiro 3–0 Montevideo City Torque ; Montevideo City Torque 2–0 Atlético Mineiro ; 3 ; L",
+  "2026|lib|Semi-finals / Matches ; Fluminense 1–2 Palmeiras ; Palmeiras 0–1 Fluminense ; 1 ; P",
+  "2026|lib|Semi-finals / Matches ; Estudiantes 0–0 Flamengo ; Flamengo 0–0 Estudiantes ; 0 ; P"
+ ]
+}

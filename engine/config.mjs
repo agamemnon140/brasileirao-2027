@@ -22,6 +22,9 @@ export const CFG_MODELO = {
   // competição (o campo `semObjetivo` em data/2027/definicoes.json: Séries A e B); `false`
   // desliga em todas (é o ajuste da tela).
   semObj: null,
+  // Ida e volta (engine/mataMata.mjs, 14/12/2026): `null` = o do arquivo de parâmetros (campo
+  // mataMata: ida com menos gols e volta com o elástico); `false` desliga (é o ajuste da tela).
+  mataMata: null,
   defaultAlpha: 'conservador',
   alphas: {
     conservador: { atk: 0.05, def: 0.08, kElo: 16, label: 'Conservador' },

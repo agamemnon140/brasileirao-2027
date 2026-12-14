@@ -32,6 +32,7 @@
 import { boxMuller, poissonRandom } from './core.mjs';
 import { novaCampanha, somarJogo, lambdas, ordenar, chaves, confronto, driftDe } from './simulacao.mjs';
 import { diaDe, voltaDoClube } from './forma.mjs';
+import { mmDe } from './mataMata.mjs';
 import { embaralhar, turnoEReturno } from './sorteio.mjs';
 
 // ------------------------------------------------------------------------ relógio
@@ -306,7 +307,8 @@ export function prepararCopa(comp, estado, cfg, reais = []) {
     dias: Object.values(s).flat().map(x => x.ate).filter(d => d !== undefined),
     jogos, pares: null, fixos, rodadaReal: 0, rodadas: 0, maxJogos: comp.fases.some(f => f.jogos === 'grupos') ? 6 : 0, nPos: comp.fases.some(f => f.jogos === 'grupos') ? 4 : 0, sigma: cfg.drift,
     // potes: posição de cada clube no ranking da Conmebol e o campeão da edição anterior
-    rank: comp.potes ? Float64Array.from(times, t => comp.potes.ordem[t] ?? SEM_RANKING) : null, campeao: comp.potes?.campeao ? idx[comp.potes.campeao] : -1 };
+    rank: comp.potes ? Float64Array.from(times, t => comp.potes.ordem[t] ?? SEM_RANKING) : null, campeao: comp.potes?.campeao ? idx[comp.potes.campeao] : -1,
+    mm: mmDe(estado, cfg) };
   if (comp.potes?.campeao && prep.campeao === undefined) throw new Error(`${comp.id}: o campeão dos potes (${comp.potes.campeao}) não está na competição`);
   if (comp.depende) {
     const outra = estado.comps[comp.depende];
@@ -332,7 +334,7 @@ function abrir(prep, rnd, rndD, registrar) {
   S.jogar = (a, b, tipo, fase, reais = null) => {
     const k = mm && MATA_MATA.has(fase) && (mm[a] || mm[b]), guarda = k ? [at[a], df[a], at[b], df[b]] : null;
     if (k) { at[a] *= Math.exp(mm[a]); df[a] *= Math.exp(-mm[a]); at[b] *= Math.exp(mm[b]); df[b] *= Math.exp(-mm[b]); }
-    const c = confronto({ melhor: a, pior: b, tipo: tipo === 'idaVolta' ? 'idaVolta' : 'unico', at, df, gols: tipo === 'neutro' ? prep.neutro : gols, rnd, reais, registro: S.det?.fases, fase });
+    const c = confronto({ melhor: a, pior: b, tipo: tipo === 'idaVolta' ? 'idaVolta' : 'unico', at, df, gols: tipo === 'neutro' ? prep.neutro : gols, rnd, reais, registro: S.det?.fases, fase, mm: prep.mm });
     if (k) [at[a], df[a], at[b], df[b]] = guarda;
     S.cruz.push(c);
     return c;
@@ -517,7 +519,7 @@ function final(prep, rnd, rndD, registrar) {
   const melhor = iv ? J[1].c : J[0].c, pior = iv ? J[0].c : J[0].f;
   S.ev.final = [melhor, pior];
   S.passar(prep.s[F.id]);
-  const c = confronto({ melhor, pior, tipo: iv ? 'idaVolta' : 'unico', at: S.at, df: S.df, gols: F.jogos === 'neutro' ? prep.neutro : S.gols, rnd, reais: iv ? { ida: x[0], volta: x[1] } : { unico: x[0] }, registro: S.det?.fases, fase: F.id });
+  const c = confronto({ melhor, pior, tipo: iv ? 'idaVolta' : 'unico', at: S.at, df: S.df, gols: F.jogos === 'neutro' ? prep.neutro : S.gols, rnd, reais: iv ? { ida: x[0], volta: x[1] } : { unico: x[0] }, registro: S.det?.fases, fase: F.id, mm: prep.mm });
   S.cruz.push(c);
   S.ev.titulo = [c.vencedor];
   return fim(S);
@@ -550,7 +552,7 @@ export function serieD(S) {
   if (det) det.grupos = ordens.map((o, g) => ({ nome: `Grupo ${prep.comp.grupos[g].id}`, linhas: o.map(i => ({ i, P: T.P[i], J: T.J[i], V: T.V[i], SG: T.SG[i], GP: T.GP[i] })) }));
   const ev = {}, cruz = [];
   // cada fase são duas rodadas: o drift das duas entra antes da ida
-  const fase = (nome, pares) => { passar(dia[nome]); return pares.map(([m, p]) => { const c = confronto({ melhor: m, pior: p, tipo: 'idaVolta', at, df, gols, rnd, T, registro: det?.fases, fase: nome }); cruz.push(c); return c; }); };
+  const fase = (nome, pares) => { passar(dia[nome]); return pares.map(([m, p]) => { const c = confronto({ melhor: m, pior: p, tipo: 'idaVolta', at, df, gols, rnd, T, registro: det?.fases, fase: nome, mm: prep.mm }); cruz.push(c); return c; }); };
   const campanha = (a, b) => (ordenar(T, [a, b], 'sorteio', chave)[0] === a ? [a, b] : [b, a]);
   const cruzar = (lista, nome) => { const pares = []; for (let b = 0; b < lista.length; b += 8) for (const [x, y] of CRUZ_8) pares.push(campanha(lista[b + x].vencedor, lista[b + y].vencedor)); return fase(nome, pares); };
   const f2pares = [];
@@ -568,7 +570,7 @@ export function serieD(S) {
   const par = (x, y) => campanha(x, y);
   // semifinais e playoff de acesso são da mesma data: um drift só para os oito
   passar(dia.semi);
-  const jogar = (nome, [m, p]) => { const c = confronto({ melhor: m, pior: p, tipo: 'idaVolta', at, df, gols, rnd, T, registro: det?.fases, fase: nome }); cruz.push(c); return c; };
+  const jogar = (nome, [m, p]) => { const c = confronto({ melhor: m, pior: p, tipo: 'idaVolta', at, df, gols, rnd, T, registro: det?.fases, fase: nome, mm: prep.mm }); cruz.push(c); return c; };
   const semis = [jogar('semi', par(qf[0].vencedor, qf[1].vencedor)), jogar('semi', par(qf[2].vencedor, qf[3].vencedor))];
   const acesso = [jogar('acesso', par(qf[0].perdedor, qf[1].perdedor)), jogar('acesso', par(qf[2].perdedor, qf[3].perdedor))];
   ev.final = semis.map(c => c.vencedor);

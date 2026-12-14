@@ -45,7 +45,11 @@ export const fitDe = (anos, v) => (memo[anos.join() + JSON.stringify(v)] ||= (()
 })());
 
 // opt: { w: peso do estadual para todos, wA: peso só dos clubes da Série A (padrão: w) }
-export function preverEstadual(ano, v, { w = 1, wA = null, intensidade = null } = {}) {
+// semAtualizar (14/12/2026, eval/volta_mata_mata.mjs): jogos que não mexem na força (a previsão
+// do resto como se o placar deles não fosse conhecido)
+// mexer(g, contexto) (14/12/2026, eval/volta_candidatas.mjs): troca o contexto de um jogo (gols
+// esperados, mando, peso na força) antes de prever e atualizar
+export function preverEstadual(ano, v, { w = 1, wA = null, intensidade = null, semAtualizar = null, mexer = null } = {}) {
   const fit = fitDe(treino(ano), v);
   const jogos = [...B.jogos.filter(g => g.ano === ano).map(g => ({ ...g, ord: 1 })), ...P.jogos.filter(g => g.ano === ano).map(g => ({ ...g, ord: 0 }))].sort((a, b) => a.data.localeCompare(b.data) || a.ord - b.ord);
   const clubes = [...new Set(jogos.flatMap(g => [g.casa, g.fora]))];
@@ -54,7 +58,8 @@ export function preverEstadual(ano, v, { w = 1, wA = null, intensidade = null } 
   const cb = contextoDe(fit.b, 'CB'), pesoDe = c => (wA !== null && B.divisao(c, ano) === 'A' ? wA : w), ehA = c => (B.divisao(c, ano) === 'A' ? 1 : 0);
   const muS = fit.b[COL.mu.SP], hS = fit.b[COL.mando.SP], dA = v.spA ? fit.b[COL.spA] : 0;
   const ctxSP = g => { const a = dA * (ehA(g.casa) - ehA(g.fora)), mc = Math.exp(muS + hS + a), mf = Math.exp(muS - a); return { total: mc + mf, pesoCasa: mc / (mc + mf), wCasa: pesoDe(g.casa), wFora: pesoDe(g.fora) }; };
-  return replay(jogos, forca, g => (g.comp === 'SP' ? ctxSP(g) : g.comp === 'CB' ? { ...cb, w: 1 } : { ...LIGA[g.comp], ...K[g.comp], w: 1 }));
+  const ctx0 = g => (g.comp === 'SP' ? ctxSP(g) : g.comp === 'CB' ? { ...cb, w: 1 } : { ...LIGA[g.comp], ...K[g.comp], w: 1 }), ctx = mexer ? g => mexer(g, ctx0(g)) : ctx0;
+  return replay(jogos, forca, semAtualizar ? g => (semAtualizar(g) ? { ...ctx(g), w: 0, wCasa: 0, wFora: 0 } : ctx(g)) : ctx);
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(RAIZ, 'eval', 'estadual.mjs')) {
