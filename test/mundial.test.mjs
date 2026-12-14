@@ -28,7 +28,8 @@ test('projeção ao fim de 2027: campeões de 2025 e 2026 dentro, brasileiro sem
   const W = ler('data/2027/projecao.json').ano2028.mundial;
   assert.deepEqual(W.classificados, [{ time: 'Flamengo', pais: 'BRA', ano: 2025 }, { time: 'Palmeiras', pais: 'BRA', ano: 2026 }]);
   for (const x of W.clubes.filter(c => c.pais === 'BRA')) assert.equal(x.vaga, 0, `${x.time}: o Brasil já tem dois campeões`);
-  const soma = W.clubes.reduce((s, x) => s + x.vaga, 0); assert.ok(soma > 195 && soma <= 200.01, `duas vagas por temporada: ${soma}`);
+  // cada vaga vem arredondada a duas casas: a soma pode passar de 200 em até meio centésimo por clube
+  const soma = W.clubes.reduce((s, x) => s + x.vaga, 0); assert.ok(soma > 195 && soma <= 200 + 0.005 * W.clubes.length, `duas vagas por temporada: ${soma}`);
   const est = W.clubes.find(x => x.time === 'Estudiantes'); assert.ok(est.vaga > 80 && !est.joga2027 && est.p27 === 0);
   assert.ok(Math.abs(Object.values(W.campeaoDe).reduce((s, v) => s + v, 0) - 100) < 0.1);
 });

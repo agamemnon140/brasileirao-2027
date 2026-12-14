@@ -2383,6 +2383,57 @@ de verdade no meio do confronto: entre iguais (mandante da volta 1,4 gol, visita
 decide em casa com 1 gol de vantagem passa em 79,6% (era 81,7%) e os pênaltis vão de 17,1% para
 20,8%; com 1 gol de desvantagem, passa em 37,4% (era 34,2%).
 
+### Os empates da ida e o placar real do mata-mata das Séries (14/12, 14h33)
+
+Pedido do dono, depois do PR #29: tratar os empates que sobram na ida ("gosto mais da opção em
+blocos, parece mais próximo do que está acontecendo por trás do evento") e fazer o motor ler os
+placares reais do mata-mata das Séries B, C e D.
+
+**1. Os empates da ida (`eval/ida_empates.mjs`; regra escrita antes).** Base: o motor no ar (ida ×
+e^κ; volta com o elástico D1). As idas têm 29,3% de empates previstos e 34,3% reais.
+- I1, a ida em blocos com o empate que assenta (empatado naquele momento, os dois × e^(−c·t)):
+  c = 0,18 com 2022–2026 (×0,83 no fim). Empates 29,3% → 31,6%. Idas −0,0021 [−0,0054; +0,0011],
+  4/4 anos, 2026 −0,0044; confronto inteiro −0,0002. **Não passa** (falha a).
+- Dixon e Coles, de referência: ρ −0,11; idas −0,0016, 4/4; I1 contra DC −0,0005, 4/4. Não passa.
+- Depois de ver (rotuladas): I2, I1 mais quem está atrás na ida × e^(a·t), sai com a = 0,42 e o
+  "assenta" perto de zero: os empates da ida vêm de quem corre atrás do empate, não de quem
+  assenta. Empates 33,7% (real 34,3%); 1 a 1 12,1% → 14,2% (real 15,8%). Idas −0,0028 [−0,0088;
+  +0,0030], 3/4, 2026 −0,0074. I3, a ida com o MESMO elástico da volta (a = 0,325, sem parâmetro
+  de forma novo; só o nível de gols, δ −0,056): empates 32,7%, idas −0,0023 [−0,0072; +0,0023],
+  4/4, 2026 −0,0061; empata com I2 (+0,0005). Nenhuma passa na régua.
+- D2, o "agregado empatado esfria" na volta (c 0,08): não acrescenta (confronto inteiro −0,0004,
+  2/4).
+- Pela regra, a ida ficaria como está (Poisson × 0,904). **Decisão do dono (14h52): "vamos usar o
+  elástico na ida".** Entra a I3: o confronto como um jogo de 180 minutos, com o mesmo elástico nos
+  dois jogos (a = 0,325) e a ida com os gols × 0,904 × 0,945 (`idaElastica.gols` = e^δ, ajuste de
+  2022–2026). A força depois de uma ida real continua lida com × 0,904, como foi medido.
+  Premissa rotulada, como o elástico da volta. Na tela, o texto do ajuste "Mata-mata de ida e
+  volta" passa a descrever o jogo de 180 minutos.
+- Efeito: entre iguais (mandante da ida 1,4 gol, visitante 1,0), empate na ida 28,7% → 33,3%;
+  no confronto inteiro, pênaltis 23,0% → 23,8%. Na projeção de 2027, contra o main com o PR #29,
+  tudo perto do ruído: Copa do Brasil, Palmeiras 16,9% → 17,4%; Libertadores, Flamengo 20,8% →
+  20,9%, Palmeiras 19,0% → 18,7%; Sul-Americana, Estudiantes 9,6% → 10,1%. Teste do ranking do
+  Mundial: a soma das vagas aceita o arredondamento de cada clube (200,02 com 2 casas).
+
+**2. Placar real do mata-mata nos formatos de liga.** Até aqui, as Séries B, C e D e o Paulistão
+liam só os placares da fase de liga; o mata-mata (e o quadrangular da C) era sorteado de novo em
+toda temporada, mesmo com jogo real. Agora:
+- O placar real chega com `fase` (os nomes de `FASES_DEPOIS_DA_LIGA` em engine/competicoes.mjs:
+  B playoff; C quadrangular e final; D fase2, fase3, oitavas, quartas, semi, acesso e final; no
+  Paulistão, quartas, semis e final). A chave sai da tabela pelo regulamento: o confronto de cada
+  temporada usa o placar real quando o par é o mesmo (engine/mataMata.mjs, `doConfronto`), com o
+  mando do placar real e os pênaltis reais no empate do agregado. Só a ida real: a volta é
+  sorteada em blocos a partir do agregado real. O quadrangular da C usa o placar real jogo a jogo.
+- Placar de fase que o formato não tem, de clube de fora, três placares para um confronto ou ida
+  e volta sem o mando trocado: erro, como na fase de liga.
+- A ida real de qualquer mata-mata de ida e volta (pela tabela nas copas; pelo placar nas Séries e
+  no Paulistão) lê a força com os gols × 0,904. A chave de reconhecimento agora inclui a fase: um
+  jogo da fase de liga entre os mesmos clubes, com o mesmo mando, não é confundido com a ida.
+- Projeção regravada: números iguais (não há placar real de mata-mata ainda). 157 testes.
+- **Pendência de ingestão:** o porteiro só cobra jogo que está na tabela; os jogos de mata-mata
+  das Séries precisam entrar na tabela (ou numa lista própria) quando a CBF os marcar, para a
+  Action ir buscá-los. Primeiro deles: o mata-mata do Paulistão A1 (fase de liga até 14/02).
+
 ## Ordem do trabalho
 
 1. Feito em 03/12: este registro e a sonda de fontes.
