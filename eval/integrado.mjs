@@ -68,7 +68,9 @@ function fitPaises(anos, vK, alt = true) {
   })());
 }
 
-export function preverIntegrado(ano, vK, { wCont = 1, alt = true } = {}) {
+// `ajuste(jogo)`: opcional, força extra do mandante só neste jogo (no log; negativa = do visitante),
+// do mesmo jeito que a altitude entra. É o que eval/elite.mjs usa para testar uma vantagem de copa.
+export function preverIntegrado(ano, vK, { wCont = 1, alt = true, ajuste = null } = {}) {
   const T = treino(ano), fk = fitK(T, vK), fp = fitPaises(T, vK, alt), mp = mapaBR(ano);
   const doBrasil = B.jogos.filter(g => g.ano === ano);
   const cont = D.jogos.filter(g => g.ano === ano).map(g => ({ ...g, comp: g.copa, casa: mp[g.casa] ?? g.casa, fora: mp[g.fora] ?? g.fora, casaBR: !!mp[g.casa], foraBR: !!mp[g.fora], ...(g.prorrogacao ? { gc: Math.min(g.gc, g.gf), gf: Math.min(g.gc, g.gf) } : {}) }));
@@ -78,9 +80,10 @@ export function preverIntegrado(ano, vK, { wCont = 1, alt = true } = {}) {
   const forca = forcaSimetrica(rho), K = Object.fromEntries(SERIES.map(s => [s, normalizadores(brasileiros.filter(c => B.divisao(c, ano) === s), forca)]));
   const cb = contextoDe(fk.b, 'CB'), muC = fp.b[CP.mu], hC = fp.b[CP.mando], gama = alt ? fp.b[CP.alt] : 0;
   return replay(jogos, forca, g => {
-    if (g.comp === 'CB') return { ...cb, w: 1 };
+    const x = ajuste ? ajuste(g) : 0;
+    if (g.comp === 'CB') { if (!x) return { ...cb, w: 1 }; const mc = cb.total * cb.pesoCasa * Math.exp(x), mf = cb.total * (1 - cb.pesoCasa) * Math.exp(-x); return { total: mc + mf, pesoCasa: mc / (mc + mf), w: 1 }; }
     if (LIGA[g.comp]) return { ...LIGA[g.comp], ...K[g.comp], w: 1 };
-    const a = gama * (g.subida || 0), mc = Math.exp(muC + (g.neutro ? 0 : hC) + a), mf = Math.exp(muC - a), base = { total: mc + mf, pesoCasa: mc / (mc + mf) };
+    const a = gama * (g.subida || 0) + x, mc = Math.exp(muC + (g.neutro ? 0 : hC) + a), mf = Math.exp(muC - a), base = { total: mc + mf, pesoCasa: mc / (mc + mf) };
     return g.prorrogacao ? { ...base, w: 0 } : { ...base, wCasa: g.casaBR ? wCont : 1, wFora: g.foraBR ? wCont : 1 };
   });
 }

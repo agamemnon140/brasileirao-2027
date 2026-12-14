@@ -1,0 +1,110 @@
+A ELITE BRASILEIRA ESTÁ SUBESTIMADA?  (↑ = feito acima do previsto com intervalo de 95% todo acima de zero; ↓ = abaixo; título e G4: anunciado → ocorrido [intervalo de 90%])
+
+A1. Série A antes da 1ª rodada, 2007–2026 (20 temporadas; partida no ar, drift 15 com volta de 0,95)
+  2007–2026
+    E2 campeão e vice do ano anterior      n= 40 · pontos 60.6 previstos, 62.3 feitos: +1.7 [−1.8; +5.3] · título 5.6 → 8 [2 a 9] · G4 16.9 → 19 [12 a 22]
+    E4 quatro primeiros do ano anterior    n= 80 · pontos 59.1 previstos, 60.5 feitos: +1.3 [−1.1; +3.8] · título 9.3 → 14 [5 a 14] · G4 29.9 → 32 [23 a 37]
+    EP G4 em 3 dos 5 anos anteriores       n= 54 · pontos 57.6 previstos, 60.7 feitos: +3.1 [+0.4; +5.7] ↑ · título 5.5 → 8 [2 a 9] · G4 18.1 → 24 [13 a 24]
+    FP Flamengo e Palmeiras (pelo nome)    n= 39 · pontos 56.2 previstos, 64.0 feitos: +7.8 [+4.3; +11.2] ↑ · título 3.5 → 9 [1 a 7] FORA · G4 11.7 → 24 [7 a 16] FORA
+       do 5º ao 12º do ano anterior        n=158 · pontos 53.1 previstos, 53.0 feitos: −0.0 [−1.9; +1.6] · título 7.5 → 5 [3 a 12] · G4 32.6 → 36 [25 a 41]
+       do 13º ao 16º e quem subiu          n=162 · pontos 47.8 previstos, 46.6 feitos: −1.3 [−2.9; +0.4] · título 3.2 → 1 [1 a 6] · G4 17.4 → 12 [11 a 24]
+  2007–2018
+    E2 campeão e vice do ano anterior      n= 24 · pontos 60.3 previstos, 59.3 feitos: −1.1 [−5.2; +3.2] · título 3.2 → 4 [1 a 6] · G4 9.8 → 10 [6 a 14]
+    E4 quatro primeiros do ano anterior    n= 48 · pontos 58.9 previstos, 58.4 feitos: −0.5 [−3.4; +2.5] · título 5.4 → 7 [2 a 9] · G4 17.5 → 17 [12 a 23]
+    EP G4 em 3 dos 5 anos anteriores       n= 30 · pontos 57.2 previstos, 57.6 feitos: +0.4 [−3.0; +4.1] · título 2.9 → 3 [1 a 6] · G4 9.6 → 10 [6 a 14]
+    FP Flamengo e Palmeiras (pelo nome)    n= 23 · pontos 53.7 previstos, 57.9 feitos: +4.2 [−0.4; +8.7] · título 1.4 → 3 [0 a 3] · G4 5.3 → 10 [2 a 9] FORA
+       do 5º ao 12º do ano anterior        n= 94 · pontos 53.3 previstos, 53.4 feitos: +0.1 [−2.2; +2.4] · título 4.6 → 4 [1 a 8] · G4 19.7 → 23 [13 a 26]
+       do 13º ao 16º e quem subiu          n= 98 · pontos 48.1 previstos, 47.4 feitos: −0.6 [−2.6; +1.4] · título 2.0 → 1 [0 a 5] · G4 10.8 → 8 [6 a 16]
+  2019–2026
+    E2 campeão e vice do ano anterior      n= 16 · pontos 61.1 previstos, 66.9 feitos: +5.9 [+0.0; +11.6] ↑ · título 2.4 → 4 [0 a 5] · G4 7.1 → 9 [4 a 10]
+    E4 quatro primeiros do ano anterior    n= 32 · pontos 59.4 previstos, 63.6 feitos: +4.2 [+0.1; +8.6] ↑ · título 3.9 → 7 [1 a 7] · G4 12.4 → 15 [8 a 17]
+    EP G4 em 3 dos 5 anos anteriores       n= 24 · pontos 58.2 previstos, 64.6 feitos: +6.4 [+2.6; +10.2] ↑ · título 2.6 → 5 [0 a 5] · G4 8.5 → 14 [5 a 12] FORA
+    FP Flamengo e Palmeiras (pelo nome)    n= 16 · pontos 59.8 previstos, 72.8 feitos: +13.0 [+9.3; +16.9] ↑ · título 2.1 → 6 [0 a 4] FORA · G4 6.4 → 14 [3 a 10] FORA
+       do 5º ao 12º do ano anterior        n= 64 · pontos 52.8 previstos, 52.5 feitos: −0.2 [−3.0; +2.4] · título 2.9 → 1 [0 a 6] · G4 12.9 → 13 [8 a 18]
+       do 13º ao 16º e quem subiu          n= 64 · pontos 47.5 previstos, 45.3 feitos: −2.3 [−5.1; +0.6] · título 1.2 → 0 [0 a 3] · G4 6.6 → 4 [3 a 11]
+  Flamengo e Palmeiras, ano a ano (previsto → feito, posição): 2019 Fla 59 → 90 (1º) · 2019 Pal 62 → 74 (2º) · 2020 Fla 66 → 71 (1º) · 2020 Pal 60 → 58 (7º) · 2021 Fla 60 → 71 (2º) · 2021 Pal 54 → 66 (3º) · 2022 Fla 59 → 62 (5º) · 2022 Pal 57 → 81 (1º) · 2023 Fla 56 → 66 (4º) · 2023 Pal 63 → 70 (1º) · 2024 Fla 57 → 70 (3º) · 2024 Pal 59 → 73 (2º) · 2025 Fla 59 → 79 (1º) · 2025 Pal 60 → 76 (2º) · 2026 Fla 63 → 82 (1º) · 2026 Pal 61 → 75 (2º)
+
+A2. Série A jogo a jogo, com a força aprendendo (pontos por jogo feitos − esperados; por terço: rodadas 1–13, 14–26, 27–38)
+  2007–2026
+    E2 campeão e vice do ano anterior      n= 40 · ano +0.018 [−0.043; +0.081] · terços −0.025 · +0.093 · −0.017
+    E4 quatro primeiros do ano anterior    n= 80 · ano +0.022 [−0.018; +0.065] · terços −0.042 · +0.075 · +0.033
+    EP G4 em 3 dos 5 anos anteriores       n= 54 · ano +0.035 [−0.008; +0.076] · terços +0.088 · +0.015 · −0.002
+    FP Flamengo e Palmeiras (pelo nome)    n= 39 · ano +0.112 [+0.048; +0.173] ↑ · terços +0.175 ↑ · +0.113 · +0.043
+       do 5º ao 12º do ano anterior        n=158 · ano −0.007 [−0.037; +0.023] · terços +0.031 · −0.031 · −0.022
+       do 13º ao 16º e quem subiu          n=162 · ano −0.012 [−0.040; +0.015] · terços −0.031 · −0.017 · +0.012
+  2007–2018
+    E2 campeão e vice do ano anterior      n= 24 · ano −0.021 [−0.098; +0.057] · terços −0.097 · +0.060 · −0.028
+    E4 quatro primeiros do ano anterior    n= 48 · ano −0.011 [−0.064; +0.040] · terços −0.069 · +0.036 · +0.001
+    EP G4 em 3 dos 5 anos anteriores       n= 30 · ano −0.008 [−0.065; +0.048] · terços +0.004 · +0.018 · −0.048
+    FP Flamengo e Palmeiras (pelo nome)    n= 23 · ano +0.065 [−0.020; +0.147] · terços +0.068 · +0.100 · +0.023
+       do 5º ao 12º do ano anterior        n= 94 · ano −0.004 [−0.042; +0.033] · terços +0.027 · −0.014 · −0.026
+       do 13º ao 16º e quem subiu          n= 98 · ano −0.001 [−0.032; +0.031] · terços −0.013 · −0.004 · +0.015
+  2019–2026
+    E2 campeão e vice do ano anterior      n= 16 · ano +0.078 [−0.011; +0.175] · terços +0.084 · +0.143 · +0.001
+    E4 quatro primeiros do ano anterior    n= 32 · ano +0.071 [+0.005; +0.144] ↑ · terços −0.002 · +0.135 ↑ · +0.080
+    EP G4 em 3 dos 5 anos anteriores       n= 24 · ano +0.088 [+0.034; +0.144] ↑ · terços +0.193 ↑ · +0.012 · +0.055
+    FP Flamengo e Palmeiras (pelo nome)    n= 16 · ano +0.181 [+0.109; +0.255] ↑ · terços +0.329 ↑ · +0.132 · +0.072
+       do 5º ao 12º do ano anterior        n= 64 · ano −0.011 [−0.058; +0.035] · terços +0.038 · −0.054 · −0.016
+       do 13º ao 16º e quem subiu          n= 64 · ano −0.030 [−0.083; +0.020] · terços −0.059 · −0.036 · +0.007
+
+Elite de cada ano: 2022: E4 Palmeiras, Atlético Mineiro, Flamengo, Fortaleza SAF; EP Flamengo, Palmeiras | 2023: E4 Corinthians, Palmeiras, Internacional, Fluminense; EP Flamengo, Internacional, Palmeiras | 2024: E4 Palmeiras, Atlético Mineiro, Grêmio, Flamengo; EP Atlético Mineiro, Flamengo, Palmeiras | 2025: E4 Palmeiras, Botafogo, Flamengo, Fortaleza SAF; EP Atlético Mineiro, Flamengo, Palmeiras | 2026: E4 Palmeiras, Flamengo, Cruzeiro, Mirassol; EP Flamengo, Palmeiras
+
+B1. Motor único, jogo a jogo, 2022–2026 (pontos por jogo feitos − esperados pelo clube da elite, contra quem não é do mesmo grupo; intervalo reamostrando jogos)
+  E2 campeão e vice do ano anterior
+      Série A (n=360) 1.70 → 1.76: +0.06 [−0.07; +0.18] · Copa do Brasil (n=49) 1.93 → 1.82: −0.11 [−0.44; +0.22] · Libertadores (n=109) 1.93 → 2.06: +0.13 [−0.07; +0.34] · Sul-Americana: sem jogos · as três copas (n=158) 1.93 → 1.99: +0.06 [−0.12; +0.24]
+  E4 quatro primeiros do ano anterior
+      Série A (n=640) 1.65 → 1.71: +0.06 [−0.03; +0.16] · Copa do Brasil (n=99) 1.83 → 1.82: −0.02 [−0.24; +0.21] · Libertadores (n=194) 1.91 → 1.96: +0.05 [−0.11; +0.21] · Sul-Americana (n=8) 1.42 → 1.75: +0.33 [−0.40; +1.06] · as três copas (n=301) 1.87 → 1.91: +0.03 [−0.10; +0.16]
+  EP G4 em 3 dos 5 anos anteriores
+      Série A (n=450) 1.73 → 1.84: +0.11 [−0.00; +0.22] · Copa do Brasil (n=73) 1.84 → 1.95: +0.11 [−0.15; +0.39] · Libertadores (n=137) 1.95 → 2.08: +0.13 [−0.05; +0.30] · Sul-Americana (n=15) 1.73 → 1.80: +0.07 [−0.54; +0.64] · as três copas (n=225) 1.90 → 2.02: +0.12 [−0.02; +0.27]
+  FP Flamengo e Palmeiras (pelo nome)
+      Série A (n=360) 1.82 → 1.97: +0.15 [+0.02; +0.28] ↑ · Copa do Brasil (n=59) 1.85 → 2.03: +0.19 [−0.12; +0.49] · Libertadores (n=112) 2.00 → 2.12: +0.11 [−0.09; +0.30] · Sul-Americana: sem jogos · as três copas (n=171) 1.95 → 2.09: +0.14 [−0.03; +0.30]
+
+B2. Confrontos de mata-mata simulados na véspera, 2022–2026 (clube da elite contra quem não é do grupo: anunciado → passou [intervalo de 90%])
+  E2 campeão e vice do ano anterior      Copa do Brasil (n=25) 19.0 → 18 [15 a 22] · Libertadores (n=26) 18.1 → 18 [14 a 22] · Sul-Americana (n=0) 0.0 → 0 [0 a 0] · as três copas (n=51) 37.1 → 36 [32 a 42]
+  E4 quatro primeiros do ano anterior    Copa do Brasil (n=50) 36.0 → 36 [31 a 41] · Libertadores (n=39) 27.4 → 28 [23 a 32] · Sul-Americana (n=3) 1.6 → 2 [0 a 3] · as três copas (n=92) 65.0 → 66 [58 a 71]
+  EP G4 em 3 dos 5 anos anteriores       Copa do Brasil (n=36) 25.4 → 29 [21 a 29] · Libertadores (n=34) 24.3 → 26 [20 a 28] · Sul-Americana (n=4) 2.3 → 3 [1 a 4] · as três copas (n=74) 51.9 → 58 [46 a 58]
+  FP Flamengo e Palmeiras (pelo nome)    Copa do Brasil (n=30) 21.5 → 24 [18 a 25] · Libertadores (n=27) 20.6 → 21 [17 a 24] · Sul-Americana (n=0) 0.0 → 0 [0 a 0] · as três copas (n=57) 42.1 → 45 [37 a 47]
+
+B3. Títulos de copa, 2022–2026, do primeiro corte de cada copa (CB: véspera da fase de 32; Libertadores: véspera dos grupos; Sul-Americana: véspera das oitavas): anunciado → ocorrido
+  E2 campeão e vice do ano anterior      Copa do Brasil (10 participações) 1.5 → 2 [0 a 3] · Libertadores (10 participações) 1.5 → 2 [0 a 4] · Sul-Americana (0 participações) 0.0 → 0 [0 a 0]
+  E4 quatro primeiros do ano anterior    Copa do Brasil (20 participações) 2.4 → 3 [0 a 5] · Libertadores (20 participações) 2.5 → 4 [0 a 5] · Sul-Americana (1 participações) 0.1 → 0 [0 a 1]
+  EP G4 em 3 dos 5 anos anteriores       Copa do Brasil (13 participações) 1.7 → 3 [0 a 4] · Libertadores (12 participações) 1.7 → 3 [0 a 4] · Sul-Americana (1 participações) 0.1 → 0 [0 a 1]
+  FP Flamengo e Palmeiras (pelo nome)    Copa do Brasil (10 participações) 1.4 → 3 [0 a 3] · Libertadores (10 participações) 1.5 → 3 [0 a 3] · Sul-Americana (0 participações) 0.0 → 0 [0 a 0]
+
+C1. Força de partida da Série A: candidatas contra a regra no ar, jogo a jogo, pela régua P (2007–2025, cada ano previsto com os outros; 2026 confirma)
+  topo    2007–25 +0.0000 [+0.0000; +0.0001] · anos 6/19 · 2026 +0.0000 [−0.0000; +0.0001] · calibração 0.50 → 0.50 pp · (a) NÃO (b) NÃO (c) NÃO (d) sim → não passa
+          jogos com clube do E4: +0.0001 [+0.0000; +0.0001] · 2019–2025: +0.0000 [−0.0000; +0.0001] · dez primeiras rodadas: +0.0001 [−0.0000; +0.0001] · coeficientes: mem1 0.266 · subiu -0.101 · topo -0.019
+          antes da 1ª rodada com ela, 2007–2026 — E2: pontos +1.5 [−2.0; +5.2], título 5.8 → 8 [2 a 10] · EP: pontos +3.1 [+0.4; +5.7], título 5.5 → 8 [2 a 9]
+          idem, só 2019–2026 — E2: pontos +5.5 [−0.3; +11.2], título 2.5 → 4 [0 a 5] · EP: pontos +6.3 [+2.5; +10.1], título 2.6 → 5 [0 a 5] · FP: pontos +12.8 [+9.0; +16.7], título 2.1 → 6 [0 a 5] FORA
+  elite4  2007–25 −0.0011 [−0.0019; −0.0003] · anos 16/19 · 2026 −0.0009 [−0.0046; +0.0027] · calibração 0.50 → 0.45 pp · (a) sim (b) sim (c) sim (d) sim → PASSA
+          jogos com clube do E4: −0.0011 [−0.0025; +0.0003] · 2019–2025: −0.0015 [−0.0029; −0.0001] · dez primeiras rodadas: −0.0020 [−0.0044; +0.0003] · coeficientes: mem1 0.179 · subiu -0.067 · elite4 0.206
+          antes da 1ª rodada com ela, 2007–2026 — E2: pontos +1.5 [−1.9; +5.1], título 5.6 → 8 [2 a 9] · EP: pontos −0.8 [−3.3; +1.7], título 7.9 → 8 [4 a 12]
+          idem, só 2019–2026 — E2: pontos +4.4 [−0.8; +9.9], título 2.7 → 4 [0 a 5] · EP: pontos +2.1 [−1.7; +5.8], título 3.9 → 5 [1 a 7] · FP: pontos +8.9 [+4.9; +13.4], título 3.0 → 6 [1 a 6]
+  longo   2007–25 −0.0013 [−0.0022; −0.0004] · anos 13/19 · 2026 −0.0018 [−0.0060; +0.0025] · calibração 0.50 → 0.55 pp · (a) sim (b) sim (c) sim (d) sim → PASSA
+          jogos com clube do E4: −0.0012 [−0.0026; +0.0003] · 2019–2025: −0.0011 [−0.0028; +0.0004] · dez primeiras rodadas: −0.0024 [−0.0050; +0.0003] · coeficientes: mem1 0.160 · subiu -0.040 · longo 0.234 · foraLongo -0.097
+          antes da 1ª rodada com ela, 2007–2026 — E2: pontos +1.8 [−1.7; +5.4], título 5.3 → 8 [2 a 9] · EP: pontos +0.1 [−2.5; +2.6], título 7.1 → 8 [3 a 11]
+          idem, só 2019–2026 — E2: pontos +4.9 [−0.4; +10.5], título 2.5 → 4 [0 a 5] · EP: pontos +2.9 [−0.9; +6.5], título 3.5 → 5 [1 a 7] · FP: pontos +9.5 [+5.5; +13.8], título 2.8 → 6 [1 a 5] FORA
+  Ao lado: a memória de um ano (ρ por ponto por jogo) ajustada em cada época: 2007–2018: 0.205 · 2019–2025: 0.323 · 2007–2025: 0.257
+
+C2. Vantagem de copa para a elite, no motor único, pela régua R1 (2022–2025 escolhe, 2026 confirma)
+  copa+0.10 para E4 [jogos de copa com um clube do grupo]: 2022–25 +0.0006 [−0.0075; +0.0086] n=243 · anos 2/4 (−0.0115 +0.0076 −0.0017 +0.0070) · 2026 +0.0039 [−0.0122; +0.0195] n=58 · calib 3.33→1.40 pp · não adota (falha a, falha b, falha c)
+       todos os jogos: 2022–25 +0.0001 [−0.0002; +0.0004] n=7680 · anos 1/4 (−0.0003 +0.0004 +0.0000 +0.0003) · 2026 +0.0002 [−0.0002; +0.0007] n=2057 · calib 0.63→0.75 pp · não adota (falha a, falha b, falha c)
+       Série A (a força aprendida muda): 2022–25 +0.0003 [−0.0002; +0.0009] n=1520 · anos 0/4 (+0.0004 +0.0005 +0.0002 +0.0002) · 2026 +0.0008 [−0.0002; +0.0017] n=380 · calib 1.54→1.83 pp · não adota (falha a, falha b, falha c)
+  copa+0.20 para E4 [jogos de copa com um clube do grupo]: 2022–25 +0.0073 [−0.0086; +0.0233] n=243 · anos 1/4 (−0.0166 +0.0210 +0.0038 +0.0195) · 2026 +0.0147 [−0.0174; +0.0459] n=58 · calib 3.33→3.92 pp · não adota (falha a, falha b, falha c, falha d)
+       todos os jogos: 2022–25 +0.0004 [−0.0001; +0.0009] n=7680 · anos 1/4 (−0.0004 +0.0010 +0.0003 +0.0007) · 2026 +0.0007 [−0.0002; +0.0017] n=2057 · calib 0.63→0.83 pp · não adota (falha a, falha b, falha c)
+       Série A (a força aprendida muda): 2022–25 +0.0009 [−0.0003; +0.0020] n=1520 · anos 0/4 (+0.0011 +0.0012 +0.0006 +0.0006) · 2026 +0.0017 [−0.0003; +0.0036] n=380 · calib 1.54→2.08 pp · não adota (falha a, falha b, falha c, falha d)
+  copa+0.10 para EP [jogos de copa com um clube do grupo]: 2022–25 −0.0061 [−0.0145; +0.0026] n=189 · anos 3/4 (−0.0163 +0.0027 −0.0051 −0.0082) · 2026 +0.0026 [−0.0167; +0.0229] n=36 · calib 2.53→2.06 pp · não adota (falha a, falha c)
+       todos os jogos: 2022–25 −0.0001 [−0.0003; +0.0002] n=7680 · anos 3/4 (−0.0002 +0.0002 −0.0000 −0.0002) · 2026 +0.0000 [−0.0003; +0.0004] n=2057 · calib 0.63→0.62 pp · não adota (falha a, falha c)
+       Série A (a força aprendida muda): 2022–25 +0.0004 [−0.0001; +0.0009] n=1520 · anos 0/4 (+0.0005 +0.0007 +0.0002 +0.0002) · 2026 +0.0000 [−0.0008; +0.0008] n=380 · calib 1.54→1.69 pp · não adota (falha a, falha b, falha c)
+  copa+0.20 para EP [jogos de copa com um clube do grupo]: 2022–25 −0.0058 [−0.0224; +0.0115] n=189 · anos 3/4 (−0.0266 +0.0118 −0.0029 −0.0105) · 2026 +0.0105 [−0.0278; +0.0510] n=36 · calib 2.53→3.51 pp · não adota (falha a, falha c, falha d)
+       todos os jogos: 2022–25 +0.0001 [−0.0004; +0.0005] n=7680 · anos 2/4 (−0.0003 +0.0007 +0.0001 −0.0002) · 2026 +0.0002 [−0.0005; +0.0010] n=2057 · calib 0.63→0.72 pp · não adota (falha a, falha b, falha c)
+       Série A (a força aprendida muda): 2022–25 +0.0010 [−0.0000; +0.0020] n=1520 · anos 0/4 (+0.0011 +0.0016 +0.0006 +0.0006) · 2026 +0.0001 [−0.0014; +0.0017] n=380 · calib 1.54→1.82 pp · não adota (falha a, falha b, falha c)
+
+D. Ensaio: a candidata elite4 na força de partida da Série A de 2027 (chances em %, no ar → com ela; 20.000 temporadas)
+  Regra no ar ajustada em 2019–2026: mem1 0.325 · subiu -0.127. Com elite4: mem1 0.219 · subiu -0.092 · elite4 0.217.
+  Força de partida (ρ no ar → com elite4; entre parênteses, vezes no G4 de 2022 a 2025): Flamengo +0.24 → +0.32 (3) · Palmeiras +0.19 → +0.34 (4) · Cruzeiro +0.16 → +0.16 (1) · Fluminense +0.09 → +0.11 (1) · Bahia +0.07 → +0.04 (0) · Athletico-PR +0.05 → +0.03 (0) · Santos +0.03 → +0.02 (0) · Red Bull Bragantino +0.01 → +0.01 (0) · Vasco +0.01 → +0.01 (0) · Atlético-MG +0.00 → +0.05 (1) · São Paulo −0.02 → −0.02 (0) · Corinthians −0.04 → +0.03 (1) · Coritiba −0.04 → −0.03 (0) · Vitória −0.07 → −0.04 (0) · Grêmio −0.07 → +0.01 (1) · Mirassol −0.07 → +0.01 (1) · Novorizontino −0.11 → −0.08 (0) · Juventude −0.11 → −0.08 (0) · Vila Nova −0.11 → −0.08 (0) · Fortaleza −0.11 → −0.02 (1)
+  Série A, título: Flamengo 23.2 → 27.7 · Palmeiras 15.3 → 29.4 · Cruzeiro 13.2 → 8.5 · Fluminense 6.6 → 5.1 · Bahia 6.4 → 3.1 · Athletico-PR 5.0 → 2.4 · Santos 4.6 → 2.3 · Vasco 3.6 → 2.1
+  Série A, vaga direta na Libertadores: Flamengo 59.1 → 67.4 · Palmeiras 47.3 → 69.9 · Cruzeiro 43.3 → 36.1 · Fluminense 28.9 → 26.7 · Bahia 26.6 → 17.9 · Athletico-PR 23.2 → 16.3 · Santos 21.4 → 15.6 · Vasco 18.2 → 13.8
+  Série A, queda: Vila Nova 36.1 → 35.3 · Juventude 35.5 → 34.8 · Novorizontino 35.1 → 34.6 · Fortaleza 34.8 → 25.3 · Grêmio 27.5 → 20.8 · Vitória 27.3 → 29.9 · Flamengo 2.0 → 0.9 · Palmeiras 3.6 → 0.7
+  Copa do Brasil, título: Flamengo 14.3 → 15.9 · Palmeiras 11.0 → 17.3 · Cruzeiro 9.9 → 8.3 · Fluminense 6.7 → 6.5 · Bahia 6.1 → 4.4 · Athletico-PR 5.5 → 4.3 · Santos 5.3 → 3.6 · Vasco 4.6 → 3.6
+  Libertadores, título: Flamengo 16.0 → 18.7 · Palmeiras 12.4 → 19.8 · Cruzeiro 10.2 → 9.3 · Fluminense 7.8 → 7.5 · Bahia 6.8 → 5.0 · Athletico-PR 3.1 → 2.3 · Grêmio 3.0 → 3.9 · Santos 2.8 → 2.3
