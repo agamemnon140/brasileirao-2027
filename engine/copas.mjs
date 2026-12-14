@@ -314,14 +314,20 @@ export function prepararCopa(comp, estado, cfg, reais = []) {
 // ------------------------------------------------------------------------ peças
 
 // O estado de uma temporada de copa em curso.
+const MATA_MATA = new Set(['oitavas', 'quartas', 'semi', 'final']);
 function abrir(prep, rnd, rndD, registrar) {
   const { n } = prep, at = Float64Array.from(prep.at0), df = Float64Array.from(prep.df0), alt = Float64Array.from(prep.alt0);
   for (const [i, cand] of prep.vagas) alt[i] = cand[Math.floor(rndD() * cand.length)];
   const A = prep.altitude, gols = A ? golsComAltitude(alt, prep.base, A.porKm, A.piso) : prep.base;
   const S = { prep, n, at, df, alt, gols, rnd, rndD, ev: {}, cruz: [], det: registrar ? { liga: [], fases: [], grupos: null } : null, cur: prep.unico ? prep.unico.abrir() : null };
-  // um confronto: `a` é quem manda o jogo único ou decide em casa
+  // um confronto: `a` é quem manda o jogo único ou decide em casa. `prep.ajusteMataMata`
+  // (opcional, força a mais no log por clube): soma-se só nos confrontos de oitavas em diante.
+  const mm = prep.ajusteMataMata || null;
   S.jogar = (a, b, tipo, fase, reais = null) => {
+    const k = mm && MATA_MATA.has(fase) && (mm[a] || mm[b]), guarda = k ? [at[a], df[a], at[b], df[b]] : null;
+    if (k) { at[a] *= Math.exp(mm[a]); df[a] *= Math.exp(-mm[a]); at[b] *= Math.exp(mm[b]); df[b] *= Math.exp(-mm[b]); }
     const c = confronto({ melhor: a, pior: b, tipo: tipo === 'idaVolta' ? 'idaVolta' : 'unico', at, df, gols: tipo === 'neutro' ? prep.neutro : gols, rnd, reais, registro: S.det?.fases, fase });
+    if (k) [at[a], df[a], at[b], df[b]] = guarda;
     S.cruz.push(c);
     return c;
   };
