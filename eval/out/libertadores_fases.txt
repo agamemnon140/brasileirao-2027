@@ -1,0 +1,45 @@
+O DEGRAU DOS DE FORA NA LIBERTADORES, UM NOS GRUPOS E OUTRO NO MATA-MATA
+
++0,00 / +0,00  (o motor no ar)
+               grupos 2022–26, classificados: BRA 28.3 → 31 [25 a 32] · ARG 18.3 → 21 [15 a 22] · outros 33.4 → 28 [29 a 38] FORA
+               confrontos 2022–26, os de fora passam (previsto → real): oitavas 5.8 → 5 de 20 · quartas 2.4 → 2.5 de 8 · semi 0.7 → 0 de 2 · contra BRA 6.4 → 6 de 22 · ARG 2.5 → 1.5 de 8
+               dez temporadas, oitavas BRA 52.0 → 61 [46 a 58] FORA · ARG 39.0 → 44 [33 a 45] · outros 69.0 → 55 [62 a 76] FORA
+               dez temporadas, quartas BRA 32.2 → 38 [26 a 38] · ARG 20.4 → 25 [15 a 26] · outros 27.3 → 17 [21 a 33] FORA
+               dez temporadas, semi    BRA 18.7 → 23 [14 a 23] · ARG 10.3 → 13 [6 a 15] · outros 11.0 → 4 [7 a 15] FORA
+               dez temporadas, final   BRA 10.6 → 14 [7 a 14] · ARG 5.1 → 6 [2 a 8] · outros 4.3 → 0 [2 a 7] FORA
+               título de 2027: BRA 59% · ARG 25% · outros 16% · Palmeiras 17.8%, Flamengo 16.7%, Boca Juniors 9.0%, River Plate 8.0%, Cruzeiro 7.4%, Fluminense 6.3%
+
+−0,10 / −0,10  Libertadores: 2022–25 +0.0018 [−0.0022; +0.0059] n=620 · anos 1/4 (−0.0047 +0.0053 +0.0021 +0.0042) · 2026 −0.0005 [−0.0078; +0.0072] n=155 · calib 1.42→2.04 pp · não adota (falha a, falha b, falha d)
+               mata-mata: 2022–25 +0.0040 [−0.0031; +0.0114] n=116 · anos 1/4 (−0.0057 +0.0017 +0.0055 +0.0145) · 2026 +0.0030 [−0.0128; +0.0191] n=29 · calib 2.65→2.54 pp · não adota (falha a, falha b, falha c)
+               prévia e grupos: 2022–25 +0.0012 [−0.0033; +0.0059] n=504 · anos 1/4 (−0.0045 +0.0062 +0.0014 +0.0019) · 2026 −0.0013 [−0.0097; +0.0069] n=126 · calib 1.78→2.42 pp · não adota (falha a, falha b, falha d)
+               grupos 2022–26, classificados: BRA 29.9 → 31 [27 a 33] · ARG 20.1 → 21 [16 a 23] · outros 30.1 → 28 [26 a 34]
+               confrontos 2022–26, os de fora passam (previsto → real): oitavas 4.8 → 5 de 20 · quartas 2.1 → 2.5 de 8 · semi 0.6 → 0 de 2 · contra BRA 5.3 → 6 de 22 · ARG 2.1 → 1.5 de 8
+               dez temporadas, oitavas BRA 55.7 → 61 [50 a 61] · ARG 43.0 → 44 [37 a 49] · outros 61.4 → 55 [54 a 68]
+               dez temporadas, quartas BRA 35.3 → 38 [29 a 41] · ARG 23.1 → 25 [18 a 29] · outros 21.6 → 17 [16 a 27]
+               dez temporadas, semi    BRA 20.6 → 23 [16 a 25] · ARG 11.7 → 13 [8 a 16] · outros 7.7 → 4 [4 a 12]
+               dez temporadas, final   BRA 11.6 → 14 [8 a 15] · ARG 5.7 → 6 [3 a 9] · outros 2.7 → 0 [0 a 5]
+               título de 2027: BRA 64% · ARG 28% · outros 9% · Palmeiras 18.4%, Flamengo 17.0%, Boca Juniors 9.3%, River Plate 8.7%, Cruzeiro 8.0%, Fluminense 7.1%
+
+−0,10 / −0,20  Libertadores: 2022–25 +0.0034 [−0.0013; +0.0082] n=620 · anos 1/4 (−0.0056 +0.0064 +0.0042 +0.0087) · 2026 +0.0007 [−0.0090; +0.0106] n=155 · calib 1.42→1.98 pp · não adota (falha a, falha b, falha c, falha d)
+               mata-mata: 2022–25 +0.0130 [−0.0029; +0.0297] n=116 · anos 1/4 (−0.0102 +0.0073 +0.0164 +0.0384) · 2026 +0.0094 [−0.0256; +0.0457] n=29 · calib 2.65→3.61 pp · não adota (falha a, falha b, falha c, falha d)
+               prévia e grupos: 2022–25 +0.0012 [−0.0033; +0.0059] n=504 · anos 1/4 (−0.0045 +0.0062 +0.0014 +0.0019) · 2026 −0.0013 [−0.0097; +0.0069] n=126 · calib 1.78→2.42 pp · não adota (falha a, falha b, falha d)
+               grupos 2022–26, classificados: BRA 29.9 → 31 [27 a 33] · ARG 20.1 → 21 [16 a 23] · outros 30.1 → 28 [26 a 34]
+               confrontos 2022–26, os de fora passam (previsto → real): oitavas 3.7 → 5 de 20 · quartas 1.6 → 2.5 de 8 · semi 0.4 → 0 de 2 · contra BRA 4.2 → 6 de 22 · ARG 1.6 → 1.5 de 8
+               dez temporadas, oitavas BRA 55.7 → 61 [50 a 61] · ARG 42.9 → 44 [37 a 49] · outros 61.4 → 55 [54 a 68]
+               dez temporadas, quartas BRA 36.5 → 38 [31 a 42] · ARG 24.1 → 25 [19 a 30] · outros 19.4 → 17 [14 a 25]
+               dez temporadas, semi    BRA 21.5 → 23 [17 a 26] · ARG 12.4 → 13 [8 a 17] · outros 6.1 → 4 [3 a 10]
+               dez temporadas, final   BRA 12.1 → 14 [9 a 15] · ARG 6.1 → 6 [3 a 9] · outros 1.8 → 0 [0 a 4]
+               título de 2027: BRA 65% · ARG 29% · outros 5% · Palmeiras 18.8%, Flamengo 18.0%, Boca Juniors 10.1%, River Plate 8.7%, Cruzeiro 8.1%, Fluminense 7.3%
+
+−0,10 / −0,30  Libertadores: 2022–25 +0.0057 [−0.0002; +0.0118] n=620 · anos 1/4 (−0.0058 +0.0080 +0.0067 +0.0140) · 2026 +0.0026 [−0.0101; +0.0154] n=155 · calib 1.42→2.44 pp · não adota (falha a, falha b, falha c, falha d)
+               mata-mata: 2022–25 +0.0253 [+0.0005; +0.0515] n=116 · anos 1/4 (−0.0114 +0.0159 +0.0301 +0.0666) · 2026 +0.0195 [−0.0346; +0.0754] n=29 · calib 2.65→6.15 pp · não adota (falha a, falha b, falha c, falha d)
+               prévia e grupos: 2022–25 +0.0012 [−0.0033; +0.0059] n=504 · anos 1/4 (−0.0045 +0.0062 +0.0014 +0.0019) · 2026 −0.0013 [−0.0097; +0.0069] n=126 · calib 1.78→2.42 pp · não adota (falha a, falha b, falha d)
+               grupos 2022–26, classificados: BRA 29.9 → 31 [27 a 33] · ARG 20.1 → 21 [16 a 23] · outros 30.1 → 28 [26 a 34]
+               confrontos 2022–26, os de fora passam (previsto → real): oitavas 2.8 → 5 de 20 · quartas 1.3 → 2.5 de 8 · semi 0.3 → 0 de 2 · contra BRA 3.3 → 6 de 22 · ARG 1.2 → 1.5 de 8
+               dez temporadas, oitavas BRA 55.8 → 61 [50 a 61] · ARG 43.0 → 44 [37 a 49] · outros 61.1 → 55 [54 a 68]
+               dez temporadas, quartas BRA 37.8 → 38 [32 a 43] · ARG 24.8 → 25 [19 a 30] · outros 17.4 → 17 [12 a 23]
+               dez temporadas, semi    BRA 22.4 → 23 [18 a 27] · ARG 12.9 → 13 [9 a 17] · outros 4.6 → 4 [2 a 8]
+               dez temporadas, final   BRA 12.6 → 14 [9 a 16] · ARG 6.3 → 6 [3 a 10] · outros 1.2 → 0 [0 a 3]
+               título de 2027: BRA 68% · ARG 30% · outros 3% · Palmeiras 19.7%, Flamengo 17.9%, Boca Juniors 10.3%, River Plate 8.9%, Cruzeiro 8.8%, Fluminense 7.4%
+
+Veredito da candidata do dono (−0,10 / −0,20): J1 não · J2 passa · J3 passa → não entra

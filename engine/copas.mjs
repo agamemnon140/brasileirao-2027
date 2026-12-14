@@ -257,6 +257,11 @@ export function prepararCopa(comp, estado, cfg, reais = []) {
   const ind = v => (Array.isArray(v) ? v.map(t => idx[t]) : Object.fromEntries(Object.entries(v).map(([k, l]) => [k, l.map(t => idx[t])])));
   const E = Object.fromEntries(Object.entries(comp.entradas).map(([k, v]) => [k, ind(v)]));
   const pais = times.map(t => C[t].pais || 'BRA');
+  // Libertadores: o clube de fora do Brasil e da Argentina joga a copa com o degrau a mais dela
+  // (comp.degrauForaBrArg, negativo; decisão de 14/12/2026). Vale também na Libertadores que a
+  // Sul-Americana simula para saber quem desce, porque ela é preparada daqui.
+  const dg = comp.degrauForaBrArg || 0;
+  if (dg) for (let i = 0; i < n; i++) if (pais[i] !== 'BRA' && pais[i] !== 'ARG') { at0[i] *= Math.exp(dg); df0[i] *= Math.exp(-dg); }
   // casa de quem ainda é vaga: sorteada a cada temporada entre as casas dos clubes do país
   const A = comp.altitude || null, casasDe = t => (A && C[t].vaga && C[t].pais ? A.casas[C[t].pais] : null);
   const alt0 = Float64Array.from(times, t => C[t].alt ?? (casasDe(t) ? mediana(casasDe(t)) : 0));
@@ -314,14 +319,20 @@ export function prepararCopa(comp, estado, cfg, reais = []) {
 // ------------------------------------------------------------------------ peças
 
 // O estado de uma temporada de copa em curso.
+const MATA_MATA = new Set(['oitavas', 'quartas', 'semi', 'final']);
 function abrir(prep, rnd, rndD, registrar) {
   const { n } = prep, at = Float64Array.from(prep.at0), df = Float64Array.from(prep.df0), alt = Float64Array.from(prep.alt0);
   for (const [i, cand] of prep.vagas) alt[i] = cand[Math.floor(rndD() * cand.length)];
   const A = prep.altitude, gols = A ? golsComAltitude(alt, prep.base, A.porKm, A.piso) : prep.base;
   const S = { prep, n, at, df, alt, gols, rnd, rndD, ev: {}, cruz: [], det: registrar ? { liga: [], fases: [], grupos: null } : null, cur: prep.unico ? prep.unico.abrir() : null };
-  // um confronto: `a` é quem manda o jogo único ou decide em casa
+  // um confronto: `a` é quem manda o jogo único ou decide em casa. `prep.ajusteMataMata`
+  // (opcional, força a mais no log por clube): soma-se só nos confrontos de oitavas em diante.
+  const mm = prep.ajusteMataMata || null;
   S.jogar = (a, b, tipo, fase, reais = null) => {
+    const k = mm && MATA_MATA.has(fase) && (mm[a] || mm[b]), guarda = k ? [at[a], df[a], at[b], df[b]] : null;
+    if (k) { at[a] *= Math.exp(mm[a]); df[a] *= Math.exp(-mm[a]); at[b] *= Math.exp(mm[b]); df[b] *= Math.exp(-mm[b]); }
     const c = confronto({ melhor: a, pior: b, tipo: tipo === 'idaVolta' ? 'idaVolta' : 'unico', at, df, gols: tipo === 'neutro' ? prep.neutro : gols, rnd, reais, registro: S.det?.fases, fase });
+    if (k) [at[a], df[a], at[b], df[b]] = guarda;
     S.cruz.push(c);
     return c;
   };

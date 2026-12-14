@@ -1,0 +1,78 @@
+O DEGRAU DO ESTRANGEIRO DIFERENTE EM CADA COPA
+
+motor no ar     κ 0.164 · ARG −0.215 · ECU −0.450 · COL −0.361 · BOL −0.888
+C1 (Argentina)  Argentina, Libertadores − Sul-Americana +0.040 ± 0.059 · κ 0.165 · ARG −0.214 · ECU −0.451 · COL −0.361 · BOL −0.889
+C2 (outros)     outros +0.007 ± 0.046 · κ 0.164 · ARG −0.214 · ECU −0.449 · COL −0.360 · BOL −0.888
+C3 (as duas)    Argentina, Libertadores − Sul-Americana +0.063 ± 0.069 · outros +0.033 ± 0.054 · κ 0.162 · ARG −0.211 · ECU −0.448 · COL −0.360 · BOL −0.887
+
+E1. Jogo a jogo, contra o motor no ar (cada ano previsto com os outros):
+  C1 (Argentina)  jogos continentais: 2022–25 +0.0004 [−0.0001; +0.0009] n=1248 · anos 1/4 (+0.0013 +0.0001 −0.0001 +0.0002) · 2026 +0.0006 [−0.0001; +0.0012] n=312 · calib 1.01→0.87 pp · não adota (falha a, falha b, falha c)
+  C1 (Argentina)  Libertadores: 2022–25 +0.0005 [−0.0002; +0.0013] n=620 · anos 2/4 (+0.0020 +0.0002 −0.0001 −0.0001) · 2026 +0.0005 [−0.0004; +0.0014] n=155 · calib 1.42→1.81 pp · não adota (falha a, falha b, falha c)
+  C1 (Argentina)  Sul-Americana: 2022–25 +0.0002 [−0.0004; +0.0009] n=628 · anos 1/4 (+0.0007 +0.0001 −0.0001 +0.0004) · 2026 +0.0006 [−0.0002; +0.0014] n=157 · calib 2.28→2.12 pp · não adota (falha a, falha b, falha c)
+  C1 (Argentina)  fase de grupos: 2022–25 +0.0005 [−0.0002; +0.0012] n=768 · anos 2/4 (+0.0017 −0.0000 −0.0000 +0.0003) · 2026 +0.0008 [+0.0000; +0.0016] n=192 · calib 1.36→1.25 pp · não adota (falha a, falha b, falha c)
+  C1 (Argentina)  mata-mata: 2022–25 +0.0003 [−0.0006; +0.0012] n=280 · anos 1/4 (+0.0011 +0.0005 −0.0004 +0.0002) · 2026 +0.0001 [−0.0012; +0.0015] n=74 · calib 3.24→2.17 pp · não adota (falha a, falha b, falha c)
+  C2 (outros)     jogos continentais: 2022–25 +0.0007 [−0.0002; +0.0015] n=1248 · anos 1/4 (+0.0011 +0.0004 −0.0006 +0.0018) · 2026 +0.0006 [−0.0004; +0.0016] n=312 · calib 1.01→1.04 pp · não adota (falha a, falha b, falha c)
+  C2 (outros)     Libertadores: 2022–25 +0.0004 [−0.0007; +0.0015] n=620 · anos 1/4 (+0.0019 +0.0004 +0.0001 −0.0008) · 2026 +0.0002 [−0.0012; +0.0015] n=155 · calib 1.42→1.73 pp · não adota (falha a, falha b, falha c)
+  C2 (outros)     Sul-Americana: 2022–25 +0.0009 [−0.0003; +0.0021] n=628 · anos 1/4 (+0.0002 +0.0005 −0.0013 +0.0043) · 2026 +0.0009 [−0.0006; +0.0024] n=157 · calib 2.28→2.35 pp · não adota (falha a, falha b, falha c)
+  C2 (outros)     fase de grupos: 2022–25 +0.0009 [−0.0002; +0.0019] n=768 · anos 1/4 (+0.0005 +0.0005 −0.0002 +0.0027) · 2026 +0.0012 [−0.0001; +0.0026] n=192 · calib 1.36→0.79 pp · não adota (falha a, falha b, falha c)
+  C2 (outros)     mata-mata: 2022–25 +0.0008 [−0.0009; +0.0027] n=280 · anos 1/4 (+0.0031 +0.0001 −0.0009 +0.0015) · 2026 −0.0000 [−0.0021; +0.0022] n=74 · calib 3.24→2.10 pp · não adota (falha a, falha b)
+  C3 (as duas)    jogos continentais: 2022–25 +0.0008 [−0.0000; +0.0016] n=1248 · anos 1/4 (+0.0015 +0.0004 −0.0006 +0.0018) · 2026 +0.0006 [−0.0004; +0.0016] n=312 · calib 1.01→1.03 pp · não adota (falha a, falha b, falha c)
+  C3 (as duas)    Libertadores: 2022–25 +0.0006 [−0.0006; +0.0017] n=620 · anos 1/4 (+0.0025 +0.0004 +0.0003 −0.0008) · 2026 +0.0002 [−0.0012; +0.0015] n=155 · calib 1.42→1.75 pp · não adota (falha a, falha b, falha c)
+  C3 (as duas)    Sul-Americana: 2022–25 +0.0010 [−0.0002; +0.0021] n=628 · anos 1/4 (+0.0005 +0.0005 −0.0014 +0.0044) · 2026 +0.0009 [−0.0006; +0.0024] n=157 · calib 2.28→2.57 pp · não adota (falha a, falha b, falha c)
+  C3 (as duas)    fase de grupos: 2022–25 +0.0011 [−0.0000; +0.0022] n=768 · anos 1/4 (+0.0014 +0.0004 −0.0002 +0.0027) · 2026 +0.0013 [−0.0001; +0.0026] n=192 · calib 1.36→0.90 pp · não adota (falha a, falha b, falha c)
+  C3 (as duas)    mata-mata: 2022–25 +0.0009 [−0.0008; +0.0027] n=280 · anos 1/4 (+0.0027 +0.0002 −0.0004 +0.0015) · 2026 −0.0000 [−0.0021; +0.0022] n=74 · calib 3.24→2.53 pp · não adota (falha a, falha b)
+
+E2. Fase de grupos de 2022–2026, fora da amostra: pontos por jogo (previsto → feito) e classificados (cada grupo simulado 4.000 vezes com as chances jogo a jogo):
+  ao lado, motor no ar, Libertadores: classificados pela ordem de favoritismo no grupo (n · previsto → real)
+     1º favorito: BRA n=24 21.1 → 24 · ARG n=9 7.7 → 8 · outros n=7 5.1 → 4
+     2º favorito: BRA n=10 6.8 → 7 · ARG n=11 7.4 → 8 · outros n=19 11.4 → 11
+     3º favorito: BRA n=1 0.4 → 0 · ARG n=6 2.6 → 3 · outros n=33 11.6 → 9
+     4º favorito: BRA n=0 0.0 → 0 · ARG n=2 0.7 → 2 · outros n=38 5.2 → 4
+  motor no ar     Libertadores  BRA 1.86 → 1.88 pts, 28.3 → 31 [25 a 32] · ARG 1.62 → 1.77 pts, 18.3 → 21 [15 a 22] · outros 1.14 → 1.09 pts, 33.4 → 28 [29 a 38] FORA
+  motor no ar     Sul-Americana BRA 1.88 → 1.87 pts, 29.0 → 30 [25 a 32] · ARG 1.69 → 1.60 pts, 21.8 → 19 [18 a 25] · outros 1.10 → 1.10 pts, 29.2 → 31 [25 a 34]
+  C1 (Argentina)  Libertadores  BRA 1.86 → 1.88 pts, 28.4 → 31 [25 a 32] · ARG 1.60 → 1.77 pts, 18.0 → 21 [14 a 22] · outros 1.15 → 1.09 pts, 33.7 → 28 [29 a 38] FORA
+  C1 (Argentina)  Sul-Americana BRA 1.88 → 1.87 pts, 28.9 → 30 [25 a 32] · ARG 1.70 → 1.60 pts, 22.1 → 19 [18 a 26] · outros 1.09 → 1.10 pts, 29.0 → 31 [25 a 33]
+  C2 (outros)     Libertadores  BRA 1.84 → 1.88 pts, 28.0 → 31 [24 a 31] · ARG 1.60 → 1.77 pts, 18.0 → 21 [14 a 22] · outros 1.15 → 1.09 pts, 34.0 → 28 [29 a 39] FORA
+  C2 (outros)     Sul-Americana BRA 1.90 → 1.87 pts, 29.2 → 30 [26 a 32] · ARG 1.70 → 1.60 pts, 22.2 → 19 [18 a 26] · outros 1.09 → 1.10 pts, 28.6 → 31 [24 a 33]
+  C3 (as duas)    Libertadores  BRA 1.84 → 1.88 pts, 28.0 → 31 [24 a 32] · ARG 1.60 → 1.77 pts, 17.9 → 21 [14 a 22] · outros 1.15 → 1.09 pts, 34.0 → 28 [30 a 39] FORA
+  C3 (as duas)    Sul-Americana BRA 1.90 → 1.87 pts, 29.4 → 30 [26 a 32] · ARG 1.70 → 1.60 pts, 22.1 → 19 [18 a 26] · outros 1.09 → 1.10 pts, 28.5 → 31 [24 a 33]
+
+E3. Dez temporadas, o campo de 2027 sorteado 20.000 vezes contra 2017–2026 (previsto → real [faixa de 90%]); a semifinal decide, oitavas e quartas ao lado:
+  motor no ar     Libertadores  oitavas BRA 52.0 → 61 [46 a 58] FORA · ARG 39.0 → 44 [33 a 45] · outros 69.0 → 55 [62 a 76] FORA
+  motor no ar     Libertadores  quartas BRA 32.2 → 38 [26 a 38] · ARG 20.4 → 25 [15 a 26] · outros 27.3 → 17 [21 a 33] FORA
+  motor no ar     Libertadores  semi    BRA 18.7 → 23 [14 a 23] · ARG 10.3 → 13 [6 a 15] · outros 11.0 → 4 [7 a 15] FORA
+                                título de 2027: BRA 59% · ARG 25% · outros 16%
+  motor no ar     Sul-Americana oitavas BRA 47.9 → 45 [41 a 55] · ARG 41.0 → 38 [34 a 48] · outros 71.1 → 77 [63 a 80]
+  motor no ar     Sul-Americana quartas BRA 27.4 → 32 [21 a 34] · ARG 22.4 → 16 [17 a 28] FORA · outros 30.2 → 32 [24 a 37]
+  motor no ar     Sul-Americana semi    BRA 15.1 → 16 [10 a 20] · ARG 11.9 → 10 [8 a 16] · outros 13.0 → 14 [8 a 18]
+                                título de 2027: BRA 43% · ARG 34% · outros 23%
+  C1 (Argentina)  Libertadores  oitavas BRA 51.6 → 61 [46 a 57] FORA · ARG 40.1 → 44 [34 a 46] · outros 68.3 → 55 [61 a 76] FORA
+  C1 (Argentina)  Libertadores  quartas BRA 31.8 → 38 [26 a 38] · ARG 21.5 → 25 [16 a 27] · outros 26.8 → 17 [21 a 33] FORA
+  C1 (Argentina)  Libertadores  semi    BRA 18.4 → 23 [14 a 23] · ARG 11.0 → 13 [7 a 15] · outros 10.6 → 4 [6 a 15] FORA
+                                título de 2027: BRA 57% · ARG 28% · outros 15%
+  C1 (Argentina)  Sul-Americana oitavas BRA 48.0 → 45 [41 a 55] · ARG 39.9 → 38 [33 a 47] · outros 72.1 → 77 [64 a 81]
+  C1 (Argentina)  Sul-Americana quartas BRA 27.8 → 32 [22 a 34] · ARG 21.4 → 16 [16 a 27] · outros 30.8 → 32 [24 a 38]
+  C1 (Argentina)  Sul-Americana semi    BRA 15.3 → 16 [11 a 20] · ARG 11.3 → 10 [7 a 16] · outros 13.4 → 14 [9 a 18]
+                                título de 2027: BRA 45% · ARG 31% · outros 24%
+  C2 (outros)     Libertadores  oitavas BRA 51.8 → 61 [46 a 58] FORA · ARG 38.9 → 44 [33 a 45] · outros 69.3 → 55 [62 a 77] FORA
+  C2 (outros)     Libertadores  quartas BRA 32.0 → 38 [26 a 38] · ARG 20.4 → 25 [15 a 26] · outros 27.6 → 17 [22 a 34] FORA
+  C2 (outros)     Libertadores  semi    BRA 18.5 → 23 [14 a 23] · ARG 10.4 → 13 [6 a 15] · outros 11.2 → 4 [7 a 16] FORA
+                                título de 2027: BRA 59% · ARG 25% · outros 16%
+  C2 (outros)     Sul-Americana oitavas BRA 47.8 → 45 [41 a 55] · ARG 41.2 → 38 [34 a 48] · outros 71.0 → 77 [63 a 79]
+  C2 (outros)     Sul-Americana quartas BRA 27.4 → 32 [21 a 34] · ARG 22.5 → 16 [17 a 28] FORA · outros 30.1 → 32 [24 a 37]
+  C2 (outros)     Sul-Americana semi    BRA 15.1 → 16 [10 a 20] · ARG 12.1 → 10 [8 a 17] · outros 12.9 → 14 [8 a 18]
+                                título de 2027: BRA 44% · ARG 35% · outros 22%
+  C3 (as duas)    Libertadores  oitavas BRA 50.8 → 61 [45 a 57] FORA · ARG 40.1 → 44 [34 a 46] · outros 69.1 → 55 [62 a 76] FORA
+  C3 (as duas)    Libertadores  quartas BRA 31.0 → 38 [25 a 37] FORA · ARG 21.5 → 25 [16 a 27] · outros 27.5 → 17 [21 a 34] FORA
+  C3 (as duas)    Libertadores  semi    BRA 17.8 → 23 [13 a 22] FORA · ARG 11.1 → 13 [7 a 15] · outros 11.1 → 4 [7 a 16] FORA
+                                título de 2027: BRA 56% · ARG 28% · outros 16%
+  C3 (as duas)    Sul-Americana oitavas BRA 48.6 → 45 [41 a 56] · ARG 40.1 → 38 [33 a 47] · outros 71.3 → 77 [63 a 80]
+  C3 (as duas)    Sul-Americana quartas BRA 28.4 → 32 [22 a 35] · ARG 21.5 → 16 [16 a 27] · outros 30.1 → 32 [24 a 37]
+  C3 (as duas)    Sul-Americana semi    BRA 15.8 → 16 [11 a 21] · ARG 11.3 → 10 [7 a 16] · outros 12.9 → 14 [8 a 18]
+                                título de 2027: BRA 46% · ARG 32% · outros 22%
+
+Veredito pela régua:
+  C1 (Argentina)  E1 não · E2 não · E3 passa → não passa
+  C2 (outros)     E1 não · E2 não · E3 passa → não passa
+  C3 (as duas)    E1 não · E2 não · E3 não → não passa
+  → nenhuma entra

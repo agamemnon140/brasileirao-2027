@@ -1,0 +1,1043 @@
+{
+ "formas": {
+  "+0,00 / +0,00": {
+   "dez": {
+    "oitavas": {
+     "BRA": {
+      "previsto": 52,
+      "real": 61,
+      "faixa": [
+       46,
+       58
+      ],
+      "dentro": false
+     },
+     "ARG": {
+      "previsto": 39,
+      "real": 44,
+      "faixa": [
+       33,
+       45
+      ],
+      "dentro": true
+     },
+     "outros": {
+      "previsto": 69,
+      "real": 55,
+      "faixa": [
+       62,
+       76
+      ],
+      "dentro": false
+     }
+    },
+    "quartas": {
+     "BRA": {
+      "previsto": 32.2,
+      "real": 38,
+      "faixa": [
+       26,
+       38
+      ],
+      "dentro": true
+     },
+     "ARG": {
+      "previsto": 20.4,
+      "real": 25,
+      "faixa": [
+       15,
+       26
+      ],
+      "dentro": true
+     },
+     "outros": {
+      "previsto": 27.3,
+      "real": 17,
+      "faixa": [
+       21,
+       33
+      ],
+      "dentro": false
+     }
+    },
+    "semi": {
+     "BRA": {
+      "previsto": 18.7,
+      "real": 23,
+      "faixa": [
+       14,
+       23
+      ],
+      "dentro": true
+     },
+     "ARG": {
+      "previsto": 10.3,
+      "real": 13,
+      "faixa": [
+       6,
+       15
+      ],
+      "dentro": true
+     },
+     "outros": {
+      "previsto": 11,
+      "real": 4,
+      "faixa": [
+       7,
+       15
+      ],
+      "dentro": false
+     }
+    },
+    "final": {
+     "BRA": {
+      "previsto": 10.6,
+      "real": 14,
+      "faixa": [
+       7,
+       14
+      ],
+      "dentro": true
+     },
+     "ARG": {
+      "previsto": 5.1,
+      "real": 6,
+      "faixa": [
+       2,
+       8
+      ],
+      "dentro": true
+     },
+     "outros": {
+      "previsto": 4.3,
+      "real": 0,
+      "faixa": [
+       2,
+       7
+      ],
+      "dentro": false
+     }
+    },
+    "titulos2027": {
+     "BRA": 0.591,
+     "ARG": 0.252,
+     "outros": 0.157
+    },
+    "clubes2027": [
+     [
+      "Palmeiras",
+      0.178
+     ],
+     [
+      "Flamengo",
+      0.167
+     ],
+     [
+      "Boca Juniors",
+      0.09
+     ],
+     [
+      "River Plate",
+      0.08
+     ],
+     [
+      "Cruzeiro",
+      0.074
+     ],
+     [
+      "Fluminense",
+      0.063
+     ],
+     [
+      "Bahia",
+      0.04
+     ],
+     [
+      "Independiente del Valle",
+      0.034
+     ],
+     [
+      "Grêmio",
+      0.034
+     ],
+     [
+      "Rosario Central",
+      0.026
+     ]
+    ]
+   },
+   "J2": {
+    "BRA": {
+     "previsto": 28.3,
+     "real": 31,
+     "faixa": [
+      25,
+      32
+     ],
+     "dentro": true
+    },
+    "ARG": {
+     "previsto": 18.3,
+     "real": 21,
+     "faixa": [
+      15,
+      22
+     ],
+     "dentro": true
+    },
+    "outros": {
+     "previsto": 33.4,
+     "real": 28,
+     "faixa": [
+      29,
+      38
+     ],
+     "dentro": false
+    }
+   },
+   "confrontos": {
+    "porFase": {
+     "oitavas": {
+      "n": 20,
+      "previsto": 5.8,
+      "real": 5
+     },
+     "quartas": {
+      "n": 8,
+      "previsto": 2.4,
+      "real": 2.5
+     },
+     "semi": {
+      "n": 2,
+      "previsto": 0.7,
+      "real": 0
+     }
+    },
+    "porAdversario": {
+     "BRA": {
+      "n": 22,
+      "previsto": 6.4,
+      "real": 6
+     },
+     "ARG": {
+      "n": 8,
+      "previsto": 2.5,
+      "real": 1.5
+     }
+    }
+   },
+   "J2passa": false,
+   "J3passa": false
+  },
+  "−0,10 / −0,10": {
+   "dez": {
+    "oitavas": {
+     "BRA": {
+      "previsto": 55.7,
+      "real": 61,
+      "faixa": [
+       50,
+       61
+      ],
+      "dentro": true
+     },
+     "ARG": {
+      "previsto": 43,
+      "real": 44,
+      "faixa": [
+       37,
+       49
+      ],
+      "dentro": true
+     },
+     "outros": {
+      "previsto": 61.4,
+      "real": 55,
+      "faixa": [
+       54,
+       68
+      ],
+      "dentro": true
+     }
+    },
+    "quartas": {
+     "BRA": {
+      "previsto": 35.3,
+      "real": 38,
+      "faixa": [
+       29,
+       41
+      ],
+      "dentro": true
+     },
+     "ARG": {
+      "previsto": 23.1,
+      "real": 25,
+      "faixa": [
+       18,
+       29
+      ],
+      "dentro": true
+     },
+     "outros": {
+      "previsto": 21.6,
+      "real": 17,
+      "faixa": [
+       16,
+       27
+      ],
+      "dentro": true
+     }
+    },
+    "semi": {
+     "BRA": {
+      "previsto": 20.6,
+      "real": 23,
+      "faixa": [
+       16,
+       25
+      ],
+      "dentro": true
+     },
+     "ARG": {
+      "previsto": 11.7,
+      "real": 13,
+      "faixa": [
+       8,
+       16
+      ],
+      "dentro": true
+     },
+     "outros": {
+      "previsto": 7.7,
+      "real": 4,
+      "faixa": [
+       4,
+       12
+      ],
+      "dentro": true
+     }
+    },
+    "final": {
+     "BRA": {
+      "previsto": 11.6,
+      "real": 14,
+      "faixa": [
+       8,
+       15
+      ],
+      "dentro": true
+     },
+     "ARG": {
+      "previsto": 5.7,
+      "real": 6,
+      "faixa": [
+       3,
+       9
+      ],
+      "dentro": true
+     },
+     "outros": {
+      "previsto": 2.7,
+      "real": 0,
+      "faixa": [
+       0,
+       5
+      ],
+      "dentro": true
+     }
+    },
+    "titulos2027": {
+     "BRA": 0.636,
+     "ARG": 0.277,
+     "outros": 0.087
+    },
+    "clubes2027": [
+     [
+      "Palmeiras",
+      0.184
+     ],
+     [
+      "Flamengo",
+      0.17
+     ],
+     [
+      "Boca Juniors",
+      0.093
+     ],
+     [
+      "River Plate",
+      0.087
+     ],
+     [
+      "Cruzeiro",
+      0.08
+     ],
+     [
+      "Fluminense",
+      0.071
+     ],
+     [
+      "Bahia",
+      0.046
+     ],
+     [
+      "Grêmio",
+      0.04
+     ],
+     [
+      "Rosario Central",
+      0.031
+     ],
+     [
+      "Athletico-PR",
+      0.023
+     ]
+    ]
+   },
+   "J1": {
+    "agregado": {
+     "n": 620,
+     "media": 0.0017560698284482476,
+     "lo": -0.0021612529175791696,
+     "hi": 0.005910639752783966
+    },
+    "confirma": {
+     "n": 155,
+     "media": -0.0004961238024401497,
+     "lo": -0.007833120582691018,
+     "hi": 0.007185726138817021
+    },
+    "eceBase": 0.014231544088707446,
+    "eceCand": 0.02035535110669506,
+    "passa": false,
+    "mataMata": {
+     "agregado": {
+      "n": 116,
+      "media": 0.00399237391839449,
+      "lo": -0.00312917730298437,
+      "hi": 0.011419615036591169
+     },
+     "confirma": {
+      "n": 29,
+      "media": 0.002972004276187294,
+      "lo": -0.012806512927561202,
+      "hi": 0.019090219975811548
+     }
+    },
+    "antes": {
+     "agregado": {
+      "n": 504,
+      "media": 0.0012413649188574465,
+      "lo": -0.0032958004003347495,
+      "hi": 0.005905016518964048
+     }
+    }
+   },
+   "J2": {
+    "BRA": {
+     "previsto": 29.9,
+     "real": 31,
+     "faixa": [
+      27,
+      33
+     ],
+     "dentro": true
+    },
+    "ARG": {
+     "previsto": 20.1,
+     "real": 21,
+     "faixa": [
+      16,
+      23
+     ],
+     "dentro": true
+    },
+    "outros": {
+     "previsto": 30.1,
+     "real": 28,
+     "faixa": [
+      26,
+      34
+     ],
+     "dentro": true
+    }
+   },
+   "confrontos": {
+    "porFase": {
+     "oitavas": {
+      "n": 20,
+      "previsto": 4.8,
+      "real": 5
+     },
+     "quartas": {
+      "n": 8,
+      "previsto": 2.1,
+      "real": 2.5
+     },
+     "semi": {
+      "n": 2,
+      "previsto": 0.6,
+      "real": 0
+     }
+    },
+    "porAdversario": {
+     "BRA": {
+      "n": 22,
+      "previsto": 5.3,
+      "real": 6
+     },
+     "ARG": {
+      "n": 8,
+      "previsto": 2.1,
+      "real": 1.5
+     }
+    }
+   },
+   "J2passa": true,
+   "J3passa": true
+  },
+  "−0,10 / −0,20": {
+   "dez": {
+    "oitavas": {
+     "BRA": {
+      "previsto": 55.7,
+      "real": 61,
+      "faixa": [
+       50,
+       61
+      ],
+      "dentro": true
+     },
+     "ARG": {
+      "previsto": 42.9,
+      "real": 44,
+      "faixa": [
+       37,
+       49
+      ],
+      "dentro": true
+     },
+     "outros": {
+      "previsto": 61.4,
+      "real": 55,
+      "faixa": [
+       54,
+       68
+      ],
+      "dentro": true
+     }
+    },
+    "quartas": {
+     "BRA": {
+      "previsto": 36.5,
+      "real": 38,
+      "faixa": [
+       31,
+       42
+      ],
+      "dentro": true
+     },
+     "ARG": {
+      "previsto": 24.1,
+      "real": 25,
+      "faixa": [
+       19,
+       30
+      ],
+      "dentro": true
+     },
+     "outros": {
+      "previsto": 19.4,
+      "real": 17,
+      "faixa": [
+       14,
+       25
+      ],
+      "dentro": true
+     }
+    },
+    "semi": {
+     "BRA": {
+      "previsto": 21.5,
+      "real": 23,
+      "faixa": [
+       17,
+       26
+      ],
+      "dentro": true
+     },
+     "ARG": {
+      "previsto": 12.4,
+      "real": 13,
+      "faixa": [
+       8,
+       17
+      ],
+      "dentro": true
+     },
+     "outros": {
+      "previsto": 6.1,
+      "real": 4,
+      "faixa": [
+       3,
+       10
+      ],
+      "dentro": true
+     }
+    },
+    "final": {
+     "BRA": {
+      "previsto": 12.1,
+      "real": 14,
+      "faixa": [
+       9,
+       15
+      ],
+      "dentro": true
+     },
+     "ARG": {
+      "previsto": 6.1,
+      "real": 6,
+      "faixa": [
+       3,
+       9
+      ],
+      "dentro": true
+     },
+     "outros": {
+      "previsto": 1.8,
+      "real": 0,
+      "faixa": [
+       0,
+       4
+      ],
+      "dentro": true
+     }
+    },
+    "titulos2027": {
+     "BRA": 0.654,
+     "ARG": 0.293,
+     "outros": 0.054
+    },
+    "clubes2027": [
+     [
+      "Palmeiras",
+      0.188
+     ],
+     [
+      "Flamengo",
+      0.18
+     ],
+     [
+      "Boca Juniors",
+      0.101
+     ],
+     [
+      "River Plate",
+      0.087
+     ],
+     [
+      "Cruzeiro",
+      0.081
+     ],
+     [
+      "Fluminense",
+      0.073
+     ],
+     [
+      "Bahia",
+      0.046
+     ],
+     [
+      "Grêmio",
+      0.042
+     ],
+     [
+      "Rosario Central",
+      0.034
+     ],
+     [
+      "Argentinos Juniors",
+      0.024
+     ]
+    ]
+   },
+   "J1": {
+    "agregado": {
+     "n": 620,
+     "media": 0.0034407254928926828,
+     "lo": -0.0013095586155196111,
+     "hi": 0.008241766501344226
+    },
+    "confirma": {
+     "n": 155,
+     "media": 0.0007127037960655098,
+     "lo": -0.008953259257014097,
+     "hi": 0.010613152774527216
+    },
+    "eceBase": 0.014231544088707446,
+    "eceCand": 0.01984338073822868,
+    "passa": false,
+    "mataMata": {
+     "agregado": {
+      "n": 116,
+      "media": 0.012996567986976796,
+      "lo": -0.002937503069297859,
+      "hi": 0.029731088787415087
+     },
+     "confirma": {
+      "n": 29,
+      "media": 0.009432979371648576,
+      "lo": -0.025593513534358743,
+      "hi": 0.04574641494595538
+     }
+    },
+    "antes": {
+     "agregado": {
+      "n": 504,
+      "media": 0.0012413649188574465,
+      "lo": -0.0032958004003347495,
+      "hi": 0.005905016518964048
+     }
+    }
+   },
+   "J2": {
+    "BRA": {
+     "previsto": 29.9,
+     "real": 31,
+     "faixa": [
+      27,
+      33
+     ],
+     "dentro": true
+    },
+    "ARG": {
+     "previsto": 20.1,
+     "real": 21,
+     "faixa": [
+      16,
+      23
+     ],
+     "dentro": true
+    },
+    "outros": {
+     "previsto": 30.1,
+     "real": 28,
+     "faixa": [
+      26,
+      34
+     ],
+     "dentro": true
+    }
+   },
+   "confrontos": {
+    "porFase": {
+     "oitavas": {
+      "n": 20,
+      "previsto": 3.7,
+      "real": 5
+     },
+     "quartas": {
+      "n": 8,
+      "previsto": 1.6,
+      "real": 2.5
+     },
+     "semi": {
+      "n": 2,
+      "previsto": 0.4,
+      "real": 0
+     }
+    },
+    "porAdversario": {
+     "BRA": {
+      "n": 22,
+      "previsto": 4.2,
+      "real": 6
+     },
+     "ARG": {
+      "n": 8,
+      "previsto": 1.6,
+      "real": 1.5
+     }
+    }
+   },
+   "J2passa": true,
+   "J3passa": true
+  },
+  "−0,10 / −0,30": {
+   "dez": {
+    "oitavas": {
+     "BRA": {
+      "previsto": 55.8,
+      "real": 61,
+      "faixa": [
+       50,
+       61
+      ],
+      "dentro": true
+     },
+     "ARG": {
+      "previsto": 43,
+      "real": 44,
+      "faixa": [
+       37,
+       49
+      ],
+      "dentro": true
+     },
+     "outros": {
+      "previsto": 61.1,
+      "real": 55,
+      "faixa": [
+       54,
+       68
+      ],
+      "dentro": true
+     }
+    },
+    "quartas": {
+     "BRA": {
+      "previsto": 37.8,
+      "real": 38,
+      "faixa": [
+       32,
+       43
+      ],
+      "dentro": true
+     },
+     "ARG": {
+      "previsto": 24.8,
+      "real": 25,
+      "faixa": [
+       19,
+       30
+      ],
+      "dentro": true
+     },
+     "outros": {
+      "previsto": 17.4,
+      "real": 17,
+      "faixa": [
+       12,
+       23
+      ],
+      "dentro": true
+     }
+    },
+    "semi": {
+     "BRA": {
+      "previsto": 22.4,
+      "real": 23,
+      "faixa": [
+       18,
+       27
+      ],
+      "dentro": true
+     },
+     "ARG": {
+      "previsto": 12.9,
+      "real": 13,
+      "faixa": [
+       9,
+       17
+      ],
+      "dentro": true
+     },
+     "outros": {
+      "previsto": 4.6,
+      "real": 4,
+      "faixa": [
+       2,
+       8
+      ],
+      "dentro": true
+     }
+    },
+    "final": {
+     "BRA": {
+      "previsto": 12.6,
+      "real": 14,
+      "faixa": [
+       9,
+       16
+      ],
+      "dentro": true
+     },
+     "ARG": {
+      "previsto": 6.3,
+      "real": 6,
+      "faixa": [
+       3,
+       10
+      ],
+      "dentro": true
+     },
+     "outros": {
+      "previsto": 1.2,
+      "real": 0,
+      "faixa": [
+       0,
+       3
+      ],
+      "dentro": true
+     }
+    },
+    "titulos2027": {
+     "BRA": 0.675,
+     "ARG": 0.295,
+     "outros": 0.03
+    },
+    "clubes2027": [
+     [
+      "Palmeiras",
+      0.197
+     ],
+     [
+      "Flamengo",
+      0.179
+     ],
+     [
+      "Boca Juniors",
+      0.103
+     ],
+     [
+      "River Plate",
+      0.089
+     ],
+     [
+      "Cruzeiro",
+      0.088
+     ],
+     [
+      "Fluminense",
+      0.074
+     ],
+     [
+      "Bahia",
+      0.047
+     ],
+     [
+      "Grêmio",
+      0.042
+     ],
+     [
+      "Rosario Central",
+      0.03
+     ],
+     [
+      "Athletico-PR",
+      0.026
+     ]
+    ]
+   },
+   "J1": {
+    "agregado": {
+     "n": 620,
+     "media": 0.005742364995182643,
+     "lo": -0.00023117182047563777,
+     "hi": 0.011764430964072821
+    },
+    "confirma": {
+     "n": 155,
+     "media": 0.002596937286264946,
+     "lo": -0.01013559845794167,
+     "hi": 0.015412700062885873
+    },
+    "eceBase": 0.014231544088707446,
+    "eceCand": 0.024397473929819755,
+    "passa": false,
+    "mataMata": {
+     "agregado": {
+      "n": 116,
+      "media": 0.02529843429231969,
+      "lo": 0.0004782273118497289,
+      "hi": 0.05151093730547748
+     },
+     "confirma": {
+      "n": 29,
+      "media": 0.019503882508921426,
+      "lo": -0.03456210793727944,
+      "hi": 0.07540193482121546
+     }
+    },
+    "antes": {
+     "agregado": {
+      "n": 504,
+      "media": 0.0012413649188574465,
+      "lo": -0.0032958004003347495,
+      "hi": 0.005905016518964048
+     }
+    }
+   },
+   "J2": {
+    "BRA": {
+     "previsto": 29.9,
+     "real": 31,
+     "faixa": [
+      27,
+      33
+     ],
+     "dentro": true
+    },
+    "ARG": {
+     "previsto": 20.1,
+     "real": 21,
+     "faixa": [
+      16,
+      23
+     ],
+     "dentro": true
+    },
+    "outros": {
+     "previsto": 30.1,
+     "real": 28,
+     "faixa": [
+      26,
+      34
+     ],
+     "dentro": true
+    }
+   },
+   "confrontos": {
+    "porFase": {
+     "oitavas": {
+      "n": 20,
+      "previsto": 2.8,
+      "real": 5
+     },
+     "quartas": {
+      "n": 8,
+      "previsto": 1.3,
+      "real": 2.5
+     },
+     "semi": {
+      "n": 2,
+      "previsto": 0.3,
+      "real": 0
+     }
+    },
+    "porAdversario": {
+     "BRA": {
+      "n": 22,
+      "previsto": 3.3,
+      "real": 6
+     },
+     "ARG": {
+      "n": 8,
+      "previsto": 1.2,
+      "real": 1.5
+     }
+    }
+   },
+   "J2passa": true,
+   "J3passa": true
+  }
+ },
+ "dono": {
+  "J1": false,
+  "J2": true,
+  "J3": true,
+  "entra": false
+ }
+}

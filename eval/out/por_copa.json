@@ -1,0 +1,1796 @@
+{
+ "coeficientes": {
+  "motor no ar": {
+   "degraus": {
+    "ARG": -0.215,
+    "BOL": -0.888,
+    "CHI": -0.419,
+    "COL": -0.361,
+    "ECU": -0.45,
+    "PAR": -0.444,
+    "PER": -0.575,
+    "URU": -0.428,
+    "VEN": -0.676
+   },
+   "kappa": 0.164,
+   "altitude": 0.377,
+   "argLibMenosSula": null,
+   "outLibMenosSula": null
+  },
+  "C1 (Argentina)": {
+   "degraus": {
+    "ARG": -0.214,
+    "BOL": -0.889,
+    "CHI": -0.419,
+    "COL": -0.361,
+    "ECU": -0.451,
+    "PAR": -0.445,
+    "PER": -0.575,
+    "URU": -0.428,
+    "VEN": -0.676
+   },
+   "kappa": 0.165,
+   "altitude": 0.377,
+   "argLibMenosSula": [
+    0.04,
+    0.059
+   ],
+   "outLibMenosSula": null
+  },
+  "C2 (outros)": {
+   "degraus": {
+    "ARG": -0.214,
+    "BOL": -0.888,
+    "CHI": -0.419,
+    "COL": -0.36,
+    "ECU": -0.449,
+    "PAR": -0.443,
+    "PER": -0.574,
+    "URU": -0.427,
+    "VEN": -0.676
+   },
+   "kappa": 0.164,
+   "altitude": 0.377,
+   "argLibMenosSula": null,
+   "outLibMenosSula": [
+    0.007,
+    0.046
+   ]
+  },
+  "C3 (as duas)": {
+   "degraus": {
+    "ARG": -0.211,
+    "BOL": -0.887,
+    "CHI": -0.416,
+    "COL": -0.36,
+    "ECU": -0.448,
+    "PAR": -0.442,
+    "PER": -0.572,
+    "URU": -0.425,
+    "VEN": -0.675
+   },
+   "kappa": 0.162,
+   "altitude": 0.377,
+   "argLibMenosSula": [
+    0.063,
+    0.069
+   ],
+   "outLibMenosSula": [
+    0.033,
+    0.054
+   ]
+  }
+ },
+ "E1": {
+  "C1 (Argentina)": {
+   "jogos continentais": {
+    "adota": false,
+    "a": false,
+    "b": false,
+    "c": false,
+    "cFrouxa": true,
+    "d": true,
+    "agregado": {
+     "n": 1248,
+     "media": 0.0003808406181139316,
+     "lo": -0.00013909473336107717,
+     "hi": 0.0008953897676019304
+    },
+    "anos": {
+     "2022": 0.0013193653336105976,
+     "2023": 0.00014925990396250172,
+     "2024": -0.0001073901654998791,
+     "2025": 0.00016212740038250623
+    },
+    "melhoram": 1,
+    "confirma": {
+     "n": 312,
+     "media": 0.0005559305464019274,
+     "lo": -0.00006344071160009533,
+     "hi": 0.0011663630188390457
+    },
+    "eceCand": 0.008704577214190849,
+    "eceBase": 0.010083266331844377,
+    "brierBase": 0.5656943208172799,
+    "brierBase2026": 0.6118735260841515
+   },
+   "Libertadores": {
+    "adota": false,
+    "a": false,
+    "b": false,
+    "c": false,
+    "cFrouxa": true,
+    "d": true,
+    "agregado": {
+     "n": 620,
+     "media": 0.0005196241534690028,
+     "lo": -0.0002377656751293493,
+     "hi": 0.0012618539765613622
+    },
+    "anos": {
+     "2022": 0.0019968480293784652,
+     "2023": 0.00022493580892481954,
+     "2024": -0.00006536511643079588,
+     "2025": -0.00007792210799647921
+    },
+    "melhoram": 2,
+    "confirma": {
+     "n": 155,
+     "media": 0.0005248755060073925,
+     "lo": -0.00039137573395654936,
+     "hi": 0.0013994547348617889
+    },
+    "eceCand": 0.018147680250432698,
+    "eceBase": 0.014231544088707446,
+    "brierBase": 0.5458223744560532,
+    "brierBase2026": 0.6201522862041201
+   },
+   "Sul-Americana": {
+    "adota": false,
+    "a": false,
+    "b": false,
+    "c": false,
+    "cFrouxa": true,
+    "d": true,
+    "agregado": {
+     "n": 628,
+     "media": 0.0002438250258844031,
+     "lo": -0.00042607402617591926,
+     "hi": 0.0008756690122218972
+    },
+    "anos": {
+     "2022": 0.0006505129906550595,
+     "2023": 0.00007454802326721973,
+     "2024": -0.00014887986362540715,
+     "2025": 0.0003991189532407403
+    },
+    "melhoram": 1,
+    "confirma": {
+     "n": 157,
+     "media": 0.0005865899811863412,
+     "lo": -0.00020165170784914707,
+     "hi": 0.0013815759678810482
+    },
+    "eceCand": 0.021204873524462826,
+    "eceBase": 0.02282479507492272,
+    "brierBase": 0.585313121364987,
+    "brierBase2026": 0.603700227876539
+   },
+   "fase de grupos": {
+    "adota": false,
+    "a": false,
+    "b": false,
+    "c": false,
+    "cFrouxa": false,
+    "d": true,
+    "agregado": {
+     "n": 768,
+     "media": 0.0004969988470331972,
+     "lo": -0.00021758290153975964,
+     "hi": 0.0012294992145007392
+    },
+    "anos": {
+     "2022": 0.00172426199090288,
+     "2023": -0.00003057178017513737,
+     "2024": -0.00002989099437989522,
+     "2025": 0.0003241961717849418
+    },
+    "melhoram": 2,
+    "confirma": {
+     "n": 192,
+     "media": 0.0008443184764293983,
+     "lo": 0.00004501034813662755,
+     "hi": 0.001644317082576295
+    },
+    "eceCand": 0.012504879578710333,
+    "eceBase": 0.013563925291530603,
+    "brierBase": 0.5392359536477088,
+    "brierBase2026": 0.587199061980603
+   },
+   "mata-mata": {
+    "adota": false,
+    "a": false,
+    "b": false,
+    "c": false,
+    "cFrouxa": true,
+    "d": true,
+    "agregado": {
+     "n": 280,
+     "media": 0.0002927303324759393,
+     "lo": -0.0005844140993410002,
+     "hi": 0.0011512193979874648
+    },
+    "anos": {
+     "2022": 0.001056506034306433,
+     "2023": 0.000506265882509137,
+     "2024": -0.0004032467818658796,
+     "2025": 0.00017653688724174107
+    },
+    "melhoram": 1,
+    "confirma": {
+     "n": 74,
+     "media": 0.00014284204615416422,
+     "lo": -0.0011556791230548976,
+     "hi": 0.0015211961012737162
+    },
+    "eceCand": 0.021744306905235874,
+    "eceBase": 0.032364844700504575,
+    "brierBase": 0.6052792836080209,
+    "brierBase2026": 0.613586706551882
+   },
+   "passa": false
+  },
+  "C2 (outros)": {
+   "jogos continentais": {
+    "adota": false,
+    "a": false,
+    "b": false,
+    "c": false,
+    "cFrouxa": true,
+    "d": true,
+    "agregado": {
+     "n": 1248,
+     "media": 0.0006597967598219761,
+     "lo": -0.00016833820421060714,
+     "hi": 0.001468291206973305
+    },
+    "anos": {
+     "2022": 0.0010532236105845704,
+     "2023": 0.0004227235789597067,
+     "2024": -0.0006140203912938956,
+     "2025": 0.0017772602410375227
+    },
+    "melhoram": 1,
+    "confirma": {
+     "n": 312,
+     "media": 0.0005646452695266685,
+     "lo": -0.00042830041714145295,
+     "hi": 0.0016042414311637206
+    },
+    "eceCand": 0.010369651510605326,
+    "eceBase": 0.010083266331844377,
+    "brierBase": 0.5656943208172799,
+    "brierBase2026": 0.6118735260841515
+   },
+   "Libertadores": {
+    "adota": false,
+    "a": false,
+    "b": false,
+    "c": false,
+    "cFrouxa": true,
+    "d": true,
+    "agregado": {
+     "n": 620,
+     "media": 0.00041915634170163965,
+     "lo": -0.0006991595450789919,
+     "hi": 0.0015392069239048738
+    },
+    "anos": {
+     "2022": 0.001937586069185258,
+     "2023": 0.0003820989181358402,
+     "2024": 0.00010858728153816128,
+     "2025": -0.0007516469020527027
+    },
+    "melhoram": 1,
+    "confirma": {
+     "n": 155,
+     "media": 0.00019138774605975984,
+     "lo": -0.001196736404385554,
+     "hi": 0.0015129566244396
+    },
+    "eceCand": 0.017269598875403573,
+    "eceBase": 0.014231544088707446,
+    "brierBase": 0.5458223744560532,
+    "brierBase2026": 0.6201522862041201
+   },
+   "Sul-Americana": {
+    "adota": false,
+    "a": false,
+    "b": false,
+    "c": false,
+    "cFrouxa": true,
+    "d": true,
+    "agregado": {
+     "n": 628,
+     "media": 0.0008973716949089327,
+     "lo": -0.0003016457552794911,
+     "hi": 0.0020629595188642745
+    },
+    "anos": {
+     "2022": 0.000180126915787713,
+     "2023": 0.00046283072818072076,
+     "2024": -0.0013274228708414677,
+     "2025": 0.004273952006508765
+    },
+    "melhoram": 1,
+    "confirma": {
+     "n": 157,
+     "media": 0.0009331479200831702,
+     "lo": -0.0005762521494197554,
+     "hi": 0.0024400508638469606
+    },
+    "eceCand": 0.023476318863033436,
+    "eceBase": 0.02282479507492272,
+    "brierBase": 0.585313121364987,
+    "brierBase2026": 0.603700227876539
+   },
+   "fase de grupos": {
+    "adota": false,
+    "a": false,
+    "b": false,
+    "c": false,
+    "cFrouxa": true,
+    "d": true,
+    "agregado": {
+     "n": 768,
+     "media": 0.0008506530679003567,
+     "lo": -0.00024568030703539333,
+     "hi": 0.0019419510824789786
+    },
+    "anos": {
+     "2022": 0.0004739310537423792,
+     "2023": 0.0004569736265294311,
+     "2024": -0.0002155961907309897,
+     "2025": 0.0026873037820606075
+    },
+    "melhoram": 1,
+    "confirma": {
+     "n": 192,
+     "media": 0.0012459033135471477,
+     "lo": -0.00009577682389377417,
+     "hi": 0.0025996047633786027
+    },
+    "eceCand": 0.007933252313088038,
+    "eceBase": 0.013563925291530603,
+    "brierBase": 0.5392359536477088,
+    "brierBase2026": 0.587199061980603
+   },
+   "mata-mata": {
+    "adota": false,
+    "a": false,
+    "b": false,
+    "c": true,
+    "cFrouxa": true,
+    "d": true,
+    "agregado": {
+     "n": 280,
+     "media": 0.0008167585251465175,
+     "lo": -0.0009186037549707161,
+     "hi": 0.002703101800630557
+    },
+    "anos": {
+     "2022": 0.003060610834982027,
+     "2023": 0.0001450881578690094,
+     "2024": -0.00094334222453106,
+     "2025": 0.0014898345884467436
+    },
+    "melhoram": 1,
+    "confirma": {
+     "n": 74,
+     "media": -0.00004308579732683786,
+     "lo": -0.002144294182131518,
+     "hi": 0.002190755101813012
+    },
+    "eceCand": 0.021021804427937527,
+    "eceBase": 0.032364844700504575,
+    "brierBase": 0.6052792836080209,
+    "brierBase2026": 0.613586706551882
+   },
+   "passa": false
+  },
+  "C3 (as duas)": {
+   "jogos continentais": {
+    "adota": false,
+    "a": false,
+    "b": false,
+    "c": false,
+    "cFrouxa": true,
+    "d": true,
+    "agregado": {
+     "n": 1248,
+     "media": 0.000798942504676649,
+     "lo": -0.00003465571972620304,
+     "hi": 0.0016409515205598306
+    },
+    "anos": {
+     "2022": 0.0015168569256855497,
+     "2023": 0.0004252225404455513,
+     "2024": -0.0005537136082347758,
+     "2025": 0.0018074041608102682
+    },
+    "melhoram": 1,
+    "confirma": {
+     "n": 312,
+     "media": 0.0005686953912585927,
+     "lo": -0.0004252984105631899,
+     "hi": 0.0016107125143323836
+    },
+    "eceCand": 0.010272699157844957,
+    "eceBase": 0.010083266331844377,
+    "brierBase": 0.5656943208172799,
+    "brierBase2026": 0.6118735260841515
+   },
+   "Libertadores": {
+    "adota": false,
+    "a": false,
+    "b": false,
+    "c": false,
+    "cFrouxa": true,
+    "d": true,
+    "agregado": {
+     "n": 620,
+     "media": 0.0006031382937094336,
+     "lo": -0.0005680200909770208,
+     "hi": 0.001741370646417951
+    },
+    "anos": {
+     "2022": 0.0025249370649331384,
+     "2023": 0.00039509969629755807,
+     "2024": 0.000262026791885019,
+     "2025": -0.0007695103782779831
+    },
+    "melhoram": 1,
+    "confirma": {
+     "n": 155,
+     "media": 0.00019625276141744437,
+     "lo": -0.0011918012293983093,
+     "hi": 0.001519548326172663
+    },
+    "eceCand": 0.01752602116486188,
+    "eceBase": 0.014231544088707446,
+    "brierBase": 0.5458223744560532,
+    "brierBase2026": 0.6201522862041201
+   },
+   "Sul-Americana": {
+    "adota": false,
+    "a": false,
+    "b": false,
+    "c": false,
+    "cFrouxa": true,
+    "d": true,
+    "agregado": {
+     "n": 628,
+     "media": 0.0009922523944850452,
+     "lo": -0.0002130718996692962,
+     "hi": 0.0021483531664633457
+    },
+    "anos": {
+     "2022": 0.0005216185716513062,
+     "2023": 0.0004549616540948442,
+     "2024": -0.0013590624109008156,
+     "2025": 0.004351491763094846
+    },
+    "melhoram": 1,
+    "confirma": {
+     "n": 157,
+     "media": 0.0009363935289998537,
+     "lo": -0.0005725526476099311,
+     "hi": 0.0024434677719455825
+    },
+    "eceCand": 0.02568217417456759,
+    "eceBase": 0.02282479507492272,
+    "brierBase": 0.585313121364987,
+    "brierBase2026": 0.603700227876539
+   },
+   "fase de grupos": {
+    "adota": false,
+    "a": false,
+    "b": false,
+    "c": false,
+    "cFrouxa": true,
+    "d": true,
+    "agregado": {
+     "n": 768,
+     "media": 0.0010830029287859457,
+     "lo": -0.000035634773088301856,
+     "hi": 0.0022034648764544377
+    },
+    "anos": {
+     "2022": 0.0013864959106965338,
+     "2023": 0.00043684757457384925,
+     "2024": -0.00021428469323381296,
+     "2025": 0.0027229529231072133
+    },
+    "melhoram": 1,
+    "confirma": {
+     "n": 192,
+     "media": 0.0012509435780468981,
+     "lo": -0.00009004702977797787,
+     "hi": 0.002605560502005996
+    },
+    "eceCand": 0.009013277282235839,
+    "eceBase": 0.013563925291530603,
+    "brierBase": 0.5392359536477088,
+    "brierBase2026": 0.587199061980603
+   },
+   "mata-mata": {
+    "adota": false,
+    "a": false,
+    "b": false,
+    "c": true,
+    "cFrouxa": true,
+    "d": true,
+    "agregado": {
+     "n": 280,
+     "media": 0.0009067034136102074,
+     "lo": -0.0008052471843690989,
+     "hi": 0.0027394906699726917
+    },
+    "anos": {
+     "2022": 0.002671270274981794,
+     "2023": 0.00019996633617790403,
+     "2024": -0.00037533624070362363,
+     "2025": 0.0015124412540110433
+    },
+    "melhoram": 1,
+    "confirma": {
+     "n": 74,
+     "media": -0.000041617347138516586,
+     "lo": -0.0021408272821209343,
+     "hi": 0.002191578783731598
+    },
+    "eceCand": 0.025316678763566434,
+    "eceBase": 0.032364844700504575,
+    "brierBase": 0.6052792836080209,
+    "brierBase2026": 0.613586706551882
+   },
+   "passa": false
+  }
+ },
+ "E2": {
+  "motor no ar": {
+   "lib": {
+    "grupos": 40,
+    "BRA": {
+     "pontosPorJogo": [
+      1.86,
+      1.88
+     ],
+     "classificados": {
+      "previsto": 28.3,
+      "real": 31,
+      "faixa": [
+       25,
+       32
+      ],
+      "dentro": true
+     }
+    },
+    "ARG": {
+     "pontosPorJogo": [
+      1.62,
+      1.77
+     ],
+     "classificados": {
+      "previsto": 18.3,
+      "real": 21,
+      "faixa": [
+       15,
+       22
+      ],
+      "dentro": true
+     }
+    },
+    "outros": {
+     "pontosPorJogo": [
+      1.14,
+      1.09
+     ],
+     "classificados": {
+      "previsto": 33.4,
+      "real": 28,
+      "faixa": [
+       29,
+       38
+      ],
+      "dentro": false
+     }
+    }
+   },
+   "sula": {
+    "grupos": 40,
+    "BRA": {
+     "pontosPorJogo": [
+      1.88,
+      1.87
+     ],
+     "classificados": {
+      "previsto": 29,
+      "real": 30,
+      "faixa": [
+       25,
+       32
+      ],
+      "dentro": true
+     }
+    },
+    "ARG": {
+     "pontosPorJogo": [
+      1.69,
+      1.6
+     ],
+     "classificados": {
+      "previsto": 21.8,
+      "real": 19,
+      "faixa": [
+       18,
+       25
+      ],
+      "dentro": true
+     }
+    },
+    "outros": {
+     "pontosPorJogo": [
+      1.1,
+      1.1
+     ],
+     "classificados": {
+      "previsto": 29.2,
+      "real": 31,
+      "faixa": [
+       25,
+       34
+      ],
+      "dentro": true
+     }
+    }
+   },
+   "passa": false
+  },
+  "C1 (Argentina)": {
+   "lib": {
+    "grupos": 40,
+    "BRA": {
+     "pontosPorJogo": [
+      1.86,
+      1.88
+     ],
+     "classificados": {
+      "previsto": 28.4,
+      "real": 31,
+      "faixa": [
+       25,
+       32
+      ],
+      "dentro": true
+     }
+    },
+    "ARG": {
+     "pontosPorJogo": [
+      1.6,
+      1.77
+     ],
+     "classificados": {
+      "previsto": 18,
+      "real": 21,
+      "faixa": [
+       14,
+       22
+      ],
+      "dentro": true
+     }
+    },
+    "outros": {
+     "pontosPorJogo": [
+      1.15,
+      1.09
+     ],
+     "classificados": {
+      "previsto": 33.7,
+      "real": 28,
+      "faixa": [
+       29,
+       38
+      ],
+      "dentro": false
+     }
+    }
+   },
+   "sula": {
+    "grupos": 40,
+    "BRA": {
+     "pontosPorJogo": [
+      1.88,
+      1.87
+     ],
+     "classificados": {
+      "previsto": 28.9,
+      "real": 30,
+      "faixa": [
+       25,
+       32
+      ],
+      "dentro": true
+     }
+    },
+    "ARG": {
+     "pontosPorJogo": [
+      1.7,
+      1.6
+     ],
+     "classificados": {
+      "previsto": 22.1,
+      "real": 19,
+      "faixa": [
+       18,
+       26
+      ],
+      "dentro": true
+     }
+    },
+    "outros": {
+     "pontosPorJogo": [
+      1.09,
+      1.1
+     ],
+     "classificados": {
+      "previsto": 29,
+      "real": 31,
+      "faixa": [
+       25,
+       33
+      ],
+      "dentro": true
+     }
+    }
+   },
+   "passa": false
+  },
+  "C2 (outros)": {
+   "lib": {
+    "grupos": 40,
+    "BRA": {
+     "pontosPorJogo": [
+      1.84,
+      1.88
+     ],
+     "classificados": {
+      "previsto": 28,
+      "real": 31,
+      "faixa": [
+       24,
+       31
+      ],
+      "dentro": true
+     }
+    },
+    "ARG": {
+     "pontosPorJogo": [
+      1.6,
+      1.77
+     ],
+     "classificados": {
+      "previsto": 18,
+      "real": 21,
+      "faixa": [
+       14,
+       22
+      ],
+      "dentro": true
+     }
+    },
+    "outros": {
+     "pontosPorJogo": [
+      1.15,
+      1.09
+     ],
+     "classificados": {
+      "previsto": 34,
+      "real": 28,
+      "faixa": [
+       29,
+       39
+      ],
+      "dentro": false
+     }
+    }
+   },
+   "sula": {
+    "grupos": 40,
+    "BRA": {
+     "pontosPorJogo": [
+      1.9,
+      1.87
+     ],
+     "classificados": {
+      "previsto": 29.2,
+      "real": 30,
+      "faixa": [
+       26,
+       32
+      ],
+      "dentro": true
+     }
+    },
+    "ARG": {
+     "pontosPorJogo": [
+      1.7,
+      1.6
+     ],
+     "classificados": {
+      "previsto": 22.2,
+      "real": 19,
+      "faixa": [
+       18,
+       26
+      ],
+      "dentro": true
+     }
+    },
+    "outros": {
+     "pontosPorJogo": [
+      1.09,
+      1.1
+     ],
+     "classificados": {
+      "previsto": 28.6,
+      "real": 31,
+      "faixa": [
+       24,
+       33
+      ],
+      "dentro": true
+     }
+    }
+   },
+   "passa": false
+  },
+  "C3 (as duas)": {
+   "lib": {
+    "grupos": 40,
+    "BRA": {
+     "pontosPorJogo": [
+      1.84,
+      1.88
+     ],
+     "classificados": {
+      "previsto": 28,
+      "real": 31,
+      "faixa": [
+       24,
+       32
+      ],
+      "dentro": true
+     }
+    },
+    "ARG": {
+     "pontosPorJogo": [
+      1.6,
+      1.77
+     ],
+     "classificados": {
+      "previsto": 17.9,
+      "real": 21,
+      "faixa": [
+       14,
+       22
+      ],
+      "dentro": true
+     }
+    },
+    "outros": {
+     "pontosPorJogo": [
+      1.15,
+      1.09
+     ],
+     "classificados": {
+      "previsto": 34,
+      "real": 28,
+      "faixa": [
+       30,
+       39
+      ],
+      "dentro": false
+     }
+    }
+   },
+   "sula": {
+    "grupos": 40,
+    "BRA": {
+     "pontosPorJogo": [
+      1.9,
+      1.87
+     ],
+     "classificados": {
+      "previsto": 29.4,
+      "real": 30,
+      "faixa": [
+       26,
+       32
+      ],
+      "dentro": true
+     }
+    },
+    "ARG": {
+     "pontosPorJogo": [
+      1.7,
+      1.6
+     ],
+     "classificados": {
+      "previsto": 22.1,
+      "real": 19,
+      "faixa": [
+       18,
+       26
+      ],
+      "dentro": true
+     }
+    },
+    "outros": {
+     "pontosPorJogo": [
+      1.09,
+      1.1
+     ],
+     "classificados": {
+      "previsto": 28.5,
+      "real": 31,
+      "faixa": [
+       24,
+       33
+      ],
+      "dentro": true
+     }
+    }
+   },
+   "passa": false
+  }
+ },
+ "E3": {
+  "motor no ar": {
+   "LIB": {
+    "oitavas": {
+     "BRA": {
+      "previsto": 52,
+      "real": 61,
+      "faixa": [
+       46,
+       58
+      ],
+      "dentro": false
+     },
+     "ARG": {
+      "previsto": 39,
+      "real": 44,
+      "faixa": [
+       33,
+       45
+      ],
+      "dentro": true
+     },
+     "outros": {
+      "previsto": 69,
+      "real": 55,
+      "faixa": [
+       62,
+       76
+      ],
+      "dentro": false
+     }
+    },
+    "quartas": {
+     "BRA": {
+      "previsto": 32.2,
+      "real": 38,
+      "faixa": [
+       26,
+       38
+      ],
+      "dentro": true
+     },
+     "ARG": {
+      "previsto": 20.4,
+      "real": 25,
+      "faixa": [
+       15,
+       26
+      ],
+      "dentro": true
+     },
+     "outros": {
+      "previsto": 27.3,
+      "real": 17,
+      "faixa": [
+       21,
+       33
+      ],
+      "dentro": false
+     }
+    },
+    "semi": {
+     "BRA": {
+      "previsto": 18.7,
+      "real": 23,
+      "faixa": [
+       14,
+       23
+      ],
+      "dentro": true
+     },
+     "ARG": {
+      "previsto": 10.3,
+      "real": 13,
+      "faixa": [
+       6,
+       15
+      ],
+      "dentro": true
+     },
+     "outros": {
+      "previsto": 11,
+      "real": 4,
+      "faixa": [
+       7,
+       15
+      ],
+      "dentro": false
+     }
+    },
+    "titulos2027": {
+     "BRA": 0.591,
+     "ARG": 0.252,
+     "outros": 0.157
+    }
+   },
+   "SULA": {
+    "oitavas": {
+     "BRA": {
+      "previsto": 47.9,
+      "real": 45,
+      "faixa": [
+       41,
+       55
+      ],
+      "dentro": true
+     },
+     "ARG": {
+      "previsto": 41,
+      "real": 38,
+      "faixa": [
+       34,
+       48
+      ],
+      "dentro": true
+     },
+     "outros": {
+      "previsto": 71.1,
+      "real": 77,
+      "faixa": [
+       63,
+       80
+      ],
+      "dentro": true
+     }
+    },
+    "quartas": {
+     "BRA": {
+      "previsto": 27.4,
+      "real": 32,
+      "faixa": [
+       21,
+       34
+      ],
+      "dentro": true
+     },
+     "ARG": {
+      "previsto": 22.4,
+      "real": 16,
+      "faixa": [
+       17,
+       28
+      ],
+      "dentro": false
+     },
+     "outros": {
+      "previsto": 30.2,
+      "real": 32,
+      "faixa": [
+       24,
+       37
+      ],
+      "dentro": true
+     }
+    },
+    "semi": {
+     "BRA": {
+      "previsto": 15.1,
+      "real": 16,
+      "faixa": [
+       10,
+       20
+      ],
+      "dentro": true
+     },
+     "ARG": {
+      "previsto": 11.9,
+      "real": 10,
+      "faixa": [
+       8,
+       16
+      ],
+      "dentro": true
+     },
+     "outros": {
+      "previsto": 13,
+      "real": 14,
+      "faixa": [
+       8,
+       18
+      ],
+      "dentro": true
+     }
+    },
+    "titulos2027": {
+     "BRA": 0.434,
+     "ARG": 0.339,
+     "outros": 0.227
+    }
+   }
+  },
+  "C1 (Argentina)": {
+   "LIB": {
+    "oitavas": {
+     "BRA": {
+      "previsto": 51.6,
+      "real": 61,
+      "faixa": [
+       46,
+       57
+      ],
+      "dentro": false
+     },
+     "ARG": {
+      "previsto": 40.1,
+      "real": 44,
+      "faixa": [
+       34,
+       46
+      ],
+      "dentro": true
+     },
+     "outros": {
+      "previsto": 68.3,
+      "real": 55,
+      "faixa": [
+       61,
+       76
+      ],
+      "dentro": false
+     }
+    },
+    "quartas": {
+     "BRA": {
+      "previsto": 31.8,
+      "real": 38,
+      "faixa": [
+       26,
+       38
+      ],
+      "dentro": true
+     },
+     "ARG": {
+      "previsto": 21.5,
+      "real": 25,
+      "faixa": [
+       16,
+       27
+      ],
+      "dentro": true
+     },
+     "outros": {
+      "previsto": 26.8,
+      "real": 17,
+      "faixa": [
+       21,
+       33
+      ],
+      "dentro": false
+     }
+    },
+    "semi": {
+     "BRA": {
+      "previsto": 18.4,
+      "real": 23,
+      "faixa": [
+       14,
+       23
+      ],
+      "dentro": true
+     },
+     "ARG": {
+      "previsto": 11,
+      "real": 13,
+      "faixa": [
+       7,
+       15
+      ],
+      "dentro": true
+     },
+     "outros": {
+      "previsto": 10.6,
+      "real": 4,
+      "faixa": [
+       6,
+       15
+      ],
+      "dentro": false
+     }
+    },
+    "titulos2027": {
+     "BRA": 0.569,
+     "ARG": 0.279,
+     "outros": 0.152
+    }
+   },
+   "SULA": {
+    "oitavas": {
+     "BRA": {
+      "previsto": 48,
+      "real": 45,
+      "faixa": [
+       41,
+       55
+      ],
+      "dentro": true
+     },
+     "ARG": {
+      "previsto": 39.9,
+      "real": 38,
+      "faixa": [
+       33,
+       47
+      ],
+      "dentro": true
+     },
+     "outros": {
+      "previsto": 72.1,
+      "real": 77,
+      "faixa": [
+       64,
+       81
+      ],
+      "dentro": true
+     }
+    },
+    "quartas": {
+     "BRA": {
+      "previsto": 27.8,
+      "real": 32,
+      "faixa": [
+       22,
+       34
+      ],
+      "dentro": true
+     },
+     "ARG": {
+      "previsto": 21.4,
+      "real": 16,
+      "faixa": [
+       16,
+       27
+      ],
+      "dentro": true
+     },
+     "outros": {
+      "previsto": 30.8,
+      "real": 32,
+      "faixa": [
+       24,
+       38
+      ],
+      "dentro": true
+     }
+    },
+    "semi": {
+     "BRA": {
+      "previsto": 15.3,
+      "real": 16,
+      "faixa": [
+       11,
+       20
+      ],
+      "dentro": true
+     },
+     "ARG": {
+      "previsto": 11.3,
+      "real": 10,
+      "faixa": [
+       7,
+       16
+      ],
+      "dentro": true
+     },
+     "outros": {
+      "previsto": 13.4,
+      "real": 14,
+      "faixa": [
+       9,
+       18
+      ],
+      "dentro": true
+     }
+    },
+    "titulos2027": {
+     "BRA": 0.451,
+     "ARG": 0.313,
+     "outros": 0.235
+    }
+   },
+   "passa": true
+  },
+  "C2 (outros)": {
+   "LIB": {
+    "oitavas": {
+     "BRA": {
+      "previsto": 51.8,
+      "real": 61,
+      "faixa": [
+       46,
+       58
+      ],
+      "dentro": false
+     },
+     "ARG": {
+      "previsto": 38.9,
+      "real": 44,
+      "faixa": [
+       33,
+       45
+      ],
+      "dentro": true
+     },
+     "outros": {
+      "previsto": 69.3,
+      "real": 55,
+      "faixa": [
+       62,
+       77
+      ],
+      "dentro": false
+     }
+    },
+    "quartas": {
+     "BRA": {
+      "previsto": 32,
+      "real": 38,
+      "faixa": [
+       26,
+       38
+      ],
+      "dentro": true
+     },
+     "ARG": {
+      "previsto": 20.4,
+      "real": 25,
+      "faixa": [
+       15,
+       26
+      ],
+      "dentro": true
+     },
+     "outros": {
+      "previsto": 27.6,
+      "real": 17,
+      "faixa": [
+       22,
+       34
+      ],
+      "dentro": false
+     }
+    },
+    "semi": {
+     "BRA": {
+      "previsto": 18.5,
+      "real": 23,
+      "faixa": [
+       14,
+       23
+      ],
+      "dentro": true
+     },
+     "ARG": {
+      "previsto": 10.4,
+      "real": 13,
+      "faixa": [
+       6,
+       15
+      ],
+      "dentro": true
+     },
+     "outros": {
+      "previsto": 11.2,
+      "real": 4,
+      "faixa": [
+       7,
+       16
+      ],
+      "dentro": false
+     }
+    },
+    "titulos2027": {
+     "BRA": 0.585,
+     "ARG": 0.253,
+     "outros": 0.162
+    }
+   },
+   "SULA": {
+    "oitavas": {
+     "BRA": {
+      "previsto": 47.8,
+      "real": 45,
+      "faixa": [
+       41,
+       55
+      ],
+      "dentro": true
+     },
+     "ARG": {
+      "previsto": 41.2,
+      "real": 38,
+      "faixa": [
+       34,
+       48
+      ],
+      "dentro": true
+     },
+     "outros": {
+      "previsto": 71,
+      "real": 77,
+      "faixa": [
+       63,
+       79
+      ],
+      "dentro": true
+     }
+    },
+    "quartas": {
+     "BRA": {
+      "previsto": 27.4,
+      "real": 32,
+      "faixa": [
+       21,
+       34
+      ],
+      "dentro": true
+     },
+     "ARG": {
+      "previsto": 22.5,
+      "real": 16,
+      "faixa": [
+       17,
+       28
+      ],
+      "dentro": false
+     },
+     "outros": {
+      "previsto": 30.1,
+      "real": 32,
+      "faixa": [
+       24,
+       37
+      ],
+      "dentro": true
+     }
+    },
+    "semi": {
+     "BRA": {
+      "previsto": 15.1,
+      "real": 16,
+      "faixa": [
+       10,
+       20
+      ],
+      "dentro": true
+     },
+     "ARG": {
+      "previsto": 12.1,
+      "real": 10,
+      "faixa": [
+       8,
+       17
+      ],
+      "dentro": true
+     },
+     "outros": {
+      "previsto": 12.9,
+      "real": 14,
+      "faixa": [
+       8,
+       18
+      ],
+      "dentro": true
+     }
+    },
+    "titulos2027": {
+     "BRA": 0.437,
+     "ARG": 0.345,
+     "outros": 0.218
+    }
+   },
+   "passa": true
+  },
+  "C3 (as duas)": {
+   "LIB": {
+    "oitavas": {
+     "BRA": {
+      "previsto": 50.8,
+      "real": 61,
+      "faixa": [
+       45,
+       57
+      ],
+      "dentro": false
+     },
+     "ARG": {
+      "previsto": 40.1,
+      "real": 44,
+      "faixa": [
+       34,
+       46
+      ],
+      "dentro": true
+     },
+     "outros": {
+      "previsto": 69.1,
+      "real": 55,
+      "faixa": [
+       62,
+       76
+      ],
+      "dentro": false
+     }
+    },
+    "quartas": {
+     "BRA": {
+      "previsto": 31,
+      "real": 38,
+      "faixa": [
+       25,
+       37
+      ],
+      "dentro": false
+     },
+     "ARG": {
+      "previsto": 21.5,
+      "real": 25,
+      "faixa": [
+       16,
+       27
+      ],
+      "dentro": true
+     },
+     "outros": {
+      "previsto": 27.5,
+      "real": 17,
+      "faixa": [
+       21,
+       34
+      ],
+      "dentro": false
+     }
+    },
+    "semi": {
+     "BRA": {
+      "previsto": 17.8,
+      "real": 23,
+      "faixa": [
+       13,
+       22
+      ],
+      "dentro": false
+     },
+     "ARG": {
+      "previsto": 11.1,
+      "real": 13,
+      "faixa": [
+       7,
+       15
+      ],
+      "dentro": true
+     },
+     "outros": {
+      "previsto": 11.1,
+      "real": 4,
+      "faixa": [
+       7,
+       16
+      ],
+      "dentro": false
+     }
+    },
+    "titulos2027": {
+     "BRA": 0.556,
+     "ARG": 0.283,
+     "outros": 0.161
+    }
+   },
+   "SULA": {
+    "oitavas": {
+     "BRA": {
+      "previsto": 48.6,
+      "real": 45,
+      "faixa": [
+       41,
+       56
+      ],
+      "dentro": true
+     },
+     "ARG": {
+      "previsto": 40.1,
+      "real": 38,
+      "faixa": [
+       33,
+       47
+      ],
+      "dentro": true
+     },
+     "outros": {
+      "previsto": 71.3,
+      "real": 77,
+      "faixa": [
+       63,
+       80
+      ],
+      "dentro": true
+     }
+    },
+    "quartas": {
+     "BRA": {
+      "previsto": 28.4,
+      "real": 32,
+      "faixa": [
+       22,
+       35
+      ],
+      "dentro": true
+     },
+     "ARG": {
+      "previsto": 21.5,
+      "real": 16,
+      "faixa": [
+       16,
+       27
+      ],
+      "dentro": true
+     },
+     "outros": {
+      "previsto": 30.1,
+      "real": 32,
+      "faixa": [
+       24,
+       37
+      ],
+      "dentro": true
+     }
+    },
+    "semi": {
+     "BRA": {
+      "previsto": 15.8,
+      "real": 16,
+      "faixa": [
+       11,
+       21
+      ],
+      "dentro": true
+     },
+     "ARG": {
+      "previsto": 11.3,
+      "real": 10,
+      "faixa": [
+       7,
+       16
+      ],
+      "dentro": true
+     },
+     "outros": {
+      "previsto": 12.9,
+      "real": 14,
+      "faixa": [
+       8,
+       18
+      ],
+      "dentro": true
+     }
+    },
+    "titulos2027": {
+     "BRA": 0.464,
+     "ARG": 0.316,
+     "outros": 0.22
+    }
+   },
+   "passa": false
+  }
+ },
+ "aoLado": {
+  "ordemNoGrupo": {
+   "1": {
+    "BRA": [
+     24,
+     21.1,
+     24
+    ],
+    "ARG": [
+     9,
+     7.7,
+     8
+    ],
+    "outros": [
+     7,
+     5.1,
+     4
+    ]
+   },
+   "2": {
+    "BRA": [
+     10,
+     6.8,
+     7
+    ],
+    "ARG": [
+     11,
+     7.4,
+     8
+    ],
+    "outros": [
+     19,
+     11.4,
+     11
+    ]
+   },
+   "3": {
+    "BRA": [
+     1,
+     0.4,
+     0
+    ],
+    "ARG": [
+     6,
+     2.6,
+     3
+    ],
+    "outros": [
+     33,
+     11.6,
+     9
+    ]
+   },
+   "4": {
+    "BRA": [
+     0,
+     0,
+     0
+    ],
+    "ARG": [
+     2,
+     0.7,
+     2
+    ],
+    "outros": [
+     38,
+     5.2,
+     4
+    ]
+   }
+  }
+ },
+ "escolhida": null
+}

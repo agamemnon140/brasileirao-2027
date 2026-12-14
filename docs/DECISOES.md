@@ -2044,6 +2044,158 @@ desvio do bloco "outros" nas semifinais da Libertadores fica sem explicação no
 jogo a jogo de 2022–2026 não o enxergam, e o que se vê em dez temporadas cabe na sorte só com
 1–2% de chance.
 
+### Os de fora do Brasil e da Argentina nos grupos da Libertadores, e o degrau por copa (14/12, 10h)
+
+Depois do merge do PR #21, o dono pediu a quebra por fase. Em dez temporadas (campo de 2027
+contra 2017–2026), os clubes de fora do Brasil e da Argentina chegam menos que o previsto a todas
+as fases da Libertadores: oitavas 69 previstas e 55 reais, quartas 27 e 17, semis 11 e 4, final
+4,3 e 0, todas fora da faixa de 90%. Na Sul-Americana, os quatro números dentro. Por país, na
+Libertadores: Colômbia (oitavas 11,5 → 7) e Peru (6 → 1) abaixo; Equador no ponto. O campo é
+comparável: de 2017 a 2026, 19,2 clubes de fora por ano na fase de grupos.
+
+Pergunta do dono: "certeza que o jogo a jogo não está enviesado?". Estudo em `eval/por_copa.mjs`,
+régua no cabeçalho, registrada em commit antes de rodar.
+
+**Jogo a jogo, grupos de 2022–2026, cada ano previsto com os outros.** Os de fora fazem 1,09 ponto
+por jogo contra 1,14 previstos (−0,05 [−0,14; +0,04]; nenhum ano acima); os argentinos 1,77
+contra 1,62 (+0,15 [−0,03; +0,33]); os brasileiros 1,88 contra 1,86. Cada desvio cabe no ruído,
+mas todos vão no mesmo sentido, e na tabela do grupo somam: simulando cada grupo com as chances
+de cada jogo, classificam-se 28 de fora contra 33,4 (faixa de 29 a 38). Na Sul-Americana, os de
+fora estão no ponto (1,10 contra 1,10; 31 classificados contra 29,2) e os argentinos abaixo.
+
+**A candidata: um degrau do estrangeiro em cada copa** (Libertadores menos Sul-Americana; o do
+país fica no meio). C1, Argentina: +0,040 ± 0,059. C2, os outros oito: +0,007 ± 0,046. C3, as duas:
++0,063 ± 0,069 e +0,033 ± 0,054. Em gols, a diferença entre as copas não existe; nenhuma passa na
+R1 (C1 +0,0004 [−0,0001; +0,0009] nos jogos continentais), nenhuma põe os de fora dentro da faixa
+de classificados. **Nada entra; o motor não muda.**
+
+**Ao lado, depois de ver.** Pela ordem de favoritismo dentro do grupo, o brasileiro que era o
+favorito do grupo se classificou em 24 de 24 vezes, contra 21,1 previstas; os de fora que eram o
+3º ou o 4º favorito, 13 contra 16,8. A vaga que os de fora perdem vai sobretudo para o favorito
+brasileiro que não tropeça. Com os jogos de 2022–2026, isso não se separa do acaso; os de
+2017–2021, onde o desvio de dez temporadas também aparece, ficam fora do motor (não há a força
+de partida dos brasileiros desses anos).
+
+### Um degrau só na Libertadores para os de fora, e o G4 contra o bônus da Libertadores (14/12, 10h35)
+
+Pedido do dono: "precisamos conseguir fazer algum ajuste de degrau entre os países que faça
+sentido aqui"; e, sobre o G4, "o Mirassol e o Corinthians parecem estar supervalorizados para
+2027. Uma alternativa seria só trazer a memória do ano anterior e dar um bônus para os times
+classificados para a Libertadores". Dois estudos, réguas em commit antes de rodar.
+
+**Degrau só na Libertadores** (`eval/libertadores_degrau.mjs`). λ somado à força de todo clube de
+fora do Brasil e da Argentina nos jogos da Libertadores; o resto do motor como está. λ calibrado
+nas oitavas, quartas e semis de dez temporadas.
+
+| λ | Oitavas (real 55) | Quartas (17) | Semis (4) | Brier, Libertadores 2022–26 | Classificados de fora nos grupos 2022–26 (real 28) |
+|---|---|---|---|---|---|
+| 0 (no ar) | 69,0 FORA | 27,3 FORA | 11,0 FORA | — | 33,4 FORA |
+| −0,10 | 61,4 | 21,6 | 7,7 | +0,0013 [−0,0022; +0,0049] | 30,1 [26 a 34] |
+| −0,15 | 57,9 | 19,1 | 6,4 | +0,0033 [−0,0018; +0,0088] | 28,6 [25 a 33] |
+| −0,20 (escolhido pela régua) | 54,1 | 16,4 | 5,1 | +0,0062 [−0,0006; +0,0134] | 27,1 [23 a 31] |
+
+- Pela régua, −0,20 **não entra**: acerta as dez temporadas e os grupos (J2 e J3), mas jogo a jogo
+  exagera o brasileiro (1,88 ponto por jogo nos grupos de 2022–2026, previstos 2,04) e a calibração
+  dos jogos da Libertadores piora de 1,42 para 2,72 pontos (J1).
+- Ao lado, depois de ver: com −0,10, os pontos dos de fora nos grupos batem (1,09 previstos, 1,09
+  feitos), as três fases de dez temporadas e os classificados ficam dentro da faixa, e o Brier não
+  piora com significância; a calibração piora 0,6 ponto (1,42 → 2,04) e o brasileiro passa a ter
+  1,95 ponto previsto nos grupos, contra 1,88. Título de 2027: Brasil 59% → 64%, Argentina 25% →
+  28%, outros 16% → 9%. Decisão do dono.
+
+**G4 ou bônus da Libertadores** (`eval/g4_ou_libertadores.mjs`, base longa 2007–2025, 2026
+confirma). A memória já é só do ano anterior; a troca é o G4 de ano−5 a ano−2 pelo bônus de quem
+joga a Libertadores no ano.
+
+- B1 (bônus da Libertadores no lugar do G4) **piora**: +0,0011 [+0,0003; +0,0019] contra o G4,
+  +0,0015 [+0,0002; +0,0029] em 2019–2025. Contra o motor sem os dois, o bônus não acrescenta nada
+  (−0,0000 [−0,0002; +0,0002]; peso 0,030): quem joga a Libertadores já tem a campanha do ano
+  anterior na memória. **O G4 fica.**
+- Depois de ver, G4q (vezes no G4 ao quadrado, uma vez valendo 1/16 em vez de 1/4): piora na borda
+  em 2007–2025 (+0,0004 [+0,0000; +0,0007]), melhora 2026 (−0,0007). Pela mesma régua, o G4 fica.
+- O que isso vale em 2027: o G4 de uma vez (Corinthians, de 2022; Mirassol, de 2025) dá +0,057,
+  cerca de 1,5 ponto no Brasileirão. Corinthians está em 7º e Mirassol em 11º na projeção, num meio
+  de tabela em que do 5º (53,0) ao 17º (47,6) cabem 5,4 pontos.
+
+### Um degrau nos grupos e outro no mata-mata; só Flamengo e Palmeiras (14/12, 10h54)
+
+Perguntas do dono: "e se o corte for 0,1 na fase de grupos e 0,2 no mata-mata?"; e "se pegar só
+Flamengo e Palmeiras e der um boost na previsão desses dois vai performar melhor do que
+selecionar o G4". Réguas em commit antes de rodar. Para simular um degrau só no mata-mata,
+`engine/copas.mjs` ganhou `ajusteMataMata` (opcional; sem ele, nada muda).
+
+**Degrau por fase** (`eval/libertadores_fases.mjs`; prévia junto com os grupos):
+
+| Grupos / mata-mata | Brier, mata-mata 2022–25 | Confrontos 2022–26 contra BRA e ARG: os de fora passam (real 6 de 30; ver a correção abaixo) | Semis de dez temporadas (real 4) | Final (real 0) | Título dos de fora em 2027 |
+|---|---|---|---|---|---|
+| 0 / 0 (no ar) | — | 8,9 | 11,0 FORA | 4,3 FORA | 16% |
+| −0,10 / −0,10 | +0,0040 [−0,0031; +0,0114] | 7,4 | 7,7 | 2,7 | 9% |
+| −0,10 / −0,20 (do dono) | +0,0130 [−0,0029; +0,0297] | 5,8 | 6,1 | 1,8 | 5% |
+| −0,10 / −0,30 | +0,0253 [+0,0005; +0,0515] | 4,5 | 4,6 | 1,2 | 3% |
+
+- A candidata do dono passa em J2 e J3, mas não em J1: calibração dos jogos da Libertadores 1,42 →
+  1,98 pontos (o limite é +0,5). **Não entra pela régua.**
+- Mata-mata de 2022–2026, confronto a confronto: o motor dá 8,9 passagens dos de fora em 30
+  confrontos contra brasileiros e argentinos no ar, 7,4 com −0,10 em tudo e 5,8 com −0,20 no
+  mata-mata. CORREÇÃO (11h07): neste estudo o empate no agregado contou meio, e o real saiu 7,5;
+  com o vencedor de fato (`eval/confrontos_libertadores.mjs`), foram 6. O total bate com −0,20 no
+  mata-mata, mas não por igual: contra brasileiros, 6 de 22 (o motor no ar dá 6,4); contra
+  argentinos, 0 de 8 (2,5 no ar, 1,6 com −0,20). O que falta nos de fora em cinco anos está nos grupos (28
+  classificados contra 33,4), e −0,10 já o corrige (30,1). No mata-mata, o que falta é contra os
+  argentinos.
+
+**Só Flamengo e Palmeiras** (`eval/flamengo_palmeiras.mjs`, base longa 2007–2025):
+
+- FP, bônus fixo para os dois em todos os anos (nomes escolhidos hoje): contra o G4, 2019–2025
+  +0,0003 [−0,0009; +0,0015], 2007–2025 +0,0006 [−0,0002; +0,0015], 2026 −0,0005. Não melhora.
+- E3, a mesma ideia como regra (G4 em três dos quatro anos; em 2027, Palmeiras e Flamengo):
+  piora (2019–2025 +0,0010 [+0,0002; +0,0019]).
+- **O G4 fica.** O G4 de uma vez também carrega informação: tirá-lo dos outros clubes custa mais
+  do que o bônus só para os dois ganha.
+
+### Os confrontos de mata-mata da Libertadores, Brasil ou Argentina contra os outros (14/12, 11h07)
+
+Pergunta do dono: quantos foram e quanto os de fora ganhariam em cada cenário
+(`eval/confrontos_libertadores.mjs`). De oitavas a semis, 2017–2026: 62 confrontos, os de fora
+passaram 14 (oitavas 10 de 41, quartas 4 de 17, semis 0 de 4); contra brasileiros 12 de 43,
+contra argentinos 2 de 19.
+
+| Grupos / mata-mata | 2022–26, jogo a jogo (real 6 de 30) | contra BRA (6 de 22) | contra ARG (0 de 8) | 2017–26, pela taxa do campo de 2027 (real 14 de 62) | contra BRA (12 de 43) | contra ARG (2 de 19) |
+|---|---|---|---|---|---|---|
+| 0 / 0 (no ar) | 8,9 | 6,4 | 2,5 | 20,6 | 13,3 | 7,3 |
+| −0,10 / −0,10 | 7,4 | 5,3 | 2,1 | 17,7 | 11,4 | 6,3 |
+| −0,10 / −0,20 | 5,8 | 4,2 | 1,6 | 14,5 | 9,3 | 5,2 |
+| −0,10 / −0,30 | 4,4 | 3,3 | 1,2 | 11,6 | 7,3 | 4,3 |
+
+Contra os brasileiros, o mata-mata está no ponto sem corte nenhum; o que falta é contra os
+argentinos, e nenhum corte por igual chega lá.
+
+O dono também decidiu não trabalhar com o G4: "não consigo ver como um G4 em 2022 deveria
+impactar a performance esse ano. Não tem sentido real". A busca de outra medida está em aberto.
+
+Com os pênaltis valendo meio (o motor sorteia pênalti meio a meio), o real fica: 2022–2026, 7,5 de
+30 (contra brasileiros 6 de 22, contra argentinos 1,5 de 8); 2017–2026, 15,5 de 62 (11,5 de 43 e 4
+de 19). Dos 62 confrontos, 11 foram aos pênaltis; os argentinos ganharam os 4 que tiveram contra
+os de fora. Com −0,10 em tudo, o previsto de 2022–2026 é 7,4 (5,3 e 2,1).
+
+### −0,10 para os de fora na Libertadores, no motor (14/12, 11h34)
+
+Decisão do dono: "então o 0,1 / 0,1 ganha para a Libertadores e resolve, assumindo que 1,5
+vitórias contra argentinos vá 2 esperadas está na margem de erro" (2,1 previstas em 8 confrontos;
+1 ou menos acontece em cerca de um terço das vezes). Entra por decisão do dono; pela régua de
+eval/libertadores_degrau.mjs, a calibração dos jogos da Libertadores piora 0,6 ponto (limite 0,5).
+
+- `parametros.json`: `continentais.libertadoresForaBrArg` = −0,10, escrito em
+  `eval/consolidado.mjs` (não sai do ajuste); `competicoes.json`: `LIB.degrauForaBrArg`.
+- `engine/copas.mjs` (`prepararCopa`): na copa com `degrauForaBrArg`, o clube de fora do Brasil e
+  da Argentina parte com a força somada a ele. Vale também na Libertadores que a Sul-Americana
+  sorteia para saber quem desce. A Sul-Americana, a Recopa e o resto não mudam; os degraus dos
+  países ficam como estão.
+- Tela da Libertadores: a exceção está nas premissas.
+- 2027, título da Libertadores: brasileiros 59,0% → 63,5%, argentinos 25,0% → 27,8%, outros 15,9%
+  → 8,7%. Sul-Americana: brasileiros 44,2% → 43,2%, argentinos 33,6% → 33,3%, outros 22,2% → 23,6%
+  (mais clubes de fora descem da Libertadores).
+
 ## Ordem do trabalho
 
 1. Feito em 03/12: este registro e a sonda de fontes.

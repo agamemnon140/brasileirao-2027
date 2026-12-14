@@ -1,0 +1,27 @@
+O G4 DE QUATRO ANOS OU UM BÔNUS PARA QUEM JOGA A LIBERTADORES?
+
+Coeficientes (2007–2025): G4: mem1 0.179, subiu -0.067, elite4 0.206 · B1: mem1 0.214, subiu -0.093, lib1 0.030 · G4q: mem1 0.203, subiu -0.079, elite4q 0.241 · base: mem1 0.257, subiu -0.101
+
+Brier, jogo a jogo (negativo = a primeira prevê melhor):
+  B1 × G4 (a régua)      2007–25 +0.0011 [+0.0003; +0.0019] · melhora em 3 de 19 · 2019–25 +0.0015 [+0.0002; +0.0029] · 2026 +0.0011 [−0.0027; +0.0049] · calibração 0.45 → 0.51 pp
+  G4 × base              2007–25 −0.0011 [−0.0019; −0.0003] · melhora em 16 de 19 · 2019–25 −0.0015 [−0.0029; −0.0001] · 2026 −0.0009 [−0.0046; +0.0027] · calibração 0.50 → 0.45 pp
+  B1 × base              2007–25 −0.0000 [−0.0002; +0.0002] · melhora em 10 de 19 · 2019–25 +0.0001 [−0.0002; +0.0003] · 2026 +0.0001 [−0.0005; +0.0008] · calibração 0.50 → 0.51 pp
+  G4q × G4 (depois de ver) 2007–25 +0.0004 [+0.0000; +0.0007] · melhora em 6 de 19 · 2019–25 +0.0004 [−0.0000; +0.0009] · 2026 −0.0007 [−0.0023; +0.0008] · calibração 0.45 → 0.50 pp
+  G4q × base             2007–25 −0.0007 [−0.0015; −0.0000] · melhora em 16 de 19 · 2019–25 −0.0011 [−0.0024; +0.0002] · 2026 −0.0017 [−0.0054; +0.0020] · calibração 0.50 → 0.50 pp
+
+Régua (B1 no lugar do G4, não piorar): (a) NÃO (b) NÃO (c) sim (d) sim → o G4 fica
+Depois de ver, G4q no lugar do G4, mesma régua: (a) NÃO (b) sim (c) sim (d) sim → o G4 fica
+
+2027, o que sai e o que entra (G4 a 0.057 por vez, no motor; bônus da Libertadores a 0.030, da base longa):
+  Palmeiras            G4 4 de 4 (−0.226) · Libertadores de 2027 sim (+0.030) · saldo −0.196 · com G4q: +0.241 (saldo +0.015)
+  Flamengo             G4 3 de 4 (−0.170) · Libertadores de 2027 sim (+0.030) · saldo −0.139 · com G4q: +0.136 (saldo −0.034)
+  Atlético-MG          G4 1 de 4 (−0.057) · Libertadores de 2027 não (+0.000) · saldo −0.057 · com G4q: +0.015 (saldo −0.041)
+  Corinthians          G4 1 de 4 (−0.057) · Libertadores de 2027 não (+0.000) · saldo −0.057 · com G4q: +0.015 (saldo −0.041)
+  Mirassol             G4 1 de 4 (−0.057) · Libertadores de 2027 não (+0.000) · saldo −0.057 · com G4q: +0.015 (saldo −0.041)
+  Fortaleza            G4 1 de 4 (−0.057) · Libertadores de 2027 não (+0.000) · saldo −0.057 · com G4q: +0.015 (saldo −0.041)
+  Cruzeiro             G4 1 de 4 (−0.057) · Libertadores de 2027 sim (+0.030) · saldo −0.026 · com G4q: +0.015 (saldo −0.041)
+  Fluminense           G4 1 de 4 (−0.057) · Libertadores de 2027 sim (+0.030) · saldo −0.026 · com G4q: +0.015 (saldo −0.041)
+  Grêmio               G4 1 de 4 (−0.057) · Libertadores de 2027 sim (+0.030) · saldo −0.026 · com G4q: +0.015 (saldo −0.041)
+  Bahia                G4 0 de 4 (−0.000) · Libertadores de 2027 sim (+0.030) · saldo +0.030 · com G4q: +0.000 (saldo +0.000)
+  Athletico-PR         G4 0 de 4 (−0.000) · Libertadores de 2027 sim (+0.030) · saldo +0.030 · com G4q: +0.000 (saldo +0.000)
+  Santos               G4 0 de 4 (−0.000) · Libertadores de 2027 sim (+0.030) · saldo +0.030 · com G4q: +0.000 (saldo +0.000)
