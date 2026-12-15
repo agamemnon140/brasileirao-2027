@@ -53,6 +53,14 @@
 // Cada uma contra D3 pela R1 nos jogos dos quatro estaduais. Passando as duas, as duas juntas
 // contra a de maior ganho. Nenhuma passa: fica D3. Aviso: com as partes 1 a 3, já são onze
 // comparações nesta manhã; uma passagem por pouco pede cautela.
+//
+// PARTE 5, RÉGUA ESCRITA ANTES DE RODAR (15/12/2026, 8h25; dono, 8h17: "O rank médio dos times
+// sem séries não vai passar os da série d assim certo?"). Com D3 (+0,30), o sem série médio fica
+// um pouco acima do Série D médio (o degrau nacional entre os dois é 0,258). Candidata sem número
+// próprio:
+//   Z   no estadual, o clube sem série vale o mesmo que o da Série D: o bônus é a distância
+//       nacional entre as duas divisões (degrau D − degrau sem série), sem ajuste.
+// D3 só fica com o número ajustado se passar pela R1 contra Z; senão fica Z.
 import fs from 'node:fs';
 import path from 'node:path';
 import { carregarBrasil, SERIES, RAIZ } from './lib/dados.mjs';
@@ -85,6 +93,7 @@ const MODELOS = {
   X1: (uf, div) => (div === 'N' ? 'sem série' : div === 'D' && uf === 'SP' ? 'Série D de SP' : null),
   X2: (uf, div) => (div === 'N' ? `sem série ${uf}` : null),
   X12: (uf, div) => (div === 'N' ? `sem série ${uf}` : div === 'D' && uf === 'SP' ? 'Série D de SP' : null),
+  Z: (uf, div) => (div === 'N' ? 'sem série' : null),
   D3s: (uf, div) => (div === 'N' ? 'sem série' : null),
   D3a: (uf, div) => (div === 'N' ? 'sem série' : null),
   D1: (uf, div) => (['C', 'D', 'N'].includes(div) ? div : null),
@@ -107,6 +116,8 @@ export function ajustarBonus(anos, m) {
       if (descontoDe(m) === 'ajustado') { const a = ehA(g.casa, g.ano) - ehA(g.fora, g.ano); if (a) x.push([0, a]); }
       L.push({ y: g.gc, o: d + muS + hS, x }); L.push({ y: g.gf, o: -d + muS, x: x.map(([j, u]) => [j, -u]) });
     }
+    // Z: o bônus do sem série é a distância nacional até a Série D, sem ajuste
+    if (m === 'Z') return { fit, bonus: { 'sem série': b[COL.nivel.D] - b[COL.nivel.N] }, ep: { 'sem série': 0 }, dS };
     if (!cols.length) return { fit, bonus: {}, ep: {}, dS };
     const f = ajustar(L, cols.length), ep = errosPadrao(L, f.b);
     const bonus = Object.fromEntries(cols.map((g, j) => [g, f.b[j]]));
@@ -154,6 +165,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(RAIZ, 'eva
   let fica4 = x1 && x2 ? null : x1 ? 'X1' : x2 ? 'X2' : 'D3';
   if (!fica4) { const melhor = saida.comparacoes['X1 × D3'].agregado.media <= saida.comparacoes['X2 × D3'].agregado.media ? 'X1' : 'X2'; fica4 = cmp('X12', melhor) ? 'X12' : melhor; }
   saida.fica4 = fica4; console.log(`\nFica (parte 4): ${fica4}`);
+  console.log('\nParte 5 (régua das 8h25): o sem série vale o mesmo que o da Série D');
+  const fica5 = cmp('D3', 'Z') ? 'D3' : 'Z'; saida.fica5 = fica5; console.log(`\nFica (parte 5): ${fica5}`);
   console.log('\nBônus ajustados em 2022–2026 (± erro-padrão):');
   for (const m of Object.keys(MODELOS)) { const f = ajustarBonus(TODOS, m); saida.numeros[m] = Object.fromEntries(Object.entries(f.bonus).map(([g, v]) => [g, `${v.toFixed(3)} ± ${f.ep[g].toFixed(3)}`])); console.log(`  ${m}: ${Object.entries(saida.numeros[m]).map(([g, v]) => `${g} ${v}`).join(' · ') || '—'}`); }
   fs.writeFileSync(path.join(RAIZ, 'eval', 'out', 'estaduais_simples.json'), JSON.stringify(saida, null, 1) + '\n');

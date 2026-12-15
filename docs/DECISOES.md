@@ -2951,6 +2951,18 @@ piora em 2023; mesmo só no Paulistão o IC passa do zero (−0,0032 [−0,0067;
 entre estados no sem série não ganham nada. Com as partes 1 a 4, foram onze comparações nesta
 manhã.
 
+Parte 5 (dono, 8h17: "O rank médio dos times sem séries não vai passar os da série d assim
+certo?"; régua das 8h25, antes de rodar). Vai, por pouco: com +0,30 e o degrau nacional entre D e
+sem série de 0,258, o sem série médio fica 0,03 a 0,06 acima do Série D médio nos quatro estados
+(no Paulistão, o Série D, hoje 0,07 acima do sem série, ficaria 0,06 abaixo; no Rio e em Minas isso
+já acontece hoje, com o degrau de 14/12). Candidata sem número próprio, Z: no estadual, o clube sem
+série vale o mesmo que o da Série D (o bônus é a distância nacional, +0,258, sem ajuste). D3 contra
+Z: +0,0001 [−0,0008; +0,0011], 1/4 anos, calibração 2,29 → 2,42 pp: o número ajustado não ganha
+nada. **Pelo princípio, fica Z.** A regra dos estaduais: um número só ajustado, o desconto de −0,20
+do clube da Série A; o clube sem série nacional dos estados simulados (SP, RJ, MG, RS) vale como o
+da Série D, em todo jogo dele. **Pendente do dono:** aplicar no ar (troca o degrau paulista e o do
+estadual de 14/12).
+
 ## Ordem do trabalho
 
 1. Feito em 03/12: este registro e a sonda de fontes.

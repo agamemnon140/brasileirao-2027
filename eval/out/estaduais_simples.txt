@@ -85,6 +85,15 @@ X2 × D3: 2022–25 +0.0006 [−0.0004; +0.0017] n=1829 · anos 0/4 (+0.0011 +0.
 
 Fica (parte 4): D3
 
+Parte 5 (régua das 8h25): o sem série vale o mesmo que o da Série D
+D3 × Z: 2022–25 +0.0001 [−0.0008; +0.0011] n=1829 · anos 1/4 (−0.0002 +0.0001 +0.0000 +0.0006) · 2026 −0.0001 [−0.0004; +0.0003] n=407 · calib 2.29→2.42 pp · não adota (falha a, falha b)
+   SP: 2022–25 +0.0005 [−0.0005; +0.0015] n=962 · anos 1/4 (+0.0007 +0.0001 −0.0000 +0.0012) · 2026 −0.0001 [−0.0006; +0.0003] n=222 · calib 2.73→2.88 pp · não adota (falha a, falha b)
+   RJ: 2022–25 +0.0013 [−0.0016; +0.0040] n=306 · anos 2/4 (+0.0006 −0.0000 −0.0000 +0.0044) · 2026 −0.0003 [−0.0012; +0.0005] n=62 · calib 1.15→1.33 pp · não adota (falha a, falha b)
+   MG: 2022–25 −0.0010 [−0.0043; +0.0022] n=269 · anos 2/4 (−0.0038 +0.0002 −0.0000 +0.0004) · 2026 −0.0002 [−0.0013; +0.0009] n=59 · calib 4.28→4.25 pp · não adota (falha a, falha b)
+   RS: 2022–25 −0.0012 [−0.0037; +0.0011] n=292 · anos 1/4 (+0.0000 +0.0001 +0.0000 −0.0051) · 2026 +0.0004 [−0.0005; +0.0012] n=64 · calib 3.72→3.91 pp · não adota (falha a, falha b, falha c)
+
+Fica (parte 5): Z
+
 Bônus ajustados em 2022–2026 (± erro-padrão):
   M0: —
   U1: abaixo da A 0.126 ± 0.026
@@ -95,6 +104,7 @@ Bônus ajustados em 2022–2026 (± erro-padrão):
   X1: Série D de SP 0.252 ± 0.043 · sem série 0.332 ± 0.024
   X2: sem série SP 0.347 ± 0.038 · sem série RJ 0.278 ± 0.050 · sem série MG 0.342 ± 0.054 · sem série RS 0.191 ± 0.055
   X12: Série D de SP 0.294 ± 0.045 · sem série SP 0.439 ± 0.041 · sem série RJ 0.278 ± 0.050 · sem série MG 0.342 ± 0.054 · sem série RS 0.191 ± 0.055
+  Z: sem série 0.258 ± 0.000
   D3s: sem série 0.356 ± 0.023
   D3a: desconto da Série A -0.230 ± 0.027 · sem série 0.294 ± 0.025
   D1: C -0.012 ± 0.037 · D 0.138 ± 0.029 · N 0.351 ± 0.028
