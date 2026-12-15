@@ -1,182 +1,66 @@
 {
- "coletadoEm": "2026-12-15T15:58:53.856Z",
+ "coletadoEm": "2026-12-15T16:01:09.080Z",
  "itens": [
   {
-   "url": "https://federacaopr.com.br/campeonato/profissional/2027/103/",
+   "url": "fbf:465",
+   "status": 0,
+   "erro": "TypeError: fetch failed | UND_ERR_CONNECT_TIMEOUT"
+  },
+  {
+   "url": "fbf:433",
+   "status": 0,
+   "erro": "TypeError: fetch failed | UND_ERR_CONNECT_TIMEOUT"
+  },
+  {
+   "url": "fbf:447",
+   "status": 0,
+   "erro": "TypeError: fetch failed | UND_ERR_CONNECT_TIMEOUT"
+  },
+  {
+   "url": "fbf:448",
+   "status": 0,
+   "erro": "TypeError: fetch failed | UND_ERR_CONNECT_TIMEOUT"
+  },
+  {
+   "url": "fcfce:439",
+   "status": 200,
+   "bytes": 157483,
+   "ms": 4792,
+   "arquivo": "fcfce_439.json"
+  },
+  {
+   "url": "fgfano:2027",
+   "status": 200,
+   "bytes": 21407,
+   "ms": 1100,
+   "arquivo": "fgfano_2027.json"
+  },
+  {
+   "url": "https://www.fgf.esp.br/assets/js/main.js",
+   "status": 200,
+   "tipo": "application/javascript",
+   "bytes": 4727,
+   "ms": 141,
+   "arquivo": "fgf.esp.br_assets_js_main.js.txt",
+   "final": "https://www.fgf.esp.br/assets/js/main.js"
+  },
+  {
+   "url": "https://ge.globo.com/sp/futebol/paulista-serie-a2/",
    "status": 200,
    "tipo": "text/html; charset=UTF-8",
-   "bytes": 393248,
-   "ms": 1331,
-   "arquivo": "federacaopr.com.br_campeonato_profissional_2027_103_.html",
-   "final": "https://federacaopr.com.br/campeonato/profissional/2027/103/"
+   "bytes": 886333,
+   "ms": 1680,
+   "arquivo": "ge.globo.com_sp_futebol_paulista-serie-a2_.html",
+   "final": "https://ge.globo.com/sp/futebol/paulista-serie-a2/"
   },
   {
-   "url": "https://federacaopr.sfo3.digitaloceanspaces.com/wp-content/uploads/2026/11/23173128/Tabela_Paranaense_2027_1Div_A3.pdf",
-   "status": 200,
-   "tipo": "application/pdf",
-   "bytes": 350286,
-   "ms": 150,
-   "arquivo": "federacaopr.sfo3.digitaloceanspaces.com_wp-content_uploads_2026_11_23173128_Tabela_Paranaense_2027_1Div_A3.pdf.pdf",
-   "final": "https://federacaopr.sfo3.digitaloceanspaces.com/wp-content/uploads/2026/11/23173128/Tabela_Paranaense_2027_1Div_A3.pdf"
-  },
-  {
-   "url": "https://fcf.com.br/competicoes/2027/735/",
+   "url": "https://www.fgf.esp.br/pt/noticias/view.php?q=25549",
    "status": 200,
    "tipo": "text/html; charset=UTF-8",
-   "bytes": 273860,
-   "ms": 972,
-   "arquivo": "fcf.com.br_competicoes_2027_735_.html",
-   "final": "https://fcf.com.br/competicoes/2027/735/"
-  },
-  {
-   "url": "fases:pe:1904",
-   "status": 200,
-   "bytes": 125375,
-   "ms": 2394,
-   "arquivo": "fases_pe_1904.json"
-  },
-  {
-   "url": "fases:pe:1651",
-   "status": 200,
-   "bytes": 108092,
-   "ms": 2170,
-   "arquivo": "fases_pe_1651.json"
-  },
-  {
-   "url": "fases:go:1643",
-   "status": 200,
-   "bytes": 177625,
-   "ms": 5316,
-   "arquivo": "fases_go_1643.json"
-  },
-  {
-   "url": "https://www.fpf-pe.com.br/assets/uploads/179704574016.pdf",
-   "status": 200,
-   "tipo": "application/pdf",
-   "bytes": 600597,
-   "ms": 1369,
-   "arquivo": "fpf-pe.com.br_assets_uploads_179704574016.pdf.pdf",
-   "final": "https://www.fpf-pe.com.br/assets/uploads/179704574016.pdf"
-  },
-  {
-   "url": "https://www.fgf.esp.br/pt/noticias/",
-   "status": 200,
-   "tipo": "text/html; charset=UTF-8",
-   "bytes": 44453,
-   "ms": 381,
-   "arquivo": "fgf.esp.br_pt_noticias_.html",
-   "final": "https://www.fgf.esp.br/pt/noticias/"
-  },
-  {
-   "url": "https://www.fgf.esp.br/",
-   "status": 200,
-   "tipo": "text/html; charset=UTF-8",
-   "bytes": 55355,
-   "ms": 937,
-   "arquivo": "fgf.esp.br_.html",
-   "final": "https://www.fgf.esp.br/pt/home/"
-  },
-  {
-   "url": "https://www.fbf.org.br/competicoes/1/2026",
-   "status": 200,
-   "tipo": "text/html; charset=UTF-8",
-   "bytes": 57849,
-   "ms": 1043,
-   "arquivo": "fbf.org.br_competicoes_1_2026.html",
-   "final": "https://www.fbf.org.br/competicoes/1/2026"
-  },
-  {
-   "url": "https://www.fbf.org.br/competicoes/1/2027/465",
-   "status": 200,
-   "tipo": "text/html; charset=UTF-8",
-   "bytes": 77493,
-   "ms": 95,
-   "arquivo": "fbf.org.br_competicoes_1_2027_465.html",
-   "final": "https://www.fbf.org.br/competicoes/1/2027/465"
-  },
-  {
-   "url": "https://www.fbf.org.br/load_rodadas?fase_id=465",
-   "status": 200,
-   "tipo": "text/html; charset=UTF-8",
-   "bytes": 185,
-   "ms": 86,
-   "arquivo": "fbf.org.br_load_rodadas_fase_id_465.html",
-   "final": "https://www.fbf.org.br/load_rodadas?fase_id=465"
-  },
-  {
-   "url": "https://www.fbf.org.br/jogo/detalhes/12640",
-   "status": 200,
-   "tipo": "text/html; charset=UTF-8",
-   "bytes": 56901,
-   "ms": 86,
-   "arquivo": "fbf.org.br_jogo_detalhes_12640.html",
-   "final": "https://www.fbf.org.br/jogo/detalhes/12640"
-  },
-  {
-   "url": "https://www.fbf.org.br/documentos/geral/202610221041tab_basica_seriea_2027_211026.pdf",
-   "status": 200,
-   "tipo": "application/pdf",
-   "bytes": 429022,
-   "ms": 247,
-   "arquivo": "fbf.org.br_documentos_geral_202610221041tab_basica_seriea_2027_211026.pdf.pdf",
-   "final": "https://www.fbf.org.br/documentos/geral/202610221041tab_basica_seriea_2027_211026.pdf"
-  },
-  {
-   "url": "https://www.fbf.org.br/documentos/regulamento/202610221040reg_seriea_2027_211026.pdf",
-   "status": 200,
-   "tipo": "application/pdf",
-   "bytes": 944675,
-   "ms": 855,
-   "arquivo": "fbf.org.br_documentos_regulamento_202610221040reg_seriea_2027_211026.pdf.pdf",
-   "final": "https://www.fbf.org.br/documentos/regulamento/202610221040reg_seriea_2027_211026.pdf"
-  },
-  {
-   "url": "fcfce:422",
-   "status": 200,
-   "bytes": 160042,
-   "ms": 5162,
-   "arquivo": "fcfce_422.json"
-  },
-  {
-   "url": "fcfce:ano:2026",
-   "status": 200,
-   "bytes": 7589,
-   "ms": 815,
-   "arquivo": "fcfce_ano_2026.json"
-  },
-  {
-   "url": "fcfce:ano:2027",
-   "status": 200,
-   "bytes": 524,
-   "ms": 856,
-   "arquivo": "fcfce_ano_2027.json"
-  },
-  {
-   "url": "https://ge.globo.com/sp/futebol/campeonato-paulista/",
-   "status": 200,
-   "tipo": "text/html; charset=UTF-8",
-   "bytes": 859754,
-   "ms": 2313,
-   "arquivo": "ge.globo.com_sp_futebol_campeonato-paulista_.html",
-   "final": "https://ge.globo.com/sp/futebol/campeonato-paulista/"
-  },
-  {
-   "url": "https://ge.globo.com/sp/futebol/campeonato-paulista-serie-a2/",
-   "status": 404,
-   "tipo": "text/html",
-   "bytes": 4167,
-   "ms": 257,
-   "arquivo": null,
-   "final": "https://ge.globo.com/sp/futebol/campeonato-paulista-serie-a2/"
-  },
-  {
-   "url": "https://ge.globo.com/sp/futebol/campeonato-paulista-segunda-divisao/",
-   "status": 404,
-   "tipo": "text/html",
-   "bytes": 4167,
-   "ms": 248,
-   "arquivo": null,
-   "final": "https://ge.globo.com/sp/futebol/campeonato-paulista-segunda-divisao/"
+   "bytes": 39036,
+   "ms": 300,
+   "arquivo": "fgf.esp.br_pt_noticias_view.php_q_25549.html",
+   "final": "https://www.fgf.esp.br/pt/noticias/view.php?q=25549"
   }
  ]
 }
