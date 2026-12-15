@@ -26,6 +26,9 @@
 //   2. Por estado, para saber onde olhar (não decide): gols por jogo e fatia do mandante, reais e
 //      previstos, com IC de 95% da diferença; e os pontos por jogo de cada divisão na 1ª fase, vistos da
 //      pré-temporada, reais e esperados.
+//   3. (Acrescentado DEPOIS de ver 1 e 2, e por isso não decide: só leva a pergunta ao dono.) A S3 juntava
+//      o clube da Série D e o sem série, e os dois erram para lados opostos. S5: o degrau só do sem
+//      série dentro destes estaduais (um número), pela mesma R1; e, com ele, o da Série D (S6).
 import fs from 'node:fs';
 import path from 'node:path';
 import { carregarBrasil, SERIES, RAIZ } from './lib/dados.mjs';
@@ -44,12 +47,12 @@ import { modelo, ajuste } from './estaduais_simples2.mjs';
 const B = carregarBrasil(), PA = carregarPaulistao(), E = carregarEstaduais(), X = carregarSeis();
 const TODOS = [...ANOS_ESCOLHA, ANO_CONFIRMA], treino = ano => ANOS_ESCOLHA.filter(a => a !== ano), W = modelo(true);
 const sit = (c, ano) => (X.ufDe[c] ? X.situacao(c, ano) : sit4(c, ano)), div = (c, ano) => sit(c, ano).div;
-const ehA = (c, ano) => (div(c, ano) === 'A' ? 1 : 0), ehDN = (c, ano) => (['D', 'N'].includes(div(c, ano)) ? 1 : 0);
+const ehA = (c, ano) => (div(c, ano) === 'A' ? 1 : 0), ehDN = (c, ano, so = null) => ((so ? [so] : ['D', 'N']).includes(div(c, ano)) ? 1 : 0);
 // a força do clube dentro do estadual: a de partida e a outra metade do efeito do estado (IE4)
 const metade = (c, ano, b) => { const s = sit(c, ano); return ['D', 'N'].includes(s.div) && COL.uf[s.uf] !== undefined ? (1 - INTENSIDADE.uf) * b[COL.uf[s.uf]] : 0; };
 
 // Ajuste dos números dos seis nos anos dados, com a força de partida fixa.
-const K = SEIS.length, C = { mu: 0, mando: 1, dA: 2, dn: 3, muE: k => 4 + k, mandoE: k => 4 + K + k }, NPAR = 4 + 2 * K, memo = {};
+const K = SEIS.length, C = { mu: 0, mando: 1, dA: 2, dn: 3, n: 4, d: 5, muE: k => 6 + k, mandoE: k => 6 + K + k }, NPAR = 6 + 2 * K, memo = {};
 function ajustarSeis(anos, cand) {
   return (memo[anos.join() + JSON.stringify(cand)] ||= (() => {
     const f = ajuste(anos.filter(a => ANOS_ESCOLHA.includes(a) || a === ANO_CONFIRMA), W), b = f.b, L = [], muS = b[COL.mu.SP], hS = b[COL.mando.SP], dS = b[COL.spA];
@@ -58,6 +61,7 @@ function ajustarSeis(anos, cand) {
       const k = SEIS.indexOf(g.comp), a = ehA(g.casa, g.ano) - ehA(g.fora, g.ano), n = ehDN(g.casa, g.ano) - ehDN(g.fora, g.ano);
       const d = rhoDe(sit(g.casa, g.ano), f.v, b, INTENSIDADE) + metade(g.casa, g.ano, b) - rhoDe(sit(g.fora, g.ano), f.v, b, INTENSIDADE) - metade(g.fora, g.ano, b);
       const x = [], o = cand.dA ? d : d + dS * a; if (cand.dA && a) x.push([C.dA, a]); if (cand.dn && n) x.push([C.dn, n]);
+      for (const [q, j, z] of [['N', C.n, cand.n], ['D', C.d, cand.d]]) { const u = ehDN(g.casa, g.ano, q) - ehDN(g.fora, g.ano, q); if (z && u) x.push([j, u]); }
       const proprio = cand.porEstado && g.comp !== 'PR', mu = proprio ? [[C.muE(k), 1]] : cand.gols ? [[C.mu, 1]] : [], ma = proprio ? [[C.mandoE(k), 1]] : cand.gols ? [[C.mando, 1]] : [], fixo = !proprio && !cand.gols;
       L.push({ y: g.gc, o: o + (fixo ? muS + hS : 0), x: [...mu, ...ma, ...x] }, { y: g.gf, o: -o + (fixo ? muS : 0), x: [...mu, ...x.map(([j, u]) => [j, -u])] });
     }
@@ -70,7 +74,7 @@ function ajustarSeis(anos, cand) {
 function golsDe(uf, cand, a) {
   const b = a.fit.b, k = SEIS.indexOf(uf), proprio = cand.porEstado && uf !== 'PR' && a.b[C.muE(k)];
   const mu = proprio ? a.b[C.muE(k)] : cand.gols ? a.b[C.mu] : b[COL.mu.SP], h = proprio ? a.b[C.mandoE(k)] : cand.gols ? a.b[C.mando] : b[COL.mando.SP];
-  return { mu, h, total: Math.exp(mu) * (1 + Math.exp(h)), pesoCasa: Math.exp(h) / (1 + Math.exp(h)), dA: cand.dA ? a.b[C.dA] : b[COL.spA], dn: cand.dn ? a.b[C.dn] : 0 };
+  return { mu, h, total: Math.exp(mu) * (1 + Math.exp(h)), pesoCasa: Math.exp(h) / (1 + Math.exp(h)), dA: cand.dA ? a.b[C.dA] : b[COL.spA], dn: cand.dn ? a.b[C.dn] : 0, n: cand.n ? a.b[C.n] : 0, d: cand.d ? a.b[C.d] : 0 };
 }
 
 // Replay de um ano: nacionais, Copa do Brasil, os quatro estaduais do ar e os seis, em ordem de data.
@@ -79,8 +83,8 @@ export function prever(ano, cand = {}, pre = false) {
   const do4 = g => ({ ...g, ord: 0 }), jogos = [...B.jogos.filter(g => g.ano === ano).map(g => ({ ...g, ord: 1 })), ...[...PA.jogos, ...E.jogos, ...X.jogos].filter(g => g.ano === ano).map(do4)].sort((p, q) => p.data.localeCompare(q.data) || p.ord - q.ord);
   const clubes = [...new Set(jogos.flatMap(g => [g.casa, g.fora]))], forca = forcaSimetrica(Object.fromEntries(clubes.map(c => [c, rhoDe(sit(c, ano), v, b, INTENSIDADE)])));
   const Kn = Object.fromEntries(SERIES.map(s => [s, normalizadores(clubes.filter(c => B.divisao(c, ano) === s), forca)])), cb = contextoDe(b, 'CB');
-  const quatro = { mu: b[COL.mu.SP], h: b[COL.mando.SP], dA: b[COL.spA], dn: 0 };
-  const ctxEst = (g, n) => { const x = n.dA * (ehA(g.casa, ano) - ehA(g.fora, ano)) + n.dn * (ehDN(g.casa, ano) - ehDN(g.fora, ano)) + metade(g.casa, ano, b) - metade(g.fora, ano, b), mc = Math.exp(n.mu + n.h + x), mf = Math.exp(n.mu - x); return { total: mc + mf, pesoCasa: mc / (mc + mf) }; };
+  const quatro = { mu: b[COL.mu.SP], h: b[COL.mando.SP], dA: b[COL.spA], dn: 0, n: 0, d: 0 };
+  const ctxEst = (g, n) => { const x = n.dA * (ehA(g.casa, ano) - ehA(g.fora, ano)) + n.dn * (ehDN(g.casa, ano) - ehDN(g.fora, ano)) + n.n * (ehDN(g.casa, ano, 'N') - ehDN(g.fora, ano, 'N')) + n.d * (ehDN(g.casa, ano, 'D') - ehDN(g.fora, ano, 'D')) + metade(g.casa, ano, b) - metade(g.fora, ano, b), mc = Math.exp(n.mu + n.h + x), mf = Math.exp(n.mu - x); return { total: mc + mf, pesoCasa: mc / (mc + mf) }; };
   const ctx = g => (N[g.comp] ? ctxEst(g, N[g.comp]) : ['SP', 'RJ', 'MG', 'RS'].includes(g.comp) ? ctxEst(g, quatro) : g.comp === 'CB' ? { ...cb, w: 1 } : { ...LIGA[g.comp], ...Kn[g.comp], w: 1 });
   return replay(jogos, forca, pre ? g => ({ ...ctx(g), w: 0 }) : ctx);
 }
@@ -125,6 +129,15 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(RAIZ, 'eva
       linha.push(`${d === 'N' ? 'sem série' : d} ${media(pts.map(x => x[0])).toFixed(2)}→${media(pts.map(x => x[1])).toFixed(2)}${i.lo > 0 || i.hi < 0 ? '*' : ''} (${pts.length})`);
     }
     console.log(`   ${u}, pontos por jogo na 1ª fase contra clube de outra divisão, esperado→real (* = IC de 95% não pega o zero): ${linha.join(' · ')}`);
+  }
+  // 3. depois de ver (não decide)
+  saida.depoisDeVer = []; let base = R, sobre = saida.fica;
+  for (const [nome, cand] of [['S5', { ...atual[1], n: true }], ['S6', { ...atual[1], n: true, d: true }]]) {
+    const T = rodar(cand), r = regraR1(T, base, dosSeis), n = ajustarSeis(TODOS, cand), num = { semSerie: `${n.b[C.n].toFixed(3)} ± ${n.ep[C.n].toFixed(3)}`, ...(cand.d ? { serieD: `${n.b[C.d].toFixed(3)} ± ${n.ep[C.d].toFixed(3)}` } : {}) };
+    const porAno = Object.fromEntries(ANOS_ESCOLHA.map(a => [a, +ajustarSeis(treino(a), cand).b[C.n].toFixed(3)])), porUf = {};
+    console.log(`\n${linhaR1(`3. ${nome} × ${sobre}`, r)}\n     números em 2022–2026: ${JSON.stringify(num)}; sem série com cada ano fora: ${JSON.stringify(porAno)}`);
+    for (const u of SEIS) { const d = TODOS.flatMap(a => { const c = T[a].filter(x => x.jogo.comp === u), b0 = base[a].filter(x => x.jogo.comp === u); return c.map((x, i) => brier(x, x.gc, x.gf) - brier(b0[i], x.gc, x.gf)); }), i = porUf[u] = ic(d); console.log(`     ${u}: ${i.media.toFixed(4)} [${i.lo.toFixed(4)}; ${i.hi.toFixed(4)}] n=${i.n}`); }
+    saida.depoisDeVer.push({ nome, sobre, r1: r, numeros2022a2026: num, semSerieSemOAno: porAno, porUf }); base = T; sobre = nome;
   }
   fs.writeFileSync(path.join(RAIZ, 'eval', 'out', 'seis_estaduais.json'), JSON.stringify(saida, null, 1) + '\n');
 }
