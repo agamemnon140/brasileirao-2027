@@ -10,7 +10,8 @@
 //   ... --extras fcfce:422 ou fcfce:ano:2027                    FCF-CE: as fases e os jogos do campeonato 422, pelo JSON que a
 //                                                               página lê; ou os campeonatos do ano
 //   ... --extras fbf:465                                        FBF-BA: as rodadas da fase 465 e os jogos de cada uma
-//   ... --extras fgfano:2027                                    FGF-GO: a lista de competições do ano (seletor da página)
+//   ... --extras fgfano:2027 ou fgfano:2025:pe                  FGF-GO (ou FPF-PE): a lista de competições do ano (seletor da página)
+//   ... --extras fcfce:docs:439                                 FCF-CE: os documentos do campeonato 439 (regulamento, tabela)
 //
 // Pedido pelo scripts/coleta/pedido.json: { "estaduais": { "extras": ["https://..."] } }.
 
@@ -83,6 +84,7 @@ async function porFases(pedido) {
 const FCFCE = 'https://www.futebolcearense.com.br/2023/api/v2/?route=';
 async function fcfCe(pedido) {
   const [, a, ano] = pedido.split(':'), ler = async q => { const r = await fetch(FCFCE + q, { headers: NAVEGADOR, signal: AbortSignal.timeout(60000) }); const t = await r.text(); try { return JSON.parse(t); } catch { return { status: r.status, texto: t.slice(0, 500) }; } };
+  if (a === 'docs') return ler(`documents&camp=${ano}&orderBy=categoria&diretion=ASC&categories=26,9,20,19,14,3,31`);
   if (a === 'ano') {
     const anos = await ler(`years&year=${ano}`), id = Array.isArray(anos) && anos[0] ? anos[0].id : null;
     return { anos, campeonatos: id ? await ler(`championships&year=${id}&orderBy=campeonato_id&direction=asc`) : null };
@@ -102,8 +104,8 @@ async function fbfFase(pedido) {
   for (const m of rodadas.texto.matchAll(/<option value="(\d+)"[^>]*>([^<]*)</g)) jogos.push({ rodada: m[1], nome: m[2].trim(), ...(await ler(`load_jogos?rodadas=${m[1]}`)) });
   return { fase, rodadas, jogos };
 }
-async function fgfAno(pedido) {
-  const ano = pedido.split(':')[1], pag = 'https://www.fgf.esp.br/pt/competicoes/';
+async function fgfAno(pedido) { // fgfano:2027 (Goiás) ou fgfano:2025:pe (Pernambuco, mesmo sistema)
+  const [, ano, uf] = pedido.split(':'), pag = SISTEMA_FASES[uf || 'go'].base;
   const r = await fetch(pag, { method: 'POST', headers: { ...NAVEGADOR, 'Content-Type': 'application/x-www-form-urlencoded', Referer: pag }, body: new URLSearchParams({ exercicio: ano }), signal: AbortSignal.timeout(60000) });
   return { status: r.status, html: await r.text() };
 }

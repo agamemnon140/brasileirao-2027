@@ -111,7 +111,7 @@
     "Juazeirense",
     "Jequié",
     "Porto",
-    "Barcelona-BA",
+    "Feira Forte",
     "Galícia",
     "Bahia de Feira",
     "Atlético-BA"
@@ -624,7 +624,7 @@
       "Juazeirense",
       "Jequié",
       "Porto-BA",
-      "Barcelona-BA",
+      "Feira Forte",
       "Galícia",
       "Bahia de Feira",
       "Atlético-BA"
@@ -2443,7 +2443,7 @@
    "p26": 61
   },
   {
-   "nome": "Barcelona",
+   "nome": "Feira Forte",
    "uf": "BA",
    "p23": 0,
    "p24": 0,
