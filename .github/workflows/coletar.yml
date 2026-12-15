@@ -65,7 +65,7 @@ jobs:
         id: estaduais
         continue-on-error: true
         run: |
-          extras=$(node -e 'const e = JSON.parse(require("fs").readFileSync("scripts/coleta/pedido.json", "utf8")).estaduais; if (!e) process.exit(0); process.stdout.write("--extras " + ((e.extras || []).join(",") || ","))')
+          extras=$(node -e 'const e = JSON.parse(require("fs").readFileSync("scripts/coleta/pedido.json", "utf8")).estaduais; if (!e) process.exit(0); process.stdout.write((e.soExtras ? "--so-extras " : "") + "--extras " + ((e.extras || []).join(",") || ","))')
           if [ -n "$extras" ]; then node scripts/coleta/estaduais_brutos.mjs $extras; else echo "Nada pedido."; fi
 
       # Grava o que foi coletado mesmo quando alguma coleta não fechou: o dado bruto é o

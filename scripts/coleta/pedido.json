@@ -4,6 +4,15 @@
  "conmebol": {},
  "escudos": false,
  "estaduais": {
-  "extras": []
+  "soExtras": true,
+  "extras": [
+   "fmf:1:1899",
+   "https://www.fgf.com.br/competicoes?categoria=profissional&situacao=ativas&q=&competicao=23&ano=2026&fase=3746",
+   "https://www.fgf.com.br/competicoes?categoria=profissional&situacao=ativas&q=&competicao=23&ano=2026&fase=3844",
+   "https://www.fgf.com.br/competicoes?categoria=profissional&situacao=ativas&q=&competicao=23&ano=2026&fase=3845",
+   "https://www.fgf.com.br/competicoes?categoria=profissional&situacao=ativas&q=&competicao=23&ano=2026&fase=3856",
+   "https://www.fgf.com.br/competicoes?categoria=profissional&situacao=ativas&q=&competicao=23&ano=2026&fase=3857",
+   "https://www.fgf.com.br/competicoes?categoria=profissional&situacao=ativas&q=&competicao=23&ano=2026&fase=3879"
+  ]
  }
 }

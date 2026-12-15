@@ -4,6 +4,7 @@
 //
 //   node scripts/coleta/estaduais_brutos.mjs                    os endereços de PADRAO
 //   node scripts/coleta/estaduais_brutos.mjs --extras a,b       mais estes
+//   ... --extras fmf:1:1899                                     FMF, página d=1, temporada 1899 (Módulo I 2026)
 //
 // Pedido pelo scripts/coleta/pedido.json: { "estaduais": { "extras": ["https://..."] } }.
 
@@ -44,9 +45,26 @@ export const nomeDoArquivo = url => {
   return base;
 };
 
+// FMF: a temporada se escolhe no seletor da página (postback do ASP.NET), como faz quem a abre
+// no navegador. "fmf:<d>:<id da temporada>" pede a página d com a temporada escolhida.
+async function fmfTemporada(pedido) {
+  const [, d, ano] = pedido.split(':'), url = `https://fmf.com.br/Competicoes/ProxJogos.aspx?d=${d}`;
+  const r0 = await fetch(url, { headers: NAVEGADOR, signal: AbortSignal.timeout(60000) });
+  const h = await r0.text(), campo = n => (h.match(new RegExp(`id="${n}" value="([^"]*)"`)) || [])[1] || '';
+  const corpo = new URLSearchParams({ __EVENTTARGET: 'ctl00$ContentPlaceHolder1$cmbAno', __EVENTARGUMENT: '', __VIEWSTATE: campo('__VIEWSTATE'),
+    __VIEWSTATEGENERATOR: campo('__VIEWSTATEGENERATOR'), __EVENTVALIDATION: campo('__EVENTVALIDATION'), 'ctl00$ContentPlaceHolder1$cmbAno': ano });
+  const cookie = (r0.headers.getSetCookie?.() || []).map(c => c.split(';')[0]).join('; ');
+  return fetch(url, { method: 'POST', headers: { ...NAVEGADOR, 'Content-Type': 'application/x-www-form-urlencoded', Referer: url, ...(cookie ? { Cookie: cookie } : {}) }, body: corpo, signal: AbortSignal.timeout(60000) });
+}
+
 async function baixar(url) {
   const t0 = Date.now();
   try {
+    if (url.startsWith('fmf:')) {
+      const r = await fmfTemporada(url), corpo = Buffer.from(await r.arrayBuffer()), arq = url.replace(/:/g, '_') + '.html';
+      if (r.ok) fs.writeFileSync(path.join(DESTINO, arq), corpo);
+      return { url, status: r.status, bytes: corpo.length, ms: Date.now() - t0, arquivo: r.ok ? arq : null };
+    }
     const r = await fetch(url, { headers: url.startsWith(WIKI) ? WIKI_UA : NAVEGADOR, redirect: 'follow', signal: AbortSignal.timeout(60000) });
     const corpo = Buffer.from(await r.arrayBuffer());
     const tipo = r.headers.get('content-type') || '';
@@ -64,7 +82,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const i = process.argv.indexOf('--extras');
   const extras = i > 0 && process.argv[i + 1] ? process.argv[i + 1].split(',').filter(Boolean) : [];
   const indice = { coletadoEm: new Date().toISOString(), itens: [] };
-  for (const url of [...PADRAO, ...extras]) {
+  const so = process.argv.includes('--so-extras');
+  for (const url of [...(so ? [] : PADRAO), ...extras]) {
     const x = await baixar(url);
     indice.itens.push(x);
     console.log(`${x.status} ${x.bytes ?? '-'} bytes ${x.arquivo || x.erro || ''} | ${url}`);
