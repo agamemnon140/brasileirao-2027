@@ -5,6 +5,10 @@
 //   node scripts/coleta/estaduais_brutos.mjs                    os endereços de PADRAO
 //   node scripts/coleta/estaduais_brutos.mjs --extras a,b       mais estes
 //   ... --extras fmf:1:1899                                     FMF, página d=1, temporada 1899 (Módulo I 2026)
+//   ... --extras fases:pe:1651 ou fases:go:1643                 FPF-PE e FGF-GO (mesmo sistema): a página da competição e,
+//                                                               por fase, a lista de jogos que ela pede ao abrir a aba
+//   ... --extras fcfce:422 ou fcfce:ano:2027                    FCF-CE: as fases e os jogos do campeonato 422, pelo JSON que a
+//                                                               página lê; ou os campeonatos do ano
 //
 // Pedido pelo scripts/coleta/pedido.json: { "estaduais": { "extras": ["https://..."] } }.
 
@@ -57,9 +61,46 @@ async function fmfTemporada(pedido) {
   return fetch(url, { method: 'POST', headers: { ...NAVEGADOR, 'Content-Type': 'application/x-www-form-urlencoded', Referer: url, ...(cookie ? { Cookie: cookie } : {}) }, body: corpo, signal: AbortSignal.timeout(60000) });
 }
 
+// FPF-PE e FGF-GO: a página jogos.php?q=<id> traz as abas das fases; cada aba pede a lista de jogos
+// (POST com campeonato, fase e rodada). Guarda { pagina, fases: [{ fase, nome, resposta }] }.
+export const SISTEMA_FASES = {
+  pe: { base: 'https://www.fpf-pe.com.br/pt/competicoes/', jogos: 'jogos_ajax_ver2.php' },
+  go: { base: 'https://www.fgf.esp.br/pt/competicoes/', jogos: 'jogos_ajax_ver3.php' },
+};
+async function porFases(pedido) {
+  const [, uf, id] = pedido.split(':'), cfg = SISTEMA_FASES[uf], pag = `${cfg.base}jogos.php?q=${id}`;
+  const h = await (await fetch(pag, { headers: NAVEGADOR, signal: AbortSignal.timeout(60000) })).text(), fases = [];
+  for (const m of h.matchAll(/<a[^>]*data-id="(\d+)"[^>]*data-fase="(\d+)"[^>]*data-rodada="(\d+)"[^>]*>\s*([^<]*)/g)) {
+    const r = await fetch(cfg.base + cfg.jogos, { method: 'POST', headers: { ...NAVEGADOR, 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8', 'X-Requested-With': 'XMLHttpRequest', Referer: pag },
+      body: new URLSearchParams({ idcampeonato: m[1], idfase: m[2], rodada: m[3] }), signal: AbortSignal.timeout(60000) });
+    fases.push({ fase: m[2], nome: m[4].trim(), status: r.status, resposta: await r.text() });
+  }
+  return { pagina: pag, fases };
+}
+// FCF-CE: o site monta a página com um JSON próprio (rotas championships, phases, games-byRound).
+const FCFCE = 'https://www.futebolcearense.com.br/2023/api/v2/?route=';
+async function fcfCe(pedido) {
+  const [, a, ano] = pedido.split(':'), ler = async q => { const r = await fetch(FCFCE + q, { headers: NAVEGADOR, signal: AbortSignal.timeout(60000) }); const t = await r.text(); try { return JSON.parse(t); } catch { return { status: r.status, texto: t.slice(0, 500) }; } };
+  if (a === 'ano') {
+    const anos = await ler(`years&year=${ano}`), id = Array.isArray(anos) && anos[0] ? anos[0].id : null;
+    return { anos, campeonatos: id ? await ler(`championships&year=${id}&orderBy=campeonato_id&direction=asc`) : null };
+  }
+  const fases = await ler(`phases&championshipId=${a}&orderBy=fase_id&direction=ASC`), jogos = [];
+  for (const f of Array.isArray(fases) ? fases : []) {
+    const id = f.id ?? f.fase_id;
+    jogos.push({ fase: id, jogos: await ler(`games-byRound&phase=${id}&championship=${a}&orderBy=data_hora&relation=homeTeam,awayTeam,round,referee,stadium,broadcastingStation`) });
+  }
+  return { fases, jogos };
+}
+
 async function baixar(url) {
   const t0 = Date.now();
   try {
+    if (/^(fases|fcfce):/.test(url)) {
+      const corpo = Buffer.from(JSON.stringify(await (url.startsWith('fases:') ? porFases(url) : fcfCe(url)), null, 1)), arq = url.replace(/:/g, '_') + '.json';
+      fs.writeFileSync(path.join(DESTINO, arq), corpo);
+      return { url, status: 200, bytes: corpo.length, ms: Date.now() - t0, arquivo: arq };
+    }
     if (url.startsWith('fmf:')) {
       const r = await fmfTemporada(url), corpo = Buffer.from(await r.arrayBuffer()), arq = url.replace(/:/g, '_') + '.html';
       if (r.ok) fs.writeFileSync(path.join(DESTINO, arq), corpo);
