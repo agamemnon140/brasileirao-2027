@@ -2636,6 +2636,75 @@ Pedido do dono: "Pode pesquisar um pouco melhor quando essas copas serão termin
   Copa FGF) e 25/10/2027 (Copa do Governador, Copa Rio e Copa Paulista), às 7h40, PR sem merge
   como as outras. A de 07/12 fica com as seis que acabam em novembro e dezembro.
 
+### Carioca, Mineiro e Gaúcho jogo a jogo: o plano, e a ingestão diária dos estaduais (14/12, 22h32 a 23h)
+
+Pedido do dono (22h32): "Plano para acrescentar campeonatos gaúcho, mineiro e carioca simulados
+jogo a jogo, e atualizados automaticamente como o paulista"; e quais estaduais viriam depois. Às
+22h38 perguntou se dava para ler os sites das federações (a sonda de 22h44, PR #36, diz que sim
+em MG, RS, PR e SC; o RJ responde e ainda não mostra jogo; a FPF recusa a Action). Às 23h00
+respondeu "Sim" a começar pela ingestão automática dos quatro estaduais.
+
+**O plano apresentado (22h32), ainda sem aprovação do conjunto:** os três estaduais têm o mesmo
+esqueleto em 2027 (12 clubes, dois grupos de seis jogando contra a outra chave, 6 rodadas,
+quartas dentro do grupo, 1º×4º e 2º×3º). Muda só o mata-mata: o Carioca tem quartas em jogo único
+com vantagem do empate, semis em ida e volta e final única; o Mineiro, tudo em ida e volta com
+empate direto aos pênaltis; o Gaúcho, quartas em jogo único e semis e final em ida e volta. Cada
+um tem um torneio dos eliminados nas quartas que dá vaga em 2028 (Taça Rio, Troféu Inconfidência,
+Taça Farroupilha) e uma regra de queda própria. Passos: (1) ingestão; (2) um formato de grupos
+cruzados com parâmetros no motor, com vantagem do empate em jogo único e o torneio dos
+eliminados; (3) calibração antes de publicar, com a régua escrita antes (o que vale do Paulistão
+fora de SP, desconto de cada grande, degrau "sem série nacional" por estado); (4) na visão de
+2028, a classificação desses três sai da simulação, no lugar do atalho (que fica para os outros
+23 estados e como reserva); (5) as três competições no grupo Estadual do app. Próximos, nesta
+ordem: Paranaense (mesmo esqueleto, site da federação lê bem), Catarinense (formato novo de 10
+clubes; tabela de 2027 ainda não saiu), Goiano e Pernambucano; Baiano e Cearense ficam no atalho.
+
+**Passo 1, feito (PR deste ramo):**
+
+- Leitores das fontes (`scripts/ingestao/leitores.mjs`): ESPN (`dates=AAAA`), FMF (página de
+  jogos), FGF (uma página por fase), Wikipédia (matriz "sports results" e Footballbox). Cada um
+  devolve a mesma forma; nomes como a fonte escreve.
+- Nomes (`scripts/ingestao/nomes.mjs`): procura só entre os participantes da competição, por uma
+  forma reduzida (sem acento, sigla de sociedade e UF) e por apelidos escritos à mão. Nome que não
+  se reconhece não entra. Entram três clubes que o repositório não conhecia: Americano, Brasil de
+  Pelotas e Passo Fundo. O Minas do Sul (FMF) é o Itabirito do repositório.
+- Junção (`scripts/ingestao/juntar.mjs`): mesmo par e data a até 3 dias; grava quando o mínimo de
+  fontes tem o mesmo placar e nenhuma discorda (decisão 14). Pênaltis de uma fonte entram;
+  pênaltis diferentes divergem.
+- Fontes por competição (`scripts/ingestao/fontes.mjs`): A1 = ESPN + Wikipédia; A2 = Wikipédia
+  só, mínimo 1 (**decisão do Claude, para o dono confirmar**: a ESPN não tem a A2 e a FPF recusa a
+  Action; a página da A2 de 2027 ainda não existe, então hoje a A2 não tem leitura automática);
+  Carioca = ESPN + Wikipédia (a Ferj entra quando mostrar um jogo); Mineiro = FMF + ESPN;
+  Gaúcho = FGF + ESPN.
+- Onde grava: A1 e A2 em `data/2027/resultados.json` (com `fontes` em cada jogo); Carioca,
+  Mineiro e Gaúcho em `data/2027/estaduais_jogos.json`, fora de `resultados.json` até virarem
+  competições do app (senão o início do sorteio da forma na visão de 2028 andaria com jogos que
+  o motor ainda não usa). Jogo já guardado não é trocado: outra versão vira divergência.
+- Tabelas de 2027 (`scripts/ingestao/tabelas.mjs`): Carioca (ESPN + Wikipédia), Mineiro (FMF +
+  ESPN) e Gaúcho (ESPN) com 36 jogos, seis por clube. O Mineiro começa em **03/01** (North × URT).
+  A tabela do A1 na ESPN bate com a do app nos 64 jogos, par e data.
+- Porteiro: cobra também essas três tabelas e a agenda que a ingestão descobre (o mata-mata,
+  quando marcado); jogo da agenda só se quita com o placar da mesma fase. Fecha a "pendência de
+  ingestão" do mata-mata para os estaduais.
+- Workflow "Ingestão diária" (`.github/workflows/ingestao.yml`): 05h17 de Brasília; sem jogo
+  devendo, termina sem tocar em fonte; com jogo, lê, grava, guarda no main e dispara o
+  "Publicar". Job vermelho quando há divergência ou jogo esperando a segunda fonte há mais de 2
+  dias (o GitHub avisa o dono); `data/2027/ingestao.json` guarda a lista.
+
+**Medido (`eval/fontes_estaduais_2026.mjs`, temporada 2026 inteira):** Carioca, ESPN e Wikipédia
+batem nos 62 jogos; Gaúcho, ESPN e FGF batem nos 64; Paulistão A1, ESPN e Wikipédia batem em 65,
+divergem em 1 (Velo Clube × Bragantino, 08/02: ESPN 1 a 1, Wikipédia 2 a 2; o certo é 1 a 1 —
+a regra segurou o jogo) e 6 do mata-mata só a ESPN tinha. Mineiro: só a ESPN (a página de 2026 da
+FMF não abriu pela Action). **Ensaio ao vivo pela Action (14/12, 23h15, ramo
+`eval/ingestao-ensaio`):** todas as fontes leram e todos os nomes foram reconhecidos; só a página
+da A2 de 2027 falta na Wikipédia.
+
+**O que fica pendente:** Copa do Brasil (06/01) e copas continentais ainda sem leitor na
+ingestão: o porteiro vai cobrá-las e o resumo do job diz "sem leitor"; a Ferj como terceira fonte
+do Carioca (conferir em 13/01); medir em janeiro o atraso de cada fonte (a Wikipédia pode atrasar
+um dia o Paulistão e o Carioca, que precisam dela como segunda fonte; um segundo horário de leitura
+resolveria, mas muda a decisão 13 de um gatilho só); a A2.
+
 ## Ordem do trabalho
 
 1. Feito em 03/12: este registro e a sonda de fontes.
@@ -2656,7 +2725,9 @@ Pedido do dono: "Pode pesquisar um pouco melhor quando essas copas serão termin
 5. Feito em 03/12: navegação nova e as três direções de cor, no app; Gramado é o padrão.
 6. Ingestão: API da CBF, Conmebol, Paulistão por duas fontes; ligar o porteiro ao gatilho
    diário. A projeção e o arquivo de previsões pela Action já existem (workflow "Publicar").
-   **É o que tem prazo: a Copa do Brasil começa em 06/01 e o Paulistão em 10/01.**
+   Feito em 14/12: os estaduais (Paulistão A1 e A2, Carioca, Mineiro, Gaúcho) e o gatilho
+   diário. **Falta, com prazo: a Copa do Brasil (06/01) pela API da CBF; o Mineiro começa em
+   03/01 e já está coberto.**
 7. Competições, na ordem do calendário. Com números desde 03/12: Paulistão A1 e A2, Séries
    A, B e C, e, sobre lista e sorteio projetados, Série D, Libertadores e Sul-Americana. Falta
    trocar cada projeção pela lista e pela chave oficiais quando saírem. Copa do Brasil: lista,
