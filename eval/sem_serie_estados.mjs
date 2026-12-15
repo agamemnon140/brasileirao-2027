@@ -8,7 +8,7 @@
 // estado, como o desconto da Série A): não toca na Série D nem na força do clube. O número sai dos jogos
 // do estadual dos anos de treino, com a força de partida fixa.
 //
-// RÉGUA, ESCRITA ANTES DE RODAR (15/12/2026, 18h). Já visto antes de escrever: pontos por jogo previstos e
+// RÉGUA, ESCRITA ANTES DE RODAR (15/12/2026, 17h56). Já visto antes de escrever: pontos por jogo previstos e
 // reais do sem série em cada estado, ano a ano (Pernambuco abaixo nos cinco anos; Goiás abaixo até 2024 e
 // no previsto em 2025 e 2026; Rio Grande do Sul um pouco abaixo nos cinco).
 //   1. PE, GO e PE+GO (a pergunta do dono): R1 (eval/lib/metricas.mjs) nos jogos do estadual com clube sem
@@ -34,6 +34,7 @@ import { regraR1, linhaR1, ic, brier, media, ANOS_ESCOLHA, ANO_CONFIRMA } from '
 import { LIGA } from './copa_do_brasil.mjs';
 import { INTENSIDADE } from './desenho.mjs';
 import { ajuste, MODELOS, sit } from './dez_estados.mjs';
+import { mulberry32 } from '../engine/rng.mjs';
 
 const B = carregarBrasil(), PA = carregarPaulistao(), E = carregarEstaduais(), X = carregarSeis();
 const TODOS = [...ANOS_ESCOLHA, ANO_CONFIRMA], treino = ano => ANOS_ESCOLHA.filter(a => a !== ano), DEZ = ['SP', 'RJ', 'MG', 'RS', ...SEIS];
@@ -67,7 +68,8 @@ export function prever(ano, cand = {}, pre = false) {
 }
 const memoR = {}, rodar = (cand, pre = false) => (memoR[JSON.stringify(cand) + pre] ||= Object.fromEntries(TODOS.map(a => [a, prever(a, cand, pre)])));
 export const age = us => x => us.includes(x.jogo.comp) && ehN(x.jogo.casa, x.jogo.ano) !== ehN(x.jogo.fora, x.jogo.ano);
-const icq = (d, q) => ic(d, { q: [(1 - q) / 2, 1 - (1 - q) / 2] });
+// o IC de ic() com outra cobertura
+const icq = (d, q) => { const rnd = mulberry32(20261203), N = d.length, n = 8000, ms = new Float64Array(n); for (let b = 0; b < n; b++) { let t = 0; for (let i = 0; i < N; i++) t += d[(rnd() * N) | 0]; ms[b] = t / N; } ms.sort(); return { lo: ms[Math.floor((1 - q) / 2 * n)], hi: ms[Math.ceil((1 - (1 - q) / 2) * n) - 1] }; };
 
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(RAIZ, 'eval', 'sem_serie_estados.mjs')) {
   const saida = { estados: {}, grupos: {}, onde: {}, cega: {} }, f4 = x => (x >= 0 ? '+' : '−') + Math.abs(x).toFixed(4);
