@@ -43,6 +43,9 @@ export const COL = {
   // 15/12/2026 (eval/estaduais_simples2.mjs): bônus de grupos de clubes por estado e divisão, na
   // força de partida (v.bonus = { 'UF|div': casa }); oito casas livres
   bonus: Array.from({ length: 8 }, () => n++),
+  // 15/12/2026 (eval/estaduais_simples2_bonus_est.mjs): bônus do clube da Série D e do sem série
+  // só DENTRO dos estaduais (como o desconto da Série A, não é força do clube)
+  estDN: n++,
 };
 export const P = n;
 export const RIDGES_UF = [10, 30, 100, 300];
@@ -83,6 +86,7 @@ function linhas(anos, v, { extras = [], sit = null } = {}) {
     if (!anos.includes(g.ano) || g.gc === null || g.gf === null) continue;
     const sc = sitDe(g.casa, g.ano), sf = sitDe(g.fora, g.ano), xc = xClube(sc, v), xf = xClube(sf, v);
     if (v.spA && g.comp === 'SP') { if (sc.div === 'A') xc.push([COL.spA, 1]); if (sf.div === 'A') xf.push([COL.spA, 1]); }
+    if (v.estDN && g.comp === 'SP') { if (['D', 'N'].includes(sc.div)) xc.push([COL.estDN, 1]); if (['D', 'N'].includes(sf.div)) xf.push([COL.estDN, 1]); }
     const dif = [...xc, ...xf.map(([j, u]) => [j, -u])];
     out.push({ y: g.gc, x: [[COL.mu[g.comp], 1], [COL.mando[g.comp], 1], ...dif] });
     out.push({ y: g.gf, x: [[COL.mu[g.comp], 1], ...dif.map(([j, u]) => [j, -u])] });

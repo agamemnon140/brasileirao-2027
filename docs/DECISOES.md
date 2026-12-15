@@ -3088,6 +3088,17 @@ Cruzeiro 36 → 39%, Atlético-MG 32 → 33%. Gaúcho: Internacional 34 → 32%,
 → 19%. Na Série D, os paulistas perdem ~11 pontos de avançar (Velo Clube 82 → 71%) e os
 cariocas ganham ~11 (Bangu 52 → 64%). Série A: o Flamengo 34,6 → 34,1% de título.
 
+### O bônus da Série D e do sem série só nos estaduais, refeito (15/12, 9h26)
+
+Dono (9h25): "Mas com isso o bônus de série d e sem série nos estaduais foi recalculado?" Não tinha
+sido: em W não há bônus só dos estaduais; os testados de manhã valiam em todo jogo do clube, e o da
+parte 7 (+0,148) era do método errado. `eval/estaduais_simples2_bonus_est.mjs` (régua escrita antes):
+W mais um bônus para Série D e sem série que vale só dentro dos quatro estaduais (como o desconto
+da Série A), ajustado junto com tudo. Nos jogos de estadual com clube da D ou sem série: −0,0003
+[−0,0011; +0,0004], 2 de 4 anos; em todos os jogos: +0,0001. **Não entra.** O número sai +0,111 ±
+0,062 e toma o lugar de parte do desconto (−0,169 → −0,132) e do degrau da D (−0,841 → −0,880): a
+diferença do estadual já está no desconto da Série A. Nada muda no ar.
+
 ## Ordem do trabalho
 
 1. Feito em 03/12: este registro e a sonda de fontes.

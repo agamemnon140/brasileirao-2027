@@ -57,9 +57,9 @@ const V0 = { ...DESENHO, spA: true, flaPal: true };
 
 // Um modelo: o sem série no degrau da Série D ou não, e os grupos de bônus { 'UF|div': nome }.
 const modelo = (nEqD, grupos = {}, semDesconto = false) => ({ nEqD, grupos, ...(semDesconto ? { semDesconto } : {}) });
-const vDe = m => { const nomes = [...new Set(Object.values(m.grupos))]; return { ...V0, ...(m.semDesconto ? { spA: false } : {}), ...(m.semEstado ? { uf: false } : {}), ...(m.nEqD ? { nEqD: true } : {}), ...(nomes.length ? { bonus: Object.fromEntries(Object.entries(m.grupos).map(([k, g]) => [k, nomes.indexOf(g)])) } : {}) }; };
+const vDe = m => { const nomes = [...new Set(Object.values(m.grupos))]; return { ...V0, ...(m.semDesconto ? { spA: false } : {}), ...(m.semEstado ? { uf: false } : {}), ...(m.estDN ? { estDN: true } : {}), ...(m.nEqD ? { nEqD: true } : {}), ...(nomes.length ? { bonus: Object.fromEntries(Object.entries(m.grupos).map(([k, g]) => [k, nomes.indexOf(g)])) } : {}) }; };
 const comGrupos = (m, f) => { const g = { ...m.grupos }; f(g); return { ...m, grupos: g }; };
-const nomeDe = m => `${m.nEqD ? 'W' : 'S'}${Object.keys(m.grupos).length ? ' + ' + [...new Set(Object.values(m.grupos))].join(', ') : ''}${m.semDesconto ? ' sem desconto' : ''}${m.semEstado ? ' sem estado' : ''}`;
+const nomeDe = m => `${m.nEqD ? 'W' : 'S'}${Object.keys(m.grupos).length ? ' + ' + [...new Set(Object.values(m.grupos))].join(', ') : ''}${m.semDesconto ? ' sem desconto' : ''}${m.semEstado ? ' sem estado' : ''}${m.estDN ? ' + bônus D e sem série só nos estaduais' : ''}`;
 // a forma do clube num modelo (o que muda de um modelo a outro): o grupo dele e o sem série no degrau da D
 const forma = (m, sit) => `${m.grupos[`${sit.uf}|${sit.div}`] || ''}|${m.nEqD && sit.div === 'N' ? 'N=D' : ''}`;
 
@@ -74,7 +74,8 @@ function preverJ(ano, m) {
   const forca = forcaSimetrica(Object.fromEntries(clubes.map(c => [c, rhoDe(sitDe(c, ano), v, b, INTENSIDADE)])));
   const Kn = Object.fromEntries(SERIES.map(s => [s, normalizadores(clubes.filter(c => B.divisao(c, ano) === s), forca)]));
   const cb = contextoDe(b, 'CB'), muS = b[COL.mu.SP], hS = b[COL.mando.SP], dS = b[COL.spA];
-  const ctxEst = g => { const a = dS * (ehA(g.casa, ano) - ehA(g.fora, ano)), mc = Math.exp(muS + hS + a), mf = Math.exp(muS - a); return { total: mc + mf, pesoCasa: mc / (mc + mf) }; };
+  const eDN = v.estDN ? b[COL.estDN] : 0, ehDN = (c, a) => (['D', 'N'].includes(sitDe(c, a).div) ? 1 : 0);
+  const ctxEst = g => { const a = dS * (ehA(g.casa, ano) - ehA(g.fora, ano)) + eDN * (ehDN(g.casa, ano) - ehDN(g.fora, ano)), mc = Math.exp(muS + hS + a), mf = Math.exp(muS - a); return { total: mc + mf, pesoCasa: mc / (mc + mf) }; };
   return replay(jogos, forca, g => (UFS4.includes(g.comp) ? ctxEst(g) : g.comp === 'CB' ? { ...cb, w: 1 } : { ...LIGA[g.comp], ...Kn[g.comp], w: 1 }));
 }
 const memoR = {};

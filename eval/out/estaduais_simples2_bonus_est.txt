@@ -1,0 +1,5 @@
+W + bônus só nos estaduais × W, jogos de estadual com clube da D ou sem série: 2022–25 −0.0003 [−0.0011; +0.0004] n=1440 · anos 2/4 (−0.0021 +0.0017 −0.0009 +0.0000) · 2026 −0.0008 [−0.0019; +0.0003] n=333 · calib 3.14→2.78 pp · não adota (falha a, falha b)
+W + bônus só nos estaduais × W, todos os jogos: 2022–25 +0.0001 [−0.0001; +0.0003] n=8261 · anos 1/4 (+0.0000 +0.0005 −0.0001 +0.0000) · 2026 −0.0003 [−0.0006; +0.0001] n=2152 · calib 1.11→1.22 pp · não adota (falha a, falha b)
+   só nacionais: 2022–25 +0.0002 [−0.0000; +0.0005] n=6432 · anos 0/4 (+0.0006 +0.0003 +0.0001 +0.0000) · 2026 −0.0002 [−0.0006; +0.0002] n=1745 · calib 0.86→0.97 pp · não adota (falha a, falha b)
+
+Números (2022–2026): bônus D e sem série nos estaduais 0.111 ± 0.062 · desconto da Série A -0.132 (W: -0.169) · degrau da D -0.88 (W: -0.841)
