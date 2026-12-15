@@ -34,8 +34,8 @@ export const APELIDOS = {
   'minas do sul': 'Itabirito', // o clube de Varginha que a FMF lista como Minas do Sul; ESPN e repositório: Itabirito
   'caxias do sul': 'Caxias',
   'gremio novorizontino': 'Novorizontino',
-  'brasil pel': 'Brasil de Pelotas',
-  'brasil de pelotas': 'Brasil de Pelotas',
+  'brasil pel': 'Brasil-RS',
+  'brasil de pelotas': 'Brasil-RS',
   'guarany': 'Guarany de Bagé',
   'inter santa maria': 'Inter de Santa Maria',
   'internacional sm': 'Inter de Santa Maria',

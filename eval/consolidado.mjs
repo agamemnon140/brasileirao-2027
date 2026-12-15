@@ -83,6 +83,13 @@ const VC = JSON.parse(fs.readFileSync(path.join(RAIZ, 'eval', 'out', 'volta_cand
 const IE = JSON.parse(fs.readFileSync(path.join(RAIZ, 'eval', 'out', 'ida_empates.json'), 'utf8')).parametros.todos.I3;
 if (Math.abs(IE.a - VE.D1_todos.a) > 1e-9) throw new Error('consolidado: o elástico da ida (I3) foi ajustado com outro a que o da volta');
 P.mataMata = { idaGols: +Math.exp(VC.parametros['2022-2026'].kappa).toFixed(3), elastico: { a: +VE.D1_todos.a.toFixed(3), blocos: 18 }, idaElastica: { gols: +Math.exp(IE.d).toFixed(3) } };
+// Carioca, Mineiro e Gaúcho (14/12/2026, noite; eval/estaduais_rj_mg_rs.mjs): o clube sem série
+// nacional desses estados leva um degrau próprio na força de partida (E3, que passou na R1 contra
+// os números do Paulistão levados aos três); gols, mando e desconto da Série A ficam os do
+// Paulistão (E1, E2 e E4 não passaram). Não é refeito aqui.
+{ const EST = JSON.parse(fs.readFileSync(path.join(RAIZ, 'eval', 'out', 'estaduais_rj_mg_rs.json'), 'utf8')).adotada;
+  if (EST.nome !== 'E3') throw new Error(`consolidado: a candidata adotada dos estaduais mudou (${EST.nome}); rever o que vai ao ar`);
+  P.estadual = { semSerie: Object.fromEntries(Object.entries(EST.porEstado).map(([uf, x]) => [uf, x.degrauSemSerie])) }; }
 saida.parametros2027 = P;
 console.log(`\nParâmetros para 2027 (ρ; um ajuste só com ${f.jogos} jogos de 2022–2026; já na intensidade adotada):`);
 console.log(`  degrau da divisão (A = 0): ${Object.entries(P.degrau).map(([k, v]) => `${k === 'N' ? 'sem série' : k} ${v}`).join('  ')}`);

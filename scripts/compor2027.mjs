@@ -52,7 +52,9 @@ export const MANUAL = {
     'Rio Branco VN|ES': 'Rio Branco de Venda Nova', 'Nacional|PB': 'Nacional de Patos' },
   // Clube que o nome não liga ao id da CBF: na API de 2026 o GAS é "Sampaio", o ABECAT é
   // "AGRO ESPORTE SAF" (Ouvidor-GO) e o São Joseense é "Sãojoseense". Chave: nome daqui | UF.
-  idsCbf: { 'GAS|RR': '20353', 'ABECAT|GO': '63665', 'São Joseense|PR': '54488' }
+  idsCbf: { 'GAS|RR': '20353', 'ABECAT|GO': '63665', 'São Joseense|PR': '54488',
+    // estaduais simulados (14/12/2026, noite): os dois Democratas de Minas
+    'Democrata SL|MG': '20393' }
 };
 
 // Tabela de uma fase de liga: pontos, vitórias, saldo, gols pró. Devolve os ids em ordem.
@@ -123,6 +125,8 @@ const tipoDe = (ant, div) => (div === 'N' ? null : ant === 'N' ? 'novo' : NIVEL[
 // São Paulo não tem `estadual` nem `filaSerieD` aqui: o Paulistão é simulado e o resultado
 // dele entra por data/2027/resultados.json. Copas estaduais e regionais entram quando acabam.
 // Nada é adivinhado: nome desconhecido, estado faltando ou campo fora do lugar param a composição.
+// Estaduais simulados jogo a jogo além do Paulistão (14/12/2026, noite): a competição e o estado.
+export const ESTADUAIS_SIMULADOS = { CARIOCA: 'RJ', MINEIRO: 'MG', GAUCHO: 'RS' };
 export const SITUACOES_DO_ESTADUAL = ['repete2026', 'participantes', 'em_andamento', 'encerrado'];
 // Desde 14/12/2026 (eval/estaduais_atalho.mjs) a visão de 2028 não repete 2026: nos estados em
 // repete2026 e em participantes, o motor sorteia a classificação de 2027 a cada temporada a
@@ -295,6 +299,31 @@ export function gerar() {
     if (clubes[nome].serie === 'A') throw new Error(`compor: ${nome} é da Série A de 2027 e não pode entrar antes da 5ª fase`);
   }
   entradasCB.fase5 = Object.keys(clubes).filter(t => clubes[t].serie === 'A');
+  // Carioca, Mineiro e Gaúcho (14/12/2026, noite): participantes e tabela da 1ª fase de 2027
+  // lidos das fontes (data/2027/estaduais_jogos.json, de scripts/ingestao/tabelas.mjs). Os
+  // participantes vêm na ordem dos grupos (os seis primeiros são o grupo A); cada jogo da 1ª fase
+  // é entre os dois grupos, e cada clube joga uma vez contra cada um do outro.
+  const EJ = ler('data/2027/estaduais_jogos.json'), timesEst = {}, tabelasEst = {}, gruposEst = {};
+  for (const [id, uf] of Object.entries(ESTADUAIS_SIMULADOS)) {
+    const e = EJ.competicoes[id];
+    if (!e || e.uf !== uf || e.participantes.length !== 12) throw new Error(`compor: ${id} sem os 12 participantes de ${uf} em estaduais_jogos.json`);
+    const A = e.participantes.slice(0, 6), B = e.participantes.slice(6), emA = new Set(A), pares = new Set();
+    for (const j of e.tabela) {
+      if (emA.has(j.casa) === emA.has(j.fora)) throw new Error(`compor: ${id} ${j.casa} × ${j.fora} é dentro do mesmo grupo`);
+      if (![j.casa, j.fora].every(t => e.participantes.includes(t))) throw new Error(`compor: ${id} ${j.casa} × ${j.fora} tem clube de fora da lista`);
+      pares.add([j.casa, j.fora].sort().join('|'));
+    }
+    if (e.tabela.length !== 36 || pares.size !== 36) throw new Error(`compor: ${id} tem ${e.tabela.length} jogos (${pares.size} pares) na 1ª fase; o formato pede 36`);
+    for (const nome of e.participantes) {
+      if (clubes[nome]) { if (clubes[nome].uf !== uf) throw new Error(`compor: ${nome} é de ${clubes[nome].uf} aqui e de ${uf} no ${id}`); continue; }
+      const cid = idDe(nome, uf, true);
+      if (cid && NOMES[cid]) throw new Error(`compor: ${nome} (${id}) é ${NOMES[cid]} nas séries nacionais; os nomes têm de ser iguais`);
+      if (cid) usados.add(cid);
+      registrar(nome, cid, null, { uf });
+    }
+    timesEst[id] = e.participantes; gruposEst[id] = [{ id: 'A', times: A }, { id: 'B', times: B }];
+    tabelasEst[id] = e.tabela.map(j => ({ casa: j.casa, fora: j.fora, rodada: j.rodada, data: j.data }));
+  }
   const tamCB = ['fase1', 'fase2', 'fase3', 'fase5'].map(f => entradasCB[f].length).join(',');
   if (tamCB !== '40,60,8,20' || new Set(Object.values(entradasCB).flat()).size !== 128) throw new Error(`compor: Copa do Brasil com ${tamCB} clubes por fase de entrada; o regulamento diz 40,60,8,20`);
   const jogosCB1 = fCB.fase1.jogos;
@@ -350,7 +379,7 @@ export function gerar() {
   const tabelaRecopa = [{ casa: recopa[1], fora: recopa[0], rodada: 1, data: calF.recopa[0], nome: 'Ida' }, { casa: recopa[0], fora: recopa[1], rodada: 2, data: calF.recopa[1], nome: 'Volta' }];
   // competições: definição (à mão) + participantes e tabela (daqui)
   const defs = ler('data/2027/definicoes.json').competicoes, nomesDe = s => series[s].map(id => NOMES[id]);
-  const times = { A: nomesDe('A'), B: nomesDe('B'), C: nomesDe('C'), D: gruposD.flatMap(g => g.times), CB: Object.values(entradasCB).flat(), LIB: timesLIB, SULA: [...timesSULA, ...timesLIB], SUPER: super_, RECOPA: recopa, A1: sorteio.times, A2: a2.times };
+  const times = { A: nomesDe('A'), B: nomesDe('B'), C: nomesDe('C'), D: gruposD.flatMap(g => g.times), CB: Object.values(entradasCB).flat(), LIB: timesLIB, SULA: [...timesSULA, ...timesLIB], SUPER: super_, RECOPA: recopa, A1: sorteio.times, A2: a2.times, ...timesEst };
   // Potes dos sorteios continentais: a posição de cada participante no Ranking de Clubes da
   // Conmebol de 2027 refeito dos jogos (fontes/ranking_conmebol_ano_a_ano.json, `pos2027`), que dá
   // a posição de todo clube que já pontuou, e não só dos 50 da projeção da imprensa
@@ -374,7 +403,8 @@ export function gerar() {
   const golsCB = defs.find(d => d.id === 'CB').gols;
   const sedesCB = Object.fromEntries(Object.entries(fCB.sedes).map(([t, x]) => [t, [x.lat, x.lon]]));
   const extras = { D: { grupos: gruposD }, CB: { entradas: entradasCB, sedes: sedesCB, rnc: fCB.rnc2027.pontos }, LIB: { gols: golsCont, altitude, degrauForaBrArg: P.continentais.libertadoresForaBrArg, entradas: entradasLIB, potes: potesDe(timesLIB, rkC.campeaoDaLibertadores) }, SULA: { gols: golsCont, altitude, entradas: entradasSULA, potes: potesDe([...timesSULA, ...timesLIB]) },
-    SUPER: { gols: golsCB, entradas: { final: super_ } }, RECOPA: { gols: golsCont, altitude, entradas: { final: recopa } } };
+    SUPER: { gols: golsCB, entradas: { final: super_ } }, RECOPA: { gols: golsCont, altitude, entradas: { final: recopa } },
+    ...Object.fromEntries(Object.entries(gruposEst).map(([id, grupos]) => [id, { grupos }])) };
   // A2: turno único da FPF (tabela básica de 11/12). Cada rodada com os 16, cada par uma vez.
   {
     const nR = a2.times.length - 1, pares = new Set();
@@ -387,7 +417,7 @@ export function gerar() {
     if (pares.size !== a2.times.length * nR / 2) throw new Error('compor: a tabela da A2 repete confronto');
   }
   const tabelaDe = t => t.rodadas.flatMap(r => r.jogos.map(([casa, fora]) => ({ casa, fora, rodada: r.rodada, data: r.data })));
-  const tabelas = { A1: tabelaDe(tabA1), A2: tabelaDe(tabA2), SUPER: tabelaSuper, RECOPA: tabelaRecopa,
+  const tabelas = { A1: tabelaDe(tabA1), A2: tabelaDe(tabA2), SUPER: tabelaSuper, RECOPA: tabelaRecopa, ...tabelasEst,
     CB: jogosCB1.map(([casa, fora]) => ({ casa, fora, rodada: 1, data: fCB.fase1.data, fase: 'fase1', nome: '1ª fase' })) };
   const datasDasDecisoes = { SUPER: calF.supercopa, RECOPA: calF.recopa };
   for (const id of Object.keys(datasDasDecisoes)) { const d = defs.find(x => x.id === id); if (d.fases.length !== 1 || d.fases[0].datas.join() !== datasDasDecisoes[id].join()) throw new Error(`compor: as datas da ${d.nome} na definição não batem com o calendário da CBF`); }
@@ -453,7 +483,11 @@ export function gerar() {
     ...Object.entries(base2028.serieD.fila).flatMap(([u, f]) => f.filter(Boolean).map(n => chaveDe(n, u))),
     ...Object.entries(base2028.copaDoBrasil.ufs).flatMap(([u, U]) => [...U.estadual.ordem, ...U.copas.flatMap(c => c.ordem)].map(n => chaveDe(n, u))),
     ...base2028.copaDoBrasil.regionais.flatMap(r => r.ordem.map((n, k) => chaveDe(n, r.ufs[k])))]);
-  const comEstaduais = aplicarEstaduais2027({ serieD: base2028.serieD, copaDoBrasil: base2028.copaDoBrasil }, ler('data/2027/fontes/estaduais_2027.json'), (nome, uf) => conhecidos.has(chaveDe(nome, uf)));
+  // Desde 14/12/2026 (noite), Carioca, Mineiro e Gaúcho são simulados como o Paulistão: o
+  // resultado do campeonato entra pelos placares (resultados.json), e aqui só as copas do estado.
+  const est27 = ler('data/2027/fontes/estaduais_2027.json');
+  for (const [id, uf] of Object.entries(ESTADUAIS_SIMULADOS)) { const e = est27.estados[uf]; if (e && (e.situacao !== 'repete2026' || e.estadual || e.filaSerieD || e.participantes)) throw new Error(`compor: ${uf} em fontes/estaduais_2027.json: o ${id} é simulado jogo a jogo; ali só entram as copas (os placares do campeonato entram por data/2027/resultados.json, pela ingestão diária)`); }
+  const comEstaduais = aplicarEstaduais2027({ serieD: base2028.serieD, copaDoBrasil: base2028.copaDoBrasil }, est27, (nome, uf) => conhecidos.has(chaveDe(nome, uf)));
   base2028.serieD = comEstaduais.base.serieD; base2028.copaDoBrasil = comEstaduais.base.copaDoBrasil; base2028.estaduais2027 = comEstaduais.resumo;
   base2028.conmebol = rankingDaConmebol(clubes, competicoes);
   return {

@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { gerar, serializar, composicao, NOMES } from '../scripts/compor2027.mjs';
+import { gerar, serializar, composicao, NOMES, ESTADUAIS_SIMULADOS } from '../scripts/compor2027.mjs';
 import { rhoDePartida, memoriaDaSerieA } from '../engine/forca.mjs';
 
 const ler = rel => JSON.parse(fs.readFileSync(fileURLToPath(new URL('../' + rel, import.meta.url)), 'utf8'));
@@ -111,15 +111,32 @@ test('Paulistão A2: a tabela da FPF, turno único com 7 ou 8 mandos para cada u
 // A Supercopa espera o placar da final da Copa do Brasil de 2026 nos dados da CBF.
 const finalCB2026Pendente = ler('data/2027/fontes/ranking_ano_a_ano.json').pendencias.some(x => x.ano === 2026);
 
-test('todas as onze competições têm participantes (a Supercopa, depois da final da Copa do Brasil de 2026); o que é projeção de lista ou de sorteio está marcado', () => {
-  assert.deepEqual(G.competicoes.competicoes.map(c => c.grupo), ['nacional', 'nacional', 'nacional', 'nacional', 'copas', 'copas', 'copas', 'copas', 'copas', 'estadual', 'estadual']);
+test('todas as catorze competições têm participantes (a Supercopa, depois da final da Copa do Brasil de 2026); o que é projeção de lista ou de sorteio está marcado', () => {
+  assert.deepEqual(G.competicoes.competicoes.map(c => c.grupo), ['nacional', 'nacional', 'nacional', 'nacional', 'copas', 'copas', 'copas', 'copas', 'copas', 'estadual', 'estadual', 'estadual', 'estadual', 'estadual']);
   for (const c of G.competicoes.competicoes) {
     if (c.id === 'SUPER' && finalCB2026Pendente) { assert.match(c.aguardando, /final da Copa do Brasil de 2026 \(Palmeiras × Grêmio\)/); continue; }
     assert.equal(c.aguardando, undefined, c.id); assert.equal(new Set(c.times).size, c.times.length, `${c.id}: clube repetido`); for (const t of c.times) assert.ok(clubes[t], `${c.id}: ${t} fora de clubes.json`);
   }
   for (const id of ['D', 'LIB', 'SULA']) assert.ok(comps[id].projetada.length > 40 && comps[id].premissas.length >= 4, id);
-  for (const id of ['A', 'B', 'C', 'CB', 'A1', 'A2', 'SUPER', 'RECOPA']) assert.equal(comps[id].projetada, undefined, id);
+  for (const id of ['A', 'B', 'C', 'CB', 'A1', 'A2', 'SUPER', 'RECOPA', 'CARIOCA', 'MINEIRO', 'GAUCHO']) assert.equal(comps[id].projetada, undefined, id);
   assert.ok(comps.CB.premissas.length >= 4);
+});
+
+test('Carioca, Mineiro e Gaúcho (14/12/2026, noite): dois grupos de seis, 36 jogos entre os grupos, os números do Paulistão e o degrau do estadual', () => {
+  const EJ = ler('data/2027/estaduais_jogos.json');
+  for (const [id, uf] of Object.entries(ESTADUAIS_SIMULADOS)) {
+    const c = comps[id], [A, B] = c.grupos.map(g => new Set(g.times));
+    assert.equal(c.uf, uf); assert.equal(c.formato, 'gruposCruzados'); assert.deepEqual(c.grupos.map(g => [g.id, g.times.length]), [['A', 6], ['B', 6]]);
+    assert.deepEqual(c.times, EJ.competicoes[id].participantes, `${id}: participantes como as fontes listam`);
+    for (const t of c.times) { assert.equal(clubes[t].uf, uf, `${id}: ${t}`); assert.ok(A.has(t) !== B.has(t), `${id}: ${t} num grupo só`); }
+    assert.equal(c.tabela.length, 36); assert.ok(c.tabela.every(j => A.has(j.casa) !== A.has(j.fora)), `${id}: todo jogo da 1ª fase é entre os grupos`);
+    assert.equal(new Set(c.tabela.map(j => [j.casa, j.fora].sort().join('|'))).size, 36, `${id}: cada par uma vez`);
+    assert.deepEqual(c.gols, { ...comps.A1.gols }, `${id}: gols, mando e desconto do Paulistão (eval/estaduais_rj_mg_rs.mjs, E1 e E2 não passaram)`);
+  }
+  // o degrau do estadual (E3) está nos parâmetros, igual ao do estudo, e vale só para quem não tem série nacional
+  const est = ler('eval/out/estaduais_rj_mg_rs.json').adotada;
+  assert.equal(est.nome, 'E3'); assert.deepEqual(P.estadual.semSerie, Object.fromEntries(Object.entries(est.porEstado).map(([u, x]) => [u, x.degrauSemSerie])));
+  assert.ok(Object.values(P.estadual.semSerie).every(v => v > 0.1 && v < 0.5));
 });
 
 test('Supercopa e Recopa: os campeões de 2026, nas datas do calendário da CBF, com o mando de cada jogo', () => {

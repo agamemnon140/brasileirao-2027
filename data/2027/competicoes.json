@@ -5012,6 +5012,956 @@
      "data": "2027-03-20"
     }
    ]
+  },
+  {
+   "id": "CARIOCA",
+   "nome": "Carioca",
+   "uf": "RJ",
+   "grupo": "estadual",
+   "tipo": "estadual",
+   "formato": "gruposCruzados",
+   "turnos": 1,
+   "desempate": "sorteio",
+   "gols": {
+    "total": 2.23,
+    "pesoCasa": 0.563,
+    "descontoSerieA": -0.2
+   },
+   "fases": {
+    "quartas": "unico",
+    "semis": "idaVolta",
+    "chaveSemis": "grupo",
+    "final": "neutro",
+    "consolacao": {
+     "id": "taca-rio",
+     "nome": "Taça Rio",
+     "semis": "idaVolta",
+     "chave": "grupo",
+     "final": "unico"
+    },
+    "queda": {
+     "tipo": "grupo",
+     "n": 1,
+     "nome": "Grupo X"
+    }
+   },
+   "zonas": [
+    {
+     "id": "quartas",
+     "rotulo": "Quartas",
+     "de": 1,
+     "ate": 4,
+     "tom": "bom"
+    }
+   ],
+   "colunas": [
+    "quartas",
+    "semi",
+    "final",
+    "titulo",
+    "consolacao",
+    "rebaixado"
+   ],
+   "calendario": {
+    "inicio": "2027-01-13",
+    "fim": "2027-03-07"
+   },
+   "premissas": [
+    "Gols e mando do Paulistão (2,23 por jogo, 56,3% do mandante) e o desconto do clube de Série A dentro do estadual: no estudo de 14/12/2026 (eval/estaduais_rj_mg_rs.mjs) os números próprios do estado não bateram os do Paulistão. O clube sem série nacional leva o degrau do estadual na força de partida.",
+    "Tabela da 1ª fase lida das fontes (ESPN e federação), com as datas-base; a federação pode ajustar.",
+    "Regulamento de 2026 até sair o de 2027 (a Ferj publicou a tabela em 28/11 e a final em jogo único em 07/03): quartas em jogo único na casa da melhor campanha; semifinais em ida e volta entre os dois do mesmo grupo; final no Maracanã, tratada como campo neutro. Empate vai aos pênaltis.",
+    "Taça Rio com os eliminados nas quartas: semifinais em ida e volta entre os do mesmo grupo, final em jogo único na casa da melhor campanha. Grupo X com os 5º e 6º de cada grupo, em turno e returno; cai o último (a repescagem com a Série A2 não é simulada)."
+   ],
+   "ano": 2027,
+   "grupos": [
+    {
+     "id": "A",
+     "times": [
+      "Flamengo",
+      "Vasco",
+      "Bangu",
+      "Sampaio Corrêa-RJ",
+      "Volta Redonda",
+      "Nova Iguaçu"
+     ]
+    },
+    {
+     "id": "B",
+     "times": [
+      "Fluminense",
+      "Botafogo",
+      "Madureira",
+      "Portuguesa-RJ",
+      "Boavista",
+      "Americano"
+     ]
+    }
+   ],
+   "times": [
+    "Flamengo",
+    "Vasco",
+    "Bangu",
+    "Sampaio Corrêa-RJ",
+    "Volta Redonda",
+    "Nova Iguaçu",
+    "Fluminense",
+    "Botafogo",
+    "Madureira",
+    "Portuguesa-RJ",
+    "Boavista",
+    "Americano"
+   ],
+   "tabela": [
+    {
+     "casa": "Bangu",
+     "fora": "Portuguesa-RJ",
+     "rodada": 1,
+     "data": "2027-01-13"
+    },
+    {
+     "casa": "Botafogo",
+     "fora": "Sampaio Corrêa-RJ",
+     "rodada": 1,
+     "data": "2027-01-13"
+    },
+    {
+     "casa": "Flamengo",
+     "fora": "Boavista",
+     "rodada": 1,
+     "data": "2027-01-13"
+    },
+    {
+     "casa": "Fluminense",
+     "fora": "Volta Redonda",
+     "rodada": 1,
+     "data": "2027-01-13"
+    },
+    {
+     "casa": "Nova Iguaçu",
+     "fora": "Americano",
+     "rodada": 1,
+     "data": "2027-01-13"
+    },
+    {
+     "casa": "Vasco",
+     "fora": "Madureira",
+     "rodada": 1,
+     "data": "2027-01-13"
+    },
+    {
+     "casa": "Americano",
+     "fora": "Sampaio Corrêa-RJ",
+     "rodada": 2,
+     "data": "2027-01-16"
+    },
+    {
+     "casa": "Boavista",
+     "fora": "Vasco",
+     "rodada": 2,
+     "data": "2027-01-16"
+    },
+    {
+     "casa": "Botafogo",
+     "fora": "Bangu",
+     "rodada": 2,
+     "data": "2027-01-16"
+    },
+    {
+     "casa": "Madureira",
+     "fora": "Volta Redonda",
+     "rodada": 2,
+     "data": "2027-01-16"
+    },
+    {
+     "casa": "Nova Iguaçu",
+     "fora": "Fluminense",
+     "rodada": 2,
+     "data": "2027-01-16"
+    },
+    {
+     "casa": "Portuguesa-RJ",
+     "fora": "Flamengo",
+     "rodada": 2,
+     "data": "2027-01-17"
+    },
+    {
+     "casa": "Americano",
+     "fora": "Flamengo",
+     "rodada": 3,
+     "data": "2027-01-20"
+    },
+    {
+     "casa": "Bangu",
+     "fora": "Madureira",
+     "rodada": 3,
+     "data": "2027-01-20"
+    },
+    {
+     "casa": "Portuguesa-RJ",
+     "fora": "Nova Iguaçu",
+     "rodada": 3,
+     "data": "2027-01-20"
+    },
+    {
+     "casa": "Sampaio Corrêa-RJ",
+     "fora": "Fluminense",
+     "rodada": 3,
+     "data": "2027-01-20"
+    },
+    {
+     "casa": "Vasco",
+     "fora": "Botafogo",
+     "rodada": 3,
+     "data": "2027-01-20"
+    },
+    {
+     "casa": "Volta Redonda",
+     "fora": "Boavista",
+     "rodada": 3,
+     "data": "2027-01-20"
+    },
+    {
+     "casa": "Boavista",
+     "fora": "Bangu",
+     "rodada": 4,
+     "data": "2027-01-23"
+    },
+    {
+     "casa": "Flamengo",
+     "fora": "Madureira",
+     "rodada": 4,
+     "data": "2027-01-23"
+    },
+    {
+     "casa": "Fluminense",
+     "fora": "Vasco",
+     "rodada": 4,
+     "data": "2027-01-23"
+    },
+    {
+     "casa": "Nova Iguaçu",
+     "fora": "Botafogo",
+     "rodada": 4,
+     "data": "2027-01-23"
+    },
+    {
+     "casa": "Sampaio Corrêa-RJ",
+     "fora": "Portuguesa-RJ",
+     "rodada": 4,
+     "data": "2027-01-23"
+    },
+    {
+     "casa": "Volta Redonda",
+     "fora": "Americano",
+     "rodada": 4,
+     "data": "2027-01-23"
+    },
+    {
+     "casa": "Americano",
+     "fora": "Vasco",
+     "rodada": 5,
+     "data": "2027-01-30"
+    },
+    {
+     "casa": "Boavista",
+     "fora": "Nova Iguaçu",
+     "rodada": 5,
+     "data": "2027-01-30"
+    },
+    {
+     "casa": "Botafogo",
+     "fora": "Flamengo",
+     "rodada": 5,
+     "data": "2027-01-30"
+    },
+    {
+     "casa": "Fluminense",
+     "fora": "Bangu",
+     "rodada": 5,
+     "data": "2027-01-30"
+    },
+    {
+     "casa": "Madureira",
+     "fora": "Sampaio Corrêa-RJ",
+     "rodada": 5,
+     "data": "2027-01-30"
+    },
+    {
+     "casa": "Portuguesa-RJ",
+     "fora": "Volta Redonda",
+     "rodada": 5,
+     "data": "2027-01-30"
+    },
+    {
+     "casa": "Bangu",
+     "fora": "Americano",
+     "rodada": 6,
+     "data": "2027-02-06"
+    },
+    {
+     "casa": "Flamengo",
+     "fora": "Fluminense",
+     "rodada": 6,
+     "data": "2027-02-06"
+    },
+    {
+     "casa": "Madureira",
+     "fora": "Nova Iguaçu",
+     "rodada": 6,
+     "data": "2027-02-06"
+    },
+    {
+     "casa": "Sampaio Corrêa-RJ",
+     "fora": "Boavista",
+     "rodada": 6,
+     "data": "2027-02-06"
+    },
+    {
+     "casa": "Vasco",
+     "fora": "Portuguesa-RJ",
+     "rodada": 6,
+     "data": "2027-02-06"
+    },
+    {
+     "casa": "Volta Redonda",
+     "fora": "Botafogo",
+     "rodada": 6,
+     "data": "2027-02-06"
+    }
+   ]
+  },
+  {
+   "id": "MINEIRO",
+   "nome": "Mineiro",
+   "uf": "MG",
+   "grupo": "estadual",
+   "tipo": "estadual",
+   "formato": "gruposCruzados",
+   "turnos": 1,
+   "desempate": "sorteio",
+   "gols": {
+    "total": 2.23,
+    "pesoCasa": 0.563,
+    "descontoSerieA": -0.2
+   },
+   "fases": {
+    "quartas": "idaVolta",
+    "semis": "idaVolta",
+    "chaveSemis": "campanha",
+    "final": "idaVolta",
+    "consolacao": {
+     "id": "inconfidencia",
+     "nome": "Troféu Inconfidência",
+     "semis": "idaVolta",
+     "chave": "campanha",
+     "final": "idaVolta"
+    },
+    "queda": {
+     "tipo": "campanha",
+     "n": 2
+    }
+   },
+   "zonas": [
+    {
+     "id": "quartas",
+     "rotulo": "Quartas",
+     "de": 1,
+     "ate": 4,
+     "tom": "bom"
+    }
+   ],
+   "colunas": [
+    "quartas",
+    "semi",
+    "final",
+    "titulo",
+    "consolacao",
+    "rebaixado"
+   ],
+   "calendario": {
+    "inicio": "2027-01-03",
+    "fim": "2027-03-07"
+   },
+   "premissas": [
+    "Gols e mando do Paulistão (2,23 por jogo, 56,3% do mandante) e o desconto do clube de Série A dentro do estadual: no estudo de 14/12/2026 (eval/estaduais_rj_mg_rs.mjs) os números próprios do estado não bateram os do Paulistão. O clube sem série nacional leva o degrau do estadual na força de partida.",
+    "Tabela da 1ª fase lida das fontes (ESPN e federação), com as datas-base; a federação pode ajustar.",
+    "Formato novo de 2027 (imprensa, sem o regulamento): quartas em ida e volta dentro do grupo, com a volta na casa da melhor campanha (31/01 e 06/02); semifinais e final em ida e volta. Semifinais pela campanha somada (1ª × 4ª e 2ª × 3ª), como em 2026. Empate no agregado vai aos pênaltis.",
+    "Troféu Inconfidência com os eliminados nas quartas, em ida e volta, pela campanha. Caem os dois de pior campanha na 1ª fase entre os que não passam às quartas."
+   ],
+   "ano": 2027,
+   "grupos": [
+    {
+     "id": "A",
+     "times": [
+      "Atlético-MG",
+      "Pouso Alegre",
+      "North",
+      "Tombense",
+      "Betim",
+      "Villa Nova"
+     ]
+    },
+    {
+     "id": "B",
+     "times": [
+      "Cruzeiro",
+      "América-MG",
+      "URT",
+      "Uberlândia",
+      "Itabirito",
+      "Democrata SL"
+     ]
+    }
+   ],
+   "times": [
+    "Atlético-MG",
+    "Pouso Alegre",
+    "North",
+    "Tombense",
+    "Betim",
+    "Villa Nova",
+    "Cruzeiro",
+    "América-MG",
+    "URT",
+    "Uberlândia",
+    "Itabirito",
+    "Democrata SL"
+   ],
+   "tabela": [
+    {
+     "casa": "North",
+     "fora": "URT",
+     "rodada": 1,
+     "data": "2027-01-03"
+    },
+    {
+     "casa": "Atlético-MG",
+     "fora": "Itabirito",
+     "rodada": 1,
+     "data": "2027-01-06"
+    },
+    {
+     "casa": "Betim",
+     "fora": "Uberlândia",
+     "rodada": 1,
+     "data": "2027-01-06"
+    },
+    {
+     "casa": "Pouso Alegre",
+     "fora": "América-MG",
+     "rodada": 1,
+     "data": "2027-01-06"
+    },
+    {
+     "casa": "Tombense",
+     "fora": "Democrata SL",
+     "rodada": 1,
+     "data": "2027-01-06"
+    },
+    {
+     "casa": "Villa Nova",
+     "fora": "Cruzeiro",
+     "rodada": 1,
+     "data": "2027-01-06"
+    },
+    {
+     "casa": "América-MG",
+     "fora": "North",
+     "rodada": 2,
+     "data": "2027-01-09"
+    },
+    {
+     "casa": "Uberlândia",
+     "fora": "Atlético-MG",
+     "rodada": 2,
+     "data": "2027-01-09"
+    },
+    {
+     "casa": "URT",
+     "fora": "Tombense",
+     "rodada": 2,
+     "data": "2027-01-09"
+    },
+    {
+     "casa": "Cruzeiro",
+     "fora": "Betim",
+     "rodada": 2,
+     "data": "2027-01-10"
+    },
+    {
+     "casa": "Democrata SL",
+     "fora": "Villa Nova",
+     "rodada": 2,
+     "data": "2027-01-10"
+    },
+    {
+     "casa": "Itabirito",
+     "fora": "Pouso Alegre",
+     "rodada": 2,
+     "data": "2027-01-10"
+    },
+    {
+     "casa": "Atlético-MG",
+     "fora": "URT",
+     "rodada": 3,
+     "data": "2027-01-13"
+    },
+    {
+     "casa": "Betim",
+     "fora": "América-MG",
+     "rodada": 3,
+     "data": "2027-01-13"
+    },
+    {
+     "casa": "North",
+     "fora": "Cruzeiro",
+     "rodada": 3,
+     "data": "2027-01-13"
+    },
+    {
+     "casa": "Pouso Alegre",
+     "fora": "Democrata SL",
+     "rodada": 3,
+     "data": "2027-01-13"
+    },
+    {
+     "casa": "Tombense",
+     "fora": "Uberlândia",
+     "rodada": 3,
+     "data": "2027-01-13"
+    },
+    {
+     "casa": "Villa Nova",
+     "fora": "Itabirito",
+     "rodada": 3,
+     "data": "2027-01-13"
+    },
+    {
+     "casa": "América-MG",
+     "fora": "Tombense",
+     "rodada": 4,
+     "data": "2027-01-16"
+    },
+    {
+     "casa": "Itabirito",
+     "fora": "Betim",
+     "rodada": 4,
+     "data": "2027-01-16"
+    },
+    {
+     "casa": "Uberlândia",
+     "fora": "Villa Nova",
+     "rodada": 4,
+     "data": "2027-01-16"
+    },
+    {
+     "casa": "URT",
+     "fora": "Pouso Alegre",
+     "rodada": 4,
+     "data": "2027-01-16"
+    },
+    {
+     "casa": "Cruzeiro",
+     "fora": "Atlético-MG",
+     "rodada": 4,
+     "data": "2027-01-17"
+    },
+    {
+     "casa": "Democrata SL",
+     "fora": "North",
+     "rodada": 4,
+     "data": "2027-01-17"
+    },
+    {
+     "casa": "Atlético-MG",
+     "fora": "América-MG",
+     "rodada": 5,
+     "data": "2027-01-20"
+    },
+    {
+     "casa": "Betim",
+     "fora": "Democrata SL",
+     "rodada": 5,
+     "data": "2027-01-20"
+    },
+    {
+     "casa": "North",
+     "fora": "Itabirito",
+     "rodada": 5,
+     "data": "2027-01-20"
+    },
+    {
+     "casa": "Pouso Alegre",
+     "fora": "Uberlândia",
+     "rodada": 5,
+     "data": "2027-01-20"
+    },
+    {
+     "casa": "Tombense",
+     "fora": "Cruzeiro",
+     "rodada": 5,
+     "data": "2027-01-20"
+    },
+    {
+     "casa": "Villa Nova",
+     "fora": "URT",
+     "rodada": 5,
+     "data": "2027-01-20"
+    },
+    {
+     "casa": "América-MG",
+     "fora": "Villa Nova",
+     "rodada": 6,
+     "data": "2027-01-23"
+    },
+    {
+     "casa": "Cruzeiro",
+     "fora": "Pouso Alegre",
+     "rodada": 6,
+     "data": "2027-01-23"
+    },
+    {
+     "casa": "Democrata SL",
+     "fora": "Atlético-MG",
+     "rodada": 6,
+     "data": "2027-01-23"
+    },
+    {
+     "casa": "Itabirito",
+     "fora": "Tombense",
+     "rodada": 6,
+     "data": "2027-01-23"
+    },
+    {
+     "casa": "Uberlândia",
+     "fora": "North",
+     "rodada": 6,
+     "data": "2027-01-23"
+    },
+    {
+     "casa": "URT",
+     "fora": "Betim",
+     "rodada": 6,
+     "data": "2027-01-23"
+    }
+   ]
+  },
+  {
+   "id": "GAUCHO",
+   "nome": "Gaúcho",
+   "uf": "RS",
+   "grupo": "estadual",
+   "tipo": "estadual",
+   "formato": "gruposCruzados",
+   "turnos": 1,
+   "desempate": "sorteio",
+   "gols": {
+    "total": 2.23,
+    "pesoCasa": 0.563,
+    "descontoSerieA": -0.2
+   },
+   "fases": {
+    "quartas": "unico",
+    "semis": "idaVolta",
+    "chaveSemis": "campanha",
+    "final": "idaVolta",
+    "consolacao": {
+     "id": "farroupilha",
+     "nome": "Taça Farroupilha",
+     "semis": "idaVolta",
+     "chave": "campanha",
+     "final": "idaVolta"
+    },
+    "queda": {
+     "tipo": "grupo",
+     "n": 2,
+     "nome": "Quadrangular"
+    }
+   },
+   "zonas": [
+    {
+     "id": "quartas",
+     "rotulo": "Quartas",
+     "de": 1,
+     "ate": 4,
+     "tom": "bom"
+    }
+   ],
+   "colunas": [
+    "quartas",
+    "semi",
+    "final",
+    "titulo",
+    "consolacao",
+    "rebaixado"
+   ],
+   "calendario": {
+    "inicio": "2027-01-09",
+    "fim": "2027-03-07"
+   },
+   "premissas": [
+    "Gols e mando do Paulistão (2,23 por jogo, 56,3% do mandante) e o desconto do clube de Série A dentro do estadual: no estudo de 14/12/2026 (eval/estaduais_rj_mg_rs.mjs) os números próprios do estado não bateram os do Paulistão. O clube sem série nacional leva o degrau do estadual na força de partida.",
+    "Tabela da 1ª fase lida das fontes (ESPN e federação), com as datas-base; a federação pode ajustar.",
+    "Regulamento de 2026 até sair o de 2027: quartas em jogo único na casa da melhor campanha; semifinais pela campanha somada da 1ª fase e das quartas (1ª × 4ª e 2ª × 3ª) e final, em ida e volta com a volta na casa da melhor campanha. Empate vai aos pênaltis. Fim em 07/03, o teto do calendário da CBF.",
+    "Taça Farroupilha com os eliminados nas quartas, semifinais e final em ida e volta pela campanha; o campeão é o 5º colocado (vaga na Copa do Brasil). Quadrangular do 9º ao 12º em turno e returno; caem os dois últimos."
+   ],
+   "ano": 2027,
+   "grupos": [
+    {
+     "id": "A",
+     "times": [
+      "Grêmio",
+      "Caxias",
+      "Guarany de Bagé",
+      "Passo Fundo",
+      "Monsoon",
+      "São José-RS"
+     ]
+    },
+    {
+     "id": "B",
+     "times": [
+      "Internacional",
+      "Juventude",
+      "Brasil-RS",
+      "Ypiranga-RS",
+      "Novo Hamburgo",
+      "São Luiz-RS"
+     ]
+    }
+   ],
+   "times": [
+    "Grêmio",
+    "Caxias",
+    "Guarany de Bagé",
+    "Passo Fundo",
+    "Monsoon",
+    "São José-RS",
+    "Internacional",
+    "Juventude",
+    "Brasil-RS",
+    "Ypiranga-RS",
+    "Novo Hamburgo",
+    "São Luiz-RS"
+   ],
+   "tabela": [
+    {
+     "casa": "Caxias",
+     "fora": "São Luiz-RS",
+     "rodada": 1,
+     "data": "2027-01-09"
+    },
+    {
+     "casa": "Grêmio",
+     "fora": "Ypiranga-RS",
+     "rodada": 1,
+     "data": "2027-01-09"
+    },
+    {
+     "casa": "Guarany de Bagé",
+     "fora": "Juventude",
+     "rodada": 1,
+     "data": "2027-01-09"
+    },
+    {
+     "casa": "Monsoon",
+     "fora": "Brasil-RS",
+     "rodada": 1,
+     "data": "2027-01-09"
+    },
+    {
+     "casa": "Passo Fundo",
+     "fora": "Novo Hamburgo",
+     "rodada": 1,
+     "data": "2027-01-09"
+    },
+    {
+     "casa": "São José-RS",
+     "fora": "Internacional",
+     "rodada": 1,
+     "data": "2027-01-09"
+    },
+    {
+     "casa": "Brasil-RS",
+     "fora": "Caxias",
+     "rodada": 2,
+     "data": "2027-01-13"
+    },
+    {
+     "casa": "Internacional",
+     "fora": "Monsoon",
+     "rodada": 2,
+     "data": "2027-01-13"
+    },
+    {
+     "casa": "Juventude",
+     "fora": "São José-RS",
+     "rodada": 2,
+     "data": "2027-01-13"
+    },
+    {
+     "casa": "Novo Hamburgo",
+     "fora": "Grêmio",
+     "rodada": 2,
+     "data": "2027-01-13"
+    },
+    {
+     "casa": "São Luiz-RS",
+     "fora": "Passo Fundo",
+     "rodada": 2,
+     "data": "2027-01-13"
+    },
+    {
+     "casa": "Ypiranga-RS",
+     "fora": "Guarany de Bagé",
+     "rodada": 2,
+     "data": "2027-01-13"
+    },
+    {
+     "casa": "Brasil-RS",
+     "fora": "São José-RS",
+     "rodada": 3,
+     "data": "2027-01-16"
+    },
+    {
+     "casa": "Internacional",
+     "fora": "Guarany de Bagé",
+     "rodada": 3,
+     "data": "2027-01-16"
+    },
+    {
+     "casa": "Juventude",
+     "fora": "Passo Fundo",
+     "rodada": 3,
+     "data": "2027-01-16"
+    },
+    {
+     "casa": "Novo Hamburgo",
+     "fora": "Caxias",
+     "rodada": 3,
+     "data": "2027-01-16"
+    },
+    {
+     "casa": "São Luiz-RS",
+     "fora": "Grêmio",
+     "rodada": 3,
+     "data": "2027-01-16"
+    },
+    {
+     "casa": "Ypiranga-RS",
+     "fora": "Monsoon",
+     "rodada": 3,
+     "data": "2027-01-16"
+    },
+    {
+     "casa": "Caxias",
+     "fora": "Juventude",
+     "rodada": 4,
+     "data": "2027-01-20"
+    },
+    {
+     "casa": "Grêmio",
+     "fora": "Internacional",
+     "rodada": 4,
+     "data": "2027-01-20"
+    },
+    {
+     "casa": "Guarany de Bagé",
+     "fora": "Brasil-RS",
+     "rodada": 4,
+     "data": "2027-01-20"
+    },
+    {
+     "casa": "Monsoon",
+     "fora": "Novo Hamburgo",
+     "rodada": 4,
+     "data": "2027-01-20"
+    },
+    {
+     "casa": "Passo Fundo",
+     "fora": "Ypiranga-RS",
+     "rodada": 4,
+     "data": "2027-01-20"
+    },
+    {
+     "casa": "São José-RS",
+     "fora": "São Luiz-RS",
+     "rodada": 4,
+     "data": "2027-01-20"
+    },
+    {
+     "casa": "Caxias",
+     "fora": "Ypiranga-RS",
+     "rodada": 5,
+     "data": "2027-01-23"
+    },
+    {
+     "casa": "Grêmio",
+     "fora": "Brasil-RS",
+     "rodada": 5,
+     "data": "2027-01-23"
+    },
+    {
+     "casa": "Guarany de Bagé",
+     "fora": "São Luiz-RS",
+     "rodada": 5,
+     "data": "2027-01-23"
+    },
+    {
+     "casa": "Monsoon",
+     "fora": "Juventude",
+     "rodada": 5,
+     "data": "2027-01-23"
+    },
+    {
+     "casa": "Passo Fundo",
+     "fora": "Internacional",
+     "rodada": 5,
+     "data": "2027-01-23"
+    },
+    {
+     "casa": "São José-RS",
+     "fora": "Novo Hamburgo",
+     "rodada": 5,
+     "data": "2027-01-23"
+    },
+    {
+     "casa": "Brasil-RS",
+     "fora": "Passo Fundo",
+     "rodada": 6,
+     "data": "2027-01-31"
+    },
+    {
+     "casa": "Internacional",
+     "fora": "Caxias",
+     "rodada": 6,
+     "data": "2027-01-31"
+    },
+    {
+     "casa": "Juventude",
+     "fora": "Grêmio",
+     "rodada": 6,
+     "data": "2027-01-31"
+    },
+    {
+     "casa": "Novo Hamburgo",
+     "fora": "Guarany de Bagé",
+     "rodada": 6,
+     "data": "2027-01-31"
+    },
+    {
+     "casa": "São Luiz-RS",
+     "fora": "Monsoon",
+     "rodada": 6,
+     "data": "2027-01-31"
+    },
+    {
+     "casa": "Ypiranga-RS",
+     "fora": "São José-RS",
+     "rodada": 6,
+     "data": "2027-01-31"
+    }
+   ]
   }
  ]
 }

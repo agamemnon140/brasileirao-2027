@@ -43,7 +43,9 @@ export function oQueLer(competicoes, resultados, dia) {
 export function entradasDoPorteiro(raiz) {
   const ler = rel => JSON.parse(fs.readFileSync(path.join(raiz, rel), 'utf8'));
   const E = ler('data/2027/estaduais_jogos.json');
-  const comps = [...ler('data/2027/competicoes.json').competicoes, ...Object.entries(E.competicoes).map(([id, c]) => ({ id, tabela: c.tabela }))]
+  // estaduais_jogos.json guarda a tabela lida das fontes; a competição que já está no app vale pela de competicoes.json
+  const app = ler('data/2027/competicoes.json').competicoes, noApp = new Set(app.map(c => c.id));
+  const comps = [...app, ...Object.entries(E.competicoes).filter(([id]) => !noApp.has(id)).map(([id, c]) => ({ id, tabela: c.tabela }))]
     .map(c => ({ id: c.id, tabela: c.tabela ? [...c.tabela] : null }));
   for (const a of E.agenda || []) {
     const c = comps.find(x => x.id === a.comp); if (!c) continue;

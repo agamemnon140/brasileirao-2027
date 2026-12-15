@@ -1,6 +1,7 @@
-// Tabela da 1ª fase dos estaduais que ainda não são competições do app (Carioca, Mineiro,
-// Gaúcho), montada das fontes com a mesma leitura da ingestão: um jogo entra quando alguma fonte o
-// lista com data; com duas fontes, elas precisam bater no par e na data (até 3 dias).
+// Tabela da 1ª fase dos estaduais lidos das fontes (Carioca, Mineiro, Gaúcho), montada com a
+// mesma leitura da ingestão: um jogo entra quando alguma fonte o lista com data; com duas fontes,
+// elas precisam bater no par e na data (até 3 dias). É de onde scripts/compor2027.mjs tira os
+// participantes (na ordem dos grupos) e a tabela dessas competições no app.
 //
 //   node scripts/ingestao/tabelas.mjs                         lê as fontes agora
 //   node scripts/ingestao/tabelas.mjs --brutos <pasta>        lê as páginas guardadas (estaduais_brutos.mjs)
@@ -13,6 +14,7 @@ import { fileURLToPath } from 'node:url';
 import { COMPETICOES } from './fontes.mjs';
 import { nomeDoArquivo } from '../coleta/estaduais_brutos.mjs';
 import { lerCompeticao } from '../ingerir.mjs';
+import { ESTADUAIS_SIMULADOS } from '../compor2027.mjs';
 
 const RAIZ = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const ARQ = path.join(RAIZ, 'data', '2027', 'estaduais_jogos.json');
@@ -36,14 +38,18 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     return fs.readFileSync(path.join(pasta, arq), 'utf8');
   } : undefined;
   const E = fs.existsSync(ARQ) ? JSON.parse(fs.readFileSync(ARQ, 'utf8')) : { competicoes: {}, agenda: [], jogos: [] };
-  for (const [id, cfg] of Object.entries(COMPETICOES).filter(([, c]) => c.destino === 'estaduais')) {
-    const r = await lerCompeticao(id, cfg.participantes, 2027, buscar);
-    const liga = r.agenda.filter(a => a.fase === 'liga'), porRodada = cfg.participantes.length / 2;
-    E.competicoes[id] = { uf: cfg.uf, nome: cfg.nome, participantes: cfg.participantes, tabela: numerarRodadas(liga, porRodada),
+  // os participantes são os já guardados (na ordem dos grupos, conferida à mão nas fontes): a
+  // tabela é refeita, a lista não
+  for (const id of Object.keys(ESTADUAIS_SIMULADOS)) {
+    const cfg = COMPETICOES[id], participantes = E.competicoes[id]?.participantes;
+    if (!participantes) throw new Error(`${id}: sem a lista de participantes em estaduais_jogos.json`);
+    const r = await lerCompeticao(id, participantes, 2027, buscar);
+    const liga = r.agenda.filter(a => a.fase === 'liga'), porRodada = participantes.length / 2;
+    E.competicoes[id] = { uf: cfg.uf, nome: cfg.nome, participantes, tabela: numerarRodadas(liga, porRodada),
       fontesDaTabela: r.fontesLidas, montadaEm: new Date().toISOString().slice(0, 10), ...(r.problemas.length ? { obs: [...new Set(r.problemas.map(p => `${p.fonte}: ${p.erro}`))].join('; ') } : {}) };
     console.log(`${id}: ${liga.length} jogos da 1ª fase, ${E.competicoes[id].tabela.at(-1)?.rodada ?? 0} rodadas (fontes: ${r.fontesLidas.join(', ')})${r.problemas.length ? ' | ' + E.competicoes[id].obs : ''}`);
   }
-  E._obs = 'Estaduais que ainda não são competições do app (plano de 14/12/2026: Carioca, Mineiro e Gaúcho jogo a jogo). competicoes: tabela da 1ª fase montada das fontes (scripts/ingestao/tabelas.mjs). jogos: placares confirmados pela ingestão diária (scripts/ingerir.mjs; mesma forma de resultados.json). agenda: jogos com data que as fontes listam e a tabela não tem (o mata-mata, quando marcado), para o porteiro cobrar; vale para qualquer competição. Fora de resultados.json de propósito: a projeção não usa estes jogos até a competição existir no app. Não editar à mão.';
+  E._obs = 'Estaduais lidos das fontes. competicoes: participantes (na ordem dos grupos) e tabela da 1ª fase montada das fontes (scripts/ingestao/tabelas.mjs), de onde scripts/compor2027.mjs tira Carioca, Mineiro e Gaúcho do app (competições do app desde 14/12/2026, noite: os placares deles vão para resultados.json). jogos: placares confirmados pela ingestão diária de estadual que ainda não é competição do app (mesma forma de resultados.json). agenda: jogos com data que as fontes listam e a tabela não tem (o mata-mata, quando marcado), para o porteiro cobrar; vale para qualquer competição. Não editar à mão.';
   const ordem = { _obs: E._obs, competicoes: E.competicoes, agenda: E.agenda || [], jogos: E.jogos || [] };
   fs.writeFileSync(ARQ, JSON.stringify(ordem, null, 1) + '\n');
 }

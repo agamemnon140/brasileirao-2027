@@ -7,13 +7,17 @@
 //   ... --dia 2027-01-11                        outro dia (o porteiro e o "há quantos dias")
 //
 // Onde grava:
-//   data/2027/resultados.json       A1 e A2 (competições do app): { comp, casa, fora, gc, gf, data,
-//                                   rodada, fase, penC, penF, fontes }. Jogo já guardado não é
-//                                   trocado: se a fonte disser outra coisa, vira divergência.
-//   data/2027/estaduais_jogos.json  Carioca, Mineiro e Gaúcho (ainda fora do app): a tabela de
-//                                   cada um, os jogos com placar e a agenda (jogo com data que
-//                                   alguma fonte lista e a tabela não tem: o mata-mata), que o
-//                                   porteiro também cobra.
+//   data/2027/resultados.json       competições do app (A1, A2, Copa do Brasil e, desde 14/12/2026,
+//                                   noite, Carioca, Mineiro e Gaúcho): { comp, casa, fora, gc, gf,
+//                                   data, rodada, fase, penC, penF, fontes }. Jogo já guardado não é
+//                                   trocado: se a fonte disser outra coisa, vira divergência. Jogo
+//                                   de uma fase que o formato da competição não tem não entra
+//                                   (vai para os problemas): o motor recusaria o placar.
+//   data/2027/estaduais_jogos.json  a tabela da 1ª fase de cada estadual lida das fontes (de onde
+//                                   scripts/compor2027.mjs tira a do app), os jogos com placar de
+//                                   estadual que ainda não é competição do app e a agenda (jogo com
+//                                   data que alguma fonte lista e a tabela não tem: o mata-mata),
+//                                   que o porteiro também cobra.
 //   data/2027/ingestao.json         o que ficou de fora: divergências, jogos à espera da segunda
 //                                   fonte, nome que não se reconheceu, fonte que não respondeu,
 //                                   competição sem leitor.
@@ -28,6 +32,7 @@ import { COMPETICOES, lerFonte } from './ingestao/fontes.mjs';
 import { tradutor, tradutorPorChave } from './ingestao/nomes.mjs';
 import { NOMES } from './compor2027.mjs';
 import { juntar } from './ingestao/juntar.mjs';
+import { tiposDasFases } from '../engine/competicoes.mjs';
 import { oQueLer, hojeEmSaoPaulo, entradasDoPorteiro } from './porteiro.mjs';
 
 const RAIZ = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -119,7 +124,10 @@ async function principal() {
       rel.aguardando.push({ comp: id, ...a, minimo: cfg.minimo, desde: desdeAntes.get(k) || dia });
     }
     const alvo = cfg.destino === 'resultados' ? R : E;
-    const ap = aplicar(alvo.jogos, id, r.gravar, tabela, dia);
+    // só as fases que o formato da competição tem (o motor recusa placar de fase desconhecida)
+    const fases = noApp ? new Set(['liga', ...Object.keys(tiposDasFases(noApp))]) : null, fora = fases ? r.gravar.filter(g => !fases.has(g.fase || 'liga')) : [];
+    for (const g of fora) rel.problemas.push({ comp: id, fonte: 'formato', erro: `${g.data} ${g.casa} × ${g.fora}: fase "${g.fase}", que o formato de ${id} não tem; não entra` });
+    const ap = aplicar(alvo.jogos, id, fora.length ? r.gravar.filter(g => fases.has(g.fase || 'liga')) : r.gravar, tabela, dia);
     alvo.jogos = ap.jogos; rel.gravados += ap.novos.length;
     rel.divergencias.push(...ap.conflitos.map(c => ({ comp: id, casa: c.casa, fora: c.fora, data: c.data, fase: c.fase || 'liga', detalhe: `guardado ${c.guardado}; fontes ${c.gc}-${c.gf} (${c.fontes.join(', ')})` })));
     // agenda: jogo com data que as fontes listam e a tabela não tem (o mata-mata, quando marcado).

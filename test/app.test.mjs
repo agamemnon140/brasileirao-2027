@@ -154,7 +154,8 @@ test('clube, 2028 e ajustes', () => {
     [{ aba: 'ranking', ranking: 'conmebol', aberto: 'Grêmio|BRA' }, ['Grêmio: os pontos no ranking de 2028', 'o que 2027 acrescenta, na Libertadores', 'hoje é a 18ª']],
     [{ aba: 'ranking', ranking: 'conmebol', aberto: 'Internacional|BRA' }, ['não joga nenhuma das duas copas']],
     [{ aba: 'estaduais' }, ['Estaduais de 2027: quem é favorito', 'Rio de Janeiro', 'Flamengo', 'Amapá', 'Santos-AP', 'a publicar', 'Copas estaduais de 2027', 'Vale em 2028', 'Copa Paulista', 'Copa FGF', 'Série D + CB', '~07/03', '~17/10']],
-    [{ aba: 'estaduais', uf: 'RJ' }, ['Estadual de Rio de Janeiro de 2027', 'Classificação sorteada a cada temporada', 'Top 4', 'CB 28', 'D 28', 'Madureira', 'Copa Rio de 2027', 'Termina: ~26/09 (quando terminou em 2026', 'clube de fora da lista', 'pulando quem ficou com a da Série D', 'correlação 0,63']],
+    [{ aba: 'estaduais', uf: 'RJ' }, ['Estadual de Rio de Janeiro de 2027', 'O Carioca é simulado jogo a jogo', 'Top 4', 'CB 28', 'D 28', 'Madureira', 'Americano', 'Copa Rio de 2027', 'Termina: ~26/09 (quando terminou em 2026', 'clube de fora da lista', 'pulando quem ficou com a da Série D']],
+    [{ aba: 'estaduais', uf: 'PE' }, ['Estadual de Pernambuco de 2027', 'Classificação sorteada a cada temporada', 'Top 4', 'CB 28', 'D 28', 'correlação 0,63']],
     [{ aba: 'estaduais', uf: 'SP' }, ['Estadual de São Paulo de 2027', 'simulado jogo a jogo', 'Palmeiras']],
     [{ aba: 'ranking', ranking: 'mundial' }, ['Ranking da Conmebol para o Mundial de Clubes de 2029', 'Flamengo (campeão de 2025) e Palmeiras (campeão de 2026)', 'classificado', 'Estudiantes', 'Vaga pelo ranking', 'A Libertadores de 2028, que fecha o ranking, ainda não é simulada']]]) {
     const t = tela({ area: '2028', ano2028: ini }); ver(t, '2028 ' + JSON.stringify(ini));
@@ -220,13 +221,17 @@ test('o que a tela ganhou em 04/12: sigla do estado, ordenar pelo cabeçalho, o 
 
 test('premissa dos estaduais na área 2028: a frase acompanha o que já entrou de 2027', () => {
   const f = app.fraseDosEstaduais, todos = ['AC', 'AL', 'AM', 'AP', 'BA', 'CE', 'DF', 'ES', 'GO', 'MA', 'MG', 'MS', 'MT', 'PA', 'PB', 'PE', 'PI', 'PR', 'RJ', 'RN', 'RO', 'RR', 'RS', 'SC', 'SE', 'TO'];
+  // simulados jogo a jogo, pela visão de 2028 publicada: Paulistão e, desde 14/12/2026 (noite), Carioca, Mineiro e Gaúcho
+  assert.deepEqual(app.PUBLICADA.ano2028.estaduais2027.filter(e => e.como === 'simulado').map(e => e.uf).sort(), ['MG', 'RJ', 'RS', 'SP']);
   const nada = f({ encerrados: [], emAndamento: [], participantes: [], repetem2026: todos });
-  assert.equal(nada, f(null)); assert.match(nada, /^Os 26 estaduais de 2027 fora de São Paulo são sorteados a cada temporada, pela classificação de 2026 e pela série de cada clube em 2027\. O Paulistão é simulado\./);
+  assert.equal(nada, f(null)); assert.match(nada, /^Paulistão, Carioca, Mineiro e Gaúcho são simulados jogo a jogo\. Os outros 23 estaduais de 2027 são sorteados a cada temporada, pela classificação de 2026 e pela série de cada clube em 2027\./);
+  assert.match(f(null, ['SP']), /^O Paulistão é simulado jogo a jogo\. Os outros 26 estaduais de 2027 são sorteados/);
   assert.match(nada, /Copas estaduais ainda sem resultado de 2027: campeão sorteado por igual/); assert.match(nada, /As copas regionais repetem 2026\.$/);
-  const meio = f({ encerrados: ['RJ', 'MG'], emAndamento: ['PA'], participantes: ['RS'], repetem2026: todos.filter(u => !['RJ', 'MG', 'RS', 'PA'].includes(u)) });
-  assert.match(meio, /^Dos 26 estaduais fora de São Paulo, 2 já têm o resultado de 2027 e 1 entra com a classificação parcial; os outros 23 são sorteados a cada temporada, pela classificação de 2026 e pela série de cada clube em 2027 \(1 deles já com a lista de quem joga\)\. O Paulistão é simulado\./);
+  // o que é simulado não entra na conta do que é sorteado, mesmo que a federação já tenha terminado
+  const meio = f({ encerrados: ['PE', 'BA', 'RJ'], emAndamento: ['PA'], participantes: ['SC', 'RS'], repetem2026: todos.filter(u => !['PE', 'BA', 'RJ', 'PA', 'SC', 'RS'].includes(u)) });
+  assert.match(meio, /^Paulistão, Carioca, Mineiro e Gaúcho são simulados jogo a jogo\. Dos outros 23 estaduais, 2 já têm o resultado de 2027 e 1 entra com a classificação parcial; os outros 20 são sorteados a cada temporada, pela classificação de 2026 e pela série de cada clube em 2027 \(1 deles já com a lista de quem joga\)\./);
   const fim = f({ encerrados: todos, emAndamento: [], participantes: [], repetem2026: [] });
-  assert.match(fim, /^Dos 26 estaduais fora de São Paulo, 26 já têm o resultado de 2027\. O Paulistão é simulado\./);
+  assert.match(fim, /^Paulistão, Carioca, Mineiro e Gaúcho são simulados jogo a jogo\. Dos outros 23 estaduais, 23 já têm o resultado de 2027\./);
   assert.equal(app.PUBLICADA.ano2028.estaduais.encerrados.length + app.PUBLICADA.ano2028.estaduais.emAndamento.length + app.PUBLICADA.ano2028.estaduais.participantes.length + app.PUBLICADA.ano2028.estaduais.repetem2026.length, 26);
 });
 

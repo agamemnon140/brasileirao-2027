@@ -42,7 +42,16 @@ export const FASES_DEPOIS_DA_LIGA = {
 export function tiposDasFases(comp) {
   if (Array.isArray(comp.fases)) return Object.fromEntries(comp.fases.map(f => [f.id, f.jogos]));
   if (comp.formato === 'mataMata8') return Object.fromEntries(['quartas', 'semis', 'final'].map(k => [k, comp.fases[k]]));
+  if (comp.formato === 'gruposCruzados') return fasesDosGruposCruzados(comp.fases);
   return FASES_DEPOIS_DA_LIGA[comp.formato] || {};
+}
+// Carioca, Mineiro e Gaúcho: as fases como a ingestão as nomeia (scripts/ingestao/leitores.mjs,
+// normalizarFase): quartas, semis e final; a copa dos eliminados com o prefixo dela
+// ('taca-rio-semis', 'inconfidencia-final'...); o grupo da queda, 'rebaixamento'. A final em campo
+// neutro é um jogo único.
+export function fasesDosGruposCruzados(f) {
+  const t = x => (x === 'neutro' ? 'unico' : x), c = f.consolacao;
+  return { quartas: t(f.quartas), semis: t(f.semis), final: t(f.final), ...(c ? { [`${c.id}-semis`]: t(c.semis), [`${c.id}-final`]: t(c.final) } : {}), ...(f.queda?.tipo === 'grupo' ? { rebaixamento: 'grupos' } : {}) };
 }
 const faseDoJogo = (comp, g) => g.fase || (Array.isArray(comp.fases) && comp.fases.length === 1 ? comp.fases[0].id : 'liga');
 // A ida real de um confronto de ida e volta (engine/mataMata.mjs) lê a força com os gols ×
@@ -133,12 +142,15 @@ export function preparar(comp, estado, cfg = CFG_MODELO, reais = []) {
   const { times } = comp, n = times.length, idx = Object.fromEntries(times.map((t, i) => [t, i])), K = estado.K[comp.id];
   const at0 = Float64Array.from(times, t => estado.forca.atk[t] / K.Ka), df0 = Float64Array.from(times, t => estado.forca.def[t] / K.Kd);
   const { total, pesoCasa, descontoSerieA = 0 } = comp.gols;
-  let gols;
+  let gols, neutro = null;
   if (comp.tipo === 'liga') gols = { mc: total * pesoCasa, mf: total * (1 - pesoCasa) };
   else {
     const eA = times.map(t => (estado.serie[t] === 'A' ? 1 : 0)), esc = K.Ka * K.Kd, mc0 = total * pesoCasa * esc, mf0 = total * (1 - pesoCasa) * esc;
     const dentro = { mc: mc0, mf: mf0 }, cima = { mc: mc0 * Math.exp(descontoSerieA), mf: mf0 * Math.exp(-descontoSerieA) }, baixo = { mc: mc0 * Math.exp(-descontoSerieA), mf: mf0 * Math.exp(descontoSerieA) };
     gols = descontoSerieA ? (c, f) => (eA[c] === eA[f] ? dentro : eA[c] ? cima : baixo) : dentro;
+    // campo neutro (a final do Carioca): metade dos gols para cada lado, com o mesmo desconto
+    const mn = total * 0.5 * esc, nDentro = { mc: mn, mf: mn }, nCima = { mc: mn * Math.exp(descontoSerieA), mf: mn * Math.exp(-descontoSerieA) }, nBaixo = { mc: mn * Math.exp(-descontoSerieA), mf: mn * Math.exp(descontoSerieA) };
+    neutro = descontoSerieA ? (c, f) => (eA[c] === eA[f] ? nDentro : eA[c] ? nCima : nBaixo) : nDentro;
   }
   let jogos = null, pares = null;
   if (comp.tabela) jogos = comp.tabela.map(j => ({ c: idx[j.casa], f: idx[j.fora], r: j.rodada, data: j.data || null }));
@@ -173,7 +185,7 @@ export function preparar(comp, estado, cfg = CFG_MODELO, reais = []) {
   if (comp.tabela) for (const j of comp.tabela) if (j.data) diaDaRodada[j.rodada] = Math.max(diaDaRodada[j.rodada] ?? 0, diaDe(j.data));
   const diaDaFase = Object.fromEntries(Object.keys(F).map(k => [k, ultimo(F[k])]));
   if (F.semi && F.acesso) diaDaFase.semi = Math.max(ultimo(F.semi), ultimo(F.acesso));
-  return { comp, times, n, idx, todos: times.map((_, i) => i), at0, df0, gols, jogos, pares, fixos, rodadaReal, rodadas, maxJogos: Math.max(...porTime), sigma: cfg.drift, volta: voltasDe(times, estado, cfg), grupos, nPos: grupos ? grupos[0].length : n,
+  return { comp, times, n, idx, todos: times.map((_, i) => i), at0, df0, gols, neutro, jogos, pares, fixos, rodadaReal, rodadas, maxJogos: Math.max(...porTime), sigma: cfg.drift, volta: voltasDe(times, estado, cfg), grupos, nPos: grupos ? grupos[0].length : n,
     diaDaRodada, diaDaFase, dias: [...diaDaRodada, ...Object.values(diaDaFase)].filter(d => d !== undefined),
     // só com turno e returno em pontos corridos: rodadas = jogos por time, e a ordem dos jogos é a das rodadas
     semObj: jogos && !grupos && semObjDe(comp, cfg) ? { ...semObjDe(comp, cfg), rodadas } : null,
@@ -241,12 +253,71 @@ const FORMATOS = {
   }
 };
 
+// Carioca, Mineiro e Gaúcho de 2027: dois grupos de seis, cada clube joga uma vez contra os
+// seis do outro grupo (a tabela da federação); passam os quatro primeiros de cada grupo. Quartas
+// dentro do grupo, 1º × 4º e 2º × 3º, na casa (ou com a volta na casa) da melhor campanha.
+// Semifinais pela chave do grupo (os dois vencedores do mesmo grupo) ou pela campanha somada
+// (1ª × 4ª e 2ª × 3ª); final. Os eliminados nas quartas jogam a copa deles (Taça Rio, Troféu
+// Inconfidência, Taça Farroupilha), semifinais e final pela mesma regra. Queda: o grupo dos 5º e
+// 6º de cada grupo, em turno e returno, do zero (Grupo X, quadrangular), ou a pior campanha da
+// 1ª fase entre os que não passaram. Empate no jogo único e no agregado vai aos pênaltis.
+// `geral` é a classificação final como as federações a publicam (conferida nas de 2026): campeão,
+// vice, semifinalistas pela campanha de todos os jogos; campeão e vice da copa dos eliminados e os
+// semifinalistas dela pela campanha; a queda, na ordem do grupo da queda ou da campanha.
+//   comp.fases = { quartas, semis, chaveSemis: 'grupo'|'campanha', final: 'unico'|'idaVolta'|'neutro',
+//                  consolacao: { id, nome, semis, chave, final }, queda: { tipo: 'grupo'|'campanha', n, nome } }
+function gruposCruzados(S) {
+  const { T, chave, comp, prep, n } = S, f = comp.fases, c = f.consolacao;
+  const C = (m, p, tipo, fase) => { const t = tipo === 'neutro' ? 'unico' : tipo;
+    return confronto({ ...doConfronto(prep.reaisMM, fase, m, p, t), tipo: t, at: S.at, df: S.df, gols: tipo === 'neutro' ? prep.neutro : S.gols, rnd: S.rnd, T, registro: S.det?.fases, fase, mm: prep.mm }); };
+  const porCampanha = lista => ordenar(T, lista, 'sorteio', chave);
+  // a ordem de cada grupo na 1ª fase (antes de qualquer jogo do mata-mata entrar na campanha)
+  const og = prep.grupos.map(g => ordenar(T, g, comp.desempate, chave)), pos = new Int8Array(n).fill(-1);
+  og.forEach(o => o.forEach((i, k) => { pos[i] = k; }));
+  if (S.det) S.det.grupos = og.map((o, k) => ({ nome: `Grupo ${comp.grupos[k].id}`, linhas: o.map(i => ({ i, P: T.P[i], J: T.J[i], V: T.V[i], SG: T.SG[i], GP: T.GP[i] })) }));
+  // semifinais de um mata-mata de quatro: pela chave do grupo (os dois de cada grupo, na ordem das
+  // quartas) ou pela campanha; em cada par, `melhor` é a melhor campanha
+  const pares = (quatro, regra) => {
+    if (regra === 'grupo') return [[quatro[0], quatro[1]], [quatro[2], quatro[3]]].map(par => porCampanha(par));
+    const o = porCampanha(quatro); return [[o[0], o[3]], [o[1], o[2]]];
+  };
+  const quartas = og.flatMap(o => [C(o[0], o[3], f.quartas, 'quartas'), C(o[1], o[2], f.quartas, 'quartas')]);
+  const sP = pares(quartas.map(q => q.vencedor), f.chaveSemis), cP = c ? pares(quartas.map(q => q.perdedor), c.chave) : null;
+  const semis = sP.map(([m, p]) => C(m, p, f.semis, 'semis')), cSemis = c ? cP.map(([m, p]) => C(m, p, c.semis, `${c.id}-semis`)) : [];
+  const [fa, fb] = porCampanha(semis.map(x => x.vencedor)), fin = C(fa, fb, f.final, 'final');
+  const cFin = c ? (([m, p]) => C(m, p, c.final, `${c.id}-final`))(porCampanha(cSemis.map(x => x.vencedor))) : null;
+  // a queda
+  const fora = og.flatMap(o => o.slice(4)), q = f.queda || { tipo: 'campanha', n: 0 };
+  let ordemQueda, cruzQueda = [];
+  if (q.tipo === 'grupo') {
+    const T2 = novaCampanha(n), ch2 = chaves(n, S.rndD), reg = S.det ? [] : null, base = S.rodadas;
+    const jogos = turnoEReturno(fora).map(j => ({ c: j.casa, f: j.fora, r: base + j.rodada }));
+    const RG = prep.reaisGrupos?.rebaixamento, fixos = RG ? jogos.map(j => RG.get(`${j.c}|${j.f}`) || null) : null;
+    const rodadaReal = fixos ? Math.max(S.rodadaReal, ...jogos.filter((j, k) => fixos[k]).map(j => j.r)) : S.rodadaReal;
+    // sem drift no grupo da queda (como no resto do mata-mata): a força segue a do fim da 1ª fase
+    faseDeLiga({ n, jogos, fixos, at: S.at, df: S.df, gols: S.gols, sigma: 0, volta: 1, rodadaReal, rnd: S.rnd, T: T2, registro: reg });
+    // a campanha de todos os jogos (a da classificação geral) soma também os do grupo da queda
+    for (const i of fora) { T.P[i] += T2.P[i]; T.J[i] += T2.J[i]; T.V[i] += T2.V[i]; T.SG[i] += T2.SG[i]; T.GP[i] += T2.GP[i]; }
+    ordemQueda = ordenar(T2, fora, comp.desempate, ch2);
+    if (S.det) S.det.fases.push({ fase: 'rebaixamento', grupos: [{ ordem: ordemQueda, pts: ordemQueda.map(i => T2.P[i]), sg: ordemQueda.map(i => T2.SG[i]), jogos: reg }] });
+    for (let i = 0; i < fora.length; i++) for (let j = i + 1; j < fora.length; j++) cruzQueda.push({ fase: 'rebaixamento', melhor: fora[i], pior: fora[j] });
+  } else ordemQueda = porCampanha(fora);
+  const caem = q.n ? ordemQueda.slice(-q.n) : [];
+  const geral = [fin.vencedor, fin.perdedor, ...porCampanha(semis.map(x => x.perdedor)), ...(c ? [cFin.vencedor, cFin.perdedor, ...porCampanha(cSemis.map(x => x.perdedor))] : porCampanha(quartas.map(x => x.perdedor))), ...ordemQueda];
+  const ev = { semi: quartas.map(x => x.vencedor), final: [fa, fb], titulo: [fin.vencedor], vice: [fin.perdedor], rebaixado: caem };
+  if (c) ev.consolacao = [cFin.vencedor];
+  return { ev, cruz: [...quartas, ...semis, fin, ...cSemis, ...(cFin ? [cFin] : []), ...cruzQueda], geral, pos };
+}
+FORMATOS.gruposCruzados = gruposCruzados;
+
 // Eventos que cada formato reporta além das zonas da tabela: [id, rótulo, tom].
 export const EVENTOS = {
   pontosCorridos: [['titulo', 'Título', 'bom']],
   acessoComPlayoff: [['titulo', 'Título', 'bom'], ['acesso', 'Acesso', 'bom']],
   quadrangulares: [['acesso', 'Acesso', 'bom'], ['final', 'Final', 'bom'], ['titulo', 'Título', 'bom']],
   mataMata8: [['semi', 'Semi', 'bom'], ['final', 'Final', 'bom'], ['titulo', 'Título', 'bom'], ['vice', 'Vice', 'neutro'], ['acesso', 'Acesso', 'bom']],
+  // `consolacao`: o título da copa dos eliminados nas quartas; o rótulo de cada estado vem de comp.fases.consolacao.nome
+  gruposCruzados: [['semi', 'Semi', 'bom'], ['final', 'Final', 'bom'], ['titulo', 'Título', 'bom'], ['vice', 'Vice', 'neutro'], ['consolacao', 'Copa dos eliminados', 'neutro'], ['rebaixado', 'Queda', 'ruim']],
   serieD: [['fase3', '3ª fase', 'bom'], ['oitavas', 'Oitavas', 'bom'], ['quartas', 'Quartas', 'bom'], ['acesso', 'Acesso', 'bom'], ['semi', 'Semi', 'bom'], ['final', 'Final', 'bom'], ['titulo', 'Título', 'bom']],
   copaDoBrasil: [['fase2', '2ª fase', 'bom'], ['fase3', '3ª fase', 'bom'], ['fase4', '4ª fase', 'bom'], ['fase5', '5ª fase', 'bom'], ['oitavas', 'Oitavas', 'bom'], ['quartas', 'Quartas', 'bom'], ['semi', 'Semi', 'bom'], ['final', 'Final', 'bom'], ['titulo', 'Título', 'bom']],
   libertadores: [['fase2', 'Fase 2', 'bom'], ['fase3', 'Fase 3', 'bom'], ['grupos', 'Grupos', 'bom'], ['oitavas', 'Oitavas', 'bom'], ['quartas', 'Quartas', 'bom'], ['semi', 'Semi', 'bom'], ['final', 'Final', 'bom'], ['titulo', 'Título', 'bom'], ['sula', 'Desce à Sul-Americana', 'neutro']],
@@ -330,7 +401,7 @@ export function umaTemporada(comp, estado, seed, { reais = [], cfg = CFG_MODELO 
   const jogo = j => ({ casa: t[j.c], fora: t[j.f], rodada: j.r, gc: j.gc, gf: j.gf, real: j.real, ...(j.so ? { semObjetivo: t[j.so === 1 ? j.c : j.f] } : {}) });
   const conf = c => ({ fase: c.fase, melhor: t[c.melhor], pior: t[c.pior], jogos: c.jogos.map(jogo), penaltis: c.penaltis, vencedor: t[c.vencedor] });
   const linha = l => ({ time: t[l.i], P: l.P, J: l.J, V: l.V, SG: l.SG, GP: l.GP });
-  const fases = d.fases.map(f => (f.fase === 'quadrangulares'
+  const fases = d.fases.map(f => (f.grupos
     ? { fase: f.fase, grupos: f.grupos.map(g => ({ linhas: g.ordem.map((i, k) => ({ time: t[i], P: g.pts[k], SG: g.sg[k] })), jogos: g.jogos.map(jogo) })) }
     : conf(f)));
   return {

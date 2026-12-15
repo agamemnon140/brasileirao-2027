@@ -2666,8 +2666,9 @@ clubes; tabela de 2027 ainda não saiu), Goiano e Pernambucano; Baiano e Cearens
   devolve a mesma forma; nomes como a fonte escreve.
 - Nomes (`scripts/ingestao/nomes.mjs`): procura só entre os participantes da competição, por uma
   forma reduzida (sem acento, sigla de sociedade e UF) e por apelidos escritos à mão. Nome que não
-  se reconhece não entra. Entram três clubes que o repositório não conhecia: Americano, Brasil de
-  Pelotas e Passo Fundo. O Minas do Sul (FMF) é o Itabirito do repositório.
+  se reconhece não entra. Entram dois clubes que o repositório não conhecia: Americano e Passo
+  Fundo (o Brasil de Pelotas é o Brasil-RS do repositório, da Série D de 2027: corrigido às 23h50,
+  antes de entrar no app). O Minas do Sul (FMF) é o Itabirito do repositório.
 - Junção (`scripts/ingestao/juntar.mjs`): mesmo par e data a até 3 dias; grava quando o mínimo de
   fontes tem o mesmo placar e nenhuma discorda (decisão 14). Pênaltis de uma fonte entram;
   pênaltis diferentes divergem.
@@ -2720,6 +2721,95 @@ terceira fonte do Carioca (conferir em 13/01); medir em janeiro o atraso de cada
 um dia o Paulistão e o Carioca, que precisam dela como segunda fonte; um segundo horário de leitura
 resolveria, mas muda a decisão 13 de um gatilho só); a A2.
 
+### Carioca, Mineiro e Gaúcho no motor, no app e na visão de 2028 (14/12, 23h35, a 15/12)
+
+Pedido do dono (23h35): "Sim" a "seguir para o passo 2, o formato de Carioca, Mineiro e Gaúcho no
+motor, para eles aparecerem no app e entrarem na previsão de 2028". Feitos os passos 2 a 5 do plano
+de 22h32 (ramo `estaduais/motor`, sobre o da ingestão).
+
+**Os regulamentos (conferidos nos jogos de 2026 da ESPN e na imprensa):** o esqueleto é o do plano
+(dois grupos de seis, cada clube contra os seis do outro grupo, quartas dentro do grupo, 1º × 4º e
+2º × 3º). Dois pontos do plano estavam errados e foram corrigidos pelos jogos: no Carioca as
+quartas em jogo único **não** têm vantagem do empate (Vasco × Volta Redonda de 2026 foi aos
+pênaltis), e no Gaúcho as semifinais são pela campanha somada da 1ª fase e das quartas (1ª × 4ª,
+2ª × 3ª: Inter × Ypiranga e Juventude × Grêmio em 2026), não dentro do grupo.
+- Carioca (regulamento de 2026; a Ferj confirmou a final única em 07/03/2027): quartas em jogo
+  único na casa da melhor campanha; semifinais em ida e volta entre os dois do mesmo grupo; final
+  no Maracanã, simulada em campo neutro. Taça Rio com os eliminados nas quartas (semifinais em ida e
+  volta entre os do mesmo grupo, final única). Grupo X com os 5º e 6º de cada grupo, turno e
+  returno; cai o último (a repescagem com a A2 não é simulada).
+- Mineiro (formato novo de 2027, pela imprensa; o regulamento não saiu): tudo em ida e volta, com a
+  volta na casa da melhor campanha; semifinais pela campanha (como em 2026, premissa); Troféu
+  Inconfidência com os eliminados nas quartas; caem os dois de pior campanha entre os que não
+  passam às quartas. Grupos: A com Atlético-MG, Pouso Alegre, North, Tombense, Betim e Villa
+  Nova; B com Cruzeiro, América-MG, URT, Uberlândia, Itabirito e Democrata SL.
+- Gaúcho (regulamento de 2026): quartas em jogo único; semifinais e final em ida e volta pela
+  campanha; Taça Farroupilha com os eliminados nas quartas (campeão = 5º, vaga na Copa do Brasil);
+  quadrangular do 9º ao 12º em turno e returno, caem dois.
+- Classificação geral (a que faz as vagas de 2028), como as federações publicaram a de 2026:
+  campeão, vice, semifinalistas pela campanha de todos os jogos; campeão e vice da copa dos
+  eliminados e os semifinalistas dela pela campanha; depois o grupo da queda (ou a campanha, no
+  Mineiro). Conferida nas três ordens de 2026 de `base_2028.json` (por exemplo, o Caxias à frente
+  do São José no Gaúcho só pela Taça Farroupilha).
+
+**Motor (`engine/competicoes.mjs`, formato `gruposCruzados`):** um formato com parâmetros
+(`fases`: quartas, semis, chaveSemis, final com 'neutro', consolacao, queda), os grupos e a tabela
+da 1ª fase vindos de `estaduais_jogos.json` pelo `compor2027.mjs` (os participantes na ordem dos
+grupos; cada jogo tem de ser entre os grupos). As fases têm os nomes que a ingestão dá
+('quartas', 'semis', 'final', 'taca-rio-semis', 'inconfidencia-final', 'rebaixamento'), para o
+placar real de cada fase entrar no confronto; jogo de fase que o formato não tem não entra (vai
+para os problemas da ingestão, em vez de derrubar a projeção). Sem drift depois da 1ª fase, como
+no Paulistão. O Brasil de Pelotas das fontes é o **Brasil-RS** do repositório.
+
+**Calibração (`eval/estaduais_rj_mg_rs.mjs`; régua escrita no cabeçalho às 23h50, antes de rodar):**
+os três estaduais de 2022 a 2026 da ESPN (1.052 jogos com placar: `data/estaduais/`, montados por
+`eval/dados/montar_estaduais.mjs` das respostas guardadas no ramo `eval/estaduais-historico`),
+num replay com as Séries, a Copa do Brasil e o Paulistão, com a força de partida no ar. Base E0: o
+que vale do Paulistão levado aos três (gols, mando e desconto da Série A ajustados nos anos de
+treino). Cada candidata contra a última adotada, pela R1, nos jogos dos três estaduais:
+
+| Candidata | 2022–25 (IC 95%) | Anos | 2026 | Calibração | Decisão |
+|---|---|---|---|---|---|
+| E1: gols e mando de cada estado | −0,0033 [−0,0067; +0,0001] | 2/4 | −0,0020 | 4,57 → 3,69 pp | não entra |
+| E2: desconto da Série A ajustado nos três | +0,0001 [−0,0017; +0,0019] | 2/4 | −0,0002 | 4,57 → 3,99 pp | não entra |
+| E3: degrau do clube sem série, por estado | **−0,0118 [−0,0200; −0,0033]** | 4/4 | −0,0137 | 4,57 → 2,38 pp | **entra** |
+| E4: desconto de cada grande (sobre E3) | +0,0041 [−0,0004; +0,0088] | 0/4 | +0,0002 | 2,38 → 2,47 pp | não entra |
+
+Por estado, E3 × E0: Rio −0,0139 (passa sozinho), Minas −0,0130 [−0,0329; +0,0056] (3 de 4 anos) e
+Rio Grande do Sul −0,0086 [−0,0180; +0,0008] (4 de 4). Nos jogos nacionais dos clubes dos três
+(informativo, não decide): −0,0009 [−0,0018; −0,0000] em 2022–25 e +0,0005 [−0,0007; +0,0017] em 2026.
+**No ar:** gols, mando e desconto do Paulistão (2,23 gols, 56,3% do mandante, −0,20) nos três; o
+clube sem série nacional do estado com um degrau na força de partida, ajustado em 2022–2026: Rio
++0,278 ± 0,050, Minas +0,342 ± 0,054, Rio Grande do Sul +0,191 ± 0,055 (`parametros.json`,
+`estadual.semSerie`, pelo `eval/consolidado.mjs`; `engine/forca.mjs` o aplica em todo jogo do
+clube, como o degrau paulista). Para o registro, os números livres: desconto comum −0,272 ± 0,034
+(E2) e −0,175 ± 0,036 (E3 livre); gols por estado 2,16 (RJ), 2,21 (MG) e 2,04 (RS).
+
+**App:** as três competições no grupo Estadual, com quartas, semifinal, final, título, a copa dos
+eliminados (com o nome de cada estado) e queda; a coluna "Vaga D" de 2028, como no A1; o
+"Como funciona" escrito a partir do formato; a temporada sorteada mostra os grupos, o mata-mata, a
+copa dos eliminados e o grupo da queda.
+
+**Visão de 2028 (`engine/ano2028.mjs`):** Rio, Minas e Rio Grande do Sul saem do atalho: a
+classificação geral de cada temporada simulada faz a fila da Série D (pelo molde de 2026, com a
+Copa Rio e a Copa FGF ainda sorteadas) e as vagas da Copa do Brasil, como o Paulistão. O atalho
+fica para os outros 23 estados. As três competições entram no sorteio único da forma. O
+`compor2027.mjs` recusa resultado escrito à mão em `estaduais_2027.json` para esses três estados
+(lá ficam só as copas); o resultado entra pelos placares.
+
+**Ingestão:** Carioca, Mineiro e Gaúcho passam a gravar em `resultados.json`, com os participantes
+de `competicoes.json`; `estaduais_jogos.json` fica com a tabela lida das fontes (de onde sai a do
+app) e a agenda do mata-mata.
+
+**Primeira projeção (20 mil temporadas):** Carioca: Flamengo 38,5%, Botafogo 22,6%, Fluminense
+18,2%, Vasco 12,9%. Mineiro: Cruzeiro 36,0%, Atlético-MG 31,6%, América-MG e Uberlândia 8,5%.
+Gaúcho: Internacional 34,4%, Grêmio 24,2%, Juventude 16,7%. Queda mais provável: Bangu e
+Boavista (16%), North (32%), Novo Hamburgo (32%).
+
+**Premissas abertas, para o dono:** regulamentos de 2027 do Carioca e do Gaúcho (os de 2026 valem
+até saírem); a chave das semifinais do Mineiro (campanha, como em 2026); a final do Carioca como
+campo neutro; o desconto do Paulistão (−0,20) nos três, que depende da confirmação já pendente.
+
 ## Ordem do trabalho
 
 1. Feito em 03/12: este registro e a sonda de fontes.
@@ -2742,6 +2832,9 @@ resolveria, mas muda a decisão 13 de um gatilho só); a A2.
    diário. A projeção e o arquivo de previsões pela Action já existem (workflow "Publicar").
    Feito em 14/12: os estaduais (Paulistão A1 e A2, Carioca, Mineiro, Gaúcho), a Copa do
    Brasil pela API da CBF e o gatilho diário. Falta: Supercopa, Recopa e copas continentais.
+   Feito em 14/12 (noite): Carioca, Mineiro e Gaúcho como competições do app, simulados jogo a
+   jogo e na visão de 2028. Próximos estaduais, pelo plano: Paranaense, Catarinense, Goiano e
+   Pernambucano.
 7. Competições, na ordem do calendário. Com números desde 03/12: Paulistão A1 e A2, Séries
    A, B e C, e, sobre lista e sorteio projetados, Série D, Libertadores e Sul-Americana. Falta
    trocar cada projeção pela lista e pela chave oficiais quando saírem. Copa do Brasil: lista,

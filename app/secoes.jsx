@@ -5,10 +5,12 @@ import { ENTRADAS, PUBLICADA, EVOLUCAO, COMPETICOES } from './dados.js';
 import { colunasDe, valorDe, comNumeros } from '../engine/projecao.mjs';
 import { umaTemporada, chancesDoClube } from '../engine/competicoes.mjs';
 import { HistoricoSecao, temHistorico } from './historico.jsx';
-import { vagaPeloEstadual2028 } from './areas.jsx';
+import { vagaPeloEstadual2028, nomeDoEstadualSimulado } from './areas.jsx';
 import { pct, num1, num2, comSinal, dataBR, diaBR, hojeISO, curto, seloDoClube, paisDoClube, Nome, useOrdem, ThOrd, DICA_ORDEM, Chance, Delta, Troca, EscolherClube, Barras, FaixaPontos, eixoDePontos, Escada, MiniPosicoes, CADEIA } from './pecas.jsx';
 
 const ord = n => `${n}º`;
+// A copa estadual que tem lugar na fila da Série D de 2028 do estado (Copa Rio, Copa FGF), pela visão de 2028 publicada.
+const copaD28 = uf => (PUBLICADA.ano2028?.copasEstaduais || []).find(c => c.uf === uf && c.vagas.D > 0)?.nome || null;
 const noComp = (comp, t) => (t && comp.times.includes(t) ? t : null);
 
 // ------------------------------------------------------------------ Projeção
@@ -53,13 +55,14 @@ function Projecao({ comp, proj, favorito }) {
   // Paulistão A1: a chance de ganhar a vaga da Série D de 2028 pelo estadual (visão 2028). Só na
   // tela. Na A2 não aparece: o único número lá seria o da Copa Paulista, que não é simulada e só
   // repete o campeão de 2026 (pedido do dono, 05/12).
-  const nac28 = comp.id === 'A1';
+  // Desde 14/12/2026 (noite), também nos outros estaduais simulados (Carioca, Mineiro e Gaúcho).
+  const nac28 = comp.id === 'A1' || comp.formato === 'gruposCruzados';
   // Série D: todos os clubes pela chance de acesso, ou um grupo pela tabela dele. Copas
   // continentais: todos ou só os brasileiros.
   const linhas = useMemo(() => {
     let L = proj.linhas;
     if (comp.grupos && grupo !== 'todos') { const g = new Set(comp.grupos.find(x => x.id === grupo).times); L = L.filter(l => g.has(l.time)); }
-    else if (comp.grupos) { const alvo = cols.find(c => c.id === 'acesso'); L = [...L].sort((a, b) => valorDe(b, alvo) - valorDe(a, alvo)); }
+    else if (comp.grupos) { const alvo = cols.find(c => c.id === 'acesso') || cols.find(c => c.id === 'titulo'); L = [...L].sort((a, b) => valorDe(b, alvo) - valorDe(a, alvo)); }
     if (filtroBR && quem === 'br') L = L.filter(l => !paisDoClube(l.time));
     return L;
   }, [proj, comp, grupo, quem]);
@@ -84,7 +87,7 @@ function Projecao({ comp, proj, favorito }) {
   // A cor compara os clubes dentro da coluna, com um piso para a escala: numa coluna em que
   // todos têm chance parecida (Sul-Americana, playoff) ninguém fica com a cor cheia.
   const maximos = cols.map(c => Math.max(c.tom === 'neutro' ? 60 : 25, ...proj.linhas.map(l => valorDe(l, c))));
-  const ordem = copa ? 'Ordem por quem vai mais longe.' : comp.grupos ? (grupo === 'todos' ? 'Ordem pela chance de acesso; escolha um grupo para ver a tabela dele.' : 'Ordem pelos pontos esperados no grupo.') : 'Ordem pelos pontos esperados na fase de liga.';
+  const ordem = copa ? 'Ordem por quem vai mais longe.' : comp.grupos ? (grupo === 'todos' ? `Ordem pela chance de ${cols.some(c => c.id === 'acesso') ? 'acesso' : 'título'}; escolha um grupo para ver a tabela dele.` : 'Ordem pelos pontos esperados no grupo.') : 'Ordem pelos pontos esperados na fase de liga.';
   return (
     <>
       <div className="ferramentas">
@@ -92,7 +95,7 @@ function Projecao({ comp, proj, favorito }) {
         {comp.grupos && (
           <select aria-label="Grupo" value={grupo} onChange={e => setGrupo(e.target.value)}>
             <option value="todos">Todos os grupos</option>
-            {comp.grupos.map(g => <option key={g.id} value={g.id}>Grupo {g.id}: {g.regiao}</option>)}
+            {comp.grupos.map(g => <option key={g.id} value={g.id}>Grupo {g.id}{g.regiao ? `: ${g.regiao}` : ''}</option>)}
           </select>
         )}
         {filtroBR && <Troca rotulo="Quais clubes" valor={quem} onChange={setQuem} opcoes={[['todos', 'Todos'], ['br', 'Brasileiros']]} />}
@@ -126,7 +129,7 @@ function Projecao({ comp, proj, favorito }) {
         </table>
       </div>}
       {cortar && <p><button type="button" className="botao" onClick={() => setTudo(true)}>Mostrar os outros {ordenadas.length - LIMITE} clubes</button></p>}
-      {!grafico && <p className="estado">Chances em %. A cor compara os clubes dentro de cada coluna. {iniciais.length > 0 && `De ${iniciais[0].curto} a ${iniciais.at(-1).curto}: a chance de chegar a cada fase antes das oitavas; "entra" marca a fase em que o clube estreia (os da Série A, na 5ª). `}{nac28 && 'Vaga D: a chance de ganhar uma das três vagas da Série D de 2028 que o Paulistão dá aos mais bem colocados fora das Séries A a C. Não conta subir da Série D, a 3ª fase dela nem o ranking da CBF; o total está na área 2028. A quarta vaga de São Paulo é a da Copa Paulista, que não é simulada. Um ponto: clube das Séries A a C de 2027, que não disputa a vaga. '}{o.ordem ? `Ordem por ${nomeDaOrdem}, ${o.ordem.col === 'clube' ? (o.ordem.dir > 0 ? 'de A a Z' : 'de Z a A') : o.ordem.dir < 0 ? 'do maior para o menor' : 'do menor para o maior'}.` : ordem} {DICA_ORDEM}</p>}
+      {!grafico && <p className="estado">Chances em %. A cor compara os clubes dentro de cada coluna. {iniciais.length > 0 && `De ${iniciais[0].curto} a ${iniciais.at(-1).curto}: a chance de chegar a cada fase antes das oitavas; "entra" marca a fase em que o clube estreia (os da Série A, na 5ª). `}{nac28 && (comp.id === 'A1' ? 'Vaga D: a chance de ganhar uma das três vagas da Série D de 2028 que o Paulistão dá aos mais bem colocados fora das Séries A a C. Não conta subir da Série D, a 3ª fase dela nem o ranking da CBF; o total está na área 2028. A quarta vaga de São Paulo é a da Copa Paulista, que não é simulada. Um ponto: clube das Séries A a C de 2027, que não disputa a vaga. ' : `Vaga D: a chance de ganhar uma das vagas da Série D de 2028 que o ${nomeDoEstadualSimulado(comp.uf)} dá aos mais bem colocados fora das Séries A a C, na ordem da classificação geral${copaD28(comp.uf) ? ` (uma delas é do campeão da ${copaD28(comp.uf)}, que não é simulada: campeão sorteado)` : ''}. Não conta subir da Série D, a 3ª fase dela nem o ranking da CBF; o total está na área 2028. Um ponto: clube das Séries A a C de 2027, que não disputa a vaga. `)}{o.ordem ? `Ordem por ${nomeDaOrdem}, ${o.ordem.col === 'clube' ? (o.ordem.dir > 0 ? 'de A a Z' : 'de Z a A') : o.ordem.dir < 0 ? 'do maior para o menor' : 'do menor para o maior'}.` : ordem} {DICA_ORDEM}</p>}
 
       {nPos > 0 && (
         <details>
@@ -291,6 +294,7 @@ function Jogos({ comp, proj, estado, eSe, favorito }) {
 const CONTINENTAL = [['ev', 'grupos', 'Grupos'], ['ev', 'oitavas', 'Oitavas'], ['ev', 'quartas', 'Quartas'], ['ev', 'semi', 'Semifinal'], ['ev', 'final', 'Final'], ['ev', 'titulo', 'Título']];
 const FASES = {
   mataMata8: comp => [['zonas', 'classificado', 'Quartas'], ['ev', 'semi', 'Semifinal'], ['ev', 'final', comp.fases.premio === 'acesso' ? 'Final e acesso' : 'Final'], ['ev', 'titulo', 'Título']],
+  gruposCruzados: comp => [['zonas', 'quartas', 'Quartas'], ['ev', 'semi', 'Semifinal'], ['ev', 'final', 'Final'], ['ev', 'titulo', 'Título'], ...(comp.fases.consolacao ? [['ev', 'consolacao', comp.fases.consolacao.nome]] : []), ['ev', 'rebaixado', 'Queda']],
   acessoComPlayoff: () => [['zonas', 'direto', 'Sobe direto'], ['zonas', 'playoff', 'Vai ao playoff'], ['ev', 'acesso', 'Sobe']],
   quadrangulares: () => [['zonas', 'classificado', 'Quadrangulares'], ['ev', 'acesso', 'Sobe'], ['ev', 'final', 'Final'], ['ev', 'titulo', 'Título']],
   serieD: () => [['zonas', 'avanca', '2ª fase'], ['ev', 'fase3', '3ª fase'], ['ev', 'oitavas', 'Oitavas'], ['ev', 'quartas', 'Quartas'], ['ev', 'acesso', 'Sobe'], ['ev', 'semi', 'Semifinal'], ['ev', 'final', 'Final'], ['ev', 'titulo', 'Título']],
@@ -300,6 +304,8 @@ const FASES = {
 };
 const COMO = {
   mataMata8: comp => `Os oito primeiros vão às quartas: 1º × 8º, 2º × 7º, 3º × 6º e 4º × 5º. As semifinais são remontadas pela campanha somada, então não há chave fixa. ${comp.fases.quartas === 'unico' ? 'Quartas e semifinais em jogo único, na casa da melhor campanha.' : 'Tudo em ida e volta, com a volta na casa da melhor campanha.'} Empate vai direto aos pênaltis.`,
+  gruposCruzados: comp => { const f = comp.fases, c = f.consolacao, q = f.queda, jogo = t => (t === 'idaVolta' ? 'em ida e volta, com a volta na casa da melhor campanha' : t === 'neutro' ? 'em jogo único, em campo neutro' : 'em jogo único, na casa da melhor campanha'), chave = r => (r === 'grupo' ? 'entre os dois do mesmo grupo' : 'pela campanha somada (1ª × 4ª e 2ª × 3ª)');
+    return `Dois grupos de seis; cada clube joga uma vez contra os seis do outro grupo. Os quatro primeiros de cada grupo vão às quartas, dentro do grupo (1º × 4º e 2º × 3º), ${jogo(f.quartas)}. Semifinais ${chave(f.chaveSemis)}, ${jogo(f.semis)}; final ${jogo(f.final)}. Empate vai direto aos pênaltis.${c ? ` Os eliminados nas quartas disputam a ${c.nome}: semifinais ${chave(c.chave)}, ${jogo(c.semis)}, e final ${jogo(c.final)}.` : ''}${q?.tipo === 'grupo' ? ` Os 5º e 6º de cada grupo jogam o ${q.nome}, em turno e returno; ${q.n === 1 ? 'cai o último' : `caem os ${q.n} últimos`}.` : q ? ` ${q.n === 1 ? 'Cai o de pior campanha' : `Caem os ${q.n} de pior campanha`} na 1ª fase entre os que não vão às quartas.` : ''}`; },
   acessoComPlayoff: () => 'Os dois primeiros sobem direto. O 3º enfrenta o 6º e o 4º enfrenta o 5º, em ida e volta, com a volta na casa do melhor colocado; os dois vencedores também sobem.',
   quadrangulares: () => 'Os oito primeiros formam dois quadrangulares (1º, 4º, 5º e 8º; 2º, 3º, 6º e 7º), em turno e returno. Sobem os dois primeiros de cada grupo e os líderes fazem a final.',
   serieD: () => 'Passam os quatro primeiros de cada grupo. Na 2ª fase os grupos vizinhos se cruzam: o 1º de um enfrenta o 4º do outro, e o 2º enfrenta o 3º. A 3ª fase e as oitavas seguem chave fixa; nas quartas os oito são reordenados pela campanha (1º × 8º, 4º × 5º, 2º × 7º e 3º × 6º). Sobem os quatro semifinalistas e os dois vencedores do playoff entre os eliminados das quartas. Tudo em ida e volta: decide em casa a melhor campanha e empate vai aos pênaltis.',
@@ -309,7 +315,16 @@ const COMO = {
 };
 const NOME_FASE = { quartas: 'Quartas', semis: 'Semifinal', semi: 'Semifinal', final: 'Final', playoff: 'Playoff de acesso', acesso: 'Playoff de acesso', quadrangular: 'Quadrangular', fase2: '2ª fase', fase3: '3ª fase', oitavas: 'Oitavas', grupos: 'Fase de grupos' };
 // O nome da fase: o que a competição dá (copas) ou o geral.
-const nomeDaFase = (comp, fase) => (Array.isArray(comp.fases) && comp.fases.find(f => f.id === fase)?.nome) || NOME_FASE[fase] || fase;
+const nomeDaFase = (comp, fase) => (Array.isArray(comp.fases) && comp.fases.find(f => f.id === fase)?.nome) || nomeNosGruposCruzados(comp, fase) || NOME_FASE[fase] || fase;
+// Carioca, Mineiro e Gaúcho: a copa dos eliminados e o grupo da queda têm nome próprio
+function nomeNosGruposCruzados(comp, fase) {
+  if (comp.formato !== 'gruposCruzados') return null;
+  const c = comp.fases.consolacao;
+  if (fase === 'rebaixamento') return comp.fases.queda?.nome || 'Queda';
+  if (c && fase === `${c.id}-semis`) return `${c.nome}: semifinal`;
+  if (c && fase === `${c.id}-final`) return `${c.nome}: final`;
+  return null;
+}
 
 // Adversários prováveis em duas leituras: em todas as temporadas sorteadas (a chance de chegar
 // à fase e pegar aquele adversário) ou só nas temporadas em que o clube chega à fase.
@@ -376,6 +391,21 @@ function Confronto({ c, nome }) {
   );
 }
 
+// Uma fase em grupo depois da 1ª fase: os quadrangulares da Série C; o grupo da queda do Carioca e
+// do Gaúcho (Grupo X, quadrangular), com a linha antes de quem cai.
+function FaseEmGrupo({ comp, f }) {
+  const quad = f.fase === 'quadrangulares';
+  return (
+    <div className="cartoes">
+      {f.grupos.map((g, k) => (
+        <div className="cartao" key={k}><h3>{quad ? `Grupo ${k === 0 ? 'B' : 'C'}` : nomeDaFase(comp, f.fase)}</h3>
+          <table><tbody>{g.linhas.map((x, p) => <tr key={x.time} className={p === (quad ? 1 : g.linhas.length - (comp.fases.queda?.n || 0) - 1) ? 'corte' : ''}><td className="pos">{p + 1}</td><th scope="row" className="clube"><Nome t={x.time} /></th><td>{x.P}</td><td className="apagado">{x.SG > 0 ? '+' : ''}{x.SG}</td></tr>)}</tbody></table>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 function Temporada({ comp, estado, eSe, favorito, inicial }) {
   const [seed, setSeed] = useState(inicial || 2027);
   const T = useMemo(() => umaTemporada(comp, estado, seed, { reais: eSe.todosOsPlacares.filter(g => g.comp === comp.id) }), [comp, estado, seed, eSe.todosOsPlacares]);
@@ -394,18 +424,10 @@ function Temporada({ comp, estado, eSe, favorito, inicial }) {
       {T.fases.length > 0 && comp.formato !== 'final' && <h2>{longo ? 'Mata-mata' : 'Fase final'}</h2>}
       {longo ? [...blocos].reverse().map(b => (
         <details key={b.fase} open={b.itens.length <= 2}>
-          <summary>{nomeDaFase(comp, b.fase)}: {b.itens.length === 1 ? b.itens[0].vencedor : `${b.itens.length} confrontos`}</summary>
-          <div className="dentro">{b.itens.map((f, i) => <Confronto key={i} c={f} />)}</div>
+          <summary>{nomeDaFase(comp, b.fase)}{b.itens[0].grupos ? '' : `: ${b.itens.length === 1 ? b.itens[0].vencedor : `${b.itens.length} confrontos`}`}</summary>
+          <div className="dentro">{b.itens.map((f, i) => (f.grupos ? <FaseEmGrupo key={i} comp={comp} f={f} /> : <Confronto key={i} c={f} />))}</div>
         </details>
-      )) : T.fases.map((f, i) => (f.fase === 'quadrangulares' ? (
-        <div className="cartoes" key={i}>
-          {f.grupos.map((g, k) => (
-            <div className="cartao" key={k}><h3>Grupo {k === 0 ? 'B' : 'C'}</h3>
-              <table><tbody>{g.linhas.map((x, p) => <tr key={x.time} className={p === 1 ? 'corte' : ''}><td className="pos">{p + 1}</td><th scope="row" className="clube"><Nome t={x.time} /></th><td>{x.P}</td><td className="apagado">{x.SG > 0 ? '+' : ''}{x.SG}</td></tr>)}</tbody></table>
-            </div>
-          ))}
-        </div>
-      ) : <Confronto key={i} c={f} nome={nomeDaFase(comp, f.fase)} />))}
+      )) : T.fases.map((f, i) => (f.grupos ? <FaseEmGrupo key={i} comp={comp} f={f} /> : <Confronto key={i} c={f} nome={nomeDaFase(comp, f.fase)} />))}
       {T.grupos && (
         <>
           <h2>{comp.grupos ? 'Grupos' : 'Fase de grupos, como saiu no sorteio'}</h2>

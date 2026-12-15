@@ -42,6 +42,9 @@ export function rhoDePartida(sit, P) {
   if (div === 'D' && sit.tipo === 'novo') soma('estreia na Série D', P.serieD.estreante);
   if ((div === 'D' || div === 'N') && sit.uf && P.estado[sit.uf] !== undefined) soma(`estado (${sit.uf})`, P.estado[sit.uf]);
   if (sit.uf === 'SP' && P.paulista[div] !== undefined) soma('degrau paulista', P.paulista[div]);
+  // 14/12/2026, noite (eval/estaduais_rj_mg_rs.mjs): o clube sem série nacional do Rio, de Minas e
+  // do Rio Grande do Sul, que joga o estadual de igual para igual com os da Série D
+  if (div === 'N' && sit.uf && P.estadual?.semSerie?.[sit.uf] !== undefined) soma(`degrau do estadual (${sit.uf})`, P.estadual.semSerie[sit.uf]);
   return { rho: pecas.reduce((s, p) => s + p[1], 0), pecas };
 }
 

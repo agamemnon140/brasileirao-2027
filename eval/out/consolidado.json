@@ -443,6 +443,13 @@
    "idaElastica": {
     "gols": 0.945
    }
+  },
+  "estadual": {
+   "semSerie": {
+    "RJ": 0.278,
+    "MG": 0.342,
+    "RS": 0.191
+   }
   }
  }
 }

@@ -10,11 +10,12 @@ import { reduzir, tradutor, tradutorPorChave } from '../scripts/ingestao/nomes.m
 import { juntar } from '../scripts/ingestao/juntar.mjs';
 import { aplicar, lerCompeticao } from '../scripts/ingerir.mjs';
 import { oQueLer, entradasDoPorteiro } from '../scripts/porteiro.mjs';
-import { COMPETICOES } from '../scripts/ingestao/fontes.mjs';
 import { numerarRodadas } from '../scripts/ingestao/tabelas.mjs';
 
 const fx = f => fs.readFileSync(fileURLToPath(new URL(`./fixtures/ingestao/${f}`, import.meta.url)), 'utf8');
 const RAIZ = fileURLToPath(new URL('..', import.meta.url));
+// as competições do app (desde 14/12/2026, noite, também Carioca, Mineiro e Gaúcho)
+const COMPS_APP = JSON.parse(fs.readFileSync(`${RAIZ}/data/2027/competicoes.json`, 'utf8')).competicoes, appDe = id => COMPS_APP.find(c => c.id === id), timesDe = id => appDe(id).times;
 
 test('ESPN: dia em São Paulo, pênaltis, fase e jogo adiado', () => {
   const js = espn(fx('espn_carioca.json'));
@@ -72,13 +73,13 @@ test('Wikipédia: matriz da 1ª fase (célula vazia não é jogo) e Footballbox 
 test('nomes: forma reduzida, apelidos e participante ambíguo', () => {
   assert.equal(reduzir('CRUZEIRO - SAF'), 'cruzeiro');
   assert.equal(reduzir('Sampaio Correa RJ'), reduzir('Sampaio Corrêa-RJ'));
-  const mg = tradutor(COMPETICOES.MINEIRO.participantes);
+  const mg = tradutor(timesDe('MINEIRO'));
   assert.equal(mg('ATLÉTICO SAF').nome, 'Atlético-MG');
   assert.equal(mg('MINAS DO SUL E.C.').nome, 'Itabirito');
   assert.equal(mg('America Mineiro').nome, 'América-MG');
   assert.equal(mg('NORTH ESPORTE CLUBE').nome, 'North');
   assert.ok(mg('Athletic').erro, 'quem não joga o Mineiro de 2027 não é reconhecido');
-  const rj = tradutor(COMPETICOES.CARIOCA.participantes), sp = tradutor(JSON.parse(fs.readFileSync(`${RAIZ}/data/2027/competicoes.json`, 'utf8')).competicoes.find(c => c.id === 'A1').times);
+  const rj = tradutor(timesDe('CARIOCA')), sp = tradutor(timesDe('A1'));
   assert.equal(rj('Portuguesa').nome, 'Portuguesa-RJ');
   assert.equal(sp('Portuguesa').nome, 'Portuguesa-SP');
   assert.equal(rj('Americano Campos').nome, 'Americano');
@@ -127,7 +128,8 @@ test('tabelas de 2027: Carioca, Mineiro e Gaúcho com 36 jogos, seis por clube; 
     const t = E.competicoes[id].tabela, n = {};
     for (const g of t) for (const c of [g.casa, g.fora]) n[c] = (n[c] || 0) + 1;
     assert.equal(t.length, 36, id);
-    assert.deepEqual(Object.keys(n).sort(), [...COMPETICOES[id].participantes].sort(), id);
+    assert.deepEqual(Object.keys(n).sort(), [...timesDe(id)].sort(), id);
+    assert.deepEqual(t.map(j => ({ casa: j.casa, fora: j.fora, rodada: j.rodada, data: j.data })), appDe(id).tabela, `${id}: a tabela do app é a lida das fontes`);
     assert.ok(Object.values(n).every(x => x === 6), id);
   }
   const { competicoes, resultados } = entradasDoPorteiro(RAIZ);
