@@ -29,10 +29,10 @@ import { RAIZ } from './lib/dados.mjs';
 
 const ANOS = [2022, 2023, 2024, 2025, 2026], UF3 = ['RJ', 'MG', 'RS'], DN = ['D', 'N'], NS = 20000;
 const W = modelo(true), IE4 = { ...W, ufEst: true };
-const MODELOS = { W: Rpre(W), IE4: Rpre(IE4), 'antes (E3)': Object.fromEntries(ANOS.map(a => [a, prever(a, { degN: true }, { preTemporada: true })])) };
+const MODELOS_ = () => ({ W: Rpre(W), IE4: Rpre(IE4), 'antes (E3)': Object.fromEntries(ANOS.map(a => [a, prever(a, { degN: true }, { preTemporada: true })])) });
 let semente; const rnd = () => ((semente = (semente * 1103515245 + 12345) % 2147483648) / 2147483648);
 
-function torneio(uf, ano, recs) {
+export function torneio(uf, ano, recs) {
   const todos = recs.filter(r => r.jogo.comp === uf), J = todos.filter(r => r.jogo.fase === 'liga');
   const fases = new Set(todos.map(r => r.jogo.fase)), mm = fases.has('quartas') ? 'quartas' : 'semis';
   const real = new Set(todos.filter(r => r.jogo.fase === mm).flatMap(r => [r.jogo.casa, r.jogo.fora]));
@@ -55,8 +55,8 @@ function torneio(uf, ano, recs) {
   return { formato: `${mm}, ${K} vagas, ${grupos ? `${grupos.length} grupos` : 'tabela única'}`, clubes: cl.map((c, i) => ({ nome: J.find(r => r.jogo.casa === c || r.jogo.fora === c).jogo[J.find(r => r.jogo.casa === c) ? 'casaNome' : 'foraNome'], div: sitDe(c, ano).div, passou: real.has(c), p: prob[i] / NS, esp: esp[i], pts: pts[i], jogos: jogos[i] })), dist };
 }
 
-const saida = { modelos: {} };
-for (const [nome, R] of Object.entries(MODELOS)) {
+// os três estaduais (Carioca, Mineiro, Gaúcho) de 2022–2026 sorteados com as previsões R
+export function avaliarTres(R) {
   semente = 20271215; const T = {};
   for (const uf of UF3) for (const a of ANOS) T[`${uf} ${a}`] = torneio(uf, a, R[a]);
   const resumo = ufs => { const ks = Object.keys(T).filter(k => ufs.includes(k.split(' ')[0])), dn = ks.flatMap(k => T[k].clubes.filter(x => DN.includes(x.div)));
@@ -65,6 +65,14 @@ for (const [nome, R] of Object.entries(MODELOS)) {
     return { real: dn.filter(x => x.passou).length, esperado: +dn.reduce((s, x) => s + x.p, 0).toFixed(1), faixa90: [tot[Math.floor(0.05 * NS)], tot[Math.floor(0.95 * NS)]], brier: +(dn.reduce((s, x) => s + (x.p - (x.passou ? 1 : 0)) ** 2, 0) / dn.length).toFixed(4), ptsJogo: [+(dn.reduce((s, x) => s + x.esp, 0) / jg).toFixed(2), +(dn.reduce((s, x) => s + x.pts, 0) / jg).toFixed(2)], clubes: dn.length }; };
   const o = { tres: resumo(UF3), ...Object.fromEntries(UF3.map(u => [u, resumo([u])])) };
   o.tres.adequada = o.tres.real >= o.tres.faixa90[0] && o.tres.real <= o.tres.faixa90[1];
+  return { o, T };
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(RAIZ, 'eval', 'estaduais_ie4_outros.mjs')) {
+const MODELOS = MODELOS_();
+const saida = { modelos: {} };
+for (const [nome, R] of Object.entries(MODELOS)) {
+  const { o, T } = avaliarTres(R);
   saida.modelos[nome] = o; if (nome === 'W') saida.formatos = Object.fromEntries(Object.entries(T).map(([k, t]) => [k, t.formato]));
   console.log(`\n${nome}: D ou sem série no mata-mata principal, 2022–2026, os três: ${o.tres.real} reais; esperado ${o.tres.esperado} (90%: ${o.tres.faixa90.join(' a ')}) → ${o.tres.adequada ? 'adequada' : 'NÃO adequada'} · Brier ${o.tres.brier} · pontos por jogo na 1ª fase: esperado ${o.tres.ptsJogo[0]}, real ${o.tres.ptsJogo[1]}`);
   for (const u of UF3) console.log(`  ${u}: ${o[u].real} reais, esperado ${o[u].esperado} (90%: ${o[u].faixa90.join(' a ')}) · Brier ${o[u].brier} · pontos por jogo ${o[u].ptsJogo[0]} × ${o[u].ptsJogo[1]} reais (${o[u].clubes} clubes-ano)`);
@@ -84,3 +92,4 @@ saida.forcas = {};
 for (const u of ['SP', ...UF3]) { const e = f.b[COL.uf[u]], D = P.degrau.D + e, x = { B: P.degrau.B, C: P.degrau.C, D: +D.toFixed(3), 'D que caiu da C': +(D + P.serieD.rebaixado).toFixed(3), 'sem série': +D.toFixed(3) }; saida.forcas[u] = x;
   console.log(`  ${u}: ${Object.entries(x).map(([k, v]) => `${k} ${v}`).join(' · ')} → a D ${Math.max(x.D, x['D que caiu da C']) < x.C ? 'fica abaixo da C' : 'PASSA a C'} (folga ${(x.C - Math.max(x.D, x['D que caiu da C'])).toFixed(3)})`); }
 fs.writeFileSync(path.join(RAIZ, 'eval', 'out', 'estaduais_ie4_outros.json'), JSON.stringify(saida, null, 1) + '\n');
+}
