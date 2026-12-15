@@ -84,7 +84,8 @@ export async function lerCompeticao(id, participantes, ano = 2027, buscar, tabel
       porFonte[r.fonte].push({ ...j, casa: a.nome, fora: b.nome });
     }
   }
-  return { ...juntar(porFonte, { minimo: cfg.minimo }), problemas, foraDaChave, fontesLidas: Object.keys(porFonte) };
+  return { ...juntar(porFonte, { minimo: cfg.minimo }), problemas, foraDaChave, fontesLidas: Object.keys(porFonte),
+    contagem: Object.fromEntries(Object.entries(porFonte).map(([f, js]) => [f, `${js.length} jogos, ${js.filter(j => j.encerrado).length} com placar`])) };
 }
 const nomeNaCbf = () => JSON.parse(fs.readFileSync(path.join(RAIZ, 'data/2027/fontes/copa_do_brasil_2027.json'), 'utf8')).nomeNaCbf || {};
 
@@ -109,7 +110,7 @@ async function principal() {
     const participantes = noApp ? noApp.times : E.competicoes[id].participantes, tabela = noApp ? noApp.tabela || [] : E.competicoes[id].tabela;
     const r = await lerCompeticao(id, participantes, 2027, undefined, tabela);
     if (r.foraDaChave) rel.lidas.push({ comp: id, foraDaChave: r.foraDaChave });
-    rel.lidas.push({ comp: id, fontes: r.fontesLidas });
+    rel.lidas.push({ comp: id, fontes: r.fontesLidas, contagem: r.contagem });
     rel.problemas.push(...r.problemas);
     rel.divergencias.push(...r.divergencias.map(d => ({ comp: id, ...d })));
     for (const a of r.aguardando) {
@@ -135,7 +136,7 @@ async function principal() {
 
   const atrasados = rel.aguardando.filter(a => dias(a.desde, dia) > 2);
   const lidas = rel.lidas.filter(l => l.fontes), fora = rel.lidas.filter(l => l.foraDaChave);
-  const linhas = [`## Ingestão de ${dia}`, '', `Lidas: ${lidas.map(l => `${l.comp} (${l.fontes.join(' + ') || 'nenhuma fonte'})`).join(', ') || 'nenhuma'}. Jogos novos gravados: ${rel.gravados}.`];
+  const linhas = [`## Ingestão de ${dia}`, '', `Lidas: ${lidas.map(l => `${l.comp} (${Object.entries(l.contagem || {}).map(([f, c]) => `${f}: ${c}`).join('; ') || 'nenhuma fonte'})`).join(', ') || 'nenhuma'}. Jogos novos gravados: ${rel.gravados}.`];
   if (fora.length) linhas.push('', `Jogos fora da chave sorteada no app (entram quando a fase for sorteada e posta no app): ${fora.map(l => `${l.comp} ${l.foraDaChave}`).join(', ')}.`);
   if (rel.divergencias.length) linhas.push('', '**Divergências (nada entra até resolver):**', ...rel.divergencias.map(d => `- ${d.comp} ${d.data} ${d.casa} × ${d.fora} (${d.fase}): ${d.detalhe}`));
   if (rel.aguardando.length) linhas.push('', '**À espera de mais uma fonte:**', ...rel.aguardando.map(a => `- ${a.comp} ${a.data} ${a.casa} × ${a.fora}: ${a.detalhe} (desde ${a.desde})`));
