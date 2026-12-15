@@ -9,9 +9,6 @@ name: Sonda de fontes
 #   conmebol  site institucional e o endpoint de jogos que as páginas dele chamam
 #   terceiros fontes não oficiais, só para o que a oficial não entrega à Action
 #             (fora do "tudo": só roda quando pedida)
-#   ingestao  ensaio da ingestão dos estaduais (scripts/ingerir.mjs --tudo) sem gravar nada:
-#             serve para conferir os leitores pela Action num ramo, já que a "Ingestão diária"
-#             só pode ser disparada à mão depois de estar no main
 #
 # O resultado é o log do passo. Leitura de 03/12/2026 no README.
 
@@ -22,7 +19,7 @@ on:
         description: 'Qual fonte medir'
         type: choice
         default: tudo
-        options: [tudo, cbf, fpf, conmebol, terceiros, ingestao]
+        options: [tudo, cbf, fpf, conmebol, terceiros]
 
 permissions:
   contents: read
@@ -41,12 +38,7 @@ jobs:
         with:
           node-version: '24'
 
-      - name: Ensaio da ingestão dos estaduais
-        if: inputs.so == 'ingestao'
-        run: node scripts/ingerir.mjs --tudo --dia "$(TZ=America/Sao_Paulo date +%Y-%m-%d)" || echo "saída $?"
-
       - name: Leitura direta (fetch do Node)
-        if: inputs.so != 'ingestao'
         env:
           NODE_EXTRA_CA_CERTS: ${{ github.workspace }}/scripts/sonda/cbf-ca.pem
           SO: ${{ inputs.so }}
