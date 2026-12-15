@@ -301,8 +301,11 @@ test('pedidos de 05/12 (noite): classificação atual, potes, histórico, últim
   assert.ok(c.includes('Últimas temporadas') && c.includes('2021') && c.includes('Campeão'), 'Clube: últimas temporadas (Corinthians campeão da Copa do Brasil de 2025)');
   assert.ok(c.includes('mais provável'), 'Clube: leitura da posição');
   const y = tela({ area: '2028', ano2028: { serie: 'D' } });
-  // o primeiro da fila do ranking aparece (até 14/12/2026 era o Água Santa; com os estaduais sorteados, a linha de corte subiu)
-  for (const x of ['Como as 96 vagas se dividem', 'Classificados duas vezes', 'Na linha de corte do ranking', app.PUBLICADA.ano2028.serieDVagas.naFila[0].time]) assert.ok(y.includes(x), '2028, Série D: ' + x);
+  // a fila do ranking, na ordem do ranking, com a linha de corte e quem entra por outro caminho (14/12/2026)
+  const FR = app.PUBLICADA.ano2028.serieDVagas.filaRanking, iC = FR.findIndex(x => x.pts < app.PUBLICADA.ano2028.serieDVagas.corte.p50);
+  for (const x of ['Como as 96 vagas se dividem', 'Classificados duas vezes', 'A fila do ranking da CBF', 'linha de corte, na temporada do meio', 'Outro', 'Ver a fila inteira', 'clube de fora da lista', FR[iC].time]) assert.ok(y.includes(x), '2028, Série D: ' + x);
+  for (let k = 1; k < FR.length; k++) assert.ok(FR[k].pts <= FR[k - 1].pts, 'fila na ordem do ranking');
+  for (const x of FR) assert.ok(Math.abs(x.acima + x.outro + x.ranking + x.fora - 100) < 0.6, `${x.time}: os quatro destinos somam 100`);
 });
 
 test('filtro por estado na área 2028 e a vaga pelo estadual no Paulistão', () => {

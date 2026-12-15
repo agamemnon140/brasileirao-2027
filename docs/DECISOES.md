@@ -2551,6 +2551,22 @@ Limite: em estado com um clube da Série A contra o rival na Série B (Ceará: F
 Rio Grande do Sul), a diferença de série pesa muito e o favorito pode estar exagerado; a nota
 foi ajustada em dez estados e um ano só de mudança de tabela.
 
+### Série D de 2028: a fila do ranking na ordem do ranking (14/12, 21h11)
+
+Perguntas do dono na aba Série D da área 2028: por que 0,6 vaga fica sem dono; poder abrir a
+lista dos classificados duas vezes; e, na linha de corte do ranking, "qual a ordenação? Porque
+não é classificar pelo ranking? Para os times que não ficam de fora é que já vão ser
+classificados de outro modo e podemos ver isso? Podemos também clicar para expandir aqui?".
+
+- A vaga "sem dono" é a do clube de fora da lista que ganha uma copa estadual sorteada (SC,
+  RJ, RS, ES, SE e SP; 0,6 por temporada). O rótulo passou a dizer isso, com a conta por estado.
+- Classificados duas vezes: botão para ver todos (eram só os 12 primeiros).
+- A lista antiga ia pela chance total de Série D. A nova (`serieDVagas.filaRanking`) vai na
+  ordem do ranking de 2028 (pontos médios) e diz, por clube, em quantas temporadas ele está nas
+  Séries A a C, entra na Série D por outro caminho, entra pelo ranking ou fica fora (somam 100),
+  com a linha de corte da temporada do meio entre as linhas. Abre nos 12 de cada lado do corte;
+  um botão mostra a fila inteira.
+
 ## Ordem do trabalho
 
 1. Feito em 03/12: este registro e a sonda de fontes.

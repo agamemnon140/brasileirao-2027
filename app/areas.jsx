@@ -238,35 +238,45 @@ export const vagaPeloEstadual2028 = t => (['A', 'B', 'C'].includes(ENTRADAS.club
 // As 96 vagas da Série D de 2028 por caminho, quem se classifica duas vezes (estado e 3ª fase:
 // a vaga da 3ª fase sobra e vai para o ranking) e a linha de corte do ranking.
 function VagasD({ favorito, uf = '' }) {
-  const V = Y.serieDVagas;
+  const V = Y.serieDVagas, [todasDuplas, verDuplas] = useState(false), [todaFila, verFila] = useState(false);
   if (!V) return null;
   const faixa = x => (x.p10 === x.p90 ? `${x.p10}` : `${x.p10} a ${x.p90}`);
-  const duplas = Y.serieD.filter(x => x.dupla >= 5 && doEstado(uf, x)).sort((a, b) => b.dupla - a.dupla), fila = V.naFila.filter(x => x.entra < 99.5 && x.entra + x.fica >= 5 && doEstado(uf, x));
+  const duplas = Y.serieD.filter(x => x.dupla >= 5 && doEstado(uf, x)).sort((a, b) => b.dupla - a.dupla);
+  // a fila do ranking na ordem do ranking; sem "ver todos", os 12 de cada lado da linha de corte
+  const F = (V.filaRanking || []).filter(x => doEstado(uf, x)), corte = V.corte.p50, iCorte = F.findIndex(x => x.pts < corte);
+  const ini = uf || todaFila ? 0 : Math.max(0, (iCorte < 0 ? F.length : iCorte) - 12), fim = uf || todaFila ? F.length : Math.min(F.length, (iCorte < 0 ? F.length : iCorte) + 12);
+  const foraDaLista = (Y.estados || []).filter(e => e.semDonoD > 0.005).sort((a, b) => b.semDonoD - a.semDonoD);
   return (
     <div className="cartoes">
       <div className="cartao">
         <h3>Como as 96 vagas se dividem</h3>
         <table className="pecas"><tbody>
           {[['caem da Série C', V.caiu], ['vagas dos estados', V.estadual], ['3ª fase da Série D de 2027, sem subir', V.fase3], ['ranking da CBF', V.ranking]].map(([r, x]) => <tr key={r}><th scope="row" className="clube" style={{ fontWeight: 500 }}>{r}</th><td>{num1(x.media)}</td><td className="apagado pequeno">{faixa(x)}</td></tr>)}
-          <tr><th scope="row" className="clube" style={{ fontWeight: 500 }}>sem dono nos dados</th><td>{num1(V.semDono)}</td><td /></tr>
+          <tr><th scope="row" className="clube" style={{ fontWeight: 500 }}>clube de fora da lista</th><td>{num1(V.semDono)}</td><td /></tr>
         </tbody></table>
         <p className="pequeno apagado" style={{ margin: '6px 0 0' }}>Média das temporadas sorteadas e, ao lado, a faixa de 8 em cada 10. Na ordem do regulamento: quem já entrou por um caminho não ocupa a vaga de outro.</p>
+        {V.semDono > 0.005 && <p className="pequeno apagado" style={{ margin: '6px 0 0' }}>Clube de fora da lista: o lugar da fila da federação que vem de uma copa estadual ({foraDaLista.map(e => `${NOME_UF[e.uf]} ${num2(e.semDonoD)}`).join(', ')}). A copa de 2027 é sorteada por igual entre os clubes do estado fora das Séries A a C e mais um, que não está na lista (um da 2ª divisão, por exemplo, como o Gramadense na Copa FGF de 2026). Quando ele ganha, a vaga conta para o estado, sem nome.</p>}
       </div>
       <div className="cartao">
         <h3>Classificados duas vezes</h3>
-        <div className="metricas"><div className="metrica"><b>{num1(V.dupla.media)}</b><span>por temporada ({faixa(V.dupla)})</span></div><div className="metrica"><b>{V.corte.p50}</b><span>pontos: linha de corte do ranking{V.corte.p10 !== V.corte.p90 ? ` (${V.corte.p10} a ${V.corte.p90})` : ''}</span></div></div>
+        <div className="metricas"><div className="metrica"><b>{num1(V.dupla.media)}</b><span>por temporada ({faixa(V.dupla)})</span></div><div className="metrica"><b>{corte}</b><span>pontos: linha de corte do ranking{V.corte.p10 !== V.corte.p90 ? ` (${V.corte.p10} a ${V.corte.p90})` : ''}</span></div></div>
         <p className="pequeno apagado">Clube que ganha a vaga do estado e também chega à 3ª fase da Série D de 2027 sem subir: a vaga da 3ª fase não é usada e sobra para o ranking. É por isso que o ranking fica com umas {Math.round(V.ranking.media)} vagas, e não 4.</p>
-        {duplas.length > 0 && <Barras linhas={duplas.slice(0, 12).map(x => [x.time, x.dupla, 'neutro', <Nome t={x.time} uf={x.uf} />])} />}
-        {duplas.length > 12 && <p className="pequeno apagado" style={{ marginBottom: 0 }}>Mais {duplas.length - 12} clubes com 5% ou mais.</p>}
+        {duplas.length > 0 && <Barras linhas={(todasDuplas ? duplas : duplas.slice(0, 12)).map(x => [x.time, x.dupla, 'neutro', <Nome t={x.time} uf={x.uf} />])} />}
+        {duplas.length > 12 && <button type="button" className="ver-mais" onClick={() => verDuplas(v => !v)}>{todasDuplas ? 'Mostrar só os 12 primeiros' : `Ver todos os ${duplas.length} (com 5% ou mais)`}</button>}
       </div>
-      {fila.length > 0 && (
+      {F.length > 0 && (
         <div className="cartao">
-          <h3>Na linha de corte do ranking</h3>
-          <p className="pequeno apagado">Clubes que dependem do ranking, perto do corte: a chance de entrar por ele e a de ficar na fila. Os pontos do ranking de 2028 somam 5 vezes os de 2027 a 4, 3, 2 e 1 vez os de 2026 a 2023; empate exato é sorteado (o critério da CBF não foi achado).</p>
+          <h3>A fila do ranking da CBF</h3>
+          <p className="pequeno apagado">Na ordem do ranking de 2028 (pontos médios das temporadas sorteadas; ao lado, a faixa de 8 em cada 10). Os pontos somam 5 vezes os de 2027 a 4, 3, 2 e 1 vez os de 2026 a 2023. Em cada temporada a vaga do ranking desce por essa ordem, pulando quem está nas Séries A a C de 2028 ou já entrou na Série D por outro caminho (cai da C, vaga do estado ou 3ª fase): por isso clubes bem acima da linha de corte quase nunca precisam dele. Empate exato é sorteado (o critério da CBF não foi achado).</p>
           <div className="rolagem"><table className="projecao">
-            <thead><tr><th className="clube">Clube</th><th className="col-chance">Entra</th><th className="col-chance">Fica fora</th><th className="col-pts">Pontos</th></tr></thead>
-            <tbody>{fila.map(x => { const d = serieD28(x.time, x.uf); return <tr key={x.time + x.uf} className={x.time === favorito ? 'favorito' : ''}><th scope="row" className="clube"><Nome t={x.time} uf={x.uf} /></th><Chance v={x.entra} tom="neutro" /><Chance v={x.fica} tom="ruim" /><td className="pts">{d ? (d.rncP[0] === d.rncP[1] ? d.rnc : `${d.rncP[0]}–${d.rncP[1]}`) : ''}</td></tr>; })}</tbody>
+            <thead><tr><th className="clube">Clube</th><th className="col-pts">Pontos</th><th className="col-chance" title="Nas Séries A, B ou C de 2028">A a C</th><th className="col-chance" title="Na Série D por outro caminho: cai da Série C, vaga do estado ou 3ª fase">Outro</th><th className="col-chance" title="Entra na Série D pelo ranking">Ranking</th><th className="col-chance" title="Fica fora da Série D de 2028">Fora</th></tr></thead>
+            <tbody>{F.slice(ini, fim).flatMap((x, j) => {
+              const linha = <tr key={x.time + x.uf} className={x.time === favorito ? 'favorito' : ''}><th scope="row" className="clube"><Nome t={x.time} uf={x.uf} /></th><td className="pts" title={`${x.ptsP[0]} a ${x.ptsP[1]} em 8 de cada 10 temporadas`}>{x.pts}</td>
+                {x.acima >= 0.5 ? <Chance v={x.acima} tom="bom" /> : <td className="apagado">·</td>}{x.outro >= 0.5 ? <Chance v={x.outro} tom="neutro" /> : <td className="apagado">·</td>}{x.ranking >= 0.5 ? <Chance v={x.ranking} tom="neutro" /> : <td className="apagado">·</td>}{x.fora >= 0.5 ? <Chance v={x.fora} tom="ruim" /> : <td className="apagado">·</td>}</tr>;
+              return ini + j === iCorte ? [<tr key="corte" className="linha-corte"><td colSpan={6}>linha de corte, na temporada do meio: {corte} pontos</td></tr>, linha] : [linha];
+            })}</tbody>
           </table></div>
+          {!uf && F.length > fim - ini && <button type="button" className="ver-mais" onClick={() => verFila(v => !v)}>{todaFila ? 'Mostrar só perto da linha de corte' : `Ver a fila inteira (${F.length} clubes)`}</button>}
         </div>
       )}
     </div>
