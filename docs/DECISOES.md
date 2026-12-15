@@ -3124,6 +3124,40 @@ da Série A), ajustado junto com tudo. Nos jogos de estadual com clube da D ou s
 0,062 e toma o lugar de parte do desconto (−0,169 → −0,132) e do degrau da D (−0,841 → −0,880): a
 diferença do estadual já está no desconto da Série A. Nada muda no ar.
 
+### Os pequenos paulistas nas quartas, vistos da pré-temporada (15/12, 9h41–9h55)
+
+Dono (9h41): "explicar um pouco melhor porque a chance de times como a Portuguesa qualificarem cai?
+No último torneio passaram. A expectativa de times da d ou abaixo nas quartas do paulista fica
+adequada nessa calibração?"
+
+**Com W, não fica.** `eval/paulistas_quartas.mjs` (régua escrita antes): cada A1 de 2022–2026
+sorteado 20 mil vezes com a previsão de pré-temporada (força de 1º de janeiro, modelo ajustado sem
+o ano), regulamento do ano. Clubes da Série D ou sem série nas quartas, somados: **7 reais**; W
+espera 3,6 (90%: 1 a 6), fora; o modelo de antes (degrau paulista) espera 5,5 (3 a 9). Pontos por
+jogo desses clubes na 1ª fase: reais 1,05; W 0,93; antes 1,03.
+
+Por que as réguas da manhã não pegaram: mediram com a força que se atualiza a cada jogo; num torneio
+de 8 a 12 rodadas o replay corrige a força de partida no caminho, e o erro dela some. A projeção
+publicada agora é a de pré-temporada. Por que W erra: o ajuste dá ao estado de SP +0,259 ± 0,071
+(Série D e sem série), e a força usa a metade (+0,129); a metade foi escolhida para a Série D
+nacional (03/12) e lá continua certa (com o estado inteiro em todo lugar, os nacionais pioram:
++0,0036 [+0,0014; +0,0059]).
+
+Candidatas (régua escrita antes de cada rodada; `eval/paulistas_quartas_candidatas.mjs`,
+`eval/paulistas_intensidade.mjs`):
+- Bônus só nos estaduais, comum aos 4 (B4) ou só SP (BSP): não passam na pré-temporada (−0,0005,
+  −0,0003); quartas no limite (4,0 e 4,1 esperados, 90% até 7).
+- SP inteiro em todo lugar (I): Paulistão melhora, nacionais pioram sem fechar o IC (+0,0032).
+- **IE4: o efeito do estado entra inteiro dentro do estadual e pela metade no nacional** (os quatro
+  estados; IE só SP dá o mesmo no Paulistão). Sem número novo: é o do ajuste. Pré-temporada nos
+  jogos onde age −0,0013 [−0,0029; +0,0004], 3 de 4 anos; só Paulistão −0,0023 [−0,0061; +0,0018],
+  calibração 4,29 → 2,89 pp; nacionais iguais; quartas 5,4 esperados (3 a 8), Brier 0,2182 (W
+  0,2324, antes 0,2202). Não passa na R1 (falha a); deixa as quartas adequadas. Pela régua, vai ao
+  dono.
+
+Portuguesa nas quartas (W / antes / IE4): 2024 17 / 20 / 25% (passou), 2025 7 / 16 / 12%, 2026
+14 / 26 / 21% (passou). Em 2027 o A1 tem 7 clubes da Série A para 8 vagas. Nada mudou no ar.
+
 ## Ordem do trabalho
 
 1. Feito em 03/12: este registro e a sonda de fontes.

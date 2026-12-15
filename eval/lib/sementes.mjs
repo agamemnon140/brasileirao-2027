@@ -86,7 +86,8 @@ function linhas(anos, v, { extras = [], sit = null } = {}) {
     if (!anos.includes(g.ano) || g.gc === null || g.gf === null) continue;
     const sc = sitDe(g.casa, g.ano), sf = sitDe(g.fora, g.ano), xc = xClube(sc, v), xf = xClube(sf, v);
     if (v.spA && g.comp === 'SP') { if (sc.div === 'A') xc.push([COL.spA, 1]); if (sf.div === 'A') xf.push([COL.spA, 1]); }
-    if (v.estDN && g.comp === 'SP') { if (['D', 'N'].includes(sc.div)) xc.push([COL.estDN, 1]); if (['D', 'N'].includes(sf.div)) xf.push([COL.estDN, 1]); }
+    // estDN: true = os quatro estados; 'SP' = só os clubes paulistas (no Paulistão)
+    if (v.estDN && g.comp === 'SP') { const ok = x => ['D', 'N'].includes(x.div) && (v.estDN === true || x.uf === v.estDN); if (ok(sc)) xc.push([COL.estDN, 1]); if (ok(sf)) xf.push([COL.estDN, 1]); }
     const dif = [...xc, ...xf.map(([j, u]) => [j, -u])];
     out.push({ y: g.gc, x: [[COL.mu[g.comp], 1], [COL.mando[g.comp], 1], ...dif] });
     out.push({ y: g.gf, x: [[COL.mu[g.comp], 1], ...dif.map(([j, u]) => [j, -u])] });

@@ -1,0 +1,14 @@
+
+W: clubes da Série D ou sem série nas quartas, 2022–2026: 7 reais; esperado 3.6 (90%: 1 a 6) → NÃO adequada · Brier 0.2324 · pontos por jogo na 1ª fase: esperado 0.93, real 1.05
+  2022: Santo André (D) 4% ✔ · Ferroviária (D) 14% · Água Santa (N) 14% · São Bernardo (D) 14% ✔ · Inter de Limeira (D) 13%
+  2023: Inter de Limeira (D) 9% · Portuguesa-SP (N) 19% · Santo André (D) 18% · São Bento (N) 24% · Água Santa (N) 16% ✔ · Ferroviária (D) 24%
+  2024: Água Santa (D) 7% · Santo André (D) 17% · Inter de Limeira (D) 5% ✔ · Portuguesa-SP (N) 17% ✔
+  2025: Velo Clube (N) 12% · Noroeste (N) 19% · Portuguesa-SP (D) 7% · Água Santa (D) 17% · Inter de Limeira (D) 7%
+  2026: Capivariano (N) 20% ✔ · Primavera-SP (N) 20% · Portuguesa-SP (D) 14% ✔ · Velo Clube (D) 13% · Noroeste (D) 18%
+
+antes (degrau paulista): clubes da Série D ou sem série nas quartas, 2022–2026: 7 reais; esperado 5.5 (90%: 3 a 9) → adequada · Brier 0.2202 · pontos por jogo na 1ª fase: esperado 1.03, real 1.05
+  2022: Santo André (D) 13% ✔ · Ferroviária (D) 27% · Água Santa (N) 20% · São Bernardo (D) 25% ✔ · Inter de Limeira (D) 26%
+  2023: Inter de Limeira (D) 21% · Portuguesa-SP (N) 15% · Santo André (D) 23% · São Bento (N) 26% · Água Santa (N) 23% ✔ · Ferroviária (D) 38%
+  2024: Água Santa (D) 14% · Santo André (D) 27% · Inter de Limeira (D) 12% ✔ · Portuguesa-SP (N) 20% ✔
+  2025: Velo Clube (N) 6% · Noroeste (N) 15% · Portuguesa-SP (D) 16% · Água Santa (D) 35% · Inter de Limeira (D) 20%
+  2026: Capivariano (N) 23% ✔ · Primavera-SP (N) 22% · Portuguesa-SP (D) 26% ✔ · Velo Clube (D) 25% · Noroeste (D) 34%
