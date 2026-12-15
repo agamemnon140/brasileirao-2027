@@ -3349,6 +3349,25 @@ sites das federações (`data/estaduais`; PR só 2026, SC desde 2023):
   só do sem série (−0,20), testado depois de ver isso, também não passa: −0,0046 [−0,0106; +0,0015],
   2 de 4 anos, pior em 2026. O ganho é quase todo de Pernambuco.
 
+**Decisão do dono (15/12, 18h41 e 18h51): o modelo não muda e o PR #44 pode ir para o main.** Antes do
+merge ele perguntou se cabia algum ajuste. Os estudos ficaram no ramo `eval/dez-estados`, fora do main, e
+nenhum número deles está no app:
+
+- Recalibrar com os dez estados (`eval/dez_estados.mjs`): passa na R1 no conjunto, mas foi retirado. Na
+  Série D entre estados só empata (−0,0004 [−0,0011; +0,0003]), e baixava Pernambuco e Goiás por causa do
+  clube sem série, que não joga a D.
+- Desconto do clube sem série só dentro do estadual (`eval/sem_serie_estados.mjs`, `eval/sem_serie_metade.mjs`):
+  só Pernambuco tem caso forte (contra clube de outra divisão, 30% de vitórias previstas e 8% reais, em 138
+  jogos). Com −0,20, a metade do medido, melhora nos cinco anos e só não passa na calibração da pré-temporada
+  (+0,52 ponto; o limite é 0,50). GO, SP, RJ, MG, RS, SC, BA e CE não passam; PR só tem 2026.
+- Corrigir cada estado só com os anos anteriores (`eval/sem_serie_ano_seguinte.mjs`, conta para explicar, sem
+  régua): fora de Pernambuco, ajudou o ano seguinte em 2 de 9 casos; em Pernambuco, em 4 de 4.
+
+Custo conhecido de não mudar: no Pernambucano, Íbis, Central, Petrolina e Vitória das Tabocas somam 23% de
+título, e com o desconto seriam 9%. Rever uma vez, em março de 2027, com os jogos dos estaduais. Regra do dono
+para ajuste de modelo, desde 15/12: só vira sugestão depois de medido em separado em cada lugar onde o número
+age (cada série nacional, a Série D entre estados, a Copa do Brasil e cada estadual), sem piora em nenhum.
+
 **Clubes:** quinze novos em `clubes.json`; os oito escudos que faltavam vieram do Commons e da
 Wikipédia, vistos um a um (o do Vitória das Tabocas é o endereço da CBF que a FPF-PE usa, não conferido
 pela Action). O coletor ganhou `escudosSo`, para ler só os clubes pedidos.
@@ -3387,8 +3406,8 @@ ainda não saíram. Se a FGF-GO não abrir a edição de 2027, o Goiano fica só
    Feito em 14/12: os estaduais (Paulistão A1 e A2, Carioca, Mineiro, Gaúcho), a Copa do
    Brasil pela API da CBF e o gatilho diário. Falta: Supercopa, Recopa e copas continentais.
    Feito em 14/12 (noite): Carioca, Mineiro e Gaúcho como competições do app, simulados jogo a
-   jogo e na visão de 2028. Em 15/12: tabelas e leitura automática de Paranaense, Catarinense,
-   Pernambucano, Baiano, Cearense e Goiano; falta formato, clubes e calibração para entrarem no app.
+   jogo e na visão de 2028. Em 15/12: Paranaense, Catarinense, Pernambucano, Baiano, Cearense e
+   Goiano, das tabelas e da leitura automática (PR #42) à simulação no app (PR #44).
 7. Competições, na ordem do calendário. Com números desde 03/12: Paulistão A1 e A2, Séries
    A, B e C, e, sobre lista e sorteio projetados, Série D, Libertadores e Sul-Americana. Falta
    trocar cada projeção pela lista e pela chave oficiais quando saírem. Copa do Brasil: lista,
