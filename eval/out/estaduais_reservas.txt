@@ -46,3 +46,20 @@ Números (2022–2026): Q1 {"dAcomeco":"-0.264 ± 0.048","degN":{"RJ":0.302,"MG"
   Q1 de 1º de janeiro: erro por clube 4.15 pts (2022–25), 2.7 (2026) · sobra por jogo: N -0.036 · A -0.070 · A no começo -0.079 · outros +0.014 · A no resto -0.057
   Q2 de 1º de janeiro: erro por clube 4.28 pts (2022–25), 2.72 (2026) · sobra por jogo: N -0.038 · A -0.110 · A no começo -0.151 · outros +0.034 · A no resto -0.055
   Q3 de 1º de janeiro: erro por clube 4.29 pts (2022–25), 2.71 (2026) · sobra por jogo: N -0.035 · A -0.100 · A no começo -0.151 · outros +0.028 · A no resto -0.030
+
+Parte 3 (régua das 8h05): Paulistão A1
+S1 × S0: 2022–25 +0.0015 [−0.0023; +0.0054] n=426 · anos 1/4 (−0.0016 +0.0025 +0.0027 +0.0023) · 2026 +0.0027 [−0.0070; +0.0126] n=72 · calib 1.22→1.17 pp · não adota (falha a, falha b, falha c)
+S2 × S0: 2022–25 +0.0066 [−0.0026; +0.0162] n=426 · anos 1/4 (−0.0019 +0.0103 +0.0079 +0.0102) · 2026 +0.0075 [−0.0143; +0.0302] n=72 · calib 1.22→1.53 pp · não adota (falha a, falha b, falha c)
+S3 × S0: 2022–25 +0.0080 [−0.0015; +0.0184] n=426 · anos 1/4 (−0.0007 +0.0084 +0.0185 +0.0061) · 2026 +0.0047 [−0.0203; +0.0301] n=72 · calib 1.22→1.80 pp · não adota (falha a, falha b, falha c, falha d)
+S4 × S0: 2022–25 +0.0069 [−0.0009; +0.0154] n=426 · anos 1/4 (−0.0009 +0.0044 +0.0150 +0.0094) · 2026 +0.0067 [−0.0138; +0.0280] n=72 · calib 1.22→1.62 pp · não adota (falha a, falha b, falha c)
+Fica: S0
+Números (2022–2026), desconto no A1: no ar -0.200 o campeonato todo
+  S1: começo -0.265 ± 0.064, resto -0.141 ± 0.059
+  S2: começo -0.265 ± 0.064, resto 0
+  S3: começo -0.251 ± 0.070, resto 0
+  S4: começo -0.251 ± 0.070, resto -0.081 ± 0.062
+  S0 de 1º de janeiro: erro por clube 4.22 pts (2022–25), 4.15 (2026) · sobra por jogo: outros -0.053 (496) · grandes +0.074 (224) · grandes no começo +0.057 (120) · sem série +0.086 (100) · Série A pequeno -0.080 (76) · Série A pequeno no começo -0.019 (42) · grandes no resto +0.093 (104) · Série A pequeno no resto -0.156 (34)
+  S1 de 1º de janeiro: erro por clube 4.19 pts (2022–25), 4.12 (2026) · sobra por jogo: outros -0.058 (496) · grandes +0.083 (224) · grandes no começo +0.125 (120) · sem série +0.083 (100) · Série A pequeno -0.065 (76) · Série A pequeno no começo +0.067 (42) · grandes no resto +0.034 (104) · Série A pequeno no resto -0.228 (34)
+  S2 de 1º de janeiro: erro por clube 4.16 pts (2022–25), 4.11 (2026) · sobra por jogo: outros -0.026 (496) · grandes +0.010 (224) · grandes no começo +0.125 (120) · sem série +0.116 (100) · Série A pequeno -0.151 (76) · Série A pequeno no começo +0.067 (42) · grandes no resto -0.122 (104) · Série A pequeno no resto -0.419 (34)
+  S3 de 1º de janeiro: erro por clube 4.46 pts (2022–25), 4.34 (2026) · sobra por jogo: outros +0.003 (496) · grandes +0.003 (224) · grandes no começo +0.112 (120) · sem série +0.146 (100) · Série A pequeno -0.396 (76) · Série A pequeno no começo -0.377 (42) · grandes no resto -0.122 (104) · Série A pequeno no resto -0.419 (34)
+  S4 de 1º de janeiro: erro por clube 4.51 pts (2022–25), 4.37 (2026) · sobra por jogo: outros -0.014 (496) · grandes +0.063 (224) · grandes no começo +0.112 (120) · sem série +0.134 (100) · Série A pequeno -0.420 (76) · Série A pequeno no começo -0.377 (42) · grandes no resto +0.006 (104) · Série A pequeno no resto -0.473 (34)

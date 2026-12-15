@@ -45,8 +45,8 @@ const B = carregarBrasil(), P = carregarPaulistao(), E = carregarEstaduais();
 const TODOS = [...ANOS_ESCOLHA, ANO_CONFIRMA], treino = ano => ANOS_ESCOLHA.filter(a => a !== ano);
 // o fechamento no ar (eval/consolidado.mjs, FINAL)
 export const FINAL = { ...DESENHO, sp: true, spDivs: ['C', 'D', 'N'], spA: true, flaPal: true };
-const sitDe = (c, ano) => (E.ufDe[c] ? E.situacao(c, ano) : P.situacao(c, ano));
-const ehA = (c, ano) => (B.divisao(c, ano) === 'A' ? 1 : 0), ehN = (c, ano) => (sitDe(c, ano).div === 'N' ? 1 : 0);
+export const sitDe = (c, ano) => (E.ufDe[c] ? E.situacao(c, ano) : P.situacao(c, ano));
+export const ehA = (c, ano) => (B.divisao(c, ano) === 'A' ? 1 : 0), ehN = (c, ano) => (sitDe(c, ano).div === 'N' ? 1 : 0);
 const GRANDES = [...new Set(E.jogos.flatMap(g => [g.casa, g.fora]).filter(c => TODOS.some(a => ehA(c, a))))].sort();
 
 // Colunas do ajuste dos estaduais: mu e mando por estado; desconto comum; degrau por estado;
@@ -100,7 +100,9 @@ function numeros(cand, f) {
 }
 
 // Replay de um ano, com os números da candidata ajustados nos outros anos de 2022–2025.
-export function prever(ano, cand, { preTemporada = false } = {}) {
+// descontoSP (15/12/2026, eval/estaduais_reservas.mjs, parte 3): (jogo, clube) → o desconto do
+// clube naquele jogo do Paulistão, no lugar do constante da Série A.
+export function prever(ano, cand, { preTemporada = false, descontoSP = null } = {}) {
   const f = ajustarEstaduais(treino(ano), cand), fit = f.fit, N = numeros(cand, f), dClube = c => (cand.dClube && GRANDES.includes(c) ? f.b[CE.dClube(GRANDES.indexOf(c))] : null);
   const jogos = [...B.jogos.filter(g => g.ano === ano).map(g => ({ ...g, ord: 1 })), ...P.jogos.filter(g => g.ano === ano).map(g => ({ ...g, ord: 0 })), ...E.jogos.filter(g => g.ano === ano).map(g => ({ ...g, ord: 0 }))]
     .sort((a, b) => a.data.localeCompare(b.data) || a.ord - b.ord);
@@ -109,7 +111,7 @@ export function prever(ano, cand, { preTemporada = false } = {}) {
   const forca = forcaSimetrica(Object.fromEntries(clubes.map(c => [c, rho(c)])));
   const Kn = Object.fromEntries(SERIES.map(s => [s, normalizadores(clubes.filter(c => B.divisao(c, ano) === s), forca)]));
   const cb = contextoDe(fit.b, 'CB'), muS = fit.b[COL.mu.SP], hS = fit.b[COL.mando.SP], dS = fit.b[COL.spA];
-  const ctxSP = g => { const a = dS * (ehA(g.casa, ano) - ehA(g.fora, ano)), mc = Math.exp(muS + hS + a), mf = Math.exp(muS - a); return { total: mc + mf, pesoCasa: mc / (mc + mf) }; };
+  const ctxSP = g => { const a = descontoSP ? descontoSP(g, g.casa) - descontoSP(g, g.fora) : dS * (ehA(g.casa, ano) - ehA(g.fora, ano)), mc = Math.exp(muS + hS + a), mf = Math.exp(muS - a); return { total: mc + mf, pesoCasa: mc / (mc + mf) }; };
   const ctxE = g => { const n = N[g.comp], da = c => (leva(cand, c, ano) ? dClube(c) ?? (n.dAcedo !== null && cedo(g) ? n.dAcedo : n.dA) : 0), a = da(g.casa) - da(g.fora), mc = n.total * n.pesoCasa * Math.exp(a), mf = n.total * (1 - n.pesoCasa) * Math.exp(-a); return { total: mc + mf, pesoCasa: mc / (mc + mf) }; };
   // preTemporada: a força do começo do ano, sem atualizar com nenhum jogo (o que o app mostra em 1º de janeiro)
   const w = preTemporada ? { w: 0 } : {};

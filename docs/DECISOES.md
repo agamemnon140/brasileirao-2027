@@ -2863,6 +2863,29 @@ sério). Nesses três estados o pequeno da Série A é pouco (América-MG, Juven
 Mirassol é do Paulistão, que não foi testado aqui. São cinco candidatas contra o mesmo E3, nenhuma
 passou.
 
+**Parte 3, o Paulistão (7h51 a 8h20).** Dono: "Inclua o Paulista nesses testes. Qual a regra dele
+hoje?" Hoje: 2,23 gols por jogo, 56,3% do mandante, desconto de −0,20 para todo clube da Série A
+do ano no A1 inteiro (Mirassol e Bragantino inclusive) e o degrau paulista (C +0,098, D +0,288,
+sem série +0,462). Régua escrita às 8h05, antes de rodar: o desconto reajustado no A1 dos anos de
+treino; começo = as seis primeiras rodadas (as datas do Paulistão no estudo são aproximadas);
+grandes = Corinthians, Palmeiras, São Paulo e Santos, em qualquer série. Cada uma contra o que
+está no ar, nos jogos do A1:
+
+| Candidata | 2022–25 (IC 95%) | Anos | Desconto (2022–26) |
+|---|---|---|---|
+| S1: Série A, começo e resto | +0,0015 [−0,0023; +0,0054] | 1/4 | −0,265 e −0,141 |
+| S2: Série A, só no começo | +0,0066 [−0,0026; +0,0162] | 1/4 | −0,265 |
+| S3: grandes, só no começo | +0,0080 [−0,0015; +0,0184] | 1/4 | −0,251 |
+| S4: grandes, começo e resto | +0,0069 [−0,0009; +0,0154] | 1/4 | −0,251 e −0,081 |
+
+**Nenhuma passa; fica o −0,20 constante para toda a Série A.** As quatro pioram na média. No
+Paulistão o desconto do começo é pouco maior que o do resto (−0,27 e −0,14, diferença dentro do
+erro). E a ideia do Mirassol vai ao contrário: visto de 1º de janeiro, com o desconto de hoje, o
+pequeno da Série A faz 0,08 ponto por jogo a menos que o esperado e o grande 0,07 a mais; tirando o
+desconto do pequeno (S3), ele passa a fazer 0,40 a menos. É ele quem mais rende abaixo do nível de
+Série A no Paulistão (76 jogos, Bragantino e Mirassol). Com as três partes, são nove candidatas;
+nenhuma passou.
+
 ## Ordem do trabalho
 
 1. Feito em 03/12: este registro e a sonda de fontes.
