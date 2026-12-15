@@ -3158,6 +3158,29 @@ Candidatas (régua escrita antes de cada rodada; `eval/paulistas_quartas_candida
 Portuguesa nas quartas (W / antes / IE4): 2024 17 / 20 / 25% (passou), 2025 7 / 16 / 12%, 2026
 14 / 26 / 21% (passou). Em 2027 o A1 tem 7 clubes da Série A para 8 vagas. Nada mudou no ar.
 
+### IE4 nos outros estaduais, e a Série D abaixo da C (15/12, 10h17)
+
+Dono (10h17): "Pode confirmar que isso funciona para os outros estaduais antes de alterar? Times da
+série d tbm não vão passar da c nos estaduais certo?" `eval/estaduais_ie4_outros.mjs` (régua escrita
+antes): Carioca, Mineiro e Gaúcho de 2022–2026 da pré-temporada, 20 mil sorteios da 1ª fase de cada
+ano com o formato do ano (lido dos jogos: tabela única ou grupos; 4 ou 8 vagas).
+
+| Clubes da D ou sem série no mata-mata, os três estados | Real | Esperado (90%) | Brier | Pontos por jogo, esperado × real |
+|---|---|---|---|---|
+| W | 15 | 16 (13 a 20) | 0,1011 | 1,03 × 1,06 |
+| IE4 | 15 | 18 (14 a 22) | 0,0997 | 1,06 × 1,06 |
+| antes (E3) | 15 | 18 (14 a 22) | 0,1019 | 1,06 × 1,06 |
+
+R1 em pré-temporada, IE4 × W, jogos desses estaduais com clube da D ou sem série: −0,0015 [−0,0045;
++0,0015], 3 de 4 anos, calibração 2,94 → 1,95 pp. **Funciona pela régua** (adequada, Brier não pior,
+R1 não pior). Por estado: RJ melhora (−0,0047); MG empata (+0,0030, IC passa do zero); no RS os
+pequenos rendem menos que o esperado já com W (0,98 real × 1,04) e IE4 aumenta a diferença (1,08),
+sem piorar a R1 (−0,0023). Nos três, W já estava adequado; o ganho de IE4 está em SP.
+
+A Série D não passa a C no estadual: com IE4, a força dentro do estadual da Série D (e do sem série)
+é SP −0,582, RJ −0,669, MG −0,741, RS −0,712, e a do clube que caiu da C, −0,521 a −0,680; a C é
+−0,446 (sem efeito de estado) e a B −0,421. Menor folga: SP, 0,075 (o que caiu da C).
+
 ## Ordem do trabalho
 
 1. Feito em 03/12: este registro e a sonda de fontes.
