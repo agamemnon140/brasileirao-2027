@@ -1,0 +1,58 @@
+{
+ "jogos": [
+  {
+   "grupo": "GRUPO 1",
+   "jogo": [
+    {
+     "id_jogo": "832702",
+     "num_jogo": "1",
+     "rodada": "1",
+     "mandante": {
+      "id": "20293",
+      "nome": "Ji-paraná",
+      "gols": "2",
+      "panaltis": "0"
+     },
+     "visitante": {
+      "id": "63954",
+      "nome": "Pantanal SAF",
+      "gols": "0",
+      "panaltis": "0"
+     },
+     "local": "Biancão - Ji-Parana - RO",
+     "campeonato": "Copa do Brasil",
+     "data": " 18/02/2026",
+     "hora": "20:30",
+     "qtd_alteracoes_jogo": 0
+    }
+   ]
+  },
+  {
+   "grupo": "GRUPO 10",
+   "jogo": [
+    {
+     "id_jogo": "832711",
+     "num_jogo": "10",
+     "rodada": "1",
+     "mandante": {
+      "id": "20151",
+      "nome": "América de Propriá",
+      "gols": "1",
+      "panaltis": "3"
+     },
+     "visitante": {
+      "id": "62217",
+      "nome": "Tirol - SAF",
+      "gols": "1",
+      "panaltis": "5"
+     },
+     "local": "Batistão - Aracaju - SE",
+     "campeonato": "Copa do Brasil",
+     "data": " 18/02/2026",
+     "hora": "20:00",
+     "qtd_alteracoes_jogo": 0
+    }
+   ]
+  }
+ ]
+}

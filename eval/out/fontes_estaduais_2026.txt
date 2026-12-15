@@ -1,0 +1,80 @@
+Fontes dos estaduais de 2026: concordância jogo a jogo (gerado em 2026-12-15)
+
+Paulistão A1: jogos encerrados por fonte: espn 72, wikipedia 66
+  concordam (2+ fontes, mesmo placar): 65 | divergem: 1 | só numa fonte: 6
+    DIVERGE 2026-02-08 liga Velo Clube x Red Bull Bragantino: espn 1-1, wikipedia 2-2
+    uma fonte 2026-02-21 quartas Palmeiras x Capivariano: espn 4-0
+    uma fonte 2026-02-21 quartas Red Bull Bragantino x São Paulo: espn 1-2
+    uma fonte 2026-02-22 quartas Novorizontino x Santos: espn 2-1
+    uma fonte 2026-02-22 quartas Portuguesa-SP x Corinthians: espn 1-1 (7-8)
+    uma fonte 2026-02-28 semis Novorizontino x Corinthians: espn 1-0
+    uma fonte 2026-03-01 semis Palmeiras x São Paulo: espn 2-1
+
+Carioca: jogos encerrados por fonte: espn 62, wikipedia 62
+  concordam (2+ fontes, mesmo placar): 62 | divergem: 0 | só numa fonte: 0
+
+Gaúcho: jogos encerrados por fonte: espn 64, fgf 64
+  concordam (2+ fontes, mesmo placar): 64 | divergem: 0 | só numa fonte: 0
+
+Mineiro: jogos encerrados por fonte: espn 59
+  concordam (2+ fontes, mesmo placar): 0 | divergem: 0 | só numa fonte: 59
+    uma fonte 2026-01-10 liga Cruzeiro x Pouso Alegre: espn 1-2
+    uma fonte 2026-01-10 liga Itabirito x Democrata GV: espn 0-1
+    uma fonte 2026-01-10 liga Uberlândia x Tombense: espn 0-0
+    uma fonte 2026-01-10 liga URT x North: espn 0-0
+    uma fonte 2026-01-11 liga América-MG x Athletic: espn 3-0
+    uma fonte 2026-01-11 liga Atlético-MG x Betim: espn 1-1
+    uma fonte 2026-01-14 liga Athletic x URT: espn 0-1
+    uma fonte 2026-01-14 liga Betim x Uberlândia: espn 1-1
+    uma fonte 2026-01-14 liga Democrata GV x América-MG: espn 0-1
+    uma fonte 2026-01-14 liga North x Atlético-MG: espn 1-1
+    uma fonte 2026-01-14 liga Pouso Alegre x Itabirito: espn 3-1
+    uma fonte 2026-01-14 liga Tombense x Cruzeiro: espn 1-2
+    uma fonte 2026-01-17 liga Cruzeiro x Uberlândia: espn 5-0
+    uma fonte 2026-01-17 liga Democrata GV x Athletic: espn 0-0
+    uma fonte 2026-01-17 liga North x Betim: espn 1-2
+    uma fonte 2026-01-17 liga URT x Pouso Alegre: espn 0-0
+    uma fonte 2026-01-18 liga Atlético-MG x Tombense: espn 0-0
+    uma fonte 2026-01-18 liga Itabirito x América-MG: espn 1-1
+    uma fonte 2026-01-21 liga América-MG x Atlético-MG: espn 1-1
+    uma fonte 2026-01-21 liga Betim x URT: espn 0-2
+    uma fonte 2026-01-21 liga Pouso Alegre x Athletic: espn 3-4
+    uma fonte 2026-01-21 liga Tombense x North: espn 0-1
+    uma fonte 2026-01-21 liga Uberlândia x Itabirito: espn 0-1
+    uma fonte 2026-01-22 liga Cruzeiro x Democrata GV: espn 0-1
+    uma fonte 2026-01-24 liga North x Pouso Alegre: espn 5-2
+    uma fonte 2026-01-24 liga Uberlândia x América-MG: espn 1-1
+    uma fonte 2026-01-24 liga URT x Itabirito: espn 2-1
+    uma fonte 2026-01-25 liga Athletic x Betim: espn 1-1
+    uma fonte 2026-01-25 liga Atlético-MG x Cruzeiro: espn 2-1
+    uma fonte 2026-01-25 liga Tombense x Democrata GV: espn 2-0
+    uma fonte 2026-01-31 liga América-MG x URT: espn 1-0
+    uma fonte 2026-01-31 liga Athletic x Uberlândia: espn 0-3
+    uma fonte 2026-01-31 liga Democrata GV x North: espn 1-3
+    uma fonte 2026-01-31 liga Pouso Alegre x Atlético-MG: espn 1-3
+    uma fonte 2026-02-01 liga Betim x Cruzeiro: espn 0-1
+    uma fonte 2026-02-01 liga Itabirito x Tombense: espn 2-3
+    uma fonte 2026-02-06 liga Betim x Itabirito: espn 0-2
+    uma fonte 2026-02-07 liga Atlético-MG x Athletic: espn 1-1
+    uma fonte 2026-02-07 liga North x Uberlândia: espn 2-3
+    uma fonte 2026-02-07 liga Pouso Alegre x Democrata GV: espn 1-0
+    uma fonte 2026-02-07 liga Tombense x URT: espn 3-1
+    uma fonte 2026-02-08 liga Cruzeiro x América-MG: espn 2-0
+    uma fonte 2026-02-14 liga América-MG x North: espn 2-1
+    uma fonte 2026-02-14 liga Athletic x Tombense: espn 1-1
+    uma fonte 2026-02-14 liga Democrata GV x Betim: espn 0-1
+    uma fonte 2026-02-14 liga Itabirito x Atlético-MG: espn 2-7
+    uma fonte 2026-02-14 liga Uberlândia x Pouso Alegre: espn 0-2
+    uma fonte 2026-02-14 liga URT x Cruzeiro: espn 1-2
+    uma fonte 2026-02-20 inconfidencia-semis Tombense x URT: espn 0-1
+    uma fonte 2026-02-21 semis Pouso Alegre x Cruzeiro: espn 1-2
+    uma fonte 2026-02-21 inconfidencia-semis Uberlândia x North: espn 1-1
+    uma fonte 2026-02-22 semis Atlético-MG x América-MG: espn 1-1
+    uma fonte 2026-02-28 semis Cruzeiro x Pouso Alegre: espn 1-0
+    uma fonte 2026-02-28 inconfidencia-semis URT x Tombense: espn 3-1
+    uma fonte 2026-03-01 semis América-MG x Atlético-MG: espn 0-0 (2-4)
+    uma fonte 2026-03-01 inconfidencia-semis North x Uberlândia: espn 0-0 (4-3)
+    uma fonte 2026-03-04 inconfidencia-final URT x North: espn 1-2
+    uma fonte 2026-03-07 inconfidencia-final North x URT: espn 1-0
+    uma fonte 2026-03-08 final Cruzeiro x Atlético-MG: espn 1-0
+

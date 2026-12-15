@@ -61,6 +61,27 @@ jobs:
             echo "Nada pedido."
           fi
 
+      - name: Estaduais (páginas brutas das fontes)
+        id: estaduais
+        continue-on-error: true
+        run: |
+          extras=$(node -e 'const e = JSON.parse(require("fs").readFileSync("scripts/coleta/pedido.json", "utf8")).estaduais; if (!e) process.exit(0); process.stdout.write((e.soExtras ? "--so-extras " : "") + "--extras " + ((e.extras || []).join(",") || ","))')
+          if [ -n "$extras" ]; then node scripts/coleta/estaduais_brutos.mjs $extras; else echo "Nada pedido."; fi
+
+      # Ensaio da ingestão diária num ramo eval/** (a "Ingestão diária" só pode ser disparada à mão
+      # depois de estar no main): lê todas as competições com leitor e grava no ramo o que gravaria.
+      - name: Ensaio da ingestão dos estaduais
+        id: ensaio
+        continue-on-error: true
+        env:
+          NODE_EXTRA_CA_CERTS: ${{ github.workspace }}/scripts/sonda/cbf-ca.pem
+        run: |
+          if node -e 'process.exit(JSON.parse(require("fs").readFileSync("scripts/coleta/pedido.json", "utf8")).ensaioIngestao ? 0 : 1)'; then
+            node scripts/ingerir.mjs --tudo || echo "saída $? (2 = divergência ou atraso)"
+          else
+            echo "Nada pedido."
+          fi
+
       # Grava o que foi coletado mesmo quando alguma coleta não fechou: o dado bruto é o
       # que permite investigar. O job termina vermelho no passo seguinte.
       - name: Commit se mudou
@@ -77,5 +98,5 @@ jobs:
           fi
 
       - name: Falhar se alguma coleta não fechou
-        if: steps.cbf.outcome == 'failure' || steps.conmebol.outcome == 'failure' || steps.escudos.outcome == 'failure'
+        if: steps.cbf.outcome == 'failure' || steps.conmebol.outcome == 'failure' || steps.escudos.outcome == 'failure' || steps.estaduais.outcome == 'failure'
         run: exit 1
