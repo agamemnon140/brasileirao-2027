@@ -238,13 +238,19 @@ export const vagaPeloEstadual2028 = t => (['A', 'B', 'C'].includes(ENTRADAS.club
 // As 96 vagas da Série D de 2028 por caminho, quem se classifica duas vezes (estado e 3ª fase:
 // a vaga da 3ª fase sobra e vai para o ranking) e a linha de corte do ranking.
 function VagasD({ favorito, uf = '' }) {
-  const V = Y.serieDVagas, [todasDuplas, verDuplas] = useState(false), [todaFila, verFila] = useState(false);
+  const V = Y.serieDVagas, [todasDuplas, verDuplas] = useState(false), [todaFila, verFila] = useState(false), o = useOrdem();
   if (!V) return null;
   const faixa = x => (x.p10 === x.p90 ? `${x.p10}` : `${x.p10} a ${x.p90}`);
   const duplas = Y.serieD.filter(x => x.dupla >= 5 && doEstado(uf, x)).sort((a, b) => b.dupla - a.dupla);
-  // a fila do ranking na ordem do ranking; sem "ver todos", os 12 de cada lado da linha de corte
-  const F = (V.filaRanking || []).filter(x => doEstado(uf, x)), corte = V.corte.p50, iCorte = F.findIndex(x => x.pts < corte);
-  const ini = uf || todaFila ? 0 : Math.max(0, (iCorte < 0 ? F.length : iCorte) - 12), fim = uf || todaFila ? F.length : Math.min(F.length, (iCorte < 0 ? F.length : iCorte) + 12);
+  // a fila do ranking na ordem do ranking, com três linhas de corte (a da temporada do meio e as
+  // de 1 em cada 10 temporadas acima e abaixo); sem "ver todos", 8 clubes além de cada ponta.
+  // Ordenada por outra coluna, a fila perde as linhas de corte e mostra os 24 primeiros.
+  const corte = V.corte.p50, F0 = (V.filaRanking || []).filter(x => doEstado(uf, x)).map(x => ({ ...x, estado: x.estado ?? x.outro, fase3: x.fase3 ?? 0 }));
+  const F = o.aplicar(F0, id => (id === 'clube' ? x => x.time : ['pts', 'acima', 'estado', 'fase3', 'ranking', 'fora'].includes(id) ? x => x[id] : null)), ordenada = !!o.ordem;
+  const onde = c => { const i = F0.findIndex(x => x.pts < c); return i < 0 ? F0.length : i; };
+  const LINHAS_CORTE = [[V.corte.p90, `linha de corte alta: ${V.corte.p90} pontos (em 1 de cada 10 temporadas, fica acima)`, true], [corte, `linha de corte, na temporada do meio: ${corte} pontos`, false], [V.corte.p10, `linha de corte baixa: ${V.corte.p10} pontos (em 1 de cada 10 temporadas, fica abaixo)`, true]].filter((x, j, L) => j === 1 || x[0] !== corte).map(([c, txt, ponta]) => ({ i: onde(c), txt, ponta }));
+  const ini = uf || todaFila || ordenada ? 0 : Math.max(0, LINHAS_CORTE[0].i - 8), fim = uf || todaFila ? F.length : ordenada ? Math.min(F.length, 24) : Math.min(F.length, LINHAS_CORTE[LINHAS_CORTE.length - 1].i + 8);
+  const cortesEm = i => (ordenada ? [] : LINHAS_CORTE.filter(x => x.i === i).map(x => <tr key={'corte' + x.txt} className={`linha-corte${x.ponta ? ' ponta' : ''}`}><td colSpan={7}>{x.txt}</td></tr>));
   const foraDaLista = (Y.estados || []).filter(e => e.foraD > 0.005).sort((a, b) => b.foraD - a.foraD);
   return (
     <div className="cartoes">
@@ -267,16 +273,21 @@ function VagasD({ favorito, uf = '' }) {
       {F.length > 0 && (
         <div className="cartao">
           <h3>A fila do ranking da CBF</h3>
-          <p className="pequeno apagado">Na ordem do ranking de 2028 (pontos médios das temporadas sorteadas; ao lado, a faixa de 8 em cada 10). Os pontos somam 5 vezes os de 2027 a 4, 3, 2 e 1 vez os de 2026 a 2023. Em cada temporada a vaga do ranking desce por essa ordem, pulando quem está nas Séries A a C de 2028 ou já entrou na Série D por outro caminho (cai da C, vaga do estado ou 3ª fase): por isso clubes bem acima da linha de corte quase nunca precisam dele. Empate exato é sorteado (o critério da CBF não foi achado).</p>
+          <p className="pequeno apagado">Na ordem do ranking de 2028 (pontos médios das temporadas sorteadas). Os pontos somam 5 vezes os de 2027 a 4, 3, 2 e 1 vez os de 2026 a 2023. Em cada temporada a vaga do ranking desce por essa ordem, pulando quem está nas Séries A a C de 2028 ou já entrou na Série D por outra vaga — a do estado (Est., com quem cai da Série C) ou a da 3ª fase da Série D de 2027 sem subir (3ª f.): por isso clubes bem acima da linha de corte quase nunca precisam dele. A linha de corte são os pontos do último que entra pelo ranking; muda de temporada para temporada ({V.corte.p10} a {V.corte.p90} em 8 de cada 10), e a fila mostra as três. Empate exato é sorteado (o critério da CBF não foi achado). {DICA_ORDEM}</p>
           <div className="rolagem"><table className="projecao">
-            <thead><tr><th className="clube">Clube</th><th className="col-pts">Pontos</th><th className="col-chance" title="Nas Séries A, B ou C de 2028">A a C</th><th className="col-chance" title="Na Série D por outro caminho: cai da Série C, vaga do estado ou 3ª fase">Outro</th><th className="col-chance" title="Entra na Série D pelo ranking">Ranking</th><th className="col-chance" title="Fica fora da Série D de 2028">Fora</th></tr></thead>
+            <thead>
+              <tr><th className="sem-regua clube" /><th className="sem-regua col-pts" /><th className="sem-regua col-chance" /><th colSpan={3} className="grupo-col col-chance3">na Série D, pela vaga</th><th className="sem-regua col-chance" /></tr>
+              <tr><ThOrd id="clube" o={o} dir={1} className="clube">Clube</ThOrd><ThOrd id="pts" o={o} className="col-pts">Pontos</ThOrd><ThOrd id="acima" o={o} className="col-chance" title="Nas Séries A, B ou C de 2028">A a C</ThOrd><ThOrd id="estado" o={o} className="col-chance" title="Série D pela vaga do estado (ou caindo da Série C)">Est.</ThOrd><ThOrd id="fase3" o={o} className="col-chance" title="Série D pela 3ª fase da Série D de 2027, sem subir">3ª f.</ThOrd><ThOrd id="ranking" o={o} className="col-chance" title="Série D pelo ranking da CBF">Rank.</ThOrd><ThOrd id="fora" o={o} className="col-chance" title="Fica fora da Série D de 2028">Fora</ThOrd></tr>
+            </thead>
             <tbody>{F.slice(ini, fim).flatMap((x, j) => {
+              const cel = (v, tom) => (v >= 0.5 ? <Chance v={v} tom={tom} /> : <td className="apagado">·</td>);
               const linha = <tr key={x.time + x.uf} className={x.time === favorito ? 'favorito' : ''}><th scope="row" className="clube"><Nome t={x.time} uf={x.uf} /></th><td className="pts" title={`${x.ptsP[0]} a ${x.ptsP[1]} em 8 de cada 10 temporadas`}>{x.pts}</td>
-                {x.acima >= 0.5 ? <Chance v={x.acima} tom="bom" /> : <td className="apagado">·</td>}{x.outro >= 0.5 ? <Chance v={x.outro} tom="neutro" /> : <td className="apagado">·</td>}{x.ranking >= 0.5 ? <Chance v={x.ranking} tom="neutro" /> : <td className="apagado">·</td>}{x.fora >= 0.5 ? <Chance v={x.fora} tom="ruim" /> : <td className="apagado">·</td>}</tr>;
-              return ini + j === iCorte ? [<tr key="corte" className="linha-corte"><td colSpan={6}>linha de corte, na temporada do meio: {corte} pontos</td></tr>, linha] : [linha];
-            })}</tbody>
+                {cel(x.acima, 'bom')}{cel(x.estado, 'neutro')}{cel(x.fase3, 'neutro')}{cel(x.ranking, 'neutro')}{cel(x.fora, 'ruim')}</tr>;
+              return [...cortesEm(ini + j), linha];
+            })}{fim === F.length && cortesEm(F.length)}</tbody>
           </table></div>
-          {!uf && F.length > fim - ini && <button type="button" className="ver-mais" onClick={() => verFila(v => !v)}>{todaFila ? 'Mostrar só perto da linha de corte' : `Ver a fila inteira (${F.length} clubes)`}</button>}
+          {ordenada && <p className="pequeno apagado" style={{ margin: '6px 0 0' }}>Fora da ordem do ranking, a tabela não mostra as linhas de corte.</p>}
+          {!uf && F.length > fim - ini && <button type="button" className="ver-mais" onClick={() => verFila(v => !v)}>{todaFila ? (ordenada ? 'Mostrar só os 24 primeiros' : 'Mostrar só perto da linha de corte') : `Ver a fila inteira (${F.length} clubes)`}</button>}
         </div>
       )}
     </div>
@@ -490,7 +501,7 @@ function Estados28({ abertoInicial, uf = '' }) {
       <p>Quantos clubes cada estado deve ter em cada série, na média das temporadas sorteadas, e no total das quatro. Entre parênteses, quantos tem em 2027. Toque num estado para ver a chance de cada número de clubes.</p>
       <div className="rolagem">
         <table>
-          <thead><tr><ThOrd id="uf" o={o} dir={1} className="clube">Estado</ThOrd>{[...'ABCD'].map(s => <ThOrd key={s} id={s} o={o}>Série {s}</ThOrd>)}<ThOrd id="total" o={o} className="col-total" title="Séries A a D">Total</ThOrd></tr></thead>
+          <thead><tr><ThOrd id="uf" o={o} dir={1} className="clube">Est.</ThOrd>{[...'ABCD'].map(s => <ThOrd key={s} id={s} o={o}>Série {s}</ThOrd>)}<ThOrd id="total" o={o} className="col-total" title="Séries A a D">Total</ThOrd></tr></thead>
           <tbody>{linhas.map(e => (
             <LinhaQueAbre key={e.uf} aberta={aberto === e.uf} onAbrir={() => abrir(e.uf)} colunas={6} nome={e.uf}
               celulas={<>{[...'ABCD'].map(s => <td key={s}>{num1(e[s])} <span className="apagado pequeno">({e.em2027[s]})</span></td>)}<td className="col-total"><strong>{num1(total(e))}</strong> <span className="apagado pequeno">({total27(e)})</span></td></>}>

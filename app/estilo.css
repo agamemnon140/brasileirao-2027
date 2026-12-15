@@ -320,6 +320,7 @@ tr.detalhe > td { white-space: normal; text-align: left; padding: 4px 12px 16px;
   .projecao .pos { width: 1.5em; }
   .projecao .col-pts { width: 2.9em; }
   .projecao .col-chance { width: 2.75em; }
+  .projecao .col-chance3 { width: 8.25em; }
   .chance { min-width: 0; }
   .clube .selo { display: none; }
   /* a seta da ordenação sobe para cima do rótulo: ao lado dele não cabe na coluna */
@@ -376,6 +377,7 @@ tr.detalhe > td { white-space: normal; text-align: left; padding: 4px 12px 16px;
 .pos-celula { display: grid; grid-template-columns: 1fr 4.2em; gap: 6px; align-items: center; }
 tr.clicavel { cursor: pointer; }
 tr.linha-corte td { text-align: center; font-size: 0.75rem; color: var(--tinta-2); border-top: 2px solid var(--tinta); border-bottom: 2px solid var(--tinta); padding: 2px 0; }
+tr.linha-corte.ponta td { border-top: 1px dashed var(--tinta-2); border-bottom: 1px dashed var(--tinta-2); }
 .ver-mais { margin-top: 8px; background: none; border: 1px solid var(--regua); border-radius: 6px; padding: 4px 10px; font: inherit; font-size: 0.8125rem; color: var(--tinta); cursor: pointer; }
 .mp-num { text-align: right; font-variant-numeric: tabular-nums; font-size: 0.8125rem; color: var(--tinta-2); white-space: nowrap; }
 .mp-num.lendo b { color: var(--tinta); }
