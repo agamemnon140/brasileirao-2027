@@ -2986,6 +2986,31 @@ clubes piora (+0,0012, calibração 0,51 → 1,33 pp). No ajuste o número é cl
 não se repete fora da amostra. **Não entra; fica W.** O mesmo desenho já tinha aparecido na Série D
 de SP (parte 4): ganho concentrado em 2022.
 
+**Conferência antes de aplicar (8h40): W não vai ao ar.** O dono aprovou aplicar ("Ótimo", 8h29).
+Antes, W contra o que está no ar onde o degrau paulista também age e as partes 1 a 7 não mediram:
+os jogos nacionais dos clubes paulistas de C, D e sem série. Na Série C, W piora com o IC acima de
+zero: +0,0079 [+0,0011; +0,0149], n = 211, pior em 3 de 4 anos, calibração 1,37 → 2,25 pp (o
+paulista da Série C rende acima da média da série também fora do Paulistão). Nos quatro
+estaduais, contra o no ar, W também vai pior, sem fechar o IC: +0,0021 [−0,0004; +0,0046]. **Fica
+o que está no ar** (degrau paulista C, D, sem série; o do estadual de 14/12; o sem série nacional
+separado). O erro de método: o bônus vale em todo jogo do clube, mas as escadas das 8h15 a 8h30
+foram medidas e ajustadas só nos estaduais. **Correção do princípio:** um parâmetro se mede em
+todos os jogos em que ele age; a escada refeita assim (estaduais e jogos nacionais dos clubes
+afetados, o bônus ajustado nos dois) fica como próximo passo, se o dono quiser.
+
+### Ajustes: a subaba Forças (15/12, 8h29)
+
+Pedido do dono: "Na aba ajustes acho que poderíamos ter uma subaba com — visão de rank de cada time
+simulado, com filtro por serie, estado, país — antes da temporada começar, e durante a temporada;
+uma explicação simples de todos os critérios sendo utilizados para definir os ranks pre começo da
+temporada". Feito: Ajustes ganha as subabas Preferências (o que já havia) e Forças. Forças: o
+ranking dos 264 clubes simulados (os brasileiros das competições de 2027 e os estrangeiros das
+copas), antes da temporada (a força de partida) ou agora (ataque e defesa depois dos jogos de 2027
+com placar, na mesma escala: a média dos dois), com filtro por série, estado e país, a posição
+geral e, tocando no clube, as peças da força. Abaixo, "Como a força de partida é montada", com os
+números tirados de `parametros.json` (mudam sozinhos quando o fechamento muda). Os dados já vinham
+na projeção publicada (`forca`); nada novo no motor.
+
 ## Ordem do trabalho
 
 1. Feito em 03/12: este registro e a sonda de fontes.

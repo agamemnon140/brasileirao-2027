@@ -324,3 +324,24 @@ test('filtro por estado na área 2028 e a vaga pelo estadual no Paulistão', () 
   assert.ok(a1.includes('Vaga D') && a1.includes('três vagas da Série D'), 'Paulistão A1: coluna da vaga pelo estadual');
   assert.ok(!tela({ comp: 'A2' }).includes('Vaga D'), 'Paulistão A2: sem a coluna (só haveria a Copa Paulista, não simulada)');
 });
+
+// 15/12/2026 (pedido do dono): a subaba Forças nos Ajustes, com o ranking de cada clube simulado
+// antes da temporada e agora, filtros por série, estado e país, e como a força de partida é montada.
+test('Ajustes, Forças: ranking dos clubes simulados com filtros e os critérios da força de partida, com os números no ar', () => {
+  const P = app.ENTRADAS.parametros, F = app.PUBLICADA.forca;
+  assert.ok(tela({ area: 'ajustes' }).includes('Aparência'), 'a subaba padrão continua sendo a das preferências');
+  const t = tela({ area: 'ajustes', telaAjustes: { aba: 'forcas' } }); ver(t, 'forças');
+  const n = Object.keys(F).filter(c => !app.ENTRADAS.clubes[c].vaga).length;
+  for (const x of ['Antes da temporada', 'Agora', 'Todos os países', 'Brasil', 'Argentina', `${n} de ${n} clubes`, 'Como a força de partida é montada', 'A série de 2027', 'Flamengo e Palmeiras', 'Clube estrangeiro', 'Não entram na força, entram no jogo']) assert.ok(t.includes(x), x);
+  // o primeiro é o de maior força de partida
+  const melhor = Object.keys(F).filter(c => !app.ENTRADAS.clubes[c].vaga).sort((a, b) => F[b].rho - F[a].rho)[0];
+  assert.ok(t.includes(`# Clube Série Força Geral 1 ${melhor}`), `o primeiro é ${melhor}`);
+  // os critérios vêm de parametros.json
+  for (const v of [P.degrau.D, P.degrau.N, P.serieB.g12, P.paulista.D]) assert.ok(t.includes(String(Math.abs(v).toFixed(2)).replace('.', ',')), String(v));
+  // filtros: país, série e estado
+  const arg = tela({ area: 'ajustes', telaAjustes: { aba: 'forcas', pais: 'ARG', momento: 'agora' } }), nArg = Object.values(app.ENTRADAS.clubes).filter(c => c.pais === 'ARG').length;
+  assert.ok(arg.includes(`${nArg} de ${n} clubes`) && arg.includes('Desde o começo') && !arg.includes(' Flamengo RJ'), 'só os argentinos, com a coluna de agora');
+  const sp = tela({ area: 'ajustes', telaAjustes: { aba: 'forcas', serie: 'N', uf: 'SP' } }), nSp = Object.values(app.ENTRADAS.clubes).filter(c => c.uf === 'SP' && !c.serie && !c.vaga && (!c.pais || c.pais === 'BRA')).length;
+  assert.ok(sp.includes(`${nSp} de ${n} clubes`) && sp.includes('sem série'), 'só os paulistas sem série');
+  assert.ok(tela({ area: 'ajustes', telaAjustes: { aba: 'forcas', pais: 'ARG', serie: 'A' } }).includes('Nenhum clube com esses filtros'));
+});

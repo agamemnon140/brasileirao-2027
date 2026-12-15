@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { ENTRADAS, PUBLICADA, COMPETICOES, CALENDARIO } from './dados.js';
 import { UltimasTemporadas } from './historico.jsx';
 import { colunasDe, valorDe, comNumeros, composicao2028, AJUSTES_PADRAO, mesmoModelo } from '../engine/projecao.mjs';
-import { pct, num1, num2, dataHoraBR, diaBR, curto, Nome, Escudo, useOrdem, ThOrd, DICA_ORDEM, Troca, EscolherClubePorSerie, Barras, Chance, FaixaPontos, eixoDePontos, Escada, CADEIA, usePosicaoSob } from './pecas.jsx';
+import { pct, num1, num2, dataHoraBR, diaBR, curto, Nome, Escudo, useOrdem, ThOrd, DICA_ORDEM, Troca, EscolherClubePorSerie, Barras, Chance, FaixaPontos, eixoDePontos, Escada, CADEIA, usePosicaoSob, nomeDoPais } from './pecas.jsx';
 
 const ord = n => `${n}º`, ordF = n => `${n}ª`, mil = v => Math.round(v).toLocaleString('pt-BR');
 const C2028 = composicao2028(ENTRADAS, PUBLICADA);
@@ -865,10 +865,14 @@ const DIRECOES = [
   ['canarinho', 'Canarinho', 'azul e amarelo', ['#0f2260', '#f5c400', '#00704a', '#c5112f']]
 ];
 
-export function Ajustes({ tema, setTema, direcao, setDirecao, favorito, setFavorito, ajustes, setAjustes, nPlacares, limparPlacares }) {
-  const padrao = mesmoModelo(ajustes);
+const ABAS_AJUSTES = [['preferencias', 'Preferências'], ['forcas', 'Forças']];
+
+export function Ajustes({ tema, setTema, direcao, setDirecao, favorito, setFavorito, ajustes, setAjustes, nPlacares, limparPlacares, inicial = {} }) {
+  const padrao = mesmoModelo(ajustes), [aba, setAba] = useState(inicial.aba || 'preferencias');
   return (
     <>
+      <div className="ferramentas"><Troca rotulo="Ajustes" valor={aba} onChange={setAba} opcoes={ABAS_AJUSTES} /></div>
+      {aba === 'forcas' ? <Forcas favorito={favorito} inicial={inicial} /> : <>
       <h2>Aparência</h2>
       <div className="campo"><span className="rotulo">Tema</span><Troca rotulo="Tema" valor={tema} onChange={setTema} opcoes={[['auto', 'Do aparelho'], ['claro', 'Claro'], ['escuro', 'Escuro']]} /></div>
       <div className="campo">
@@ -915,6 +919,101 @@ export function Ajustes({ tema, setTema, direcao, setDirecao, favorito, setFavor
 
       <h2>Sobre</h2>
       <p className="pequeno">Projeção publicada em {dataHoraBR(PUBLICADA.geradoEm)}, com {PUBLICADA.nS.toLocaleString('pt-BR')} temporadas por competição. Código, dados e o registro de decisões estão em <a href="https://github.com/agamemnon140/brasileirao-2027">github.com/agamemnon140/brasileirao-2027</a>.</p>
+      </>}
+    </>
+  );
+}
+
+// ------------------------------------------------------------------ Forças (subaba dos Ajustes)
+// 15/12/2026 (pedido do dono): o ranking da força de cada clube simulado, antes da temporada (a de
+// partida) e agora (depois dos jogos de 2027 com placar), com filtro por série, estado e país, e
+// como a força de partida é montada, com os números que estão no ar (parametros.json).
+
+// Força de agora na escala da de partida: a média de ataque e defesa (no começo, atk = e^ρ e def = e^−ρ).
+const forcaAgora = f => (Math.log(f.atk) - Math.log(f.def)) / 2;
+const SERIES_F = [['todas', 'Todas'], ['A', 'A'], ['B', 'B'], ['C', 'C'], ['D', 'D'], ['N', 'Sem série']];
+const comSinal = v => `${v >= 0.005 ? '+' : v <= -0.005 ? '−' : ''}${num2(Math.abs(v))}`;
+const umaCasa = v => `${v >= 0.005 ? '+' : v <= -0.005 ? '−' : ''}${String(Math.abs(v).toFixed(2)).replace('.', ',')}`;
+
+function Forcas({ favorito, inicial = {} }) {
+  const [momento, setMomento] = useState(inicial.momento || 'partida'), [serie, setSerie] = useState(inicial.serie || 'todas'), [uf, setUf] = useState(inicial.uf || ''), [pais, setPais] = useState(inicial.pais || ''), [aberto, setAberto] = useState(null);
+  const F = PUBLICADA.forca, C = ENTRADAS.clubes, clubes = Object.keys(F).filter(t => C[t] && !C[t].vaga);
+  const paisDe = t => C[t].pais || 'BRA', serieDe = t => (paisDe(t) === 'BRA' ? C[t].serie || 'N' : null);
+  const valor = t => (momento === 'partida' ? F[t].rho : forcaAgora(F[t]));
+  const geral = [...clubes].sort((a, b) => valor(b) - valor(a) || a.localeCompare(b, 'pt-BR')), posGeral = new Map(geral.map((t, i) => [t, i + 1]));
+  const L = geral.filter(t => (serie === 'todas' || serieDe(t) === serie) && (!uf || C[t].uf === uf) && (!pais || paisDe(t) === pais));
+  const ufs = [...new Set(clubes.map(t => C[t].uf).filter(Boolean))].sort((a, b) => NOME_UF[a].localeCompare(NOME_UF[b], 'pt-BR'));
+  const paises = [...new Set(clubes.map(paisDe))].sort((a, b) => (a === 'BRA' ? -1 : b === 'BRA' ? 1 : nomeDoPais(a).localeCompare(nomeDoPais(b), 'pt-BR')));
+  const semJogos = clubes.every(t => Math.abs(forcaAgora(F[t]) - F[t].rho) < 5e-4), agora = momento === 'agora';
+  return (
+    <>
+      <div className="ferramentas">
+        <Troca rotulo="Momento" valor={momento} onChange={setMomento} opcoes={[['partida', 'Antes da temporada'], ['agora', 'Agora']]} />
+      </div>
+      <div className="ferramentas">
+        <Troca rotulo="Série" valor={serie} onChange={setSerie} opcoes={SERIES_F} />
+        <select aria-label="Estado" value={uf} onChange={e => setUf(e.target.value)}>
+          <option value="">Todos os estados</option>
+          {ufs.map(u => <option key={u} value={u}>{NOME_UF[u]}</option>)}
+        </select>
+        <select aria-label="País" value={pais} onChange={e => setPais(e.target.value)}>
+          <option value="">Todos os países</option>
+          {paises.map(p => <option key={p} value={p}>{p === 'BRA' ? 'Brasil' : nomeDoPais(p)}</option>)}
+        </select>
+      </div>
+      <p className="estado">{agora ? (semJogos ? 'Agora: ainda sem jogo de 2027 com placar, então é igual à de antes da temporada.' : `Agora: depois dos jogos de 2027 com placar, na projeção de ${dataHoraBR(PUBLICADA.geradoEm)}.`) : 'Antes da temporada: a força de partida, antes de qualquer jogo de 2027.'} 0 é o clube médio da Série A de 2026; +0,10 quer dizer marcar cerca de 10% a mais e sofrer cerca de 10% a menos contra ele. {L.length} de {clubes.length} clubes; toque num clube para ver de onde vem o número.</p>
+      {L.length === 0 ? <p className="estado">Nenhum clube com esses filtros.</p> : (
+        <div className="rolagem"><table>
+          <thead><tr><th className="pos">#</th><th className="clube">Clube</th><th title="Série de 2027 ou país">Série</th><th>Força</th>{agora && <th title="Agora menos antes da temporada">Desde o começo</th>}<th title="Posição entre todos os clubes simulados">Geral</th></tr></thead>
+          <tbody>{L.map((t, i) => { const v = valor(t), abre = aberto === t, cols = agora ? 6 : 5;
+            return [
+              <tr key={t} className={`clicavel${t === favorito ? ' favorito' : ''}`} onClick={() => setAberto(abre ? null : t)} aria-expanded={abre}>
+                <td className="pos">{i + 1}</td>
+                <th scope="row" className="clube"><Nome t={t} /></th>
+                <td>{serieDe(t) ? (serieDe(t) === 'N' ? 'sem série' : serieDe(t)) : nomeDoPais(paisDe(t))}</td>
+                <td>{comSinal(v)}</td>
+                {agora && <td>{umaCasa(v - F[t].rho)}</td>}
+                <td>{posGeral.get(t)}º</td>
+              </tr>,
+              abre && <tr key={`${t}|d`} className="detalhe"><td colSpan={cols}>
+                <table className="pecas"><tbody>
+                  {F[t].pecas.length ? F[t].pecas.map(([r, x]) => <tr key={r}><th scope="row" className="clube" style={{ fontWeight: 500 }}>{r}</th><td>{comSinal(x)}</td></tr>) : <tr><th scope="row" className="clube" style={{ fontWeight: 500 }}>na média da Série A de 2026</th><td>0,00</td></tr>}
+                  <tr><th scope="row" className="clube">antes da temporada</th><td><strong>{comSinal(F[t].rho)}</strong></td></tr>
+                  {agora && <tr><th scope="row" className="clube">agora</th><td><strong>{comSinal(forcaAgora(F[t]))}</strong></td></tr>}
+                </tbody></table>
+              </td></tr>
+            ];
+          })}</tbody>
+        </table></div>
+      )}
+      <ComoAForcaEMontada />
+    </>
+  );
+}
+
+// O que entra na força de partida, com os números no ar. Muda sozinho quando parametros.json muda.
+function ComoAForcaEMontada() {
+  const P = ENTRADAS.parametros, C = ENTRADAS.clubes, d = P.degrau;
+  const umFicou = Object.values(C).find(c => c.serie === 'A' && c.tipo === 'ficou' && c.em2026?.ppj), mediaA = umFicou ? umFicou.em2026.ppj - umFicou.dev : null;
+  const est = Object.entries(P.estado).filter(([u]) => u !== 'SP').sort((a, b) => a[1] - b[1]), [piorUf, melhorUf] = [est[0], est.at(-1)];
+  const paises = Object.entries(P.continentais.pais).sort((a, b) => b[1] - a[1]);
+  const semSerieUf = P.estadual?.semSerie ? Object.entries(P.estadual.semSerie) : [];
+  return (
+    <>
+      <h2>Como a força de partida é montada</h2>
+      <p>Um número por clube, somado de peças. Cada peça saiu de um ajuste com os jogos de 2022 a 2026 e foi testada em jogos que ficaram de fora do ajuste (a régua do projeto, em docs/DECISOES.md).</p>
+      <ul className="criterios">
+        <li><strong>A série de 2027.</strong> Série A 0; Série B {comSinal(d.B)}; Série C {comSinal(d.C)}; Série D {comSinal(d.D)}; sem série nacional {comSinal(d.N)}.</li>
+        <li><strong>Série A: a campanha de 2026.</strong> Quem ficou leva {num2(P.serieA.memoria)} por ponto por jogo acima ou abaixo da média da Série A de 2026{mediaA ? ` (${num2(mediaA)})` : ''}. Quem subiu da B: {comSinal(P.serieA.promovido)}. Flamengo e Palmeiras: {comSinal(P.serieA.flamengoPalmeiras)}.</li>
+        <li><strong>Série B.</strong> Quem caiu da A: {comSinal(P.serieB.rebaixado)}. Um dos 12 grandes (G12): {comSinal(P.serieB.g12)}.</li>
+        <li><strong>Série C.</strong> Só o degrau da série.</li>
+        <li><strong>Série D.</strong> Quem caiu da C: {comSinal(P.serieD.rebaixado)}. Quem estreia: {comSinal(P.serieD.estreante)}.</li>
+        <li><strong>O estado, para Série D e sem série.</strong> Metade do que o estado rende acima ou abaixo da média: de {comSinal(piorUf[1])} ({NOME_UF[piorUf[0]]}) a {comSinal(melhorUf[1])} ({NOME_UF[melhorUf[0]]}).</li>
+        <li><strong>São Paulo, no lugar do estado.</strong> Série C {comSinal(P.paulista.C)}, Série D {comSinal(P.paulista.D)}, sem série {comSinal(P.paulista.N)}.</li>
+        {semSerieUf.length > 0 && <li><strong>Rio, Minas e Rio Grande do Sul, sem série.</strong> {semSerieUf.map(([u, v]) => `${NOME_UF[u]} ${comSinal(v)}`).join(', ')}.</li>}
+        <li><strong>Clube estrangeiro.</strong> O degrau do país, de {comSinal(paises[0][1])} ({nomeDoPais(paises[0][0])}) a {comSinal(paises.at(-1)[1])} ({nomeDoPais(paises.at(-1)[0])}), mais {num2(P.continentais.forcaConmebol)} por ponto nas copas da Conmebol de 2016 a 2026 (cada ano vale 0,7 do seguinte).</li>
+      </ul>
+      <p className="pequeno apagado">Não entram na força, entram no jogo: o mando de campo, o desconto de {comSinal(P.descontoSerieANoPaulistao)} do clube da Série A nos estaduais, a altitude da casa do estrangeiro e o campo neutro. Durante a temporada, cada jogo com placar move o ataque e a defesa do clube na direção do resultado (aprendizado Conservador); a força de agora é a média das duas, na mesma escala. Nas simulações, a incerteza sobre cada clube cresce a cada rodada futura (o drift).</p>
     </>
   );
 }

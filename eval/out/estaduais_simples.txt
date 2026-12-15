@@ -112,6 +112,14 @@ WB × W: 2022–25 −0.0016 [−0.0034; +0.0002] n=1829 · anos 2/4 (−0.0076 
 
 Fica (parte 7): W
 
+Parte 8 (conferência das 8h40): W contra o que está no ar
+W × no ar, jogos nacionais de clube paulista de C, D e sem série: 2022–25 +0.0009 [−0.0058; +0.0071] n=477 · anos 3/4 (−0.0016 −0.0032 −0.0000 +0.0059) · 2026 +0.0053 [−0.0110; +0.0217] n=148 · calib 2.15→1.63 pp · não adota (falha a, falha c)
+W × no ar,    só C: 2022–25 +0.0079 [+0.0011; +0.0149] n=211 · anos 1/4 (+0.0153 −0.0015 +0.0088 +0.0060) · 2026 +0.0055 [−0.0114; +0.0230] n=82 · calib 1.37→2.25 pp · não adota (falha a, falha b, falha c, falha d)
+W × no ar,    só D: 2022–25 −0.0006 [−0.0106; +0.0089] n=250 · anos 2/4 (−0.0066 +0.0001 −0.0094 +0.0127) · 2026 +0.0166 [−0.0118; +0.0445] n=58 · calib 2.71→1.24 pp · não adota (falha a, falha b, falha c)
+W × no ar,    só CB: 2022–25 −0.0685 [−0.1397; −0.0051] n=16 · anos 3/4 (−0.0954 −0.1256 +0.0107 −0.1054) · 2026 −0.0786 [−0.1869; +0.0267] n=8 · calib 13.53→4.86 pp · ADOTA (passa em tudo)
+W × no ar, todos os jogos nacionais: 2022–25 +0.0003 [−0.0003; +0.0010] n=6432 · anos 1/4 (+0.0004 +0.0000 −0.0001 +0.0011) · 2026 +0.0008 [−0.0007; +0.0023] n=1745 · calib 0.91→0.79 pp · não adota (falha a, falha b, falha c)
+W × no ar, os quatro estaduais: 2022–25 +0.0021 [−0.0004; +0.0046] n=1829 · anos 2/4 (+0.0097 −0.0026 +0.0014 −0.0005) · 2026 +0.0045 [−0.0013; +0.0106] n=407 · calib 1.94→2.62 pp · não adota (falha a, falha b, falha c, falha d)
+
 Bônus ajustados em 2022–2026 (± erro-padrão):
   M0: —
   U1: abaixo da A 0.126 ± 0.026

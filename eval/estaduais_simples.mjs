@@ -80,6 +80,10 @@
 //       força de partida, como os de antes; ajustado nos estaduais).
 // WB entra se passar pela R1 contra W nos jogos dos quatro estaduais. Informados: por estado e os
 // jogos nacionais desses clubes.
+//
+// PARTE 8, CONFERÊNCIA ANTES DE APLICAR (15/12/2026, 8h40): W contra o que está no ar, onde o
+// degrau paulista também age e as partes 1 a 7 não mediram: os jogos nacionais (Séries C e D,
+// Copa do Brasil) dos clubes paulistas de C, D e sem série. Informada; ver docs/DECISOES.md.
 import fs from 'node:fs';
 import path from 'node:path';
 import { carregarBrasil, SERIES, RAIZ } from './lib/dados.mjs';
@@ -203,6 +207,13 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(RAIZ, 'eva
   const dosQuatro = x => !UFS4.includes(x.jogo.comp) && [x.jogo.casa, x.jogo.fora].some(c => { const t = sitDe(c, x.jogo.ano); return UFS4.includes(t.uf) && ['D', 'N'].includes(t.div); });
   console.log(linhaR1('   informado: jogos nacionais dos clubes de D e sem série dos quatro estados', regraR1(R.WB, R.W, dosQuatro)));
   console.log(`\nFica (parte 7): ${fica7}`);
+  console.log('\nParte 8 (conferência das 8h40): W contra o que está no ar');
+  const spBaixo = x => !UFS4.includes(x.jogo.comp) && [x.jogo.casa, x.jogo.fora].some(c => { const t = sitDe(c, x.jogo.ano); return t.uf === 'SP' && ['C', 'D', 'N'].includes(t.div); });
+  const c8 = (rot, f) => { const r = regraR1(R.W, R.HOJE, f); saida.comparacoes[`W × no ar: ${rot}`] = r; console.log(linhaR1(`W × no ar, ${rot}`, r)); };
+  c8('jogos nacionais de clube paulista de C, D e sem série', spBaixo);
+  for (const comp of ['C', 'D', 'CB']) c8(`   só ${comp}`, x => spBaixo(x) && x.jogo.comp === comp);
+  c8('todos os jogos nacionais', x => !UFS4.includes(x.jogo.comp));
+  c8('os quatro estaduais', doEstadual);
   console.log('\nBônus ajustados em 2022–2026 (± erro-padrão):');
   for (const m of Object.keys(MODELOS)) { const f = ajustarBonus(TODOS, m); saida.numeros[m] = Object.fromEntries(Object.entries(f.bonus).map(([g, v]) => [g, `${v.toFixed(3)} ± ${f.ep[g].toFixed(3)}`])); console.log(`  ${m}: ${Object.entries(saida.numeros[m]).map(([g, v]) => `${g} ${v}`).join(' · ') || '—'}`); }
   fs.writeFileSync(path.join(RAIZ, 'eval', 'out', 'estaduais_simples.json'), JSON.stringify(saida, null, 1) + '\n');
