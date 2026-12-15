@@ -2963,6 +2963,21 @@ do clube da Série A; o clube sem série nacional dos estados simulados (SP, RJ,
 da Série D, em todo jogo dele. **Pendente do dono:** aplicar no ar (troca o degrau paulista e o do
 estadual de 14/12).
 
+Parte 6 (dono, 8h21: "Será que o princípio não deveria ser mais amplo? Tem algum lugar que
+simulamos que sem série performam pior que a série d? No paulista a2?"; régua das 8h35, antes de
+rodar). Hoje, sim: no Paulistão A1 e A2 o sem série médio fica abaixo do Série D (−0,62 × −0,55,
+pelo degrau paulista), no Gaúcho também (−0,82 × −0,76), e fora dos estaduais simulados o degrau
+nacional deixa o sem série 0,258 abaixo do Série D (a Copa do Brasil de 2027 tem 14 sem série, de 13
+estados). Esse degrau nacional sai de poucos jogos: 64 de Copa do Brasil com clube sem série em
+2022–2026. Candidata W, o princípio amplo: o sem série com o degrau da Série D em todo lugar (um
+número a menos no fechamento; a Série D sai −0,849 no lugar de −0,823). Z (o sem série separado no
+nacional) contra W, nos jogos nacionais com clube sem série: −0,0046 [−0,0614; +0,0516], n = 47
+em 2022–25; nos nacionais todos −0,0002 e nos quatro estaduais −0,0006, os dois com o IC passando
+do zero. **Pelo princípio, fica W:** o clube sem série vale como o da Série D em todo lugar; nos
+estaduais, só o desconto de −0,20 do clube da Série A. **Pendente do dono:** aplicar no ar (muda o
+fechamento: o degrau do sem série, o paulista e o do estadual de 14/12 saem; a projeção de todas as
+competições muda um pouco).
+
 ## Ordem do trabalho
 
 1. Feito em 03/12: este registro e a sonda de fontes.

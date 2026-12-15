@@ -49,7 +49,8 @@ export const RIDGES_UF = [10, 30, 100, 300];
 const vale = (opt, chave) => opt === true || (Array.isArray(opt) && opt.includes(chave));
 export function xClube(sit, v) {
   const x = [], kt = `${sit.tipo}|${sit.div}`;
-  if (sit.div !== 'A') x.push([COL.nivel[sit.div], 1]);
+  // nEqD (15/12/2026, eval/estaduais_simples.mjs, parte 6): o sem série com o degrau da Série D
+  if (sit.div !== 'A') x.push([COL.nivel[v.nEqD && sit.div === 'N' ? 'D' : sit.div], 1]);
   if (sit.tipo === 'ficou' && sit.dev && vale(v.memoria, sit.div)) x.push([COL.memoria[sit.div], sit.dev]);
   if (kt === 'caiu|B' && v.caiuB === 'posicao' && sit.posAnt) x.push([COL.caiuB[sit.posAnt <= 18 ? '17-18' : '19-20'], 1]);
   else if (COL.troca[kt] !== undefined && vale(v.troca, kt)) x.push([COL.troca[kt], 1]);
