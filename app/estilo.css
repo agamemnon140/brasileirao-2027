@@ -310,13 +310,17 @@ tr.detalhe > td { white-space: normal; text-align: left; padding: 4px 12px 16px;
   th, td { padding: 8px 10px; }
   .barra { grid-template-columns: repeat(4, 140px); justify-content: center; }
 }
-/* No celular a tabela de chances tem de caber inteira: título e queda não podem ficar
-   escondidos na rolagem. Letra mais estreita, nome do clube com reticências. */
+/* No celular a tabela de chances mostra o nome inteiro do clube e rola para o lado (pedido do
+   dono, 15/12/2026: com reticências mal dava para ler o nome); a coluna do clube fica presa à
+   esquerda, e as chances passam por baixo dela. Letra mais estreita. */
 @media (max-width: 480px) {
   table { font-stretch: 80%; }
   th, td { padding: 7px 3px; }
-  .projecao { font-size: 0.9375rem; table-layout: fixed; }
-  .projecao th.clube { overflow: hidden; text-overflow: ellipsis; }
+  .projecao { font-size: 0.9375rem; width: max-content; min-width: 100%; }
+  .projecao th.clube { position: sticky; left: 0; z-index: 1; background: var(--superficie); box-shadow: 1px 0 0 var(--regua), 5px 0 6px -5px rgb(0 0 0 / 0.3); padding-right: 8px; }
+  .projecao tr.favorito th.clube { box-shadow: inset 4px 0 0 var(--marca), 1px 0 0 var(--regua), 5px 0 6px -5px rgb(0 0 0 / 0.3); }
+  .projecao th.clube .nome-clube, .projecao th.clube .abre-nome { max-width: none; }
+  .projecao th.clube .n { overflow: visible; text-overflow: clip; }
   .projecao .pos { width: 1.5em; }
   .projecao .col-pts { width: 2.9em; }
   .projecao .col-chance { width: 2.75em; }
