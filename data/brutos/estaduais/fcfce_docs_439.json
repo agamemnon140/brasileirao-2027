@@ -1,0 +1,44 @@
+{
+ "IMT": [
+  {
+   "id": 11265,
+   "name": "IMT - 01CSA - 2027",
+   "size": "",
+   "date": null,
+   "file": "arquivo_11265.pdf",
+   "type": null,
+   "description": null,
+   "clicks": null,
+   "year": 2026,
+   "category": "IMT"
+  }
+ ],
+ "Regulamentos": [
+  {
+   "id": 11242,
+   "name": "REC - Regulamento Específico da Competição - Campeonato Cearense Série A 2027",
+   "size": "",
+   "date": null,
+   "file": "arquivo_11242.pdf",
+   "type": null,
+   "description": null,
+   "clicks": null,
+   "year": 2026,
+   "category": "Regulamentos"
+  }
+ ],
+ "Tabelas": [
+  {
+   "id": 11266,
+   "name": "Tabela detalhada - Campeonato Cearense Série A 2027",
+   "size": "",
+   "date": null,
+   "file": "arquivo_11266.pdf",
+   "type": null,
+   "description": null,
+   "clicks": null,
+   "year": 2026,
+   "category": "Tabelas"
+  }
+ ]
+}

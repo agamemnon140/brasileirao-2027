@@ -1,0 +1,329 @@
+{
+ "coletadoEm": "2026-12-15T16:51:00.323Z",
+ "itens": [
+  {
+   "url": "https://federacaopr.sfo3.digitaloceanspaces.com/wp-content/uploads/2026/11/24204044/REC_Paranaense_2027-1.pdf",
+   "status": 200,
+   "tipo": "application/pdf",
+   "bytes": 357896,
+   "ms": 535,
+   "arquivo": "federacaopr.sfo3.digitaloceanspaces.com_wp-content_uploads_2026_11_24204044_REC_Paranaense_2027-1.pdf.pdf",
+   "final": "https://federacaopr.sfo3.digitaloceanspaces.com/wp-content/uploads/2026/11/24204044/REC_Paranaense_2027-1.pdf"
+  },
+  {
+   "url": "https://fcf-com-br-media.s3.amazonaws.com/wp-content/uploads/2026/12/10100646/REC.-SERIE-A-de-2027.1.pdf",
+   "status": 200,
+   "tipo": "application/pdf",
+   "bytes": 1556878,
+   "ms": 172,
+   "arquivo": "fcf-com-br-media.s3.amazonaws.com_wp-content_uploads_2026_12_10100646_REC.-SERIE-A-de-2027.1.pdf.pdf",
+   "final": "https://fcf-com-br-media.s3.amazonaws.com/wp-content/uploads/2026/12/10100646/REC.-SERIE-A-de-2027.1.pdf"
+  },
+  {
+   "url": "fcfce:docs:439",
+   "status": 200,
+   "bytes": 824,
+   "ms": 1075,
+   "arquivo": "fcfce_docs_439.json"
+  },
+  {
+   "url": "fgfano:2022:pe",
+   "status": 200,
+   "bytes": 38804,
+   "ms": 720,
+   "arquivo": "fgfano_2022_pe.json"
+  },
+  {
+   "url": "fgfano:2023:pe",
+   "status": 200,
+   "bytes": 39756,
+   "ms": 200,
+   "arquivo": "fgfano_2023_pe.json"
+  },
+  {
+   "url": "fgfano:2024:pe",
+   "status": 200,
+   "bytes": 43563,
+   "ms": 189,
+   "arquivo": "fgfano_2024_pe.json"
+  },
+  {
+   "url": "fgfano:2025:pe",
+   "status": 200,
+   "bytes": 43577,
+   "ms": 201,
+   "arquivo": "fgfano_2025_pe.json"
+  },
+  {
+   "url": "fases:go:816",
+   "status": 200,
+   "bytes": 185854,
+   "ms": 4548,
+   "arquivo": "fases_go_816.json"
+  },
+  {
+   "url": "fases:go:980",
+   "status": 200,
+   "bytes": 200570,
+   "ms": 2152,
+   "arquivo": "fases_go_980.json"
+  },
+  {
+   "url": "fases:go:1182",
+   "status": 200,
+   "bytes": 201062,
+   "ms": 2304,
+   "arquivo": "fases_go_1182.json"
+  },
+  {
+   "url": "fases:go:1408",
+   "status": 200,
+   "bytes": 200368,
+   "ms": 2084,
+   "arquivo": "fases_go_1408.json"
+  },
+  {
+   "url": "fases:go:1643",
+   "status": 200,
+   "bytes": 177625,
+   "ms": 2915,
+   "arquivo": "fases_go_1643.json"
+  },
+  {
+   "url": "fases:pe:979",
+   "status": 200,
+   "bytes": 235301,
+   "ms": 2910,
+   "arquivo": "fases_pe_979.json"
+  },
+  {
+   "url": "fases:pe:1651",
+   "status": 200,
+   "bytes": 108092,
+   "ms": 2087,
+   "arquivo": "fases_pe_1651.json"
+  },
+  {
+   "url": "fases:pe:1862",
+   "status": 200,
+   "bytes": 217584,
+   "ms": 2324,
+   "arquivo": "fases_pe_1862.json"
+  },
+  {
+   "url": "fcfce:367",
+   "status": 200,
+   "bytes": 241843,
+   "ms": 3239,
+   "arquivo": "fcfce_367.json"
+  },
+  {
+   "url": "fcfce:376",
+   "status": 200,
+   "bytes": 174808,
+   "ms": 1587,
+   "arquivo": "fcfce_376.json"
+  },
+  {
+   "url": "fcfce:389",
+   "status": 200,
+   "bytes": 172663,
+   "ms": 1303,
+   "arquivo": "fcfce_389.json"
+  },
+  {
+   "url": "fcfce:405",
+   "status": 200,
+   "bytes": 155255,
+   "ms": 1542,
+   "arquivo": "fcfce_405.json"
+  },
+  {
+   "url": "fcfce:422",
+   "status": 200,
+   "bytes": 160042,
+   "ms": 1836,
+   "arquivo": "fcfce_422.json"
+  },
+  {
+   "url": "https://fcf.com.br/competicoes/2023/441/",
+   "status": 200,
+   "tipo": "text/html; charset=UTF-8",
+   "bytes": 575010,
+   "ms": 11355,
+   "arquivo": "fcf.com.br_competicoes_2023_441_.html",
+   "final": "https://fcf.com.br/competicoes/2023/441/"
+  },
+  {
+   "url": "https://fcf.com.br/competicoes/2024/583/",
+   "status": 200,
+   "tipo": "text/html; charset=UTF-8",
+   "bytes": 605017,
+   "ms": 10645,
+   "arquivo": "fcf.com.br_competicoes_2024_583_.html",
+   "final": "https://fcf.com.br/competicoes/2024/583/"
+  },
+  {
+   "url": "https://fcf.com.br/competicoes/2025/641/",
+   "status": 200,
+   "tipo": "text/html; charset=UTF-8",
+   "bytes": 567182,
+   "ms": 257,
+   "arquivo": "fcf.com.br_competicoes_2025_641_.html",
+   "final": "https://fcf.com.br/competicoes/2025/641/"
+  },
+  {
+   "url": "https://fcf.com.br/competicoes/2026/686/",
+   "status": 200,
+   "tipo": "text/html; charset=UTF-8",
+   "bytes": 589496,
+   "ms": 272,
+   "arquivo": "fcf.com.br_competicoes_2026_686_.html",
+   "final": "https://fcf.com.br/competicoes/2026/686/"
+  },
+  {
+   "url": "https://federacaopr.com.br/campeonato/profissional/2026/33/",
+   "status": 200,
+   "tipo": "text/html; charset=UTF-8",
+   "bytes": 541635,
+   "ms": 18551,
+   "arquivo": "federacaopr.com.br_campeonato_profissional_2026_33_.html",
+   "final": "https://federacaopr.com.br/campeonato/profissional/2026/33/"
+  },
+  {
+   "url": "https://www.fbf.org.br/competicoes/1/2022/317",
+   "status": 200,
+   "tipo": "text/html; charset=UTF-8",
+   "bytes": 243563,
+   "ms": 746,
+   "arquivo": "fbf.org.br_competicoes_1_2022_317.html",
+   "final": "https://www.fbf.org.br/competicoes/1/2022/317"
+  },
+  {
+   "url": "https://www.fbf.org.br/competicoes/1/2022/320",
+   "status": 200,
+   "tipo": "text/html; charset=UTF-8",
+   "bytes": 84723,
+   "ms": 70,
+   "arquivo": "fbf.org.br_competicoes_1_2022_320.html",
+   "final": "https://www.fbf.org.br/competicoes/1/2022/320"
+  },
+  {
+   "url": "https://www.fbf.org.br/competicoes/1/2022/322",
+   "status": 200,
+   "tipo": "text/html; charset=UTF-8",
+   "bytes": 69577,
+   "ms": 53,
+   "arquivo": "fbf.org.br_competicoes_1_2022_322.html",
+   "final": "https://www.fbf.org.br/competicoes/1/2022/322"
+  },
+  {
+   "url": "https://www.fbf.org.br/competicoes/1/2023/345",
+   "status": 200,
+   "tipo": "text/html; charset=UTF-8",
+   "bytes": 244247,
+   "ms": 76,
+   "arquivo": "fbf.org.br_competicoes_1_2023_345.html",
+   "final": "https://www.fbf.org.br/competicoes/1/2023/345"
+  },
+  {
+   "url": "https://www.fbf.org.br/competicoes/1/2023/348",
+   "status": 200,
+   "tipo": "text/html; charset=UTF-8",
+   "bytes": 84641,
+   "ms": 71,
+   "arquivo": "fbf.org.br_competicoes_1_2023_348.html",
+   "final": "https://www.fbf.org.br/competicoes/1/2023/348"
+  },
+  {
+   "url": "https://www.fbf.org.br/competicoes/1/2023/350",
+   "status": 200,
+   "tipo": "text/html; charset=UTF-8",
+   "bytes": 69485,
+   "ms": 84,
+   "arquivo": "fbf.org.br_competicoes_1_2023_350.html",
+   "final": "https://www.fbf.org.br/competicoes/1/2023/350"
+  },
+  {
+   "url": "https://www.fbf.org.br/competicoes/1/2024/374",
+   "status": 200,
+   "tipo": "text/html; charset=UTF-8",
+   "bytes": 245073,
+   "ms": 79,
+   "arquivo": "fbf.org.br_competicoes_1_2024_374.html",
+   "final": "https://www.fbf.org.br/competicoes/1/2024/374"
+  },
+  {
+   "url": "https://www.fbf.org.br/competicoes/1/2024/376",
+   "status": 200,
+   "tipo": "text/html; charset=UTF-8",
+   "bytes": 84955,
+   "ms": 78,
+   "arquivo": "fbf.org.br_competicoes_1_2024_376.html",
+   "final": "https://www.fbf.org.br/competicoes/1/2024/376"
+  },
+  {
+   "url": "https://www.fbf.org.br/competicoes/1/2024/377",
+   "status": 200,
+   "tipo": "text/html; charset=UTF-8",
+   "bytes": 70067,
+   "ms": 78,
+   "arquivo": "fbf.org.br_competicoes_1_2024_377.html",
+   "final": "https://www.fbf.org.br/competicoes/1/2024/377"
+  },
+  {
+   "url": "https://www.fbf.org.br/competicoes/1/2025/405",
+   "status": 200,
+   "tipo": "text/html; charset=UTF-8",
+   "bytes": 241773,
+   "ms": 65,
+   "arquivo": "fbf.org.br_competicoes_1_2025_405.html",
+   "final": "https://www.fbf.org.br/competicoes/1/2025/405"
+  },
+  {
+   "url": "https://www.fbf.org.br/competicoes/1/2025/406",
+   "status": 200,
+   "tipo": "text/html; charset=UTF-8",
+   "bytes": 84815,
+   "ms": 67,
+   "arquivo": "fbf.org.br_competicoes_1_2025_406.html",
+   "final": "https://www.fbf.org.br/competicoes/1/2025/406"
+  },
+  {
+   "url": "https://www.fbf.org.br/competicoes/1/2025/409",
+   "status": 200,
+   "tipo": "text/html; charset=UTF-8",
+   "bytes": 70073,
+   "ms": 65,
+   "arquivo": "fbf.org.br_competicoes_1_2025_409.html",
+   "final": "https://www.fbf.org.br/competicoes/1/2025/409"
+  },
+  {
+   "url": "https://www.fbf.org.br/competicoes/1/2026/433",
+   "status": 200,
+   "tipo": "text/html; charset=UTF-8",
+   "bytes": 246029,
+   "ms": 79,
+   "arquivo": "fbf.org.br_competicoes_1_2026_433.html",
+   "final": "https://www.fbf.org.br/competicoes/1/2026/433"
+  },
+  {
+   "url": "https://www.fbf.org.br/competicoes/1/2026/447",
+   "status": 200,
+   "tipo": "text/html; charset=UTF-8",
+   "bytes": 62769,
+   "ms": 62,
+   "arquivo": "fbf.org.br_competicoes_1_2026_447.html",
+   "final": "https://www.fbf.org.br/competicoes/1/2026/447"
+  },
+  {
+   "url": "https://www.fbf.org.br/competicoes/1/2026/448",
+   "status": 200,
+   "tipo": "text/html; charset=UTF-8",
+   "bytes": 57853,
+   "ms": 75,
+   "arquivo": "fbf.org.br_competicoes_1_2026_448.html",
+   "final": "https://www.fbf.org.br/competicoes/1/2026/448"
+  }
+ ]
+}
