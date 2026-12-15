@@ -160,8 +160,17 @@ const soTexto = html => html.replace(/<script[\s\S]*?<\/script>/gi, ' ').replace
   .replace(/[ \t\r]+/g, ' ').split('\n').map(l => l.trim()).filter(Boolean).join(' · ');
 const ehDados = x => /api|ajax|\.ashx|\.json|handler|graphql|wp-json|_next\/data/i.test(x) && !/\.(css|png|jpe?g|svg|webp|gif|ico|woff2?)(\?|$)/i.test(x);
 
-async function pagina(rotulo, url, perto = []) {
-  const r = await ler(rotulo, url, DE_NAVEGADOR);
+// Trechos do HTML bruto (scripts embutidos incluídos: é onde o Next.js põe os dados da página).
+function noBruto(html, re, n = 2, largura = 500) {
+  const g = new RegExp(re.source, re.flags.includes('g') ? re.flags : re.flags + 'g'), achados = [...html.matchAll(g)];
+  console.log(`      no HTML bruto, ${re}: ${achados.length} ocorrências`);
+  for (const m of achados.slice(0, n)) console.log('        | ' + html.slice(Math.max(0, m.index - 150), m.index + largura).replace(/\s+/g, ' '));
+}
+// Opções dos seletores (<option value>): é por elas que os sites em WordPress escolhem o campeonato.
+const opcoes = html => [...html.matchAll(/<option[^>]*value="([^"]*)"[^>]*>([^<]*)<\/option>/gi)].map(m => ({ v: m[1], txt: m[2].trim() })).filter(o => o.v);
+
+async function pagina(rotulo, url, perto = [], headers = DE_NAVEGADOR) {
+  const r = await ler(rotulo, url, headers);
   if (!r.texto) return { ...r, html: '', t: '', dados: [], scripts: [] };
   const html = r.texto, t = soTexto(html);
   const titulo = (html.match(/<title[^>]*>([^<]*)/i) || [])[1];
@@ -200,58 +209,67 @@ async function seguir(rot, p, base, max = 4) {
   if (js.length) console.log(`      caminhos de API nos scripts do site (${caminhos.size}): ${[...caminhos].slice(0, 30).join(' | ') || '-'}`);
 }
 
-// Links de campeonato numa página, com o texto do link: [{ href, ano, txt }].
-function links(html, re, base) {
-  const out = new Map();
-  for (const m of html.matchAll(/<a[^>]+href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi)) {
-    const href = m[1], k = href.match(re);
-    if (!k) continue;
-    const txt = soTexto(m[2]).replace(/ · /g, ' ').slice(0, 80);
-    const u = new URL(href, base).href;
-    if (!out.has(u) || (txt && !out.get(u).txt)) out.set(u, { href: u, ano: k[1], txt });
-  }
-  return [...out.values()];
-}
-
 async function federacoes() {
   console.log('\n===== Federações: RJ, MG, RS, PR, SC =====');
 
+  // Leitura de 14/12/2026 (1ª rodada da sonda): Ferj, FMF, FGF, FPF-PR e FCF responderam 200,
+  // sem desafio; FPF, 403 "Just a moment..." até na página da tabela. A FMF e a FCF trazem os
+  // jogos no próprio HTML. Ferj (Next.js) e FGF montam a página por script; FPF-PR e FCF
+  // escolhem o campeonato por seletor. A 2ª rodada abaixo responde a essas quatro.
+
   console.log('\n--- Ferj (RJ) ---');
-  const rj = await pagina('Ferj Série A', 'https://www.fferj.com.br/campeonatos/estadual/profissional/serie-a?genero=MASCULINO', [/Partidas/i, /Botafogo|Flamengo|Fluminense|Vasco/]);
+  const rjUrl = 'https://www.fferj.com.br/campeonatos/estadual/profissional/serie-a?genero=MASCULINO';
+  const rj = await pagina('Ferj Série A', rjUrl, [/Partidas/i, /Botafogo|Flamengo|Fluminense|Vasco/]);
+  noBruto(rj.html, /Bangu|Botafogo|Flamengo/);
+  noBruto(rj.html, /placar|golsMandante|gols_mandante|scoreHome|homeScore/i, 2, 400);
+  noBruto(rj.html, /self\.__next_f\.push/, 1, 200);
+  // O navegador, ao navegar dentro do site, pede a mesma página com o cabeçalho RSC: 1 e recebe
+  // os dados dela num formato próprio do Next.js.
+  const rsc = await ler('Ferj Série A, dados da página (RSC)', rjUrl, { ...DE_NAVEGADOR, 'RSC': '1', 'Accept': 'text/x-component' });
+  if (rsc.texto) { noBruto(rsc.texto, /Bangu|Botafogo|Flamengo/); noBruto(rsc.texto, /placar|gols|score/i, 2, 400); }
   await seguir('Ferj', rj, 'https://www.fferj.com.br/');
-  await pagina('Ferj partidas', 'https://www.fferj.com.br/partidas', [/Estadual/i]);
-  const docs = links(rj.html, /\/(?:Campeonatos\/RenderDoc|media\/upload)[^"]*?(20\d\d)?/i, 'https://www.fferj.com.br/');
-  docs.slice(0, 6).forEach(d => console.log(`      documento: ${d.txt || '-'} | ${d.href.slice(0, 200)}`));
 
   console.log('\n--- FMF (MG) ---');
-  await pagina('FMF Módulo I', 'https://fmf.com.br/Competicoes/ProxJogos.aspx?d=1', [/RODADA 1\b/i, /Jogo 1\b/i]);
-  await pagina('FMF Módulo I, a=t', 'https://fmf.com.br/Competicoes/ProxJogos.aspx?d=1&a=t', [/RODADA \d+/i, /CRUZEIRO/i]);
+  await pagina('FMF Módulo I', 'https://fmf.com.br/Competicoes/ProxJogos.aspx?d=1', [/RODADA 1\b/i, /RODADA 6\b/i]);
+  // Um campeonato da FMF com jogos já disputados, para ver como o placar aparece no HTML.
+  const mg2 = await pagina('FMF Módulo II', 'https://fmf.com.br/Competicoes/ProxJogos.aspx?d=2', [/Jogo \d+/i]);
+  noBruto(mg2.html, /Jogo\s+\d+/, 1, 900);
 
   console.log('\n--- FGF (RS) ---');
-  const rs = await pagina('FGF Gauchão', 'https://www.fgf.com.br/competicoes?categoria=profissional&competicao=23', [/Gr[êe]mio|Internacional/, /Carregando/i]);
-  await seguir('FGF', rs, 'https://www.fgf.com.br/');
-  await pagina('FGF agenda', 'https://www.fgf.com.br/agenda', [/Gr[êe]mio|Internacional|Juventude/]);
+  const rs = await pagina('FGF Gauchão', 'https://www.fgf.com.br/competicoes?categoria=profissional&competicao=23', [/Gr[êe]mio|Internacional/]);
+  noBruto(rs.html, /Gr[êe]mio|Ypiranga|Juventude/);
+  noBruto(rs.html, /data-[a-z-]*(?:competi|edic|fase|jogo|match)[a-z-]*="[^"]*"/i, 6, 160);
+  for (const s of rs.scripts.filter(s => /live-scores|competition|standings|site\.js/.test(s))) {
+    const u = new URL(s, 'https://www.fgf.com.br/').href, r = await ler('FGF script', u, DE_NAVEGADOR);
+    const chamadas = [...r.texto.matchAll(/(?:fetch|\$\.(?:get|getJSON|ajax|post)|axios\.\w+|open)\s*\(\s*([^,)]{1,160})/g)].map(m => m[1].replace(/\s+/g, ' '));
+    console.log(`      chamadas de rede no script: ${chamadas.length ? chamadas.slice(0, 12).join(' | ') : '-'}`);
+    if (/live-scores/.test(s)) console.log('      | ' + amostra(r.texto, 1600));
+  }
   await ler('FGF tabela básica do Gauchão 2027 (PDF)', 'https://www.fgf.com.br/public/uploads/noticias/fgf-40be990de329fb8c340a98812a01463e.pdf', DE_NAVEGADOR);
 
   console.log('\n--- FPF-PR (PR) ---');
   const prBase = 'https://federacaopr.com.br/';
-  const pr = await pagina('FPF-PR profissional', `${prBase}campeonato/profissional/`, [/Paranaense/i]);
-  const prComps = links(pr.html, /\/campeonato\/profissional\/(20\d\d)\/\d+\/?(?:$|[?#])/, prBase);
-  prComps.forEach(c => console.log(`      campeonato: ${c.ano} ${c.txt || '-'} | ${c.href}`));
-  for (const c of prComps.filter(c => /paranaense/i.test(c.txt) || c.ano === '2027').slice(0, 4)) {
-    const q = await pagina(`FPF-PR ${c.ano} ${c.txt}`.slice(0, 60), c.href, [/•/]);
+  const pr = await pagina('FPF-PR profissional', `${prBase}campeonato/profissional/`, [/\d{2}\/\d{2}[^·]*·[^·]*·[^·]*·/]);
+  const prOps = opcoes(pr.html);
+  prOps.forEach(o => console.log(`      opção do seletor: ${o.txt} | ${o.v}`));
+  noBruto(pr.html, /Paranaense 2026/, 2, 300);
+  noBruto(pr.html, /\/campeonato\/profissional\/20\d\d\/\d+\/jogo\/\d+/, 1, 600);
+  for (const o of prOps.filter(o => /paranaense/i.test(o.txt)).slice(0, 2)) {
+    const u = /^https?:|^\//.test(o.v) ? new URL(o.v, prBase).href : `${prBase}campeonato/profissional/2026/${o.v}/`;
+    const q = await pagina(`FPF-PR ${o.txt}`, u, [/\d{2}\/\d{2}[^·]*·[^·]*·[^·]*·/]);
     console.log(`      links de jogo: ${(q.html.match(/\/jogo\/\d+/g) || []).length}`);
   }
 
   console.log('\n--- FCF (SC) ---');
   const scBase = 'https://fcf.com.br/';
-  const sc = await pagina('FCF competições', `${scBase}competicoes/`, [/Catarinense|S[ée]rie A/i]);
-  const scComps = links(sc.html, /\/competicoes\/(20\d\d)\/\d+\/?(?:$|[?#])/, scBase);
-  scComps.slice(0, 40).forEach(c => console.log(`      competição: ${c.ano} ${c.txt || '-'} | ${c.href}`));
-  for (const c of scComps.filter(c => (c.ano === '2026' || c.ano === '2027') && /catarinense|s[ée]rie a\b/i.test(c.txt)).slice(0, 3)) {
-    await pagina(`FCF ${c.ano} ${c.txt}`.slice(0, 60), c.href, [/Rodada|1ª/i]);
+  const sc = await pagina('FCF competições', `${scBase}competicoes/`, []);
+  const scOps = opcoes(sc.html);
+  scOps.slice(0, 40).forEach(o => console.log(`      opção do seletor: ${o.txt} | ${o.v}`));
+  noBruto(sc.html, /Catarinense|S[ée]rie A\b/i, 3, 300);
+  for (const o of scOps.filter(o => /catarinense|s[ée]rie a\b/i.test(o.txt) && !/sub|femin|s[ée]rie a2/i.test(o.txt)).slice(0, 2)) {
+    const u = /^https?:|^\//.test(o.v) ? new URL(o.v, scBase).href : `${scBase}competicoes/2026/${o.v}/`;
+    await pagina(`FCF ${o.txt}`, u, [/Jogo 1\b/]);
   }
-  await pagina('FCF Série A 2023 (endereço antigo)', 'http://fcf.com.br/competicoes/serie-a-2023/', [/Rodada|×| x /i]);
 }
 
 // Fontes NÃO oficiais, para o que a fonte oficial não entrega à Action (o Paulistão, cuja
