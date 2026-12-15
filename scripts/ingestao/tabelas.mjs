@@ -39,11 +39,12 @@ export const EM_PREPARO = {
 };
 
 // A tabela da 1ª fase de um estadual em preparo: os jogos que o site lista (agenda da junção) e, onde
-// há PDF, os do PDF com a data do site quando ela existe. Para se a conta de jogos não fechar.
+// há PDF, os do PDF com a data do site quando ela já tem horário (sem horário, o ge repete a data-base
+// da rodada). Para se a conta de jogos não fechar.
 export function tabelaEmPreparo(id, agenda, pdf = null) {
   const cfg = EM_PREPARO[id], grupoDe = t => cfg.grupos.findIndex(g => g.includes(t)), liga = agenda.filter(a => a.fase === 'liga');
   const jogos = pdf
-    ? pdf.map(p => { const a = liga.find(x => x.casa === p.casa && x.fora === p.fora); return { casa: p.casa, fora: p.fora, rodada: p.rodada, data: a ? a.data : p.ate, ...(a || p.de === p.ate ? {} : { provisoria: true }) }; })
+    ? pdf.map(p => { const a = liga.find(x => x.casa === p.casa && x.fora === p.fora && x.hora); return { casa: p.casa, fora: p.fora, rodada: p.rodada, data: a ? a.data : p.ate, ...(a || p.de === p.ate ? {} : { provisoria: true }) }; })
     : liga.map(a => ({ casa: a.casa, fora: a.fora, rodada: a.rodada ?? null, data: a.data }));
   const pares = new Set(jogos.map(j => [j.casa, j.fora].sort().join('|'))), porClube = jogos.length * 2 / cfg.grupos.flat().length;
   if (jogos.length !== cfg.jogos || pares.size !== cfg.jogos) throw new Error(`${id}: ${jogos.length} jogos (${pares.size} pares) na 1ª fase; o regulamento pede ${cfg.jogos}`);

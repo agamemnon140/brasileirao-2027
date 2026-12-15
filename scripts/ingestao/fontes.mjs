@@ -51,7 +51,8 @@ export const COMPETICOES = {
   CEARENSE: { uf: 'CE', nome: 'Cearense', destino: 'estaduais', minimo: 2, fontes: [{ tipo: 'fcfce', id: 439 }, { tipo: 'ge', pagina: 'ce/futebol/campeonato-cearense' }] },
   // a FGF-GO ainda não abriu a edição de 2027 no site (só o PDF da tabela): o id é achado na lista do ano
   GOIANO: { uf: 'GO', nome: 'Goiano', destino: 'estaduais', minimo: 2,
-    fases: [[/^1a fase/, 'liga'], [/^2a fase/, 'quartas'], [/^3a fase/, 'semis'], [/^fase final play-?off/, 'copa-goias-final'], [/copa goias.*final/, 'copa-goias-final'], [/copa goias|^play-?off.*5o a 8o/, 'copa-goias'], [/^fase final/, 'final']],
+    // "2ª Fase", "Play-Off - 5º a 8º Colocado": o ª e o º continuam no rótulo (daí o \D)
+    fases: [[/^1\D fase/, 'liga'], [/^2\D fase/, 'quartas'], [/^3\D fase/, 'semis'], [/^fase final play-?off|copa goias.*\bfinal/, 'copa-goias-final'], [/copa goias|^play-?off.*5\D a 8\D/, 'copa-goias-semis'], [/^fase final/, 'final']],
     fontes: [{ tipo: 'fgfgo', titulo: /1ª Divisão/ }, { tipo: 'ge', pagina: 'go/futebol/campeonato-goiano' }] },
 };
 // FPF-PE e FGF-GO usam o mesmo sistema: a página da competição lista as fases, e cada aba pede os jogos dela (POST).

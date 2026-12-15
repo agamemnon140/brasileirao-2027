@@ -48,10 +48,10 @@ export const APELIDOS = {
   // o Barcelona de Ilhéus virou Feira Forte em novembro de 2026, em parceria com o Feira FC, e joga o
   // Baiano de 2027 com a mesma vaga; a FBF já o chama de Feira FC, o ge ainda de Barcelona de Ilhéus
   'barcelona de ilheus': 'Barcelona-BA', 'feira': 'Barcelona-BA', 'feira forte': 'Barcelona-BA',
-  'decisao goiana': 'Decisão', 'atletico de alagoinhas': 'Atlético-BA', 'porto seguro': 'Porto-BA',
+  'decisao goiana': 'Decisão', 'atletico de alagoinhas': 'Atlético-BA', 'porto seguro': 'Porto-BA', 'cefat': 'Tirol',
   // a FPF-PE só mostra o escudo, e o endereço dele traz o id do clube na CBF
   'cbf:20010': 'Sport', 'cbf:20023': 'Náutico', 'cbf:20039': 'Santa Cruz', 'cbf:20112': 'Central', 'cbf:20330': 'Vitória das Tabocas',
-  'cbf:21797': 'Petrolina', 'cbf:35760': 'Íbis', 'cbf:35768': 'Decisão', 'cbf:55531': 'Retrô', 'cbf:59116': 'Maguary',
+  'cbf:21797': 'Petrolina', 'cbf:35743': 'Jaguar', 'cbf:35760': 'Íbis', 'cbf:35768': 'Decisão', 'cbf:55531': 'Retrô', 'cbf:59116': 'Maguary',
 };
 
 // participantes: nomes do repositório na competição. Devolve { nome } ou { erro }.
