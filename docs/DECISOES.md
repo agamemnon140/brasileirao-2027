@@ -418,12 +418,37 @@ Ela não tenta passar por proteção contra robôs: fonte que recusa é um resul
 | ESPN | Responde | Lista Paulista, Carioca, Mineiro, Gaúcho, Libertadores e Sul-Americana. A consulta de jogos tentada voltou erro de formato; falta acertar. Não tem a A2 |
 | ge | Responde | A página do Paulistão 2027 abre; os jogos em formato legível por máquina ainda não foram achados nela |
 
+### Federações e a consulta da ESPN (14/12/2026, 22h44)
+
+Pedido do dono (22h38), ao ver o plano de simular Carioca, Mineiro e Gaúcho jogo a jogo:
+"Não poderia pegar do site das federações? Paulista inclusive". A sonda ganhou
+`SO=federacoes` (sites de RJ, MG, RS, PR e SC, mais a FPF no mesmo dia) e a ESPN passou a ser
+consultada pela temporada. Quatro rodadas no ramo `sonda/federacoes` (a última da Action:
+49442045904).
+
+| Fonte | Leitura a partir da Action | O que traz |
+|---|---|---|
+| FMF (MG), `fmf.com.br/Competicoes/ProxJogos.aspx?d=1` | Responde | O Módulo I de 2027 no próprio HTML: os 36 jogos da 1ª fase com número do jogo, data, hora, mandante, visitante e estádio. Num campeonato já jogado (Módulo II de 2026) o placar vem no mesmo bloco ("IPATINGA - SAF · 3 · X · 2 · COIMBRA SAF · Jogo 57"), com súmula em PDF por jogo. A 1ª rodada do Mineiro tem um jogo em 03/01 (North × URT) |
+| FGF (RS), `fgf.com.br/competicoes?categoria=profissional&competicao=23` | Responde | A página do Gauchão no HTML, com a chave do mata-mata de 2026 (placar, agregado, link de cada jogo). A tabela de 2027 só em PDF (49 KB, abre) |
+| Federação do Paraná, `federacaopr.com.br/campeonato/profissional/2026/33/` | Responde | O Paranaense 2026 no HTML: 72 jogos com data, estádio e placar. O de 2027 ainda não está no seletor |
+| FCF (SC), `fcf.com.br/competicoes/2026/686/` | Responde | O Catarinense 2026 no HTML: 70 jogos com número, data, estádio e placar. O de 2027 ainda não está no seletor |
+| Ferj (RJ), `fferj.com.br/campeonatos/estadual/profissional/serie-a` | Responde, sem desafio | Site em Next.js montado no servidor, sem API pública. Entre temporadas a página do Carioca não lista jogo nenhum (nem no HTML, nem nos dados da página): o formato só se confirma na 1ª rodada (13/01). A tabela de 2027 está como documento |
+| FPF (SP) | Recusa (403, "Just a moment...") | Agora também a página da tabela, não só o JSON |
+| ESPN, `site.api.espn.com/.../scoreboard` | Responde | O "erro de formato" de 03/12 era o intervalo de datas: `dates=AAAAMMDD-AAAAMMDD` volta 400 em todas as ligas. `dates=AAAA` traz a temporada (2026: Paulistão A1 72 jogos, Carioca 62, Mineiro 59, Gaúcho 64, com pênaltis); `dates=AAAAMMDD`, um dia; sem parâmetro, a próxima rodada, já de 2027 (Mineiro 03/01, Gaúcho 09/01, Paulistão 10/01, Carioca 13/01). Libertadores e Sul-Americana voltaram exatamente 100 jogos: parece um teto da consulta, a conferir |
+
+Leitura: nas federações de MG, RS, PR e SC o jogo vem no HTML, sem desafio; a do RJ responde
+e falta ver um jogo nela; a de SP recusa a Action. Com a ESPN funcionando, há duas fontes
+independentes para Carioca, Mineiro e Gaúcho; no Paulistão continuam ESPN e Wikipédia, com a
+FPF pelo Chrome do dono como desempate (decisão 14).
+
 ## O que ainda não se sabe
 
 - Os ids das edições de 2027 na API da CBF, e o regulamento de 2027 de cada série (a Série C
   passa a ter 24 clubes pela conta de acessos e rebaixamentos de 2026; conferir o formato).
-- A fonte do Paulistão: acertar a consulta da ESPN e medir, em janeiro, o atraso da
-  Wikipédia e da ESPN em relação ao jogo.
+- A fonte do Paulistão: medir, em janeiro, o atraso da Wikipédia e da ESPN em relação ao jogo
+  (a consulta da ESPN foi acertada em 14/12: `dates=AAAA`). O mesmo para as federações de RJ,
+  MG e RS, se o jogo a jogo desses estaduais for adiante; a da Ferj ainda precisa mostrar um
+  jogo (1ª rodada em 13/01).
 - Conmebol: se a janela de 11 jogos basta numa semana de grupos (16 jogos por copa), e de
   onde vem a tabela de cada fase depois dos sorteios.
 - A classificação doméstica de verdade dos clubes dos dez países: o backtest usou a

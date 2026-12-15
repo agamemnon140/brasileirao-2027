@@ -3,6 +3,8 @@
 //
 //   NODE_EXTRA_CA_CERTS=scripts/sonda/cbf-ca.pem node scripts/sonda/fontes.mjs
 //   SO=conmebol node scripts/sonda/fontes.mjs        # só uma fonte: cbf, fpf ou conmebol
+//   SO=federacoes node scripts/sonda/fontes.mjs      # sites das federações de RJ, MG, RS, PR e SC, mais a FPF
+//   SO=terceiros node scripts/sonda/fontes.mjs       # ESPN, ge e Wikipédia
 //
 // A sonda só faz o que um leitor comum faz: pede a página ou o JSON e registra a resposta.
 // Quando a fonte recusa (403, página de desafio), a recusa é o resultado; a sonda não
@@ -145,6 +147,143 @@ async function conmebolJogos() {
   }
 }
 
+// Sites das federações de RJ, MG, RS, PR e SC (pedido do dono em 14/12/2026: "não poderia
+// pegar do site das federações?"), para o jogo a jogo de Carioca, Mineiro e Gaúcho e, depois,
+// Paranaense e Catarinense. Mesma regra: uma leitura comum por endereço; recusa ou página de
+// desafio é o resultado. Para cada página: se abre, se é desafio contra robôs, se os jogos
+// vêm no próprio HTML (com placar) e que endereços de dados ela cita. Os endereços citados e
+// os scripts do próprio site são lidos uma vez, como um navegador leria; nada além disso.
+// Só roda quando pedida (SO=federacoes), junto com a FPF, para comparar no mesmo dia.
+const DESAFIO = /just a moment|cf-chl|challenge-platform|attention required|captcha|incapsula|access denied|ddos-guard|verifique se você é humano|você é humano/i;
+const soTexto = html => html.replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<style[\s\S]*?<\/style>/gi, ' ')
+  .replace(/<[^>]+>/g, '\n').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&#215;|&times;/g, '×')
+  .replace(/[ \t\r]+/g, ' ').split('\n').map(l => l.trim()).filter(Boolean).join(' · ');
+const ehDados = x => /api|ajax|\.ashx|\.json|handler|graphql|wp-json|_next\/data/i.test(x) && !/\.(css|png|jpe?g|svg|webp|gif|ico|woff2?)(\?|$)/i.test(x);
+
+// Trechos do HTML bruto (scripts embutidos incluídos: é onde o Next.js põe os dados da página).
+function noBruto(html, re, n = 2, largura = 500) {
+  const g = new RegExp(re.source, re.flags.includes('g') ? re.flags : re.flags + 'g'), achados = [...html.matchAll(g)];
+  console.log(`      no HTML bruto, ${re}: ${achados.length} ocorrências`);
+  for (const m of achados.slice(0, n)) console.log('        | ' + html.slice(Math.max(0, m.index - 150), m.index + largura).replace(/\s+/g, ' '));
+}
+// Opções dos seletores (<option value>): é por elas que os sites em WordPress escolhem o campeonato.
+const opcoes = html => [...html.matchAll(/<option[^>]*value="([^"]*)"[^>]*>([^<]*)<\/option>/gi)].map(m => ({ v: m[1], txt: m[2].trim() })).filter(o => o.v);
+
+async function pagina(rotulo, url, perto = [], headers = DE_NAVEGADOR) {
+  const r = await ler(rotulo, url, headers);
+  if (!r.texto) return { ...r, html: '', t: '', dados: [], scripts: [] };
+  const html = r.texto, t = soTexto(html);
+  const titulo = (html.match(/<title[^>]*>([^<]*)/i) || [])[1];
+  const desafio = (html.slice(0, 30000).match(DESAFIO) || [])[0];
+  const placares = (t.match(/\b\d{1,2}\s*[x×X]\s*\d{1,2}\b/g) || []).length;
+  const jogosN = (t.match(/\bJogo\s+\d+/gi) || []).length;
+  const scripts = [...new Set([...html.matchAll(/<script[^>]+src="([^"]+)"/gi)].map(m => m[1]))];
+  const dados = [...new Set((html.match(/(?:https?:)?\/\/[^"'\s<>\\)]+|["'](\/[^"'\s<>\\]+)["']/g) || []).map(x => x.replace(/^["']|["']$/g, '')).filter(ehDados))];
+  const pdfs = [...new Set(html.match(/[^"'\s<>()]+\.pdf/gi) || [])];
+  const next = (html.match(/<script id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/) || [])[1];
+  console.log(`    título: ${titulo ? titulo.trim().slice(0, 120) : '-'} | desafio contra robôs: ${desafio ? `SIM? ("${desafio}")` : 'não'} | placares "n x n" no texto: ${placares} | "Jogo N": ${jogosN} | scripts: ${scripts.length} | PDFs citados: ${pdfs.length}${next ? ` | __NEXT_DATA__ ${next.length} bytes, com "placar|gols|mandante": ${/placar|gols|mandante/i.test(next)}` : ''}${/__NUXT__/.test(html) ? ' | Nuxt' : ''}`);
+  dados.slice(0, 15).forEach(a => console.log('      endereço de dados citado: ' + a.slice(0, 220)));
+  pdfs.slice(0, 5).forEach(a => console.log('      PDF citado: ' + a.slice(0, 220)));
+  for (const p of perto) {
+    const i = t.search(p);
+    console.log(i >= 0 ? `      perto de ${p}: | ${t.slice(Math.max(0, i - 120), i + 700)}` : `      ${p}: não aparece no texto`);
+  }
+  return { ...r, html, t, dados, scripts };
+}
+
+// Lê uma vez os endereços de dados do próprio site citados pela página e, se a página monta os
+// jogos por JavaScript, procura nos scripts do próprio site os caminhos de API que ela chama.
+async function seguir(rot, p, base, max = 4) {
+  const host = new URL(base).host, abs = x => { try { return new URL(x, base); } catch { return null; } };
+  const meus = p.dados.map(abs).filter(u => u && u.host === host);
+  for (const u of meus.slice(0, max)) {
+    const r = await ler(`${rot} dados citados`, u.href, { ...DE_NAVEGADOR, 'X-Requested-With': 'XMLHttpRequest', 'Referer': base });
+    if (r.texto) console.log('      ' + amostra(r.texto, 400));
+  }
+  const js = p.scripts.map(abs).filter(u => u && u.host === host).slice(0, 8), caminhos = new Set();
+  for (const u of js) {
+    const r = await ler(`${rot} script`, u.href, DE_NAVEGADOR);
+    for (const m of r.texto.match(/["'`](\/?(?:api|ajax|handlers?|wp-json)\/[^"'`\s]{2,120})["'`]/gi) || []) caminhos.add(m.slice(1, -1));
+    for (const m of r.texto.match(/["'`](https?:\/\/[^"'`\s]*(?:api|ajax|graphql)[^"'`\s]{0,120})["'`]/gi) || []) caminhos.add(m.slice(1, -1));
+  }
+  if (js.length) console.log(`      caminhos de API nos scripts do site (${caminhos.size}): ${[...caminhos].slice(0, 30).join(' | ') || '-'}`);
+}
+
+async function federacoes() {
+  console.log('\n===== Federações: RJ, MG, RS, PR, SC =====');
+
+  // Leitura de 14/12/2026 (docs/DECISOES.md, "Federações e a consulta da ESPN"): Ferj, FMF,
+  // FGF, FPF-PR e FCF responderam 200, sem desafio; FPF, 403 "Just a moment..." até na página
+  // da tabela. FMF, FGF, FPF-PR e FCF trazem os jogos, com placar, no próprio HTML; FPF-PR e
+  // FCF escolhem o campeonato por seletor (Paranaense 2026 = 33, Catarinense 2026 = 686). A
+  // Ferj (Next.js, montada no servidor) não listava jogo nenhum entre temporadas.
+
+  console.log('\n--- Ferj (RJ) ---');
+  const rjUrl = 'https://www.fferj.com.br/campeonatos/estadual/profissional/serie-a?genero=MASCULINO';
+  const rj = await pagina('Ferj Série A', rjUrl, [/Partidas/i, /Botafogo|Flamengo|Fluminense|Vasco/]);
+  noBruto(rj.html, /Bangu|Botafogo|Flamengo/);
+  noBruto(rj.html, /placar|golsMandante|gols_mandante|scoreHome|homeScore/i, 2, 400);
+  noBruto(rj.html, /self\.__next_f\.push/, 1, 200);
+  // O navegador, ao navegar dentro do site, pede a mesma página com o cabeçalho RSC: 1 e recebe
+  // os dados dela num formato próprio do Next.js.
+  const rsc = await ler('Ferj Série A, dados da página (RSC)', rjUrl, { ...DE_NAVEGADOR, 'RSC': '1', 'Accept': 'text/x-component' });
+  if (rsc.texto) { noBruto(rsc.texto, /Bangu|Botafogo|Flamengo/); noBruto(rsc.texto, /placar|gols|score/i, 2, 400); }
+  await seguir('Ferj', rj, 'https://www.fferj.com.br/');
+  // 2ª rodada: nem o HTML nem os dados RSC trazem jogos. De onde a página os busca? Todos os
+  // scripts do site, à procura de endereços absolutos e de um widget de terceiros.
+  noBruto(rj.html, /sportradar|widgets\.|sir\.|iframe/i, 3, 300);
+  const hosts = new Map();
+  for (const s of rj.scripts.map(s => new URL(s, 'https://www.fferj.com.br/')).filter(u => u.host === 'www.fferj.com.br')) {
+    const r = await ler('Ferj script (todos)', s.href, DE_NAVEGADOR);
+    for (const m of r.texto.match(/https?:\/\/[a-z0-9.-]+\.[a-z]{2,}(?:\/[^"'`\s]{0,80})?/gi) || []) {
+      const h = new URL(m).host; if (!/w3\.org|reactjs|nextjs|github|mozilla|googleapis\.com\/css|schema\.org/.test(h)) hosts.set(h, (hosts.get(h) || new Set()).add(m.slice(0, 120)));
+    }
+  }
+  for (const [h, us] of hosts) console.log(`      host citado nos scripts: ${h} | ${[...us].slice(0, 3).join(' | ')}`);
+
+  console.log('\n--- FMF (MG) ---');
+  await pagina('FMF Módulo I', 'https://fmf.com.br/Competicoes/ProxJogos.aspx?d=1', [/RODADA 1\b/i, /RODADA 6\b/i]);
+  // Um campeonato da FMF com jogos já disputados, para ver como o placar aparece no HTML.
+  const mg2 = await pagina('FMF Módulo II', 'https://fmf.com.br/Competicoes/ProxJogos.aspx?d=2', [/Jogo \d+/i]);
+  noBruto(mg2.html, /Jogo\s+\d+/, 1, 900);
+
+  console.log('\n--- FGF (RS) ---');
+  const rs = await pagina('FGF Gauchão', 'https://www.fgf.com.br/competicoes?categoria=profissional&competicao=23', [/Gr[êe]mio|Internacional/]);
+  noBruto(rs.html, /Gr[êe]mio|Ypiranga|Juventude/);
+  noBruto(rs.html, /data-[a-z-]*(?:competi|edic|fase|jogo|match)[a-z-]*="[^"]*"/i, 6, 160);
+  for (const s of rs.scripts.filter(s => /live-scores|competition|standings|site\.js/.test(s))) {
+    const u = new URL(s, 'https://www.fgf.com.br/').href, r = await ler('FGF script', u, DE_NAVEGADOR);
+    const chamadas = [...r.texto.matchAll(/(?:fetch|\$\.(?:get|getJSON|ajax|post)|axios\.\w+|open)\s*\(\s*([^,)]{1,160})/g)].map(m => m[1].replace(/\s+/g, ' '));
+    console.log(`      chamadas de rede no script: ${chamadas.length ? chamadas.slice(0, 12).join(' | ') : '-'}`);
+    if (/live-scores/.test(s)) console.log('      | ' + amostra(r.texto, 1600));
+  }
+  await ler('FGF tabela básica do Gauchão 2027 (PDF)', 'https://www.fgf.com.br/public/uploads/noticias/fgf-40be990de329fb8c340a98812a01463e.pdf', DE_NAVEGADOR);
+
+  console.log('\n--- FPF-PR (PR) ---');
+  const prBase = 'https://federacaopr.com.br/';
+  const pr = await pagina('FPF-PR profissional', `${prBase}campeonato/profissional/`, [/\d{2}\/\d{2}[^·]*·[^·]*·[^·]*·/]);
+  const prOps = opcoes(pr.html);
+  prOps.forEach(o => console.log(`      opção do seletor: ${o.txt} | ${o.v}`));
+  noBruto(pr.html, /Paranaense 2026/, 2, 300);
+  noBruto(pr.html, /\/campeonato\/profissional\/20\d\d\/\d+\/jogo\/\d+/, 1, 600);
+  for (const o of prOps.filter(o => /paranaense/i.test(o.txt)).slice(0, 2)) {
+    const u = /^https?:|^\//.test(o.v) ? new URL(o.v, prBase).href : `${prBase}campeonato/profissional/2026/${o.v}/`;
+    const q = await pagina(`FPF-PR ${o.txt}`, u, [/\d{2}\/\d{2}[^·]*·[^·]*·[^·]*·/]);
+    console.log(`      links de jogo: ${(q.html.match(/\/jogo\/\d+/g) || []).length}`);
+  }
+
+  console.log('\n--- FCF (SC) ---');
+  const scBase = 'https://fcf.com.br/';
+  const sc = await pagina('FCF competições', `${scBase}competicoes/`, []);
+  const scOps = opcoes(sc.html);
+  scOps.slice(0, 40).forEach(o => console.log(`      opção do seletor: ${o.txt} | ${o.v}`));
+  noBruto(sc.html, /Catarinense|S[ée]rie A\b/i, 3, 300);
+  for (const o of scOps.filter(o => /catarinense|s[ée]rie a\b/i.test(o.txt) && !/sub|femin|s[ée]rie a2/i.test(o.txt)).slice(0, 2)) {
+    const u = /^https?:|^\//.test(o.v) ? new URL(o.v, scBase).href : `${scBase}competicoes/2026/${o.v}/`;
+    await pagina(`FCF ${o.txt}`, u, [/Jogo 1\b/]);
+  }
+}
+
 // Fontes NÃO oficiais, para o que a fonte oficial não entrega à Action (o Paulistão, cuja
 // federação recusa a leitura). Mesma regra: um pedido comum por endereço, e a recusa é o
 // resultado. Só roda quando pedida (SO=terceiros).
@@ -169,14 +308,24 @@ async function terceiros() {
     console.log(`    ${todas.length} ligas; de interesse: ${alvo.length}`);
     alvo.slice(0, 40).forEach(l => console.log('      ' + amostra(JSON.stringify(l), 220)));
   } else if (ligas.texto) console.log('    ' + amostra(ligas.texto, 200));
+  // Em 14/12/2026 a consulta com intervalo (dates=AAAAMMDD-AAAAMMDD) voltou 400 em todas as
+  // ligas, Libertadores incluída: era esse o "erro de formato" de 03/12. Ano inteiro
+  // (dates=AAAA) e dia único (dates=AAAAMMDD) respondem; sem parâmetro, a próxima rodada.
   const janelas = [
-    ['ESPN Paulistão A1 2026', 'bra.camp.paulista', '20260110-20260310'],
-    ['ESPN Libertadores 2026, grupos', 'conmebol.libertadores', '20260401-20260531'],
-    ['ESPN Sul-Americana 2026, grupos', 'conmebol.sudamericana', '20260401-20260531'],
+    ['ESPN Paulistão A1 2026', 'bra.camp.paulista', '2026'],
+    ['ESPN Carioca 2026', 'bra.camp.carioca', '2026'],
+    ['ESPN Mineiro 2026', 'bra.camp.mineiro', '2026'],
+    ['ESPN Gaúcho 2026', 'bra.camp.gaucho', '2026'],
+    ['ESPN Libertadores 2026', 'conmebol.libertadores', '2026'],
+    ['ESPN Sul-Americana 2026', 'conmebol.sudamericana', '2026'],
   ];
   for (const [rot, slug, datas] of janelas) {
-    const r = await ler(rot, `${espn}/sports/soccer/${slug}/scoreboard?dates=${datas}&limit=500`, DE_NAVEGADOR);
-    if (r.texto) console.log(resumoEspn(r.texto));
+    const r = await ler(rot, `${espn}/sports/soccer/${slug}/scoreboard?dates=${datas}`, DE_NAVEGADOR);
+    if (r.texto) console.log(r.status === 200 ? resumoEspn(r.texto) : '    ' + amostra(r.texto, 200));
+  }
+  for (const slug of ['bra.camp.paulista', 'bra.camp.carioca', 'bra.camp.mineiro', 'bra.camp.gaucho']) {
+    const r = await ler(`ESPN ${slug} (próxima rodada)`, `${espn}/sports/soccer/${slug}/scoreboard`, DE_NAVEGADOR);
+    if (r.texto) console.log(r.status === 200 ? resumoEspn(r.texto) : '    ' + amostra(r.texto, 200));
   }
 
   for (const [rot, pag] of [['ge Paulistão A1', 'https://ge.globo.com/sp/futebol/campeonato-paulista/'], ['ge Paulistão A2', 'https://ge.globo.com/sp/futebol/campeonato-paulista-serie-a2/']]) {
@@ -207,4 +356,5 @@ if (SO === 'tudo' || SO === 'cbf') await cbf();
 if (SO === 'tudo' || SO === 'fpf') await fpf();
 if (SO === 'tudo' || SO === 'conmebol') { await conmebol(); await conmebolJogos(); }
 if (SO === 'terceiros') await terceiros();
+if (SO === 'federacoes') { await federacoes(); await fpf(); }
 console.log('\nfim da leitura direta');
