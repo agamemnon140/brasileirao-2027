@@ -51,7 +51,11 @@ const GRANDES = [...new Set(E.jogos.flatMap(g => [g.casa, g.fora]).filter(c => T
 
 // Colunas do ajuste dos estaduais: mu e mando por estado; desconto comum; degrau por estado;
 // desconto por clube.
-const K = ESTADOS.length, CE = { mu: k => k, mando: k => K + k, dA: 2 * K, degN: k => 2 * K + 1 + k, dClube: j => 3 * K + 1 + j }, NPAR = 3 * K + 1 + GRANDES.length;
+// `janela` (15/12/2026, eval/estaduais_reservas.mjs): o desconto da Série A em duas partes, no
+// começo do estadual (dias < JANELA desde o primeiro jogo dele no ano) e no resto.
+export const JANELA = 21;
+const K = ESTADOS.length, CE = { mu: k => k, mando: k => K + k, dA: 2 * K, degN: k => 2 * K + 1 + k, dClube: j => 3 * K + 1 + j, dAcedo: 3 * K + 1 + GRANDES.length }, NPAR = 3 * K + 2 + GRANDES.length;
+const cedo = g => g.dia < JANELA;
 
 // Ajuste dos números dos estaduais nos anos dados, com a força de partida fixa (como o do
 // Paulistão no fechamento). `cand`: { proprio, dA, degN, dClube }.
@@ -62,8 +66,9 @@ export function ajustarEstaduais(anos, cand) {
     for (const g of E.jogos) {
       if (!anos.includes(g.ano)) continue;
       const k = ESTADOS.indexOf(g.comp), d = rhoDe(sitDe(g.casa, g.ano), FINAL, fit.b, INTENSIDADE) - rhoDe(sitDe(g.fora, g.ano), FINAL, fit.b, INTENSIDADE);
-      const a = ehA(g.casa, g.ano) - ehA(g.fora, g.ano), n = ehN(g.casa, g.ano) - ehN(g.fora, g.ano), x = [], o = cand.dA || cand.dClube ? d : d + dA0 * a;
-      if (cand.dA) x.push([CE.dA, a]);
+      const a = ehA(g.casa, g.ano) - ehA(g.fora, g.ano), n = ehN(g.casa, g.ano) - ehN(g.fora, g.ano), x = [], o = cand.dA || cand.dClube || cand.janela ? d : d + dA0 * a;
+      if (cand.janela) x.push([cedo(g) ? CE.dAcedo : CE.dA, a]);
+      else if (cand.dA) x.push([CE.dA, a]);
       if (cand.dClube) { const jc = GRANDES.indexOf(g.casa), jf = GRANDES.indexOf(g.fora); if (ehA(g.casa, g.ano)) x.push([CE.dClube(jc), 1]); if (ehA(g.fora, g.ano)) x.push([CE.dClube(jf), -1]); }
       if (cand.degN && n) x.push([CE.degN(k), n]);
       // gols e mando: do próprio estado (colunas) ou os do Paulistão (fixos, na parcela conhecida)
@@ -83,12 +88,12 @@ function numeros(cand, f) {
   const sp = contextoDe(f.fit.b, 'SP');
   return Object.fromEntries(ESTADOS.map((uf, k) => {
     const ctx = cand.proprio ? (() => { const e = Math.exp(f.b[CE.mando(k)]); return { total: Math.exp(f.b[CE.mu(k)]) * (1 + e), pesoCasa: e / (1 + e) }; })() : sp;
-    return [uf, { ...ctx, dA: cand.dA ? f.b[CE.dA] : f.dA0, degN: cand.degN ? f.b[CE.degN(k)] : 0 }];
+    return [uf, { ...ctx, dA: cand.dA || cand.janela ? f.b[CE.dA] : f.dA0, dAcedo: cand.janela ? f.b[CE.dAcedo] : null, degN: cand.degN ? f.b[CE.degN(k)] : 0 }];
   }));
 }
 
 // Replay de um ano, com os números da candidata ajustados nos outros anos de 2022–2025.
-export function prever(ano, cand) {
+export function prever(ano, cand, { preTemporada = false } = {}) {
   const f = ajustarEstaduais(treino(ano), cand), fit = f.fit, N = numeros(cand, f), dClube = c => (cand.dClube && GRANDES.includes(c) ? f.b[CE.dClube(GRANDES.indexOf(c))] : null);
   const jogos = [...B.jogos.filter(g => g.ano === ano).map(g => ({ ...g, ord: 1 })), ...P.jogos.filter(g => g.ano === ano).map(g => ({ ...g, ord: 0 })), ...E.jogos.filter(g => g.ano === ano).map(g => ({ ...g, ord: 0 }))]
     .sort((a, b) => a.data.localeCompare(b.data) || a.ord - b.ord);
@@ -98,8 +103,10 @@ export function prever(ano, cand) {
   const Kn = Object.fromEntries(SERIES.map(s => [s, normalizadores(clubes.filter(c => B.divisao(c, ano) === s), forca)]));
   const cb = contextoDe(fit.b, 'CB'), muS = fit.b[COL.mu.SP], hS = fit.b[COL.mando.SP], dS = fit.b[COL.spA];
   const ctxSP = g => { const a = dS * (ehA(g.casa, ano) - ehA(g.fora, ano)), mc = Math.exp(muS + hS + a), mf = Math.exp(muS - a); return { total: mc + mf, pesoCasa: mc / (mc + mf) }; };
-  const ctxE = g => { const n = N[g.comp], da = c => (ehA(c, ano) ? dClube(c) ?? n.dA : 0), a = da(g.casa) - da(g.fora), mc = n.total * n.pesoCasa * Math.exp(a), mf = n.total * (1 - n.pesoCasa) * Math.exp(-a); return { total: mc + mf, pesoCasa: mc / (mc + mf) }; };
-  return replay(jogos, forca, g => (g.comp === 'SP' ? ctxSP(g) : ESTADOS.includes(g.comp) ? ctxE(g) : g.comp === 'CB' ? { ...cb, w: 1 } : { ...LIGA[g.comp], ...Kn[g.comp], w: 1 }));
+  const ctxE = g => { const n = N[g.comp], da = c => (ehA(c, ano) ? dClube(c) ?? (n.dAcedo !== null && cedo(g) ? n.dAcedo : n.dA) : 0), a = da(g.casa) - da(g.fora), mc = n.total * n.pesoCasa * Math.exp(a), mf = n.total * (1 - n.pesoCasa) * Math.exp(-a); return { total: mc + mf, pesoCasa: mc / (mc + mf) }; };
+  // preTemporada: a força do começo do ano, sem atualizar com nenhum jogo (o que o app mostra em 1º de janeiro)
+  const w = preTemporada ? { w: 0 } : {};
+  return replay(jogos, forca, g => ({ ...(g.comp === 'SP' ? ctxSP(g) : ESTADOS.includes(g.comp) ? ctxE(g) : g.comp === 'CB' ? { ...cb, w: 1 } : { ...LIGA[g.comp], ...Kn[g.comp], w: 1 }), ...w }));
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(RAIZ, 'eval', 'estaduais_rj_mg_rs.mjs')) {

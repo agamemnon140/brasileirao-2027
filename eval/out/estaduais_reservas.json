@@ -1,0 +1,271 @@
+{
+ "regua": "R1 nos jogos dos três estaduais; P1 × E3, P2 × E3, P1 × P2 se os dois passam",
+ "janela": 21,
+ "comparacoes": {
+  "P1 × E3": {
+   "adota": false,
+   "a": false,
+   "b": true,
+   "c": true,
+   "cFrouxa": true,
+   "d": true,
+   "agregado": {
+    "n": 867,
+    "media": -0.0012801800019450829,
+    "lo": -0.003803404528493405,
+    "hi": 0.0012109733247921133
+   },
+   "anos": {
+    "2022": -0.00005672775219355539,
+    "2023": -0.0016950504751150623,
+    "2024": -0.0030336594753454507,
+    "2025": -0.00035862619195813696
+   },
+   "melhoram": 4,
+   "confirma": {
+    "n": 185,
+    "media": -0.003703805019191196,
+    "lo": -0.008357580808243779,
+    "hi": 0.0008919866006795202
+   },
+   "eceCand": 0.02773216545123513,
+   "eceBase": 0.02383004354644828,
+   "brierBase": 0.5816889631373041,
+   "brierBase2026": 0.642113590343414
+  },
+  "P2 × E3": {
+   "adota": false,
+   "a": false,
+   "b": false,
+   "c": false,
+   "cFrouxa": true,
+   "d": false,
+   "agregado": {
+    "n": 867,
+    "media": 0.010210670462977385,
+    "lo": 0.0017516263962099488,
+    "hi": 0.01863207987119545
+   },
+   "anos": {
+    "2022": 0.013348655822728608,
+    "2023": 0.0033822202942817956,
+    "2024": 0.016517072511939512,
+    "2025": 0.006992941760417561
+   },
+   "melhoram": 0,
+   "confirma": {
+    "n": 185,
+    "media": 0.009022311643349698,
+    "lo": -0.010544225103507297,
+    "hi": 0.028777081064305546
+   },
+   "eceCand": 0.04137863414363486,
+   "eceBase": 0.02383004354644828,
+   "brierBase": 0.5816889631373041,
+   "brierBase2026": 0.642113590343414
+  },
+  "P2 × E0": {
+   "adota": false,
+   "a": false,
+   "b": true,
+   "c": true,
+   "cFrouxa": true,
+   "d": true,
+   "agregado": {
+    "n": 867,
+    "media": -0.0016273222752304104,
+    "lo": -0.004762407678248003,
+    "hi": 0.0015590573830965924
+   },
+   "anos": {
+    "2022": -0.002210799044266166,
+    "2023": 0.0009850806576954907,
+    "2024": -0.002495892664529621,
+    "2025": -0.002683865246637725
+   },
+   "melhoram": 3,
+   "confirma": {
+    "n": 185,
+    "media": -0.00472130755216017,
+    "lo": -0.011764828976170882,
+    "hi": 0.00201556245980629
+   },
+   "eceCand": 0.04137863414363486,
+   "eceBase": 0.04571473802854823,
+   "brierBase": 0.5935269558755117,
+   "brierBase2026": 0.6558572095389236
+  }
+ },
+ "fica": "E3",
+ "numerosP1": {
+  "dAcomeco": "-0.272 ± 0.048",
+  "dAresto": "-0.093 ± 0.047",
+  "degN": {
+   "RJ": "0.280 ± 0.052",
+   "MG": "0.346 ± 0.054",
+   "RS": "0.194 ± 0.055"
+  }
+ },
+ "numerosP2": {
+  "dAcomeco": "-0.390 ± 0.045",
+  "dAresto": "-0.192 ± 0.045"
+ },
+ "temporadaInteira": {
+  "E0": {
+   "eqm": {
+    "2026": 2.89,
+    "2022–25": 4.51
+   },
+   "sobraPorJogo": {
+    "N": {
+     "media": 0.226,
+     "jogos": 519
+    },
+    "A": {
+     "media": -0.093,
+     "jogos": 391
+    },
+    "A no começo": {
+     "media": -0.206,
+     "jogos": 225
+    },
+    "outros": {
+     "media": -0.171,
+     "jogos": 762
+    },
+    "A no resto": {
+     "media": 0.06,
+     "jogos": 166
+    }
+   }
+  },
+  "E3": {
+   "eqm": {
+    "2026": 2.66,
+    "2022–25": 4.17
+   },
+   "sobraPorJogo": {
+    "N": {
+     "media": -0.02,
+     "jogos": 519
+    },
+    "A": {
+     "media": 0.011,
+     "jogos": 391
+    },
+    "A no começo": {
+     "media": -0.097,
+     "jogos": 225
+    },
+    "outros": {
+     "media": -0.032,
+     "jogos": 762
+    },
+    "A no resto": {
+     "media": 0.157,
+     "jogos": 166
+    }
+   }
+  },
+  "P1": {
+   "eqm": {
+    "2026": 2.67,
+    "2022–25": 4.15
+   },
+   "sobraPorJogo": {
+    "N": {
+     "media": -0.028,
+     "jogos": 519
+    },
+    "A": {
+     "media": -0.03,
+     "jogos": 391
+    },
+    "A no começo": {
+     "media": -0.078,
+     "jogos": 225
+    },
+    "outros": {
+     "media": -0.009,
+     "jogos": 762
+    },
+    "A no resto": {
+     "media": 0.036,
+     "jogos": 166
+    }
+   }
+  },
+  "P2": {
+   "eqm": {
+    "2026": 2.83,
+    "2022–25": 4.52
+   },
+   "sobraPorJogo": {
+    "N": {
+     "media": 0.21,
+     "jogos": 519
+    },
+    "A": {
+     "media": -0.01,
+     "jogos": 391
+    },
+    "A no começo": {
+     "media": -0.048,
+     "jogos": 225
+    },
+    "outros": {
+     "media": -0.195,
+     "jogos": 762
+    },
+    "A no resto": {
+     "media": 0.042,
+     "jogos": 166
+    }
+   }
+  }
+ },
+ "clubesE3": [
+  "2022 RJ Botafogo: esperado 19.7, fez 20",
+  "2022 RJ Fluminense: esperado 21.1, fez 28",
+  "2022 RJ Flamengo: esperado 25.9, fez 26",
+  "2022 MG Atlético Mineiro: esperado 24.7, fez 28",
+  "2022 MG América: esperado 22.6, fez 17",
+  "2022 RS Internacional: esperado 20.7, fez 19",
+  "2022 RS Juventude: esperado 20.9, fez 11",
+  "2023 RJ Botafogo: esperado 18.6, fez 16",
+  "2023 RJ Vasco da Gama Saf: esperado 14.2, fez 20",
+  "2023 RJ Fluminense: esperado 20.2, fez 25",
+  "2023 RJ Flamengo: esperado 22.6, fez 20",
+  "2023 MG Atlético Mineiro: esperado 15.8, fez 20",
+  "2023 MG Cruzeiro: esperado 13.5, fez 12",
+  "2023 MG América: esperado 15.2, fez 18",
+  "2023 RS Internacional: esperado 23.4, fez 22",
+  "2023 RS Grêmio: esperado 19.0, fez 29",
+  "2024 RJ Botafogo: esperado 21.5, fez 20",
+  "2024 RJ Vasco da Gama Saf: esperado 20.0, fez 22",
+  "2024 RJ Fluminense: esperado 20.9, fez 21",
+  "2024 RJ Flamengo: esperado 25.5, fez 27",
+  "2024 MG Atlético Mineiro: esperado 15.5, fez 14",
+  "2024 MG Cruzeiro: esperado 14.6, fez 19",
+  "2024 RS Internacional: esperado 21.0, fez 28",
+  "2024 RS Grêmio: esperado 22.3, fez 23",
+  "2024 RS Juventude: esperado 19.5, fez 15",
+  "2025 RJ Botafogo: esperado 22.4, fez 13",
+  "2025 RJ Vasco da Gama Saf: esperado 20.3, fez 17",
+  "2025 RJ Fluminense: esperado 19.9, fez 17",
+  "2025 RJ Flamengo: esperado 25.0, fez 23",
+  "2025 MG Atlético Mineiro: esperado 15.0, fez 16",
+  "2025 MG Cruzeiro: esperado 15.1, fez 11",
+  "2025 RS Internacional: esperado 16.3, fez 20",
+  "2025 RS Grêmio: esperado 14.7, fez 17",
+  "2025 RS Juventude: esperado 14.7, fez 19",
+  "2026 RJ Botafogo: esperado 11.4, fez 9",
+  "2026 RJ Vasco da Gama Saf: esperado 10.5, fez 11",
+  "2026 RJ Fluminense: esperado 11.2, fez 15",
+  "2026 RJ Flamengo: esperado 13.7, fez 7",
+  "2026 MG Atlético Mineiro: esperado 15.4, fez 14",
+  "2026 MG Cruzeiro: esperado 17.3, fez 15",
+  "2026 RS Internacional: esperado 11.3, fez 15",
+  "2026 RS Grêmio: esperado 11.7, fez 10"
+ ]
+}

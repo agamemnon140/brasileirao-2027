@@ -2810,6 +2810,40 @@ Boavista (16%), North (32%), Novo Hamburgo (32%).
 até saírem); a chave das semifinais do Mineiro (campanha, como em 2026); a final do Carioca como
 campo neutro; o desconto do Paulistão (−0,20) nos três, que depende da confirmação já pendente.
 
+### O grande com reservas no começo do estadual (15/12, 7h31 a 8h)
+
+Pergunta do dono: "Você chegou a rodar em anos anteriores a temporada inteira? [...] os times
+principais de alguns estados jogam com time reserva em parte do campeonato (ex. Flamengo esse ano).
+Assim talvez um pênalti temporário aos times da série A pode fazer mais sentido do que um bônus para
+os times sem divisão. Pode simular isso?" Até aqui, não: o estudo de 14/12 media jogo a jogo, com a
+força atualizada, e o desconto da Série A só constante. Estudo em `eval/estaduais_reservas.mjs`
+(régua no cabeçalho, escrita às 7h50, antes de rodar; saída em `eval/out/estaduais_reservas.txt`).
+Desconto da Série A em duas partes: as três primeiras semanas do estadual (21 dias, fixados antes)
+e o resto.
+
+| Candidata | Contra | 2022–25 (IC 95%) | Anos | Decisão |
+|---|---|---|---|---|
+| P1: E3 + desconto em duas partes | E3 | −0,0013 [−0,0038; +0,0012] | 4/4 | não entra (IC passa do zero; calibração 2,38 → 2,77 pp) |
+| P2: desconto em duas partes, sem o degrau | E3 | +0,0102 [+0,0018; +0,0186] | 0/4 | não entra (pior) |
+| P2 | E0 | −0,0016 [−0,0048; +0,0016] | 3/4 | (informado) |
+
+**Fica E3.** A troca proposta perde com folga: o degrau não está cobrindo o reserva do grande.
+Visto de 1º de janeiro (força de partida, sem atualizar), sem o degrau o clube sem série faz +0,23
+ponto por jogo a mais que o esperado na 1ª fase e o da Série D (e B, C) −0,17: a diferença é entre
+o sem série e o da Série D, não com o grande. Erro por clube nos pontos da 1ª fase: 4,51 (E0), 4,17
+(E3), 4,15 (P1), 4,52 (P2) em 2022–25.
+
+O efeito do reserva existe nos números, sem ganho que a régua aceite: ajustado em 2022–2026, o
+desconto do grande é −0,272 ± 0,048 nas três primeiras semanas e −0,093 ± 0,047 depois (o −0,20
+constante fica no meio; o degrau quase não muda, +0,280, +0,346, +0,194). Depois da régua,
+informado: o ganho de P1 aparece em todos os recortes (mata-mata −0,0034, Série A no começo
+−0,0011, Série A no resto −0,0042), sempre com o IC passando do zero. Para o título, é o desconto
+do fim que pesa: com −0,093 em todos os jogos (o teto do efeito), Flamengo 39 → 42%, Cruzeiro 37 →
+42%, Atlético-MG 31 → 36%, Grêmio 24 → 30% (Botafogo e Internacional, da Série B de 2027, não
+levam desconto e caem). **Decisão do dono, pendente:** ficar com a régua (E3, −0,20 constante) ou
+adotar P1 por decisão (o desconto por data no motor, para os três; o Paulistão pediria o mesmo
+teste).
+
 ## Ordem do trabalho
 
 1. Feito em 03/12: este registro e a sonda de fontes.

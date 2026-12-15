@@ -31,7 +31,9 @@ export function carregarEstaduais() {
       if (IDS[uf][nome] && B.uf[x] !== uf) throw new Error(`estaduais: ${nome} → ${x}, que é de ${B.uf[x]} na base da CBF`);
       ufDe[x] = uf; return x;
     };
-    for (const g of t.jogos) jogos.push({ comp: uf, ano, data: g.data, fase: g.fase, casa: id(g.casa), fora: id(g.fora), casaNome: g.casa, foraNome: g.fora, gc: g.gc, gf: g.gf });
+    // `dia`: dias desde o primeiro jogo do estadual naquele ano (o começo da temporada)
+    const d0 = Date.parse(t.jogos.reduce((m, g) => (g.data < m ? g.data : m), '9999'));
+    for (const g of t.jogos) jogos.push({ comp: uf, ano, data: g.data, dia: Math.round((Date.parse(g.data) - d0) / 864e5), fase: g.fase, casa: id(g.casa), fora: id(g.fora), casaNome: g.casa, foraNome: g.fora, gc: g.gc, gf: g.gf });
   }
   // Situação do clube no ano, com a UF de quem não tem id da CBF.
   const situacao = (clube, ano) => { const s = B.situacao(clube, ano); return ufDe[clube] && !s.uf ? { ...s, uf: ufDe[clube] } : s; };
