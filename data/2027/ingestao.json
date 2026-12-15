@@ -1,10 +1,55 @@
 {
  "_obs": "Gravado por scripts/ingerir.mjs (a Action \"Ingestão diária\"). O que a última leitura deixou de fora: divergências entre fontes (nada entra até resolver), jogos à espera da segunda fonte (desde quando), nomes não reconhecidos, fontes que não responderam e competições sem leitor. Não editar à mão.",
- "dia": null,
- "lidas": [],
+ "dia": "2026-12-14",
+ "lidas": [
+  {
+   "comp": "A1",
+   "fontes": [
+    "espn",
+    "wikipedia"
+   ]
+  },
+  {
+   "comp": "A2",
+   "fontes": []
+  },
+  {
+   "comp": "CARIOCA",
+   "fontes": [
+    "espn",
+    "wikipedia"
+   ]
+  },
+  {
+   "comp": "CB",
+   "fontes": [
+    "cbf"
+   ]
+  },
+  {
+   "comp": "MINEIRO",
+   "fontes": [
+    "fmf",
+    "espn"
+   ]
+  },
+  {
+   "comp": "GAUCHO",
+   "fontes": [
+    "fgf",
+    "espn"
+   ]
+  }
+ ],
  "gravados": 0,
  "divergencias": [],
  "aguardando": [],
- "problemas": [],
+ "problemas": [
+  {
+   "comp": "A2",
+   "fonte": "wikipedia",
+   "erro": "página \"Campeonato Paulista de Futebol de 2027 - Série A2\" não existe"
+  }
+ ],
  "semLeitor": []
 }
