@@ -18,8 +18,9 @@
 //                                   fonte, nome que não se reconheceu, fonte que não respondeu,
 //                                   competição sem leitor.
 //
-// Sai com código 2 quando há divergência ou jogo esperando há mais de 2 dias: na Action o job
-// fica vermelho (e o GitHub avisa o dono), depois de gravar o que deu para gravar.
+// Sai com código 2 quando há divergência, jogo esperando a segunda fonte há mais de 2 dias ou jogo
+// de competição com leitor ainda sem placar 2 dias depois da data: na Action o job fica vermelho
+// (e o GitHub avisa o dono), depois de gravar o que deu para gravar.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -102,7 +103,7 @@ async function principal() {
   const { competicoes, resultados } = entradasDoPorteiro(RAIZ);
   const pedidas = process.argv.includes('--tudo') ? Object.keys(COMPETICOES) : arg('comps') ? arg('comps').split(',') : oQueLer(competicoes, resultados, dia).map(x => x.comp);
   const R = ler(ARQ.resultados), E = ler(ARQ.estaduais), C = ler(ARQ.comps).competicoes, anterior = fs.existsSync(path.join(RAIZ, ARQ.relatorio)) ? ler(ARQ.relatorio) : {};
-  const rel = { _obs: OBS_RELATORIO, dia, lidas: [], gravados: 0, divergencias: [], aguardando: [], problemas: [], semLeitor: [] };
+  const rel = { _obs: OBS_RELATORIO, dia, lidas: [], gravados: 0, divergencias: [], aguardando: [], atrasados: [], problemas: [], semLeitor: [] };
   const desdeAntes = new Map((anterior.aguardando || []).map(a => [`${a.comp}|${a.casa}|${a.fora}|${a.data}`, a.desde]));
   for (const id of pedidas) {
     if (!COMPETICOES[id]) { rel.semLeitor.push(id); continue; }
@@ -130,6 +131,11 @@ async function principal() {
     E.agenda = [...outros, ...novos].sort((a, b) => a.data.localeCompare(b.data) || a.comp.localeCompare(b.comp));
   }
   const mudou = [gravarSeMudou(ARQ.resultados, R), gravarSeMudou(ARQ.estaduais, E)];
+  // Alarme geral: jogo de competição com leitor que, depois desta leitura, ainda deve placar há
+  // mais de 2 dias (fonte fora do ar, fonte vazia, nome não reconhecido, segunda fonte que não
+  // chega). Competição sem leitor só aparece no resumo.
+  const depois = entradasDoPorteiro(RAIZ);
+  rel.atrasados = oQueLer(depois.competicoes, depois.resultados, dia).filter(x => COMPETICOES[x.comp] && dias(x.desde, dia) > 2);
   // o relatório só é regravado quando muda o que ele diz (não a cada dia de leitura sem novidade)
   const estavel = o => { const { dia: _d, lidas: _l, gravados: _g, ...resto } = o || {}; return JSON.stringify(resto); };
   if (estavel(rel) !== estavel(anterior)) gravarSeMudou(ARQ.relatorio, rel);
@@ -140,13 +146,14 @@ async function principal() {
   if (fora.length) linhas.push('', `Jogos fora da chave sorteada no app (entram quando a fase for sorteada e posta no app): ${fora.map(l => `${l.comp} ${l.foraDaChave}`).join(', ')}.`);
   if (rel.divergencias.length) linhas.push('', '**Divergências (nada entra até resolver):**', ...rel.divergencias.map(d => `- ${d.comp} ${d.data} ${d.casa} × ${d.fora} (${d.fase}): ${d.detalhe}`));
   if (rel.aguardando.length) linhas.push('', '**À espera de mais uma fonte:**', ...rel.aguardando.map(a => `- ${a.comp} ${a.data} ${a.casa} × ${a.fora}: ${a.detalhe} (desde ${a.desde})`));
+  if (rel.atrasados.length) linhas.push('', '**Sem placar há mais de 2 dias:**', ...rel.atrasados.map(a => `- ${a.comp}: ${a.devendo} jogo(s), desde ${a.desde}`));
   if (rel.problemas.length) linhas.push('', '**Fontes e nomes:**', ...[...new Set(rel.problemas.map(p => `- ${p.comp} ${p.fonte}: ${p.erro}`))]);
   if (rel.semLeitor.length) linhas.push('', `**Sem leitor ainda:** ${rel.semLeitor.join(', ')}`);
   const resumo = linhas.join('\n');
   console.log(resumo);
   if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, resumo + '\n');
   if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `mudou=${mudou.some(Boolean)}\n`);
-  if (rel.divergencias.length || atrasados.length) process.exitCode = 2;
+  if (rel.divergencias.length || atrasados.length || rel.atrasados.length) process.exitCode = 2;
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await principal();
