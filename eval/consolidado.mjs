@@ -98,6 +98,10 @@ P.mataMata = { idaGols: +Math.exp(VC.parametros['2022-2026'].kappa).toFixed(3), 
 // Carioca, Mineiro e Gaúcho: de 14/12/2026 (noite) a 15/12 (8h56) o clube sem série desses
 // estados levou um degrau próprio (E3, eval/estaduais_rj_mg_rs.mjs). Desde W, vale o degrau da
 // Série D, como em todo lugar; os quatro estaduais estão no ajuste.
+// Desde 15/12/2026, 10h20 (IE4, eval/paulistas_intensidade.mjs e eval/estaduais_ie4_outros.mjs,
+// aprovado pelo dono): dentro do estadual, o efeito do estado do clube da Série D e do sem série
+// entra inteiro (no nacional, pela metade). Não é número novo: o motor soma P.estado[uf] de novo.
+P.estadual = { estadoInteiro: true };
 saida.parametros2027 = P;
 console.log(`\nParâmetros para 2027 (ρ; um ajuste só com ${f.jogos} jogos de 2022–2026; já na intensidade adotada):`);
 console.log(`  degrau da divisão (A = 0): ${Object.entries(P.degrau).map(([k, v]) => `${k === 'N' ? 'sem série' : k} ${v}`).join('  ')}`);

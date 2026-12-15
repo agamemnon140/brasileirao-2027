@@ -448,7 +448,9 @@ export function gerar() {
   const competicoes = defs.map(d => {
     if (d.aguardando) return d;
     if (d.id === 'SUPER' && !super_) return { ...d, ano: 2027, aguardando: `A final da Copa do Brasil de 2026 (${finalistasCB.join(' × ')}) ainda não tem placar nos dados da CBF: o adversário do ${campeaoA} sai dela.` };
-    const gols = d.tipo === 'estadual' ? { ...d.gols, descontoSerieA: P.descontoSerieANoPaulistao } : d.gols || extras[d.id].gols;
+    // estadual: o desconto do clube da Série A e (IE4, 15/12/2026) a outra metade do efeito do estado
+    // para a Série D e o sem série; todo clube do estadual é do estado dele (A1 e A2: SP)
+    const gols = d.tipo === 'estadual' ? { ...d.gols, descontoSerieA: P.descontoSerieANoPaulistao, ...(P.estadual?.estadoInteiro ? { metadeDoEstado: P.estado[d.uf || 'SP'] } : {}) } : d.gols || extras[d.id].gols;
     return { ...d, ano: 2027, gols, ...(extras[d.id] || {}), ...(datasDasLigas[d.id] ? { datas: datasDasLigas[d.id] } : {}), ...(cal.copas[d.id] && Array.isArray(d.fases) ? { fases: fasesComCalendario(d.id, d.fases) } : {}), times: times[d.id], tabela: tabelas[d.id] || null };
   });
   // Base da visão de 2028 com os nomes daqui: as filas e ordens de 2026 vêm do app de 2026

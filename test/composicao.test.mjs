@@ -78,7 +78,7 @@ test('força de partida: a regra dá os números do fechamento', () => {
   assert.equal(rho('Capivariano'), r3(D.D + P.serieD.estreante + P.estado.SP), 'paulista estreante na Série D');
   assert.equal(rho('Juventus'), r3(D.N + P.estado.SP), 'paulista sem série nacional');
   assert.equal(D.N, D.D, 'o sem série vale o degrau da Série D');
-  assert.equal(P.paulista, undefined); assert.equal(P.estadual, undefined);
+  assert.equal(P.paulista, undefined); assert.equal(P.estadual.semSerie, undefined);
   // o estado entra pela metade na Série D e em quem não tem série
   assert.equal(+rhoDePartida({ serie: 'D', tipo: 'caiu', uf: 'AC' }, P).rho.toFixed(3), r3(D.D + P.serieD.rebaixado + P.estado.AC));
   assert.equal(+rhoDePartida({ serie: null, tipo: null, uf: 'DF' }, P).rho.toFixed(3), r3(D.N + P.estado.DF));
@@ -134,10 +134,15 @@ test('Carioca, Mineiro e Gaúcho (14/12/2026, noite): dois grupos de seis, 36 jo
     for (const t of c.times) { assert.equal(clubes[t].uf, uf, `${id}: ${t}`); assert.ok(A.has(t) !== B.has(t), `${id}: ${t} num grupo só`); }
     assert.equal(c.tabela.length, 36); assert.ok(c.tabela.every(j => A.has(j.casa) !== A.has(j.fora)), `${id}: todo jogo da 1ª fase é entre os grupos`);
     assert.equal(new Set(c.tabela.map(j => [j.casa, j.fora].sort().join('|'))).size, 36, `${id}: cada par uma vez`);
-    assert.deepEqual(c.gols, { ...comps.A1.gols }, `${id}: gols, mando e desconto do Paulistão (eval/estaduais_rj_mg_rs.mjs, E1 e E2 não passaram)`);
+    const { metadeDoEstado: m1, ...g1 } = c.gols, { metadeDoEstado: m0, ...g0 } = comps.A1.gols;
+    assert.deepEqual(g1, g0, `${id}: gols, mando e desconto do Paulistão (eval/estaduais_rj_mg_rs.mjs, E1 e E2 não passaram)`);
   }
   // gols e mando de todos os estaduais são os do ajuste conjunto (W), com o desconto da Série A
-  for (const id of ['A1', 'A2', ...Object.keys(ESTADUAIS_SIMULADOS)]) assert.deepEqual(comps[id].gols, { total: P.paulistao.total, pesoCasa: P.paulistao.pesoCasa, descontoSerieA: P.descontoSerieANoPaulistao }, id);
+  // e (IE4, 15/12) a outra metade do efeito do estado para a Série D e o sem série: o estado inteiro dentro do estadual
+  assert.deepEqual(P.estadual, { estadoInteiro: true });
+  for (const [id, uf] of [['A1', 'SP'], ['A2', 'SP'], ...Object.entries(ESTADUAIS_SIMULADOS)]) assert.deepEqual(comps[id].gols, { total: P.paulistao.total, pesoCasa: P.paulistao.pesoCasa, descontoSerieA: P.descontoSerieANoPaulistao, metadeDoEstado: P.estado[uf] }, id);
+  const ie4 = ler('eval/out/estaduais_ie4_outros.json'); assert.equal(ie4.funciona, true, 'IE4 funciona em Carioca, Mineiro e Gaúcho pela régua');
+  for (const uf of ['SP', 'RJ', 'MG', 'RS']) { const x = ie4.forcas[uf]; assert.ok(Math.max(x.D, x['D que caiu da C']) < x.C, `${uf}: a Série D fica abaixo da C dentro do estadual`); }
   // W passou pela conferência contra o que estava no ar (eval/estaduais_simples2.mjs); o desconto da Série A falhou por um fio e fica como premissa do dono
   const W = ler('eval/out/estaduais_simples2.json'), r5 = W.passos.find(x => x.rotulo === '5 desconto').r;
   assert.equal(W.vaiAoAr, true); assert.equal(r5.adota, false); assert.ok(r5.agregado.hi > 0 && r5.agregado.hi < 0.0001 && r5.melhoram === 4, 'por um fio');

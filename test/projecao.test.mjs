@@ -42,12 +42,13 @@ test('evolucao.json está em dia e a linha antiga do Paulistão é lida no forma
   // de 11/12 (fechamento refeito sem o degrau paulista da Série B), a de 14/12 (G4 de quatro anos) e
   // a de 14/12, 12h38 (o G4 sai; bônus de Flamengo e Palmeiras), a de 14/12, tarde (o mata-mata de
   // ida e volta: a final do A1 é premissa de ida e volta), a de 14/12, 14h52 (o elástico também na ida)
-  // e a de 15/12 (W: sem degrau paulista, o sem série vale a Série D, um ajuste com os quatro estaduais)
-  assert.equal(ev.A1.length, 9); assert.ok(ev.A1[0].partida.includes('paulistao-2027'));
+  // a de 15/12 (W: sem degrau paulista, o sem série vale a Série D, um ajuste com os quatro estaduais)
+  // e a de 15/12, 10h20 (IE4: o efeito do estado inteiro dentro do estadual)
+  assert.equal(ev.A1.length, 10); assert.ok(ev.A1[0].partida.includes('paulistao-2027'));
   const cols = colunasDe(comps.find(c => c.id === 'A1')), i = 1 + cols.findIndex(c => c.id === 'titulo');
   assert.equal(ev.A1[0].times.Palmeiras[i], 30.47, 'título do Palmeiras na projeção de 14/11');
   assert.equal(ev.A1.at(-1).times.Palmeiras[i], proj.competicoes.A1.linhas.find(l => l.time === 'Palmeiras').ev.titulo);
-  assert.deepEqual(previsoes.filter(x => x.competicao === 'A1').map(x => x.config?.volta ?? null), [null, null, 'por clube', 'por clube', 'por clube', 'por clube', 'por clube', 'por clube', 'por clube']);
+  assert.deepEqual(previsoes.filter(x => x.competicao === 'A1').map(x => x.config?.volta ?? null), [null, null, 'por clube', 'por clube', 'por clube', 'por clube', 'por clube', 'por clube', 'por clube', 'por clube']);
   assert.equal(previsoes.filter(x => x.competicao === 'A1').at(-1).config.mataMata.includes('nos dois jogos'), true, 'a última previsão registra o mata-mata com o elástico nos dois jogos');
   for (const id of ['CB', 'LIB', 'SULA', 'A2']) assert.equal(previsoes.filter(x => x.competicao === id).at(-1).config.volta, 'por clube', id);
   // Série A: a primeira previsão (incerteza solta) e a de 04/12, com a incerteza presa

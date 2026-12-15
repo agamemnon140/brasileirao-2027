@@ -3181,6 +3181,23 @@ A Série D não passa a C no estadual: com IE4, a força dentro do estadual da S
 é SP −0,582, RJ −0,669, MG −0,741, RS −0,712, e a do clube que caiu da C, −0,521 a −0,680; a C é
 −0,446 (sem efeito de estado) e a B −0,421. Menor folga: SP, 0,075 (o que caiu da C).
 
+### IE4 no ar (15/12, 10h20)
+
+Dono (10h20): "Sim" (aplicar IE4). Dentro do estadual, o clube da Série D e o sem série levam o efeito
+do estado inteiro; no nacional, pela metade, como antes. Sem número novo: `parametros.json` ganha
+`estadual.estadoInteiro: true` (de `eval/consolidado.mjs`); `scripts/compor2027.mjs` grava em cada
+estadual `gols.metadeDoEstado` = o estado do estadual em `P.estado` (A1 e A2 +0,129, Carioca +0,086,
+Mineiro +0,050, Gaúcho +0,064); `engine/competicoes.mjs` (`ajusteNoEstadual`) soma no jogo, junto
+com o desconto da Série A, como diferença entre os dois clubes. Não é força do clube: a força de
+partida (subaba Forças) continua a nacional.
+
+Efeito: no A1, clubes da Série D e sem série esperados nas quartas 0,81 → 1,20 (antes de W: 1,27;
+média real 2022–2026: 1,4 por ano); Portuguesa e Primavera 13 → 21%, Noroeste 23 → 32%, Juventus
+18 → 27%; títulos iguais (Palmeiras 32%). No A2, os da Série B perdem para os pequenos (Ponte Preta
+83 → 69% de classificação; Inter de Limeira 14,7 → 9,5% de título). Carioca, Mineiro, Gaúcho:
+mudanças de 2 a 6 pontos (Volta Redonda 79 → 73%, Uberlândia 83 → 80%). Séries nacionais e copas
+iguais (só os estaduais foram arquivados de novo).
+
 ## Ordem do trabalho
 
 1. Feito em 03/12: este registro e a sonda de fontes.
