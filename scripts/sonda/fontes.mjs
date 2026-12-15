@@ -228,6 +228,17 @@ async function federacoes() {
   const rsc = await ler('Ferj Série A, dados da página (RSC)', rjUrl, { ...DE_NAVEGADOR, 'RSC': '1', 'Accept': 'text/x-component' });
   if (rsc.texto) { noBruto(rsc.texto, /Bangu|Botafogo|Flamengo/); noBruto(rsc.texto, /placar|gols|score/i, 2, 400); }
   await seguir('Ferj', rj, 'https://www.fferj.com.br/');
+  // 2ª rodada: nem o HTML nem os dados RSC trazem jogos. De onde a página os busca? Todos os
+  // scripts do site, à procura de endereços absolutos e de um widget de terceiros.
+  noBruto(rj.html, /sportradar|widgets\.|sir\.|iframe/i, 3, 300);
+  const hosts = new Map();
+  for (const s of rj.scripts.map(s => new URL(s, 'https://www.fferj.com.br/')).filter(u => u.host === 'www.fferj.com.br')) {
+    const r = await ler('Ferj script (todos)', s.href, DE_NAVEGADOR);
+    for (const m of r.texto.match(/https?:\/\/[a-z0-9.-]+\.[a-z]{2,}(?:\/[^"'`\s]{0,80})?/gi) || []) {
+      const h = new URL(m).host; if (!/w3\.org|reactjs|nextjs|github|mozilla|googleapis\.com\/css|schema\.org/.test(h)) hosts.set(h, (hosts.get(h) || new Set()).add(m.slice(0, 120)));
+    }
+  }
+  for (const [h, us] of hosts) console.log(`      host citado nos scripts: ${h} | ${[...us].slice(0, 3).join(' | ')}`);
 
   console.log('\n--- FMF (MG) ---');
   await pagina('FMF Módulo I', 'https://fmf.com.br/Competicoes/ProxJogos.aspx?d=1', [/RODADA 1\b/i, /RODADA 6\b/i]);
@@ -306,7 +317,15 @@ async function terceiros() {
   ];
   for (const [rot, slug, datas] of janelas) {
     const r = await ler(rot, `${espn}/sports/soccer/${slug}/scoreboard?dates=${datas}&limit=500`, DE_NAVEGADOR);
-    if (r.texto) console.log(resumoEspn(r.texto));
+    if (r.texto) console.log(r.status === 200 ? resumoEspn(r.texto) : '    ' + amostra(r.texto, 200));
+  }
+  // Em 14/12/2026 a consulta acima voltou 400 em todas as ligas (também na Libertadores): o
+  // formato está errado. Variações da consulta, no Carioca e no Mineiro de 2026.
+  for (const slug of ['bra.camp.carioca', 'bra.camp.mineiro']) {
+    for (const q of ['dates=20260125', 'dates=20260110-20260131', 'dates=20260110-20260310', 'dates=2026', 'dates=20260125&limit=100', '']) {
+      const r = await ler(`ESPN ${slug} ?${q || '(sem parâmetro)'}`, `${espn}/sports/soccer/${slug}/scoreboard${q ? '?' + q : ''}`, DE_NAVEGADOR);
+      if (r.texto) console.log(r.status === 200 ? resumoEspn(r.texto) : '    ' + amostra(r.texto, 200));
+    }
   }
 
   for (const [rot, pag] of [['ge Paulistão A1', 'https://ge.globo.com/sp/futebol/campeonato-paulista/'], ['ge Paulistão A2', 'https://ge.globo.com/sp/futebol/campeonato-paulista-serie-a2/']]) {
