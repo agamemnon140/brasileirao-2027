@@ -307,25 +307,24 @@ async function terceiros() {
     console.log(`    ${todas.length} ligas; de interesse: ${alvo.length}`);
     alvo.slice(0, 40).forEach(l => console.log('      ' + amostra(JSON.stringify(l), 220)));
   } else if (ligas.texto) console.log('    ' + amostra(ligas.texto, 200));
+  // Em 14/12/2026 a consulta com intervalo (dates=AAAAMMDD-AAAAMMDD) voltou 400 em todas as
+  // ligas, Libertadores incluída: era esse o "erro de formato" de 03/12. Ano inteiro
+  // (dates=AAAA) e dia único (dates=AAAAMMDD) respondem; sem parâmetro, a próxima rodada.
   const janelas = [
-    ['ESPN Paulistão A1 2026', 'bra.camp.paulista', '20260110-20260310'],
-    ['ESPN Carioca 2026', 'bra.camp.carioca', '20260110-20260310'],
-    ['ESPN Mineiro 2026', 'bra.camp.mineiro', '20260110-20260310'],
-    ['ESPN Gaúcho 2026', 'bra.camp.gaucho', '20260110-20260310'],
-    ['ESPN Libertadores 2026, grupos', 'conmebol.libertadores', '20260401-20260531'],
-    ['ESPN Sul-Americana 2026, grupos', 'conmebol.sudamericana', '20260401-20260531'],
+    ['ESPN Paulistão A1 2026', 'bra.camp.paulista', '2026'],
+    ['ESPN Carioca 2026', 'bra.camp.carioca', '2026'],
+    ['ESPN Mineiro 2026', 'bra.camp.mineiro', '2026'],
+    ['ESPN Gaúcho 2026', 'bra.camp.gaucho', '2026'],
+    ['ESPN Libertadores 2026', 'conmebol.libertadores', '2026'],
+    ['ESPN Sul-Americana 2026', 'conmebol.sudamericana', '2026'],
   ];
   for (const [rot, slug, datas] of janelas) {
-    const r = await ler(rot, `${espn}/sports/soccer/${slug}/scoreboard?dates=${datas}&limit=500`, DE_NAVEGADOR);
+    const r = await ler(rot, `${espn}/sports/soccer/${slug}/scoreboard?dates=${datas}`, DE_NAVEGADOR);
     if (r.texto) console.log(r.status === 200 ? resumoEspn(r.texto) : '    ' + amostra(r.texto, 200));
   }
-  // Em 14/12/2026 a consulta acima voltou 400 em todas as ligas (também na Libertadores): o
-  // formato está errado. Variações da consulta, no Carioca e no Mineiro de 2026.
-  for (const slug of ['bra.camp.carioca', 'bra.camp.mineiro']) {
-    for (const q of ['dates=20260125', 'dates=20260110-20260131', 'dates=20260110-20260310', 'dates=2026', 'dates=20260125&limit=100', '']) {
-      const r = await ler(`ESPN ${slug} ?${q || '(sem parâmetro)'}`, `${espn}/sports/soccer/${slug}/scoreboard${q ? '?' + q : ''}`, DE_NAVEGADOR);
-      if (r.texto) console.log(r.status === 200 ? resumoEspn(r.texto) : '    ' + amostra(r.texto, 200));
-    }
+  for (const slug of ['bra.camp.paulista', 'bra.camp.carioca', 'bra.camp.mineiro', 'bra.camp.gaucho']) {
+    const r = await ler(`ESPN ${slug} (próxima rodada)`, `${espn}/sports/soccer/${slug}/scoreboard`, DE_NAVEGADOR);
+    if (r.texto) console.log(r.status === 200 ? resumoEspn(r.texto) : '    ' + amostra(r.texto, 200));
   }
 
   for (const [rot, pag] of [['ge Paulistão A1', 'https://ge.globo.com/sp/futebol/campeonato-paulista/'], ['ge Paulistão A2', 'https://ge.globo.com/sp/futebol/campeonato-paulista-serie-a2/']]) {
