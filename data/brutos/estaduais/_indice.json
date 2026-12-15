@@ -1,0 +1,185 @@
+{
+ "coletadoEm": "2026-12-15T02:36:18.702Z",
+ "itens": [
+  {
+   "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.camp.carioca/scoreboard?dates=2021",
+   "status": 200,
+   "tipo": "application/json;charset=UTF-8",
+   "bytes": 667000,
+   "ms": 615,
+   "arquivo": "site.api.espn.com_apis_site_v2_sports_soccer_bra.camp.carioca_scoreboard_dates_2021.json",
+   "final": "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.camp.carioca/scoreboard?dates=2021"
+  },
+  {
+   "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.camp.carioca/scoreboard?dates=2022",
+   "status": 200,
+   "tipo": "application/json;charset=UTF-8",
+   "bytes": 663004,
+   "ms": 379,
+   "arquivo": "site.api.espn.com_apis_site_v2_sports_soccer_bra.camp.carioca_scoreboard_dates_2022.json",
+   "final": "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.camp.carioca/scoreboard?dates=2022"
+  },
+  {
+   "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.camp.carioca/scoreboard?dates=2023",
+   "status": 200,
+   "tipo": "application/json;charset=UTF-8",
+   "bytes": 675639,
+   "ms": 363,
+   "arquivo": "site.api.espn.com_apis_site_v2_sports_soccer_bra.camp.carioca_scoreboard_dates_2023.json",
+   "final": "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.camp.carioca/scoreboard?dates=2023"
+  },
+  {
+   "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.camp.carioca/scoreboard?dates=2024",
+   "status": 200,
+   "tipo": "application/json;charset=UTF-8",
+   "bytes": 853601,
+   "ms": 355,
+   "arquivo": "site.api.espn.com_apis_site_v2_sports_soccer_bra.camp.carioca_scoreboard_dates_2024.json",
+   "final": "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.camp.carioca/scoreboard?dates=2024"
+  },
+  {
+   "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.camp.carioca/scoreboard?dates=2025",
+   "status": 200,
+   "tipo": "application/json;charset=UTF-8",
+   "bytes": 837029,
+   "ms": 328,
+   "arquivo": "site.api.espn.com_apis_site_v2_sports_soccer_bra.camp.carioca_scoreboard_dates_2025.json",
+   "final": "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.camp.carioca/scoreboard?dates=2025"
+  },
+  {
+   "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.camp.mineiro/scoreboard?dates=2021",
+   "status": 200,
+   "tipo": "application/json;charset=UTF-8",
+   "bytes": 657205,
+   "ms": 679,
+   "arquivo": "site.api.espn.com_apis_site_v2_sports_soccer_bra.camp.mineiro_scoreboard_dates_2021.json",
+   "final": "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.camp.mineiro/scoreboard?dates=2021"
+  },
+  {
+   "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.camp.mineiro/scoreboard?dates=2022",
+   "status": 200,
+   "tipo": "application/json;charset=UTF-8",
+   "bytes": 735703,
+   "ms": 380,
+   "arquivo": "site.api.espn.com_apis_site_v2_sports_soccer_bra.camp.mineiro_scoreboard_dates_2022.json",
+   "final": "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.camp.mineiro/scoreboard?dates=2022"
+  },
+  {
+   "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.camp.mineiro/scoreboard?dates=2023",
+   "status": 200,
+   "tipo": "application/json;charset=UTF-8",
+   "bytes": 649658,
+   "ms": 339,
+   "arquivo": "site.api.espn.com_apis_site_v2_sports_soccer_bra.camp.mineiro_scoreboard_dates_2023.json",
+   "final": "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.camp.mineiro/scoreboard?dates=2023"
+  },
+  {
+   "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.camp.mineiro/scoreboard?dates=2024",
+   "status": 200,
+   "tipo": "application/json;charset=UTF-8",
+   "bytes": 646684,
+   "ms": 333,
+   "arquivo": "site.api.espn.com_apis_site_v2_sports_soccer_bra.camp.mineiro_scoreboard_dates_2024.json",
+   "final": "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.camp.mineiro/scoreboard?dates=2024"
+  },
+  {
+   "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.camp.mineiro/scoreboard?dates=2025",
+   "status": 200,
+   "tipo": "application/json;charset=UTF-8",
+   "bytes": 598293,
+   "ms": 370,
+   "arquivo": "site.api.espn.com_apis_site_v2_sports_soccer_bra.camp.mineiro_scoreboard_dates_2025.json",
+   "final": "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.camp.mineiro/scoreboard?dates=2025"
+  },
+  {
+   "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.camp.gaucho/scoreboard?dates=2021",
+   "status": 200,
+   "tipo": "application/json;charset=UTF-8",
+   "bytes": 508209,
+   "ms": 375,
+   "arquivo": "site.api.espn.com_apis_site_v2_sports_soccer_bra.camp.gaucho_scoreboard_dates_2021.json",
+   "final": "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.camp.gaucho/scoreboard?dates=2021"
+  },
+  {
+   "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.camp.gaucho/scoreboard?dates=2022",
+   "status": 200,
+   "tipo": "application/json;charset=UTF-8",
+   "bytes": 507696,
+   "ms": 340,
+   "arquivo": "site.api.espn.com_apis_site_v2_sports_soccer_bra.camp.gaucho_scoreboard_dates_2022.json",
+   "final": "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.camp.gaucho/scoreboard?dates=2022"
+  },
+  {
+   "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.camp.gaucho/scoreboard?dates=2023",
+   "status": 200,
+   "tipo": "application/json;charset=UTF-8",
+   "bytes": 532642,
+   "ms": 313,
+   "arquivo": "site.api.espn.com_apis_site_v2_sports_soccer_bra.camp.gaucho_scoreboard_dates_2023.json",
+   "final": "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.camp.gaucho/scoreboard?dates=2023"
+  },
+  {
+   "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.camp.gaucho/scoreboard?dates=2024",
+   "status": 200,
+   "tipo": "application/json;charset=UTF-8",
+   "bytes": 763117,
+   "ms": 388,
+   "arquivo": "site.api.espn.com_apis_site_v2_sports_soccer_bra.camp.gaucho_scoreboard_dates_2024.json",
+   "final": "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.camp.gaucho/scoreboard?dates=2024"
+  },
+  {
+   "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.camp.gaucho/scoreboard?dates=2025",
+   "status": 200,
+   "tipo": "application/json;charset=UTF-8",
+   "bytes": 731014,
+   "ms": 298,
+   "arquivo": "site.api.espn.com_apis_site_v2_sports_soccer_bra.camp.gaucho_scoreboard_dates_2025.json",
+   "final": "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.camp.gaucho/scoreboard?dates=2025"
+  },
+  {
+   "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.camp.paulista/scoreboard?dates=2021",
+   "status": 200,
+   "tipo": "application/json;charset=UTF-8",
+   "bytes": 947239,
+   "ms": 459,
+   "arquivo": "site.api.espn.com_apis_site_v2_sports_soccer_bra.camp.paulista_scoreboard_dates_2021.json",
+   "final": "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.camp.paulista/scoreboard?dates=2021"
+  },
+  {
+   "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.camp.paulista/scoreboard?dates=2022",
+   "status": 200,
+   "tipo": "application/json;charset=UTF-8",
+   "bytes": 983685,
+   "ms": 366,
+   "arquivo": "site.api.espn.com_apis_site_v2_sports_soccer_bra.camp.paulista_scoreboard_dates_2022.json",
+   "final": "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.camp.paulista/scoreboard?dates=2022"
+  },
+  {
+   "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.camp.paulista/scoreboard?dates=2023",
+   "status": 200,
+   "tipo": "application/json;charset=UTF-8",
+   "bytes": 1022124,
+   "ms": 435,
+   "arquivo": "site.api.espn.com_apis_site_v2_sports_soccer_bra.camp.paulista_scoreboard_dates_2023.json",
+   "final": "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.camp.paulista/scoreboard?dates=2023"
+  },
+  {
+   "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.camp.paulista/scoreboard?dates=2024",
+   "status": 200,
+   "tipo": "application/json;charset=UTF-8",
+   "bytes": 1030231,
+   "ms": 397,
+   "arquivo": "site.api.espn.com_apis_site_v2_sports_soccer_bra.camp.paulista_scoreboard_dates_2024.json",
+   "final": "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.camp.paulista/scoreboard?dates=2024"
+  },
+  {
+   "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.camp.paulista/scoreboard?dates=2025",
+   "status": 200,
+   "tipo": "application/json;charset=UTF-8",
+   "bytes": 1021033,
+   "ms": 310,
+   "arquivo": "site.api.espn.com_apis_site_v2_sports_soccer_bra.camp.paulista_scoreboard_dates_2025.json",
+   "final": "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.camp.paulista/scoreboard?dates=2025"
+  }
+ ]
+}
