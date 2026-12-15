@@ -1,0 +1,340 @@
+{
+ "anos": [
+  {
+   "id": 126,
+   "year": 2024
+  }
+ ],
+ "campeonatos": [
+  {
+   "id": 389,
+   "championship": "Cearense",
+   "regulation": "",
+   "category": {
+    "id": 1,
+    "category": "Série A",
+    "professional": "1",
+    "order": 2
+   },
+   "year": {
+    "id": 126,
+    "year": null
+   },
+   "start": "1900-01-01",
+   "maxSubstitutions": 3,
+   "totalRelated": 18,
+   "abbreviation": null,
+   "gamesResults": 1,
+   "photo": "adm/campeonatos/escudos/logo_389.png",
+   "parentChampionship": null
+  },
+  {
+   "id": 390,
+   "championship": "Cearense",
+   "regulation": "",
+   "category": {
+    "id": 2,
+    "category": "Série B",
+    "professional": "1",
+    "order": 3
+   },
+   "year": {
+    "id": 126,
+    "year": null
+   },
+   "start": "2024-02-18",
+   "maxSubstitutions": 3,
+   "totalRelated": 18,
+   "abbreviation": null,
+   "gamesResults": 1,
+   "photo": "adm/campeonatos/escudos/logo_390.png",
+   "parentChampionship": null
+  },
+  {
+   "id": 392,
+   "championship": "Cearense",
+   "regulation": "",
+   "category": {
+    "id": 13,
+    "category": "Masculino Sub/17",
+    "professional": "",
+    "order": 9
+   },
+   "year": {
+    "id": 126,
+    "year": null
+   },
+   "start": "1900-01-01",
+   "maxSubstitutions": 3,
+   "totalRelated": 18,
+   "abbreviation": null,
+   "gamesResults": 1,
+   "photo": "adm/campeonatos/escudos/logo_392.png",
+   "parentChampionship": null
+  },
+  {
+   "id": 393,
+   "championship": "Cearense ",
+   "regulation": "",
+   "category": {
+    "id": 3,
+    "category": "Série C",
+    "professional": "1",
+    "order": 4
+   },
+   "year": {
+    "id": 126,
+    "year": null
+   },
+   "start": "2024-06-15",
+   "maxSubstitutions": 3,
+   "totalRelated": 18,
+   "abbreviation": null,
+   "gamesResults": 1,
+   "photo": "adm/campeonatos/escudos/logo_393.png",
+   "parentChampionship": null
+  },
+  {
+   "id": 394,
+   "championship": "Cearense ",
+   "regulation": "",
+   "category": {
+    "id": 15,
+    "category": "Masculino Sub/20",
+    "professional": "",
+    "order": 8
+   },
+   "year": {
+    "id": 126,
+    "year": null
+   },
+   "start": "2024-06-01",
+   "maxSubstitutions": 3,
+   "totalRelated": 18,
+   "abbreviation": null,
+   "gamesResults": 1,
+   "photo": "adm/campeonatos/escudos/logo_394.png",
+   "parentChampionship": null
+  },
+  {
+   "id": 395,
+   "championship": "Cearense",
+   "regulation": "",
+   "category": {
+    "id": 35,
+    "category": "Feminino Sub/17",
+    "professional": "",
+    "order": 31
+   },
+   "year": {
+    "id": 126,
+    "year": null
+   },
+   "start": "1900-01-01",
+   "maxSubstitutions": 3,
+   "totalRelated": 18,
+   "abbreviation": null,
+   "gamesResults": 1,
+   "photo": "adm/campeonatos/escudos/logo_395.png",
+   "parentChampionship": null
+  },
+  {
+   "id": 396,
+   "championship": "Copa",
+   "regulation": "",
+   "category": {
+    "id": 33,
+    "category": "Manjadinho Sub/11",
+    "professional": "",
+    "order": 29
+   },
+   "year": {
+    "id": 126,
+    "year": null
+   },
+   "start": "2024-06-09",
+   "maxSubstitutions": 3,
+   "totalRelated": 18,
+   "abbreviation": null,
+   "gamesResults": 0,
+   "photo": "adm/campeonatos/escudos/logo_396.png",
+   "parentChampionship": null
+  },
+  {
+   "id": 397,
+   "championship": "Copa",
+   "regulation": "",
+   "category": {
+    "id": 34,
+    "category": "Manjadinho Sub/14",
+    "professional": "",
+    "order": 30
+   },
+   "year": {
+    "id": 126,
+    "year": null
+   },
+   "start": "2024-06-09",
+   "maxSubstitutions": 3,
+   "totalRelated": 18,
+   "abbreviation": null,
+   "gamesResults": 0,
+   "photo": "adm/campeonatos/escudos/logo_397.png",
+   "parentChampionship": null
+  },
+  {
+   "id": 398,
+   "championship": "Copa",
+   "regulation": "",
+   "category": {
+    "id": 36,
+    "category": "Manjadinho Fem. Sub/15-Capital",
+    "professional": "",
+    "order": 32
+   },
+   "year": {
+    "id": 126,
+    "year": null
+   },
+   "start": "2024-06-10",
+   "maxSubstitutions": 3,
+   "totalRelated": 18,
+   "abbreviation": null,
+   "gamesResults": 0,
+   "photo": "adm/campeonatos/escudos/logo_398.png",
+   "parentChampionship": 399
+  },
+  {
+   "id": 399,
+   "championship": "Copa",
+   "regulation": "",
+   "category": {
+    "id": 36,
+    "category": "Manjadinho Fem. Sub/15-Capital",
+    "professional": "",
+    "order": 32
+   },
+   "year": {
+    "id": 126,
+    "year": null
+   },
+   "start": "2024-07-09",
+   "maxSubstitutions": 3,
+   "totalRelated": 18,
+   "abbreviation": null,
+   "gamesResults": 0,
+   "photo": null,
+   "parentChampionship": null
+  },
+  {
+   "id": 400,
+   "championship": "Cearense",
+   "regulation": "",
+   "category": {
+    "id": 12,
+    "category": "Masculino Sub/13",
+    "professional": "",
+    "order": 11
+   },
+   "year": {
+    "id": 126,
+    "year": null
+   },
+   "start": "2024-08-24",
+   "maxSubstitutions": 3,
+   "totalRelated": 18,
+   "abbreviation": null,
+   "gamesResults": 0,
+   "photo": "adm/campeonatos/escudos/logo_400.png",
+   "parentChampionship": null
+  },
+  {
+   "id": 401,
+   "championship": "Cearense",
+   "regulation": "",
+   "category": {
+    "id": 14,
+    "category": "Masculino Sub/15",
+    "professional": "",
+    "order": 10
+   },
+   "year": {
+    "id": 126,
+    "year": null
+   },
+   "start": "2024-10-09",
+   "maxSubstitutions": 3,
+   "totalRelated": 18,
+   "abbreviation": null,
+   "gamesResults": 0,
+   "photo": "adm/campeonatos/escudos/logo_401.png",
+   "parentChampionship": null
+  },
+  {
+   "id": 402,
+   "championship": "Taça",
+   "regulation": "",
+   "category": {
+    "id": 10,
+    "category": "Fares Lopes - SeguroBet",
+    "professional": "1",
+    "order": 6
+   },
+   "year": {
+    "id": 126,
+    "year": null
+   },
+   "start": "2024-11-02",
+   "maxSubstitutions": 3,
+   "totalRelated": 18,
+   "abbreviation": null,
+   "gamesResults": 0,
+   "photo": "adm/campeonatos/escudos/logo_402.png",
+   "parentChampionship": null
+  },
+  {
+   "id": 403,
+   "championship": "Cearense",
+   "regulation": "",
+   "category": {
+    "id": 6,
+    "category": "Feminino ",
+    "professional": "",
+    "order": 12
+   },
+   "year": {
+    "id": 126,
+    "year": null
+   },
+   "start": "2024-10-26",
+   "maxSubstitutions": 3,
+   "totalRelated": 18,
+   "abbreviation": null,
+   "gamesResults": 0,
+   "photo": "adm/campeonatos/escudos/logo_403.png",
+   "parentChampionship": null
+  },
+  {
+   "id": 404,
+   "championship": "Torneio de Desenvolvimento do Futebol Feminino Sub 16",
+   "regulation": "",
+   "category": {
+    "id": 6,
+    "category": "Feminino ",
+    "professional": "",
+    "order": 12
+   },
+   "year": {
+    "id": 126,
+    "year": null
+   },
+   "start": "2024-12-04",
+   "maxSubstitutions": 3,
+   "totalRelated": 18,
+   "abbreviation": null,
+   "gamesResults": 0,
+   "photo": "adm/campeonatos/escudos/logo_404.png",
+   "parentChampionship": null
+  }
+ ]
+}

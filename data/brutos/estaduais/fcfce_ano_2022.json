@@ -1,0 +1,208 @@
+{
+ "anos": [
+  {
+   "id": 124,
+   "year": 2022
+  }
+ ],
+ "campeonatos": [
+  {
+   "id": 367,
+   "championship": "Cearense",
+   "regulation": "",
+   "category": {
+    "id": 31,
+    "category": "1XBET",
+    "professional": "1",
+    "order": 27
+   },
+   "year": {
+    "id": 124,
+    "year": null
+   },
+   "start": "2022-01-09",
+   "maxSubstitutions": 3,
+   "totalRelated": 18,
+   "abbreviation": null,
+   "gamesResults": 0,
+   "photo": null,
+   "parentChampionship": null
+  },
+  {
+   "id": 368,
+   "championship": "Cearense ",
+   "regulation": "",
+   "category": {
+    "id": 2,
+    "category": "Série B",
+    "professional": "1",
+    "order": 3
+   },
+   "year": {
+    "id": 124,
+    "year": null
+   },
+   "start": "2022-05-08",
+   "maxSubstitutions": 3,
+   "totalRelated": 18,
+   "abbreviation": null,
+   "gamesResults": 0,
+   "photo": null,
+   "parentChampionship": null
+  },
+  {
+   "id": 369,
+   "championship": "Cearense ",
+   "regulation": "",
+   "category": {
+    "id": 13,
+    "category": "Masculino Sub/17",
+    "professional": "",
+    "order": 9
+   },
+   "year": {
+    "id": 124,
+    "year": null
+   },
+   "start": "2022-04-30",
+   "maxSubstitutions": 3,
+   "totalRelated": 18,
+   "abbreviation": null,
+   "gamesResults": 0,
+   "photo": null,
+   "parentChampionship": null
+  },
+  {
+   "id": 370,
+   "championship": "Cearense ",
+   "regulation": "",
+   "category": {
+    "id": 15,
+    "category": "Masculino Sub/20",
+    "professional": "",
+    "order": 8
+   },
+   "year": {
+    "id": 124,
+    "year": null
+   },
+   "start": "1900-01-01",
+   "maxSubstitutions": 3,
+   "totalRelated": 18,
+   "abbreviation": null,
+   "gamesResults": 0,
+   "photo": null,
+   "parentChampionship": null
+  },
+  {
+   "id": 371,
+   "championship": "Cearense ",
+   "regulation": "",
+   "category": {
+    "id": 3,
+    "category": "Série C",
+    "professional": "1",
+    "order": 4
+   },
+   "year": {
+    "id": 124,
+    "year": null
+   },
+   "start": "2022-10-18",
+   "maxSubstitutions": 3,
+   "totalRelated": 18,
+   "abbreviation": null,
+   "gamesResults": 0,
+   "photo": null,
+   "parentChampionship": null
+  },
+  {
+   "id": 372,
+   "championship": "Taça ",
+   "regulation": "",
+   "category": {
+    "id": 10,
+    "category": "Fares Lopes - SeguroBet",
+    "professional": "1",
+    "order": 6
+   },
+   "year": {
+    "id": 124,
+    "year": null
+   },
+   "start": "2022-09-28",
+   "maxSubstitutions": 3,
+   "totalRelated": 18,
+   "abbreviation": null,
+   "gamesResults": 0,
+   "photo": null,
+   "parentChampionship": null
+  },
+  {
+   "id": 373,
+   "championship": "Cearense",
+   "regulation": "",
+   "category": {
+    "id": 14,
+    "category": "Masculino Sub/15",
+    "professional": "",
+    "order": 10
+   },
+   "year": {
+    "id": 124,
+    "year": null
+   },
+   "start": "2022-09-03",
+   "maxSubstitutions": 3,
+   "totalRelated": 18,
+   "abbreviation": null,
+   "gamesResults": 0,
+   "photo": null,
+   "parentChampionship": null
+  },
+  {
+   "id": 374,
+   "championship": "Cearense",
+   "regulation": "",
+   "category": {
+    "id": 6,
+    "category": "Feminino ",
+    "professional": "",
+    "order": 12
+   },
+   "year": {
+    "id": 124,
+    "year": null
+   },
+   "start": "2022-09-24",
+   "maxSubstitutions": 3,
+   "totalRelated": 18,
+   "abbreviation": null,
+   "gamesResults": 0,
+   "photo": null,
+   "parentChampionship": null
+  },
+  {
+   "id": 375,
+   "championship": "Copa Cearense",
+   "regulation": "",
+   "category": {
+    "id": 12,
+    "category": "Masculino Sub/13",
+    "professional": "",
+    "order": 11
+   },
+   "year": {
+    "id": 124,
+    "year": null
+   },
+   "start": "2022-10-08",
+   "maxSubstitutions": 3,
+   "totalRelated": 18,
+   "abbreviation": null,
+   "gamesResults": 0,
+   "photo": null,
+   "parentChampionship": null
+  }
+ ]
+}
