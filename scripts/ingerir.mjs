@@ -24,7 +24,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { COMPETICOES, lerFonte } from './ingestao/fontes.mjs';
-import { tradutor } from './ingestao/nomes.mjs';
+import { tradutor, tradutorPorChave } from './ingestao/nomes.mjs';
+import { NOMES } from './compor2027.mjs';
 import { juntar } from './ingestao/juntar.mjs';
 import { oQueLer, hojeEmSaoPaulo, entradasDoPorteiro } from './porteiro.mjs';
 
@@ -36,12 +37,15 @@ const chave = g => `${g.comp}|${g.casa}|${g.fora}|${g.fase && g.fase !== 'liga' 
 
 // Põe os jogos confirmados de uma competição na lista guardada. Devolve { jogos, novos, conflitos }.
 // tabela: a da competição (dá a rodada). Jogo guardado com outro placar não muda: é conflito.
-export function aplicar(guardados, comp, confirmados, tabela = []) {
+export function aplicar(guardados, comp, confirmados, tabela = [], dia = null) {
   const porChave = new Map(guardados.map(g => [chave(g), g])), novos = [], conflitos = [];
   for (const c of confirmados) {
     const fase = c.fase && c.fase !== 'liga' ? c.fase : undefined;
-    const rodada = fase ? undefined : (tabela.find(t => t.casa === c.casa && t.fora === c.fora) || {}).rodada;
-    const g = { comp, casa: c.casa, fora: c.fora, gc: c.gc, gf: c.gf, data: c.data, ...(rodada ? { rodada } : {}), ...(fase ? { fase } : {}),
+    const naTabela = tabela.find(t => t.casa === c.casa && t.fora === c.fora && (!t.fase || t.fase === (fase || 'liga') || !fase));
+    const rodada = naTabela && (!fase || naTabela.fase === fase) ? naTabela.rodada : undefined, data = c.data || (naTabela && naTabela.data) || null;
+    // só jogo de dia que já passou (a fonte pode mostrar o placar parcial de um jogo em andamento)
+    if (dia && (!data || data >= dia)) continue;
+    const g = { comp, casa: c.casa, fora: c.fora, gc: c.gc, gf: c.gf, data, ...(rodada ? { rodada } : {}), ...(fase ? { fase } : {}),
       ...(c.penC !== undefined && c.penC !== null ? { penC: c.penC, penF: c.penF } : {}), fontes: c.fontes };
     const velho = porChave.get(chave(g));
     if (velho && velho.gc !== null && velho.gf !== null) {
@@ -56,21 +60,33 @@ export function aplicar(guardados, comp, confirmados, tabela = []) {
 }
 
 // Uma competição: lê as fontes, traduz os nomes, junta. Devolve o resultado da junção e o que
-// não deu para ler. buscar: injeção para os testes (padrão: fetch).
-export async function lerCompeticao(id, participantes, ano = 2027, buscar) {
-  const cfg = COMPETICOES[id], t = tradutor(participantes), porFonte = {}, problemas = [];
+// não deu para ler. Copa (cfg.chave): o jogo é procurado na chave sorteada (tabela), que dá os
+// nomes, a fase e a rodada; jogo fora da chave só é contado. buscar: injeção para os testes.
+export async function lerCompeticao(id, participantes, ano = 2027, buscar, tabela = []) {
+  const cfg = COMPETICOES[id], porFonte = {}, problemas = [];
+  let foraDaChave = 0;
+  const t = cfg.chave ? null : tradutor(participantes);
+  const naChave = cfg.chave ? tradutorPorChave(tabela, { porIdCbf: NOMES, nomeNaCbf: nomeNaCbf() }) : null;
   for (const f of cfg.fontes) {
     const r = await lerFonte(f, ano, buscar);
     if (r.erro) { problemas.push({ comp: id, fonte: r.fonte, erro: r.erro }); continue; }
     porFonte[r.fonte] = [];
     for (const j of r.jogos) {
+      if (naChave) {
+        const x = naChave(j);
+        if (x.foraDaChave) { foraDaChave++; continue; }
+        if (x.erro) { problemas.push({ comp: id, fonte: r.fonte, erro: x.erro }); continue; }
+        porFonte[r.fonte].push({ ...j, casa: x.jogo.casa, fora: x.jogo.fora, fase: x.jogo.fase || 'liga', data: j.data || x.jogo.data });
+        continue;
+      }
       const a = t(j.casa), b = t(j.fora);
       if (a.erro || b.erro) { problemas.push({ comp: id, fonte: r.fonte, erro: a.erro || b.erro }); continue; }
       porFonte[r.fonte].push({ ...j, casa: a.nome, fora: b.nome });
     }
   }
-  return { ...juntar(porFonte, { minimo: cfg.minimo }), problemas, fontesLidas: Object.keys(porFonte) };
+  return { ...juntar(porFonte, { minimo: cfg.minimo }), problemas, foraDaChave, fontesLidas: Object.keys(porFonte) };
 }
+const nomeNaCbf = () => JSON.parse(fs.readFileSync(path.join(RAIZ, 'data/2027/fontes/copa_do_brasil_2027.json'), 'utf8')).nomeNaCbf || {};
 
 const ler = rel => JSON.parse(fs.readFileSync(path.join(RAIZ, rel), 'utf8'));
 const gravarSeMudou = (rel, obj) => {
@@ -91,7 +107,8 @@ async function principal() {
     if (!COMPETICOES[id]) { rel.semLeitor.push(id); continue; }
     const cfg = COMPETICOES[id], noApp = C.find(c => c.id === id);
     const participantes = noApp ? noApp.times : E.competicoes[id].participantes, tabela = noApp ? noApp.tabela || [] : E.competicoes[id].tabela;
-    const r = await lerCompeticao(id, participantes);
+    const r = await lerCompeticao(id, participantes, 2027, undefined, tabela);
+    if (r.foraDaChave) rel.lidas.push({ comp: id, foraDaChave: r.foraDaChave });
     rel.lidas.push({ comp: id, fontes: r.fontesLidas });
     rel.problemas.push(...r.problemas);
     rel.divergencias.push(...r.divergencias.map(d => ({ comp: id, ...d })));
@@ -100,10 +117,12 @@ async function principal() {
       rel.aguardando.push({ comp: id, ...a, minimo: cfg.minimo, desde: desdeAntes.get(k) || dia });
     }
     const alvo = cfg.destino === 'resultados' ? R : E;
-    const ap = aplicar(alvo.jogos, id, r.gravar, tabela);
+    const ap = aplicar(alvo.jogos, id, r.gravar, tabela, dia);
     alvo.jogos = ap.jogos; rel.gravados += ap.novos.length;
     rel.divergencias.push(...ap.conflitos.map(c => ({ comp: id, casa: c.casa, fora: c.fora, data: c.data, fase: c.fase || 'liga', detalhe: `guardado ${c.guardado}; fontes ${c.gc}-${c.gf} (${c.fontes.join(', ')})` })));
-    // agenda: jogo com data que as fontes listam e a tabela não tem (o mata-mata, quando marcado)
+    // agenda: jogo com data que as fontes listam e a tabela não tem (o mata-mata, quando marcado).
+    // Nas copas a chave é do app (entra quando a CBF sorteia): nada de agenda.
+    if (cfg.chave) continue;
     const naTabela = new Set(tabela.map(t => `${t.casa}|${t.fora}`));
     const outros = (E.agenda || []).filter(a => a.comp !== id);
     const novos = r.agenda.filter(a => a.fase !== 'liga' || !naTabela.has(`${a.casa}|${a.fora}`)).map(a => ({ comp: id, casa: a.casa, fora: a.fora, data: a.data, fase: a.fase }));
@@ -115,7 +134,9 @@ async function principal() {
   if (estavel(rel) !== estavel(anterior)) gravarSeMudou(ARQ.relatorio, rel);
 
   const atrasados = rel.aguardando.filter(a => dias(a.desde, dia) > 2);
-  const linhas = [`## Ingestão de ${dia}`, '', `Lidas: ${rel.lidas.map(l => `${l.comp} (${l.fontes.join(' + ') || 'nenhuma fonte'})`).join(', ') || 'nenhuma'}. Jogos novos gravados: ${rel.gravados}.`];
+  const lidas = rel.lidas.filter(l => l.fontes), fora = rel.lidas.filter(l => l.foraDaChave);
+  const linhas = [`## Ingestão de ${dia}`, '', `Lidas: ${lidas.map(l => `${l.comp} (${l.fontes.join(' + ') || 'nenhuma fonte'})`).join(', ') || 'nenhuma'}. Jogos novos gravados: ${rel.gravados}.`];
+  if (fora.length) linhas.push('', `Jogos fora da chave sorteada no app (entram quando a fase for sorteada e posta no app): ${fora.map(l => `${l.comp} ${l.foraDaChave}`).join(', ')}.`);
   if (rel.divergencias.length) linhas.push('', '**Divergências (nada entra até resolver):**', ...rel.divergencias.map(d => `- ${d.comp} ${d.data} ${d.casa} × ${d.fora} (${d.fase}): ${d.detalhe}`));
   if (rel.aguardando.length) linhas.push('', '**À espera de mais uma fonte:**', ...rel.aguardando.map(a => `- ${a.comp} ${a.data} ${a.casa} × ${a.fora}: ${a.detalhe} (desde ${a.desde})`));
   if (rel.problemas.length) linhas.push('', '**Fontes e nomes:**', ...[...new Set(rel.problemas.map(p => `- ${p.comp} ${p.fonte}: ${p.erro}`))]);

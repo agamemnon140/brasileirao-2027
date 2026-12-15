@@ -60,3 +60,21 @@ export function tradutor(participantes) {
     return { erro: `"${nome}" (forma reduzida "${k}") não é participante reconhecido` };
   };
 }
+
+// Copa do Brasil: cada jogo da fonte é procurado na chave já sorteada (a tabela da copa no app), e
+// o par decide o nome. Entre 128 clubes há formas reduzidas repetidas (Atlético-MG e Atlético-GO
+// são "atletico"), mas dentro de um par não. Um nome bate com o do repositório por igualdade, pelo
+// id da CBF (NOMES de scripts/compor2027.mjs), pelo nome que a CBF usa (nomeNaCbf), pela forma
+// reduzida ou pelos APELIDOS. Devolve { jogo da tabela } ou { erro, foraDaChave }.
+export function tradutorPorChave(tabela, { porIdCbf = {}, nomeNaCbf = {} } = {}) {
+  const bate = (bruto, id, repo) => bruto === repo || (id && porIdCbf[id] === repo) || nomeNaCbf[repo] === bruto
+    || reduzir(bruto) === reduzir(repo) || APELIDOS[reduzir(bruto)] === repo;
+  return (j) => {
+    const certos = tabela.filter(t => bate(j.casa, j.idCasa, t.casa) && bate(j.fora, j.idFora, t.fora));
+    if (certos.length === 1) return { jogo: certos[0] };
+    if (certos.length > 1) return { erro: `${j.casa} x ${j.fora} bate com ${certos.length} jogos da chave` };
+    const invertido = tabela.find(t => bate(j.casa, j.idCasa, t.fora) && bate(j.fora, j.idFora, t.casa));
+    if (invertido) return { erro: `${j.casa} x ${j.fora}: na chave o mando é de ${invertido.casa}` };
+    return { erro: `${j.casa} x ${j.fora} não está na chave sorteada`, foraDaChave: true };
+  };
+}

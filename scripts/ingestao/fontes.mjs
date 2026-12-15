@@ -7,11 +7,15 @@
 //                    entra como terceira fonte quando mostrar um (1ª rodada em 13/01)
 //   MINEIRO (MG)     FMF + ESPN
 //   GAUCHO (RS)      FGF + ESPN
+//   CB               API do site da CBF, fonte oficial e única (decisão 14: "CBF pela API do site,
+//                    sem PDF"), mínimo 1. Só entra placar de jogo da chave já sorteada no app (a
+//                    tabela da copa em competicoes.json); jogo fora dela fica no relatório.
 //
 // Carioca, Mineiro e Gaúcho ainda não são competições do app (o jogo a jogo é o passo seguinte
 // do plano de 14/12): os jogos deles ficam em data/2027/estaduais_jogos.json, fora de
 // resultados.json, para não mexer na projeção antes da hora.
-import { espn, fmf, fgf, fgfFases, wikipedia } from './leitores.mjs';
+import { espn, fmf, fgf, fgfFases, wikipedia, cbf } from './leitores.mjs';
+import { edicoes } from '../coleta/cbf.mjs';
 
 export const NAVEGADOR = {
   'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36',
@@ -31,6 +35,7 @@ export const COMPETICOES = {
   A2: { uf: 'SP', nome: 'Paulistão A2', destino: 'resultados', minimo: 1, fontes: [{ tipo: 'wikipedia', pagina: 'Campeonato Paulista de Futebol de 2027 - Série A2' }] },
   CARIOCA: { uf: 'RJ', nome: 'Carioca', destino: 'estaduais', minimo: 2, fontes: [{ tipo: 'espn', slug: 'bra.camp.carioca' }, { tipo: 'wikipedia', pagina: 'Campeonato Carioca de Futebol de 2027' }],
     participantes: ['Flamengo', 'Vasco', 'Bangu', 'Sampaio Corrêa-RJ', 'Volta Redonda', 'Nova Iguaçu', 'Fluminense', 'Botafogo', 'Madureira', 'Portuguesa-RJ', 'Boavista', 'Americano'] },
+  CB: { nome: 'Copa do Brasil', destino: 'resultados', minimo: 1, chave: true, fontes: [{ tipo: 'cbf', sigla: 'CB' }] },
   MINEIRO: { uf: 'MG', nome: 'Mineiro', destino: 'estaduais', minimo: 2, fontes: [{ tipo: 'fmf', d: 1 }, { tipo: 'espn', slug: 'bra.camp.mineiro' }],
     participantes: ['Atlético-MG', 'Pouso Alegre', 'North', 'Tombense', 'Betim', 'Villa Nova', 'Cruzeiro', 'América-MG', 'URT', 'Uberlândia', 'Itabirito', 'Democrata SL'] },
   GAUCHO: { uf: 'RS', nome: 'Gaúcho', destino: 'estaduais', minimo: 2, fontes: [{ tipo: 'fgf', competicao: 23 }, { tipo: 'espn', slug: 'bra.camp.gaucho' }],
@@ -52,6 +57,17 @@ export async function lerFonte(f, ano, buscar = texto) {
       const j = JSON.parse(await buscar(wikiUrl(f.pagina), WIKI_UA));
       if (!j.parse) return { fonte: 'wikipedia', erro: `página "${f.pagina}" não existe` };
       return { fonte: 'wikipedia', jogos: wikipedia(j.parse.wikitext['*'], ano) };
+    }
+    if (f.tipo === 'cbf') {
+      const api = 'https://www.cbf.com.br/api/cbf', id = edicoes(JSON.parse(await buscar(`${api}/campeonatos/anos`)))[f.sigla]?.[String(ano)];
+      if (!id) return { fonte: 'cbf', erro: `a CBF ainda não lista a edição de ${ano}` };
+      const respostas = [];
+      for (let r = 1, vazias = 0; r <= 8 && vazias < 2; r++) {
+        const j = JSON.parse(await buscar(`${api}/jogos/campeonato/${id}/rodada/${r}/fase`));
+        const n = (j.jogos || []).reduce((s, g) => s + (g.jogo || []).length, 0);
+        if (n) { respostas.push(j); vazias = 0; } else vazias++;
+      }
+      return { fonte: 'cbf', jogos: cbf(respostas) };
     }
     if (f.tipo === 'fgf') {
       const base = `https://www.fgf.com.br/competicoes?categoria=profissional&competicao=${f.competicao}&ano=${ano}`;

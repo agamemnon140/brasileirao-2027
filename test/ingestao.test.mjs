@@ -5,10 +5,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { espn, fmf, fgf, fgfFases, wikipedia, normalizarFase } from '../scripts/ingestao/leitores.mjs';
-import { reduzir, tradutor } from '../scripts/ingestao/nomes.mjs';
+import { espn, fmf, fgf, fgfFases, wikipedia, normalizarFase, cbf } from '../scripts/ingestao/leitores.mjs';
+import { reduzir, tradutor, tradutorPorChave } from '../scripts/ingestao/nomes.mjs';
 import { juntar } from '../scripts/ingestao/juntar.mjs';
-import { aplicar } from '../scripts/ingerir.mjs';
+import { aplicar, lerCompeticao } from '../scripts/ingerir.mjs';
 import { oQueLer, entradasDoPorteiro } from '../scripts/porteiro.mjs';
 import { COMPETICOES } from '../scripts/ingestao/fontes.mjs';
 import { numerarRodadas } from '../scripts/ingestao/tabelas.mjs';
@@ -144,4 +144,37 @@ test('porteiro: jogo da agenda (mata-mata) só se quita com o placar da mesma fa
 test('rodadas pela ordem das datas', () => {
   const r = numerarRodadas([j('A', 'B', '2027-01-10'), j('C', 'D', '2027-01-10'), j('A', 'C', '2027-01-14'), j('B', 'D', '2027-01-15')], 2);
   assert.deepEqual(r.map(x => x.rodada), [1, 1, 2, 2]);
+});
+
+test('CBF: resposta da API por rodada, pênaltis só no empate, data dd/mm/aaaa', () => {
+  const js = cbf(fx('cbf_rodada1_2026.json'));
+  assert.equal(js.length, 2);
+  const a = js.find(j => j.numero === 1), b = js.find(j => j.numero === 10);
+  assert.deepEqual([a.casa, a.gc, a.gf, a.penC, a.penF, a.fora, a.data, a.idCasa], ['Ji-paraná', 2, 0, null, null, 'Pantanal SAF', '2026-02-18', '20293'], 'panaltis "0" sem empate não é disputa');
+  assert.deepEqual([b.gc, b.gf, b.penC, b.penF], [1, 1, 3, 5]);
+});
+
+test('Copa do Brasil: o jogo é achado na chave sorteada; mando invertido e jogo fora da chave não entram', () => {
+  const chave = [{ casa: 'Ji-Paraná', fora: 'Pantanal', rodada: 1, data: '2026-02-18', fase: 'fase1' }, { casa: 'Atlético-MG', fora: 'Galvez', rodada: 1, data: '2026-02-18', fase: 'fase1' }, { casa: 'Atlético-GO', fora: 'Galvez-2', rodada: 1, data: '2026-02-18', fase: 'fase1' }];
+  const t = tradutorPorChave(chave, { porIdCbf: { 20003: 'Atlético-MG' }, nomeNaCbf: {} });
+  assert.equal(t({ casa: 'Ji-paraná', fora: 'Pantanal SAF' }).jogo, chave[0]);
+  assert.equal(t({ casa: 'Atlético Mineiro SAF', idCasa: '20003', fora: 'Galvez' }).jogo, chave[1], 'Atlético pelo id da CBF');
+  assert.match(t({ casa: 'Pantanal SAF', fora: 'Ji-paraná' }).erro, /mando é de Ji-Paraná/);
+  assert.ok(t({ casa: 'Flamengo', fora: 'Palmeiras' }).foraDaChave);
+});
+
+test('Copa do Brasil pela ingestão: edição da CBF, rodadas até duas vazias, só jogo da chave, só dia que já passou', async () => {
+  const anos = { campeonatos: [{ nome: 'Copa do Brasil', categorias: [{ nome: 'Profissional', anos: '2027', id_campeonato: '999' }] }] };
+  const r1 = JSON.parse(fx('cbf_rodada1_2026.json'));
+  for (const g of r1.jogos) for (const x of g.jogo) x.data = ' 06/01/2027';
+  const pedidos = [], buscar = async url => { pedidos.push(url); return JSON.stringify(/anos$/.test(url) ? anos : /rodada\/1\//.test(url) ? r1 : { jogos: [] }); };
+  const chave = [{ casa: 'Ji-Paraná', fora: 'Pantanal', rodada: 1, data: '2027-01-06', fase: 'fase1' }];
+  const r = await lerCompeticao('CB', [], 2027, buscar, chave);
+  assert.deepEqual(r.gravar.map(g => [g.casa, g.fora, g.gc, g.gf, g.fase, g.fontes.join()]), [['Ji-Paraná', 'Pantanal', 2, 0, 'fase1', 'cbf']]);
+  assert.equal(r.foraDaChave, 1, 'o outro jogo da rodada não está na chave do teste');
+  assert.equal(pedidos.filter(u => /rodada/.test(u)).length, 3, 'rodada 1 com jogos, 2 e 3 vazias: para');
+  assert.equal(aplicar([], 'CB', r.gravar, chave, '2027-01-06').novos.length, 0, 'no dia do jogo ainda não entra');
+  assert.deepEqual(aplicar([], 'CB', r.gravar, chave, '2027-01-07').novos[0], { comp: 'CB', casa: 'Ji-Paraná', fora: 'Pantanal', gc: 2, gf: 0, data: '2027-01-06', rodada: 1, fase: 'fase1', fontes: ['cbf'] });
+  const sem = await lerCompeticao('CB', [], 2027, async url => JSON.stringify(/anos$/.test(url) ? { campeonatos: [] } : {}), chave);
+  assert.match(sem.problemas[0].erro, /ainda não lista a edição de 2027/);
 });

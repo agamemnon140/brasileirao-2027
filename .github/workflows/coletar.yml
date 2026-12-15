@@ -73,6 +73,8 @@ jobs:
       - name: Ensaio da ingestão dos estaduais
         id: ensaio
         continue-on-error: true
+        env:
+          NODE_EXTRA_CA_CERTS: ${{ github.workspace }}/scripts/sonda/cbf-ca.pem
         run: |
           if node -e 'process.exit(JSON.parse(require("fs").readFileSync("scripts/coleta/pedido.json", "utf8")).ensaioIngestao ? 0 : 1)'; then
             node scripts/ingerir.mjs --tudo || echo "saída $? (2 = divergência ou atraso)"

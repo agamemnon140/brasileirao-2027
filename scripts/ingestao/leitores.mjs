@@ -50,6 +50,27 @@ export function espn(json) {
   });
 }
 
+// ---------------------------------------------------------------- CBF (API do site)
+// /api/cbf/jogos/campeonato/<edição>/rodada/<n>/fase devolve { jogos: [{ grupo, jogo: [...] }] };
+// na Copa do Brasil cada confronto é um grupo, a rodada 1 é a ida (ou o jogo único) e a 2 a volta.
+// Cada jogo traz mandante/visitante { id, nome, gols, panaltis } e data " dd/mm/aaaa". "panaltis"
+// é a grafia da API; vem "0" a 0 quando não houve disputa, então só conta com empate no placar.
+export function cbf(respostas) {
+  const lista = [].concat(respostas).flatMap(r => {
+    const j = typeof r === 'string' ? JSON.parse(r) : r;
+    if (j && j.mandante) return [j]; // jogo já compactado (data/cbf/<comp>/<ano>.json)
+    return Array.isArray(j) ? j : (j.jogos || []).flatMap(g => (g.jogo || []).map(x => ({ ...x, grupo: g.grupo })));
+  });
+  return lista.map(x => {
+    const m = x.mandante || {}, v = x.visitante || {}, d = String(x.data || '').trim().match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+    const gc = num(m.gols), gf = num(v.gols), encerrado = gc !== null && gf !== null;
+    const pc = num(m.panaltis), pf = num(v.panaltis), pen = encerrado && gc === gf && pc !== null && pf !== null && pc + pf > 0;
+    return { casa: String(m.nome || '').trim(), fora: String(v.nome || '').trim(), idCasa: m.id ? String(m.id) : null, idFora: v.id ? String(v.id) : null,
+      data: d ? `${d[3]}-${d[2]}-${d[1]}` : null, hora: x.hora || null, gc: encerrado ? gc : null, gf: encerrado ? gf : null,
+      penC: pen ? pc : null, penF: pen ? pf : null, encerrado, adiado: false, fase: null, numero: num(x.num_jogo), grupo: x.grupo || null, local: x.local || null, id: x.id_jogo || null };
+  });
+}
+
 // ---------------------------------------------------------------- HTML em fichas de texto
 const entidades = s => s.replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;|&#039;/g, "'")
   .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n))).replace(/&times;/g, '×').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
