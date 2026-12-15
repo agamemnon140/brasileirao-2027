@@ -16,7 +16,7 @@
 //   F10  W10 com o degrau próprio só do sem série de fora de SP, RJ, MG e RS (um número a mais)
 //   G10  o melhor dos anteriores com o total de gols próprio dos seis estaduais (um número a mais)
 //
-// RÉGUA, ESCRITA ANTES DE RODAR (15/12/2026, 15h10). As hipóteses nasceram de olhar estes mesmos jogos:
+// RÉGUA, ESCRITA ANTES DE RODAR (15/12/2026, 14h55). As hipóteses nasceram de olhar estes mesmos jogos:
 // cada ano é previsto com parâmetros dos outros, o que protege o número, não a escolha da pergunta.
 //   1. W10 contra W4. Não há parâmetro a mais, então a régua não é a R1 inteira: W10 fica se, nos jogos
 //      dos seis, melhora na média de 2022–2025, em ao menos 3 dos 4 anos, e se nos outros jogos (nacionais
