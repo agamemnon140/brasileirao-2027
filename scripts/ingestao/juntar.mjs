@@ -11,11 +11,13 @@
 //   gravar:       placar igual em pelo menos `minimo` fontes, nenhuma discordando
 //   divergencias: duas fontes com placar (ou pênaltis) diferentes: nada entra até resolver
 //   aguardando:   jogo encerrado em menos fontes que o mínimo
+//                 (divergencias e aguardando levam `placares`, o que cada fonte disse: é a memória que
+//                 a leitura seguinte usa quando a fonte já não mostra mais o jogo)
 //   agenda:       todo jogo com data que alguma fonte lista (para o porteiro cobrar o mata-mata)
 import { faseMaisEspecifica } from './leitores.mjs';
 
 const dia = d => (d ? Date.parse(d + 'T12:00:00Z') / 864e5 : null);
-const PREFERENCIA = ['fmf', 'fgf', 'ferj', 'espn', 'wikipedia']; // de quem é a data, quando discordam
+const PREFERENCIA = ['fmf', 'fgf', 'ferj', 'fpfpr', 'fcfsc', 'fpfpe', 'fgfgo', 'fbf', 'fcfce', 'espn', 'ge', 'wikipedia']; // de quem é a data, quando discordam
 
 export function juntar(porFonte, { minimo = 2 } = {}) {
   const pares = new Map();
@@ -39,15 +41,16 @@ export function juntar(porFonte, { minimo = 2 } = {}) {
     for (const g of jogos) {
       const data = (PREFERENCIA.map(f => g.find(y => y.fonte === f && y.data)).find(Boolean) || {}).data || null;
       const fase = g.reduce((f, y) => faseMaisEspecifica(f, y.fase), null);
-      const base = { casa: g[0].casa, fora: g[0].fora, data, fase };
+      const rodada = (g.find(y => y.rodada) || {}).rodada, base = { casa: g[0].casa, fora: g[0].fora, data, fase, ...(rodada ? { rodada } : {}) };
       if (data && !g.every(y => y.adiado)) agenda.push(base);
       const com = g.filter(y => y.encerrado && y.gc !== null && y.gf !== null);
       if (!com.length) continue;
       const placares = new Set(com.map(y => `${y.gc}-${y.gf}`));
       const pens = new Set(com.filter(y => y.penC !== null && y.penF !== null).map(y => `${y.penC}-${y.penF}`));
+      const ditos = com.map(y => ({ fonte: y.fonte, gc: y.gc, gf: y.gf, ...(y.penC !== null && y.penC !== undefined ? { penC: y.penC, penF: y.penF } : {}) }));
       const fontes = com.map(y => y.fonte), detalhe = com.map(y => `${y.fonte} ${y.gc}-${y.gf}${y.penC !== null ? ` (${y.penC}-${y.penF})` : ''}`).join(', ');
-      if (placares.size > 1 || pens.size > 1) { divergencias.push({ ...base, detalhe }); continue; }
-      if (com.length < minimo) { aguardando.push({ ...base, fontes, detalhe }); continue; }
+      if (placares.size > 1 || pens.size > 1) { divergencias.push({ ...base, detalhe, placares: ditos }); continue; }
+      if (com.length < minimo) { aguardando.push({ ...base, fontes, detalhe, placares: ditos }); continue; }
       const [gc, gf] = [...placares][0].split('-').map(Number), pen = pens.size ? [...pens][0].split('-').map(Number) : null;
       gravar.push({ ...base, gc, gf, ...(pen ? { penC: pen[0], penF: pen[1] } : {}), fontes });
     }

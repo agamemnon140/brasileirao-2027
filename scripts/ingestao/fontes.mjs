@@ -11,10 +11,14 @@
 //                    sem PDF"), mínimo 1. Só entra placar de jogo da chave já sorteada no app (a
 //                    tabela da copa em competicoes.json); jogo fora dela fica no relatório.
 //
+//   PARANAENSE (PR), CATARINENSE (SC), PERNAMBUCANO (PE), BAIANO (BA), CEARENSE (CE), GOIANO (GO)
+//                    federação + ge (15/12/2026). A ESPN não tem nenhum dos seis. Ainda não são
+//                    competições do app: gravam em estaduais_jogos.json, fora da projeção
+//
 // Carioca, Mineiro e Gaúcho ainda não são competições do app (o jogo a jogo é o passo seguinte
 // do plano de 14/12): os jogos deles ficam em data/2027/estaduais_jogos.json, fora de
 // resultados.json, para não mexer na projeção antes da hora.
-import { espn, fmf, fgf, fgfFases, wikipedia, cbf } from './leitores.mjs';
+import { espn, fmf, fgf, fgfFases, wikipedia, cbf, ge, fpfPr, fcfSc, porFases, fbf, fbfFases, fcfCe } from './leitores.mjs';
 import { edicoes } from '../coleta/cbf.mjs';
 
 export const NAVEGADOR = {
@@ -37,17 +41,78 @@ export const COMPETICOES = {
   CB: { nome: 'Copa do Brasil', destino: 'resultados', minimo: 1, chave: true, fontes: [{ tipo: 'cbf', sigla: 'CB' }] },
   MINEIRO: { uf: 'MG', nome: 'Mineiro', destino: 'resultados', minimo: 2, fontes: [{ tipo: 'fmf', d: 1 }, { tipo: 'espn', slug: 'bra.camp.mineiro' }] },
   GAUCHO: { uf: 'RS', nome: 'Gaúcho', destino: 'resultados', minimo: 2, fontes: [{ tipo: 'fgf', competicao: 23 }, { tipo: 'espn', slug: 'bra.camp.gaucho' }] },
+  // Os ids são os das edições de 2027 nos sites das federações, vistos em 15/12/2026. `fases` traduz
+  // o rótulo da federação quando normalizarFase não basta.
+  PARANAENSE: { uf: 'PR', nome: 'Paranaense', destino: 'estaduais', minimo: 2, fontes: [{ tipo: 'fpfpr', id: 103 }, { tipo: 'ge', pagina: 'pr/futebol/campeonato-paranaense' }] },
+  CATARINENSE: { uf: 'SC', nome: 'Catarinense', destino: 'estaduais', minimo: 2, fontes: [{ tipo: 'fcfsc', id: 735 }, { tipo: 'ge', pagina: 'sc/futebol/campeonato-catarinense' }] },
+  // 3º ao 6º jogam a "Segunda Fase" em ida e volta antes da semifinal
+  PERNAMBUCANO: { uf: 'PE', nome: 'Pernambucano', destino: 'estaduais', minimo: 2, fases: [[/^segunda fase/, 'fase2']], fontes: [{ tipo: 'fpfpe', id: 1904 }, { tipo: 'ge', pagina: 'pe/futebol/campeonato-pernambucano' }] },
+  BAIANO: { uf: 'BA', nome: 'Baiano', destino: 'estaduais', minimo: 2, fontes: [{ tipo: 'fbf', competicao: 1 }, { tipo: 'ge', pagina: 'ba/futebol/campeonato-baiano' }] },
+  CEARENSE: { uf: 'CE', nome: 'Cearense', destino: 'estaduais', minimo: 2, fontes: [{ tipo: 'fcfce', id: 439 }, { tipo: 'ge', pagina: 'ce/futebol/campeonato-cearense' }] },
+  // a FGF-GO ainda não abriu a edição de 2027 no site (só o PDF da tabela): o id é achado na lista do ano
+  GOIANO: { uf: 'GO', nome: 'Goiano', destino: 'estaduais', minimo: 2,
+    fases: [[/^1a fase/, 'liga'], [/^2a fase/, 'quartas'], [/^3a fase/, 'semis'], [/^fase final play-?off/, 'copa-goias-final'], [/copa goias.*final/, 'copa-goias-final'], [/copa goias|^play-?off.*5o a 8o/, 'copa-goias'], [/^fase final/, 'final']],
+    fontes: [{ tipo: 'fgfgo', titulo: /1ª Divisão/ }, { tipo: 'ge', pagina: 'go/futebol/campeonato-goiano' }] },
 };
+// FPF-PE e FGF-GO usam o mesmo sistema: a página da competição lista as fases, e cada aba pede os jogos dela (POST).
+const POR_FASES = {
+  fpfpe: { base: 'https://www.fpf-pe.com.br/pt/competicoes/', jogos: 'jogos_ajax_ver2.php' },
+  fgfgo: { base: 'https://www.fgf.esp.br/pt/competicoes/', jogos: 'jogos_ajax_ver3.php' },
+};
+const FORM = { ...NAVEGADOR, 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8', 'X-Requested-With': 'XMLHttpRequest' };
 
-async function texto(url, headers = NAVEGADOR) {
-  const r = await fetch(url, { headers, redirect: 'follow', signal: AbortSignal.timeout(60000) });
-  if (!r.ok) throw new Error(`HTTP ${r.status} em ${url}`);
-  return r.text();
+// Leitura comum, GET ou (com corpo) o POST que a própria página faz. Queda de conexão ou erro 5xx é
+// tentado de novo até duas vezes (em 15/12/2026 a FBF caiu numa leitura e respondeu na seguinte);
+// recusa (4xx) é resposta e não se repete.
+export async function texto(url, headers = NAVEGADOR, corpo = null, { tentativas = 3, pausa = 15000 } = {}) {
+  for (let k = 1; ; k++) {
+    let erro;
+    try {
+      const r = await fetch(url, { headers, redirect: 'follow', signal: AbortSignal.timeout(60000), ...(corpo ? { method: 'POST', body: new URLSearchParams(corpo) } : {}) });
+      if (r.ok) return await r.text();
+      erro = new Error(`HTTP ${r.status} em ${url}`); if (r.status < 500) throw Object.assign(erro, { definitivo: true });
+    } catch (e) { erro = e; }
+    if (erro.definitivo || k >= tentativas) throw erro;
+    await new Promise(ok => setTimeout(ok, pausa));
+  }
 }
 
-// Lê uma fonte: { fonte, jogos } ou { fonte, erro }. ano: temporada (2027).
-export async function lerFonte(f, ano, buscar = texto) {
+// Lê uma fonte: { fonte, jogos } ou { fonte, erro }. ano: temporada (2027). fases: o mapa da competição.
+export async function lerFonte(f, ano, buscar = texto, fases = undefined) {
   try {
+    // só jogo do ano da edição: o Pernambucano de 2027 começou em 2026, com o turno dos pequenos
+    const doAno = js => js.filter(j => !j.data || j.data.startsWith(String(ano)));
+    if (f.tipo === 'ge') return { fonte: 'ge', jogos: doAno(ge(await buscar(`https://ge.globo.com/${f.pagina}/`), { fases })) };
+    if (f.tipo === 'fpfpr') return { fonte: 'fpfpr', jogos: doAno(fpfPr(await buscar(`https://federacaopr.com.br/campeonato/profissional/${ano}/${f.id}/`), { fases })) };
+    if (f.tipo === 'fcfsc') return { fonte: 'fcfsc', jogos: doAno(fcfSc(await buscar(`https://fcf.com.br/competicoes/${ano}/${f.id}/`), { fases })) };
+    if (POR_FASES[f.tipo]) {
+      const { base, jogos } = POR_FASES[f.tipo];
+      let id = f.id;
+      if (!id) {
+        const lista = await buscar(base, { ...FORM, Referer: base }, { exercicio: String(ano) });
+        id = ([...lista.matchAll(/jogos\.php\?q=(\d+)"[^>]*>\s*([^<]*)/g)].find(m => f.titulo.test(m[2]) && !/sub|femin/i.test(m[2]) && m[2].includes(String(ano))) || [])[1];
+        if (!id) return { fonte: f.tipo, erro: `a federação ainda não abriu a edição de ${ano} no site` };
+      }
+      const pag = `${base}jogos.php?q=${id}`, h = await buscar(pag), respostas = [];
+      for (const m of h.matchAll(/<a[^>]*data-id="(\d+)"[^>]*data-fase="(\d+)"[^>]*data-rodada="(\d+)"[^>]*>\s*([^<]*)/g)) {
+        const r = JSON.parse(await buscar(base + jogos, { ...FORM, Referer: pag }, { idcampeonato: m[1], idfase: m[2], rodada: m[3] }));
+        respostas.push({ nome: m[4].trim(), html: r.html || '' });
+      }
+      if (!respostas.length) return { fonte: f.tipo, erro: `a página ${pag} não lista as fases` };
+      return { fonte: f.tipo, jogos: doAno(porFases(respostas, ano, { fases })) };
+    }
+    if (f.tipo === 'fbf') {
+      const fasesDaPagina = fbfFases(await buscar(`https://www.fbf.org.br/competicoes/${f.competicao}/${ano}`)), jogos = [];
+      if (!fasesDaPagina.length) return { fonte: 'fbf', erro: `a FBF ainda não lista as fases da edição de ${ano}` };
+      for (const x of fasesDaPagina) jogos.push(...fbf(await buscar(x.url), x.nome, { fases }));
+      return { fonte: 'fbf', jogos: doAno(jogos) };
+    }
+    if (f.tipo === 'fcfce') {
+      const api = 'https://www.futebolcearense.com.br/2023/api/v2/?route=', porFase = [];
+      for (const x of JSON.parse(await buscar(`${api}phases&championshipId=${f.id}&orderBy=fase_id&direction=ASC`)))
+        porFase.push({ nome: x.phase, rodadas: JSON.parse(await buscar(`${api}games-byRound&phase=${x.id}&championship=${f.id}&orderBy=data_hora&relation=homeTeam,awayTeam,round,referee,stadium,broadcastingStation`)) });
+      return { fonte: 'fcfce', jogos: doAno(fcfCe(porFase, { fases })) };
+    }
     if (f.tipo === 'espn') return { fonte: 'espn', jogos: espn(await buscar(`${ESPN}/${f.slug}/scoreboard?dates=${ano}`)) };
     if (f.tipo === 'fmf') return { fonte: 'fmf', jogos: fmf(await buscar(`https://fmf.com.br/Competicoes/ProxJogos.aspx?d=${f.d}`)).filter(j => !j.data || j.data.startsWith(String(ano))) };
     if (f.tipo === 'wikipedia') {
