@@ -275,6 +275,114 @@
         "Regulamento de 2026 até sair o de 2027: quartas em jogo único na casa da melhor campanha; semifinais pela campanha somada da 1ª fase e das quartas (1ª × 4ª e 2ª × 3ª) e final, em ida e volta com a volta na casa da melhor campanha. Empate vai aos pênaltis. Fim em 07/03, o teto do calendário da CBF.",
         "Taça Farroupilha com os eliminados nas quartas, semifinais e final em ida e volta pela campanha; o campeão é o 5º colocado (vaga na Copa do Brasil). Quadrangular do 9º ao 12º em turno e returno; caem os dois últimos."
       ]
+    },
+    {
+      "id": "PARANAENSE", "nome": "Paranaense", "uf": "PR", "grupo": "estadual", "tipo": "estadual", "formato": "gruposCruzados", "turnos": 1, "desempate": "sorteio",
+      "gols": { "total": 2.22, "pesoCasa": 0.564 },
+      "fases": { "quartas": "idaVolta", "semis": "idaVolta", "chaveSemis": "grupo", "final": "idaVolta", "queda": {"tipo": "playoff", "n": 2, "nome": "Playoff da queda"} },
+      "zonas": [
+        { "id": "quartas", "rotulo": "Quartas", "de": 1, "ate": 4, "tom": "bom" }
+      ],
+      "colunas": ["quartas", "semi", "final", "titulo", "rebaixado"],
+      "calendario": { "inicio": "2027-01-06", "fim": "2027-03-07" },
+      "premissas": [
+        "Gols e mando comuns dos estaduais simulados (2,22 por jogo, 56,4% do mandante), ajustados com Paulistão, Carioca, Mineiro e Gaúcho de 2022–2026, sem número próprio do estado. O desconto do clube de Série A dentro do estadual é premissa do dono (15/12/2026). O clube sem série nacional vale como um da Série D. Conferido com os jogos deste estadual em eval/seis_estaduais.mjs.",
+        "Tabela da 1ª fase da federação, com data e hora; a federação pode ajustar.",
+        "Regulamento de 2027 (FPF-PR): quartas dentro do grupo, semifinais entre os dois que sobram do mesmo grupo e final, tudo em ida e volta, com a volta na casa da melhor campanha. Empate no agregado vai aos pênaltis.",
+        "Queda: os quatro que não vão às quartas, pela campanha, jogam 1º × 4º e 2º × 3º em ida e volta; caem os dois perdedores. O desempate por cartões não é simulado.",
+        "Fim em 07/03, como no regulamento."
+      ]
+    },
+    {
+      "id": "CATARINENSE", "nome": "Catarinense", "uf": "SC", "grupo": "estadual", "tipo": "estadual", "formato": "turnoESemis", "turnos": 1, "desempate": "cbf",
+      "gols": { "total": 2.22, "pesoCasa": 0.564 },
+      "fases": { "semis": "unico", "terceiro": "idaVolta", "final": "idaVolta", "mando": "liga" },
+      "zonas": [
+        { "id": "classificado", "rotulo": "Entre os 4", "de": 1, "ate": 4, "tom": "bom" },
+        { "id": "rebaixado", "rotulo": "Queda", "de": 9, "ate": 10, "tom": "ruim" }
+      ],
+      "colunas": ["classificado", "final", "titulo", "terceiro", "rebaixado"],
+      "calendario": { "inicio": "2027-01-09", "fim": "2027-03-07" },
+      "premissas": [
+        "Gols e mando comuns dos estaduais simulados (2,22 por jogo, 56,4% do mandante), ajustados com Paulistão, Carioca, Mineiro e Gaúcho de 2022–2026, sem número próprio do estado. O desconto do clube de Série A dentro do estadual é premissa do dono (15/12/2026). O clube sem série nacional vale como um da Série D. Conferido com os jogos deste estadual em eval/seis_estaduais.mjs.",
+        "Tabela da 1ª fase da federação, com data e hora; a federação pode ajustar.",
+        "Regulamento de 2027 (FCF): turno único; semifinais 1º × 4º e 2º × 3º em jogo único, na casa do melhor; disputa do 3º lugar e final em ida e volta, com a volta na casa do melhor da 1ª fase. Empate vai aos pênaltis.",
+        "Campeão, vice e 3º vão à Copa do Brasil de 2028; a quarta vaga é da Copa Santa Catarina. Caem o 9º e o 10º.",
+        "As datas do mata-mata ainda não saíram: o fim em 07/03 é estimativa."
+      ]
+    },
+    {
+      "id": "PERNAMBUCANO", "nome": "Pernambucano", "uf": "PE", "grupo": "estadual", "tipo": "estadual", "formato": "turnoESemis", "turnos": 1, "desempate": "cbf",
+      "gols": { "total": 2.22, "pesoCasa": 0.564 },
+      "fases": { "segunda": "idaVolta", "semis": "unico", "final": "idaVolta", "mando": "liga" },
+      "zonas": [
+        { "id": "direto", "rotulo": "Semifinal direta", "de": 1, "ate": 2, "tom": "bom" },
+        { "id": "classificado", "rotulo": "Entre os 6", "de": 1, "ate": 6, "tom": "bom" },
+        { "id": "rebaixado", "rotulo": "Turno Forró", "de": 9, "ate": 10, "tom": "ruim" }
+      ],
+      "colunas": ["classificado", "direto", "semi", "final", "titulo", "rebaixado"],
+      "calendario": { "inicio": "2027-01-02", "fim": "2027-03-13" },
+      "premissas": [
+        "Gols e mando comuns dos estaduais simulados (2,22 por jogo, 56,4% do mandante), ajustados com Paulistão, Carioca, Mineiro e Gaúcho de 2022–2026, sem número próprio do estado. O desconto do clube de Série A dentro do estadual é premissa do dono (15/12/2026). O clube sem série nacional vale como um da Série D. Conferido com os jogos deste estadual em eval/seis_estaduais.mjs.",
+        "É o Turno Frevo, a fase que vale o título. O Turno Forró, de outubro e novembro de 2026, de onde vieram Central, Íbis e Petrolina, não entra na conta.",
+        "Tabela da 1ª fase da federação, com data e hora; um jogo da 2ª rodada ficou para 06/02.",
+        "Regulamento de 2027 (FPF-PE): 1º e 2º vão direto à semifinal; 3º × 6º e 4º × 5º em ida e volta; semifinal em jogo único na casa do 1º e do 2º; final em ida e volta, com a volta na casa do melhor da 1ª fase. Empate vai aos pênaltis.",
+        "O 9º e o 10º voltam ao Turno Forró na edição seguinte."
+      ]
+    },
+    {
+      "id": "BAIANO", "nome": "Baiano", "uf": "BA", "grupo": "estadual", "tipo": "estadual", "formato": "turnoESemis", "turnos": 1, "desempate": "cbf",
+      "gols": { "total": 2.22, "pesoCasa": 0.564 },
+      "fases": { "semis": "unico", "final": "unico", "mando": "campanha" },
+      "zonas": [
+        { "id": "classificado", "rotulo": "Entre os 4", "de": 1, "ate": 4, "tom": "bom" },
+        { "id": "rebaixado", "rotulo": "Queda", "de": 9, "ate": 10, "tom": "ruim" }
+      ],
+      "colunas": ["classificado", "final", "titulo", "rebaixado"],
+      "calendario": { "inicio": "2027-01-10", "fim": "2027-03-07" },
+      "premissas": [
+        "Gols e mando comuns dos estaduais simulados (2,22 por jogo, 56,4% do mandante), ajustados com Paulistão, Carioca, Mineiro e Gaúcho de 2022–2026, sem número próprio do estado. O desconto do clube de Série A dentro do estadual é premissa do dono (15/12/2026). O clube sem série nacional vale como um da Série D. Conferido com os jogos deste estadual em eval/seis_estaduais.mjs.",
+        "Tabela básica da federação (21/10): as datas são as datas-base de cada rodada; o dia de cada jogo ainda sai.",
+        "Regulamento de 2027 (FBF): turno único; semifinais 1º × 4º e 2º × 3º em jogo único, na casa do melhor da 1ª fase; final em jogo único, na casa da melhor campanha somada. Empate vai aos pênaltis. Caem o 9º e o 10º.",
+        "O confronto direto desempata só entre dois clubes; cartões não são simulados.",
+        "Vagas na Copa do Brasil de 2028: o regulamento reserva a quarta ao campeão da Copa Governador do Estado de 2027, se ela acontecer; aqui as quatro saem do estadual.",
+        "O Feira Forte é o Barcelona de Ilhéus de 2026, com nome e sede novos e a mesma vaga."
+      ]
+    },
+    {
+      "id": "CEARENSE", "nome": "Cearense", "uf": "CE", "grupo": "estadual", "tipo": "estadual", "formato": "turnoESemis", "turnos": 1, "desempate": "sorteio",
+      "gols": { "total": 2.22, "pesoCasa": 0.564 },
+      "fases": { "semis": "unico", "terceiro": "unico", "final": "idaVolta", "mando": "campanha" },
+      "zonas": [
+        { "id": "classificado", "rotulo": "Entre os 4", "de": 1, "ate": 4, "tom": "bom" },
+        { "id": "rebaixado", "rotulo": "Queda", "de": 9, "ate": 10, "tom": "ruim" }
+      ],
+      "colunas": ["classificado", "final", "titulo", "terceiro", "rebaixado"],
+      "calendario": { "inicio": "2027-01-03", "fim": "2027-03-07" },
+      "premissas": [
+        "Gols e mando comuns dos estaduais simulados (2,22 por jogo, 56,4% do mandante), ajustados com Paulistão, Carioca, Mineiro e Gaúcho de 2022–2026, sem número próprio do estado. O desconto do clube de Série A dentro do estadual é premissa do dono (15/12/2026). O clube sem série nacional vale como um da Série D. Conferido com os jogos deste estadual em eval/seis_estaduais.mjs.",
+        "Tabela da 1ª fase da federação, com o dia de cada jogo e, em parte deles, ainda sem horário.",
+        "Regulamento de 2027 (FCF): turno único; semifinais 1º × 4º e 2º × 3º em jogo único, na casa do melhor da 1ª fase; 3º lugar em jogo único e final em ida e volta, com a decisão na casa da melhor campanha somada. Empate vai aos pênaltis. Caem o 9º e o 10º.",
+        "Campeão, vice e 3º vão à Copa do Brasil de 2028; a quarta vaga é da Taça Fares Lopes. No desempate da 1ª fase os cartões vêm antes do confronto direto: aqui vale o sorteio."
+      ]
+    },
+    {
+      "id": "GOIANO", "nome": "Goiano", "uf": "GO", "grupo": "estadual", "tipo": "estadual", "formato": "mataMata8", "turnos": 1, "desempate": "sorteio",
+      "gols": { "total": 2.22, "pesoCasa": 0.564 },
+      "fases": { "quartas": "unico", "semis": "idaVolta", "final": "idaVolta", "premio": "titulo", "consolacao": {"id": "copa-goias", "nome": "Copa Goiás", "semis": "idaVolta", "final": "idaVolta"}, "permanencia": true },
+      "zonas": [
+        { "id": "classificado", "rotulo": "Entre os 8", "de": 1, "ate": 8, "tom": "bom" }
+      ],
+      "colunas": ["classificado", "semi", "final", "titulo", "consolacao", "rebaixado"],
+      "calendario": { "inicio": "2027-01-03", "fim": "2027-03-07" },
+      "premissas": [
+        "Gols e mando comuns dos estaduais simulados (2,22 por jogo, 56,4% do mandante), ajustados com Paulistão, Carioca, Mineiro e Gaúcho de 2022–2026, sem número próprio do estado. O desconto do clube de Série A dentro do estadual é premissa do dono (15/12/2026). O clube sem série nacional vale como um da Série D. Conferido com os jogos deste estadual em eval/seis_estaduais.mjs.",
+        "Tabela oficial da federação (19/11): nas sete primeiras rodadas as datas são as datas-base; o dia de cada jogo ainda sai.",
+        "Regulamento de 2027 (FGF): três grupos de quatro, cada clube joga contra os oito dos outros dois; a classificação é uma só. Quartas em jogo único na casa do melhor; semifinais e final em ida e volta, pela campanha somada. Empate vai aos pênaltis.",
+        "Copa Goiás com os eliminados nas quartas, em ida e volta: decide do 5º ao 8º lugar.",
+        "Cai o 12º. O 10º e o 11º jogam a permanência quando a diferença entre eles é de até 6 pontos; fica quem somar mais na 1ª fase e nesses dois jogos.",
+        "As datas do mata-mata ainda não saíram: o fim em 07/03 é o teto do calendário da CBF."
+      ]
     }
   ]
 }

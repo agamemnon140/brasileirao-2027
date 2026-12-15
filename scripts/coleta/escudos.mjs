@@ -41,6 +41,9 @@
 //   "escudosSoVer": {…}       o mesmo para os itens pedidos, { clube: item }, e mais nada: não
 //                             faz a coleta nem muda a saída.
 //
+// E um que encurta a coleta, para quando entram poucos clubes:
+//   "escudosSo": ["Íbis", …]  lê só estes e junta ao que já está em escudos.json.
+//
 // O Commons recusa quem pede depressa (HTTP 429): as imagens do Wikimedia são conferidas uma de
 // cada vez, com espera. Se mesmo assim a conferência falha, fica o escudo da coleta anterior; o
 // endereço novo, que veio da API, entra marcado `conferido: false` quando não havia anterior.
@@ -73,6 +76,9 @@ const BUSCA = {
   'River Plate': 'Club Atlético River Plate', 'Nacional-URU': 'Club Nacional de Football', 'Liverpool': 'Liverpool Fútbol Club',
   'Real Potosí': 'Club Real Potosí', 'Universidad de Chile': 'Club Universidad de Chile', 'Deportes La Serena': 'Club de Deportes La Serena',
   'Ñublense': 'Club Deportivo Ñublense', 'Recoleta': 'Deportivo Recoleta', 'Nacional-PAR': 'Club Nacional', 'Libertad-ECU': 'Libertad Fútbol Club',
+  // os seis estaduais de 15/12
+  'Paranavaí': 'Atlético Clube Paranavaí', 'Íbis': 'Íbis Sport Club', 'Vitória das Tabocas': 'Acadêmica Vitória', 'Fluminense de Feira': 'Fluminense de Feira Futebol Clube',
+  'SSA': 'SSA Futebol Clube', 'Itapipoca': 'Itapipoca Esporte Clube', 'Rio Verde': 'Esporte Clube Rio Verde',
   // os que entraram na revisão de 14/12
   'Aucas': 'Sociedad Deportiva Aucas', 'LDU Quito': 'Liga Deportiva Universitaria de Quito',
   // os que entraram na revisão de 13/12
@@ -122,6 +128,10 @@ export function ligarPorNome(t, uf, br) {
   const contido = ids.filter(id => { const n = normNome(br.nomes[id]); return n && (dentro(alvo, n) || dentro(n, alvo)); });
   return contido.length === 1 ? { id: contido[0], como: `palavras de "${br.nomes[contido[0]]}"` } : null;
 }
+
+// Clube sem jogo nacional desde 2021, mas com id e escudo na CBF: a FPF-PE mostra o escudo pelo endereço
+// da CBF (conferido nas páginas do Pernambucano de 2026 e 2027, scripts/ingestao/nomes.mjs).
+const ESCUDO_CBF = { 'Vitória das Tabocas': '20330', 'Íbis': '35760' };
 
 // Para cada id raiz, a aparição mais recente: { idBruto, comp, ano, idCampeonato, rodada }, e
 // `antigos`: os outros ids do mesmo clube, do mais recente para o mais antigo. O clube que vira
@@ -434,6 +444,7 @@ const ITEM_WD = {
   'Foz do Iguaçu': 'Q7208003', 'Jaguar': 'Q114367469', 'Tirol': 'Q109876427',
   'Maranhão': 'Q3287448', 'São Joseense': 'Q28680247', 'Porto Vitória': 'Q107970809', 'Monte Roraima': 'Q130543705',
   'Maricá': 'Q30932303', 'Real Ariquemes': 'Q25431383', 'Dourados': 'Q106325801',
+  'SSA': 'Q133865887', 'Feira Forte': 'Q106325458', // os dois itens não dizem o estado; o Feira Forte é o do Barcelona de Ilhéus, com o nome novo
   'Cusco FC': 'Q602397', 'Desportiva Aracaju': 'Q132680349',
 };
 // O artigo em português não tem escudo em PNG ou SVG e o de outra Wikipédia tem. (Carabobo: o
@@ -505,7 +516,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   // Só ver, sem coleta: { clube: item } em "escudosSoVer" no pedido. Um minuto em vez de doze.
   const soVer = ler('scripts/coleta/pedido.json').escudosSoVer;
   if (soVer && !process.argv.includes('--so-alvos')) { await ver(Object.entries(soVer).map(([t, id]) => ({ t, id, motivo: 'pedido' }))); process.exit(0); }
-  const pl = plano();
+  const pl = plano(), so = ler('scripts/coleta/pedido.json').escudosSo || null;
+  if (so) for (const k of ['cbf', 'wikidata']) pl[k] = Object.fromEntries(Object.entries(pl[k]).filter(([t]) => so.includes(t)));
   console.log(`CBF: ${Object.keys(pl.cbf).length} clubes, ${new Set(Object.values(pl.cbf).map(p => p.idCampeonato + '|' + p.rodada)).size} leituras. Wikidata: ${Object.keys(pl.wikidata).length} clubes.`);
   console.log(`Ligados pelo nome (${pl.ligacoes.length}):\n  ${pl.ligacoes.join('\n  ')}`);
   console.log(`Para o Wikidata: ${Object.entries(pl.wikidata).map(([t, p]) => `${t} [${p}]`).join(', ')}`);
@@ -514,11 +526,16 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const cbf = await daCbf(pl.cbf);
   console.log(`CBF: ${Object.keys(cbf.out).length} endereços, ${Object.keys(cbf.falhas).length} sem.`);
   const wd = await doWikidata(pl.wikidata, pl.ufs);
+  for (const [t, id] of Object.entries(ESCUDO_CBF)) if (pl.wikidata[t]) {
+    const e = { url: `https://conteudo.cbf.com.br/clubes/${id}/escudo.jpg`, ref: `id ${id}, pelo site da FPF-PE` };
+    if (wd.out[t]) Object.assign(wd.out[t], { reserva: [e.url], cbf: e.ref }); else { cbf.out[t] = { ...e, fonte: 'cbf' }; delete wd.falhas[t]; }
+  }
   let br = {};
-  try { br = await commonsBrasil(Object.fromEntries(Object.keys(cbf.out).map(t => [t, { uf: pl.ufs[t], nomeCbf: pl.cbf[t].nomeCbf }]))); }
+  try { br = await commonsBrasil(Object.fromEntries(Object.keys(cbf.out).map(t => [t, { uf: pl.ufs[t], nomeCbf: pl.cbf[t]?.nomeCbf }]))); }
   catch (e) { console.log(`::warning::Commons dos brasileiros: ${e.message}; ficam os da CBF`); }
   console.log(`Lidos: CBF ${Object.keys(cbf.out).length} (${Object.keys(br).length} também no Commons), Wikidata ${Object.keys(wd.out).length}. Conferindo as imagens…`);
-  const escudos = {}, naoConferidos = [], sem = { ...cbf.falhas, ...wd.falhas }, fila = Object.entries({ ...cbf.out, ...wd.out });
+  const guardado = so ? ler('data/2027/escudos.json') : { escudos: {}, sem: {} }, valem = alvos(), fora = o => Object.fromEntries(Object.entries(o).filter(([t]) => valem[t] && !so?.includes(t))); // clube que saiu dos dados sai daqui
+  const escudos = fora(guardado.escudos), naoConferidos = [], sem = { ...fora(guardado.sem), ...cbf.falhas, ...wd.falhas }, fila = Object.entries({ ...cbf.out, ...wd.out });
   const pedido = ler('scripts/coleta/pedido.json'), miniaturas = {};
   const anterior = (() => { try { return ler('data/2027/escudos.json'); } catch { return {}; } })(), antes = anterior.escudos || {};
   // A Action não alcança conteudo.cbf.com.br (05/12/2026: a conexão expira, UND_ERR_CONNECT_TIMEOUT;

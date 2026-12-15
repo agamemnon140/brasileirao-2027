@@ -11,7 +11,7 @@
 // a Action termina sem abrir conexão com fonte alguma.
 //
 // Desde 14/12/2026 o porteiro também cobra os estaduais que ainda não são competições do app
-// (Carioca, Mineiro e Gaúcho: tabela e jogos em data/2027/estaduais_jogos.json) e a agenda que a
+// (tabela e jogos em data/2027/estaduais_jogos.json; desde 15/12/2026, nenhum) e a agenda que a
 // ingestão descobre nas fontes (o mata-mata, quando marcado). Quem lê é scripts/ingerir.mjs, na
 // Action "Ingestão diária".
 import fs from 'node:fs';

@@ -2,9 +2,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { lerEntradas } from '../scripts/projecao.mjs';
-import { projetar2028, vagasContinentais, carregado, pontosDaSerie, chaveDe, UFS } from '../engine/ano2028.mjs';
+import { projetar2028, vagasContinentais, carregado, pontosDaSerie, chaveDe, UFS, ESTADUAL_SIMULADO } from '../engine/ano2028.mjs';
 
-const E = lerEntradas(), R = projetar2028(E, { nS: 400, seed: 7 });
+const E = lerEntradas(), R = projetar2028(E, { nS: 400, seed: 7 }), SIMULADAS = Object.keys(ESTADUAL_SIMULADO);
 const soma = (l, k = 'p') => l.reduce((a, x) => a + x[k], 0) / 100, perto = (v, alvo, tol, r) => assert.ok(Math.abs(v - alvo) <= tol, `${r}: ${v} ≠ ${alvo}`);
 
 test('vagas continentais: a regra reproduz o que valeu de 2026 para 2027, ganhe quem ganhar a Copa do Brasil', () => {
@@ -74,13 +74,13 @@ test('2028: campeões regionais (repetem 2026), cotas dos estados e São Paulo p
 });
 
 test('atalho dos estaduais (14/12/2026): classificação sorteada, posição e série contam, copas sorteadas, resultado de 2027 fixo', () => {
-  // sem resultado de 2027, os 23 estados que não são simulados (SP, RJ, MG e RS são, desde 14/12/2026, noite) são sorteados
-  assert.equal(R.atalho.sorteados.length, 23); for (const u of ['SP', 'RJ', 'MG', 'RS']) assert.ok(!R.atalho.sorteados.includes(u), u);
+  // sem resultado de 2027, os 17 estados que não são simulados (dez são, desde 15/12/2026) são sorteados
+  assert.equal(R.atalho.sorteados.length, 17); for (const u of SIMULADAS) assert.ok(!R.atalho.sorteados.includes(u), u);
   const d = Object.fromEntries(R.serieD.map(x => [x.time, x])), est = t => (d[t] ? d[t].estadual : 0);
-  // a vaga do estado se espalha: em Santa Catarina, mais de quatro clubes com chance de verdade
-  assert.ok(R.serieD.filter(x => x.uf === 'SC' && x.estadual > 10).length > 4);
-  // a posição de 2026 conta: o primeiro fora das séries no Catarinense de 2026 (Camboriú, 4º, da Série D de 2027) contra o último (Joinville, 12º, sem série)
-  assert.ok(est('Camboriú') > est('Joinville') + 5, `Camboriú ${est('Camboriú')} × Joinville ${est('Joinville')}`);
+  // a vaga do estado se espalha: no Pará, mais de quatro clubes com chance de verdade
+  assert.ok(R.serieD.filter(x => x.uf === 'PA' && x.estadual > 10).length > 4);
+  // a posição de 2026 conta: o primeiro fora das Séries A a C no Paraense de 2026 (Cametá, 3º, da Série D de 2027) contra o último (São Francisco, 12º, sem série)
+  assert.ok(est('Cametá') > est('São Francisco-PA') + 5, `Cametá ${est('Cametá')} × São Francisco ${est('São Francisco-PA')}`);
   // copas estaduais: campeões mais "clube de fora" somam 100%, e o de fora vale um participante a mais
   for (const c of R.copasEstaduais) {
     const soma = c.campeoes.reduce((a, x) => a + x.p, 0) + c.fora; assert.ok(soma > 99.9 && soma <= 100.01, `${c.nome}: ${soma}`);
@@ -99,12 +99,12 @@ test('atalho dos estaduais (14/12/2026): classificação sorteada, posição e s
   assert.ok(R.foraDaLista.copaDoBrasil > 0.5 && R.foraDaLista.copaDoBrasil < 3 && R.foraDaLista.serieD > 0.2 && R.foraDaLista.serieD < 1.2, 'clube de fora da lista: ' + JSON.stringify(R.foraDaLista));
   // com o resultado de 2027, o estado sai do sorteio: a fila escrita à mão vale, e o lugar "@" da copa é sorteado
   const E2 = structuredClone(E), b = E2.base2028;
-  b.estaduais2027 = { ...b.estaduais2027, repetem2026: b.estaduais2027.repetem2026.filter(u => u !== 'SC'), encerrados: ['SC'] };
-  b.serieD.fila.SC = ['Joinville', 'Concórdia', '@Copa Santa Catarina'];
+  b.estaduais2027 = { ...b.estaduais2027, repetem2026: b.estaduais2027.repetem2026.filter(u => u !== 'SE'), encerrados: ['SE'] };
+  b.serieD.fila.SE = ['Guarany-SE', '@Copa do Governador'];
   const R2 = projetar2028(E2, { nS: 300, seed: 7 }), d2 = Object.fromEntries(R2.serieD.map(x => [x.time, x]));
-  assert.ok(!R2.atalho.sorteados.includes('SC'));
-  assert.ok(d2.Joinville.estadual > 80, 'Joinville, primeiro da fila escrita: ' + d2.Joinville.estadual);
-  assert.ok(d2['Camboriú'].estadual < 20, 'Camboriú, fora da fila escrita, só pela Copa Santa Catarina: ' + d2['Camboriú'].estadual);
+  assert.ok(!R2.atalho.sorteados.includes('SE'));
+  assert.ok(d2['Guarany-SE'].estadual > 80, 'Guarany, primeiro da fila escrita: ' + d2['Guarany-SE'].estadual);
+  assert.ok((d2.Lagarto?.estadual || 0) < 20, 'Lagarto, fora da fila escrita, só pela Copa do Governador: ' + d2.Lagarto?.estadual);
 });
 
 test('estaduais de 2027 (14/12/2026, noite): a classificação inteira, com a Série A sorteada também', () => {
@@ -114,12 +114,12 @@ test('estaduais de 2027 (14/12/2026, noite): a classificação inteira, com a S�
     for (const c of e.clubes) perto(c.dist.reduce((a, v) => a + v, 0), 100, 0.5, `${e.uf}, ${c.time}: posições somam 100`);
   }
   const pe = R.estaduais2027.find(e => e.uf === 'PE'), sport = pe.clubes.find(c => c.time === 'Sport');
-  assert.equal(pe.como, 'sorteado'); assert.ok(sport.campeao > 40 && sport.campeao < 95, 'Sport, campeão de 2026, favorito sem estar preso no alto: ' + sport.campeao);
+  assert.equal(pe.como, 'simulado'); assert.ok(sport.campeao > 10 && sport.campeao < 40, 'Sport, Náutico e Santa Cruz dividem o favoritismo no jogo a jogo: ' + sport.campeao);
   assert.ok(pe.clubes.filter(c => c.campeao >= 5).length >= 3, 'mais de um candidato ao título em Pernambuco');
-  for (const u of ['SP', 'RJ', 'MG', 'RS']) assert.equal(R.estaduais2027.find(e => e.uf === u).como, 'simulado', u);
-  // Carioca, Mineiro e Gaúcho simulados: os 12 participantes de 2027 (quem caiu em 2026 sai, quem subiu entra)
-  for (const [u, id] of [['RJ', 'CARIOCA'], ['MG', 'MINEIRO'], ['RS', 'GAUCHO']]) assert.deepEqual(R.estaduais2027.find(e => e.uf === u).clubes.map(c => c.time).sort(), [...E.competicoes.find(c => c.id === id).times].sort(), u);
-  // o campeão de 2026 repete, na média dos 23 estados sorteados, perto do que se viu de 2022 a 2026 (46%)
+  for (const u of SIMULADAS) assert.equal(R.estaduais2027.find(e => e.uf === u).como, 'simulado', u);
+  // os simulados além de São Paulo: os participantes de 2027 (quem caiu em 2026 sai, quem subiu entra)
+  for (const [u, id] of Object.entries(ESTADUAL_SIMULADO).filter(([u]) => u !== 'SP')) assert.deepEqual(R.estaduais2027.find(e => e.uf === u).clubes.map(c => c.time).sort(), [...E.competicoes.find(c => c.id === id).times].sort(), u);
+  // o campeão de 2026 repete, na média dos 17 estados sorteados, perto do que se viu de 2022 a 2026 (46%)
   const rep = R.estaduais2027.filter(e => e.como === 'sorteado').map(e => e.clubes.find(c => c.pos2026 === 1).campeao);
   perto(rep.reduce((a, b) => a + b, 0) / rep.length, 46, 8, 'repetição do campeão');
   // sem Série A no estado, o sorteio é o do atalho e o favorito é o campeão de 2026 (Amapá: Santos-AP)

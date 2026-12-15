@@ -21,10 +21,11 @@ export const diaBR = iso => { const [a, m, d] = iso.split('-').map(Number); retu
 export const hojeISO = () => new Date().toLocaleDateString('sv-SE', { timeZone: FUSO });
 
 // Rótulos curtos das colunas, para caber no celular.
-const CURTO = { titulo: 'Título', libertadores: 'Lib.', pre: 'Pré', sula: 'Sula', rebaixado: 'Queda', acesso: 'Acesso', direto: 'Direto', playoff: 'Playoff', classificado: 'Top 8', avanca: 'Top 4', semi: 'Semi', final: 'Final', vice: 'Vice', oitavas: 'Oit.', quartas: 'Quar.', grupos: 'Grupos' };
+const CURTO = { titulo: 'Título', libertadores: 'Lib.', pre: 'Pré', sula: 'Sula', rebaixado: 'Queda', acesso: 'Acesso', direto: 'Direto', playoff: 'Playoff', classificado: 'Top 8', avanca: 'Top 4', semi: 'Semi', final: 'Final', vice: 'Vice', oitavas: 'Oit.', quartas: 'Quar.', grupos: 'Grupos', terceiro: '3º' };
 // A copa dos eliminados nas quartas de cada estadual (a coluna "consolacao" traz o nome inteiro)
-const CURTO_COPA = { 'Taça Rio': 'T. Rio', 'Troféu Inconfidência': 'Inconf.', 'Taça Farroupilha': 'Farroup.' };
-export const curto = col => (col.id === 'consolacao' ? CURTO_COPA[col.rotulo] : CURTO[col.id]) || col.rotulo;
+const CURTO_COPA = { 'Taça Rio': 'T. Rio', 'Troféu Inconfidência': 'Inconf.', 'Taça Farroupilha': 'Farroup.', 'Copa Goiás': 'C. Goiás' };
+// "Entre os N" vira "Top N": passam oito no Paulistão, quatro ou seis nos estaduais de turno único
+export const curto = col => (col.id === 'consolacao' ? CURTO_COPA[col.rotulo] : /^Entre os \d+$/.test(col.rotulo) ? col.rotulo.replace('Entre os', 'Top') : CURTO[col.id]) || col.rotulo;
 
 export const serieDoClube = t => ENTRADAS.clubes[t]?.serie || null;
 const PAIS = { ARG: 'Argentina', BOL: 'Bolívia', CHI: 'Chile', COL: 'Colômbia', ECU: 'Equador', PAR: 'Paraguai', PER: 'Peru', URU: 'Uruguai', VEN: 'Venezuela' };

@@ -16,7 +16,7 @@ import * as L from '../scripts/ingestao/leitores.mjs';
 import { COMPETICOES } from '../scripts/ingestao/fontes.mjs';
 import { tradutor, reduzir } from '../scripts/ingestao/nomes.mjs';
 import { juntar } from '../scripts/ingestao/juntar.mjs';
-import { EM_PREPARO } from '../scripts/ingestao/tabelas.mjs';
+import { TABELA_DA_FEDERACAO } from '../scripts/ingestao/tabelas.mjs';
 
 const RAIZ = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const B = process.argv[2] || path.join(RAIZ, 'data', 'brutos', 'estaduais');
@@ -83,7 +83,7 @@ out.push('', 'Calendário de 2027: a rodada do ge × a tabela montada');
 const EJ = JSON.parse(fs.readFileSync(path.join(RAIZ, 'data/2027/estaduais_jogos.json'), 'utf8')).competicoes;
 for (const [uf, e] of Object.entries(E)) {
   const tab = EJ[e.id]?.tabela; if (!tab) { out.push(`  ${uf}: sem tabela em estaduais_jogos.json`); continue; }
-  const erros = new Set(), g = traduz(L.ge(ler(`ge.globo.com_${e.ge}_.html`), mapa(e.id)).filter(j => j.data >= '2027'), tradutor(EM_PREPARO[e.id].grupos.flat()), erros, 'ge');
+  const erros = new Set(), g = traduz(L.ge(ler(`ge.globo.com_${e.ge}_.html`), mapa(e.id)).filter(j => j.data >= '2027'), tradutor(TABELA_DA_FEDERACAO[e.id].grupos.flat()), erros, 'ge');
   const bate = g.filter(j => tab.some(x => x.casa === j.casa && x.fora === j.fora)), dia = bate.filter(j => tab.some(x => x.casa === j.casa && x.fora === j.fora && x.data === j.data));
   out.push(`  ${uf}: ${bate.length} de ${g.length} jogos com o mesmo mando; ${dia.length} com o mesmo dia${erros.size ? ` | ${[...erros].join('; ')}` : ''}`);
 }

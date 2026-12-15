@@ -11,7 +11,7 @@ import { juntar } from '../scripts/ingestao/juntar.mjs';
 import { aplicar, lerCompeticao, comMemoria } from '../scripts/ingerir.mjs';
 import { COMPETICOES, lerFonte } from '../scripts/ingestao/fontes.mjs';
 import { oQueLer, entradasDoPorteiro } from '../scripts/porteiro.mjs';
-import { numerarRodadas, tabelaEmPreparo, EM_PREPARO } from '../scripts/ingestao/tabelas.mjs';
+import { numerarRodadas, tabelaDaFederacao, TABELA_DA_FEDERACAO } from '../scripts/ingestao/tabelas.mjs';
 
 const fx = f => fs.readFileSync(fileURLToPath(new URL(`./fixtures/ingestao/${f}`, import.meta.url)), 'utf8');
 const RAIZ = fileURLToPath(new URL('..', import.meta.url));
@@ -203,7 +203,7 @@ test('FCF-SC: pênaltis no placar e jogo ainda sem placar', () => {
 });
 
 test('FPF-PE: o clube vem pelo id da CBF no escudo; FGF-GO: pelo arquivo do escudo do mandante', () => {
-  const pe = porFases([{ nome: 'Primeira Fase', html: fx('fpfpe_fase1_2027.html') }], 2027), t = tradutor(EM_PREPARO.PERNAMBUCANO.grupos.flat());
+  const pe = porFases([{ nome: 'Primeira Fase', html: fx('fpfpe_fase1_2027.html') }], 2027), t = tradutor(TABELA_DA_FEDERACAO.PERNAMBUCANO.grupos.flat());
   assert.deepEqual(pe.map(j => [t(j.casa).nome, t(j.fora).nome, j.data, j.hora, j.rodada]), [['Sport', 'Decisão', '2027-01-02', '16:30', 1], ['Íbis', 'Maguary', '2027-01-02', '19:00', 1]]);
   const go = porFases([{ nome: '3ª Fase', html: fx('fgfgo_semis_2026.html') }], 2026, { fases: COMPETICOES.GOIANO.fases });
   assert.equal(go.length, 4);
@@ -271,20 +271,20 @@ test('memória entre leituras: o ge virou a rodada, e vale o que ele disse antes
   assert.equal(juntar(comMemoria({ ge: [j()] }, dia1.aguardando), { minimo: 2 }).gravar.length, 0);
 });
 
-test('os seis em preparo: tabela completa, grupos do regulamento, nomes das fontes reconhecidos', () => {
+test('PR, SC, PE, BA, CE e GO: tabela completa, grupos do regulamento, nomes das fontes reconhecidos', () => {
   const E = JSON.parse(fs.readFileSync(`${RAIZ}/data/2027/estaduais_jogos.json`, 'utf8')).competicoes, P = JSON.parse(fs.readFileSync(`${RAIZ}/data/2027/fontes/estaduais_tabelas_pdf.json`, 'utf8'));
-  for (const [id, cfg] of Object.entries(EM_PREPARO)) {
+  for (const [id, cfg] of Object.entries(TABELA_DA_FEDERACAO)) {
     assert.deepEqual(E[id].grupos, cfg.grupos, id);
-    assert.equal(tabelaEmPreparo(id, E[id].tabela.map(j => ({ ...j, fase: 'liga' }))).length, cfg.jogos, id);
+    assert.equal(tabelaDaFederacao(id, E[id].tabela.map(j => ({ ...j, fase: 'liga' }))).length, cfg.jogos, id);
     assert.ok(E[id].tabela.every(j => /^2027-0[12]-/.test(j.data) && j.rodada >= 1), id);
-    assert.equal(COMPETICOES[id].destino, 'estaduais', `${id}: fora da projeção até virar competição do app`);
-    assert.equal(appDe(id), undefined);
+    // competições do app desde 15/12/2026: o placar vai para resultados.json, e toda fase que a fonte nomeia o formato tem
+    assert.equal(COMPETICOES[id].destino, 'resultados', id); assert.deepEqual(appDe(id).times, E[id].participantes, id);
   }
   // no PDF vale a data-base até o jogo ter horário marcado
-  const g = P.GOIANO.jogos.find(j => j.casa === 'Goiatuba' && j.rodada === 1), um = h => tabelaEmPreparo('GOIANO', [{ casa: g.casa, fora: g.fora, data: '2027-01-06', fase: 'liga', ...h }], P.GOIANO.jogos).find(j => j.casa === g.casa && j.fora === g.fora);
+  const g = P.GOIANO.jogos.find(j => j.casa === 'Goiatuba' && j.rodada === 1), um = h => tabelaDaFederacao('GOIANO', [{ casa: g.casa, fora: g.fora, data: '2027-01-06', fase: 'liga', ...h }], P.GOIANO.jogos).find(j => j.casa === g.casa && j.fora === g.fora);
   assert.deepEqual(um({}), { casa: 'Goiatuba', fora: 'Rio Verde', rodada: 1, data: '2027-01-07', provisoria: true });
   assert.deepEqual(um({ hora: '20:00' }), { casa: 'Goiatuba', fora: 'Rio Verde', rodada: 1, data: '2027-01-06' });
-  assert.throws(() => tabelaEmPreparo('CATARINENSE', []), /pede 45/);
-  const t = tradutor(EM_PREPARO.BAIANO.grupos.flat());
-  assert.deepEqual(['Feira FC', 'Barcelona de Ilhéus', 'Fluminense', 'SSA FC', 'Porto', 'Vitória'].map(n => t(n).nome), ['Barcelona-BA', 'Barcelona-BA', 'Fluminense de Feira', 'SSA', 'Porto-BA', 'Vitória']);
+  assert.throws(() => tabelaDaFederacao('CATARINENSE', []), /pede 45/);
+  const t = tradutor(TABELA_DA_FEDERACAO.BAIANO.grupos.flat());
+  assert.deepEqual(['Feira FC', 'Barcelona de Ilhéus', 'Fluminense', 'SSA FC', 'Porto', 'Vitória'].map(n => t(n).nome), ['Feira Forte', 'Feira Forte', 'Fluminense de Feira', 'SSA', 'Porto-BA', 'Vitória']);
 });

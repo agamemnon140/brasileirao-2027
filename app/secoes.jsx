@@ -55,8 +55,8 @@ function Projecao({ comp, proj, favorito }) {
   // Paulistão A1: a chance de ganhar a vaga da Série D de 2028 pelo estadual (visão 2028). Só na
   // tela. Na A2 não aparece: o único número lá seria o da Copa Paulista, que não é simulada e só
   // repete o campeão de 2026 (pedido do dono, 05/12).
-  // Desde 14/12/2026 (noite), também nos outros estaduais simulados (Carioca, Mineiro e Gaúcho).
-  const nac28 = comp.id === 'A1' || comp.formato === 'gruposCruzados';
+  // Desde 14/12/2026 (noite), também nos outros estaduais simulados (todos os da 1ª divisão).
+  const nac28 = comp.tipo === 'estadual' && comp.id !== 'A2';
   // Série D: todos os clubes pela chance de acesso, ou um grupo pela tabela dele. Copas
   // continentais: todos ou só os brasileiros.
   const linhas = useMemo(() => {
@@ -293,7 +293,8 @@ function Jogos({ comp, proj, estado, eSe, favorito }) {
 
 const CONTINENTAL = [['ev', 'grupos', 'Grupos'], ['ev', 'oitavas', 'Oitavas'], ['ev', 'quartas', 'Quartas'], ['ev', 'semi', 'Semifinal'], ['ev', 'final', 'Final'], ['ev', 'titulo', 'Título']];
 const FASES = {
-  mataMata8: comp => [['zonas', 'classificado', 'Quartas'], ['ev', 'semi', 'Semifinal'], ['ev', 'final', comp.fases.premio === 'acesso' ? 'Final e acesso' : 'Final'], ['ev', 'titulo', 'Título']],
+  mataMata8: comp => [['zonas', 'classificado', 'Quartas'], ['ev', 'semi', 'Semifinal'], ['ev', 'final', comp.fases.premio === 'acesso' ? 'Final e acesso' : 'Final'], ['ev', 'titulo', 'Título'], ...(comp.fases.consolacao ? [['ev', 'consolacao', comp.fases.consolacao.nome]] : []), ...(comp.fases.permanencia ? [['ev', 'rebaixado', 'Queda']] : [])],
+  turnoESemis: comp => [...(comp.fases.segunda ? [['zonas', 'classificado', 'Entre os 6'], ['zonas', 'direto', 'Direto à semifinal']] : []), ['ev', 'semi', 'Semifinal'], ['ev', 'final', 'Final'], ['ev', 'titulo', 'Título'], ['zonas', 'rebaixado', comp.zonas.find(z => z.id === 'rebaixado').rotulo]],
   gruposCruzados: comp => [['zonas', 'quartas', 'Quartas'], ['ev', 'semi', 'Semifinal'], ['ev', 'final', 'Final'], ['ev', 'titulo', 'Título'], ...(comp.fases.consolacao ? [['ev', 'consolacao', comp.fases.consolacao.nome]] : []), ['ev', 'rebaixado', 'Queda']],
   acessoComPlayoff: () => [['zonas', 'direto', 'Sobe direto'], ['zonas', 'playoff', 'Vai ao playoff'], ['ev', 'acesso', 'Sobe']],
   quadrangulares: () => [['zonas', 'classificado', 'Quadrangulares'], ['ev', 'acesso', 'Sobe'], ['ev', 'final', 'Final'], ['ev', 'titulo', 'Título']],
@@ -303,9 +304,11 @@ const FASES = {
   sulAmericana: () => CONTINENTAL
 };
 const COMO = {
-  mataMata8: comp => `Os oito primeiros vão às quartas: 1º × 8º, 2º × 7º, 3º × 6º e 4º × 5º. As semifinais são remontadas pela campanha somada, então não há chave fixa. ${comp.fases.quartas === 'unico' ? 'Quartas e semifinais em jogo único, na casa da melhor campanha.' : 'Tudo em ida e volta, com a volta na casa da melhor campanha.'} Empate vai direto aos pênaltis.`,
+  mataMata8: comp => `Os oito primeiros vão às quartas: 1º × 8º, 2º × 7º, 3º × 6º e 4º × 5º. As semifinais são remontadas pela campanha somada, então não há chave fixa. ${comp.fases.quartas !== 'unico' ? 'Tudo em ida e volta, com a volta na casa da melhor campanha.' : comp.fases.semis === 'unico' ? 'Quartas e semifinais em jogo único, na casa da melhor campanha.' : 'Quartas em jogo único, na casa da melhor campanha; semifinais e final em ida e volta, com a volta na casa dela.'} Empate vai direto aos pênaltis.${comp.fases.consolacao ? ` Os eliminados nas quartas disputam a ${comp.fases.consolacao.nome}, em ida e volta, que decide do 5º ao 8º lugar.` : ''}${comp.fases.permanencia ? ' Cai o último. O 10º e o 11º jogam pela permanência quando a diferença entre eles é de até 6 pontos: fica quem somar mais na 1ª fase e nesses jogos. Com mais de 6, o 11º cai direto.' : ''}`,
+  turnoESemis: comp => { const f = comp.fases, melhor = f.mando === 'liga' ? 'do melhor da 1ª fase' : 'da melhor campanha somada', jogo = t => (t === 'idaVolta' ? `em ida e volta, com a volta na casa ${melhor}` : `em jogo único, na casa ${melhor}`);
+    return `Turno único, todos contra todos. ${f.segunda ? 'O 1º e o 2º vão direto às semifinais; o 3º enfrenta o 6º e o 4º enfrenta o 5º, em ida e volta, com a volta na casa do melhor. O 1º pega o vencedor de 4º × 5º e o 2º, o de 3º × 6º' : 'Os quatro primeiros fazem as semifinais, 1º × 4º e 2º × 3º'}, em jogo único, na casa do melhor da 1ª fase. Final ${jogo(f.final)}.${f.terceiro ? ` Os eliminados nas semifinais decidem o 3º lugar ${jogo(f.terceiro)}.` : ''} Empate vai direto aos pênaltis. ${f.segunda ? 'O 9º e o 10º voltam ao Turno Forró, a fase dos pequenos, na edição seguinte.' : 'Caem o 9º e o 10º.'}`; },
   gruposCruzados: comp => { const f = comp.fases, c = f.consolacao, q = f.queda, jogo = t => (t === 'idaVolta' ? 'em ida e volta, com a volta na casa da melhor campanha' : t === 'neutro' ? 'em jogo único, em campo neutro' : 'em jogo único, na casa da melhor campanha'), chave = r => (r === 'grupo' ? 'entre os dois do mesmo grupo' : 'pela campanha somada (1ª × 4ª e 2ª × 3ª)');
-    return `Dois grupos de seis; cada clube joga uma vez contra os seis do outro grupo. Os quatro primeiros de cada grupo vão às quartas, dentro do grupo (1º × 4º e 2º × 3º), ${jogo(f.quartas)}. Semifinais ${chave(f.chaveSemis)}, ${jogo(f.semis)}; final ${jogo(f.final)}. Empate vai direto aos pênaltis.${c ? ` Os eliminados nas quartas disputam a ${c.nome}: semifinais ${chave(c.chave)}, ${jogo(c.semis)}, e final ${jogo(c.final)}.` : ''}${q?.tipo === 'grupo' ? ` Os 5º e 6º de cada grupo jogam o ${q.nome}, em turno e returno; ${q.n === 1 ? 'cai o último' : `caem os ${q.n} últimos`}.` : q ? ` ${q.n === 1 ? 'Cai o de pior campanha' : `Caem os ${q.n} de pior campanha`} na 1ª fase entre os que não vão às quartas.` : ''}`; },
+    return `Dois grupos de seis; cada clube joga uma vez contra os seis do outro grupo. Os quatro primeiros de cada grupo vão às quartas, dentro do grupo (1º × 4º e 2º × 3º), ${jogo(f.quartas)}. Semifinais ${chave(f.chaveSemis)}, ${jogo(f.semis)}; final ${jogo(f.final)}. Empate vai direto aos pênaltis.${c ? ` Os eliminados nas quartas disputam a ${c.nome}: semifinais ${chave(c.chave)}, ${jogo(c.semis)}, e final ${jogo(c.final)}.` : ''}${q?.tipo === 'grupo' ? ` Os 5º e 6º de cada grupo jogam o ${q.nome}, em turno e returno; ${q.n === 1 ? 'cai o último' : `caem os ${q.n} últimos`}.` : q?.tipo === 'playoff' ? ' Os 5º e 6º de cada grupo, em ordem de campanha, jogam pela permanência: 1º × 4º e 2º × 3º, em ida e volta; caem os dois perdedores.' : q ? ` ${q.n === 1 ? 'Cai o de pior campanha' : `Caem os ${q.n} de pior campanha`} na 1ª fase entre os que não vão às quartas.` : ''}`; },
   acessoComPlayoff: () => 'Os dois primeiros sobem direto. O 3º enfrenta o 6º e o 4º enfrenta o 5º, em ida e volta, com a volta na casa do melhor colocado; os dois vencedores também sobem.',
   quadrangulares: () => 'Os oito primeiros formam dois quadrangulares (1º, 4º, 5º e 8º; 2º, 3º, 6º e 7º), em turno e returno. Sobem os dois primeiros de cada grupo e os líderes fazem a final.',
   serieD: () => 'Passam os quatro primeiros de cada grupo. Na 2ª fase os grupos vizinhos se cruzam: o 1º de um enfrenta o 4º do outro, e o 2º enfrenta o 3º. A 3ª fase e as oitavas seguem chave fixa; nas quartas os oito são reordenados pela campanha (1º × 8º, 4º × 5º, 2º × 7º e 3º × 6º). Sobem os quatro semifinalistas e os dois vencedores do playoff entre os eliminados das quartas. Tudo em ida e volta: decide em casa a melhor campanha e empate vai aos pênaltis.',
@@ -313,14 +316,15 @@ const COMO = {
   libertadores: () => 'Três fases preliminares em ida e volta levam quatro clubes aos grupos, onde 28 já estão. Passam os dois primeiros de cada grupo; nas oitavas o líder de um grupo enfrenta o vice de outro, por sorteio, e decide em casa. Final em jogo único. Os terceiros de grupo e os eliminados da Fase 3 descem para a Sul-Americana.',
   sulAmericana: comp => `Oito países fazem a Fase 1 em confrontos nacionais ${comp.fases.find(f => f.id === 'fase1')?.jogos === 'idaVolta' ? 'de ida e volta (até 2026 era jogo único)' : 'de jogo único'}; Brasil e Argentina entram nos grupos. Só o líder de cada grupo vai direto às oitavas: o vice enfrenta, no playoff, um terceiro de grupo da Libertadores. Final em jogo único.`
 };
-const NOME_FASE = { quartas: 'Quartas', semis: 'Semifinal', semi: 'Semifinal', final: 'Final', playoff: 'Playoff de acesso', acesso: 'Playoff de acesso', quadrangular: 'Quadrangular', fase2: '2ª fase', fase3: '3ª fase', oitavas: 'Oitavas', grupos: 'Fase de grupos' };
+const NOME_FASE = { quartas: 'Quartas', semis: 'Semifinal', semi: 'Semifinal', final: 'Final', playoff: 'Playoff de acesso', acesso: 'Playoff de acesso', quadrangular: 'Quadrangular', fase2: '2ª fase', fase3: '3ª fase', oitavas: 'Oitavas', grupos: 'Fase de grupos', terceiro: 'Disputa do 3º lugar' };
 // O nome da fase: o que a competição dá (copas) ou o geral.
-const nomeDaFase = (comp, fase) => (Array.isArray(comp.fases) && comp.fases.find(f => f.id === fase)?.nome) || nomeNosGruposCruzados(comp, fase) || NOME_FASE[fase] || fase;
-// Carioca, Mineiro e Gaúcho: a copa dos eliminados e o grupo da queda têm nome próprio
-function nomeNosGruposCruzados(comp, fase) {
-  if (comp.formato !== 'gruposCruzados') return null;
+const nomeDaFase = (comp, fase) => (Array.isArray(comp.fases) && comp.fases.find(f => f.id === fase)?.nome) || nomeNoEstadual(comp, fase) || NOME_FASE[fase] || fase;
+// Nos estaduais a copa dos eliminados e o grupo (ou o playoff) da queda têm nome próprio
+function nomeNoEstadual(comp, fase) {
+  if (comp.tipo !== 'estadual') return null;
   const c = comp.fases.consolacao;
-  if (fase === 'rebaixamento') return comp.fases.queda?.nome || 'Queda';
+  if (fase === 'rebaixamento') return comp.fases.permanencia ? 'Permanência (10º × 11º)' : comp.fases.queda?.nome || 'Queda';
+  if (fase === 'fase2') return 'Do 3º ao 6º';
   if (c && fase === `${c.id}-semis`) return `${c.nome}: semifinal`;
   if (c && fase === `${c.id}-final`) return `${c.nome}: final`;
   return null;
@@ -341,7 +345,7 @@ function MataMata({ comp, proj, favorito, leituraAdv }) {
     <>
       <p>{COMO[comp.formato](comp)}</p>
       <h2>Quem chega a cada fase</h2>
-      <div className="chave">
+      <div className={`chave${comp.tipo === 'estadual' ? ' um-estado' : ''}`}>
         {fases.map(([de, id, nome]) => (
           <div className="fase" key={id}>
             <h3>{nome}</h3>
@@ -414,6 +418,8 @@ function Temporada({ comp, estado, eSe, favorito, inicial }) {
   // Mata-mata longo (Série D, copas): uma caixa por fase, da final para trás.
   const longo = T.fases.length > 8, blocos = [];
   if (longo) for (const f of T.fases) { const u = blocos.at(-1); if (u && u.fase === f.fase) u.itens.push(f); else blocos.push({ fase: f.fase, itens: [f] }); }
+  // nos estaduais, a copa dos eliminados e a queda ficam abaixo do mata-mata do título
+  const paralela = b => (comp.tipo === 'estadual' && (b.fase === 'rebaixamento' || (comp.fases.consolacao && b.fase.startsWith(comp.fases.consolacao.id))) ? 1 : 0);
   const passam = comp.grupos ? comp.zonas[0].ate : 2;
   const o = useOrdem(), classificacao = o.aplicar(T.classificacao.map((x, i) => ({ ...x, lugar: i + 1 })), id => (id === 'clube' ? x => x.time : ['P', 'J', 'V', 'SG', 'GP'].includes(id) ? x => x[id] : null));
   return (
@@ -422,7 +428,7 @@ function Temporada({ comp, estado, eSe, favorito, inicial }) {
       <div className="ferramentas"><button type="button" className="botao cheio" onClick={() => setSeed(Math.floor(Math.random() * 1e9))}>Sortear outra temporada</button></div>
       {T.eventos.titulo && <p><strong>Campeão: {T.eventos.titulo[0]}.</strong>{T.eventos.acesso ? ` Sobem: ${T.eventos.acesso.join(', ')}.` : ''}</p>}
       {T.fases.length > 0 && comp.formato !== 'final' && <h2>{longo ? 'Mata-mata' : 'Fase final'}</h2>}
-      {longo ? [...blocos].reverse().map(b => (
+      {longo ? [...blocos].reverse().sort((a, b) => paralela(a) - paralela(b)).map(b => (
         <details key={b.fase} open={b.itens.length <= 2}>
           <summary>{nomeDaFase(comp, b.fase)}{b.itens[0].grupos ? '' : `: ${b.itens.length === 1 ? b.itens[0].vencedor : `${b.itens.length} confrontos`}`}</summary>
           <div className="dentro">{b.itens.map((f, i) => (f.grupos ? <FaseEmGrupo key={i} comp={comp} f={f} /> : <Confronto key={i} c={f} />))}</div>

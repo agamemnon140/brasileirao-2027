@@ -3275,7 +3275,7 @@ turno de outubro e novembro que o ge ainda mostra: 26 iguais, 3 com pênaltis. C
 **O que entrou na ingestão:**
 
 - Leitores das seis federações e do ge; tabelas de 2027 em `data/2027/estaduais_jogos.json`
-  (`scripts/ingestao/tabelas.mjs`, `EM_PREPARO`). BA e GO partem do PDF
+  (`scripts/ingestao/tabelas.mjs`, `TABELA_DA_FEDERACAO`). BA e GO partem do PDF
   (`data/2027/fontes/estaduais_tabelas_pdf.json`): 40 e 41 jogos com a data-base (`provisoria`) até
   o site ou o ge marcarem horário.
 - Memória entre leituras: o ge só mostra a rodada corrente; se ele virar antes de a federação publicar,
@@ -3288,13 +3288,12 @@ turno de outubro e novembro que o ge ainda mostra: 26 iguais, 3 com pênaltis. C
   Páginas brutas no ramo `eval/estaduais-seis`.
 
 **Bahia:** o Barcelona de Ilhéus virou Feira Forte em novembro, em parceria com o Feira FC, e joga com
-a mesma vaga. Fica `Barcelona-BA` no repositório (é o clube que tem o histórico de 2026); a FBF já o
-chama de Feira FC. O nome na tela é decisão do dono.
+a mesma vaga. A FBF já o chama de Feira FC.
 
 **Risco conhecido:** se a FGF-GO não abrir a edição de 2027 até 03/01, os jogos do Goiano ficam só com o
 ge, esperando a segunda fonte, e o job fica vermelho a partir do terceiro dia.
 
-**O que falta para entrarem no app:**
+**O que faltava para entrarem no app (feito na mesma tarde, seção seguinte):**
 
 1. Formato. O PR cabe em `gruposCruzados`, faltando o playoff de queda. GO é uma liga com tabela dada e
    oito classificados, como o A1 (`mataMata8`), mais a Copa Goiás e a permanência. SC, BA e CE pedem um
@@ -3313,6 +3312,76 @@ FGF-GO https://fgf.esp.br/pt/noticias/view.php?q=25537 ; formato de SC
 https://cbntotal.com.br/esportes/nove-jogos-para-nao-cair-catarinense-2027-tera-turno-unico-dois-rebaixados-e-tres-vagas-na-copa-do-brasil/ ;
 Barcelona de Ilhéus
 https://www.bahianoticias.com.br/esportes/noticia/81011-barcelona-de-ilheus-muda-razao-social-para-feira-forte-club-saf-e-transfere-sede-para-feira-de-santana
+
+### PR, SC, PE, BA, CE e GO no motor, no app e na visão de 2028 (15/12, 13h49 a 14h25)
+
+Dono (13h49): "Sim pode seguir", à proposta de fazer formatos, clubes, calibração e tela num PR só. O
+nome oficial do antigo Barcelona de Ilhéus é Feira Forte (a CBF já lista "Feira Forte Club SAF", com o
+mesmo id, 57800): é o nome no app, com o passado do Barcelona (`MANUAL.apelidos`).
+
+**Formatos, lidos nos regulamentos de 2027 das seis federações:**
+
+| | 1ª fase | Mata-mata | Queda |
+|---|---|---|---|
+| PR | dois grupos de seis, cruzados | quartas e semifinais dentro do grupo, final; tudo ida e volta | playoff entre os 5ºs e 6ºs, 1º × 4º e 2º × 3º; caem os dois perdedores |
+| SC | dez, turno único | semifinais em jogo único; 3º lugar e final em ida e volta, mando pela 1ª fase | 9º e 10º |
+| PE | dez, turno único (Turno Frevo) | 1º e 2º na semifinal; 3º × 6º e 4º × 5º em ida e volta; semifinal única; final ida e volta | 9º e 10º voltam ao Turno Forró |
+| BA | dez, turno único | semifinais e final em jogo único, final na melhor campanha somada | 9º e 10º |
+| CE | dez, turno único | semifinais e 3º lugar em jogo único; final ida e volta, pela campanha somada | 9º e 10º |
+| GO | três grupos de quatro, classificação única | 1º × 8º… em jogo único; semifinais e final ida e volta; Copa Goiás do 5º ao 8º | 12º; 10º × 11º na permanência se a diferença for de até 6 pontos |
+
+No motor: formato novo `turnoESemis` (SC, PE, BA, CE); `gruposCruzados` ganhou a queda por `playoff`;
+`mataMata8` ganhou `consolacao` e `permanencia`. A permanência de Goiás não é mata-mata: soma a 1ª fase
+e os dois jogos, e a volta só acontece se a diferença couber em 3 pontos (arts. 20 e 21). Jogo adiado
+para depois das rodadas seguintes (a 2ª rodada de PE tem um em 06/02) não adia mais o passo do drift.
+
+**Calibração (`eval/seis_estaduais.mjs`, régua no arquivo e num commit antes de rodar).** O modelo no ar,
+ajustado sem estes seis estados e sem o ano previsto, contra 1.523 jogos de 2022 a 2026 tirados dos
+sites das federações (`data/estaduais`; PR só 2026, SC desde 2023):
+
+- Serve: Brier 0,600, e 0,051 melhor que a frequência fixa [0,041; 0,061]. Em PR (54 jogos) o intervalo
+  ainda pega o zero; nos outros cinco, não.
+- Nenhum número próprio passa pela R1: gols e mando dos seis +0,0014 [−0,0009; +0,0037]; desconto da
+  Série A próprio −0,0014 [−0,0032; +0,0005]; degrau da D e do sem série −0,0007 [−0,0041; +0,0027];
+  gols e mando de cada estado +0,0034 [0,0000; +0,0067]. **Ficam os números comuns.**
+- Onde o modelo erra, sem passar na régua: os seis têm 2,40 gols por jogo, contra 2,22 previstos (PE
+  2,58); o clube sem série faz 0,84 ponto por jogo contra clube de outra divisão, e não 1,13. Um degrau
+  só do sem série (−0,20), testado depois de ver isso, também não passa: −0,0046 [−0,0106; +0,0015],
+  2 de 4 anos, pior em 2026. O ganho é quase todo de Pernambuco.
+
+**Decisão do dono (15/12, 18h41 e 18h51): o modelo não muda e o PR #44 pode ir para o main.** Antes do
+merge ele perguntou se cabia algum ajuste. Os estudos ficaram no ramo `eval/dez-estados`, fora do main, e
+nenhum número deles está no app:
+
+- Recalibrar com os dez estados (`eval/dez_estados.mjs`): passa na R1 no conjunto, mas foi retirado. Na
+  Série D entre estados só empata (−0,0004 [−0,0011; +0,0003]), e baixava Pernambuco e Goiás por causa do
+  clube sem série, que não joga a D.
+- Desconto do clube sem série só dentro do estadual (`eval/sem_serie_estados.mjs`, `eval/sem_serie_metade.mjs`):
+  só Pernambuco tem caso forte (contra clube de outra divisão, 30% de vitórias previstas e 8% reais, em 138
+  jogos). Com −0,20, a metade do medido, melhora nos cinco anos e só não passa na calibração da pré-temporada
+  (+0,52 ponto; o limite é 0,50). GO, SP, RJ, MG, RS, SC, BA e CE não passam; PR só tem 2026.
+- Corrigir cada estado só com os anos anteriores (`eval/sem_serie_ano_seguinte.mjs`, conta para explicar, sem
+  régua): fora de Pernambuco, ajudou o ano seguinte em 2 de 9 casos; em Pernambuco, em 4 de 4.
+
+Custo conhecido de não mudar: no Pernambucano, Íbis, Central, Petrolina e Vitória das Tabocas somam 23% de
+título, e com o desconto seriam 9%. Rever uma vez, em março de 2027, com os jogos dos estaduais. Regra do dono
+para ajuste de modelo, desde 15/12: só vira sugestão depois de medido em separado em cada lugar onde o número
+age (cada série nacional, a Série D entre estados, a Copa do Brasil e cada estadual), sem piora em nenhum.
+
+**Clubes:** quinze novos em `clubes.json`; os oito escudos que faltavam vieram do Commons e da
+Wikipédia, vistos um a um (o do Vitória das Tabocas é o endereço da CBF que a FPF-PE usa, não conferido
+pela Action). O coletor ganhou `escudosSo`, para ler só os clubes pedidos.
+
+**Visão de 2028:** os seis saem do sorteio do atalho (sobram 17 estados) e entram no sorteio único da
+forma. Chance de título, atalho → jogo a jogo: Fortaleza 90% → 38%, Ceará 4% → 23%, Bahia 81% → 44%,
+Vitória 15% → 38%, Sport 48% → 19%, Goiás 26% → 12%. O atalho dava peso demais ao campeão de 2026.
+Nenhum número das catorze competições que já estavam no app mudou.
+
+**Ingestão:** os placares dos seis passam a ir para `resultados.json`; o Pernambucano começa em 02/01.
+
+**Fica aberto:** na Bahia, o regulamento dá a quarta vaga da Copa do Brasil ao campeão da Copa
+Governador do Estado, se ela acontecer; aqui as quatro saem do estadual. As datas do mata-mata de SC e GO
+ainda não saíram. Se a FGF-GO não abrir a edição de 2027, o Goiano fica só com o ge (ver acima).
 
 ## Ordem do trabalho
 
@@ -3337,8 +3406,8 @@ https://www.bahianoticias.com.br/esportes/noticia/81011-barcelona-de-ilheus-muda
    Feito em 14/12: os estaduais (Paulistão A1 e A2, Carioca, Mineiro, Gaúcho), a Copa do
    Brasil pela API da CBF e o gatilho diário. Falta: Supercopa, Recopa e copas continentais.
    Feito em 14/12 (noite): Carioca, Mineiro e Gaúcho como competições do app, simulados jogo a
-   jogo e na visão de 2028. Em 15/12: tabelas e leitura automática de Paranaense, Catarinense,
-   Pernambucano, Baiano, Cearense e Goiano; falta formato, clubes e calibração para entrarem no app.
+   jogo e na visão de 2028. Em 15/12: Paranaense, Catarinense, Pernambucano, Baiano, Cearense e
+   Goiano, das tabelas e da leitura automática (PR #42) à simulação no app (PR #44).
 7. Competições, na ordem do calendário. Com números desde 03/12: Paulistão A1 e A2, Séries
    A, B e C, e, sobre lista e sorteio projetados, Série D, Libertadores e Sul-Americana. Falta
    trocar cada projeção pela lista e pela chave oficiais quando saírem. Copa do Brasil: lista,

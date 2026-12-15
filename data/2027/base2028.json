@@ -111,7 +111,7 @@
     "Juazeirense",
     "Jequié",
     "Porto",
-    "Barcelona-BA",
+    "Feira Forte",
     "Galícia",
     "Bahia de Feira",
     "Atlético-BA"
@@ -624,7 +624,7 @@
       "Juazeirense",
       "Jequié",
       "Porto-BA",
-      "Barcelona-BA",
+      "Feira Forte",
       "Galícia",
       "Bahia de Feira",
       "Atlético-BA"
@@ -2443,7 +2443,7 @@
    "p26": 61
   },
   {
-   "nome": "Barcelona",
+   "nome": "Feira Forte",
    "uf": "BA",
    "p23": 0,
    "p24": 0,
@@ -3023,27 +3023,27 @@
    },
    "BA": {
     "estadual": "2027-03-07",
-    "teto": true,
+    "teto": false,
     "copas": {},
     "fontes": [
-     "https://diariodonordeste.verdesmares.com.br/jogada/cbf-divulga-calendario-do-futebol-brasileiro-para-2027-veja-datas-das-competicoes-1.3797779"
+     "https://www.fbf.org.br/documentos/regulamento/202610221040reg_seriea_2027_211026.pdf"
     ],
-    "conferidoEm": "2026-12-14",
-    "obs": "Teto do calendário da CBF para estadual com clube da Série A (07/03). A federação ainda não publicou a data da final."
+    "conferidoEm": "2026-12-15",
+    "obs": "Regulamento da FBF: de 10/01 a 07/03."
    },
    "CE": {
     "estadual": "2027-03-07",
-    "teto": true,
+    "teto": false,
     "copas": {},
     "copasEm2026": {
      "Taça Fares Lopes": "2026-12-05"
     },
     "fontes": [
-     "https://diariodonordeste.verdesmares.com.br/jogada/cbf-divulga-calendario-do-futebol-brasileiro-para-2027-veja-datas-das-competicoes-1.3797779",
+     "https://www.futebolcearense.com.br/2010/downloads/arquivos/arquivo_11266.pdf",
      "https://diariodonordeste.verdesmares.com.br/opiniao/colunistas/vladimir-marques/icasa-e-campeao-da-fares-lopes-se-garante-na-copa-do-brasil-e-mostra-forca-para-retomada-1.3810145"
     ],
-    "conferidoEm": "2026-12-14",
-    "obs": "Teto do calendário da CBF para estadual com clube da Série A (07/03). A federação ainda não publicou a data da final. Taça Fares Lopes de 2026: de 01/11 a 05/12 (final Icasa 5 x 0 Vila Real). A data de 2027 ainda não saiu: vale a de 2026 como estimativa."
+    "conferidoEm": "2026-12-15",
+    "obs": "Tabela detalhada da FCF: semifinais em 21/02, final em 28/02 e 07/03. Taça Fares Lopes de 2026: de 01/11 a 05/12 (final Icasa 5 x 0 Vila Real). A data de 2027 ainda não saiu: vale a de 2026 como estimativa."
    },
    "ES": {
     "estadual": null,
@@ -3136,20 +3136,30 @@
     "conferidoEm": "2026-12-14",
     "obs": "Copa Paraíba de 2026: de 08/11 a 06/12 (Treze campeão). A data de 2027 ainda não saiu: vale a de 2026 como estimativa."
    },
+   "PE": {
+    "estadual": "2027-03-13",
+    "teto": false,
+    "copas": {},
+    "fontes": [
+     "https://www.fpf-pe.com.br/assets/uploads/179704574016.pdf"
+    ],
+    "conferidoEm": "2026-12-15",
+    "obs": "Regulamento do Turno Frevo (FPF-PE): término previsto para 13/03."
+   },
    "PR": {
     "estadual": "2027-03-07",
-    "teto": true,
+    "teto": false,
     "copas": {},
     "copasEm2026": {
      "Copa Paraná": "2026-11-21"
     },
     "fontes": [
-     "https://diariodonordeste.verdesmares.com.br/jogada/cbf-divulga-calendario-do-futebol-brasileiro-para-2027-veja-datas-das-competicoes-1.3797779",
+     "https://federacaopr.sfo3.digitaloceanspaces.com/wp-content/uploads/2026/11/24204044/REC_Paranaense_2027-1.pdf",
      "https://www.band.com.br/esportes/parana-clube-derrota-athletico-na-abertura-da-copa-parana",
      "https://bemparana.com.br/esportes/parana-clube/ingressos-para-a-final-athletico-x-parana-na-arena-da-baixada"
     ],
-    "conferidoEm": "2026-12-14",
-    "obs": "Teto do calendário da CBF para estadual com clube da Série A (07/03). A federação ainda não publicou a data da final. Copa Paraná de 2026: de 29/08 a 21/11 (volta da final, Athletico campeão). A data de 2027 ainda não saiu: vale a de 2026 como estimativa."
+    "conferidoEm": "2026-12-15",
+    "obs": "Regulamento da FPF-PR (art. 6º e anexo): de 06/01 a 07/03. Copa Paraná de 2026: de 29/08 a 21/11 (volta da final, Athletico campeão). A data de 2027 ainda não saiu: vale a de 2026 como estimativa."
    },
    "RJ": {
     "estadual": "2027-03-07",

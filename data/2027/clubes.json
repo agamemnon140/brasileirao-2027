@@ -3216,6 +3216,152 @@
    "dev": 0,
    "g12": false
   },
+  "Paranavaí": {
+   "cbf": null,
+   "uf": "PR",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false
+  },
+  "Concórdia": {
+   "cbf": "21988",
+   "uf": "SC",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false
+  },
+  "Hercílio Luz": {
+   "cbf": "61080",
+   "uf": "SC",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false
+  },
+  "Vitória das Tabocas": {
+   "cbf": null,
+   "uf": "PE",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false
+  },
+  "Central": {
+   "cbf": "20112",
+   "uf": "PE",
+   "serie": null,
+   "em2026": {
+    "serie": "D",
+    "pos": 4,
+    "de": 6,
+    "ppj": 1.3,
+    "j": 10,
+    "p": 13,
+    "gp": 8,
+    "gs": 7,
+    "ataque": 3,
+    "defesa": 4
+   },
+   "tipo": null,
+   "dev": 0,
+   "g12": false
+  },
+  "Íbis": {
+   "cbf": null,
+   "uf": "PE",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false
+  },
+  "Petrolina": {
+   "cbf": "21797",
+   "uf": "PE",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false
+  },
+  "Feira Forte": {
+   "cbf": "57800",
+   "uf": "BA",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false
+  },
+  "Galícia": {
+   "cbf": null,
+   "uf": "BA",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false
+  },
+  "Fluminense de Feira": {
+   "cbf": null,
+   "uf": "BA",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false
+  },
+  "SSA": {
+   "cbf": null,
+   "uf": "BA",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false
+  },
+  "Maranguape": {
+   "cbf": null,
+   "uf": "CE",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false
+  },
+  "Itapipoca": {
+   "cbf": null,
+   "uf": "CE",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false
+  },
+  "Rio Verde": {
+   "cbf": null,
+   "uf": "GO",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false
+  },
+  "Goianésia": {
+   "cbf": "21890",
+   "uf": "GO",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false
+  },
   "Real Potosí": {
    "cbf": null,
    "uf": null,

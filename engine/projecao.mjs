@@ -61,7 +61,8 @@ export function colunasDe(comp) {
   const zonas = Object.fromEntries(comp.zonas.map(z => [z.id, { id: z.id, rotulo: z.rotulo, tom: z.tom, de: 'zonas' }]));
   // a copa dos eliminados de cada estadual tem nome próprio (Taça Rio, Troféu Inconfidência, Taça Farroupilha)
   const evs = Object.fromEntries(EVENTOS[comp.formato].map(([id, rotulo, tom]) => [id, { id, rotulo: (id === 'consolacao' && comp.fases?.consolacao?.nome) || rotulo, tom, de: 'ev' }]));
-  return comp.colunas.map(id => { const c = evs[id] || zonas[id]; if (!c) throw new Error(`${comp.id}: coluna ${id} não é zona nem evento`); return c; });
+  // a zona da tabela na frente do evento de mesmo nome: a queda do Paulistão é zona; a do Goiano, evento
+  return comp.colunas.map(id => { const c = zonas[id] || evs[id]; if (!c) throw new Error(`${comp.id}: coluna ${id} não é zona nem evento`); return c; });
 }
 export const valorDe = (linha, col) => linha[col.de][col.id] ?? 0;
 

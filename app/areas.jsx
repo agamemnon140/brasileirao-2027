@@ -174,9 +174,9 @@ export function Clube({ favorito, setFavorito, abrir }) {
 const TOM_CAMINHO = (de, serie) => (de === serie ? 'fica' : de < serie ? 'cai' : 'sobe'); // 'A' < 'B': cair é ir para a letra seguinte
 // O que vale para os estaduais de 2027: enquanto nenhum tem dado de 2027, todos repetem 2026;
 // depois, a frase conta quantos já têm o resultado e quantos só a lista de participantes.
-// Os estaduais simulados jogo a jogo (14/12/2026, noite: Carioca, Mineiro e Gaúcho; o Paulistão
-// desde o começo), pelo que a visão de 2028 publicada diz de cada estado.
-const NOME_DO_SIMULADO = { SP: 'Paulistão', RJ: 'Carioca', MG: 'Mineiro', RS: 'Gaúcho' };
+// Os estaduais simulados jogo a jogo (o Paulistão desde o começo; os outros desde 14 e 15/12/2026),
+// pelo que a visão de 2028 publicada diz de cada estado.
+const NOME_DO_SIMULADO = { SP: 'Paulistão', RJ: 'Carioca', MG: 'Mineiro', RS: 'Gaúcho', PR: 'Paranaense', SC: 'Catarinense', PE: 'Pernambucano', BA: 'Baiano', CE: 'Cearense', GO: 'Goiano' };
 export const ufsSimuladas = () => { const L = (PUBLICADA.ano2028?.estaduais2027 || []).filter(e => e.como === 'simulado').map(e => e.uf); return (L.length ? L : ['SP']).sort((a, b) => Object.keys(NOME_DO_SIMULADO).indexOf(a) - Object.keys(NOME_DO_SIMULADO).indexOf(b)); };
 export const nomeDoEstadualSimulado = uf => NOME_DO_SIMULADO[uf] || uf;
 export function fraseDosEstaduais(E, sim = ufsSimuladas()) {
