@@ -3223,6 +3223,8 @@ perde de IE4 em todas as medidas: nos nacionais em 4 de 4 anos (o IC por um fio)
 número novo, escolhido hoje numa grade de três, enquanto IE4 usa a metade validada no nacional
 em 03/12 e o coeficiente do ajuste sem cortar. Nada mudou no ar; decisão do dono.
 
+**Decisão do dono (12h42): "Fica como está".** Fica IE4.
+
 ## Ordem do trabalho
 
 1. Feito em 03/12: este registro e a sonda de fontes.
