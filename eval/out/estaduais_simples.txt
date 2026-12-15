@@ -102,6 +102,16 @@ Degraus nacionais (2022–2026): Z (o fechamento) D -0.823, sem série -1.081 ·
 
 Fica (parte 6): W
 
+Parte 7 (régua das 8h30): um bônus para Série D e sem série nos estaduais, sobre W
+WB × W: 2022–25 −0.0016 [−0.0034; +0.0002] n=1829 · anos 2/4 (−0.0076 +0.0021 −0.0007 +0.0001) · 2026 −0.0027 [−0.0071; +0.0016] n=407 · calib 2.62→1.99 pp · não adota (falha a, falha b)
+   SP: 2022–25 −0.0023 [−0.0045; −0.0002] n=962 · anos 2/4 (−0.0092 +0.0018 −0.0021 +0.0004) · 2026 −0.0044 [−0.0100; +0.0011] n=222 · calib 3.33→2.72 pp · não adota (falha b)
+   RJ: 2022–25 +0.0000 [−0.0050; +0.0047] n=306 · anos 2/4 (−0.0005 +0.0030 −0.0038 +0.0016) · 2026 −0.0035 [−0.0150; +0.0084] n=62 · calib 1.07→1.46 pp · não adota (falha a, falha b)
+   MG: 2022–25 −0.0000 [−0.0055; +0.0055] n=269 · anos 2/4 (−0.0081 +0.0005 +0.0095 −0.0005) · 2026 −0.0032 [−0.0160; +0.0091] n=59 · calib 4.72→4.69 pp · não adota (falha a, falha b)
+   RS: 2022–25 −0.0024 [−0.0080; +0.0028] n=292 · anos 3/4 (−0.0095 +0.0039 −0.0020 −0.0021) · 2026 +0.0047 [−0.0057; +0.0146] n=64 · calib 3.74→3.30 pp · não adota (falha a, falha c)
+   informado: jogos nacionais dos clubes de D e sem série dos quatro estados: 2022–25 +0.0012 [−0.0021; +0.0046] n=714 · anos 2/4 (−0.0035 +0.0006 +0.0086 −0.0004) · 2026 +0.0018 [−0.0047; +0.0085] n=206 · calib 0.51→1.33 pp · não adota (falha a, falha b, falha c, falha d)
+
+Fica (parte 7): W
+
 Bônus ajustados em 2022–2026 (± erro-padrão):
   M0: —
   U1: abaixo da A 0.126 ± 0.026
@@ -113,6 +123,7 @@ Bônus ajustados em 2022–2026 (± erro-padrão):
   X2: sem série SP 0.347 ± 0.038 · sem série RJ 0.278 ± 0.050 · sem série MG 0.342 ± 0.054 · sem série RS 0.191 ± 0.055
   X12: Série D de SP 0.294 ± 0.045 · sem série SP 0.439 ± 0.041 · sem série RJ 0.278 ± 0.050 · sem série MG 0.342 ± 0.054 · sem série RS 0.191 ± 0.055
   W: —
+  WB: D e sem série 0.148 ± 0.022
   Z: sem série 0.258 ± 0.000
   D3s: sem série 0.356 ± 0.023
   D3a: desconto da Série A -0.230 ± 0.027 · sem série 0.294 ± 0.025

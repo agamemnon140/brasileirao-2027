@@ -71,6 +71,15 @@
 //       nada além disso.
 // Z (a regra das 8h25) só fica se passar pela R1 contra W nos jogos nacionais com clube sem série
 // (a Copa do Brasil, sobretudo). Informados: todos os jogos nacionais e os dos quatro estaduais.
+//
+// PARTE 7, RÉGUA ESCRITA ANTES DE RODAR (15/12/2026, 8h30; dono, 8h25: "Vale retestar se não
+// deveria ter um bônus para (série d + sem série) nos estaduais que estávamos analisando?"). Com W o
+// sem série e o Série D têm o mesmo degrau nacional; a pergunta é se, nos quatro estaduais, os dois
+// juntos rendem acima dele.
+//   WB  W mais um bônus para o clube da Série D e o sem série dos quatro estados (um número, na
+//       força de partida, como os de antes; ajustado nos estaduais).
+// WB entra se passar pela R1 contra W nos jogos dos quatro estaduais. Informados: por estado e os
+// jogos nacionais desses clubes.
 import fs from 'node:fs';
 import path from 'node:path';
 import { carregarBrasil, SERIES, RAIZ } from './lib/dados.mjs';
@@ -104,6 +113,7 @@ const MODELOS = {
   X2: (uf, div) => (div === 'N' ? `sem série ${uf}` : null),
   X12: (uf, div) => (div === 'N' ? `sem série ${uf}` : div === 'D' && uf === 'SP' ? 'Série D de SP' : null),
   W: () => null,
+  WB: (uf, div) => (['D', 'N'].includes(div) ? 'D e sem série' : null),
   Z: (uf, div) => (div === 'N' ? 'sem série' : null),
   D3s: (uf, div) => (div === 'N' ? 'sem série' : null),
   D3a: (uf, div) => (div === 'N' ? 'sem série' : null),
@@ -113,7 +123,7 @@ const MODELOS = {
 // O desconto da Série A em cada modelo: o do fechamento (padrão), nenhum ou ajustado com o bônus.
 const DESCONTO = { D3s: 'nenhum', D3a: 'ajustado' }, descontoDe = m => DESCONTO[m] || 'fixo';
 // O ajuste nacional de cada modelo: o do fechamento ou, em W, com o sem série no degrau da Série D.
-const VARIANTE = { W: { ...FINAL, nEqD: true } }, varDe = m => VARIANTE[m] || FINAL;
+const VARIANTE = { W: { ...FINAL, nEqD: true }, WB: { ...FINAL, nEqD: true } }, varDe = m => VARIANTE[m] || FINAL;
 const grupoDe = (m, sit) => (UFS4.includes(sit.uf) ? MODELOS[m](sit.uf, sit.div) : null);
 
 const memo = {};
@@ -188,6 +198,11 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(RAIZ, 'eva
   const fica6 = r6.adota ? 'Z' : 'W'; saida.fica6 = fica6;
   { const fz = ajustarBonus(TODOS, 'Z').fit.b, fw = ajustarBonus(TODOS, 'W').fit.b; console.log(`Degraus nacionais (2022–2026): Z (o fechamento) D ${fz[COL.nivel.D].toFixed(3)}, sem série ${fz[COL.nivel.N].toFixed(3)} · W D = sem série ${fw[COL.nivel.D].toFixed(3)}`); }
   console.log(`\nFica (parte 6): ${fica6}`);
+  console.log('\nParte 7 (régua das 8h30): um bônus para Série D e sem série nos estaduais, sobre W');
+  const fica7 = cmp('WB', 'W') ? 'WB' : 'W'; saida.fica7 = fica7;
+  const dosQuatro = x => !UFS4.includes(x.jogo.comp) && [x.jogo.casa, x.jogo.fora].some(c => { const t = sitDe(c, x.jogo.ano); return UFS4.includes(t.uf) && ['D', 'N'].includes(t.div); });
+  console.log(linhaR1('   informado: jogos nacionais dos clubes de D e sem série dos quatro estados', regraR1(R.WB, R.W, dosQuatro)));
+  console.log(`\nFica (parte 7): ${fica7}`);
   console.log('\nBônus ajustados em 2022–2026 (± erro-padrão):');
   for (const m of Object.keys(MODELOS)) { const f = ajustarBonus(TODOS, m); saida.numeros[m] = Object.fromEntries(Object.entries(f.bonus).map(([g, v]) => [g, `${v.toFixed(3)} ± ${f.ep[g].toFixed(3)}`])); console.log(`  ${m}: ${Object.entries(saida.numeros[m]).map(([g, v]) => `${g} ${v}`).join(' · ') || '—'}`); }
   fs.writeFileSync(path.join(RAIZ, 'eval', 'out', 'estaduais_simples.json'), JSON.stringify(saida, null, 1) + '\n');

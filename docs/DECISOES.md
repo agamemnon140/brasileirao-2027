@@ -2978,6 +2978,14 @@ estaduais, só o desconto de −0,20 do clube da Série A. **Pendente do dono:**
 fechamento: o degrau do sem série, o paulista e o do estadual de 14/12 saem; a projeção de todas as
 competições muda um pouco).
 
+Parte 7 (dono, 8h25: "Vale retestar se não deveria ter um bônus para (série d + sem série) nos
+estaduais que estavamos analisando?"; régua das 8h30, antes de rodar). Sobre W, um bônus só para o
+clube da Série D e o sem série dos quatro estados: −0,0016 [−0,0034; +0,0002], 2/4 anos (o ganho é
+quase todo de 2022, −0,0076; 2023 piora), calibração 2,62 → 1,99 pp; nos jogos nacionais desses
+clubes piora (+0,0012, calibração 0,51 → 1,33 pp). No ajuste o número é claro (+0,148 ± 0,022), mas
+não se repete fora da amostra. **Não entra; fica W.** O mesmo desenho já tinha aparecido na Série D
+de SP (parte 4): ganho concentrado em 2022.
+
 ## Ordem do trabalho
 
 1. Feito em 03/12: este registro e a sonda de fontes.
