@@ -23,11 +23,11 @@ quando cada copa terminou em 2026 (`copasEm2026`, conferido em 14/12/2026):
 |---|---|---|---|
 | Copa Grão-Pará (PA) | 07/03, junto com o Parazão | Copa do Brasil | 08/03/2027 |
 | Copa Alagoas (AL) | 01/04, junto com o Alagoano | Copa do Brasil | 05/04/2027 |
-| Copa ES (ES) | 01/07 | Série D | 07/12/2027 |
-| Copa FGF (RS) | 24/07 | Série D | 07/12/2027 |
-| Copa do Governador (SE) | 30/08 | Série D | 07/12/2027 |
-| Copa Rio (RJ) | 26/09 | Série D e Copa do Brasil | 07/12/2027 |
-| Copa Paulista (SP) | 17/10 | Série D e Copa do Brasil | 07/12/2027 |
+| Copa ES (ES) | 01/07 | Série D | 02/08/2027 |
+| Copa FGF (RS) | 24/07 | Série D | 02/08/2027 |
+| Copa do Governador (SE) | 30/08 | Série D | 25/10/2027 |
+| Copa Rio (RJ) | 26/09 | Série D e Copa do Brasil | 25/10/2027 |
+| Copa Paulista (SP) | 17/10 | Série D e Copa do Brasil | 25/10/2027 |
 | Copa FMF (MT) | 10/11 | Copa do Brasil | 07/12/2027 |
 | Copa Paraná (PR) | 21/11 | Copa do Brasil | 07/12/2027 |
 | Copa Santa Catarina (SC) | 29/11 | Série D e Copa do Brasil | 07/12/2027 |
@@ -35,9 +35,9 @@ quando cada copa terminou em 2026 (`copasEm2026`, conferido em 14/12/2026):
 | Copa MS (MS) | 06/12 | Copa do Brasil | 07/12/2027 |
 | Copa Paraíba (PB) | 06/12 | Copa do Brasil | 07/12/2027 |
 
-As cinco que acabam entre julho e outubro ficam sorteadas meses depois de decididas, até a
-busca de 07/12. Uma busca a mais em agosto (Copa ES e Copa FGF) e outra no fim de outubro
-(Copa do Governador, Copa Rio e Copa Paulista) tirariam o atraso; fica a critério do dono.
+Para as cinco que acabam entre julho e outubro não ficarem sorteadas até 07/12, o dono pediu
+(14/12/2026) duas buscas a mais: 02/08 (Copa ES e Copa FGF) e 25/10 (Copa do Governador, Copa
+Rio e Copa Paulista).
 
 | Quando | O que buscar | Como fica o arquivo |
 |---|---|---|
@@ -46,12 +46,16 @@ busca de 07/12. Uma busca a mais em agosto (Copa ES e Copa FGF) e outra no fim d
 | seg 08/03/2027 | Classificação final dos estaduais encerrados até 07/03 e a fila de cada federação para a Série D de 2028. Também as copas estaduais que já acabaram (a Copa Grão-Pará terminou em 07/03 em 2026). | estados em `encerrado`; `copas` |
 | seg 05/04/2027 | Os estaduais que acabam depois (sem clube da Série A) e o que ficou pendente, com as copas que acabaram desde a última busca (a Copa Alagoas terminou em 01/04 em 2026). | os que faltavam em `encerrado`; `copas` |
 | seg 14/06/2027 | Campeão e ordem das copas regionais; pendências. | bloco `regionais` |
-| ter 07/12/2027 | Campeões das copas estaduais que dão vaga (Copa Paulista, Copa Rio, Copa FGF e as outras da lista de cada estado). | `copas` de cada estado |
+| seg 02/08/2027 | Copa ES e Copa FGF (e as datas de final de 2027 que já saíram). | `copas` de ES e RS; `encerramentoPrevisto.copas` |
+| seg 25/10/2027 | Copa do Governador, Copa Rio e Copa Paulista (com a escolha do campeão), e o que ficou pendente de 02/08. | `copas` de SE, RJ e SP |
+| ter 07/12/2027 | Campeões das copas estaduais que dão vaga e ainda não entraram (Copa FMF, Copa Paraná, Copa Santa Catarina, Taça Fares Lopes, Copa MS, Copa Paraíba e as pendentes das buscas anteriores). | `copas` de cada estado |
 
 As tarefas agendadas foram criadas em 03/12/2026, todas para as 7h40 de Brasília, com estes
 nomes: "Estaduais 2027: quem joga", "Estaduais 2027: classificação parcial", "Estaduais
 2027: resultados finais", "Estaduais 2027: os que acabam depois", "Copas regionais de 2027"
-e "Copas estaduais de 2027". Cada uma abre uma sessão nova, segue este roteiro e termina num
+e "Copas estaduais de 2027". Em 14/12/2026 vieram mais duas, no mesmo horário: "Copas
+estaduais de 2027: meio do ano (ES e RS)" (02/08) e "Copas estaduais de 2027: SE, Rio e
+Paulista" (25/10). Cada uma abre uma sessão nova, segue este roteiro e termina num
 PR sem merge. O dono pode mudar a data ou apagar qualquer uma na lista de tarefas agendadas.
 
 ## O arquivo

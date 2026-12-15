@@ -2632,6 +2632,9 @@ Pedido do dono: "Pode pesquisar um pouco melhor quando essas copas serão termin
 - Roteiro (`docs/ESTADUAIS_2027.md`): as buscas de 08/03 e 05/04 passam a trazer as copas que
   já acabaram (Grão-Pará e Alagoas). As cinco de julho a outubro ficam sorteadas até a busca de
   07/12; uma busca em agosto e outra no fim de outubro tirariam o atraso (decisão do dono).
+- O dono aprovou as duas buscas (14/12, 22h51): tarefas agendadas para 02/08/2027 (Copa ES e
+  Copa FGF) e 25/10/2027 (Copa do Governador, Copa Rio e Copa Paulista), às 7h40, PR sem merge
+  como as outras. A de 07/12 fica com as seis que acabam em novembro e dezembro.
 
 ## Ordem do trabalho
 
