@@ -3198,6 +3198,33 @@ média real 2022–2026: 1,4 por ano); Portuguesa e Primavera 13 → 21%, Noroes
 mudanças de 2 a 6 pontos (Volta Redonda 79 → 73%, Uberlândia 83 → 80%). Séries nacionais e copas
 iguais (só os estaduais foram arquivados de novo).
 
+### Um valor único do estado, no estadual e no nacional? (15/12, 12h27)
+
+Dono (12h27): "Porque o Noroeste aparece na frente da Portuguesa? E se fosse um valor único por
+estado tanto no estadual quanto no nacional?"
+
+Noroeste × Portuguesa: a mesma força (−0,712; sem série e Série D têm o mesmo degrau, mais o estado
+de SP). A diferença é a tabela do A1 de 2027: o Noroeste enfrenta 2 clubes da Série A (Bragantino
+fora, Corinthians em casa); a Portuguesa, 5 (São Paulo e Mirassol em casa; Bragantino,
+Novorizontino e Santos fora). Força média dos adversários dentro do estadual: −0,43 × −0,32.
+
+Valor único (`eval/estado_valor_unico.mjs`, régua escrita antes): a mesma intensidade k no nacional
+e no estadual, contra IE4 (metade no nacional, inteiro no estadual).
+
+| k | Nacionais com D ou sem série × IE4 | Estaduais (pré-temporada) × IE4 | Quartas do A1 (7 reais) | Outros três (15) |
+|---|---|---|---|---|
+| 50% (W) | −0,0001 (igual) | +0,0019, 1/4 | 3,6 (1 a 6), não adequada | 16, adequada |
+| 75% | +0,0011 [−0,0001; +0,0023], pior nos 4 anos | +0,0005, 1/4 | 4,4 (2 a 7), adequada no limite | 16,8, adequada |
+| 100% (I27) | +0,0035 [+0,0012; +0,0058], pior | igual | 5,4 (3 a 8) | 18 |
+
+Pela régua, k = 75% passa (não piora nada com o IC acima de zero) e ficaria no lugar de IE4. Mas
+perde de IE4 em todas as medidas: nos nacionais em 4 de 4 anos (o IC por um fio), no estadual em
+3 de 4, nas quartas do A1 (Brier 0,2244 × 0,2182, os 7 reais no limite da faixa); e o 75% é um
+número novo, escolhido hoje numa grade de três, enquanto IE4 usa a metade validada no nacional
+em 03/12 e o coeficiente do ajuste sem cortar. Nada mudou no ar; decisão do dono.
+
+**Decisão do dono (12h42): "Fica como está".** Fica IE4.
+
 ## Ordem do trabalho
 
 1. Feito em 03/12: este registro e a sonda de fontes.
