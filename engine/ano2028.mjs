@@ -475,15 +475,15 @@ export function projetar2028(entradas, { nS = N_SIMS_2028, seed = SEMENTE_2028, 
       corte: (() => { const c = Array.from(cortes).sort((a, b) => a - b), q = x => Math.round(c[Math.min(nS - 1, Math.floor(x * nS))]); return { p10: q(0.1), p50: q(0.5), p90: q(0.9) }; })(),
       naFila: todos.filter(i => naoChegou[i] > 0 && dTotal(i) > 0).sort((a, b) => dTotal(b) - dTotal(a)).slice(0, 30).map(i => ({ time: nome(i), uf: uf(i), entra: pc(d28.ranking[i]), fica: pc(naoChegou[i]) })),
       // a fila do ranking na ordem do ranking (pontos médios de 2028): para cada clube, em quantas
-      // temporadas está nas Séries A a C, entra na Série D por outro caminho, entra pelo ranking ou
-      // fica fora. Só os clubes que chegam a disputar a vaga pelo ranking (ou que ficam fora com
+      // temporadas está nas Séries A a C, entra na Série D por outro caminho (`outro` = `estado`,
+      // com quem cai da Série C, + `fase3`), entra pelo ranking ou fica fora. Só os clubes que chegam a disputar a vaga pelo ranking (ou que ficam fora com
       // pelo menos os pontos do último que entra por ele em alguma temporada relevante).
       filaRanking: (() => {
         const acima = i => serie.A[i] + serie.B[i] + serie.C[i], outro = i => d28.caiu[i] + d28.estadual[i] + d28.fase3[i], media = i => somaPts[i] / nS;
         const comRanking = todos.filter(i => U.lista[i].uf && d28.ranking[i] >= nS * 0.005), piso = comRanking.length ? Math.min(...comRanking.map(media)) : Infinity;
         return todos.filter(i => U.lista[i].uf && acima(i) < nS * 0.995 && (d28.ranking[i] >= nS * 0.005 || (naoChegou[i] >= nS * 0.005 && media(i) >= piso)))
           .sort((a, b) => somaPts[b] - somaPts[a])
-          .map(i => ({ time: nome(i), uf: uf(i), pts: Math.round(media(i)), ptsP: [pctlPts(i, 0.1), pctlPts(i, 0.9)], acima: pc(acima(i)), outro: pc(outro(i)), ranking: pc(d28.ranking[i]), fora: pc(naoChegou[i]) }));
+          .map(i => ({ time: nome(i), uf: uf(i), pts: Math.round(media(i)), ptsP: [pctlPts(i, 0.1), pctlPts(i, 0.9)], acima: pc(acima(i)), outro: pc(outro(i)), estado: pc(d28.caiu[i] + d28.estadual[i]), fase3: pc(d28.fase3[i]), ranking: pc(d28.ranking[i]), fora: pc(naoChegou[i]) }));
       })() },
     semDono: { serieC: +(semDonoC / nS).toFixed(2), serieD: +(semDonoD / nS).toFixed(2), copaDoBrasil: +(semDonoCB / nS).toFixed(2) },
     foraDaLista: { serieD: +(foraD / nS).toFixed(2), copaDoBrasil: +(foraCB / nS).toFixed(2) },

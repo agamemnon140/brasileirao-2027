@@ -2583,6 +2583,23 @@ ele ganha, a vaga é da federação, com dono sem nome.
 - Textos da área 2028 (Série D, Copa do Brasil, detalhe do estado) trocam "sem dono" por "clube
   de fora da lista"; "sem dono nos dados" só aparece se houver.
 
+### Série D de 2028: a fila do ranking ordenável, por caminho e com a faixa da linha de corte (14/12, 22h20)
+
+Pedido do dono: "a fila do ranking não ficou possível de ordenar também pela chance de
+classificação pelo ranking? E o outro é outro da D? Pode mostrar também o p10 e p90 da linha de
+corte do ranking?".
+
+- "Outro" era a Série D por outro caminho. Virou duas colunas sob "na Série D, pela vaga":
+  Est. (vaga do estado, com quem cai da Série C) e 3ª f. (3ª fase da Série D de 2027 sem subir),
+  ao lado de Rank. O motor publica `estado` e `fase3` em `filaRanking` (`outro` continua, a soma).
+- Toda coluna ordena (o mesmo cabeçalho das outras tabelas). Ordenada fora da ordem do ranking,
+  a tabela some com as linhas de corte e mostra os 24 primeiros.
+- Três linhas de corte na fila: a da temporada do meio (915) e as de 1 em cada 10 temporadas
+  acima (1.023) e abaixo (700). Sem "ver todos", a tabela vai de 8 clubes antes da alta a 8
+  depois da baixa.
+- Maior chance de entrar pelo ranking: Trem 54%, Altos 52%, Fluminense-PI 47%. Ninguém passa de
+  55%, porque quem tem muitos pontos costuma entrar antes por outro caminho.
+
 ## Ordem do trabalho
 
 1. Feito em 03/12: este registro e a sonda de fontes.
