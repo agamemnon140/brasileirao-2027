@@ -185,3 +185,90 @@ test('sem série vale como Série D (W, 15/12/2026): sem degrau do estadual nem 
   // sem série e Série D do mesmo estado, sem outra peça: a mesma força
   for (const [n, d] of [['Americano', 'Madureira'], ['Villa Nova', 'North'], ['Passo Fundo', 'Brasil-RS']]) if (pecas(d).length === pecas(n).length) assert.equal(estado.partida[n].rho, estado.partida[d].rho, `${n} × ${d}`);
 });
+
+// ------------------------------------------------ os seis estaduais de 15/12/2026 (regulamentos de 2027)
+
+const umaDe = async (id, n, f) => {
+  const { temporada } = await import('../engine/competicoes.mjs'), { mulberry32 } = await import('../engine/rng.mjs'), comp = C[id], prep = preparar(comp, estado);
+  for (let s = 0; s < n; s++) { const R = temporada(prep, mulberry32(100 + s), mulberry32(900 + s), true), d = R.detalhe; f({ R, d, ord: R.ord, pos: R.ord && new Map(R.ord.map((i, k) => [i, k])), fase: x => d.fases.filter(y => y.fase === x), comp, prep }); }
+};
+const somaDe = (jogos, i) => jogos.reduce((t, j) => { if (j.c !== i && j.f !== i) return t; const p = j.c === i ? j.gc : j.gf, q = j.c === i ? j.gf : j.gc; return { P: t.P + (p > q ? 3 : p === q ? 1 : 0), V: t.V + (p > q ? 1 : 0), SG: t.SG + p - q, GP: t.GP + p }; }, { P: 0, V: 0, SG: 0, GP: 0 });
+const melhorQue = (a, b) => a.P - b.P || a.V - b.V || a.SG - b.SG || a.GP - b.GP;
+
+test('turno único com semifinais (SC, PE, BA, CE): quem pega quem, quem manda e a classificação final de cada regulamento', async () => {
+  const { tiposDasFases } = await import('../engine/competicoes.mjs');
+  assert.deepEqual(tiposDasFases(C.CATARINENSE), { semis: 'unico', terceiro: 'idaVolta', final: 'idaVolta' });
+  assert.deepEqual(tiposDasFases(C.PERNAMBUCANO), { fase2: 'idaVolta', semis: 'unico', final: 'idaVolta' });
+  assert.deepEqual(tiposDasFases(C.BAIANO), { semis: 'unico', final: 'unico' });
+  assert.deepEqual(tiposDasFases(C.CEARENSE), { semis: 'unico', terceiro: 'unico', final: 'idaVolta' });
+  for (const id of ['CATARINENSE', 'PERNAMBUCANO', 'BAIANO', 'CEARENSE']) await umaDe(id, 60, ({ R, d, ord, pos, fase, comp }) => {
+    const f = comp.fases, semis = fase('semis'), fin = fase('final')[0], seg = fase('fase2'), todos = [...d.liga, ...seg.flatMap(x => x.jogos), ...semis.flatMap(x => x.jogos)];
+    if (f.segunda) {
+      assert.deepEqual(seg.map(x => [x.melhor, x.pior]), [[ord[3], ord[4]], [ord[2], ord[5]]], `${id}: 4º × 5º e 3º × 6º`);
+      assert.deepEqual(semis.map(x => [x.melhor, x.pior]), [[ord[0], seg[0].vencedor], [ord[1], seg[1].vencedor]], `${id}: 1º e 2º esperam`);
+    } else assert.deepEqual(semis.map(x => [x.melhor, x.pior]), [[ord[0], ord[3]], [ord[1], ord[2]]], `${id}: 1º × 4º e 2º × 3º`);
+    for (const x of semis) { assert.equal(x.jogos.length, 1); assert.equal(x.jogos[0].c, x.melhor, `${id}: semifinal na casa do melhor`); }
+    // quem decide em casa: a 1ª fase (SC, PE) ou a campanha somada até ali (BA, CE)
+    for (const x of [fin, ...fase('terceiro')]) {
+      assert.equal(x.jogos.at(-1).c, x.melhor);
+      if (f.mando === 'liga') assert.ok(pos.get(x.melhor) < pos.get(x.pior), `${id}: decide em casa o melhor da 1ª fase`);
+      else assert.ok(melhorQue(somaDe(todos, x.melhor), somaDe(todos, x.pior)) >= 0, `${id}: decide em casa a melhor campanha somada`);
+    }
+    assert.equal(fin.jogos.length, f.final === 'idaVolta' ? 2 : 1);
+    const g = R.geral; assert.equal(new Set(g).size, 10); assert.deepEqual(g.slice(0, 2), [fin.vencedor, fin.perdedor]);
+    if (f.terceiro) { const t = fase('terceiro')[0]; assert.deepEqual([t.melhor, t.pior].sort(), semis.map(x => x.perdedor).sort()); assert.deepEqual(g.slice(2, 4), [t.vencedor, t.perdedor], `${id}: 3º e 4º pelo jogo`); assert.deepEqual(R.ev.terceiro, [t.vencedor]); }
+    else assert.deepEqual(g.slice(2, 4).sort(), semis.map(x => x.perdedor).sort());
+    if (f.segunda) assert.deepEqual(g.slice(4, 6), seg.map(x => x.perdedor).sort((a, b) => pos.get(a) - pos.get(b)), 'PE: 5º e 6º pela 1ª fase');
+    assert.deepEqual(g.slice(f.segunda ? 6 : 4), ord.slice(f.segunda ? 6 : 4), `${id}: o resto pela 1ª fase, com a queda no fim`);
+  });
+});
+
+test('Paranaense: o playoff da queda entre os 5os e 6os, pela campanha, em ida e volta; caem os dois perdedores', async () => {
+  const { tiposDasFases } = await import('../engine/competicoes.mjs');
+  assert.deepEqual(tiposDasFases(C.PARANAENSE), { quartas: 'idaVolta', semis: 'idaVolta', final: 'idaVolta', rebaixamento: 'idaVolta' });
+  await umaDe('PARANAENSE', 60, ({ R, d, fase, comp, prep }) => {
+    const po = fase('rebaixamento'), fora = d.grupos.flatMap(g => g.linhas.slice(4).map(l => l.i)), camp = i => somaDe(d.liga, i);
+    assert.equal(po.length, 2); assert.deepEqual(po.flatMap(x => [x.melhor, x.pior]).sort(), [...fora].sort(), 'os dois últimos de cada grupo');
+    const r = [po[0].melhor, po[1].melhor, po[1].pior, po[0].pior]; for (let k = 0; k < 3; k++) assert.ok(melhorQue(camp(r[k]), camp(r[k + 1])) >= 0, '1º × 4º e 2º × 3º na ordem da 1ª fase');
+    for (const x of po) { assert.equal(x.jogos.length, 2); assert.equal(x.jogos[1].c, x.melhor, 'a volta na casa do mais bem colocado'); }
+    assert.deepEqual([...R.ev.rebaixado].sort(), po.map(x => x.perdedor).sort()); assert.deepEqual([...R.geral.slice(10)].sort(), po.map(x => x.perdedor).sort());
+    const gr = new Map(comp.grupos.flatMap((g, k) => g.times.map(t => [prep.idx[t], k]))); for (const x of fase('semis')) assert.equal(gr.get(x.melhor), gr.get(x.pior), 'semifinal dentro do grupo');
+  });
+});
+
+test('Goiano: quartas 1º × 8º em jogo único, a Copa Goiás dá do 5º ao 8º e a permanência só acontece quando o 11º alcança', async () => {
+  const { tiposDasFases } = await import('../engine/competicoes.mjs');
+  assert.deepEqual(tiposDasFases(C.GOIANO), { quartas: 'unico', semis: 'idaVolta', final: 'idaVolta', 'copa-goias-semis': 'idaVolta', 'copa-goias-final': 'idaVolta', rebaixamento: 'idaVolta' });
+  assert.deepEqual(tiposDasFases(C.A1), { quartas: 'unico', semis: C.A1.fases.semis, final: 'idaVolta' }, 'o Paulistão não muda');
+  const vistos = { um: 0, dois: 0, vira: 0 };
+  await umaDe('GOIANO', 250, ({ R, d, ord, fase }) => {
+    const q = fase('quartas'); assert.deepEqual(q.map(x => [x.melhor, x.pior]).sort(), [0, 1, 2, 3].map(k => [ord[k], ord[7 - k]]).sort()); for (const x of q) assert.equal(x.jogos.length, 1);
+    const cs = fase('copa-goias-semis'), cf = fase('copa-goias-final')[0];
+    assert.deepEqual(cs.flatMap(x => [x.melhor, x.pior]).sort(), q.map(x => x.perdedor).sort(), 'a Copa Goiás é dos eliminados nas quartas');
+    assert.deepEqual(R.geral.slice(4, 6), [cf.vencedor, cf.perdedor]); assert.deepEqual([...R.geral.slice(6, 8)].sort(), cs.map(x => x.perdedor).sort()); assert.deepEqual(R.ev.consolacao, [cf.vencedor]);
+    // a permanência: 10º × 11º, ida na casa do 11º; o 12º sempre cai
+    const a = ord[9], b = ord[10], A = somaDe(d.liga, a), B = somaDe(d.liga, b), p = fase('rebaixamento')[0], dP = A.P - B.P, dV = A.V - B.V;
+    assert.equal(!!p, dP < 6 || (dP === 6 && dV <= 2), `diferença ${dP} pontos e ${dV} vitórias`);
+    assert.equal(R.geral[11], ord[11]); assert.equal(R.geral[8], ord[8]); assert.ok(R.ev.rebaixado.includes(ord[11]) && R.ev.rebaixado.length === 2);
+    if (!p) { assert.deepEqual(R.geral.slice(9, 11), [a, b]); return; }
+    assert.equal(p.jogos[0].c, b, 'a ida na casa do 11º');
+    const ida = [...d.liga, p.jogos[0]], A1 = somaDe(ida, a), B1 = somaDe(ida, b), dif = Math.abs(A1.P - B1.P), dv = A1.P >= B1.P ? A1.V - B1.V : B1.V - A1.V;
+    assert.equal(p.jogos.length, dif < 3 || (dif === 3 && dv <= 1) ? 2 : 1, 'a volta só se a diferença ainda couber num jogo'); vistos[p.jogos.length === 2 ? 'dois' : 'um']++;
+    const fim = [...d.liga, ...p.jogos], c = melhorQue(somaDe(fim, a), somaDe(fim, b)); if (c) assert.equal(p.vencedor, c > 0 ? a : b, 'fica quem somou mais na 1ª fase e nos dois jogos');
+    if (p.vencedor === b) vistos.vira++; assert.deepEqual(R.geral.slice(9, 11), [p.vencedor, p.perdedor]); assert.ok(R.ev.rebaixado.includes(p.perdedor));
+  });
+  assert.ok(vistos.um && vistos.dois && vistos.vira, 'só a ida, ida e volta, o 11º escapando: ' + JSON.stringify(vistos));
+  // dois clubes que perdem tudo e o resto empatando: o 10º fica 8 pontos na frente do 11º e não há permanência
+  const { temporada } = await import('../engine/competicoes.mjs'), { mulberry32 } = await import('../engine/rng.mjs'), fundo = ['Goianésia', 'Jataiense'];
+  const reais = C.GOIANO.tabela.map(j => ({ comp: 'GOIANO', casa: j.casa, fora: j.fora, data: j.data, gc: fundo.includes(j.casa) ? 0 : 1, gf: fundo.includes(j.fora) ? 0 : 1 }));
+  const prep = preparar(C.GOIANO, estado, undefined, reais), R = temporada(prep, mulberry32(1), mulberry32(2), true);
+  assert.equal(R.detalhe.fases.filter(x => x.fase === 'rebaixamento').length, 0); assert.deepEqual([...R.ev.rebaixado].sort(), fundo.map(t => prep.idx[t]).sort(), 'sem permanência, caem o 11º e o 12º da 1ª fase');
+});
+
+test('placares reais das fases novas entram: a ida do 3º ao 6º em Pernambuco, a permanência de Goiás; fase de outro estado é recusada', () => {
+  const g = (comp, casa, fora, gc, gf, fase, data) => ({ comp, casa, fora, gc, gf, fase, data });
+  assert.doesNotThrow(() => preparar(C.PERNAMBUCANO, estado, undefined, [g('PERNAMBUCANO', 'Íbis', 'Retrô', 1, 0, 'fase2', '2027-02-17')]));
+  assert.doesNotThrow(() => preparar(C.GOIANO, estado, undefined, [g('GOIANO', 'CRAC', 'Jataiense', 1, 0, 'rebaixamento', '2027-02-13')]));
+  assert.doesNotThrow(() => preparar(C.CEARENSE, estado, undefined, [g('CEARENSE', 'Ceará', 'Floresta', 1, 1, 'terceiro', '2027-02-28')]));
+  assert.throws(() => preparar(C.BAIANO, estado, undefined, [g('BAIANO', 'Bahia', 'SSA', 1, 0, 'terceiro', '2027-03-01')]), /fase "terceiro"/);
+});

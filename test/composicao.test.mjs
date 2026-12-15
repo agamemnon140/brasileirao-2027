@@ -114,20 +114,21 @@ test('Paulistão A2: a tabela da FPF, turno único com 7 ou 8 mandos para cada u
 // A Supercopa espera o placar da final da Copa do Brasil de 2026 nos dados da CBF.
 const finalCB2026Pendente = ler('data/2027/fontes/ranking_ano_a_ano.json').pendencias.some(x => x.ano === 2026);
 
-test('todas as catorze competições têm participantes (a Supercopa, depois da final da Copa do Brasil de 2026); o que é projeção de lista ou de sorteio está marcado', () => {
-  assert.deepEqual(G.competicoes.competicoes.map(c => c.grupo), ['nacional', 'nacional', 'nacional', 'nacional', 'copas', 'copas', 'copas', 'copas', 'copas', 'estadual', 'estadual', 'estadual', 'estadual', 'estadual']);
+test('todas as vinte competições têm participantes (a Supercopa, depois da final da Copa do Brasil de 2026); o que é projeção de lista ou de sorteio está marcado', () => {
+  assert.deepEqual(G.competicoes.competicoes.map(c => c.grupo), ['nacional', 'nacional', 'nacional', 'nacional', 'copas', 'copas', 'copas', 'copas', 'copas', ...Array(11).fill('estadual')]);
   for (const c of G.competicoes.competicoes) {
     if (c.id === 'SUPER' && finalCB2026Pendente) { assert.match(c.aguardando, /final da Copa do Brasil de 2026 \(Palmeiras × Grêmio\)/); continue; }
     assert.equal(c.aguardando, undefined, c.id); assert.equal(new Set(c.times).size, c.times.length, `${c.id}: clube repetido`); for (const t of c.times) assert.ok(clubes[t], `${c.id}: ${t} fora de clubes.json`);
   }
   for (const id of ['D', 'LIB', 'SULA']) assert.ok(comps[id].projetada.length > 40 && comps[id].premissas.length >= 4, id);
-  for (const id of ['A', 'B', 'C', 'CB', 'A1', 'A2', 'SUPER', 'RECOPA', 'CARIOCA', 'MINEIRO', 'GAUCHO']) assert.equal(comps[id].projetada, undefined, id);
+  for (const id of ['A', 'B', 'C', 'CB', 'A1', 'A2', 'SUPER', 'RECOPA', ...Object.keys(ESTADUAIS_SIMULADOS)]) assert.equal(comps[id].projetada, undefined, id);
   assert.ok(comps.CB.premissas.length >= 4);
 });
 
-test('Carioca, Mineiro e Gaúcho (14/12/2026, noite): dois grupos de seis, 36 jogos entre os grupos, os números comuns dos estaduais (W, 15/12)', () => {
-  const EJ = ler('data/2027/estaduais_jogos.json');
-  for (const [id, uf] of Object.entries(ESTADUAIS_SIMULADOS)) {
+test('Carioca, Mineiro, Gaúcho e Paranaense: dois grupos de seis, 36 jogos entre os grupos, os números comuns dos estaduais (W, 15/12)', () => {
+  const EJ = ler('data/2027/estaduais_jogos.json'), cruzados = Object.entries(ESTADUAIS_SIMULADOS).filter(([id]) => comps[id].formato === 'gruposCruzados');
+  assert.deepEqual(cruzados.map(x => x[0]), ['CARIOCA', 'MINEIRO', 'GAUCHO', 'PARANAENSE']);
+  for (const [id, uf] of cruzados) {
     const c = comps[id], [A, B] = c.grupos.map(g => new Set(g.times));
     assert.equal(c.uf, uf); assert.equal(c.formato, 'gruposCruzados'); assert.deepEqual(c.grupos.map(g => [g.id, g.times.length]), [['A', 6], ['B', 6]]);
     assert.deepEqual(c.times, EJ.competicoes[id].participantes, `${id}: participantes como as fontes listam`);
@@ -148,6 +149,22 @@ test('Carioca, Mineiro e Gaúcho (14/12/2026, noite): dois grupos de seis, 36 jo
   assert.equal(W.vaiAoAr, true); assert.equal(r5.adota, false); assert.ok(r5.agregado.hi > 0 && r5.agregado.hi < 0.0001 && r5.melhoram === 4, 'por um fio');
   assert.equal(P.descontoSerieANoPaulistao, W.numeros.W.descontoSerieA);
   assert.deepEqual([P.degrau.B, P.degrau.C, P.degrau.D], ['B', 'C', 'D'].map(d => W.numeros.W.degrau[d]));
+});
+
+test('Catarinense, Pernambucano, Baiano, Cearense e Goiano (15/12/2026): todo par joga a conta certa, sem grupo na classificação; o Feira Forte com o id e o passado do Barcelona', () => {
+  const EJ = ler('data/2027/estaduais_jogos.json');
+  for (const [id, n, jogos, porClube] of [['CATARINENSE', 10, 45, [9]], ['PERNAMBUCANO', 10, 45, [9]], ['BAIANO', 10, 45, [9]], ['CEARENSE', 10, 45, [9]], ['GOIANO', 12, 48, [8]]]) {
+    const c = comps[id]; assert.equal(c.times.length, n, id); assert.equal(c.grupos, undefined, `${id}: classificação única`); assert.equal(c.uf, ESTADUAIS_SIMULADOS[id]);
+    assert.equal(c.tabela.length, jogos, id); assert.equal(new Set(c.tabela.map(j => [j.casa, j.fora].sort().join('|'))).size, jogos, `${id}: cada par uma vez`);
+    for (const t of c.times) { assert.equal(clubes[t].uf, c.uf, t); assert.ok(porClube.includes(c.tabela.filter(j => j.casa === t || j.fora === t).length), `${id}: ${t}`); }
+    assert.deepEqual(Object.keys(c.tabela[0]).sort(), ['casa', 'data', 'fora', 'rodada']);
+  }
+  // no Goiano, ninguém pega clube do próprio grupo do regulamento
+  const g = new Map(EJ.competicoes.GOIANO.grupos.flatMap((ts, k) => ts.map(t => [t, k]))); assert.ok(comps.GOIANO.tabela.every(j => g.get(j.casa) !== g.get(j.fora)));
+  assert.equal(clubes['Feira Forte'].cbf, '57800'); assert.equal(clubes['Barcelona-BA'], undefined);
+  const ba = ler('data/2027/base2028.json'); assert.equal(ba.copaDoBrasil.ufs.BA.estadual.ordem.indexOf('Feira Forte'), 6, 'o 7º do Baiano de 2026');
+  // a conferência com 2022–2026 (eval/seis_estaduais.mjs): o modelo serve e nenhum número próprio passou
+  const s = ler('eval/out/seis_estaduais.json'); assert.equal(s.serve, true); assert.equal(s.fica, 'S0'); assert.ok(s.passos.every(p => !p.r1.adota) && s.depoisDeVer.every(p => !p.r1.adota));
 });
 
 test('Supercopa e Recopa: os campeões de 2026, nas datas do calendário da CBF, com o mando de cada jogo', () => {
