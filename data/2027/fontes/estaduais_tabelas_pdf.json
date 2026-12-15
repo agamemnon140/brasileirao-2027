@@ -1,0 +1,668 @@
+{
+ "_obs": "Tabela da 1ª fase lida do PDF da federação, para os dois estaduais em que o site ainda não lista todos os jogos de 2027 (15/12/2026). de/ate: datas-base da rodada; o dia de cada jogo sai depois. scripts/ingestao/tabelas.mjs troca a data-base pela do site quando ele lista o jogo. Na FBF o Barcelona-BA aparece como Barcelona (hoje Feira Forte / Feira FC).",
+ "BAIANO": {
+  "fonte": "FBF, Tabela Básica, emitida em 21/10/2026",
+  "url": "https://www.fbf.org.br/documentos/geral/202610221041tab_basica_seriea_2027_211026.pdf",
+  "sha256": "4dd0236daf7b962af2cf0c47adc0965c389de0637ca06b89cb0b1c64481b1eb8",
+  "jogos": [
+   {
+    "rodada": 1,
+    "casa": "Fluminense de Feira",
+    "fora": "Juazeirense",
+    "de": "2027-01-09",
+    "ate": "2027-01-10"
+   },
+   {
+    "rodada": 1,
+    "casa": "Bahia",
+    "fora": "SSA",
+    "de": "2027-01-09",
+    "ate": "2027-01-10"
+   },
+   {
+    "rodada": 1,
+    "casa": "Jequié",
+    "fora": "Galícia",
+    "de": "2027-01-09",
+    "ate": "2027-01-10"
+   },
+   {
+    "rodada": 1,
+    "casa": "Porto-BA",
+    "fora": "Jacuipense",
+    "de": "2027-01-09",
+    "ate": "2027-01-10"
+   },
+   {
+    "rodada": 1,
+    "casa": "Vitória",
+    "fora": "Barcelona-BA",
+    "de": "2027-01-09",
+    "ate": "2027-01-10"
+   },
+   {
+    "rodada": 2,
+    "casa": "Barcelona-BA",
+    "fora": "Jequié",
+    "de": "2027-01-12",
+    "ate": "2027-01-14"
+   },
+   {
+    "rodada": 2,
+    "casa": "Jacuipense",
+    "fora": "Bahia",
+    "de": "2027-01-12",
+    "ate": "2027-01-14"
+   },
+   {
+    "rodada": 2,
+    "casa": "Juazeirense",
+    "fora": "Vitória",
+    "de": "2027-01-12",
+    "ate": "2027-01-14"
+   },
+   {
+    "rodada": 2,
+    "casa": "SSA",
+    "fora": "Fluminense de Feira",
+    "de": "2027-01-12",
+    "ate": "2027-01-14"
+   },
+   {
+    "rodada": 2,
+    "casa": "Galícia",
+    "fora": "Porto-BA",
+    "de": "2027-01-12",
+    "ate": "2027-01-14"
+   },
+   {
+    "rodada": 3,
+    "casa": "Fluminense de Feira",
+    "fora": "Galícia",
+    "de": "2027-01-16",
+    "ate": "2027-01-17"
+   },
+   {
+    "rodada": 3,
+    "casa": "Jacuipense",
+    "fora": "SSA",
+    "de": "2027-01-16",
+    "ate": "2027-01-17"
+   },
+   {
+    "rodada": 3,
+    "casa": "Jequié",
+    "fora": "Bahia",
+    "de": "2027-01-16",
+    "ate": "2027-01-17"
+   },
+   {
+    "rodada": 3,
+    "casa": "Juazeirense",
+    "fora": "Barcelona-BA",
+    "de": "2027-01-16",
+    "ate": "2027-01-17"
+   },
+   {
+    "rodada": 3,
+    "casa": "Vitória",
+    "fora": "Porto-BA",
+    "de": "2027-01-16",
+    "ate": "2027-01-17"
+   },
+   {
+    "rodada": 4,
+    "casa": "Bahia",
+    "fora": "Juazeirense",
+    "de": "2027-01-19",
+    "ate": "2027-01-21"
+   },
+   {
+    "rodada": 4,
+    "casa": "Jequié",
+    "fora": "SSA",
+    "de": "2027-01-19",
+    "ate": "2027-01-21"
+   },
+   {
+    "rodada": 4,
+    "casa": "Porto-BA",
+    "fora": "Fluminense de Feira",
+    "de": "2027-01-19",
+    "ate": "2027-01-21"
+   },
+   {
+    "rodada": 4,
+    "casa": "Galícia",
+    "fora": "Barcelona-BA",
+    "de": "2027-01-19",
+    "ate": "2027-01-21"
+   },
+   {
+    "rodada": 4,
+    "casa": "Vitória",
+    "fora": "Jacuipense",
+    "de": "2027-01-19",
+    "ate": "2027-01-21"
+   },
+   {
+    "rodada": 5,
+    "casa": "Fluminense de Feira",
+    "fora": "Jequié",
+    "de": "2027-01-23",
+    "ate": "2027-01-24"
+   },
+   {
+    "rodada": 5,
+    "casa": "Bahia",
+    "fora": "Vitória",
+    "de": "2027-01-23",
+    "ate": "2027-01-24"
+   },
+   {
+    "rodada": 5,
+    "casa": "Barcelona-BA",
+    "fora": "Porto-BA",
+    "de": "2027-01-23",
+    "ate": "2027-01-24"
+   },
+   {
+    "rodada": 5,
+    "casa": "Jacuipense",
+    "fora": "Juazeirense",
+    "de": "2027-01-23",
+    "ate": "2027-01-24"
+   },
+   {
+    "rodada": 5,
+    "casa": "SSA",
+    "fora": "Galícia",
+    "de": "2027-01-23",
+    "ate": "2027-01-24"
+   },
+   {
+    "rodada": 6,
+    "casa": "Barcelona-BA",
+    "fora": "Fluminense de Feira",
+    "de": "2027-01-30",
+    "ate": "2027-01-31"
+   },
+   {
+    "rodada": 6,
+    "casa": "Porto-BA",
+    "fora": "Bahia",
+    "de": "2027-01-30",
+    "ate": "2027-01-31"
+   },
+   {
+    "rodada": 6,
+    "casa": "Juazeirense",
+    "fora": "SSA",
+    "de": "2027-01-30",
+    "ate": "2027-01-31"
+   },
+   {
+    "rodada": 6,
+    "casa": "Galícia",
+    "fora": "Jacuipense",
+    "de": "2027-01-30",
+    "ate": "2027-01-31"
+   },
+   {
+    "rodada": 6,
+    "casa": "Vitória",
+    "fora": "Jequié",
+    "de": "2027-01-30",
+    "ate": "2027-01-31"
+   },
+   {
+    "rodada": 7,
+    "casa": "Fluminense de Feira",
+    "fora": "Vitória",
+    "de": "2027-02-06",
+    "ate": "2027-02-07"
+   },
+   {
+    "rodada": 7,
+    "casa": "Bahia",
+    "fora": "Galícia",
+    "de": "2027-02-06",
+    "ate": "2027-02-07"
+   },
+   {
+    "rodada": 7,
+    "casa": "Jacuipense",
+    "fora": "Barcelona-BA",
+    "de": "2027-02-06",
+    "ate": "2027-02-07"
+   },
+   {
+    "rodada": 7,
+    "casa": "Jequié",
+    "fora": "Juazeirense",
+    "de": "2027-02-06",
+    "ate": "2027-02-07"
+   },
+   {
+    "rodada": 7,
+    "casa": "SSA",
+    "fora": "Porto-BA",
+    "de": "2027-02-06",
+    "ate": "2027-02-07"
+   },
+   {
+    "rodada": 8,
+    "casa": "Barcelona-BA",
+    "fora": "Bahia",
+    "de": "2027-02-13",
+    "ate": "2027-02-14"
+   },
+   {
+    "rodada": 8,
+    "casa": "Jacuipense",
+    "fora": "Fluminense de Feira",
+    "de": "2027-02-13",
+    "ate": "2027-02-14"
+   },
+   {
+    "rodada": 8,
+    "casa": "Porto-BA",
+    "fora": "Jequié",
+    "de": "2027-02-13",
+    "ate": "2027-02-14"
+   },
+   {
+    "rodada": 8,
+    "casa": "Juazeirense",
+    "fora": "Galícia",
+    "de": "2027-02-13",
+    "ate": "2027-02-14"
+   },
+   {
+    "rodada": 8,
+    "casa": "Vitória",
+    "fora": "SSA",
+    "de": "2027-02-13",
+    "ate": "2027-02-14"
+   },
+   {
+    "rodada": 9,
+    "casa": "Bahia",
+    "fora": "Fluminense de Feira",
+    "de": "2027-02-21",
+    "ate": "2027-02-21"
+   },
+   {
+    "rodada": 9,
+    "casa": "Jequié",
+    "fora": "Jacuipense",
+    "de": "2027-02-21",
+    "ate": "2027-02-21"
+   },
+   {
+    "rodada": 9,
+    "casa": "Juazeirense",
+    "fora": "Porto-BA",
+    "de": "2027-02-21",
+    "ate": "2027-02-21"
+   },
+   {
+    "rodada": 9,
+    "casa": "SSA",
+    "fora": "Barcelona-BA",
+    "de": "2027-02-21",
+    "ate": "2027-02-21"
+   },
+   {
+    "rodada": 9,
+    "casa": "Galícia",
+    "fora": "Vitória",
+    "de": "2027-02-21",
+    "ate": "2027-02-21"
+   }
+  ]
+ },
+ "GOIANO": {
+  "fonte": "FGF-GO, Tabela Oficial, de 19/11/2026",
+  "url": "https://fgf.esp.br/assets/uploads/file/2027%20-%20GOIAN%C3%83O%20-%20TABELA%20OFICIAL.pdf",
+  "sha256": "48fd6b96183310891dafe6411d85e8e7a4143c065190c9db8af8fd09320fd882",
+  "jogos": [
+   {
+    "rodada": 1,
+    "casa": "Anapolina",
+    "fora": "ABECAT",
+    "de": "2027-01-03",
+    "ate": "2027-01-03"
+   },
+   {
+    "rodada": 1,
+    "casa": "Aparecidense",
+    "fora": "Goianésia",
+    "de": "2027-01-06",
+    "ate": "2027-01-07"
+   },
+   {
+    "rodada": 1,
+    "casa": "Goiás",
+    "fora": "Anápolis",
+    "de": "2027-01-06",
+    "ate": "2027-01-07"
+   },
+   {
+    "rodada": 1,
+    "casa": "Goiatuba",
+    "fora": "Rio Verde",
+    "de": "2027-01-06",
+    "ate": "2027-01-07"
+   },
+   {
+    "rodada": 1,
+    "casa": "Jataiense",
+    "fora": "Vila Nova",
+    "de": "2027-01-06",
+    "ate": "2027-01-07"
+   },
+   {
+    "rodada": 1,
+    "casa": "Atlético-GO",
+    "fora": "CRAC",
+    "de": "2027-01-06",
+    "ate": "2027-01-07"
+   },
+   {
+    "rodada": 2,
+    "casa": "ABECAT",
+    "fora": "Aparecidense",
+    "de": "2027-01-09",
+    "ate": "2027-01-10"
+   },
+   {
+    "rodada": 2,
+    "casa": "Anápolis",
+    "fora": "Jataiense",
+    "de": "2027-01-09",
+    "ate": "2027-01-10"
+   },
+   {
+    "rodada": 2,
+    "casa": "CRAC",
+    "fora": "Goiatuba",
+    "de": "2027-01-09",
+    "ate": "2027-01-10"
+   },
+   {
+    "rodada": 2,
+    "casa": "Goianésia",
+    "fora": "Anapolina",
+    "de": "2027-01-09",
+    "ate": "2027-01-10"
+   },
+   {
+    "rodada": 2,
+    "casa": "Rio Verde",
+    "fora": "Atlético-GO",
+    "de": "2027-01-09",
+    "ate": "2027-01-10"
+   },
+   {
+    "rodada": 2,
+    "casa": "Vila Nova",
+    "fora": "Goiás",
+    "de": "2027-01-09",
+    "ate": "2027-01-10"
+   },
+   {
+    "rodada": 3,
+    "casa": "Aparecidense",
+    "fora": "Vila Nova",
+    "de": "2027-01-13",
+    "ate": "2027-01-14"
+   },
+   {
+    "rodada": 3,
+    "casa": "Anapolina",
+    "fora": "Jataiense",
+    "de": "2027-01-13",
+    "ate": "2027-01-14"
+   },
+   {
+    "rodada": 3,
+    "casa": "Atlético-GO",
+    "fora": "ABECAT",
+    "de": "2027-01-13",
+    "ate": "2027-01-14"
+   },
+   {
+    "rodada": 3,
+    "casa": "CRAC",
+    "fora": "Rio Verde",
+    "de": "2027-01-13",
+    "ate": "2027-01-14"
+   },
+   {
+    "rodada": 3,
+    "casa": "Goianésia",
+    "fora": "Anápolis",
+    "de": "2027-01-13",
+    "ate": "2027-01-14"
+   },
+   {
+    "rodada": 3,
+    "casa": "Goiatuba",
+    "fora": "Goiás",
+    "de": "2027-01-13",
+    "ate": "2027-01-14"
+   },
+   {
+    "rodada": 4,
+    "casa": "ABECAT",
+    "fora": "Goiatuba",
+    "de": "2027-01-16",
+    "ate": "2027-01-17"
+   },
+   {
+    "rodada": 4,
+    "casa": "Vila Nova",
+    "fora": "Anapolina",
+    "de": "2027-01-16",
+    "ate": "2027-01-17"
+   },
+   {
+    "rodada": 4,
+    "casa": "Anápolis",
+    "fora": "CRAC",
+    "de": "2027-01-16",
+    "ate": "2027-01-17"
+   },
+   {
+    "rodada": 4,
+    "casa": "Goiás",
+    "fora": "Atlético-GO",
+    "de": "2027-01-16",
+    "ate": "2027-01-17"
+   },
+   {
+    "rodada": 4,
+    "casa": "Jataiense",
+    "fora": "Aparecidense",
+    "de": "2027-01-16",
+    "ate": "2027-01-17"
+   },
+   {
+    "rodada": 4,
+    "casa": "Rio Verde",
+    "fora": "Goianésia",
+    "de": "2027-01-16",
+    "ate": "2027-01-17"
+   },
+   {
+    "rodada": 5,
+    "casa": "Aparecidense",
+    "fora": "Rio Verde",
+    "de": "2027-01-20",
+    "ate": "2027-01-21"
+   },
+   {
+    "rodada": 5,
+    "casa": "Anapolina",
+    "fora": "Goiás",
+    "de": "2027-01-20",
+    "ate": "2027-01-21"
+   },
+   {
+    "rodada": 5,
+    "casa": "Atlético-GO",
+    "fora": "Jataiense",
+    "de": "2027-01-20",
+    "ate": "2027-01-21"
+   },
+   {
+    "rodada": 5,
+    "casa": "CRAC",
+    "fora": "Vila Nova",
+    "de": "2027-01-20",
+    "ate": "2027-01-21"
+   },
+   {
+    "rodada": 5,
+    "casa": "Goianésia",
+    "fora": "ABECAT",
+    "de": "2027-01-20",
+    "ate": "2027-01-21"
+   },
+   {
+    "rodada": 5,
+    "casa": "Goiatuba",
+    "fora": "Anápolis",
+    "de": "2027-01-20",
+    "ate": "2027-01-21"
+   },
+   {
+    "rodada": 6,
+    "casa": "ABECAT",
+    "fora": "CRAC",
+    "de": "2027-01-23",
+    "ate": "2027-01-24"
+   },
+   {
+    "rodada": 6,
+    "casa": "Goiás",
+    "fora": "Aparecidense",
+    "de": "2027-01-23",
+    "ate": "2027-01-24"
+   },
+   {
+    "rodada": 6,
+    "casa": "Anápolis",
+    "fora": "Atlético-GO",
+    "de": "2027-01-23",
+    "ate": "2027-01-24"
+   },
+   {
+    "rodada": 6,
+    "casa": "Jataiense",
+    "fora": "Goiatuba",
+    "de": "2027-01-23",
+    "ate": "2027-01-24"
+   },
+   {
+    "rodada": 6,
+    "casa": "Rio Verde",
+    "fora": "Anapolina",
+    "de": "2027-01-23",
+    "ate": "2027-01-24"
+   },
+   {
+    "rodada": 6,
+    "casa": "Vila Nova",
+    "fora": "Goianésia",
+    "de": "2027-01-23",
+    "ate": "2027-01-24"
+   },
+   {
+    "rodada": 7,
+    "casa": "Aparecidense",
+    "fora": "CRAC",
+    "de": "2027-01-30",
+    "ate": "2027-01-31"
+   },
+   {
+    "rodada": 7,
+    "casa": "Goiás",
+    "fora": "Rio Verde",
+    "de": "2027-01-30",
+    "ate": "2027-01-31"
+   },
+   {
+    "rodada": 7,
+    "casa": "Anapolina",
+    "fora": "Anápolis",
+    "de": "2027-01-30",
+    "ate": "2027-01-31"
+   },
+   {
+    "rodada": 7,
+    "casa": "Atlético-GO",
+    "fora": "Vila Nova",
+    "de": "2027-01-30",
+    "ate": "2027-01-31"
+   },
+   {
+    "rodada": 7,
+    "casa": "Goiatuba",
+    "fora": "Goianésia",
+    "de": "2027-01-30",
+    "ate": "2027-01-31"
+   },
+   {
+    "rodada": 7,
+    "casa": "Jataiense",
+    "fora": "ABECAT",
+    "de": "2027-01-30",
+    "ate": "2027-01-31"
+   },
+   {
+    "rodada": 8,
+    "casa": "ABECAT",
+    "fora": "Goiás",
+    "de": "2027-02-06",
+    "ate": "2027-02-06"
+   },
+   {
+    "rodada": 8,
+    "casa": "Anápolis",
+    "fora": "Aparecidense",
+    "de": "2027-02-06",
+    "ate": "2027-02-06"
+   },
+   {
+    "rodada": 8,
+    "casa": "CRAC",
+    "fora": "Anapolina",
+    "de": "2027-02-06",
+    "ate": "2027-02-06"
+   },
+   {
+    "rodada": 8,
+    "casa": "Goianésia",
+    "fora": "Atlético-GO",
+    "de": "2027-02-06",
+    "ate": "2027-02-06"
+   },
+   {
+    "rodada": 8,
+    "casa": "Rio Verde",
+    "fora": "Jataiense",
+    "de": "2027-02-06",
+    "ate": "2027-02-06"
+   },
+   {
+    "rodada": 8,
+    "casa": "Vila Nova",
+    "fora": "Goiatuba",
+    "de": "2027-02-06",
+    "ate": "2027-02-06"
+   }
+  ]
+ }
+}

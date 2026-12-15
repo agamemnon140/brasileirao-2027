@@ -68,13 +68,28 @@ export function aplicar(guardados, comp, confirmados, tabela = [], dia = null) {
 // Uma competição: lê as fontes, traduz os nomes, junta. Devolve o resultado da junção e o que
 // não deu para ler. Copa (cfg.chave): o jogo é procurado na chave sorteada (tabela), que dá os
 // nomes, a fase e a rodada; jogo fora da chave só é contado. buscar: injeção para os testes.
-export async function lerCompeticao(id, participantes, ano = 2027, buscar, tabela = []) {
+//
+// lembrados: o que a leitura anterior deixou de fora (aguardando e divergencias de ingestao.json,
+// com `placares`). O ge só mostra a rodada corrente; se ele já virou a rodada quando a federação
+// publica o placar, vale o que ele disse antes. O que a fonte diz hoje sempre passa na frente.
+export function comMemoria(porFonte, lembrados = []) {
+  const perto = (a, b) => !a || !b || Math.abs(dias(a, b)) <= 3;
+  for (const l of lembrados) for (const p of l.placares || []) {
+    if (!porFonte[p.fonte]) porFonte[p.fonte] = [];
+    const atual = porFonte[p.fonte].find(j => j.casa === l.casa && j.fora === l.fora && perto(j.data, l.data));
+    if (atual && atual.encerrado) continue;
+    const lembrado = { penC: null, penF: null, ...p, casa: l.casa, fora: l.fora, data: l.data, fase: l.fase || 'liga', encerrado: true, adiado: false };
+    if (atual) Object.assign(atual, lembrado); else porFonte[p.fonte].push(lembrado);
+  }
+  return porFonte;
+}
+export async function lerCompeticao(id, participantes, ano = 2027, buscar, tabela = [], lembrados = []) {
   const cfg = COMPETICOES[id], porFonte = {}, problemas = [];
   let foraDaChave = 0;
   const t = cfg.chave ? null : tradutor(participantes);
   const naChave = cfg.chave ? tradutorPorChave(tabela, { porIdCbf: NOMES, nomeNaCbf: nomeNaCbf() }) : null;
   for (const f of cfg.fontes) {
-    const r = await lerFonte(f, ano, buscar);
+    const r = await lerFonte(f, ano, buscar, cfg.fases);
     if (r.erro) { problemas.push({ comp: id, fonte: r.fonte, erro: r.erro }); continue; }
     porFonte[r.fonte] = [];
     for (const j of r.jogos) {
@@ -90,8 +105,9 @@ export async function lerCompeticao(id, participantes, ano = 2027, buscar, tabel
       porFonte[r.fonte].push({ ...j, casa: a.nome, fora: b.nome });
     }
   }
-  return { ...juntar(porFonte, { minimo: cfg.minimo }), problemas, foraDaChave, fontesLidas: Object.keys(porFonte),
-    contagem: Object.fromEntries(Object.entries(porFonte).map(([f, js]) => [f, `${js.length} jogos, ${js.filter(j => j.encerrado).length} com placar`])) };
+  const fontesLidas = Object.keys(porFonte);
+  const contagem = Object.fromEntries(Object.entries(porFonte).map(([f, js]) => [f, `${js.length} jogos, ${js.filter(j => j.encerrado).length} com placar`]));
+  return { ...juntar(comMemoria(porFonte, lembrados), { minimo: cfg.minimo }), problemas, foraDaChave, fontesLidas, contagem };
 }
 const nomeNaCbf = () => JSON.parse(fs.readFileSync(path.join(RAIZ, 'data/2027/fontes/copa_do_brasil_2027.json'), 'utf8')).nomeNaCbf || {};
 
@@ -114,7 +130,8 @@ async function principal() {
     if (!COMPETICOES[id]) { rel.semLeitor.push(id); continue; }
     const cfg = COMPETICOES[id], noApp = C.find(c => c.id === id);
     const participantes = noApp ? noApp.times : E.competicoes[id].participantes, tabela = noApp ? noApp.tabela || [] : E.competicoes[id].tabela;
-    const r = await lerCompeticao(id, participantes, 2027, undefined, tabela);
+    const lembrados = [...(anterior.aguardando || []), ...(anterior.divergencias || [])].filter(a => a.comp === id);
+    const r = await lerCompeticao(id, participantes, 2027, undefined, tabela, lembrados);
     if (r.foraDaChave) rel.lidas.push({ comp: id, foraDaChave: r.foraDaChave });
     rel.lidas.push({ comp: id, fontes: r.fontesLidas, contagem: r.contagem });
     rel.problemas.push(...r.problemas);

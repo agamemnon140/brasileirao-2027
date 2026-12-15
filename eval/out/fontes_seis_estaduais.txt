@@ -1,0 +1,38 @@
+Os leitores dos seis estaduais contra 2026 e contra o calendário de 2027 (gerado em 2026-12-15)
+
+PR 2026: federação 72 jogos com placar (rebaixamento 8, final 4, liga 36, quartas 16, semis 8), pênaltis em 0
+  × Wikipédia, jogo a jogo: a página só tem a classificação
+  × Wikipédia, classificação da 1ª fase: 12 de 12 clubes com a mesma campanha
+SC 2026: federação 70 jogos com placar (liga 36, rebaixamento 12, taca-acesc 8, quartas 8, semis 4, final 2), pênaltis em 3
+  × Wikipédia, jogo a jogo: 36 iguais, 0 diferentes, 34 só na federação, 0 só na Wikipédia
+  × Wikipédia, classificação da 1ª fase: 12 de 12 clubes com a mesma campanha
+PE 2026: federação 38 jogos com placar (liga 28, quartas 4, semis 4, final 2), pênaltis em 0
+  × Wikipédia, jogo a jogo: 38 iguais, 0 diferentes, 0 só na federação, 0 só na Wikipédia
+  × Wikipédia, classificação da 1ª fase: 8 de 8 clubes com a mesma campanha
+BA 2026: federação 48 jogos com placar (liga 45, semis 2, final 1), pênaltis em 0
+  × Wikipédia, jogo a jogo: 45 iguais, 0 diferentes, 3 só na federação, 0 só na Wikipédia
+  × Wikipédia, classificação da 1ª fase: 9 de 10 clubes com a mesma campanha; fora: Galícia (federação 3-0-6 7:14; Wikipédia 3-0-6 10:14 ou 3-0-6 10:14)
+CE 2026: federação 43 jogos com placar (liga 20, rebaixamento 6, fase2 9, quinto 1, semis 4, terceiro 1, final 2), pênaltis em 1
+  × Wikipédia, jogo a jogo: 34 iguais, 0 diferentes (mais 1 par que joga duas vezes, com os dois placares nas duas fontes), 8 só na federação, 0 só na Wikipédia
+  × Wikipédia, classificação da 1ª fase: 10 de 10 clubes com a mesma campanha
+GO 2026: federação 70 jogos com placar (liga 48, quartas 8, semis 4, final 2, copa-goias-final 2, copa-goias-semis 4, rebaixamento 2), pênaltis em 3
+  × Wikipédia, jogo a jogo: a página só tem a classificação
+  × Wikipédia, classificação da 1ª fase: 9 de 12 clubes com a mesma campanha; fora: Goiás (federação 6-2-0 14:1; Wikipédia 6-2-0 15:1), Goiatuba (federação 2-1-5 8:15; Wikipédia 2-1-5 7:15), Centro Oeste (federação 1-3-4 4:15; Wikipédia 1-3-4 4:16)
+  NOME Wikipédia: "" (forma reduzida "") não é participante reconhecido
+
+PE, turno de outubro a novembro de 2026: ge 26 jogos com placar (3 com pênaltis), federação 78; 26 iguais; 24 clubes, um id para cada (sem repetição)
+  Central: cbf:20112 confere com nomes.mjs
+  Petrolina: cbf:21797 confere com nomes.mjs
+  Íbis: cbf:35760 confere com nomes.mjs
+
+Calendário de 2027: a rodada do ge × a tabela montada
+  PR: 6 de 6 jogos com o mesmo mando; 6 com o mesmo dia
+  SC: 5 de 5 jogos com o mesmo mando; 5 com o mesmo dia
+  PE: 5 de 5 jogos com o mesmo mando; 5 com o mesmo dia
+  BA: 5 de 5 jogos com o mesmo mando; 5 com o mesmo dia
+  CE: 5 de 5 jogos com o mesmo mando; 5 com o mesmo dia
+  GO: 6 de 6 jogos com o mesmo mando; 6 com o mesmo dia
+
+Diferenças que sobram na classificação, conferidas à mão em 15/12/2026:
+  BA, Galícia: a tabela da Wikipédia soma 115 gols pró e 112 contra; os 45 jogos dela dão 7 gols ao Galícia, como a federação.
+  GO, Goiás, Goiatuba e Centro Oeste: a Wikipédia em inglês traz 14:1, 8:15 e 4:15, como a federação; o erro é da página em português.

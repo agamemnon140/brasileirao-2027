@@ -5,12 +5,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { espn, fmf, fgf, fgfFases, wikipedia, normalizarFase, cbf } from '../scripts/ingestao/leitores.mjs';
+import { espn, fmf, fgf, fgfFases, wikipedia, normalizarFase, cbf, ge, fpfPr, fcfSc, porFases, fbf, fbfFases, fcfCe, anoPeloDia } from '../scripts/ingestao/leitores.mjs';
 import { reduzir, tradutor, tradutorPorChave } from '../scripts/ingestao/nomes.mjs';
 import { juntar } from '../scripts/ingestao/juntar.mjs';
-import { aplicar, lerCompeticao } from '../scripts/ingerir.mjs';
+import { aplicar, lerCompeticao, comMemoria } from '../scripts/ingerir.mjs';
+import { COMPETICOES, lerFonte } from '../scripts/ingestao/fontes.mjs';
 import { oQueLer, entradasDoPorteiro } from '../scripts/porteiro.mjs';
-import { numerarRodadas } from '../scripts/ingestao/tabelas.mjs';
+import { numerarRodadas, tabelaEmPreparo, EM_PREPARO } from '../scripts/ingestao/tabelas.mjs';
 
 const fx = f => fs.readFileSync(fileURLToPath(new URL(`./fixtures/ingestao/${f}`, import.meta.url)), 'utf8');
 const RAIZ = fileURLToPath(new URL('..', import.meta.url));
@@ -133,8 +134,10 @@ test('tabelas de 2027: Carioca, Mineiro e Gaúcho com 36 jogos, seis por clube; 
     assert.ok(Object.values(n).every(x => x === 6), id);
   }
   const { competicoes, resultados } = entradasDoPorteiro(RAIZ);
-  assert.deepEqual(oQueLer(competicoes, resultados, '2027-01-03'), []);
-  assert.deepEqual(oQueLer(competicoes, resultados, '2027-01-04'), [{ comp: 'MINEIRO', devendo: 1, desde: '2027-01-03' }]);
+  const dia = d => oQueLer(competicoes, resultados.filter(g => g.data < '2027-01-02'), d);
+  assert.deepEqual(dia('2027-01-02'), []);
+  assert.deepEqual(dia('2027-01-03').map(x => x.comp), ['PERNAMBUCANO'], 'o Pernambucano é o primeiro a começar, em 02/01');
+  assert.deepEqual(dia('2027-01-04').map(x => x.comp).sort(), ['CEARENSE', 'GOIANO', 'MINEIRO', 'PERNAMBUCANO']);
 });
 
 test('porteiro: jogo da agenda (mata-mata) só se quita com o placar da mesma fase', () => {
@@ -179,4 +182,109 @@ test('Copa do Brasil pela ingestão: edição da CBF, rodadas até duas vazias, 
   assert.deepEqual(aplicar([], 'CB', r.gravar, chave, '2027-01-07').novos[0], { comp: 'CB', casa: 'Ji-Paraná', fora: 'Pantanal', gc: 2, gf: 0, data: '2027-01-06', rodada: 1, fase: 'fase1', fontes: ['cbf'] });
   const sem = await lerCompeticao('CB', [], 2027, async url => JSON.stringify(/anos$/.test(url) ? { campeonatos: [] } : {}), chave);
   assert.match(sem.problemas[0].erro, /ainda não lista a edição de 2027/);
+});
+
+// ---- os seis estaduais de 15/12/2026 (PR, SC, PE, BA, CE, GO): federação + ge
+const resumo = j => [j.casa, j.gc, j.gf, j.penC, j.penF, j.fora, j.data, j.fase];
+
+test('FPF-PR: todos os jogos numa página, fase e rodada pelo atributo; pênaltis não aparecem', () => {
+  const js = fpfPr(fx('fpfpr_2026.html'));
+  assert.deepEqual(resumo(js[0]), ['GALO MARINGA', 0, 5, null, null, 'MARINGÁ', '2026-02-01', 'rebaixamento']);
+  assert.equal(js[0].rodada, 7);
+  assert.deepEqual(resumo(js.at(-1)), ['LONDRINA', 0, 0, null, null, 'OPERÁRIO', '2026-03-07', 'final']);
+});
+
+test('FCF-SC: pênaltis no placar e jogo ainda sem placar', () => {
+  const js = fcfSc(fx('fcfsc.html'));
+  assert.equal(js.length, 3);
+  assert.deepEqual([js[0].casa, js[0].gc, js[0].gf, js[0].penC, js[0].penF], ['CRICIÚMA', 3, 2, 8, 7]);
+  assert.deepEqual(resumo(js[1]), ['SANTA CATARINA', null, null, null, null, 'BRUSQUE SAF', '2027-01-09', 'liga']);
+  assert.deepEqual([js[1].rodada, js[1].numero, js[1].hora, js[1].encerrado], [1, 5, '16:00', false]);
+});
+
+test('FPF-PE: o clube vem pelo id da CBF no escudo; FGF-GO: pelo arquivo do escudo do mandante', () => {
+  const pe = porFases([{ nome: 'Primeira Fase', html: fx('fpfpe_fase1_2027.html') }], 2027), t = tradutor(EM_PREPARO.PERNAMBUCANO.grupos.flat());
+  assert.deepEqual(pe.map(j => [t(j.casa).nome, t(j.fora).nome, j.data, j.hora, j.rodada]), [['Sport', 'Decisão', '2027-01-02', '16:30', 1], ['Íbis', 'Maguary', '2027-01-02', '19:00', 1]]);
+  const go = porFases([{ nome: '3ª Fase', html: fx('fgfgo_semis_2026.html') }], 2026, { fases: COMPETICOES.GOIANO.fases });
+  assert.equal(go.length, 4);
+  assert.deepEqual(resumo(go[2]), ['Goiás', 1, 1, 4, 3, 'Anapolina S.a.f.', '2026-02-28', 'semis']);
+  assert.equal(anoPeloDia('SAB', 17, 10, 2027), 2026, 'o turno de outubro do Pernambucano de 2027 é de 2026');
+  assert.equal(anoPeloDia('SAB', 2, 1, 2027), 2027);
+});
+
+test('fases do Goiano e do Pernambucano: o rótulo da federação vira a fase da competição', () => {
+  const de = (id, nome) => porFases([{ nome, html: fx('fgfgo_semis_2026.html') }], 2026, { fases: COMPETICOES[id].fases })[0].fase;
+  assert.deepEqual(['1ª Fase / Turno Único', '2ª Fase', '3ª Fase', 'Fase Final', 'Fase Final Play-Off - 5º a 8º', 'Play-Off - 5º a 8º Colocado', 'Play-Off Permanência'].map(n => de('GOIANO', n)),
+    ['liga', 'quartas', 'semis', 'final', 'copa-goias-final', 'copa-goias-semis', 'rebaixamento']);
+  assert.deepEqual(['Primeira Fase', 'Segunda Fase', 'Semifinal', 'Final'].map(n => de('PERNAMBUCANO', n)), ['liga', 'fase2', 'semis', 'final']);
+  assert.equal(normalizarFase('Disputa do 3º Lugar'), 'terceiro');
+  assert.equal(normalizarFase('Oitavas de final'), 'oitavas');
+});
+
+test('FBF-BA: a página da fase traz os jogos com placar; o nome sai da tabela de classificação', () => {
+  const h = fx('fbf_semis_2026.html'), js = fbf(h, 'Fase 2 - Semifinal');
+  assert.deepEqual(js.map(resumo), [['Bahia', 4, 2, null, null, 'Juazeirense', '2026-02-28', 'semis'], ['Vitória', 1, 1, null, null, 'Jacuipense', '2026-03-01', 'semis']]);
+  assert.deepEqual(fbfFases(h).map(f => f.nome), ['Fase 1 - Classificação', 'Fase 2 - Semifinal', 'Fase 3 - Final']);
+});
+
+test('FCF-CE: o JSON da federação, com pênaltis; meia-noite é horário ainda não marcado', () => {
+  const js = fcfCe(JSON.parse(fx('fcfce.json')));
+  assert.deepEqual(resumo(js.find(j => j.penC !== null)), ['Ceará', 1, 1, 4, 5, 'Fortaleza', '2026-03-08', 'final']);
+  const r1 = js.find(j => j.casa === 'Icasa');
+  assert.deepEqual([r1.fora, r1.data, r1.hora, r1.encerrado, r1.rodada, r1.fase], ['Maranguape', '2027-01-03', null, false, 1, 'liga']);
+});
+
+test('ge: rodada corrente dos pontos corridos e a chave do mata-mata, com pênaltis', () => {
+  const js = ge(fx('ge_pernambucano.html'));
+  assert.deepEqual(resumo(js.find(j => j.penC !== null)), ['Petrolina', 1, 1, 6, 5, 'Chã Grande', '2026-11-11', 'oitavas']);
+  assert.deepEqual(js.filter(j => j.data >= '2027').map(j => [j.casa, j.fora, j.hora, j.encerrado]), [['Sport', 'Decisão', '16:30', false], ['Íbis', 'Maguary', '19:00', false]]);
+  assert.throws(() => ge('<html></html>'), /não traz a lista de jogos/);
+});
+
+test('lerFonte: os POSTs da FPF-PE, só jogos do ano da edição, e a edição que a FGF-GO ainda não abriu', async () => {
+  const pag = '<a class="fase" data-id="1904" data-fase="4662" data-rodada="1" href="javascript:;">Primeira Fase</a>', pedidos = [];
+  const buscar = async (url, h, corpo) => { pedidos.push([url.split('/').pop(), corpo]); return corpo ? JSON.stringify({ html: fx('fpfpe_fase1_2027.html') }) : pag; };
+  const pe = await lerFonte({ tipo: 'fpfpe', id: 1904 }, 2027, buscar);
+  assert.equal(pe.jogos.length, 2);
+  assert.deepEqual(pedidos, [['jogos.php?q=1904', undefined], ['jogos_ajax_ver2.php', { idcampeonato: '1904', idfase: '4662', rodada: '1' }]]);
+  const g = await lerFonte({ tipo: 'ge', pagina: 'pe/futebol/campeonato-pernambucano' }, 2027, async () => fx('ge_pernambucano.html'));
+  assert.ok(g.jogos.every(j => j.data.startsWith('2027')), 'os jogos de outubro e novembro são do turno dos pequenos');
+  const lista = ano => async () => `<a href="jogos.php?q=1643">Campeonato Goiano de Profissionais da 1ª Divisão / ${ano}</a>`;
+  assert.match((await lerFonte(COMPETICOES.GOIANO.fontes[0], 2027, lista(2026))).erro, /ainda não abriu a edição de 2027/);
+});
+
+test('memória entre leituras: o ge virou a rodada, e vale o que ele disse antes; o que a fonte diz hoje passa na frente', () => {
+  const j = (o) => ({ casa: 'Sport', fora: 'Decisão', data: '2027-01-02', fase: 'liga', gc: 2, gf: 0, penC: null, penF: null, encerrado: true, adiado: false, ...o });
+  // dia 1: só o ge tem o placar
+  const dia1 = juntar({ fpfpe: [j({ gc: null, gf: null, encerrado: false })], ge: [j()] }, { minimo: 2 });
+  assert.equal(dia1.gravar.length, 0);
+  assert.deepEqual(dia1.aguardando[0].placares, [{ fonte: 'ge', gc: 2, gf: 0 }]);
+  // dia 2: a federação publicou e o ge já mostra a 2ª rodada
+  const dia2 = () => ({ fpfpe: [j()], ge: [j({ casa: 'Maguary', fora: 'Sport', data: '2027-01-06', gc: null, gf: null, encerrado: false })] });
+  assert.equal(juntar(dia2(), { minimo: 2 }).gravar.length, 0, 'sem memória o jogo ficaria esperando para sempre');
+  const r = juntar(comMemoria(dia2(), dia1.aguardando), { minimo: 2 });
+  assert.deepEqual(r.gravar.map(g => [g.casa, g.gc, g.gf, g.fora, g.fontes.join('+')]), [['Sport', 2, 0, 'Decisão', 'fpfpe+ge']]);
+  // se o ge ainda mostra o jogo e corrigiu o placar, vale o de hoje
+  const corrigido = comMemoria({ fpfpe: [j({ gc: 1 })], ge: [j({ gc: 1 })] }, dia1.aguardando);
+  assert.equal(juntar(corrigido, { minimo: 2 }).gravar[0].gc, 1);
+  // sem a federação, o lembrado não conta duas vezes como fonte
+  assert.equal(juntar(comMemoria({ ge: [j()] }, dia1.aguardando), { minimo: 2 }).gravar.length, 0);
+});
+
+test('os seis em preparo: tabela completa, grupos do regulamento, nomes das fontes reconhecidos', () => {
+  const E = JSON.parse(fs.readFileSync(`${RAIZ}/data/2027/estaduais_jogos.json`, 'utf8')).competicoes, P = JSON.parse(fs.readFileSync(`${RAIZ}/data/2027/fontes/estaduais_tabelas_pdf.json`, 'utf8'));
+  for (const [id, cfg] of Object.entries(EM_PREPARO)) {
+    assert.deepEqual(E[id].grupos, cfg.grupos, id);
+    assert.equal(tabelaEmPreparo(id, E[id].tabela.map(j => ({ ...j, fase: 'liga' }))).length, cfg.jogos, id);
+    assert.ok(E[id].tabela.every(j => /^2027-0[12]-/.test(j.data) && j.rodada >= 1), id);
+    assert.equal(COMPETICOES[id].destino, 'estaduais', `${id}: fora da projeção até virar competição do app`);
+    assert.equal(appDe(id), undefined);
+  }
+  // no PDF vale a data-base até o jogo ter horário marcado
+  const g = P.GOIANO.jogos.find(j => j.casa === 'Goiatuba' && j.rodada === 1), um = h => tabelaEmPreparo('GOIANO', [{ casa: g.casa, fora: g.fora, data: '2027-01-06', fase: 'liga', ...h }], P.GOIANO.jogos).find(j => j.casa === g.casa && j.fora === g.fora);
+  assert.deepEqual(um({}), { casa: 'Goiatuba', fora: 'Rio Verde', rodada: 1, data: '2027-01-07', provisoria: true });
+  assert.deepEqual(um({ hora: '20:00' }), { casa: 'Goiatuba', fora: 'Rio Verde', rodada: 1, data: '2027-01-06' });
+  assert.throws(() => tabelaEmPreparo('CATARINENSE', []), /pede 45/);
+  const t = tradutor(EM_PREPARO.BAIANO.grupos.flat());
+  assert.deepEqual(['Feira FC', 'Barcelona de Ilhéus', 'Fluminense', 'SSA FC', 'Porto', 'Vitória'].map(n => t(n).nome), ['Barcelona-BA', 'Barcelona-BA', 'Fluminense de Feira', 'SSA', 'Porto-BA', 'Vitória']);
 });

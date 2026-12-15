@@ -68,6 +68,14 @@ jobs:
           extras=$(node -e 'const e = JSON.parse(require("fs").readFileSync("scripts/coleta/pedido.json", "utf8")).estaduais; if (!e) process.exit(0); process.stdout.write((e.soExtras ? "--so-extras " : "") + "--extras " + ((e.extras || []).join(",") || ","))')
           if [ -n "$extras" ]; then node scripts/coleta/estaduais_brutos.mjs $extras; else echo "Nada pedido."; fi
 
+      # Tabelas da 1ª fase dos estaduais, montadas das fontes ("tabelas": ["GOIANO", ...] no pedido).
+      - name: Tabelas dos estaduais
+        id: tabelas
+        continue-on-error: true
+        run: |
+          quais=$(node -e 'process.stdout.write((JSON.parse(require("fs").readFileSync("scripts/coleta/pedido.json", "utf8")).tabelas || []).join(","))')
+          if [ -n "$quais" ]; then node scripts/ingestao/tabelas.mjs --so "$quais"; else echo "Nada pedido."; fi
+
       # Ensaio da ingestão diária num ramo eval/** (a "Ingestão diária" só pode ser disparada à mão
       # depois de estar no main): lê todas as competições com leitor e grava no ramo o que gravaria.
       - name: Ensaio da ingestão dos estaduais
@@ -98,5 +106,5 @@ jobs:
           fi
 
       - name: Falhar se alguma coleta não fechou
-        if: steps.cbf.outcome == 'failure' || steps.conmebol.outcome == 'failure' || steps.escudos.outcome == 'failure' || steps.estaduais.outcome == 'failure'
+        if: steps.cbf.outcome == 'failure' || steps.conmebol.outcome == 'failure' || steps.escudos.outcome == 'failure' || steps.estaduais.outcome == 'failure' || steps.tabelas.outcome == 'failure'
         run: exit 1

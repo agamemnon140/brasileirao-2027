@@ -3225,6 +3225,95 @@ em 03/12 e o coeficiente do ajuste sem cortar. Nada mudou no ar; decisão do don
 
 **Decisão do dono (12h42): "Fica como está".** Fica IE4.
 
+### Paranaense, Catarinense, Pernambucano, Baiano, Cearense e Goiano: tabelas e extração (15/12, 12h46)
+
+Dono (12h46): "Vamos nos preparar para incluir agora os estaduais de pr, sc, pe, Ba, ce, go.
+Começando pela disponibilidade de tabela e como extrair automaticamente". Muda o plano de 14/12, que
+deixava Baiano e Cearense no atalho. Este passo não mexe no motor, no app nem na projeção.
+
+**Tabela de 2027: as seis já saíram.**
+
+| Estado | 1ª fase | Começa | Final | Onde está a tabela |
+|---|---|---|---|---|
+| PE | 10 clubes, turno único, 45 jogos | **02/01** | 13/03 | site da FPF-PE (id 1904), com data e hora |
+| GO | 12 clubes, 3 grupos de 4 contra os outros dois, 48 jogos | **03/01** | 07/03 | só PDF; a FGF-GO ainda não abriu a edição de 2027 no site |
+| CE | 10 clubes, turno único, 45 jogos | **03/01** | 07/03 | JSON da FCF-CE (id 439), dia sem hora |
+| PR | 12 clubes, 2 grupos cruzados, 36 jogos | 06/01 | a publicar | site da FPF-PR (id 103), igual ao PDF nos 36 jogos |
+| SC | 10 clubes, turno único, 45 jogos | 09/01 | 07/03 | site da FCF-SC (id 735), com data e hora |
+| BA | 10 clubes, turno único, 45 jogos | 09 ou 10/01 | 07/03 | PDF com datas-base; o site só tem a 1ª rodada, sem data |
+
+Mata-mata: PR quartas, semis e final em ida e volta, e os quatro piores em playoff de queda (caem 2);
+SC semis em jogo único (final em um ou dois jogos, a confirmar), caem 2; PE 1º e 2º direto na semi,
+3º a 6º em ida e volta, semi em jogo único, final em ida e volta, 9º e 10º voltam ao turno dos pequenos;
+BA semis e final em jogo único, caem 2; CE semis em jogo único e final em ida e volta, caem 2; GO
+quartas em jogo único, semis e final em ida e volta, Copa Goiás do 5º ao 8º, cai o 12º e 10º × 11º
+podem jogar a permanência.
+
+**Extração.** A ESPN não tem nenhum dos seis (400 nas seis consultas; a lista de ligas dela só traz
+Paulista, Carioca, Mineiro e Gaúcho). Segunda fonte: a página da competição no **ge**, que embute em
+JSON a rodada corrente dos pontos corridos e a chave inteira do mata-mata, com pênaltis. Duas fontes
+independentes nos seis, mínimo 2, como nos outros (`scripts/ingestao/fontes.mjs`).
+
+| Federação | Como lê | Pênaltis | Anos anteriores no site |
+|---|---|---|---|
+| FPF-PR | HTML, todos os jogos numa página | não mostra | só 2026 |
+| FCF-SC | HTML, todos os jogos numa página | sim | 2023 em diante |
+| FPF-PE | um POST por fase, o que a página faz; clube pelo id da CBF no escudo | sim | 2014 em diante |
+| FBF-BA | HTML, uma página por fase, todos os jogos | não mostra | 2011 em diante |
+| FCF-CE | JSON próprio do site | sim | 2022 em diante |
+| FGF-GO | mesmo sistema de PE; clube pelo escudo do mandante | sim | 2019 em diante |
+
+**Conferência (`eval/fontes_seis_estaduais.mjs`, 2026 inteiro, 341 jogos das federações):** nenhum
+placar diferente. Jogo a jogo contra a Wikipédia: SC 36, PE 38, BA 45, CE 34 (mais um par que jogou
+duas vezes, com os dois placares certos). Pela classificação da 1ª fase: PR 12 de 12, SC 12, PE 8 de
+8, CE 10 de 10, BA 9 de 10 e GO 9 de 12; as quatro diferenças são erros de digitação da Wikipédia em
+português (a soma de gols da Bahia não fecha; em Goiás a Wikipédia em inglês dá os números da
+federação). Sem segunda fonte em 2026: os mata-matas de PR, SC, BA e GO e oito jogos do CE. ge × FPF-PE nos 26 jogos do
+turno de outubro e novembro que o ge ainda mostra: 26 iguais, 3 com pênaltis. Calendário de 2027: os
+32 jogos que o ge lista batem em mando e dia.
+
+**O que entrou na ingestão:**
+
+- Leitores das seis federações e do ge; tabelas de 2027 em `data/2027/estaduais_jogos.json`
+  (`scripts/ingestao/tabelas.mjs`, `EM_PREPARO`). BA e GO partem do PDF
+  (`data/2027/fontes/estaduais_tabelas_pdf.json`): 40 e 41 jogos com a data-base (`provisoria`) até
+  o site ou o ge marcarem horário.
+- Memória entre leituras: o ge só mostra a rodada corrente; se ele virar antes de a federação publicar,
+  vale o que ele disse (`placares` em `ingestao.json`). O que a fonte diz hoje passa na frente.
+- Nova tentativa (até duas, com 15 s) quando a conexão cai ou o site dá erro 5xx: a FBF caiu numa das
+  oito leituras de hoje e respondeu na seguinte. Recusa (4xx) não se repete.
+- Os placares vão para `estaduais_jogos.json`, fora de `resultados.json`: nada muda na projeção até os
+  seis virarem competições do app. O porteiro passa a cobrar o Pernambucano a partir de 03/01.
+- Ensaio ao vivo pela Action (ramo `eval/seis-ensaio`): as seis lidas, todos os nomes reconhecidos.
+  Páginas brutas no ramo `eval/estaduais-seis`.
+
+**Bahia:** o Barcelona de Ilhéus virou Feira Forte em novembro, em parceria com o Feira FC, e joga com
+a mesma vaga. Fica `Barcelona-BA` no repositório (é o clube que tem o histórico de 2026); a FBF já o
+chama de Feira FC. O nome na tela é decisão do dono.
+
+**Risco conhecido:** se a FGF-GO não abrir a edição de 2027 até 03/01, os jogos do Goiano ficam só com o
+ge, esperando a segunda fonte, e o job fica vermelho a partir do terceiro dia.
+
+**O que falta para entrarem no app:**
+
+1. Formato. O PR cabe em `gruposCruzados`, faltando o playoff de queda. GO é uma liga com tabela dada e
+   oito classificados, como o A1 (`mataMata8`), mais a Copa Goiás e a permanência. SC, BA e CE pedem um
+   formato novo, turno único com quatro classificados; PE, o mesmo com a fase de 3º a 6º.
+2. Quinze clubes que não estão em `clubes.json`: Paranavaí; Concórdia e Hercílio Luz; Vitória das
+   Tabocas, Central, Íbis e Petrolina; Barcelona-BA, Galícia, Fluminense de Feira e SSA; Itapipoca e
+   Maranguape; Rio Verde e Goianésia.
+3. Calibração: com a ESPN fora, o histórico vem das federações (o do Paraná, só 2026, pede outra fonte).
+4. Tirar os seis do atalho na visão de 2028.
+
+Fontes: FPF-PR https://federacaopr.com.br/campeonato/profissional/2027/103/ ; FCF-SC
+https://fcf.com.br/competicoes/2027/735/ ; FPF-PE https://www.fpf-pe.com.br/pt/noticias/view.php?q=12908 ;
+FBF https://www.fbf.org.br/competicoes/1/2027/465 ; FCF-CE
+https://diariodonordeste.verdesmares.com.br/jogada/conheca-novo-formato-do-campeonato-cearense-para-2027-veja-tabela-1.3799201 ;
+FGF-GO https://fgf.esp.br/pt/noticias/view.php?q=25537 ; formato de SC
+https://cbntotal.com.br/esportes/nove-jogos-para-nao-cair-catarinense-2027-tera-turno-unico-dois-rebaixados-e-tres-vagas-na-copa-do-brasil/ ;
+Barcelona de Ilhéus
+https://www.bahianoticias.com.br/esportes/noticia/81011-barcelona-de-ilheus-muda-razao-social-para-feira-forte-club-saf-e-transfere-sede-para-feira-de-santana
+
 ## Ordem do trabalho
 
 1. Feito em 03/12: este registro e a sonda de fontes.
@@ -3248,8 +3337,8 @@ em 03/12 e o coeficiente do ajuste sem cortar. Nada mudou no ar; decisão do don
    Feito em 14/12: os estaduais (Paulistão A1 e A2, Carioca, Mineiro, Gaúcho), a Copa do
    Brasil pela API da CBF e o gatilho diário. Falta: Supercopa, Recopa e copas continentais.
    Feito em 14/12 (noite): Carioca, Mineiro e Gaúcho como competições do app, simulados jogo a
-   jogo e na visão de 2028. Próximos estaduais, pelo plano: Paranaense, Catarinense, Goiano e
-   Pernambucano.
+   jogo e na visão de 2028. Em 15/12: tabelas e leitura automática de Paranaense, Catarinense,
+   Pernambucano, Baiano, Cearense e Goiano; falta formato, clubes e calibração para entrarem no app.
 7. Competições, na ordem do calendário. Com números desde 03/12: Paulistão A1 e A2, Séries
    A, B e C, e, sobre lista e sorteio projetados, Série D, Libertadores e Sul-Americana. Falta
    trocar cada projeção pela lista e pela chave oficiais quando saírem. Copa do Brasil: lista,
