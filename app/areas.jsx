@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { ENTRADAS, PUBLICADA, COMPETICOES, CALENDARIO } from './dados.js';
 import { UltimasTemporadas } from './historico.jsx';
 import { colunasDe, valorDe, comNumeros, composicao2028, AJUSTES_PADRAO, mesmoModelo } from '../engine/projecao.mjs';
-import { pct, num1, num2, dataHoraBR, diaBR, curto, Nome, Escudo, useOrdem, ThOrd, DICA_ORDEM, Troca, EscolherClubePorSerie, Barras, Chance, FaixaPontos, eixoDePontos, Escada, CADEIA, usePosicaoSob } from './pecas.jsx';
+import { pct, num1, num2, dataHoraBR, diaBR, curto, Nome, Escudo, useOrdem, ThOrd, DICA_ORDEM, Troca, EscolherClubePorSerie, Barras, Chance, FaixaPontos, eixoDePontos, Escada, CADEIA, usePosicaoSob, nomeDoPais } from './pecas.jsx';
 
 const ord = n => `${n}º`, ordF = n => `${n}ª`, mil = v => Math.round(v).toLocaleString('pt-BR');
 const C2028 = composicao2028(ENTRADAS, PUBLICADA);
@@ -174,21 +174,28 @@ export function Clube({ favorito, setFavorito, abrir }) {
 const TOM_CAMINHO = (de, serie) => (de === serie ? 'fica' : de < serie ? 'cai' : 'sobe'); // 'A' < 'B': cair é ir para a letra seguinte
 // O que vale para os estaduais de 2027: enquanto nenhum tem dado de 2027, todos repetem 2026;
 // depois, a frase conta quantos já têm o resultado e quantos só a lista de participantes.
-export function fraseDosEstaduais(E) {
-  const fim = E ? E.encerrados.length : 0, meio = E ? (E.emAndamento || []).length : 0, part = E ? E.participantes.length : 0, sorteados = 26 - fim - meio;
+// Os estaduais simulados jogo a jogo (14/12/2026, noite: Carioca, Mineiro e Gaúcho; o Paulistão
+// desde o começo), pelo que a visão de 2028 publicada diz de cada estado.
+const NOME_DO_SIMULADO = { SP: 'Paulistão', RJ: 'Carioca', MG: 'Mineiro', RS: 'Gaúcho' };
+export const ufsSimuladas = () => { const L = (PUBLICADA.ano2028?.estaduais2027 || []).filter(e => e.como === 'simulado').map(e => e.uf); return (L.length ? L : ['SP']).sort((a, b) => Object.keys(NOME_DO_SIMULADO).indexOf(a) - Object.keys(NOME_DO_SIMULADO).indexOf(b)); };
+export const nomeDoEstadualSimulado = uf => NOME_DO_SIMULADO[uf] || uf;
+export function fraseDosEstaduais(E, sim = ufsSimuladas()) {
+  const fora = u => !sim.includes(u), total = 27 - sim.length;
+  const fim = E ? E.encerrados.filter(fora).length : 0, meio = E ? (E.emAndamento || []).filter(fora).length : 0, part = E ? E.participantes.filter(fora).length : 0, sorteados = total - fim - meio;
+  const nomes = sim.map(nomeDoEstadualSimulado), SIM = `${nomes.length > 1 ? `${nomes.slice(0, -1).join(', ')} e ${nomes.at(-1)} são simulados` : `O ${nomes[0]} é simulado`} jogo a jogo.`;
   const COPAS = ' Copas estaduais ainda sem resultado de 2027: campeão sorteado por igual entre os clubes do estado fora das Séries A a C, mais um clube de fora da lista. As copas regionais repetem 2026.';
   const comoSorteia = 'pela classificação de 2026 e pela série de cada clube em 2027';
-  if (!fim && !meio) return `Os 26 estaduais de 2027 fora de São Paulo são sorteados a cada temporada, ${comoSorteia}${part ? ` (${part} já com a lista de quem joga)` : ''}. O Paulistão é simulado.${COPAS}`;
+  if (!fim && !meio) return `${SIM} Os outros ${total} estaduais de 2027 são sorteados a cada temporada, ${comoSorteia}${part ? ` (${part} já com a lista de quem joga)` : ''}.${COPAS}`;
   const partes = [fim ? `${fim} já ${fim === 1 ? 'tem' : 'têm'} o resultado de 2027` : null, meio ? `${meio} ${meio === 1 ? 'entra' : 'entram'} com a classificação parcial` : null].filter(Boolean);
   const resto = sorteados ? `; ${sorteados === 1 ? 'o outro é sorteado' : `os outros ${sorteados} são sorteados`} a cada temporada, ${comoSorteia}${part ? ` (${part === sorteados ? (part === 1 ? 'já' : 'todos já') : `${part} deles já`} com a lista de quem joga)` : ''}` : '';
-  return `Dos 26 estaduais fora de São Paulo, ${partes.join(' e ')}${resto}. O Paulistão é simulado.${COPAS}`;
+  return `${SIM} Dos outros ${total} estaduais, ${partes.join(' e ')}${resto}.${COPAS}`;
 }
 // Fim previsto de cada estadual e copa de 2027 (estaduais_2027.json, `encerramentoPrevisto`):
 // quando o sorteio do atalho sai de cena, estado por estado.
 const ddmmaa = iso => iso.split('-').reverse().join('/');
 function FimDosEstaduais({ uf = '' }) {
   const D = (Y.estaduais && Y.estaduais.datas) || {}, E = Y.estaduais || { encerrados: [], emAndamento: [], participantes: [] };
-  const situacao = u => (u === 'SP' ? 'simulado' : E.encerrados.includes(u) ? 'resultado de 2027' : (E.emAndamento || []).includes(u) ? 'classificação parcial' : E.participantes.includes(u) ? 'sorteado, com a lista de quem joga' : 'sorteado');
+  const sim = ufsSimuladas(), situacao = u => (sim.includes(u) ? 'simulado' : E.encerrados.includes(u) ? 'resultado de 2027' : (E.emAndamento || []).includes(u) ? 'classificação parcial' : E.participantes.includes(u) ? 'sorteado, com a lista de quem joga' : 'sorteado');
   const copasDe = u => (Y.copasEstaduais || []).filter(c => c.uf === u).map(c => c.nome);
   const linhas = Object.keys(NOME_UF).filter(u => !uf || u === uf).map(u => ({ u, d: D[u] || null })).sort((a, b) => (a.d?.estadual || '9').localeCompare(b.d?.estadual || '9') || a.u.localeCompare(b.u));
   return (
@@ -487,7 +494,7 @@ function DetalheEstado({ e }) {
 // sem estado escolhido, o favorito de cada um; com estado, a tabela com chance de título, de
 // ficar entre os quatro, a posição de cada temporada (barra por posição, com o número ao passar
 // o mouse) e a vaga de 2028 que sai do estadual.
-const COMO_ESTADUAL = { sorteado: 'sorteado pela classificação de 2026 e pela série de 2027', simulado: 'simulado jogo a jogo (Paulistão)', resultado: 'resultado de 2027', parcial: 'classificação parcial de 2027' };
+const COMO_ESTADUAL = { sorteado: 'sorteado pela classificação de 2026 e pela série de 2027', simulado: 'simulado jogo a jogo', resultado: 'resultado de 2027', parcial: 'classificação parcial de 2027' };
 function PosicoesCelula({ d }) {
   const max = Math.max(...d, 1e-9), { foco, eventos } = usePosicaoSob(d.length);
   return (
@@ -518,7 +525,7 @@ function Estaduais28({ uf = '', setUf, favorito }) {
               <td className="clube">{b ? <span className="nome-clube"><Escudo t={b.time} key={b.time} /><span className="n">{b.time}</span></span> : '·'}</td>{b ? <Chance v={b.campeao} tom="neutro" /> : <td>·</td>}
               <td className="pequeno apagado">{fim(e.uf)}</td></tr>); })}</tbody>
         </table></div>
-        <p className="estado">Fora de São Paulo, a classificação é sorteada: a posição de cada clube no estadual de 2026 e a série dele em 2027, mais o acaso, medido nos estaduais de 2025 e 2026; o campeão de 2026 repete tanto quanto repetiu de 2022 a 2026 (64% nos estados com clube da Série A, 39% nos outros). São Paulo vem do Paulistão simulado jogo a jogo.</p>
+        <p className="estado">Fora de {ufsSimuladas().map(u => NOME_UF[u]).join(', ').replace(/, ([^,]*)$/, ' e $1')}, a classificação é sorteada: a posição de cada clube no estadual de 2026 e a série dele em 2027, mais o acaso, medido nos estaduais de 2025 e 2026; o campeão de 2026 repete tanto quanto repetiu de 2022 a 2026 (64% nos estados com clube da Série A, 39% nos outros). Esses vêm do estadual simulado jogo a jogo ({ufsSimuladas().map(nomeDoEstadualSimulado).join(', ').replace(/, ([^,]*)$/, ' e $1')}).</p>
         <CopasEstaduais27 setUf={setUf} />
       </>
     );
@@ -528,7 +535,7 @@ function Estaduais28({ uf = '', setUf, favorito }) {
   return (
     <>
       <h2>Estadual de {NOME_UF[uf]} de 2027</h2>
-      <p>{e.como === 'sorteado' ? 'Classificação sorteada a cada temporada: a posição no estadual de 2026 e a série de 2027, mais o acaso medido nos estaduais de 2025 e 2026.' : e.como === 'simulado' ? 'O Paulistão é simulado jogo a jogo; esta é a classificação geral de cada temporada.' : `Com ${COMO_ESTADUAL[e.como]}: a ordem é a que entrou nos dados.`} Termina: {fim(uf)}.</p>
+      <p>{e.como === 'sorteado' ? 'Classificação sorteada a cada temporada: a posição no estadual de 2026 e a série de 2027, mais o acaso medido nos estaduais de 2025 e 2026.' : e.como === 'simulado' ? `O ${nomeDoEstadualSimulado(uf)} é simulado jogo a jogo; esta é a classificação geral de cada temporada.` : `Com ${COMO_ESTADUAL[e.como]}: a ordem é a que entrou nos dados.`} Termina: {fim(uf)}.</p>
       <div className="rolagem"><table className="projecao">
         <thead><tr><th className="clube">Clube</th><th className="col-chance" title="Campeão estadual de 2027">Título</th><th className="col-chance" title="Termina entre os quatro primeiros">Top 4</th><th title="Chance de cada posição; passe o mouse ou o dedo">Posição</th><th className="col-chance" title="Vaga na Copa do Brasil de 2028 pelo estadual">CB 28</th><th className="col-chance" title="Vaga na Série D de 2028 pelo estadual">D 28</th></tr></thead>
         <tbody>{e.clubes.map(c => (
@@ -845,7 +852,7 @@ export function Ano2028({ favorito, inicial = {} }) {
       {aba === 'estaduais' && <Estaduais28 uf={uf} setUf={setUf} favorito={favorito} />}
       {aba === 'copas' && <Copas28 favorito={favorito} inicial={inicial.copa} abertoInicial={inicial.aberto} uf={uf} />}
       {aba === 'ranking' && <Ranking28 favorito={favorito} abertoInicial={inicial.aberto} uf={uf} qualInicial={inicial.ranking} />}
-      <p className="estado">{Y.nS.toLocaleString('pt-BR')} temporadas sorteadas com as sete competições e o Paulistão juntos; as regras de vaga são aplicadas a cada uma. Em cada temporada, a fase boa ou ruim de um clube vale para todas as competições que ele joga na mesma época.</p>
+      <p className="estado">{Y.nS.toLocaleString('pt-BR')} temporadas sorteadas com as sete competições e os estaduais simulados ({ufsSimuladas().map(nomeDoEstadualSimulado).join(', ').replace(/, ([^,]*)$/, ' e $1')}) juntos; as regras de vaga são aplicadas a cada uma. Em cada temporada, a fase boa ou ruim de um clube vale para todas as competições que ele joga na mesma época.</p>
     </>
   );
 }
@@ -858,10 +865,14 @@ const DIRECOES = [
   ['canarinho', 'Canarinho', 'azul e amarelo', ['#0f2260', '#f5c400', '#00704a', '#c5112f']]
 ];
 
-export function Ajustes({ tema, setTema, direcao, setDirecao, favorito, setFavorito, ajustes, setAjustes, nPlacares, limparPlacares }) {
-  const padrao = mesmoModelo(ajustes);
+const ABAS_AJUSTES = [['preferencias', 'Preferências'], ['forcas', 'Forças']];
+
+export function Ajustes({ tema, setTema, direcao, setDirecao, favorito, setFavorito, ajustes, setAjustes, nPlacares, limparPlacares, inicial = {} }) {
+  const padrao = mesmoModelo(ajustes), [aba, setAba] = useState(inicial.aba || 'preferencias');
   return (
     <>
+      <div className="ferramentas"><Troca rotulo="Ajustes" valor={aba} onChange={setAba} opcoes={ABAS_AJUSTES} /></div>
+      {aba === 'forcas' ? <Forcas favorito={favorito} inicial={inicial} /> : <>
       <h2>Aparência</h2>
       <div className="campo"><span className="rotulo">Tema</span><Troca rotulo="Tema" valor={tema} onChange={setTema} opcoes={[['auto', 'Do aparelho'], ['claro', 'Claro'], ['escuro', 'Escuro']]} /></div>
       <div className="campo">
@@ -908,6 +919,98 @@ export function Ajustes({ tema, setTema, direcao, setDirecao, favorito, setFavor
 
       <h2>Sobre</h2>
       <p className="pequeno">Projeção publicada em {dataHoraBR(PUBLICADA.geradoEm)}, com {PUBLICADA.nS.toLocaleString('pt-BR')} temporadas por competição. Código, dados e o registro de decisões estão em <a href="https://github.com/agamemnon140/brasileirao-2027">github.com/agamemnon140/brasileirao-2027</a>.</p>
+      </>}
+    </>
+  );
+}
+
+// ------------------------------------------------------------------ Forças (subaba dos Ajustes)
+// 15/12/2026 (pedido do dono): o ranking da força de cada clube simulado, antes da temporada (a de
+// partida) e agora (depois dos jogos de 2027 com placar), com filtro por série, estado e país, e
+// como a força de partida é montada, com os números que estão no ar (parametros.json).
+
+// Força de agora na escala da de partida: a média de ataque e defesa (no começo, atk = e^ρ e def = e^−ρ).
+const forcaAgora = f => (Math.log(f.atk) - Math.log(f.def)) / 2;
+const SERIES_F = [['todas', 'Todas'], ['A', 'A'], ['B', 'B'], ['C', 'C'], ['D', 'D'], ['N', 'Sem série']];
+const comSinal = v => `${v >= 0.005 ? '+' : v <= -0.005 ? '−' : ''}${num2(Math.abs(v))}`;
+const umaCasa = v => `${v >= 0.005 ? '+' : v <= -0.005 ? '−' : ''}${String(Math.abs(v).toFixed(2)).replace('.', ',')}`;
+
+function Forcas({ favorito, inicial = {} }) {
+  const [momento, setMomento] = useState(inicial.momento || 'partida'), [serie, setSerie] = useState(inicial.serie || 'todas'), [uf, setUf] = useState(inicial.uf || ''), [pais, setPais] = useState(inicial.pais || ''), [aberto, setAberto] = useState(null);
+  const F = PUBLICADA.forca, C = ENTRADAS.clubes, clubes = Object.keys(F).filter(t => C[t] && !C[t].vaga);
+  const paisDe = t => C[t].pais || 'BRA', serieDe = t => (paisDe(t) === 'BRA' ? C[t].serie || 'N' : null);
+  const valor = t => (momento === 'partida' ? F[t].rho : forcaAgora(F[t]));
+  const geral = [...clubes].sort((a, b) => valor(b) - valor(a) || a.localeCompare(b, 'pt-BR')), posGeral = new Map(geral.map((t, i) => [t, i + 1]));
+  const L = geral.filter(t => (serie === 'todas' || serieDe(t) === serie) && (!uf || C[t].uf === uf) && (!pais || paisDe(t) === pais));
+  const ufs = [...new Set(clubes.map(t => C[t].uf).filter(Boolean))].sort((a, b) => NOME_UF[a].localeCompare(NOME_UF[b], 'pt-BR'));
+  const paises = [...new Set(clubes.map(paisDe))].sort((a, b) => (a === 'BRA' ? -1 : b === 'BRA' ? 1 : nomeDoPais(a).localeCompare(nomeDoPais(b), 'pt-BR')));
+  const semJogos = clubes.every(t => Math.abs(forcaAgora(F[t]) - F[t].rho) < 5e-4), agora = momento === 'agora';
+  return (
+    <>
+      <div className="ferramentas">
+        <Troca rotulo="Momento" valor={momento} onChange={setMomento} opcoes={[['partida', 'Antes da temporada'], ['agora', 'Agora']]} />
+      </div>
+      <div className="ferramentas">
+        <Troca rotulo="Série" valor={serie} onChange={setSerie} opcoes={SERIES_F} />
+        <select aria-label="Estado" value={uf} onChange={e => setUf(e.target.value)}>
+          <option value="">Todos os estados</option>
+          {ufs.map(u => <option key={u} value={u}>{NOME_UF[u]}</option>)}
+        </select>
+        <select aria-label="País" value={pais} onChange={e => setPais(e.target.value)}>
+          <option value="">Todos os países</option>
+          {paises.map(p => <option key={p} value={p}>{p === 'BRA' ? 'Brasil' : nomeDoPais(p)}</option>)}
+        </select>
+      </div>
+      <p className="estado">{agora ? (semJogos ? 'Agora: ainda sem jogo de 2027 com placar, então é igual à de antes da temporada.' : `Agora: depois dos jogos de 2027 com placar, na projeção de ${dataHoraBR(PUBLICADA.geradoEm)}.`) : 'Antes da temporada: a força de partida, antes de qualquer jogo de 2027.'} 0 é o clube médio da Série A de 2026; +0,10 quer dizer marcar cerca de 10% a mais e sofrer cerca de 10% a menos contra ele. {L.length} de {clubes.length} clubes; toque num clube para ver de onde vem o número.</p>
+      {L.length === 0 ? <p className="estado">Nenhum clube com esses filtros.</p> : (
+        <div className="rolagem"><table>
+          <thead><tr><th className="pos">#</th><th className="clube">Clube</th><th title="Série de 2027 ou país">Série</th><th>Força</th>{agora && <th title="Agora menos antes da temporada">Desde o começo</th>}<th title="Posição entre todos os clubes simulados">Geral</th></tr></thead>
+          <tbody>{L.map((t, i) => { const v = valor(t), abre = aberto === t, cols = agora ? 6 : 5;
+            return [
+              <tr key={t} className={`clicavel${t === favorito ? ' favorito' : ''}`} onClick={() => setAberto(abre ? null : t)} aria-expanded={abre}>
+                <td className="pos">{i + 1}</td>
+                <th scope="row" className="clube"><Nome t={t} /></th>
+                <td>{serieDe(t) ? (serieDe(t) === 'N' ? 'sem série' : serieDe(t)) : nomeDoPais(paisDe(t))}</td>
+                <td>{comSinal(v)}</td>
+                {agora && <td>{umaCasa(v - F[t].rho)}</td>}
+                <td>{posGeral.get(t)}º</td>
+              </tr>,
+              abre && <tr key={`${t}|d`} className="detalhe"><td colSpan={cols}>
+                <table className="pecas"><tbody>
+                  {F[t].pecas.length ? F[t].pecas.map(([r, x]) => <tr key={r}><th scope="row" className="clube" style={{ fontWeight: 500 }}>{r}</th><td>{comSinal(x)}</td></tr>) : <tr><th scope="row" className="clube" style={{ fontWeight: 500 }}>na média da Série A de 2026</th><td>0,00</td></tr>}
+                  <tr><th scope="row" className="clube">antes da temporada</th><td><strong>{comSinal(F[t].rho)}</strong></td></tr>
+                  {agora && <tr><th scope="row" className="clube">agora</th><td><strong>{comSinal(forcaAgora(F[t]))}</strong></td></tr>}
+                </tbody></table>
+              </td></tr>
+            ];
+          })}</tbody>
+        </table></div>
+      )}
+      <ComoAForcaEMontada />
+    </>
+  );
+}
+
+// O que entra na força de partida, com os números no ar. Muda sozinho quando parametros.json muda.
+function ComoAForcaEMontada() {
+  const P = ENTRADAS.parametros, C = ENTRADAS.clubes, d = P.degrau;
+  const umFicou = Object.values(C).find(c => c.serie === 'A' && c.tipo === 'ficou' && c.em2026?.ppj), mediaA = umFicou ? umFicou.em2026.ppj - umFicou.dev : null;
+  const est = Object.entries(P.estado).sort((a, b) => a[1] - b[1]), [piorUf, melhorUf] = [est[0], est.at(-1)];
+  const paises = Object.entries(P.continentais.pais).sort((a, b) => b[1] - a[1]);
+  return (
+    <>
+      <h2>Como a força de partida é montada</h2>
+      <p>Um número por clube, somado de peças. Cada peça saiu de um ajuste com os jogos de 2022 a 2026 e foi testada em jogos que ficaram de fora do ajuste (a régua do projeto, em docs/DECISOES.md).</p>
+      <ul className="criterios">
+        <li><strong>A série de 2027.</strong> Série A 0; Série B {comSinal(d.B)}; Série C {comSinal(d.C)}; Série D {comSinal(d.D)}; sem série nacional, o mesmo da Série D.</li>
+        <li><strong>Série A: a campanha de 2026.</strong> Quem ficou leva {num2(P.serieA.memoria)} por ponto por jogo acima ou abaixo da média da Série A de 2026{mediaA ? ` (${num2(mediaA)})` : ''}. Quem subiu da B: {comSinal(P.serieA.promovido)}. Flamengo e Palmeiras: {comSinal(P.serieA.flamengoPalmeiras)}.</li>
+        <li><strong>Série B.</strong> Quem caiu da A: {comSinal(P.serieB.rebaixado)}. Um dos 12 grandes (G12): {comSinal(P.serieB.g12)}.</li>
+        <li><strong>Série C.</strong> Só o degrau da série.</li>
+        <li><strong>Série D.</strong> Quem caiu da C: {comSinal(P.serieD.rebaixado)}. Quem estreia: {comSinal(P.serieD.estreante)}.</li>
+        <li><strong>O estado, para Série D e sem série.</strong> Metade do que o estado rende acima ou abaixo da média: de {comSinal(piorUf[1])} ({NOME_UF[piorUf[0]]}) a {comSinal(melhorUf[1])} ({NOME_UF[melhorUf[0]]}).</li>
+        <li><strong>Clube estrangeiro.</strong> O degrau do país, de {comSinal(paises[0][1])} ({nomeDoPais(paises[0][0])}) a {comSinal(paises.at(-1)[1])} ({nomeDoPais(paises.at(-1)[0])}), mais {num2(P.continentais.forcaConmebol)} por ponto nas copas da Conmebol de 2016 a 2026 (cada ano vale 0,7 do seguinte).</li>
+      </ul>
+      <p className="pequeno apagado">Não entram na força, entram no jogo: o mando de campo, o desconto de {comSinal(P.descontoSerieANoPaulistao)} do clube da Série A nos estaduais (premissa, pela escalação reserva no começo do ano), a altitude da casa do estrangeiro e o campo neutro. Durante a temporada, cada jogo com placar move o ataque e a defesa do clube na direção do resultado (aprendizado Conservador); a força de agora é a média das duas, na mesma escala. Nas simulações, a incerteza sobre cada clube cresce a cada rodada futura (o drift).</p>
     </>
   );
 }

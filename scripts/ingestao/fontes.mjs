@@ -26,20 +26,17 @@ const WIKI_UA = { 'User-Agent': 'brasileirao-2027-ingestao/1.0 (https://github.c
 const ESPN = 'https://site.api.espn.com/apis/site/v2/sports/soccer';
 const wikiUrl = p => 'https://pt.wikipedia.org/w/api.php?action=parse&prop=wikitext&format=json&redirects=1&page=' + encodeURIComponent(p);
 
-// participantes: só para os estaduais que ainda não são competições do app (os do A1 e da A2 vêm
-// de competicoes.json). Nomes do repositório; Americano, Brasil de Pelotas e Passo Fundo entram
-// agora (subiram para 2027 e o repositório não os conhecia). O Minas do Sul (Varginha) é o
-// Itabirito do repositório: a FMF lista pelo nome novo, a ESPN pelo antigo.
+// Os participantes de cada competição vêm de competicoes.json (todas são competições do app desde
+// 14/12/2026, noite; antes, Carioca, Mineiro e Gaúcho tinham a lista aqui e gravavam em
+// estaduais_jogos.json). O Minas do Sul (Varginha) é o Itabirito do repositório: a FMF lista pelo
+// nome novo, a ESPN pelo antigo.
 export const COMPETICOES = {
   A1: { uf: 'SP', nome: 'Paulistão A1', destino: 'resultados', minimo: 2, fontes: [{ tipo: 'espn', slug: 'bra.camp.paulista' }, { tipo: 'wikipedia', pagina: 'Campeonato Paulista de Futebol de 2027' }] },
   A2: { uf: 'SP', nome: 'Paulistão A2', destino: 'resultados', minimo: 1, fontes: [{ tipo: 'wikipedia', pagina: 'Campeonato Paulista de Futebol de 2027 - Série A2' }] },
-  CARIOCA: { uf: 'RJ', nome: 'Carioca', destino: 'estaduais', minimo: 2, fontes: [{ tipo: 'espn', slug: 'bra.camp.carioca' }, { tipo: 'wikipedia', pagina: 'Campeonato Carioca de Futebol de 2027' }],
-    participantes: ['Flamengo', 'Vasco', 'Bangu', 'Sampaio Corrêa-RJ', 'Volta Redonda', 'Nova Iguaçu', 'Fluminense', 'Botafogo', 'Madureira', 'Portuguesa-RJ', 'Boavista', 'Americano'] },
+  CARIOCA: { uf: 'RJ', nome: 'Carioca', destino: 'resultados', minimo: 2, fontes: [{ tipo: 'espn', slug: 'bra.camp.carioca' }, { tipo: 'wikipedia', pagina: 'Campeonato Carioca de Futebol de 2027' }] },
   CB: { nome: 'Copa do Brasil', destino: 'resultados', minimo: 1, chave: true, fontes: [{ tipo: 'cbf', sigla: 'CB' }] },
-  MINEIRO: { uf: 'MG', nome: 'Mineiro', destino: 'estaduais', minimo: 2, fontes: [{ tipo: 'fmf', d: 1 }, { tipo: 'espn', slug: 'bra.camp.mineiro' }],
-    participantes: ['Atlético-MG', 'Pouso Alegre', 'North', 'Tombense', 'Betim', 'Villa Nova', 'Cruzeiro', 'América-MG', 'URT', 'Uberlândia', 'Itabirito', 'Democrata SL'] },
-  GAUCHO: { uf: 'RS', nome: 'Gaúcho', destino: 'estaduais', minimo: 2, fontes: [{ tipo: 'fgf', competicao: 23 }, { tipo: 'espn', slug: 'bra.camp.gaucho' }],
-    participantes: ['Grêmio', 'Caxias', 'Guarany de Bagé', 'Passo Fundo', 'Monsoon', 'São José-RS', 'Internacional', 'Juventude', 'Brasil de Pelotas', 'Ypiranga-RS', 'Novo Hamburgo', 'São Luiz-RS'] },
+  MINEIRO: { uf: 'MG', nome: 'Mineiro', destino: 'resultados', minimo: 2, fontes: [{ tipo: 'fmf', d: 1 }, { tipo: 'espn', slug: 'bra.camp.mineiro' }] },
+  GAUCHO: { uf: 'RS', nome: 'Gaúcho', destino: 'resultados', minimo: 2, fontes: [{ tipo: 'fgf', competicao: 23 }, { tipo: 'espn', slug: 'bra.camp.gaucho' }] },
 };
 
 async function texto(url, headers = NAVEGADOR) {

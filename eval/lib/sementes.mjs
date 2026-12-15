@@ -40,6 +40,12 @@ export const COL = {
   // Série A, 14/12/2026 (eval/memoria_intervalo.mjs), no lugar do G4: a memória cresce quando o
   // intervalo entre os campeonatos encurta, e um bônus para Flamengo e Palmeiras
   intervalo: n++, flaPal: n++,
+  // 15/12/2026 (eval/estaduais_simples2.mjs): bônus de grupos de clubes por estado e divisão, na
+  // força de partida (v.bonus = { 'UF|div': casa }); oito casas livres
+  bonus: Array.from({ length: 8 }, () => n++),
+  // 15/12/2026 (eval/estaduais_simples2_bonus_est.mjs): bônus do clube da Série D e do sem série
+  // só DENTRO dos estaduais (como o desconto da Série A, não é força do clube)
+  estDN: n++,
 };
 export const P = n;
 export const RIDGES_UF = [10, 30, 100, 300];
@@ -49,7 +55,11 @@ export const RIDGES_UF = [10, 30, 100, 300];
 const vale = (opt, chave) => opt === true || (Array.isArray(opt) && opt.includes(chave));
 export function xClube(sit, v) {
   const x = [], kt = `${sit.tipo}|${sit.div}`;
-  if (sit.div !== 'A') x.push([COL.nivel[sit.div], 1]);
+  // nEqD (15/12/2026, eval/estaduais_simples.mjs, parte 6): o sem série com o degrau da Série D
+  // (nEqDUfs: só nesses estados)
+  const nD = v.nEqD || (v.nEqDUfs && v.nEqDUfs.includes(sit.uf));
+  if (sit.div !== 'A') x.push([COL.nivel[nD && sit.div === 'N' ? 'D' : sit.div], 1]);
+  if (v.bonus && sit.uf) { const k = v.bonus[`${sit.uf}|${sit.div}`]; if (k !== undefined) x.push([COL.bonus[k], 1]); }
   if (sit.tipo === 'ficou' && sit.dev && vale(v.memoria, sit.div)) x.push([COL.memoria[sit.div], sit.dev]);
   if (kt === 'caiu|B' && v.caiuB === 'posicao' && sit.posAnt) x.push([COL.caiuB[sit.posAnt <= 18 ? '17-18' : '19-20'], 1]);
   else if (COL.troca[kt] !== undefined && vale(v.troca, kt)) x.push([COL.troca[kt], 1]);
@@ -76,6 +86,7 @@ function linhas(anos, v, { extras = [], sit = null } = {}) {
     if (!anos.includes(g.ano) || g.gc === null || g.gf === null) continue;
     const sc = sitDe(g.casa, g.ano), sf = sitDe(g.fora, g.ano), xc = xClube(sc, v), xf = xClube(sf, v);
     if (v.spA && g.comp === 'SP') { if (sc.div === 'A') xc.push([COL.spA, 1]); if (sf.div === 'A') xf.push([COL.spA, 1]); }
+    if (v.estDN && g.comp === 'SP') { if (['D', 'N'].includes(sc.div)) xc.push([COL.estDN, 1]); if (['D', 'N'].includes(sf.div)) xf.push([COL.estDN, 1]); }
     const dif = [...xc, ...xf.map(([j, u]) => [j, -u])];
     out.push({ y: g.gc, x: [[COL.mu[g.comp], 1], [COL.mando[g.comp], 1], ...dif] });
     out.push({ y: g.gf, x: [[COL.mu[g.comp], 1], ...dif.map(([j, u]) => [j, -u])] });
@@ -86,7 +97,9 @@ const ridgeDe = lam => { const r = new Array(P).fill(0); for (const u of UFS) r[
 
 export function ajustarSementes(anos, v, opt = {}) {
   let lam = 0;
-  if (v.uf) {
+  // opt.lam (15/12/2026): o encolhimento do estado dado, sem a escolha por validação
+  if (v.uf && opt.lam !== undefined) lam = opt.lam;
+  else if (v.uf) {
     // escolhe o encolhimento do estado deixando um ano de fora dentro do próprio treino
     let melhor = -Infinity;
     for (const cand of RIDGES_UF) {
@@ -111,6 +124,7 @@ GRUPO[COL.g12B] = 'g12|B';
 GRUPO[COL.elite] = 'elite|A';
 GRUPO[COL.intervalo] = 'memoria|A';
 GRUPO[COL.flaPal] = 'flaPal|A';
+for (const j of COL.bonus) GRUPO[j] = 'bonus';
 export const grupoDe = j => GRUPO[j];
 // intensidade: { peça: multiplicador } aplicado ao coeficiente ajustado na hora de montar a
 // força de partida (1 = como ajustado; 0,5 = metade do efeito). O ajuste em si não muda.

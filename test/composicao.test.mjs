@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { gerar, serializar, composicao, NOMES } from '../scripts/compor2027.mjs';
+import { gerar, serializar, composicao, NOMES, ESTADUAIS_SIMULADOS } from '../scripts/compor2027.mjs';
 import { rhoDePartida, memoriaDaSerieA } from '../engine/forca.mjs';
 
 const ler = rel => JSON.parse(fs.readFileSync(fileURLToPath(new URL('../' + rel, import.meta.url)), 'utf8'));
@@ -18,7 +18,7 @@ test('clubes.json e competicoes.json estão em dia com o gerador', () => {
   assert.equal(txt('data/2027/base2028.json'), serializar(G.base2028), 'rode `npm run compor`');
 });
 
-test('parametros.json é o fechamento (03/12/2026, refeito em 11/12 sem o degrau paulista da B e em 14/12 com o G4 de quatro anos), número por número', () => {
+test('parametros.json é o fechamento (03/12/2026, refeito em 11/12 sem o degrau paulista da B e em 14/12 com o G4 de quatro anos; desde 15/12 é o ajuste W com os quatro estaduais), número por número', () => {
   const { _obs, ...p } = P;
   assert.deepEqual(p, ler('eval/out/consolidado.json').parametros2027);
 });
@@ -72,17 +72,20 @@ test('força de partida: a regra dá os números do fechamento', () => {
   assert.equal(rho('Santa Cruz'), D.B, 'promovido à B não tem ajuste');
   assert.equal(rho('Avaí'), D.C, 'Série C: nenhum ajuste, nem para o rebaixado');
   assert.equal(rho('Botafogo-SP'), D.B, 'paulista da Série B: sem degrau paulista desde 11/12 (eval/paulistas_bc.mjs)');
-  assert.equal(rho('Guarani'), r3(D.C + P.paulista.C), 'paulista da Série C');
-  assert.equal(rho('Portuguesa-SP'), r3(D.D + P.paulista.D), 'paulista da Série D');
-  assert.equal(rho('Capivariano'), r3(D.D + P.serieD.estreante + P.paulista.D), 'paulista estreante na Série D');
-  assert.equal(rho('Juventus'), r3(D.N + P.paulista.N), 'paulista sem série nacional');
-  // fora de São Paulo o estado entra pela metade na Série D e em quem não tem série
+  // desde 15/12/2026 (W, eval/estaduais_simples2.mjs): sem degrau paulista; SP leva o estado como os outros
+  assert.equal(rho('Guarani'), D.C, 'paulista da Série C: só o degrau da série');
+  assert.equal(rho('Portuguesa-SP'), r3(D.D + P.estado.SP), 'paulista da Série D');
+  assert.equal(rho('Capivariano'), r3(D.D + P.serieD.estreante + P.estado.SP), 'paulista estreante na Série D');
+  assert.equal(rho('Juventus'), r3(D.N + P.estado.SP), 'paulista sem série nacional');
+  assert.equal(D.N, D.D, 'o sem série vale o degrau da Série D');
+  assert.equal(P.paulista, undefined); assert.equal(P.estadual, undefined);
+  // o estado entra pela metade na Série D e em quem não tem série
   assert.equal(+rhoDePartida({ serie: 'D', tipo: 'caiu', uf: 'AC' }, P).rho.toFixed(3), r3(D.D + P.serieD.rebaixado + P.estado.AC));
   assert.equal(+rhoDePartida({ serie: null, tipo: null, uf: 'DF' }, P).rho.toFixed(3), r3(D.N + P.estado.DF));
   assert.equal(rhoDePartida({ serie: 'C', tipo: 'ficou', uf: 'AC', dev: 0.5 }, P).rho, D.C, 'estado e memória não entram na Série C');
   assert.equal(rhoDePartida({ serie: 'B', tipo: 'caiu', flaPal: true }, P).rho, r3(D.B + P.serieB.rebaixado), 'o bônus não entra fora da Série A');
-  // os números do fechamento: G4 fora, memória e o bônus
-  assert.deepEqual(A, { memoria: 0.146, flamengoPalmeiras: 0.226, promovido: -0.102 });
+  // os números do fechamento: G4 fora, memória e o bônus (desde 15/12, do ajuste W com os quatro estaduais)
+  assert.deepEqual(A, { memoria: 0.147, flamengoPalmeiras: 0.225, promovido: -0.096 });
 });
 
 test('Paulistão A1: a tabela publicada é o sorteio, com 4 mandos para cada um e todo time uma vez por rodada', () => {
@@ -111,15 +114,35 @@ test('Paulistão A2: a tabela da FPF, turno único com 7 ou 8 mandos para cada u
 // A Supercopa espera o placar da final da Copa do Brasil de 2026 nos dados da CBF.
 const finalCB2026Pendente = ler('data/2027/fontes/ranking_ano_a_ano.json').pendencias.some(x => x.ano === 2026);
 
-test('todas as onze competições têm participantes (a Supercopa, depois da final da Copa do Brasil de 2026); o que é projeção de lista ou de sorteio está marcado', () => {
-  assert.deepEqual(G.competicoes.competicoes.map(c => c.grupo), ['nacional', 'nacional', 'nacional', 'nacional', 'copas', 'copas', 'copas', 'copas', 'copas', 'estadual', 'estadual']);
+test('todas as catorze competições têm participantes (a Supercopa, depois da final da Copa do Brasil de 2026); o que é projeção de lista ou de sorteio está marcado', () => {
+  assert.deepEqual(G.competicoes.competicoes.map(c => c.grupo), ['nacional', 'nacional', 'nacional', 'nacional', 'copas', 'copas', 'copas', 'copas', 'copas', 'estadual', 'estadual', 'estadual', 'estadual', 'estadual']);
   for (const c of G.competicoes.competicoes) {
     if (c.id === 'SUPER' && finalCB2026Pendente) { assert.match(c.aguardando, /final da Copa do Brasil de 2026 \(Palmeiras × Grêmio\)/); continue; }
     assert.equal(c.aguardando, undefined, c.id); assert.equal(new Set(c.times).size, c.times.length, `${c.id}: clube repetido`); for (const t of c.times) assert.ok(clubes[t], `${c.id}: ${t} fora de clubes.json`);
   }
   for (const id of ['D', 'LIB', 'SULA']) assert.ok(comps[id].projetada.length > 40 && comps[id].premissas.length >= 4, id);
-  for (const id of ['A', 'B', 'C', 'CB', 'A1', 'A2', 'SUPER', 'RECOPA']) assert.equal(comps[id].projetada, undefined, id);
+  for (const id of ['A', 'B', 'C', 'CB', 'A1', 'A2', 'SUPER', 'RECOPA', 'CARIOCA', 'MINEIRO', 'GAUCHO']) assert.equal(comps[id].projetada, undefined, id);
   assert.ok(comps.CB.premissas.length >= 4);
+});
+
+test('Carioca, Mineiro e Gaúcho (14/12/2026, noite): dois grupos de seis, 36 jogos entre os grupos, os números comuns dos estaduais (W, 15/12)', () => {
+  const EJ = ler('data/2027/estaduais_jogos.json');
+  for (const [id, uf] of Object.entries(ESTADUAIS_SIMULADOS)) {
+    const c = comps[id], [A, B] = c.grupos.map(g => new Set(g.times));
+    assert.equal(c.uf, uf); assert.equal(c.formato, 'gruposCruzados'); assert.deepEqual(c.grupos.map(g => [g.id, g.times.length]), [['A', 6], ['B', 6]]);
+    assert.deepEqual(c.times, EJ.competicoes[id].participantes, `${id}: participantes como as fontes listam`);
+    for (const t of c.times) { assert.equal(clubes[t].uf, uf, `${id}: ${t}`); assert.ok(A.has(t) !== B.has(t), `${id}: ${t} num grupo só`); }
+    assert.equal(c.tabela.length, 36); assert.ok(c.tabela.every(j => A.has(j.casa) !== A.has(j.fora)), `${id}: todo jogo da 1ª fase é entre os grupos`);
+    assert.equal(new Set(c.tabela.map(j => [j.casa, j.fora].sort().join('|'))).size, 36, `${id}: cada par uma vez`);
+    assert.deepEqual(c.gols, { ...comps.A1.gols }, `${id}: gols, mando e desconto do Paulistão (eval/estaduais_rj_mg_rs.mjs, E1 e E2 não passaram)`);
+  }
+  // gols e mando de todos os estaduais são os do ajuste conjunto (W), com o desconto da Série A
+  for (const id of ['A1', 'A2', ...Object.keys(ESTADUAIS_SIMULADOS)]) assert.deepEqual(comps[id].gols, { total: P.paulistao.total, pesoCasa: P.paulistao.pesoCasa, descontoSerieA: P.descontoSerieANoPaulistao }, id);
+  // W passou pela conferência contra o que estava no ar (eval/estaduais_simples2.mjs); o desconto da Série A falhou por um fio e fica como premissa do dono
+  const W = ler('eval/out/estaduais_simples2.json'), r5 = W.passos.find(x => x.rotulo === '5 desconto').r;
+  assert.equal(W.vaiAoAr, true); assert.equal(r5.adota, false); assert.ok(r5.agregado.hi > 0 && r5.agregado.hi < 0.0001 && r5.melhoram === 4, 'por um fio');
+  assert.equal(P.descontoSerieANoPaulistao, W.numeros.W.descontoSerieA);
+  assert.deepEqual([P.degrau.B, P.degrau.C, P.degrau.D], ['B', 'C', 'D'].map(d => W.numeros.W.degrau[d]));
 });
 
 test('Supercopa e Recopa: os campeões de 2026, nas datas do calendário da CBF, com o mando de cada jogo', () => {

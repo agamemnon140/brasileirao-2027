@@ -1,0 +1,817 @@
+{
+ "regua": "R1 nos jogos dos três estaduais; P1 × E3, P2 × E3, P1 × P2 se os dois passam",
+ "janela": 21,
+ "comparacoes": {
+  "P1 × E3": {
+   "adota": false,
+   "a": false,
+   "b": true,
+   "c": true,
+   "cFrouxa": true,
+   "d": true,
+   "agregado": {
+    "n": 867,
+    "media": -0.0012801800019450829,
+    "lo": -0.003803404528493405,
+    "hi": 0.0012109733247921133
+   },
+   "anos": {
+    "2022": -0.00005672775219355539,
+    "2023": -0.0016950504751150623,
+    "2024": -0.0030336594753454507,
+    "2025": -0.00035862619195813696
+   },
+   "melhoram": 4,
+   "confirma": {
+    "n": 185,
+    "media": -0.003703805019191196,
+    "lo": -0.008357580808243779,
+    "hi": 0.0008919866006795202
+   },
+   "eceCand": 0.02773216545123513,
+   "eceBase": 0.02383004354644828,
+   "brierBase": 0.5816889631373041,
+   "brierBase2026": 0.642113590343414
+  },
+  "P2 × E3": {
+   "adota": false,
+   "a": false,
+   "b": false,
+   "c": false,
+   "cFrouxa": true,
+   "d": false,
+   "agregado": {
+    "n": 867,
+    "media": 0.010210670462977385,
+    "lo": 0.0017516263962099488,
+    "hi": 0.01863207987119545
+   },
+   "anos": {
+    "2022": 0.013348655822728608,
+    "2023": 0.0033822202942817956,
+    "2024": 0.016517072511939512,
+    "2025": 0.006992941760417561
+   },
+   "melhoram": 0,
+   "confirma": {
+    "n": 185,
+    "media": 0.009022311643349698,
+    "lo": -0.010544225103507297,
+    "hi": 0.028777081064305546
+   },
+   "eceCand": 0.04137863414363486,
+   "eceBase": 0.02383004354644828,
+   "brierBase": 0.5816889631373041,
+   "brierBase2026": 0.642113590343414
+  },
+  "P2 × E0": {
+   "adota": false,
+   "a": false,
+   "b": true,
+   "c": true,
+   "cFrouxa": true,
+   "d": true,
+   "agregado": {
+    "n": 867,
+    "media": -0.0016273222752304104,
+    "lo": -0.004762407678248003,
+    "hi": 0.0015590573830965924
+   },
+   "anos": {
+    "2022": -0.002210799044266166,
+    "2023": 0.0009850806576954907,
+    "2024": -0.002495892664529621,
+    "2025": -0.002683865246637725
+   },
+   "melhoram": 3,
+   "confirma": {
+    "n": 185,
+    "media": -0.00472130755216017,
+    "lo": -0.011764828976170882,
+    "hi": 0.00201556245980629
+   },
+   "eceCand": 0.04137863414363486,
+   "eceBase": 0.04571473802854823,
+   "brierBase": 0.5935269558755117,
+   "brierBase2026": 0.6558572095389236
+  },
+  "Q1 × E3": {
+   "adota": false,
+   "a": false,
+   "b": false,
+   "c": true,
+   "cFrouxa": true,
+   "d": false,
+   "agregado": {
+    "n": 867,
+    "media": -0.0006795015737422923,
+    "lo": -0.005132690647740961,
+    "hi": 0.0037640698181728707
+   },
+   "anos": {
+    "2022": 0.0012815382291129227,
+    "2023": -0.0014655894872858113,
+    "2024": -0.00350980924985469,
+    "2025": 0.0009387983673259661
+   },
+   "melhoram": 2,
+   "confirma": {
+    "n": 185,
+    "media": -0.0045003481855980685,
+    "lo": -0.012882879686103885,
+    "hi": 0.003937259009332549
+   },
+   "eceCand": 0.03107638306399269,
+   "eceBase": 0.02383004354644828,
+   "brierBase": 0.5816889631373041,
+   "brierBase2026": 0.642113590343414
+  },
+  "Q2 × E3": {
+   "adota": false,
+   "a": false,
+   "b": false,
+   "c": true,
+   "cFrouxa": true,
+   "d": true,
+   "agregado": {
+    "n": 867,
+    "media": 0.002116613925761591,
+    "lo": -0.0031593223413033536,
+    "hi": 0.007343612681614464
+   },
+   "anos": {
+    "2022": 0.014105009004223817,
+    "2023": -0.0026569724686587525,
+    "2024": -0.004198054741937722,
+    "2025": 0.00046686433261068427
+   },
+   "melhoram": 2,
+   "confirma": {
+    "n": 185,
+    "media": -0.003901835974818968,
+    "lo": -0.012093378953312198,
+    "hi": 0.004435696613293518
+   },
+   "eceCand": 0.02815920164022837,
+   "eceBase": 0.02383004354644828,
+   "brierBase": 0.5816889631373041,
+   "brierBase2026": 0.642113590343414
+  },
+  "Q3 × E3": {
+   "adota": false,
+   "a": false,
+   "b": false,
+   "c": true,
+   "cFrouxa": true,
+   "d": false,
+   "agregado": {
+    "n": 867,
+    "media": 0.0021614138207326507,
+    "lo": -0.0027356470885064655,
+    "hi": 0.007008440347310458
+   },
+   "anos": {
+    "2022": 0.014136210909896108,
+    "2023": -0.0029642266900750678,
+    "2024": -0.0034004413780239816,
+    "2025": 0.00008814369766600835
+   },
+   "melhoram": 2,
+   "confirma": {
+    "n": 185,
+    "media": -0.0037720485776553798,
+    "lo": -0.01070161037853778,
+    "hi": 0.0032359601404661664
+   },
+   "eceCand": 0.030292247350231036,
+   "eceBase": 0.02383004354644828,
+   "brierBase": 0.5816889631373041,
+   "brierBase2026": 0.642113590343414
+  },
+  "S1 × S0 (A1)": {
+   "adota": false,
+   "a": false,
+   "b": false,
+   "c": false,
+   "cFrouxa": true,
+   "d": true,
+   "agregado": {
+    "n": 426,
+    "media": 0.0014568451574296106,
+    "lo": -0.0022694740478528697,
+    "hi": 0.005380939765588907
+   },
+   "anos": {
+    "2022": -0.0016001616212179474,
+    "2023": 0.0025457612222830996,
+    "2024": 0.0026526753932354505,
+    "2025": 0.0023237253812733233
+   },
+   "melhoram": 1,
+   "confirma": {
+    "n": 72,
+    "media": 0.0026803906549959506,
+    "lo": -0.007025184539271165,
+    "hi": 0.012628199932696756
+   },
+   "eceCand": 0.011703644353537957,
+   "eceBase": 0.012244826823540542,
+   "brierBase": 0.5960355308318597,
+   "brierBase2026": 0.6023587229989128
+  },
+  "S2 × S0 (A1)": {
+   "adota": false,
+   "a": false,
+   "b": false,
+   "c": false,
+   "cFrouxa": true,
+   "d": true,
+   "agregado": {
+    "n": 426,
+    "media": 0.006563394584006516,
+    "lo": -0.0026111803097005463,
+    "hi": 0.01618615416562567
+   },
+   "anos": {
+    "2022": -0.0019263457588913615,
+    "2023": 0.010323763777692294,
+    "2024": 0.00788556608497233,
+    "2025": 0.010197967845195692
+   },
+   "melhoram": 1,
+   "confirma": {
+    "n": 72,
+    "media": 0.007520583661085142,
+    "lo": -0.01430644695284737,
+    "hi": 0.030244265112103916
+   },
+   "eceCand": 0.01534712437027816,
+   "eceBase": 0.012244826823540542,
+   "brierBase": 0.5960355308318597,
+   "brierBase2026": 0.6023587229989128
+  },
+  "S3 × S0 (A1)": {
+   "adota": false,
+   "a": false,
+   "b": false,
+   "c": false,
+   "cFrouxa": true,
+   "d": false,
+   "agregado": {
+    "n": 426,
+    "media": 0.007990785932904997,
+    "lo": -0.0014979703742552097,
+    "hi": 0.018407521506623323
+   },
+   "anos": {
+    "2022": -0.000651039711033558,
+    "2023": 0.008377795509282342,
+    "2024": 0.018514692716933265,
+    "2025": 0.006118561373532231
+   },
+   "melhoram": 1,
+   "confirma": {
+    "n": 72,
+    "media": 0.004706891035229741,
+    "lo": -0.020267666145100397,
+    "hi": 0.030057734529926432
+   },
+   "eceCand": 0.018037113577410422,
+   "eceBase": 0.012244826823540542,
+   "brierBase": 0.5960355308318597,
+   "brierBase2026": 0.6023587229989128
+  },
+  "S4 × S0 (A1)": {
+   "adota": false,
+   "a": false,
+   "b": false,
+   "c": false,
+   "cFrouxa": true,
+   "d": true,
+   "agregado": {
+    "n": 426,
+    "media": 0.006854264892441832,
+    "lo": -0.0008903938768373187,
+    "hi": 0.015417272266730925
+   },
+   "anos": {
+    "2022": -0.0009298435224950908,
+    "2023": 0.0043796630090194655,
+    "2024": 0.015035528175432246,
+    "2025": 0.009424919133693366
+   },
+   "melhoram": 1,
+   "confirma": {
+    "n": 72,
+    "media": 0.0067302985481900906,
+    "lo": -0.013819579852770936,
+    "hi": 0.027966724702201393
+   },
+   "eceCand": 0.016179272789292223,
+   "eceBase": 0.012244826823540542,
+   "brierBase": 0.5960355308318597,
+   "brierBase2026": 0.6023587229989128
+  }
+ },
+ "fica": "E3",
+ "numerosP1": {
+  "dAcomeco": "-0.272 ± 0.048",
+  "dAresto": "-0.093 ± 0.047",
+  "degN": {
+   "RJ": "0.280 ± 0.052",
+   "MG": "0.346 ± 0.054",
+   "RS": "0.194 ± 0.055"
+  }
+ },
+ "numerosP2": {
+  "dAcomeco": "-0.390 ± 0.045",
+  "dAresto": "-0.192 ± 0.045"
+ },
+ "temporadaInteira": {
+  "E0": {
+   "eqm": {
+    "2026": 2.89,
+    "2022–25": 4.51
+   },
+   "sobraPorJogo": {
+    "N": {
+     "media": 0.226,
+     "jogos": 519
+    },
+    "A": {
+     "media": -0.093,
+     "jogos": 391
+    },
+    "A no começo": {
+     "media": -0.206,
+     "jogos": 225
+    },
+    "outros": {
+     "media": -0.171,
+     "jogos": 762
+    },
+    "A no resto": {
+     "media": 0.06,
+     "jogos": 166
+    }
+   }
+  },
+  "E3": {
+   "eqm": {
+    "2026": 2.66,
+    "2022–25": 4.17
+   },
+   "sobraPorJogo": {
+    "N": {
+     "media": -0.02,
+     "jogos": 519
+    },
+    "A": {
+     "media": 0.011,
+     "jogos": 391
+    },
+    "A no começo": {
+     "media": -0.097,
+     "jogos": 225
+    },
+    "outros": {
+     "media": -0.032,
+     "jogos": 762
+    },
+    "A no resto": {
+     "media": 0.157,
+     "jogos": 166
+    }
+   }
+  },
+  "P1": {
+   "eqm": {
+    "2026": 2.67,
+    "2022–25": 4.15
+   },
+   "sobraPorJogo": {
+    "N": {
+     "media": -0.028,
+     "jogos": 519
+    },
+    "A": {
+     "media": -0.03,
+     "jogos": 391
+    },
+    "A no começo": {
+     "media": -0.078,
+     "jogos": 225
+    },
+    "outros": {
+     "media": -0.009,
+     "jogos": 762
+    },
+    "A no resto": {
+     "media": 0.036,
+     "jogos": 166
+    }
+   }
+  },
+  "P2": {
+   "eqm": {
+    "2026": 2.83,
+    "2022–25": 4.52
+   },
+   "sobraPorJogo": {
+    "N": {
+     "media": 0.21,
+     "jogos": 519
+    },
+    "A": {
+     "media": -0.01,
+     "jogos": 391
+    },
+    "A no começo": {
+     "media": -0.048,
+     "jogos": 225
+    },
+    "outros": {
+     "media": -0.195,
+     "jogos": 762
+    },
+    "A no resto": {
+     "media": 0.042,
+     "jogos": 166
+    }
+   }
+  },
+  "Q1": {
+   "eqm": {
+    "2026": 2.7,
+    "2022–25": 4.15
+   },
+   "sobraPorJogo": {
+    "N": {
+     "media": -0.036,
+     "jogos": 519
+    },
+    "A": {
+     "media": -0.07,
+     "jogos": 391
+    },
+    "A no começo": {
+     "media": -0.079,
+     "jogos": 225
+    },
+    "outros": {
+     "media": 0.014,
+     "jogos": 762
+    },
+    "A no resto": {
+     "media": -0.057,
+     "jogos": 166
+    }
+   }
+  },
+  "Q2": {
+   "eqm": {
+    "2026": 2.72,
+    "2022–25": 4.28
+   },
+   "sobraPorJogo": {
+    "N": {
+     "media": -0.038,
+     "jogos": 519
+    },
+    "A": {
+     "media": -0.11,
+     "jogos": 391
+    },
+    "A no começo": {
+     "media": -0.151,
+     "jogos": 225
+    },
+    "outros": {
+     "media": 0.034,
+     "jogos": 762
+    },
+    "A no resto": {
+     "media": -0.055,
+     "jogos": 166
+    }
+   }
+  },
+  "Q3": {
+   "eqm": {
+    "2026": 2.71,
+    "2022–25": 4.29
+   },
+   "sobraPorJogo": {
+    "N": {
+     "media": -0.035,
+     "jogos": 519
+    },
+    "A": {
+     "media": -0.1,
+     "jogos": 391
+    },
+    "A no começo": {
+     "media": -0.151,
+     "jogos": 225
+    },
+    "outros": {
+     "media": 0.028,
+     "jogos": 762
+    },
+    "A no resto": {
+     "media": -0.03,
+     "jogos": 166
+    }
+   }
+  }
+ },
+ "clubesE3": [
+  "2022 RJ Botafogo: esperado 19.7, fez 20",
+  "2022 RJ Fluminense: esperado 21.1, fez 28",
+  "2022 RJ Flamengo: esperado 25.9, fez 26",
+  "2022 MG Atlético Mineiro: esperado 24.7, fez 28",
+  "2022 MG América: esperado 22.6, fez 17",
+  "2022 RS Internacional: esperado 20.7, fez 19",
+  "2022 RS Juventude: esperado 20.9, fez 11",
+  "2023 RJ Botafogo: esperado 18.6, fez 16",
+  "2023 RJ Vasco da Gama Saf: esperado 14.2, fez 20",
+  "2023 RJ Fluminense: esperado 20.2, fez 25",
+  "2023 RJ Flamengo: esperado 22.6, fez 20",
+  "2023 MG Atlético Mineiro: esperado 15.8, fez 20",
+  "2023 MG Cruzeiro: esperado 13.5, fez 12",
+  "2023 MG América: esperado 15.2, fez 18",
+  "2023 RS Internacional: esperado 23.4, fez 22",
+  "2023 RS Grêmio: esperado 19.0, fez 29",
+  "2024 RJ Botafogo: esperado 21.5, fez 20",
+  "2024 RJ Vasco da Gama Saf: esperado 20.0, fez 22",
+  "2024 RJ Fluminense: esperado 20.9, fez 21",
+  "2024 RJ Flamengo: esperado 25.5, fez 27",
+  "2024 MG Atlético Mineiro: esperado 15.5, fez 14",
+  "2024 MG Cruzeiro: esperado 14.6, fez 19",
+  "2024 RS Internacional: esperado 21.0, fez 28",
+  "2024 RS Grêmio: esperado 22.3, fez 23",
+  "2024 RS Juventude: esperado 19.5, fez 15",
+  "2025 RJ Botafogo: esperado 22.4, fez 13",
+  "2025 RJ Vasco da Gama Saf: esperado 20.3, fez 17",
+  "2025 RJ Fluminense: esperado 19.9, fez 17",
+  "2025 RJ Flamengo: esperado 25.0, fez 23",
+  "2025 MG Atlético Mineiro: esperado 15.0, fez 16",
+  "2025 MG Cruzeiro: esperado 15.1, fez 11",
+  "2025 RS Internacional: esperado 16.3, fez 20",
+  "2025 RS Grêmio: esperado 14.7, fez 17",
+  "2025 RS Juventude: esperado 14.7, fez 19",
+  "2026 RJ Botafogo: esperado 11.4, fez 9",
+  "2026 RJ Vasco da Gama Saf: esperado 10.5, fez 11",
+  "2026 RJ Fluminense: esperado 11.2, fez 15",
+  "2026 RJ Flamengo: esperado 13.7, fez 7",
+  "2026 MG Atlético Mineiro: esperado 15.4, fez 14",
+  "2026 MG Cruzeiro: esperado 17.3, fez 15",
+  "2026 RS Internacional: esperado 11.3, fez 15",
+  "2026 RS Grêmio: esperado 11.7, fez 10"
+ ],
+ "fica2": "E3",
+ "numerosQ1": {
+  "dAcomeco": "-0.264 ± 0.048",
+  "degN": {
+   "RJ": 0.302,
+   "MG": 0.357,
+   "RS": 0.207
+  }
+ },
+ "numerosQ2": {
+  "dAcomeco": "-0.245 ± 0.048",
+  "degN": {
+   "RJ": 0.305,
+   "MG": 0.362,
+   "RS": 0.216
+  }
+ },
+ "numerosQ3": {
+  "dAcomeco": "-0.248 ± 0.048",
+  "dAresto": "-0.040 ± 0.047",
+  "degN": {
+   "RJ": 0.294,
+   "MG": 0.357,
+   "RS": 0.211
+  }
+ },
+ "fica3": "S0",
+ "numerosS1": {
+  "comeco": "-0.265 ± 0.064",
+  "resto": "-0.141 ± 0.059"
+ },
+ "numerosS2": {
+  "comeco": "-0.265 ± 0.064",
+  "resto": 0
+ },
+ "numerosS3": {
+  "comeco": "-0.251 ± 0.070",
+  "resto": 0
+ },
+ "numerosS4": {
+  "comeco": "-0.251 ± 0.070",
+  "resto": "-0.081 ± 0.062"
+ },
+ "temporadaSP": {
+  "S0": {
+   "eqm": {
+    "2026": 4.15,
+    "2022–25": 4.22
+   },
+   "sobraPorJogo": {
+    "outros": {
+     "media": -0.053,
+     "jogos": 496
+    },
+    "grandes": {
+     "media": 0.074,
+     "jogos": 224
+    },
+    "grandes no começo": {
+     "media": 0.057,
+     "jogos": 120
+    },
+    "sem série": {
+     "media": 0.086,
+     "jogos": 100
+    },
+    "Série A pequeno": {
+     "media": -0.08,
+     "jogos": 76
+    },
+    "Série A pequeno no começo": {
+     "media": -0.019,
+     "jogos": 42
+    },
+    "grandes no resto": {
+     "media": 0.093,
+     "jogos": 104
+    },
+    "Série A pequeno no resto": {
+     "media": -0.156,
+     "jogos": 34
+    }
+   }
+  },
+  "S1": {
+   "eqm": {
+    "2026": 4.12,
+    "2022–25": 4.19
+   },
+   "sobraPorJogo": {
+    "outros": {
+     "media": -0.058,
+     "jogos": 496
+    },
+    "grandes": {
+     "media": 0.083,
+     "jogos": 224
+    },
+    "grandes no começo": {
+     "media": 0.125,
+     "jogos": 120
+    },
+    "sem série": {
+     "media": 0.083,
+     "jogos": 100
+    },
+    "Série A pequeno": {
+     "media": -0.065,
+     "jogos": 76
+    },
+    "Série A pequeno no começo": {
+     "media": 0.067,
+     "jogos": 42
+    },
+    "grandes no resto": {
+     "media": 0.034,
+     "jogos": 104
+    },
+    "Série A pequeno no resto": {
+     "media": -0.228,
+     "jogos": 34
+    }
+   }
+  },
+  "S2": {
+   "eqm": {
+    "2026": 4.11,
+    "2022–25": 4.16
+   },
+   "sobraPorJogo": {
+    "outros": {
+     "media": -0.026,
+     "jogos": 496
+    },
+    "grandes": {
+     "media": 0.01,
+     "jogos": 224
+    },
+    "grandes no começo": {
+     "media": 0.125,
+     "jogos": 120
+    },
+    "sem série": {
+     "media": 0.116,
+     "jogos": 100
+    },
+    "Série A pequeno": {
+     "media": -0.151,
+     "jogos": 76
+    },
+    "Série A pequeno no começo": {
+     "media": 0.067,
+     "jogos": 42
+    },
+    "grandes no resto": {
+     "media": -0.122,
+     "jogos": 104
+    },
+    "Série A pequeno no resto": {
+     "media": -0.419,
+     "jogos": 34
+    }
+   }
+  },
+  "S3": {
+   "eqm": {
+    "2026": 4.34,
+    "2022–25": 4.46
+   },
+   "sobraPorJogo": {
+    "outros": {
+     "media": 0.003,
+     "jogos": 496
+    },
+    "grandes": {
+     "media": 0.003,
+     "jogos": 224
+    },
+    "grandes no começo": {
+     "media": 0.112,
+     "jogos": 120
+    },
+    "sem série": {
+     "media": 0.146,
+     "jogos": 100
+    },
+    "Série A pequeno": {
+     "media": -0.396,
+     "jogos": 76
+    },
+    "Série A pequeno no começo": {
+     "media": -0.377,
+     "jogos": 42
+    },
+    "grandes no resto": {
+     "media": -0.122,
+     "jogos": 104
+    },
+    "Série A pequeno no resto": {
+     "media": -0.419,
+     "jogos": 34
+    }
+   }
+  },
+  "S4": {
+   "eqm": {
+    "2026": 4.37,
+    "2022–25": 4.51
+   },
+   "sobraPorJogo": {
+    "outros": {
+     "media": -0.014,
+     "jogos": 496
+    },
+    "grandes": {
+     "media": 0.063,
+     "jogos": 224
+    },
+    "grandes no começo": {
+     "media": 0.112,
+     "jogos": 120
+    },
+    "sem série": {
+     "media": 0.134,
+     "jogos": 100
+    },
+    "Série A pequeno": {
+     "media": -0.42,
+     "jogos": 76
+    },
+    "Série A pequeno no começo": {
+     "media": -0.377,
+     "jogos": 42
+    },
+    "grandes no resto": {
+     "media": 0.006,
+     "jogos": 104
+    },
+    "Série A pequeno no resto": {
+     "media": -0.473,
+     "jogos": 34
+    }
+   }
+  }
+ }
+}

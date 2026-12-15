@@ -1,6 +1,7 @@
 // A visão de 2028: o que as competições de 2027 decidem para o ano seguinte.
 //
-// As sete competições nacionais e continentais e o Paulistão A1 são sorteados juntos, uma
+// As sete competições nacionais e continentais e os estaduais simulados (Paulistão A1 e, desde
+// 14/12/2026, Carioca, Mineiro e Gaúcho) são sorteados juntos, uma
 // temporada de cada por vez, e a cada temporada as regras de vaga são aplicadas ao conjunto:
 // quem joga cada série em 2028, quem vai à Libertadores, à Sul-Americana e à Copa do Brasil
 // e como fica o Ranking Nacional de Clubes. Os jogos de cada competição são sorteados em
@@ -10,14 +11,15 @@
 //
 // PREMISSAS, todas rotuladas na tela (docs/DECISOES.md, "Visão de 2028"):
 //   1. As regras de 2027 valem para 2028.
-//   2. Estaduais de 2027 fora São Paulo sem resultado ainda (repete2026 e participantes em
+//   2. Estaduais de 2027 não simulados (todos menos SP, RJ, MG e RS) sem resultado ainda (repete2026 e participantes em
 //      estaduais_2027.json): a classificação é SORTEADA a cada temporada (o atalho de
 //      14/12/2026, eval/estaduais_atalho.mjs): nota de cada clube pela posição no estadual de
 //      2026 e pela série nacional de 2027, mais um ruído de Gumbel; os clubes da Série A de 2027
 //      ficam no alto. A fila da Série D sai dessa ordem pelo molde de 2026 (de onde veio cada
 //      lugar). Copas estaduais ainda não decididas em 2027: campeão sorteado por igual entre os
 //      clubes do estado fora das Séries A a C de 2027, mais um "clube de fora da lista" (vaga
-//      sem dono). Copas regionais repetem 2026. O Paulistão A1 é simulado.
+//      sem dono). Copas regionais repetem 2026. Paulistão A1, Carioca, Mineiro e Gaúcho são
+//      simulados jogo a jogo: a classificação geral de cada temporada faz a fila e as vagas.
 //   3. Ranking Nacional: a CBF publica o total e não o ano a ano. Os pontos de 2021, que
 //      saem da janela de 2027 para 2028, são estimados por uma reta entre os dois números
 //      conhecidos de cada clube (o RNC 2026 e a soma de 2021 a 2025).
@@ -93,6 +95,8 @@ export const ATALHO_ESTADUAIS = { posicao: -2.091, serie: { B: 4.516, C: 2.517, 
 // estados): Spearman 0,629 (atalho 0,630), chance do campeão real 28% em média (atalho: 100%
 // ou 0%), vaga do estado igual ao atalho.
 export const TOPO_ESTADUAIS = { z: -1.441, serie: { A: 2.778, B: 1.428, C: 0.303, D: 0.165 }, novo: 0.2, kappa: { comA: 1.51, semA: 2.21 } };
+// Estado → a competição que dá a classificação do estadual na visão de 2028, quando simulada.
+export const ESTADUAL_SIMULADO = { SP: 'A1', RJ: 'CARIOCA', MG: 'MINEIRO', RS: 'GAUCHO' };
 export const UFS = ['AC', 'AL', 'AM', 'AP', 'BA', 'CE', 'DF', 'ES', 'GO', 'MA', 'MG', 'MS', 'MT', 'PA', 'PB', 'PE', 'PI', 'PR', 'RJ', 'RN', 'RO', 'RR', 'RS', 'SC', 'SE', 'SP', 'TO'];
 
 // ------------------------------------------------------------------------ ranking
@@ -179,19 +183,23 @@ export function projetar2028(entradas, { nS = N_SIMS_2028, seed = SEMENTE_2028, 
   const base = entradas.base2028, cfg = cfgDe(ajustes), estado = estadoDe(entradas, { ajustes });
   const U = universo(entradas.clubes, base), n = U.lista.length, C = Object.fromEntries(entradas.competicoes.map(c => [c.id, c]));
   const P = {}, M = {};
-  for (const id of ['A', 'B', 'C', 'D', 'CB', 'LIB', 'SULA', 'A1']) {
+  // Estaduais simulados jogo a jogo (14/12/2026, noite: Carioca, Mineiro e Gaúcho; o Paulistão
+  // desde o começo): a classificação geral da simulação, no lugar do atalho
+  const simulado = UFS.map(u => (ESTADUAL_SIMULADO[u] && C[ESTADUAL_SIMULADO[u]] && !C[ESTADUAL_SIMULADO[u]].aguardando ? ESTADUAL_SIMULADO[u] : null));
+  const IDS = ['A', 'B', 'C', 'D', 'CB', 'LIB', 'SULA', ...simulado.filter(Boolean)];
+  for (const id of IDS) {
     P[id] = preparar(C[id], estado, cfg, entradas.resultados.filter(g => g.comp === id));
     M[id] = C[id].times.map(t => (entradas.clubes[t].pais || entradas.clubes[t].vaga ? -1 : U.porNome.get(t)));
   }
   const ufI = U.lista.map(c => UFS.indexOf(c.uf)), cota = UFS.map(u => base.serieD.cotas[u]);
   // --- atalho dos estaduais: quem é sorteado, a nota de cada clube e o pote de cada copa
   const E27 = base.estaduais2027 || { repetem2026: UFS.filter(u => u !== 'SP'), participantes: [] };
-  const sorteado = UFS.map(u => u !== 'SP' && (E27.repetem2026.includes(u) || E27.participantes.includes(u)));
+  const sorteado = UFS.map((u, k) => !simulado[k] && u !== 'SP' && (E27.repetem2026.includes(u) || E27.participantes.includes(u)));
   const AT = ATALHO_ESTADUAIS, nota = s => AT.serie[s] || 0, molde = base.serieD.molde || {};
   const TP = TOPO_ESTADUAIS;
   const EST = UFS.map(u => {
-    // São Paulo: os 16 do A1 de 2027, na ordem do Paulistão de 2026 (quem subiu, no fim)
-    const O26 = U.copaUF[u].ordem.filter(i => i >= 0), A1 = u === 'SP' && C.A1 ? C.A1.times.map(t => U.porNome.get(t)).filter(i => i !== undefined) : null;
+    // estado simulado: os participantes de 2027, na ordem do estadual de 2026 (quem subiu, no fim)
+    const k = UFS.indexOf(u), O26 = U.copaUF[u].ordem.filter(i => i >= 0), A1 = simulado[k] ? C[simulado[k]].times.map(t => U.porNome.get(t)).filter(i => i !== undefined) : null;
     const O = A1 ? [...O26.filter(i => A1.includes(i)), ...A1.filter(i => !O26.includes(i))] : O26, novos = new Set((U.copaUF[u].novos || []).map(t => U.porNome.get(t)));
     const ehA = i => U.lista[i].serie27 === 'A', campeao26 = O.length && !novos.has(O[0]) ? O[0] : -1;
     const resto = O.filter(i => !ehA(i)), kappa = O.some(ehA) ? TP.kappa.comA : TP.kappa.semA;
@@ -293,7 +301,7 @@ export function projetar2028(entradas, { nS = N_SIMS_2028, seed = SEMENTE_2028, 
   for (let s = 0; s < nS; s++) {
     if (forma) forma.novoAno();
     // a Sul-Americana recebe a Libertadores da mesma temporada: quem desce é quem caiu nela
-    const R = {}; for (const id of ['A', 'B', 'C', 'D', 'CB', 'LIB', 'SULA', 'A1']) R[id] = temporada(P[id], rnd, rndD, false, id === 'SULA' ? R.LIB : null);
+    const R = {}; for (const id of IDS) R[id] = temporada(P[id], rnd, rndD, false, id === 'SULA' ? R.LIB : null);
     const u = (id, lista) => lista.map(i => M[id][i]);
     marca.fill(0); pts.fill(0); viaEst.fill(0); for (const k of 'ABCD') naUF[k].fill(0);
     // estaduais sorteados (Plackett–Luce: nota mais Gumbel) e copas estaduais da temporada
@@ -311,7 +319,7 @@ export function projetar2028(entradas, { nS = N_SIMS_2028, seed = SEMENTE_2028, 
           for (let pos = 0; pos < m; pos++) if (o[pos] === undefined) o[pos] = e.resto[e.j[q++]];
           e.ordem = o;
         }
-      } else if (UFS[k] !== 'SP') EST[k].ordem = EST[k].O;
+      } else if (!simulado[k]) EST[k].ordem = EST[k].O;
       for (const nome of sorteiaCopa[k]) { const L = tirarCopa(k), c = campeaoCopa.get(`${k}|${nome}`); copaDaTemporada.set(`${k}|${nome}`, L); c[L[0] === -1 ? n : L[0]]++; }
     }
     usouD.clear();
@@ -347,20 +355,20 @@ export function projetar2028(entradas, { nS = N_SIMS_2028, seed = SEMENTE_2028, 
     for (let p = 0; p < n; p++) { const i = ordemRnc[p]; somaPts[i] += rnc[i]; somaPos[i] += p + 1; histPos[i * NPOS + Math.min(p, NPOS - 1)]++; histPts[i * NFX + Math.min(NFX - 1, Math.floor(rnc[i] / PASSO))]++; }
 
     // --- Série D de 2028: rebaixados da C, vagas das federações, 3ª fase da Série D, ranking
-    const paulistao = u('A1', R.A1.geral);
-    // a classificação de cada estadual nesta temporada (São Paulo: o Paulistão simulado)
-    for (let k = 0; k < 27; k++) { const e = EST[k], o = UFS[k] === 'SP' ? paulistao : e.ordem, m = e.O.length; o.forEach((i, pos) => { const j = e.pos.get(i); if (j !== undefined && pos < m) e.hist[j * m + pos]++; }); }
+    const ordemSim = simulado.map(id => (id ? u(id, R[id].geral) : null));
+    // a classificação de cada estadual nesta temporada (os simulados: a classificação geral da simulação)
+    for (let k = 0; k < 27; k++) { const e = EST[k], o = simulado[k] ? ordemSim[k] : e.ordem, m = e.O.length; o.forEach((i, pos) => { const j = e.pos.get(i); if (j !== undefined && pos < m) e.hist[j * m + pos]++; }); }
     let total = 0;
     const nVia = { caiu: 0, estadual: 0, fase3: 0, ranking: 0, dupla: 0, fora: 0 };
     const entra = (i, via) => { marca[i] |= DENTRO; d28[via][i]++; naUF.D[ufI[i]]++; total++; nVia[via]++; if (via === 'estadual') viaEst[i] = 1; };
     const livre = i => i >= 0 && !(marca[i] & (NAC | SOBE | DENTRO));
     for (const i of caiC) { marca[i] &= ~NAC; entra(i, 'caiu'); }
     for (let k = 0; k < 27; k++) {
-      // São Paulo: o Paulistão simulado; estado sorteado: a ordem da temporada; os dois pelo molde
-      // de 2026 (em SP: três pelo Paulistão, a Copa Paulista, o resto). Estado com resultado de
+      // Estado simulado: a classificação geral; estado sorteado: a ordem da temporada; os dois pelo
+      // molde de 2026 (em SP: três pelo Paulistão, a Copa Paulista, o resto). Estado com resultado de
       // 2027: a fila escrita à mão, com o lugar "@" de copa preenchido.
       let F;
-      if (UFS[k] === 'SP' || sorteado[k]) F = montarFila(k, molde[UFS[k]] || [], (UFS[k] === 'SP' ? paulistao : EST[k].ordem).filter(livre));
+      if (simulado[k] || sorteado[k]) F = montarFila(k, molde[UFS[k]] || [], (simulado[k] ? ordemSim[k] : EST[k].ordem).filter(livre));
       else { const f = U.fila[UFS[k]]; F = { idx: f.idx.map((i, j) => (i === -2 ? campeaoD(k, f.copa[j]) : i)), copa: f.copa }; }
       let dados = 0;
       for (let j = 0; j < F.idx.length && dados < cota[k]; j++) {
@@ -427,7 +435,7 @@ export function projetar2028(entradas, { nS = N_SIMS_2028, seed = SEMENTE_2028, 
     campeao([M.C[R.C.ev.titulo[0]], M.C[R.C.ev.final.find(i => i !== R.C.ev.titulo[0])]]);
     const pegos = [], campeoes = [];
     for (let k = 0; k < 27; k++) {
-      const E = U.copaUF[UFS[k]], ordem = UFS[k] === 'SP' ? paulistao : sorteado[k] ? EST[k].ordem : E.ordem;
+      const E = U.copaUF[UFS[k]], ordem = simulado[k] ? ordemSim[k] : sorteado[k] ? EST[k].ordem : E.ordem;
       let q = 0;
       for (const i of ordem) { if (q >= E.vagas) break; if (i < 0 || marca[i] & (A28 | C2 | PEGO)) continue; marca[i] |= PEGO; pegos.push(i); q++; if (i === ordem[0]) campeoes.push(i); }
       semDonoCB += E.vagas - q; // ordem do estadual mais curta que as vagas
@@ -538,17 +546,17 @@ export function projetar2028(entradas, { nS = N_SIMS_2028, seed = SEMENTE_2028, 
     estaduais: base.estaduais2027 || null,
     atalho: { ...ATALHO_ESTADUAIS, topo: TOPO_ESTADUAIS, sorteados: UFS.filter((u, k) => sorteado[k]) },
     // a classificação de cada estadual de 2027: chance de cada posição, por clube (na ordem da
-    // posição média). Sorteado, simulado (Paulistão) ou o resultado de 2027 que já entrou.
+    // posição média). Sorteado, simulado (Paulistão, Carioca, Mineiro, Gaúcho) ou o resultado de 2027 que já entrou.
     estaduais2027: UFS.map((u, k) => { const e = EST[k], m = e.O.length;
       const clubes = e.O.map((i, j) => { const d = Array.from({ length: m }, (_, pos) => pc(e.hist[j * m + pos])), media = d.reduce((s2, v, pos) => s2 + v * (pos + 1), 0) / Math.max(1e-9, d.reduce((s2, v) => s2 + v, 0));
         return { time: nome_(i), serie27: U.lista[i].serie27 || null, pos2026: j + 1, campeao: d[0], top4: +d.slice(0, 4).reduce((s2, v) => s2 + v, 0).toFixed(2), media: +media.toFixed(2), dist: d }; }).sort((a, b) => a.media - b.media);
-      return { uf: u, como: u === 'SP' ? 'simulado' : sorteado[k] ? 'sorteado' : E27.encerrados && E27.encerrados.includes(u) ? 'resultado' : 'parcial', clubes }; }),
+      return { uf: u, como: simulado[k] ? 'simulado' : sorteado[k] ? 'sorteado' : E27.encerrados && E27.encerrados.includes(u) ? 'resultado' : 'parcial', clubes }; }),
     // copas estaduais sorteadas: o que cada uma dá (lugares na fila da Série D pelo molde e vagas
     // na Copa do Brasil), a chance de cada clube do sorteio ser campeão e de ficar com a vaga pela
     // copa (a da Série D só se o campeão estiver livre; a da Copa do Brasil desce), e o mesmo para
     // o clube de fora da lista
     copasEstaduais: [...campeaoCopa.entries()].map(([chave, c]) => { const [k, nome] = chave.split('|'), uf = UFS[+k], vD = viaCopaD.get(chave), vCB = viaCopaCB.get(chave);
-      const cbDa = U.copaUF[uf].copas.find(x => x.nome === nome), dDa = (UFS[+k] === 'SP' || sorteado[+k] ? molde[uf] || [] : U.fila[uf].copa).filter(x => x === nome).length;
+      const cbDa = U.copaUF[uf].copas.find(x => x.nome === nome), dDa = (simulado[+k] || sorteado[+k] ? molde[uf] || [] : U.fila[uf].copa).filter(x => x === nome).length;
       return { uf, nome, vagas: { D: dDa, CB: cbDa ? cbDa.vagas : 0 }, fora: pc(c[n]), foraD: pc(vD[n]), foraCB: pc(vCB[n]), clubes: poteCopa[+k].length,
         campeoes: [...poteCopa[+k]].sort((a, b) => c[b] - c[a] || vCB[b] - vCB[a] || a - b).map(i => ({ time: nome_(i), serie27: U.lista[i].serie27 || null, p: pc(c[i]), d: pc(vD[i]), cb: pc(vCB[i]) })) }; })
       .sort((a, b) => a.uf.localeCompare(b.uf) || a.nome.localeCompare(b.nome))

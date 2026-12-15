@@ -3142,6 +3142,80 @@
    "dev": 0,
    "g12": false
   },
+  "Sampaio Corrêa-RJ": {
+   "cbf": "32387",
+   "uf": "RJ",
+   "serie": null,
+   "em2026": {
+    "serie": "D",
+    "pos": 4,
+    "de": 6,
+    "ppj": 1.2,
+    "j": 10,
+    "p": 12,
+    "gp": 8,
+    "gs": 10,
+    "ataque": 5,
+    "defesa": 3
+   },
+   "tipo": null,
+   "dev": 0,
+   "g12": false
+  },
+  "Americano": {
+   "cbf": null,
+   "uf": "RJ",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false
+  },
+  "Villa Nova": {
+   "cbf": "20083",
+   "uf": "MG",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false
+  },
+  "Itabirito": {
+   "cbf": "60368",
+   "uf": "MG",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false
+  },
+  "Democrata SL": {
+   "cbf": "20393",
+   "uf": "MG",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false
+  },
+  "Passo Fundo": {
+   "cbf": null,
+   "uf": "RS",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false
+  },
+  "Monsoon": {
+   "cbf": null,
+   "uf": "RS",
+   "serie": null,
+   "em2026": null,
+   "tipo": null,
+   "dev": 0,
+   "g12": false
+  },
   "Real Potosí": {
    "cbf": null,
    "uf": null,

@@ -393,3 +393,6 @@ tr.linha-corte.ponta td { border-top: 1px dashed var(--tinta-2); border-bottom: 
 .rodadas-copa i { display: grid; place-items: center; aspect-ratio: 1; min-height: 14px; min-width: 0; border-radius: 3px; font-style: normal; font-size: 0.625rem; font-variant-numeric: tabular-nums; color: var(--tinta-2);
   background: color-mix(in oklab, var(--neutro-hi) calc(var(--f) * 1%), var(--neutro-lo)); }
 .rodadas-copa i.forte { color: var(--sobre-hi); font-weight: 650; }
+/* 15/12/2026: os critérios da força de partida (Ajustes, Forças) */
+ul.criterios { padding-left: 1.1em; margin: 8px 0 12px; }
+ul.criterios li { margin: 6px 0; line-height: 1.45; }

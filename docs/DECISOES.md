@@ -2666,8 +2666,9 @@ clubes; tabela de 2027 ainda não saiu), Goiano e Pernambucano; Baiano e Cearens
   devolve a mesma forma; nomes como a fonte escreve.
 - Nomes (`scripts/ingestao/nomes.mjs`): procura só entre os participantes da competição, por uma
   forma reduzida (sem acento, sigla de sociedade e UF) e por apelidos escritos à mão. Nome que não
-  se reconhece não entra. Entram três clubes que o repositório não conhecia: Americano, Brasil de
-  Pelotas e Passo Fundo. O Minas do Sul (FMF) é o Itabirito do repositório.
+  se reconhece não entra. Entram dois clubes que o repositório não conhecia: Americano e Passo
+  Fundo (o Brasil de Pelotas é o Brasil-RS do repositório, da Série D de 2027: corrigido às 23h50,
+  antes de entrar no app). O Minas do Sul (FMF) é o Itabirito do repositório.
 - Junção (`scripts/ingestao/juntar.mjs`): mesmo par e data a até 3 dias; grava quando o mínimo de
   fontes tem o mesmo placar e nenhuma discorda (decisão 14). Pênaltis de uma fonte entram;
   pênaltis diferentes divergem.
@@ -2720,6 +2721,384 @@ terceira fonte do Carioca (conferir em 13/01); medir em janeiro o atraso de cada
 um dia o Paulistão e o Carioca, que precisam dela como segunda fonte; um segundo horário de leitura
 resolveria, mas muda a decisão 13 de um gatilho só); a A2.
 
+### Carioca, Mineiro e Gaúcho no motor, no app e na visão de 2028 (14/12, 23h35, a 15/12)
+
+Pedido do dono (23h35): "Sim" a "seguir para o passo 2, o formato de Carioca, Mineiro e Gaúcho no
+motor, para eles aparecerem no app e entrarem na previsão de 2028". Feitos os passos 2 a 5 do plano
+de 22h32 (ramo `estaduais/motor`, sobre o da ingestão).
+
+**Os regulamentos (conferidos nos jogos de 2026 da ESPN e na imprensa):** o esqueleto é o do plano
+(dois grupos de seis, cada clube contra os seis do outro grupo, quartas dentro do grupo, 1º × 4º e
+2º × 3º). Dois pontos do plano estavam errados e foram corrigidos pelos jogos: no Carioca as
+quartas em jogo único **não** têm vantagem do empate (Vasco × Volta Redonda de 2026 foi aos
+pênaltis), e no Gaúcho as semifinais são pela campanha somada da 1ª fase e das quartas (1ª × 4ª,
+2ª × 3ª: Inter × Ypiranga e Juventude × Grêmio em 2026), não dentro do grupo.
+- Carioca (regulamento de 2026; a Ferj confirmou a final única em 07/03/2027): quartas em jogo
+  único na casa da melhor campanha; semifinais em ida e volta entre os dois do mesmo grupo; final
+  no Maracanã, simulada em campo neutro. Taça Rio com os eliminados nas quartas (semifinais em ida e
+  volta entre os do mesmo grupo, final única). Grupo X com os 5º e 6º de cada grupo, turno e
+  returno; cai o último (a repescagem com a A2 não é simulada).
+- Mineiro (formato novo de 2027, pela imprensa; o regulamento não saiu): tudo em ida e volta, com a
+  volta na casa da melhor campanha; semifinais pela campanha (como em 2026, premissa); Troféu
+  Inconfidência com os eliminados nas quartas; caem os dois de pior campanha entre os que não
+  passam às quartas. Grupos: A com Atlético-MG, Pouso Alegre, North, Tombense, Betim e Villa
+  Nova; B com Cruzeiro, América-MG, URT, Uberlândia, Itabirito e Democrata SL.
+- Gaúcho (regulamento de 2026): quartas em jogo único; semifinais e final em ida e volta pela
+  campanha; Taça Farroupilha com os eliminados nas quartas (campeão = 5º, vaga na Copa do Brasil);
+  quadrangular do 9º ao 12º em turno e returno, caem dois.
+- Classificação geral (a que faz as vagas de 2028), como as federações publicaram a de 2026:
+  campeão, vice, semifinalistas pela campanha de todos os jogos; campeão e vice da copa dos
+  eliminados e os semifinalistas dela pela campanha; depois o grupo da queda (ou a campanha, no
+  Mineiro). Conferida nas três ordens de 2026 de `base_2028.json` (por exemplo, o Caxias à frente
+  do São José no Gaúcho só pela Taça Farroupilha).
+
+**Motor (`engine/competicoes.mjs`, formato `gruposCruzados`):** um formato com parâmetros
+(`fases`: quartas, semis, chaveSemis, final com 'neutro', consolacao, queda), os grupos e a tabela
+da 1ª fase vindos de `estaduais_jogos.json` pelo `compor2027.mjs` (os participantes na ordem dos
+grupos; cada jogo tem de ser entre os grupos). As fases têm os nomes que a ingestão dá
+('quartas', 'semis', 'final', 'taca-rio-semis', 'inconfidencia-final', 'rebaixamento'), para o
+placar real de cada fase entrar no confronto; jogo de fase que o formato não tem não entra (vai
+para os problemas da ingestão, em vez de derrubar a projeção). Sem drift depois da 1ª fase, como
+no Paulistão. O Brasil de Pelotas das fontes é o **Brasil-RS** do repositório.
+
+**Calibração (`eval/estaduais_rj_mg_rs.mjs`; régua escrita no cabeçalho às 23h50, antes de rodar):**
+os três estaduais de 2022 a 2026 da ESPN (1.052 jogos com placar: `data/estaduais/`, montados por
+`eval/dados/montar_estaduais.mjs` das respostas guardadas no ramo `eval/estaduais-historico`),
+num replay com as Séries, a Copa do Brasil e o Paulistão, com a força de partida no ar. Base E0: o
+que vale do Paulistão levado aos três (gols, mando e desconto da Série A ajustados nos anos de
+treino). Cada candidata contra a última adotada, pela R1, nos jogos dos três estaduais:
+
+| Candidata | 2022–25 (IC 95%) | Anos | 2026 | Calibração | Decisão |
+|---|---|---|---|---|---|
+| E1: gols e mando de cada estado | −0,0033 [−0,0067; +0,0001] | 2/4 | −0,0020 | 4,57 → 3,69 pp | não entra |
+| E2: desconto da Série A ajustado nos três | +0,0001 [−0,0017; +0,0019] | 2/4 | −0,0002 | 4,57 → 3,99 pp | não entra |
+| E3: degrau do clube sem série, por estado | **−0,0118 [−0,0200; −0,0033]** | 4/4 | −0,0137 | 4,57 → 2,38 pp | **entra** |
+| E4: desconto de cada grande (sobre E3) | +0,0041 [−0,0004; +0,0088] | 0/4 | +0,0002 | 2,38 → 2,47 pp | não entra |
+
+Por estado, E3 × E0: Rio −0,0139 (passa sozinho), Minas −0,0130 [−0,0329; +0,0056] (3 de 4 anos) e
+Rio Grande do Sul −0,0086 [−0,0180; +0,0008] (4 de 4). Nos jogos nacionais dos clubes dos três
+(informativo, não decide): −0,0009 [−0,0018; −0,0000] em 2022–25 e +0,0005 [−0,0007; +0,0017] em 2026.
+**No ar:** gols, mando e desconto do Paulistão (2,23 gols, 56,3% do mandante, −0,20) nos três; o
+clube sem série nacional do estado com um degrau na força de partida, ajustado em 2022–2026: Rio
++0,278 ± 0,050, Minas +0,342 ± 0,054, Rio Grande do Sul +0,191 ± 0,055 (`parametros.json`,
+`estadual.semSerie`, pelo `eval/consolidado.mjs`; `engine/forca.mjs` o aplica em todo jogo do
+clube, como o degrau paulista). Para o registro, os números livres: desconto comum −0,272 ± 0,034
+(E2) e −0,175 ± 0,036 (E3 livre); gols por estado 2,16 (RJ), 2,21 (MG) e 2,04 (RS).
+
+**App:** as três competições no grupo Estadual, com quartas, semifinal, final, título, a copa dos
+eliminados (com o nome de cada estado) e queda; a coluna "Vaga D" de 2028, como no A1; o
+"Como funciona" escrito a partir do formato; a temporada sorteada mostra os grupos, o mata-mata, a
+copa dos eliminados e o grupo da queda.
+
+**Visão de 2028 (`engine/ano2028.mjs`):** Rio, Minas e Rio Grande do Sul saem do atalho: a
+classificação geral de cada temporada simulada faz a fila da Série D (pelo molde de 2026, com a
+Copa Rio e a Copa FGF ainda sorteadas) e as vagas da Copa do Brasil, como o Paulistão. O atalho
+fica para os outros 23 estados. As três competições entram no sorteio único da forma. O
+`compor2027.mjs` recusa resultado escrito à mão em `estaduais_2027.json` para esses três estados
+(lá ficam só as copas); o resultado entra pelos placares.
+
+**Ingestão:** Carioca, Mineiro e Gaúcho passam a gravar em `resultados.json`, com os participantes
+de `competicoes.json`; `estaduais_jogos.json` fica com a tabela lida das fontes (de onde sai a do
+app) e a agenda do mata-mata.
+
+**Primeira projeção (20 mil temporadas):** Carioca: Flamengo 38,5%, Botafogo 22,6%, Fluminense
+18,2%, Vasco 12,9%. Mineiro: Cruzeiro 36,0%, Atlético-MG 31,6%, América-MG e Uberlândia 8,5%.
+Gaúcho: Internacional 34,4%, Grêmio 24,2%, Juventude 16,7%. Queda mais provável: Bangu e
+Boavista (16%), North (32%), Novo Hamburgo (32%).
+
+**Premissas abertas, para o dono:** regulamentos de 2027 do Carioca e do Gaúcho (os de 2026 valem
+até saírem); a chave das semifinais do Mineiro (campanha, como em 2026); a final do Carioca como
+campo neutro; o desconto do Paulistão (−0,20) nos três, que depende da confirmação já pendente.
+
+### O grande com reservas no começo do estadual (15/12, 7h31 a 8h)
+
+Pergunta do dono: "Você chegou a rodar em anos anteriores a temporada inteira? [...] os times
+principais de alguns estados jogam com time reserva em parte do campeonato (ex. Flamengo esse ano).
+Assim talvez um pênalti temporário aos times da série A pode fazer mais sentido do que um bônus para
+os times sem divisão. Pode simular isso?" Até aqui, não: o estudo de 14/12 media jogo a jogo, com a
+força atualizada, e o desconto da Série A só constante. Estudo em `eval/estaduais_reservas.mjs`
+(régua no cabeçalho, escrita às 7h50, antes de rodar; saída em `eval/out/estaduais_reservas.txt`).
+Desconto da Série A em duas partes: as três primeiras semanas do estadual (21 dias, fixados antes)
+e o resto.
+
+| Candidata | Contra | 2022–25 (IC 95%) | Anos | Decisão |
+|---|---|---|---|---|
+| P1: E3 + desconto em duas partes | E3 | −0,0013 [−0,0038; +0,0012] | 4/4 | não entra (IC passa do zero; calibração 2,38 → 2,77 pp) |
+| P2: desconto em duas partes, sem o degrau | E3 | +0,0102 [+0,0018; +0,0186] | 0/4 | não entra (pior) |
+| P2 | E0 | −0,0016 [−0,0048; +0,0016] | 3/4 | (informado) |
+
+**Fica E3.** A troca proposta perde com folga: o degrau não está cobrindo o reserva do grande.
+Visto de 1º de janeiro (força de partida, sem atualizar), sem o degrau o clube sem série faz +0,23
+ponto por jogo a mais que o esperado na 1ª fase e o da Série D (e B, C) −0,17: a diferença é entre
+o sem série e o da Série D, não com o grande. Erro por clube nos pontos da 1ª fase: 4,51 (E0), 4,17
+(E3), 4,15 (P1), 4,52 (P2) em 2022–25.
+
+O efeito do reserva existe nos números, sem ganho que a régua aceite: ajustado em 2022–2026, o
+desconto do grande é −0,272 ± 0,048 nas três primeiras semanas e −0,093 ± 0,047 depois (o −0,20
+constante fica no meio; o degrau quase não muda, +0,280, +0,346, +0,194). Depois da régua,
+informado: o ganho de P1 aparece em todos os recortes (mata-mata −0,0034, Série A no começo
+−0,0011, Série A no resto −0,0042), sempre com o IC passando do zero. Para o título, é o desconto
+do fim que pesa: com −0,093 em todos os jogos (o teto do efeito), Flamengo 39 → 42%, Cruzeiro 37 →
+42%, Atlético-MG 31 → 36%, Grêmio 24 → 30% (Botafogo e Internacional, da Série B de 2027, não
+levam desconto e caem). **Decisão do dono, pendente:** ficar com a régua (E3, −0,20 constante) ou
+adotar P1 por decisão (o desconto por data no motor, para os três; o Paulistão pediria o mesmo
+teste).
+
+**Parte 2 (7h43 a 8h10).** Dono: "O desconto só nas primeiras semanas não passa? Tvz valendo para
+times grandes independente se são da série a (e não valendo para times pequenos ex Mirassol mesmo
+que sejam)". Régua escrita às 7h55, antes de rodar, com os grandes fixados antes de olhar
+(Flamengo, Fluminense, Vasco, Botafogo, Atlético-MG, Cruzeiro, Grêmio, Internacional, em qualquer
+série); cada uma contra E3:
+
+| Candidata | 2022–25 (IC 95%) | Anos | 2026 | Desconto no começo (2022–26) |
+|---|---|---|---|---|
+| Q1: Série A, só nas três primeiras semanas | −0,0007 [−0,0051; +0,0038] | 2/4 | −0,0045 | −0,264 ± 0,048 |
+| Q2: grandes, só nas três primeiras semanas | +0,0021 [−0,0032; +0,0073] | 2/4 | −0,0039 | −0,245 ± 0,048 |
+| Q3: grandes, começo e resto | +0,0022 [−0,0027; +0,0070] | 2/4 | −0,0038 | −0,248 (resto −0,040) |
+
+**Nenhuma passa; fica E3.** O desconto do começo sai sempre perto de −0,25, qualquer que seja a
+definição, mas não vira acerto fora da amostra. "Grande" vai pior que "Série A": em 2022, com
+Vasco, Cruzeiro e Grêmio na Série B, a lista dos grandes perde 0,014 (eles jogaram o estadual a
+sério). Nesses três estados o pequeno da Série A é pouco (América-MG, Juventude); o caso do
+Mirassol é do Paulistão, que não foi testado aqui. São cinco candidatas contra o mesmo E3, nenhuma
+passou.
+
+**Parte 3, o Paulistão (7h51 a 8h20).** Dono: "Inclua o Paulista nesses testes. Qual a regra dele
+hoje?" Hoje: 2,23 gols por jogo, 56,3% do mandante, desconto de −0,20 para todo clube da Série A
+do ano no A1 inteiro (Mirassol e Bragantino inclusive) e o degrau paulista (C +0,098, D +0,288,
+sem série +0,462). Régua escrita às 8h05, antes de rodar: o desconto reajustado no A1 dos anos de
+treino; começo = as seis primeiras rodadas (as datas do Paulistão no estudo são aproximadas);
+grandes = Corinthians, Palmeiras, São Paulo e Santos, em qualquer série. Cada uma contra o que
+está no ar, nos jogos do A1:
+
+| Candidata | 2022–25 (IC 95%) | Anos | Desconto (2022–26) |
+|---|---|---|---|
+| S1: Série A, começo e resto | +0,0015 [−0,0023; +0,0054] | 1/4 | −0,265 e −0,141 |
+| S2: Série A, só no começo | +0,0066 [−0,0026; +0,0162] | 1/4 | −0,265 |
+| S3: grandes, só no começo | +0,0080 [−0,0015; +0,0184] | 1/4 | −0,251 |
+| S4: grandes, começo e resto | +0,0069 [−0,0009; +0,0154] | 1/4 | −0,251 e −0,081 |
+
+**Nenhuma passa; fica o −0,20 constante para toda a Série A.** As quatro pioram na média. No
+Paulistão o desconto do começo é pouco maior que o do resto (−0,27 e −0,14, diferença dentro do
+erro). E a ideia do Mirassol vai ao contrário: visto de 1º de janeiro, com o desconto de hoje, o
+pequeno da Série A faz 0,08 ponto por jogo a menos que o esperado e o grande 0,07 a mais; tirando o
+desconto do pequeno (S3), ele passa a fazer 0,40 a menos. É ele quem mais rende abaixo do nível de
+Série A no Paulistão (76 jogos, Bragantino e Mirassol). Com as três partes, são nove candidatas;
+nenhuma passou.
+
+### Princípio: entre dois modelos parecidos, o mais simples (15/12, 8h01 a 8h30)
+
+Dono: "uma coisa que me incomoda e deveria ser um dos nossos princípios é tentar ter regras
+relativamente estáveis — entre dois modelos parecidos deveríamos usar o mais simples, ou com menos
+parâmetros, para não overindex ao passado. Por exemplo — será que Paulista precisa de bônus
+diferentes para série b e c, ou série d e sem série? E será que o bônus para essas séries precisa
+ser diferente entre estadual". **Princípio registrado:** parâmetro a mais só fica se o modelo com
+ele passar pela R1 contra o modelo sem ele; na dúvida, o mais simples.
+
+Estudo em `eval/estaduais_simples.mjs` (saída em `eval/out/estaduais_simples.txt`). O degrau
+paulista (03/12, ajustado junto com as séries) e o do estadual (14/12) refeitos do mesmo jeito,
+nos jogos dos quatro estaduais de 2022 a 2026 (Paulistão A1 e A2, Carioca, Mineiro, Gaúcho: 2.236
+jogos), com a força de partida do fechamento sem o degrau paulista; o refeito reproduz o que está
+no ar (SP: C +0,090, D +0,320, sem série +0,473; os três como em 14/12), e o que está no ar empata
+com ele (−0,0001). Duas escadas, cada uma com a régua escrita antes de rodar; cada degrau entra se
+passar pela R1 contra o último que entrou, nos jogos dos quatro estaduais.
+
+Parte 1 (8h15): nenhum bônus → um bônus para todo clube abaixo da A (não entra, +0,0005) → B com
+C e D com sem série, comuns (entra, −0,0047) → o de D e sem série por estado (não entra, +0,0001)
+→ a forma de hoje, seis números (entra, −0,0046 [−0,0087; −0,0005], 4/4). Juntar D com sem série
+era a simplificação errada.
+
+Parte 2 (8h25, depois da parte 1, para achar o que da forma de hoje faz a diferença; bônus por
+divisão igual nos quatro estados):
+
+| Degrau | Contra | 2022–25 (IC 95%) | Anos | Entra? |
+|---|---|---|---|---|
+| D3: só o sem série, um número para os quatro | nenhum bônus | −0,0078 [−0,0128; −0,0027] | 4/4 | sim |
+| D2: D e sem série, cada um o seu | D3 | −0,0013 [−0,0026; +0,0001] | 2/4 | não |
+| D1: C, D e sem série | D3 | −0,0015 [−0,0030; +0,0001] | 3/4 | não |
+| Forma de hoje (seis números) | D3 | −0,0015 [−0,0038; +0,0009] | 3/4 | não |
+
+**Pelo princípio, fica D3:** o clube sem série nacional dos quatro estados leva +0,301 ± 0,024 na
+força de partida; o da Série D (e B, C) nada além do degrau nacional e do estado. As respostas às
+duas perguntas: o bônus não precisa ser diferente por divisão além de "sem série" (D, se separado,
+sai +0,14; C sai zero), nem diferente entre os estados (os seis números de hoje não ganham do um).
+Ressalva: no Paulistão sozinho, separar D e C ainda passa (D1 × D3 só em SP: −0,0020 [−0,0039;
+−0,0001]); nos quatro juntos, não. **Pendente do dono:** trocar o que está no ar (degrau paulista
+C, D, sem série e o do estadual por estado) por D3, o que muda o Paulistão no ar (o clube da Série
+D de SP perde +0,29; o sem série de SP vai de +0,46 a +0,30; RS de +0,19 a +0,30).
+
+Parte 3 (dono, 8h11: "Mas o pênalti para série A ficou?"; régua das 8h20, antes de rodar): em
+todos os modelos acima o desconto da Série A ficou o do fechamento (−0,20), igual nos quatro; pelo
+princípio ele também tem de se provar ao lado do bônus único. Bônus e desconto ajustados juntos nos
+quatro estaduais contra só o bônus: −0,0049 [−0,0085; −0,0014], 4/4 anos, calibração 3,37 → 2,49 pp:
+**o desconto fica.** Ajustado junto, sai −0,230 ± 0,027 (bônus +0,294); com o −0,20 do fechamento
+fixo o ganho é o mesmo (−0,0049), então fica o −0,20 que já está no ar (regra estável). A regra dos
+estaduais pelo princípio: **dois números para os quatro**, desconto de −0,20 para o clube da Série
+A e +0,30 para o clube sem série nacional.
+
+Parte 4 (dono, 8h14: "você testou também se tem algum ganho significativo de diferenciar por
+estado? Ex ter o bônus da série d para o paulista"; régua das 8h20, antes de rodar), sobre a regra
+de dois números:
+
+| Candidata | 2022–25 (IC 95%) | Anos | Número (2022–26) | Entra? |
+|---|---|---|---|---|
+| X1: bônus da Série D só em SP | −0,0017 [−0,0035; +0,0000] | 2/4 | +0,252 ± 0,043 | não |
+| X2: bônus do sem série por estado (4 no lugar de 1) | +0,0006 [−0,0004; +0,0017] | 0/4 | SP +0,35, RJ +0,28, MG +0,34, RS +0,19 | não |
+
+**Nenhuma passa; fica a regra de dois números.** A Série D de SP é a que mais chega perto: no
+ajuste o número é claro (+0,25), mas o ganho fora da amostra vem quase todo de 2022 (−0,0072) e
+piora em 2023; mesmo só no Paulistão o IC passa do zero (−0,0032 [−0,0067; +0,0001]). Diferenças
+entre estados no sem série não ganham nada. Com as partes 1 a 4, foram onze comparações nesta
+manhã.
+
+Parte 5 (dono, 8h17: "O rank médio dos times sem séries não vai passar os da série d assim
+certo?"; régua das 8h25, antes de rodar). Vai, por pouco: com +0,30 e o degrau nacional entre D e
+sem série de 0,258, o sem série médio fica 0,03 a 0,06 acima do Série D médio nos quatro estados
+(no Paulistão, o Série D, hoje 0,07 acima do sem série, ficaria 0,06 abaixo; no Rio e em Minas isso
+já acontece hoje, com o degrau de 14/12). Candidata sem número próprio, Z: no estadual, o clube sem
+série vale o mesmo que o da Série D (o bônus é a distância nacional, +0,258, sem ajuste). D3 contra
+Z: +0,0001 [−0,0008; +0,0011], 1/4 anos, calibração 2,29 → 2,42 pp: o número ajustado não ganha
+nada. **Pelo princípio, fica Z.** A regra dos estaduais: um número só ajustado, o desconto de −0,20
+do clube da Série A; o clube sem série nacional dos estados simulados (SP, RJ, MG, RS) vale como o
+da Série D, em todo jogo dele. **Pendente do dono:** aplicar no ar (troca o degrau paulista e o do
+estadual de 14/12).
+
+Parte 6 (dono, 8h21: "Será que o princípio não deveria ser mais amplo? Tem algum lugar que
+simulamos que sem série performam pior que a série d? No paulista a2?"; régua das 8h35, antes de
+rodar). Hoje, sim: no Paulistão A1 e A2 o sem série médio fica abaixo do Série D (−0,62 × −0,55,
+pelo degrau paulista), no Gaúcho também (−0,82 × −0,76), e fora dos estaduais simulados o degrau
+nacional deixa o sem série 0,258 abaixo do Série D (a Copa do Brasil de 2027 tem 14 sem série, de 13
+estados). Esse degrau nacional sai de poucos jogos: 64 de Copa do Brasil com clube sem série em
+2022–2026. Candidata W, o princípio amplo: o sem série com o degrau da Série D em todo lugar (um
+número a menos no fechamento; a Série D sai −0,849 no lugar de −0,823). Z (o sem série separado no
+nacional) contra W, nos jogos nacionais com clube sem série: −0,0046 [−0,0614; +0,0516], n = 47
+em 2022–25; nos nacionais todos −0,0002 e nos quatro estaduais −0,0006, os dois com o IC passando
+do zero. **Pelo princípio, fica W:** o clube sem série vale como o da Série D em todo lugar; nos
+estaduais, só o desconto de −0,20 do clube da Série A. **Pendente do dono:** aplicar no ar (muda o
+fechamento: o degrau do sem série, o paulista e o do estadual de 14/12 saem; a projeção de todas as
+competições muda um pouco).
+
+Parte 7 (dono, 8h25: "Vale retestar se não deveria ter um bônus para (série d + sem série) nos
+estaduais que estavamos analisando?"; régua das 8h30, antes de rodar). Sobre W, um bônus só para o
+clube da Série D e o sem série dos quatro estados: −0,0016 [−0,0034; +0,0002], 2/4 anos (o ganho é
+quase todo de 2022, −0,0076; 2023 piora), calibração 2,62 → 1,99 pp; nos jogos nacionais desses
+clubes piora (+0,0012, calibração 0,51 → 1,33 pp). No ajuste o número é claro (+0,148 ± 0,022), mas
+não se repete fora da amostra. **Não entra; fica W.** O mesmo desenho já tinha aparecido na Série D
+de SP (parte 4): ganho concentrado em 2022.
+
+**Conferência antes de aplicar (8h40): W não vai ao ar.** O dono aprovou aplicar ("Ótimo", 8h29).
+Antes, W contra o que está no ar onde o degrau paulista também age e as partes 1 a 7 não mediram:
+os jogos nacionais dos clubes paulistas de C, D e sem série. Na Série C, W piora com o IC acima de
+zero: +0,0079 [+0,0011; +0,0149], n = 211, pior em 3 de 4 anos, calibração 1,37 → 2,25 pp (o
+paulista da Série C rende acima da média da série também fora do Paulistão). Nos quatro
+estaduais, contra o no ar, W também vai pior, sem fechar o IC: +0,0021 [−0,0004; +0,0046]. **Fica
+o que está no ar** (degrau paulista C, D, sem série; o do estadual de 14/12; o sem série nacional
+separado). O erro de método: o bônus vale em todo jogo do clube, mas as escadas das 8h15 a 8h30
+foram medidas e ajustadas só nos estaduais. **Correção do princípio:** um parâmetro se mede em
+todos os jogos em que ele age; a escada refeita assim (estaduais e jogos nacionais dos clubes
+afetados, o bônus ajustado nos dois) fica como próximo passo, se o dono quiser.
+
+### Ajustes: a subaba Forças (15/12, 8h29)
+
+Pedido do dono: "Na aba ajustes acho que poderíamos ter uma subaba com — visão de rank de cada time
+simulado, com filtro por serie, estado, país — antes da temporada começar, e durante a temporada;
+uma explicação simples de todos os critérios sendo utilizados para definir os ranks pre começo da
+temporada". Feito: Ajustes ganha as subabas Preferências (o que já havia) e Forças. Forças: o
+ranking dos 264 clubes simulados (os brasileiros das competições de 2027 e os estrangeiros das
+copas), antes da temporada (a força de partida) ou agora (ataque e defesa depois dos jogos de 2027
+com placar, na mesma escala: a média dos dois), com filtro por série, estado e país, a posição
+geral e, tocando no clube, as peças da força. Abaixo, "Como a força de partida é montada", com os
+números tirados de `parametros.json` (mudam sozinhos quando o fechamento muda). Os dados já vinham
+na projeção publicada (`forca`); nada novo no motor.
+
+### A simplificação refeita do jeito certo (15/12, 8h39–8h52)
+
+Dono (8h39): "Quero que recalcule a simplificação do jeito certo então". `eval/estaduais_simples2.mjs`
+(régua escrita antes de rodar, no cabeçalho). Cada modelo é um ajuste conjunto como o do fechamento
+(Séries A a D, Copa do Brasil, Paulistão A1 e A2 e, desde aqui, Carioca, Mineiro e Gaúcho, os
+quatro com o contexto do Paulistão), e o bônus de cada grupo (estado e divisão) é uma coluna que
+vale em todo jogo do clube. Escada do mais simples para cima, cada degrau pela R1 contra o anterior.
+`eval/lib/sementes.mjs` ganhou as colunas de bônus (`v.bonus`), o sem série no degrau da D
+(`v.nEqD`) e `opt.lam`; o fechamento e os estudos anteriores dão o mesmo resultado de antes.
+
+- Base **W**: o sem série com o degrau da Série D em todo lugar, sem bônus de estado nem de
+  divisão. O sem série com degrau próprio não passa (+0,0002 [−0,0015; +0,0020]).
+- Bônus comum aos quatro estados: sem série +0,0004, Série D −0,0003, Série C −0,0009 (3 de 4
+  anos, IC até +0,0006). Nenhum passa.
+- Estado a estado: SP Série C −0,0038 [−0,0098; +0,0022] (4 de 4 anos), SP Série D −0,0028
+  [−0,0064; +0,0007], SP sem série −0,0001, sem série por estado +0,0011. Nenhum passa. O mais
+  perto é a Série C de SP, a que tinha derrubado o W da manhã.
+- **Conferência:** o modelo no ar contra W, nos jogos de todo clube abaixo da A dos quatro estados
+  e de todo sem série: −0,0003 [−0,0016; +0,0010], 2 de 4 anos. A forma de hoje refeita no mesmo
+  ajuste: −0,0005 [−0,0019; +0,0009]. Nenhum passa; W passa pela conferência. Nos jogos nacionais
+  dos paulistas da Série C, o que antes era +0,0079 com o IC acima de zero agora é −0,0036
+  [−0,0103; +0,0032]: o erro da manhã era o ajuste só nos estaduais.
+- **Passo 5, o desconto da Série A nos estaduais** (acrescentado às 8h46, antes de rodar; pelo
+  mesmo princípio): W contra W sem o desconto, nos jogos de estadual com clube da A: −0,0024
+  [−0,0049; +0,00005], 4 de 4 anos, 2026 −0,0021, calibração 3,00 → 1,94 pp. **Falha (a) por um
+  fio.** Sem o desconto, o ajuste baixa o degrau de todas as divisões (B −0,42 → −0,30, C −0,45 →
+  −0,33, D −0,84 → −0,73): o desconto age também nos jogos nacionais.
+- Verificação (`eval/estaduais_simples2_todos.mjs`): todas as comparações medidas em todos os jogos.
+  Nada muda de lado: nenhum bônus passa; no ar × W +0,0003 [−0,0004; +0,0010] (a favor de W; só
+  nos nacionais +0,0006 [−0,0001; +0,0013]); o desconto −0,0004 [−0,0007; +0,0000], de novo um fio.
+
+Números de W (2022–2026): degrau B −0,421, C −0,446, D −0,841 (sem série igual à D); estado
+(metade) SP +0,129, RJ +0,086, MG +0,050, RS +0,064; desconto −0,169. Contra o no ar, a força de
+partida mudaria: SP Série C −0,07, SP Série D −0,18, SP sem série −0,09, MG sem série −0,10, RJ sem
+série −0,03, RS sem série +0,04, RJ/MG/RS Série C +0,03, sem série de outros estados +0,24 (o
+degrau do sem série passa a ser o da D); Série B igual.
+
+**Nada foi ao ar nesse passo.** Aplicar W troca o degrau paulista, o do estadual de 14/12 e o
+degrau próprio do sem série por um degrau só e o efeito do estado também para SP. Decisões do dono:
+(1) aplicar W; (2) o desconto: pela régua sai, por um fio; ficar com ele seria premissa rotulada.
+Decididas às 8h56: W no ar, desconto como premissa (seção seguinte).
+
+### W no ar, com o desconto como premissa (15/12, 8h56)
+
+Dono (8h56): "Quero subir a W e manter o desconto como premissa. Só antes de fazer isso - o
+desnível entre os estados na série d se mantém?"
+
+**O desnível se mantém.** Verificação `eval/estaduais_simples2_estado.mjs` (régua escrita antes,
+8h58): W contra W sem o efeito do estado. Nos jogos de clube da Série D ou sem série (onde ele age)
+passa: −0,0018 [−0,0036; −0,0000], 3 de 4 anos, 2026 −0,0053 [−0,0090; −0,0015]; todo o ganho vem
+dos jogos nacionais (−0,0013 [−0,0023; −0,0003], passa); nos estaduais vai ao contrário, sem
+fechar o IC (+0,0008). Em todos os jogos falha (a) por um fio (−0,0008 [−0,0016; +0,0000]). Pela
+régua, um sim e um não: o dono decide; fica, como o dono pediu W (que tem o estado). A ordem dos
+estados na Série D quase não muda: DF passa SP no topo (SP perde o degrau paulista), RJ e ES trocam;
+o resto igual. Amplitude de 0,66 para 0,57 (o que sai é o degrau paulista), desvio entre estados
+de 0,136 para 0,128.
+
+**O que foi ao ar** (`eval/consolidado.mjs` tira os parâmetros de 2027 do ajuste W; as linhas R1 do
+fechamento de 14/12 ficam impressas para o registro):
+- Força de partida: degrau B −0,421, C −0,446, D −0,841, sem série = D; estado (Série D e sem
+  série, metade) também para SP (+0,129); saem o degrau paulista (C +0,098, D +0,288, sem série
+  +0,462) e o do estadual de 14/12 (RJ +0,278, MG +0,342, RS +0,191). As outras peças saem do mesmo
+  ajuste: memória 0,147, Flamengo e Palmeiras +0,225, promovido −0,096, G12 +0,243.
+- Os cinco estaduais (A1, A2, Carioca, Mineiro, Gaúcho): 2,22 gols, mandante 56,4% (de 2,23 e
+  56,3%); desconto do clube da Série A −0,169 (de −0,20), **premissa rotulada do dono**: na régua
+  falhou por um fio; o número é o do ajuste.
+- `engine/forca.mjs` sem as peças "degrau paulista" e "degrau do estadual"; texto da subaba Forças;
+  premissas dos três estaduais em `definicoes.json`; testes (180, todos passam).
+
+Efeito na projeção: no A1, os paulistas da Série D caem pela metade nas quartas (Portuguesa 27 →
+13%, Primavera 24 → 13%, Capivariano 24 → 14%), Guarani 42 → 34%; títulos quase iguais (Palmeiras
+32%, Bragantino 11%, Mirassol 10%). No A2, Inter de Limeira (Série B) 9,5 → 14,7% de título; os da
+Série D perdem uns 10 pontos de classificação. Carioca: Flamengo 39%, Botafogo 23 → 21%. Mineiro:
+Cruzeiro 36 → 39%, Atlético-MG 32 → 33%. Gaúcho: Internacional 34 → 32%, Grêmio 25%, Juventude 17
+→ 19%. Na Série D, os paulistas perdem ~11 pontos de avançar (Velo Clube 82 → 71%) e os
+cariocas ganham ~11 (Bangu 52 → 64%). Série A: o Flamengo 34,6 → 34,1% de título.
+
+### O bônus da Série D e do sem série só nos estaduais, refeito (15/12, 9h26)
+
+Dono (9h25): "Mas com isso o bônus de série d e sem série nos estaduais foi recalculado?" Não tinha
+sido: em W não há bônus só dos estaduais; os testados de manhã valiam em todo jogo do clube, e o da
+parte 7 (+0,148) era do método errado. `eval/estaduais_simples2_bonus_est.mjs` (régua escrita antes):
+W mais um bônus para Série D e sem série que vale só dentro dos quatro estaduais (como o desconto
+da Série A), ajustado junto com tudo. Nos jogos de estadual com clube da D ou sem série: −0,0003
+[−0,0011; +0,0004], 2 de 4 anos; em todos os jogos: +0,0001. **Não entra.** O número sai +0,111 ±
+0,062 e toma o lugar de parte do desconto (−0,169 → −0,132) e do degrau da D (−0,841 → −0,880): a
+diferença do estadual já está no desconto da Série A. Nada muda no ar.
+
 ## Ordem do trabalho
 
 1. Feito em 03/12: este registro e a sonda de fontes.
@@ -2742,6 +3121,9 @@ resolveria, mas muda a decisão 13 de um gatilho só); a A2.
    diário. A projeção e o arquivo de previsões pela Action já existem (workflow "Publicar").
    Feito em 14/12: os estaduais (Paulistão A1 e A2, Carioca, Mineiro, Gaúcho), a Copa do
    Brasil pela API da CBF e o gatilho diário. Falta: Supercopa, Recopa e copas continentais.
+   Feito em 14/12 (noite): Carioca, Mineiro e Gaúcho como competições do app, simulados jogo a
+   jogo e na visão de 2028. Próximos estaduais, pelo plano: Paranaense, Catarinense, Goiano e
+   Pernambucano.
 7. Competições, na ordem do calendário. Com números desde 03/12: Paulistão A1 e A2, Séries
    A, B e C, e, sobre lista e sorteio projetados, Série D, Libertadores e Sul-Americana. Falta
    trocar cada projeção pela lista e pela chave oficiais quando saírem. Copa do Brasil: lista,

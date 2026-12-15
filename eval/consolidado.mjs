@@ -29,6 +29,15 @@
 // Palmeiras (Série A 2022–2026: memória 0,16 e bônus 0,25; fora da amostra −0,0018 [−0,0039;
 // +0,0003] contra só memória). O ajuste livre com o intervalo continua impresso, para o registro.
 // Pendência: medir receita ou folha salarial no lugar do bônus por nome.
+//
+// 15/12/2026, 8h56 (dono: "Quero subir a W e manter o desconto como premissa"): os parâmetros de
+// 2027 saem do ajuste W de eval/estaduais_simples2.mjs, o mesmo desenho num ajuste só com Séries
+// A a D, Copa do Brasil, Paulistão A1 e A2, Carioca, Mineiro e Gaúcho (os quatro estaduais com um
+// contexto só). O clube sem série vale o degrau da Série D em todo lugar; sai o degrau paulista
+// (C, D, sem série) e o do estadual de 14/12; o efeito do estado (Série D e sem série, pela
+// metade) passa a valer também para SP. O desconto do clube da Série A nos estaduais fica por
+// decisão do dono (premissa rotulada: na régua falhou por um fio), com o número do ajuste. As
+// linhas R1 acima continuam as do fechamento de 14/12 (FINAL), para o registro.
 import fs from 'node:fs';
 import path from 'node:path';
 import { RAIZ, carregarBrasil } from './lib/dados.mjs';
@@ -36,6 +45,7 @@ import { preverEstadual, fitDe } from './estadual.mjs';
 import { DESENHO, INTENSIDADE } from './desenho.mjs';
 import { contextoDe, COL } from './lib/sementes.mjs';
 import { regraR1, linhaR1, ANOS_ESCOLHA, ANO_CONFIRMA } from './lib/metricas.mjs';
+import { ajuste as ajusteConjunto, modelo } from './estaduais_simples2.mjs';
 
 // 11/12/2026: o degrau paulista da Série B sai (eval/paulistas_bc.mjs: o intervalo do coeficiente
 // inclui o zero e a régua R1 não melhora); C, D e sem série ficam.
@@ -49,14 +59,16 @@ l('fechamento × base mínima [todos os jogos]', minima); l('fechamento × base 
 { const de1112 = rodar(ANTES, { intensidade: INTENSIDADE }); l('fechamento × fechamento de 11/12, sem o G4 nem o que o substituiu [todos os jogos]', de1112); l('   idem [Série A]', de1112, x => x.jogo.comp === 'A'); }
 { const g4 = rodar(COM_G4, { intensidade: INTENSIDADE }); l('fechamento × fechamento com o G4 (o que estava no ar até 14/12) [todos os jogos]', g4); l('   idem [Série A]', g4, x => x.jogo.comp === 'A'); }
 for (const [n, f] of [['Série A', 'A'], ['Série B', 'B'], ['Série C', 'C'], ['Série D', 'D'], ['Copa do Brasil', 'CB'], ['Paulistão', 'SP']]) l(`   fechamento × base mínima [${n}]`, minima, x => x.jogo.comp === f);
-const f = fitDe(TODOS, FINAL), c = (j, k = 1) => `${f.b[j] * k >= 0 ? '+' : ''}${(f.b[j] * k).toFixed(3)}`, cb = contextoDe(f.b, 'CB'), sp = contextoDe(f.b, 'SP');
+const fNoAr = fitDe(TODOS, FINAL), f = ajusteConjunto(TODOS, modelo(true)), c = (j, k = 1) => `${f.b[j] * k >= 0 ? '+' : ''}${(f.b[j] * k).toFixed(3)}`, cb = contextoDe(f.b, 'CB'), sp = contextoDe(f.b, 'SP');
 // o intervalo de 2027, só para o registro: da última rodada da Série A de 2026 à primeira de 2027
 const BR = carregarBrasil(), fim2026 = Math.max(...BR.jogos.filter(g => g.comp === 'A' && g.ano === 2026 && g.rodada === 38).map(g => Date.parse(g.data + 'T12:00:00Z') / 864e5));
 const ini2027 = Date.parse(JSON.parse(fs.readFileSync(path.join(RAIZ, 'data/2027/competicoes.json'), 'utf8')).competicoes.find(c => c.id === 'A').datas.rodadas[0] + 'T12:00:00Z') / 864e5, DIAS_2027 = Math.round(ini2027 - fim2026);
 saida.intervalo = { livre: [+fLivre.b[COL.intervalo].toFixed(3), +fLivre.ep[COL.intervalo].toFixed(3)], noMotor: false, dias2027: DIAS_2027 };
-const P = { degrau: Object.fromEntries(Object.entries(COL.nivel).map(([k, j]) => [k, +f.b[j].toFixed(3)])), serieA: { memoria: +f.b[COL.memoria.A].toFixed(3), flamengoPalmeiras: +f.b[COL.flaPal].toFixed(3), promovido: +f.b[COL.troca['subiu|A']].toFixed(3) },
+if (!f.v.nEqD || !f.v.spA || f.v.sp) throw new Error('consolidado: o ajuste de 2027 devia ser W com o desconto');
+saida.fechamentoDe14_12 = { degrau: Object.fromEntries(Object.entries(COL.nivel).map(([k, j]) => [k, +fNoAr.b[j].toFixed(3)])), paulista: Object.fromEntries(Object.entries(COL.sp).map(([k, j]) => [k, +fNoAr.b[j].toFixed(3)])) };
+const P = { degrau: Object.fromEntries(Object.entries(COL.nivel).map(([k, j]) => [k, +f.b[k === 'N' ? COL.nivel.D : j].toFixed(3)])), serieA: { memoria: +f.b[COL.memoria.A].toFixed(3), flamengoPalmeiras: +f.b[COL.flaPal].toFixed(3), promovido: +f.b[COL.troca['subiu|A']].toFixed(3) },
   serieB: { g12: +f.b[COL.g12B].toFixed(3), rebaixado: +(f.b[COL.troca['caiu|B']] * 0.5).toFixed(3) }, serieD: { rebaixado: +(f.b[COL.troca['caiu|D']] * 0.5).toFixed(3), estreante: +(f.b[COL.troca['novo|D']] * 0.5).toFixed(3) },
-  estado: Object.fromEntries(Object.entries(COL.uf).map(([k, j]) => [k, +(f.b[j] * 0.5).toFixed(3)])), paulista: Object.fromEntries(Object.entries(COL.sp).map(([k, j]) => [k, +f.b[j].toFixed(3)])), descontoSerieANoPaulistao: +f.b[COL.spA].toFixed(3),
+  estado: Object.fromEntries(Object.entries(COL.uf).map(([k, j]) => [k, +(f.b[j] * 0.5).toFixed(3)])), descontoSerieANoPaulistao: +f.b[COL.spA].toFixed(3),
   copaDoBrasil: { total: +cb.total.toFixed(2), pesoCasaPelosGols: +cb.pesoCasa.toFixed(3), pesoCasaAdotado: 0.60 }, paulistao: { total: +sp.total.toFixed(2), pesoCasa: +sp.pesoCasa.toFixed(3) }, ridgeUf: f.ridgeUf, jogos: f.jogos };
 // Clubes estrangeiros e jogo continental: os números adotados saem do estudo integrado
 // (eval/integrado.mjs, ajuste com 2022–2026), que não é refeito aqui. Desde 14/12/2026 da
@@ -83,6 +95,9 @@ const VC = JSON.parse(fs.readFileSync(path.join(RAIZ, 'eval', 'out', 'volta_cand
 const IE = JSON.parse(fs.readFileSync(path.join(RAIZ, 'eval', 'out', 'ida_empates.json'), 'utf8')).parametros.todos.I3;
 if (Math.abs(IE.a - VE.D1_todos.a) > 1e-9) throw new Error('consolidado: o elástico da ida (I3) foi ajustado com outro a que o da volta');
 P.mataMata = { idaGols: +Math.exp(VC.parametros['2022-2026'].kappa).toFixed(3), elastico: { a: +VE.D1_todos.a.toFixed(3), blocos: 18 }, idaElastica: { gols: +Math.exp(IE.d).toFixed(3) } };
+// Carioca, Mineiro e Gaúcho: de 14/12/2026 (noite) a 15/12 (8h56) o clube sem série desses
+// estados levou um degrau próprio (E3, eval/estaduais_rj_mg_rs.mjs). Desde W, vale o degrau da
+// Série D, como em todo lugar; os quatro estaduais estão no ajuste.
 saida.parametros2027 = P;
 console.log(`\nParâmetros para 2027 (ρ; um ajuste só com ${f.jogos} jogos de 2022–2026; já na intensidade adotada):`);
 console.log(`  degrau da divisão (A = 0): ${Object.entries(P.degrau).map(([k, v]) => `${k === 'N' ? 'sem série' : k} ${v}`).join('  ')}`);
@@ -90,7 +105,7 @@ console.log(`  Série A: memória ${P.serieA.memoria} por ponto por jogo; Flamen
 console.log(`  Série B: G12 ${P.serieB.g12} (inteiro); rebaixado ${P.serieB.rebaixado} (metade)`);
 console.log(`  Série D: rebaixado ${P.serieD.rebaixado}; estreante ${P.serieD.estreante} (metades)`);
 console.log(`  estado, Série D e sem série (metade): ${Object.entries(P.estado).map(([k, v]) => `${k} ${v}`).join(' ')}`);
-console.log(`  degrau paulista: ${Object.entries(P.paulista).map(([k, v]) => `${k === 'N' ? 'sem série' : k} ${v}`).join('  ')} | desconto do clube de Série A dentro do Paulistão: ${P.descontoSerieANoPaulistao}`);
+console.log(`  sem série: o degrau da Série D (W, 15/12) | desconto do clube de Série A nos estaduais (premissa do dono): ${P.descontoSerieANoPaulistao}`);
 console.log(`  estrangeiros (média da Série A = 0): ${Object.entries(P.continentais.pais).map(([k, v]) => `${k} ${v}`).join(' ')} | altitude ${P.continentais.altitudePorKm} por km acima de ${P.continentais.pisoDaAltitude} m | jogo continental entre iguais: ${P.continentais.total} gols, mandante ${P.continentais.pesoCasa}`);
 console.log(`  Copa do Brasil entre iguais: ${P.copaDoBrasil.total} gols (mando pelos gols ${P.copaDoBrasil.pesoCasaPelosGols}; adotado 0,60) | Paulistão entre iguais: ${P.paulistao.total} gols, mandante ${P.paulistao.pesoCasa}`);
 console.log(`  ida e volta: ida com os gols × ${P.mataMata.idaGols} × ${P.mataMata.idaElastica.gols}; nos dois jogos, quem está atrás no placar do confronto × e^(${P.mataMata.elastico.a}·t) em ${P.mataMata.elastico.blocos} blocos`);

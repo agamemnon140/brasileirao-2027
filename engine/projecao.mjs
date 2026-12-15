@@ -59,7 +59,8 @@ export function projetar(entradas, { nS = N_SIMS, seed = SEMENTE_RNG, extras = [
 // na ordem de `comp.colunas`. Cada uma: { id, rotulo, tom, de: 'zonas' | 'ev' }.
 export function colunasDe(comp) {
   const zonas = Object.fromEntries(comp.zonas.map(z => [z.id, { id: z.id, rotulo: z.rotulo, tom: z.tom, de: 'zonas' }]));
-  const evs = Object.fromEntries(EVENTOS[comp.formato].map(([id, rotulo, tom]) => [id, { id, rotulo, tom, de: 'ev' }]));
+  // a copa dos eliminados de cada estadual tem nome próprio (Taça Rio, Troféu Inconfidência, Taça Farroupilha)
+  const evs = Object.fromEntries(EVENTOS[comp.formato].map(([id, rotulo, tom]) => [id, { id, rotulo: (id === 'consolacao' && comp.fases?.consolacao?.nome) || rotulo, tom, de: 'ev' }]));
   return comp.colunas.map(id => { const c = evs[id] || zonas[id]; if (!c) throw new Error(`${comp.id}: coluna ${id} não é zona nem evento`); return c; });
 }
 export const valorDe = (linha, col) => linha[col.de][col.id] ?? 0;
@@ -97,7 +98,7 @@ export function registroDe(comp, r, { quando, impressao, ajustes = AJUSTES_PADRA
   return {
     v: 2, quando, competicao: comp.id, ano: comp.ano,
     tipo: r.jogosRealizados ? 'rodada' : comp.tabela ? 'tabela' : 'pre-tabela', jogosRealizados: r.jogosRealizados, tabelaOficial: !!comp.tabela,
-    config: { partida: 'regra do fechamento de 03/12/2026; na Série A, bônus de Flamengo e Palmeiras no lugar do G4 de quatro anos (14/12/2026)' + (comp.altitude ? '; degraus dos países na escala do G4 e força própria de cada estrangeiro pelo ranking da Conmebol (14/12/2026)' : '') + (comp.degrauForaBrArg ? `; na Libertadores, ${String(comp.degrauForaBrArg).replace('.', ',')} para os de fora do Brasil e da Argentina (14/12/2026)` : ''), gols: comp.gols, preset: ajustes.preset, drift: ajustes.drift, volta: ajustes.volta ?? (comp.tipo === 'liga' ? comp.volta ?? 1 : 'por clube'), ...(comp.semObjetivo ? { semObjetivo: ajustes.semObj === false ? null : comp.semObjetivo } : {}), ...(comp.potes ? { potes: comp.potes.fonte } : {}), formato: comp.formato, fases: comp.fases || null, premissas: comp.premissas, mataMata: ajustes.mataMata === false ? 'desligado' : 'ida com os gols × 0,904; nos dois jogos, o elástico de quem está atrás no placar do confronto (14/12/2026)' },
+    config: { partida: 'regra do fechamento de 03/12/2026; na Série A, bônus de Flamengo e Palmeiras no lugar do G4 de quatro anos (14/12/2026); desde 15/12/2026, W: um ajuste só com os quatro estaduais, o sem série com o degrau da Série D, sem degrau paulista nem do estadual, e o desconto da Série A nos estaduais como premissa' + (comp.altitude ? '; degraus dos países na escala do G4 e força própria de cada estrangeiro pelo ranking da Conmebol (14/12/2026)' : '') + (comp.degrauForaBrArg ? `; na Libertadores, ${String(comp.degrauForaBrArg).replace('.', ',')} para os de fora do Brasil e da Argentina (14/12/2026)` : ''), gols: comp.gols, preset: ajustes.preset, drift: ajustes.drift, volta: ajustes.volta ?? (comp.tipo === 'liga' ? comp.volta ?? 1 : 'por clube'), ...(comp.semObjetivo ? { semObjetivo: ajustes.semObj === false ? null : comp.semObjetivo } : {}), ...(comp.potes ? { potes: comp.potes.fonte } : {}), formato: comp.formato, fases: comp.fases || null, premissas: comp.premissas, mataMata: ajustes.mataMata === false ? 'desligado' : 'ida com os gols × 0,904; nos dois jogos, o elástico de quem está atrás no placar do confronto (14/12/2026)' },
     nS: r.nS, rng: `mulberry32(${r.seed})`, entradas: impressao,
     times: Object.fromEntries(r.linhas.map(l => [l.time, { pts: l.pts, zonas: l.zonas, ev: l.ev, posF: l.posF }]))
   };

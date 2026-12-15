@@ -1,18 +1,24 @@
-fechamento × base mínima [todos os jogos]: 2022–25 −0.0043 [−0.0059; −0.0027] n=7394 · anos 4/4 (−0.0044 −0.0016 −0.0056 −0.0055) · 2026 −0.0067 [−0.0102; −0.0033] n=1966 · calib 0.75→0.84 pp · ADOTA (passa em tudo)
-fechamento × base anterior [todos os jogos]: 2022–25 −0.0017 [−0.0026; −0.0008] n=7394 · anos 4/4 (−0.0023 −0.0009 −0.0027 −0.0009) · 2026 −0.0027 [−0.0047; −0.0008] n=1966 · calib 1.00→0.84 pp · ADOTA (passa em tudo)
-   fechamento × base mínima [Série A]: 2022–25 −0.0048 [−0.0081; −0.0015] n=1520 · anos 4/4 (−0.0038 −0.0045 −0.0049 −0.0061) · 2026 −0.0076 [−0.0151; −0.0004] n=380 · calib 1.22→1.47 pp · ADOTA (passa em tudo)
-   fechamento × base mínima [Série B]: 2022–25 −0.0012 [−0.0031; +0.0007] n=1520 · anos 2/4 (−0.0052 +0.0013 +0.0008 −0.0015) · 2026 −0.0002 [−0.0014; +0.0009] n=384 · calib 1.01→1.08 pp · não adota (falha a, falha b)
-   fechamento × base mínima [Série C]: 2022–25 −0.0031 [−0.0054; −0.0010] n=864 · anos 4/4 (−0.0031 −0.0001 −0.0069 −0.0025) · 2026 −0.0059 [−0.0164; +0.0049] n=216 · calib 0.53→0.54 pp · ADOTA (passa em tudo)
-   fechamento × base mínima [Série D]: 2022–25 −0.0025 [−0.0049; −0.0001] n=2040 · anos 3/4 (+0.0002 −0.0028 −0.0037 −0.0039) · 2026 −0.0080 [−0.0137; −0.0023] n=610 · calib 1.71→1.64 pp · ADOTA (passa em tudo)
-   fechamento × base mínima [Copa do Brasil]: 2022–25 −0.0021 [−0.0092; +0.0054] n=488 · anos 2/4 (+0.0008 +0.0037 −0.0090 −0.0038) · 2026 −0.0009 [−0.0163; +0.0143] n=154 · calib 2.21→1.85 pp · não adota (falha a, falha b)
-   fechamento × base mínima [Paulistão]: 2022–25 −0.0143 [−0.0234; −0.0053] n=962 · anos 4/4 (−0.0179 −0.0035 −0.0182 −0.0178) · 2026 −0.0177 [−0.0359; −0.0004] n=222 · calib 4.48→1.71 pp · ADOTA (passa em tudo)
+Registro: o intervalo no ajuste livre de 2022–2026 dá -0.014 ± 0.097 (memória 0.151); fora do motor desde 14/12, 12h38
+fechamento × base mínima [todos os jogos]: 2022–25 −0.0046 [−0.0063; −0.0030] n=7394 · anos 4/4 (−0.0048 −0.0017 −0.0062 −0.0058) · 2026 −0.0072 [−0.0107; −0.0037] n=1967 · calib 0.75→0.93 pp · ADOTA (passa em tudo)
+fechamento × base anterior [todos os jogos]: 2022–25 −0.0020 [−0.0030; −0.0010] n=7394 · anos 4/4 (−0.0026 −0.0010 −0.0033 −0.0012) · 2026 −0.0031 [−0.0052; −0.0011] n=1967 · calib 1.00→0.93 pp · ADOTA (passa em tudo)
+fechamento × fechamento de 11/12, sem o G4 nem o que o substituiu [todos os jogos]: 2022–25 −0.0003 [−0.0007; +0.0001] n=7394 · anos 4/4 (−0.0003 −0.0001 −0.0006 −0.0003) · 2026 −0.0005 [−0.0012; +0.0001] n=1967 · calib 0.84→0.93 pp · não adota (falha a)
+   idem [Série A]: 2022–25 −0.0012 [−0.0030; +0.0004] n=1520 · anos 3/4 (−0.0005 +0.0003 −0.0026 −0.0021) · 2026 −0.0011 [−0.0040; +0.0019] n=380 · calib 1.48→1.43 pp · não adota (falha a)
+fechamento × fechamento com o G4 (o que estava no ar até 14/12) [todos os jogos]: 2022–25 +0.0000 [−0.0003; +0.0004] n=7394 · anos 2/4 (+0.0001 +0.0006 −0.0004 −0.0002) · 2026 −0.0001 [−0.0006; +0.0004] n=1967 · calib 0.92→0.93 pp · não adota (falha a, falha b)
+   idem [Série A]: 2022–25 +0.0005 [−0.0010; +0.0020] n=1520 · anos 2/4 (+0.0025 +0.0027 −0.0012 −0.0019) · 2026 −0.0007 [−0.0031; +0.0017] n=380 · calib 1.37→1.43 pp · não adota (falha a, falha b)
+   fechamento × base mínima [Série A]: 2022–25 −0.0060 [−0.0095; −0.0025] n=1520 · anos 4/4 (−0.0042 −0.0042 −0.0074 −0.0083) · 2026 −0.0087 [−0.0166; −0.0011] n=380 · calib 1.22→1.43 pp · ADOTA (passa em tudo)
+   fechamento × base mínima [Série B]: 2022–25 −0.0013 [−0.0032; +0.0005] n=1520 · anos 2/4 (−0.0053 +0.0012 +0.0004 −0.0015) · 2026 −0.0001 [−0.0013; +0.0011] n=384 · calib 1.01→1.29 pp · não adota (falha a, falha b)
+   fechamento × base mínima [Série C]: 2022–25 −0.0031 [−0.0053; −0.0009] n=864 · anos 4/4 (−0.0031 −0.0000 −0.0067 −0.0025) · 2026 −0.0059 [−0.0165; +0.0050] n=216 · calib 0.53→0.71 pp · ADOTA (passa em tudo)
+   fechamento × base mínima [Série D]: 2022–25 −0.0023 [−0.0045; +0.0001] n=2040 · anos 3/4 (+0.0004 −0.0028 −0.0028 −0.0039) · 2026 −0.0080 [−0.0137; −0.0023] n=610 · calib 1.71→1.57 pp · não adota (falha a)
+   fechamento × base mínima [Copa do Brasil]: 2022–25 −0.0032 [−0.0104; +0.0044] n=488 · anos 3/4 (−0.0013 +0.0031 −0.0109 −0.0036) · 2026 −0.0015 [−0.0168; +0.0137] n=155 · calib 2.21→1.62 pp · não adota (falha a)
+   fechamento × base mínima [Paulistão]: 2022–25 −0.0149 [−0.0242; −0.0057] n=962 · anos 4/4 (−0.0194 −0.0043 −0.0196 −0.0165) · 2026 −0.0198 [−0.0384; −0.0014] n=222 · calib 4.48→1.59 pp · ADOTA (passa em tudo)
 
-Parâmetros para 2027 (ρ; um ajuste só com 9360 jogos de 2022–2026; já na intensidade adotada):
-  degrau da divisão (A = 0): B -0.427  C -0.483  D -0.835  sem série -1.092
-  Série A: memória 0.309 por ponto por jogo; promovido -0.112
-  Série B: G12 0.263 (inteiro); rebaixado 0.045 (metade)
-  Série D: rebaixado 0.065; estreante -0.035 (metades)
-  estado, Série D e sem série (metade): AC -0.369 AL 0.054 AM -0.023 AP -0.222 BA 0.001 CE -0.001 DF 0.198 ES 0.089 GO 0.111 MA -0.038 MG 0.049 MS -0.005 MT 0.08 PA -0.069 PB 0.065 PE 0.094 PI -0.078 PR 0.122 RJ 0.081 RN 0.038 RO -0.098 RR -0.252 RS 0.071 SC 0.138 SE 0.073 SP 0 TO -0.108
-  degrau paulista: B -0.016  C 0.097  D 0.286  sem série 0.457 | desconto do clube de Série A dentro do Paulistão: -0.189
-  estrangeiros (média da Série A = 0): ARG -0.048 BOL -0.803 CHI -0.335 COL -0.251 ECU -0.273 PAR -0.304 PER -0.484 URU -0.286 VEN -0.636 | altitude 0.37 por km acima de 1500 m | jogo continental entre iguais: 2.25 gols, mandante 0.563
-  Copa do Brasil entre iguais: 2.1 gols (mando pelos gols 0.612; adotado 0,60) | Paulistão entre iguais: 2.24 gols, mandante 0.563
+Parâmetros para 2027 (ρ; um ajuste só com 10413 jogos de 2022–2026; já na intensidade adotada):
+  degrau da divisão (A = 0): B -0.421  C -0.446  D -0.841  sem série -0.841
+  Série A: memória 0.147 por ponto por jogo; Flamengo e Palmeiras 0.225; promovido -0.096
+  Série B: G12 0.243 (inteiro); rebaixado 0.051 (metade)
+  Série D: rebaixado 0.061; estreante -0.029 (metades)
+  estado, Série D e sem série (metade): AC -0.376 AL 0.05 AM -0.029 AP -0.231 BA 0.001 CE -0.003 DF 0.191 ES 0.083 GO 0.105 MA -0.044 MG 0.05 MS -0.011 MT 0.07 PA -0.076 PB 0.064 PE 0.091 PI -0.083 PR 0.118 RJ 0.086 RN 0.038 RO -0.107 RR -0.262 RS 0.064 SC 0.128 SE 0.069 SP 0.129 TO -0.114
+  sem série: o degrau da Série D (W, 15/12) | desconto do clube de Série A nos estaduais (premissa do dono): -0.169
+  estrangeiros (média da Série A = 0): ARG -0.25 BOL -0.922 CHI -0.454 COL -0.397 ECU -0.484 PAR -0.476 PER -0.609 URU -0.465 VEN -0.715 | altitude 0.38 por km acima de 1500 m | jogo continental entre iguais: 2.23 gols, mandante 0.562
+  Copa do Brasil entre iguais: 2.1 gols (mando pelos gols 0.608; adotado 0,60) | Paulistão entre iguais: 2.22 gols, mandante 0.564
+  ida e volta: ida com os gols × 0.904 × 0.945; nos dois jogos, quem está atrás no placar do confronto × e^(0.325·t) em 18 blocos

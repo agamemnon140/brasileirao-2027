@@ -1,0 +1,65 @@
+Janela do começo: 21 dias; 486 de 1052 jogos, 208 com clube da Série A
+
+P1 × E3: 2022–25 −0.0013 [−0.0038; +0.0012] n=867 · anos 4/4 (−0.0001 −0.0017 −0.0030 −0.0004) · 2026 −0.0037 [−0.0084; +0.0009] n=185 · calib 2.38→2.77 pp · não adota (falha a)
+   RJ: 2022–25 −0.0041 [−0.0083; +0.0002] n=306 · anos 3/4 (−0.0035 −0.0066 −0.0085 +0.0019) · 2026 −0.0012 [−0.0085; +0.0073] n=62 · calib 1.76→2.45 pp · não adota (falha a, falha d)
+   MG: 2022–25 −0.0002 [−0.0046; +0.0041] n=269 · anos 2/4 (+0.0003 −0.0005 −0.0018 +0.0011) · 2026 −0.0074 [−0.0163; +0.0015] n=59 · calib 4.66→4.20 pp · não adota (falha a, falha b)
+   RS: 2022–25 +0.0007 [−0.0039; +0.0053] n=292 · anos 1/4 (+0.0034 +0.0021 +0.0015 −0.0041) · 2026 −0.0027 [−0.0104; +0.0043] n=64 · calib 3.25→3.68 pp · não adota (falha a, falha b)
+P2 × E3: 2022–25 +0.0102 [+0.0018; +0.0186] n=867 · anos 0/4 (+0.0133 +0.0034 +0.0165 +0.0070) · 2026 +0.0090 [−0.0105; +0.0288] n=185 · calib 2.38→4.14 pp · não adota (falha a, falha b, falha c, falha d)
+   RJ: 2022–25 +0.0077 [−0.0051; +0.0212] n=306 · anos 0/4 (+0.0108 +0.0082 +0.0022 +0.0094) · 2026 +0.0123 [−0.0148; +0.0414] n=62 · calib 1.76→5.08 pp · não adota (falha a, falha b, falha c, falha d)
+   MG: 2022–25 +0.0124 [−0.0060; +0.0327] n=269 · anos 1/4 (+0.0268 −0.0062 +0.0187 +0.0068) · 2026 +0.0061 [−0.0410; +0.0542] n=59 · calib 4.66→4.93 pp · não adota (falha a, falha b, falha c)
+   RS: 2022–25 +0.0109 [+0.0011; +0.0210] n=292 · anos 0/4 (+0.0015 +0.0072 +0.0292 +0.0045) · 2026 +0.0085 [−0.0121; +0.0305] n=64 · calib 3.25→4.22 pp · não adota (falha a, falha b, falha c, falha d)
+P2 × E0: 2022–25 −0.0016 [−0.0048; +0.0016] n=867 · anos 3/4 (−0.0022 +0.0010 −0.0025 −0.0027) · 2026 −0.0047 [−0.0118; +0.0020] n=185 · calib 4.57→4.14 pp · não adota (falha a)
+   RJ: 2022–25 −0.0063 [−0.0121; −0.0004] n=306 · anos 3/4 (+0.0018 −0.0048 −0.0139 −0.0080) · 2026 −0.0050 [−0.0200; +0.0095] n=62 · calib 5.93→5.08 pp · ADOTA (passa em tudo)
+   MG: 2022–25 −0.0006 [−0.0057; +0.0046] n=269 · anos 2/4 (−0.0018 +0.0024 +0.0003 −0.0034) · 2026 −0.0108 [−0.0236; +0.0008] n=59 · calib 5.53→4.93 pp · não adota (falha a, falha b)
+   RS: 2022–25 +0.0023 [−0.0035; +0.0078] n=292 · anos 1/4 (−0.0070 +0.0055 +0.0068 +0.0037) · 2026 +0.0011 [−0.0087; +0.0099] n=64 · calib 4.73→4.22 pp · não adota (falha a, falha b, falha c)
+
+Fica: E3
+Números (2022–2026): P1 {"dAcomeco":"-0.272 ± 0.048","dAresto":"-0.093 ± 0.047","degN":{"RJ":"0.280 ± 0.052","MG":"0.346 ± 0.054","RS":"0.194 ± 0.055"}}
+  P2 {"dAcomeco":"-0.390 ± 0.045","dAresto":"-0.192 ± 0.045"}
+
+Temporada inteira vista de 1º de janeiro (sem atualizar com jogo nenhum): 1ª fase, pontos feitos − esperados
+  E0: erro por clube 4.51 pts (2022–25), 2.89 (2026) · sobra por jogo: N +0.226 (519) · A -0.093 (391) · A no começo -0.206 (225) · outros -0.171 (762) · A no resto +0.060 (166)
+  E3: erro por clube 4.17 pts (2022–25), 2.66 (2026) · sobra por jogo: N -0.020 (519) · A +0.011 (391) · A no começo -0.097 (225) · outros -0.032 (762) · A no resto +0.157 (166)
+  P1: erro por clube 4.15 pts (2022–25), 2.67 (2026) · sobra por jogo: N -0.028 (519) · A -0.030 (391) · A no começo -0.078 (225) · outros -0.009 (762) · A no resto +0.036 (166)
+  P2: erro por clube 4.52 pts (2022–25), 2.83 (2026) · sobra por jogo: N +0.210 (519) · A -0.010 (391) · A no começo -0.048 (225) · outros -0.195 (762) · A no resto +0.042 (166)
+  Q1: erro por clube 4.15 pts (2022–25), 2.7 (2026) · sobra por jogo: N -0.036 (519) · A -0.070 (391) · A no começo -0.079 (225) · outros +0.014 (762) · A no resto -0.057 (166)
+  Q2: erro por clube 4.28 pts (2022–25), 2.72 (2026) · sobra por jogo: N -0.038 (519) · A -0.110 (391) · A no começo -0.151 (225) · outros +0.034 (762) · A no resto -0.055 (166)
+  Q3: erro por clube 4.29 pts (2022–25), 2.71 (2026) · sobra por jogo: N -0.035 (519) · A -0.100 (391) · A no começo -0.151 (225) · outros +0.028 (762) · A no resto -0.030 (166)
+
+Parte 2 (régua das 7h55)
+Q1 × E3: 2022–25 −0.0007 [−0.0051; +0.0038] n=867 · anos 2/4 (+0.0013 −0.0015 −0.0035 +0.0009) · 2026 −0.0045 [−0.0129; +0.0039] n=185 · calib 2.38→3.11 pp · não adota (falha a, falha b, falha d)
+   RJ: 2022–25 −0.0058 [−0.0132; +0.0018] n=306 · anos 3/4 (−0.0048 −0.0119 −0.0123 +0.0053) · 2026 −0.0002 [−0.0134; +0.0150] n=62 · calib 1.76→2.72 pp · não adota (falha a, falha d)
+   MG: 2022–25 +0.0011 [−0.0067; +0.0087] n=269 · anos 1/4 (+0.0014 +0.0007 −0.0012 +0.0035) · 2026 −0.0101 [−0.0258; +0.0057] n=59 · calib 4.66→3.91 pp · não adota (falha a, falha b)
+   RS: 2022–25 +0.0031 [−0.0053; +0.0114] n=292 · anos 1/4 (+0.0077 +0.0070 +0.0035 −0.0060) · 2026 −0.0035 [−0.0174; +0.0093] n=64 · calib 3.25→3.78 pp · não adota (falha a, falha b, falha d)
+Q2 × E3: 2022–25 +0.0021 [−0.0032; +0.0073] n=867 · anos 2/4 (+0.0141 −0.0027 −0.0042 +0.0005) · 2026 −0.0039 [−0.0121; +0.0044] n=185 · calib 2.38→2.82 pp · não adota (falha a, falha b)
+   RJ: 2022–25 −0.0026 [−0.0108; +0.0058] n=306 · anos 2/4 (+0.0005 −0.0107 −0.0100 +0.0094) · 2026 +0.0006 [−0.0125; +0.0155] n=62 · calib 1.76→2.47 pp · não adota (falha a, falha b, falha c, falha d)
+   MG: 2022–25 +0.0034 [−0.0068; +0.0130] n=269 · anos 2/4 (+0.0111 −0.0026 −0.0014 +0.0053) · 2026 −0.0086 [−0.0242; +0.0072] n=59 · calib 4.66→3.38 pp · não adota (falha a, falha b)
+   RS: 2022–25 +0.0058 [−0.0040; +0.0152] n=292 · anos 2/4 (+0.0321 +0.0053 −0.0006 −0.0133) · 2026 −0.0039 [−0.0178; +0.0092] n=64 · calib 3.25→4.25 pp · não adota (falha a, falha b, falha d)
+Q3 × E3: 2022–25 +0.0022 [−0.0027; +0.0070] n=867 · anos 2/4 (+0.0141 −0.0030 −0.0034 +0.0001) · 2026 −0.0038 [−0.0107; +0.0032] n=185 · calib 2.38→3.03 pp · não adota (falha a, falha b, falha d)
+   RJ: 2022–25 −0.0022 [−0.0094; +0.0052] n=306 · anos 2/4 (+0.0006 −0.0094 −0.0088 +0.0084) · 2026 +0.0001 [−0.0107; +0.0126] n=62 · calib 1.76→2.42 pp · não adota (falha a, falha b, falha c, falha d)
+   MG: 2022–25 +0.0033 [−0.0064; +0.0124] n=269 · anos 2/4 (+0.0124 −0.0033 −0.0018 +0.0046) · 2026 −0.0078 [−0.0211; +0.0055] n=59 · calib 4.66→4.18 pp · não adota (falha a, falha b)
+   RS: 2022–25 +0.0056 [−0.0036; +0.0146] n=292 · anos 1/4 (+0.0308 +0.0038 +0.0008 −0.0127) · 2026 −0.0038 [−0.0156; +0.0072] n=64 · calib 3.25→4.21 pp · não adota (falha a, falha b, falha d)
+Fica: E3
+Números (2022–2026): Q1 {"dAcomeco":"-0.264 ± 0.048","degN":{"RJ":0.302,"MG":0.357,"RS":0.207}}
+  Q2 {"dAcomeco":"-0.245 ± 0.048","degN":{"RJ":0.305,"MG":0.362,"RS":0.216}}
+  Q3 {"dAcomeco":"-0.248 ± 0.048","dAresto":"-0.040 ± 0.047","degN":{"RJ":0.294,"MG":0.357,"RS":0.211}}
+  Q1 de 1º de janeiro: erro por clube 4.15 pts (2022–25), 2.7 (2026) · sobra por jogo: N -0.036 · A -0.070 · A no começo -0.079 · outros +0.014 · A no resto -0.057
+  Q2 de 1º de janeiro: erro por clube 4.28 pts (2022–25), 2.72 (2026) · sobra por jogo: N -0.038 · A -0.110 · A no começo -0.151 · outros +0.034 · A no resto -0.055
+  Q3 de 1º de janeiro: erro por clube 4.29 pts (2022–25), 2.71 (2026) · sobra por jogo: N -0.035 · A -0.100 · A no começo -0.151 · outros +0.028 · A no resto -0.030
+
+Parte 3 (régua das 8h05): Paulistão A1
+S1 × S0: 2022–25 +0.0015 [−0.0023; +0.0054] n=426 · anos 1/4 (−0.0016 +0.0025 +0.0027 +0.0023) · 2026 +0.0027 [−0.0070; +0.0126] n=72 · calib 1.22→1.17 pp · não adota (falha a, falha b, falha c)
+S2 × S0: 2022–25 +0.0066 [−0.0026; +0.0162] n=426 · anos 1/4 (−0.0019 +0.0103 +0.0079 +0.0102) · 2026 +0.0075 [−0.0143; +0.0302] n=72 · calib 1.22→1.53 pp · não adota (falha a, falha b, falha c)
+S3 × S0: 2022–25 +0.0080 [−0.0015; +0.0184] n=426 · anos 1/4 (−0.0007 +0.0084 +0.0185 +0.0061) · 2026 +0.0047 [−0.0203; +0.0301] n=72 · calib 1.22→1.80 pp · não adota (falha a, falha b, falha c, falha d)
+S4 × S0: 2022–25 +0.0069 [−0.0009; +0.0154] n=426 · anos 1/4 (−0.0009 +0.0044 +0.0150 +0.0094) · 2026 +0.0067 [−0.0138; +0.0280] n=72 · calib 1.22→1.62 pp · não adota (falha a, falha b, falha c)
+Fica: S0
+Números (2022–2026), desconto no A1: no ar -0.200 o campeonato todo
+  S1: começo -0.265 ± 0.064, resto -0.141 ± 0.059
+  S2: começo -0.265 ± 0.064, resto 0
+  S3: começo -0.251 ± 0.070, resto 0
+  S4: começo -0.251 ± 0.070, resto -0.081 ± 0.062
+  S0 de 1º de janeiro: erro por clube 4.22 pts (2022–25), 4.15 (2026) · sobra por jogo: outros -0.053 (496) · grandes +0.074 (224) · grandes no começo +0.057 (120) · sem série +0.086 (100) · Série A pequeno -0.080 (76) · Série A pequeno no começo -0.019 (42) · grandes no resto +0.093 (104) · Série A pequeno no resto -0.156 (34)
+  S1 de 1º de janeiro: erro por clube 4.19 pts (2022–25), 4.12 (2026) · sobra por jogo: outros -0.058 (496) · grandes +0.083 (224) · grandes no começo +0.125 (120) · sem série +0.083 (100) · Série A pequeno -0.065 (76) · Série A pequeno no começo +0.067 (42) · grandes no resto +0.034 (104) · Série A pequeno no resto -0.228 (34)
+  S2 de 1º de janeiro: erro por clube 4.16 pts (2022–25), 4.11 (2026) · sobra por jogo: outros -0.026 (496) · grandes +0.010 (224) · grandes no começo +0.125 (120) · sem série +0.116 (100) · Série A pequeno -0.151 (76) · Série A pequeno no começo +0.067 (42) · grandes no resto -0.122 (104) · Série A pequeno no resto -0.419 (34)
+  S3 de 1º de janeiro: erro por clube 4.46 pts (2022–25), 4.34 (2026) · sobra por jogo: outros +0.003 (496) · grandes +0.003 (224) · grandes no começo +0.112 (120) · sem série +0.146 (100) · Série A pequeno -0.396 (76) · Série A pequeno no começo -0.377 (42) · grandes no resto -0.122 (104) · Série A pequeno no resto -0.419 (34)
+  S4 de 1º de janeiro: erro por clube 4.51 pts (2022–25), 4.37 (2026) · sobra por jogo: outros -0.014 (496) · grandes +0.063 (224) · grandes no começo +0.112 (120) · sem série +0.134 (100) · Série A pequeno -0.420 (76) · Série A pequeno no começo -0.377 (42) · grandes no resto +0.006 (104) · Série A pequeno no resto -0.473 (34)

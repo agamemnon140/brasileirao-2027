@@ -97,13 +97,13 @@ test('Paulistão, uma temporada: A1 com a tabela oficial, quartas 1 × 8 em jogo
 });
 
 test('desconto do clube de Série A vale só dentro do Paulistão e só contra quem não é da Série A', () => {
-  const base = contextoDoJogo(C.A1, estado, 'Palmeiras', 'Santos'), d = P.descontoSerieANoPaulistao;
-  perto(base.total, 2.23, 'entre dois da Série A'); perto(base.pesoCasa, 0.563, 'entre dois da Série A');
-  perto(contextoDoJogo(C.A1, estado, 'Juventus', 'Noroeste').total, 2.23, 'entre dois de fora da Série A');
+  const base = contextoDoJogo(C.A1, estado, 'Palmeiras', 'Santos'), d = P.descontoSerieANoPaulistao, { total: T, pesoCasa: H } = P.paulistao;
+  perto(base.total, T, 'entre dois da Série A'); perto(base.pesoCasa, H, 'entre dois da Série A');
+  perto(contextoDoJogo(C.A1, estado, 'Juventus', 'Noroeste').total, T, 'entre dois de fora da Série A');
   const casaA = contextoDoJogo(C.A1, estado, 'Palmeiras', 'Juventus'), foraA = contextoDoJogo(C.A1, estado, 'Juventus', 'Palmeiras');
-  perto(casaA.total * casaA.pesoCasa, 2.23 * 0.563 * Math.exp(d), 'Série A em casa: menos gols marcados');
-  perto(casaA.total * (1 - casaA.pesoCasa), 2.23 * 0.437 * Math.exp(-d), 'Série A em casa: mais gols sofridos');
-  perto(foraA.total * foraA.pesoCasa, 2.23 * 0.563 * Math.exp(-d), 'Série A fora');
+  perto(casaA.total * casaA.pesoCasa, T * H * Math.exp(d), 'Série A em casa: menos gols marcados');
+  perto(casaA.total * (1 - casaA.pesoCasa), T * (1 - H) * Math.exp(-d), 'Série A em casa: mais gols sofridos');
+  perto(foraA.total * foraA.pesoCasa, T * H * Math.exp(-d), 'Série A fora');
   assert.equal(casaA.Ka, undefined, 'estadual sem normalizador, como nos backtests');
   const liga = contextoDoJogo(C.A, estado, 'Palmeiras', 'Santos');
   assert.deepEqual([liga.total, liga.pesoCasa, liga.w], [2.46, 0.6, 1]); assert.ok(liga.Ka > 0.9 && liga.Ka < 1.1);
@@ -139,4 +139,45 @@ test('antes da tabela não há lista de jogos; com tabela, cada jogo tem as trê
   for (const j of js) perto(j.pH + j.pD + j.pA, 1, `${j.casa} x ${j.fora}`);
   const pj = js.find(j => j.casa === 'Capivariano' && j.fora === 'Palmeiras');
   assert.ok(pj.pA > pj.pH, 'Palmeiras favorito mesmo fora e com o desconto');
+});
+
+// Carioca, Mineiro e Gaúcho (14/12/2026, noite): dois grupos de seis jogando contra o outro grupo,
+// mata-mata, a copa dos eliminados nas quartas e a queda (engine/competicoes.mjs, gruposCruzados).
+test('estaduais em grupos cruzados: quartas dentro do grupo, semifinal pela chave de cada estado, copa dos eliminados, queda e classificação geral', async () => {
+  const { temporada, tiposDasFases } = await import('../engine/competicoes.mjs'), { mulberry32 } = await import('../engine/rng.mjs');
+  assert.deepEqual(tiposDasFases(C.CARIOCA), { quartas: 'unico', semis: 'idaVolta', final: 'unico', 'taca-rio-semis': 'idaVolta', 'taca-rio-final': 'unico', rebaixamento: 'grupos' });
+  assert.deepEqual(tiposDasFases(C.MINEIRO), { quartas: 'idaVolta', semis: 'idaVolta', final: 'idaVolta', 'inconfidencia-semis': 'idaVolta', 'inconfidencia-final': 'idaVolta' });
+  for (const id of ['CARIOCA', 'MINEIRO', 'GAUCHO']) {
+    const comp = C[id], prep = preparar(comp, estado), queda = comp.fases.queda.n, grupoDe = new Map(comp.grupos.flatMap((g, k) => g.times.map(t => [prep.idx[t], k])));
+    for (let s = 0; s < 40; s++) {
+      const R = temporada(prep, mulberry32(100 + s), mulberry32(900 + s), true), d = R.detalhe, porFase = f => d.fases.filter(x => x.fase === f);
+      // as quartas: 1º × 4º e 2º × 3º de cada grupo, pela tabela do grupo
+      const og = d.grupos.map(g => g.linhas.map(l => l.i)), q = porFase('quartas');
+      assert.deepEqual(q.map(x => [x.melhor, x.pior]), og.flatMap(o => [[o[0], o[3]], [o[1], o[2]]]), `${id}: quartas`);
+      for (const x of q) assert.equal(x.jogos.length, comp.fases.quartas === 'idaVolta' ? 2 : 1);
+      const sem = porFase('semis');
+      if (comp.fases.chaveSemis === 'grupo') for (const x of sem) assert.equal(grupoDe.get(x.melhor), grupoDe.get(x.pior), `${id}: semifinal dentro do grupo`);
+      const fin = porFase('final')[0];
+      assert.equal(fin.jogos.length, comp.fases.final === 'idaVolta' ? 2 : 1);
+      // a classificação geral: os 12, o campeão em 1º, o vice em 2º, o campeão da copa dos eliminados em 5º, a queda no fim
+      assert.equal(new Set(R.geral).size, 12); assert.equal(R.geral[0], R.ev.titulo[0]); assert.equal(R.geral[1], R.ev.vice[0]); assert.equal(R.geral[4], R.ev.consolacao[0]);
+      assert.deepEqual([...R.geral.slice(12 - queda)].sort(), [...R.ev.rebaixado].sort(), `${id}: quem cai fecha a classificação`);
+      assert.ok(R.ev.rebaixado.every(i => R.pos[i] >= 4), `${id}: cai só quem não foi às quartas`);
+      assert.ok(R.ev.semi.every(i => R.pos[i] < 4) && R.ev.consolacao.every(i => R.pos[i] < 4 && !R.ev.semi.includes(i)), `${id}: a copa dos eliminados é dos eliminados nas quartas`);
+      if (comp.fases.queda.tipo === 'grupo') { const g = d.fases.find(x => x.fase === 'rebaixamento').grupos[0]; assert.equal(g.jogos.length, 12); assert.deepEqual(g.ordem.slice(-queda), R.geral.slice(-queda)); }
+    }
+    // a final do Carioca em campo neutro: entre iguais, metade dos gols para cada lado
+    if (comp.fases.final === 'neutro') { const a = prep.idx.Bangu, b = prep.idx.Madureira, g = prep.neutro(a, b); perto(g.mc, g.mf, `${id}: campo neutro`); }
+  }
+  // placar real de uma fase que o formato não tem é recusado; o da copa dos eliminados entra
+  const reais = [{ comp: 'CARIOCA', casa: 'Bangu', fora: 'Madureira', gc: 1, gf: 0, fase: 'taca-rio-semis', data: '2027-02-20' }];
+  assert.doesNotThrow(() => preparar(C.CARIOCA, estado, undefined, reais));
+  assert.throws(() => preparar(C.CARIOCA, estado, undefined, [{ ...reais[0], fase: 'terceiro-lugar' }]), /fase "terceiro-lugar"/);
+});
+
+test('sem série vale como Série D (W, 15/12/2026): sem degrau do estadual nem paulista; o estado vale para os dois', () => {
+  const pecas = t => estado.partida[t].pecas.map(([r]) => r);
+  for (const t of ['Americano', 'Villa Nova', 'Passo Fundo', 'Juventus']) { assert.equal(clubes[t].serie, null); assert.ok(!pecas(t).some(r => r.startsWith('degrau do estadual') || r === 'degrau paulista'), t); }
+  // sem série e Série D do mesmo estado, sem outra peça: a mesma força
+  for (const [n, d] of [['Americano', 'Madureira'], ['Villa Nova', 'North'], ['Passo Fundo', 'Brasil-RS']]) if (pecas(d).length === pecas(n).length) assert.equal(estado.partida[n].rho, estado.partida[d].rho, `${n} × ${d}`);
 });
