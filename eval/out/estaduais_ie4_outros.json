@@ -1,0 +1,260 @@
+{
+ "modelos": {
+  "W": {
+   "tres": {
+    "real": 15,
+    "esperado": 16,
+    "faixa90": [
+     13,
+     20
+    ],
+    "brier": 0.1011,
+    "ptsJogo": [
+     1.03,
+     1.06
+    ],
+    "clubes": 105,
+    "adequada": true
+   },
+   "RJ": {
+    "real": 4,
+    "esperado": 4.7,
+    "faixa90": [
+     3,
+     7
+    ],
+    "brier": 0.0807,
+    "ptsJogo": [
+     0.99,
+     1.08
+    ],
+    "clubes": 35
+   },
+   "MG": {
+    "real": 4,
+    "esperado": 3.5,
+    "faixa90": [
+     1,
+     6
+    ],
+    "brier": 0.09,
+    "ptsJogo": [
+     1.07,
+     1.12
+    ],
+    "clubes": 37
+   },
+   "RS": {
+    "real": 7,
+    "esperado": 7.7,
+    "faixa90": [
+     6,
+     10
+    ],
+    "brier": 0.135,
+    "ptsJogo": [
+     1.04,
+     0.98
+    ],
+    "clubes": 33
+   }
+  },
+  "IE4": {
+   "tres": {
+    "real": 15,
+    "esperado": 18,
+    "faixa90": [
+     14,
+     22
+    ],
+    "brier": 0.0997,
+    "ptsJogo": [
+     1.06,
+     1.06
+    ],
+    "clubes": 105,
+    "adequada": true
+   },
+   "RJ": {
+    "real": 4,
+    "esperado": 5.5,
+    "faixa90": [
+     4,
+     8
+    ],
+    "brier": 0.0818,
+    "ptsJogo": [
+     1.03,
+     1.08
+    ],
+    "clubes": 35
+   },
+   "MG": {
+    "real": 4,
+    "esperado": 3.9,
+    "faixa90": [
+     2,
+     6
+    ],
+    "brier": 0.0892,
+    "ptsJogo": [
+     1.08,
+     1.12
+    ],
+    "clubes": 37
+   },
+   "RS": {
+    "real": 7,
+    "esperado": 8.6,
+    "faixa90": [
+     6,
+     11
+    ],
+    "brier": 0.1303,
+    "ptsJogo": [
+     1.08,
+     0.98
+    ],
+    "clubes": 33
+   }
+  },
+  "antes (E3)": {
+   "tres": {
+    "real": 15,
+    "esperado": 18,
+    "faixa90": [
+     14,
+     22
+    ],
+    "brier": 0.1019,
+    "ptsJogo": [
+     1.06,
+     1.06
+    ],
+    "clubes": 105,
+    "adequada": true
+   },
+   "RJ": {
+    "real": 4,
+    "esperado": 5.2,
+    "faixa90": [
+     3,
+     7
+    ],
+    "brier": 0.0792,
+    "ptsJogo": [
+     1.02,
+     1.08
+    ],
+    "clubes": 35
+   },
+   "MG": {
+    "real": 4,
+    "esperado": 4.9,
+    "faixa90": [
+     2,
+     8
+    ],
+    "brier": 0.098,
+    "ptsJogo": [
+     1.12,
+     1.12
+    ],
+    "clubes": 37
+   },
+   "RS": {
+    "real": 7,
+    "esperado": 7.9,
+    "faixa90": [
+     6,
+     10
+    ],
+    "brier": 0.1304,
+    "ptsJogo": [
+     1.05,
+     0.98
+    ],
+    "clubes": 33
+   }
+  }
+ },
+ "formatos": {
+  "RJ 2022": "semis, 4 vagas, tabela única",
+  "RJ 2023": "semis, 4 vagas, tabela única",
+  "RJ 2024": "semis, 4 vagas, tabela única",
+  "RJ 2025": "semis, 4 vagas, tabela única",
+  "RJ 2026": "quartas, 8 vagas, 2 grupos",
+  "MG 2022": "semis, 4 vagas, tabela única",
+  "MG 2023": "semis, 4 vagas, 3 grupos",
+  "MG 2024": "semis, 4 vagas, 3 grupos",
+  "MG 2025": "semis, 4 vagas, 3 grupos",
+  "MG 2026": "semis, 4 vagas, 3 grupos",
+  "RS 2022": "semis, 4 vagas, tabela única",
+  "RS 2023": "semis, 4 vagas, tabela única",
+  "RS 2024": "quartas, 8 vagas, tabela única",
+  "RS 2025": "semis, 4 vagas, 3 grupos",
+  "RS 2026": "quartas, 8 vagas, 2 grupos"
+ },
+ "r1pre": {
+  "adota": false,
+  "a": false,
+  "b": true,
+  "c": true,
+  "cFrouxa": true,
+  "d": true,
+  "agregado": {
+   "n": 690,
+   "media": -0.0014903931282667484,
+   "lo": -0.004469321032606511,
+   "hi": 0.001497502713019335
+  },
+  "anos": {
+   "2022": -0.006160376387395476,
+   "2023": 0.002561734134070646,
+   "2024": -0.0006792598882438542,
+   "2025": -0.0013370246938806834
+  },
+  "melhoram": 3,
+  "confirma": {
+   "n": 153,
+   "media": -0.002249618251137729,
+   "lo": -0.007751203412012324,
+   "hi": 0.0032600029524708163
+  },
+  "eceCand": 0.019489619882951857,
+  "eceBase": 0.029433150046334778,
+  "brierBase": 0.5840287885754009,
+  "brierBase2026": 0.6353922244972324
+ },
+ "funciona": true,
+ "forcas": {
+  "SP": {
+   "B": -0.421,
+   "C": -0.446,
+   "D": -0.582,
+   "D que caiu da C": -0.521,
+   "sem série": -0.582
+  },
+  "RJ": {
+   "B": -0.421,
+   "C": -0.446,
+   "D": -0.669,
+   "D que caiu da C": -0.608,
+   "sem série": -0.669
+  },
+  "MG": {
+   "B": -0.421,
+   "C": -0.446,
+   "D": -0.741,
+   "D que caiu da C": -0.68,
+   "sem série": -0.741
+  },
+  "RS": {
+   "B": -0.421,
+   "C": -0.446,
+   "D": -0.712,
+   "D que caiu da C": -0.651,
+   "sem série": -0.712
+  }
+ }
+}

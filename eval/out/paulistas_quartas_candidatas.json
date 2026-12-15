@@ -1,0 +1,627 @@
+{
+ "candidatas": {
+  "B4": {
+   "bonus": [
+    0.111,
+    0.062
+   ],
+   "desconto": -0.132,
+   "r1pre": {
+    "adota": false,
+    "a": false,
+    "b": false,
+    "c": true,
+    "cFrouxa": true,
+    "d": true,
+    "agregado": {
+     "n": 1440,
+     "media": -0.0005445874834818295,
+     "lo": -0.0014113339868850442,
+     "hi": 0.00036278356338936683
+    },
+    "anos": {
+     "2022": -0.003399369946842652,
+     "2023": 0.0026264693901693176,
+     "2024": -0.0014607069506067031,
+     "2025": 0.00011054076437335177
+    },
+    "melhoram": 2,
+    "confirma": {
+     "n": 333,
+     "media": -0.0013413625002817316,
+     "lo": -0.0027024216769485202,
+     "hi": 0.00005858597839302775
+    },
+    "eceCand": 0.032122391310677394,
+    "eceBase": 0.036366534497032164,
+    "brierBase": 0.6163391757743077,
+    "brierBase2026": 0.6518695219214945
+   },
+   "r1": {
+    "adota": false,
+    "a": false,
+    "b": false,
+    "c": true,
+    "cFrouxa": true,
+    "d": true,
+    "agregado": {
+     "n": 1440,
+     "media": -0.00033680577976344606,
+     "lo": -0.0010679634683885592,
+     "hi": 0.0004101963513568974
+    },
+    "anos": {
+     "2022": -0.002092122891507084,
+     "2023": 0.0016714922489466022,
+     "2024": -0.0009395028735653901,
+     "2025": 0.00004427789132172885
+    },
+    "melhoram": 2,
+    "confirma": {
+     "n": 333,
+     "media": -0.0007784958302378726,
+     "lo": -0.001879890325555578,
+     "hi": 0.00033749224432728426
+    },
+    "eceCand": 0.02781427273910363,
+    "eceBase": 0.03143154365231319,
+    "brierBase": 0.6107822228434182,
+    "brierBase2026": 0.6514610763951219
+   },
+   "quartas": {
+    "real": 7,
+    "esperado": 3.99,
+    "faixa90": [
+     1,
+     7
+    ],
+    "adequada": true,
+    "brier": 0.2276,
+    "ptsPorJogo": {
+     "esperado": 0.949,
+     "real": 1.05
+    },
+    "clubes": [
+     {
+      "ano": 2022,
+      "nome": "Santo André",
+      "div": "D",
+      "p": 0.044,
+      "passou": true,
+      "esp": 11.4,
+      "pts": 15
+     },
+     {
+      "ano": 2022,
+      "nome": "Ferroviária",
+      "div": "D",
+      "p": 0.157,
+      "passou": false,
+      "esp": 10.3,
+      "pts": 14
+     },
+     {
+      "ano": 2022,
+      "nome": "Água Santa",
+      "div": "N",
+      "p": 0.158,
+      "passou": false,
+      "esp": 10.7,
+      "pts": 11
+     },
+     {
+      "ano": 2022,
+      "nome": "São Bernardo",
+      "div": "D",
+      "p": 0.153,
+      "passou": true,
+      "esp": 10,
+      "pts": 16
+     },
+     {
+      "ano": 2022,
+      "nome": "Inter de Limeira",
+      "div": "D",
+      "p": 0.143,
+      "passou": false,
+      "esp": 10.5,
+      "pts": 14
+     },
+     {
+      "ano": 2023,
+      "nome": "Inter de Limeira",
+      "div": "D",
+      "p": 0.109,
+      "passou": false,
+      "esp": 13,
+      "pts": 11
+     },
+     {
+      "ano": 2023,
+      "nome": "Portuguesa-SP",
+      "div": "N",
+      "p": 0.212,
+      "passou": false,
+      "esp": 12.7,
+      "pts": 10
+     },
+     {
+      "ano": 2023,
+      "nome": "Santo André",
+      "div": "D",
+      "p": 0.211,
+      "passou": false,
+      "esp": 12.7,
+      "pts": 14
+     },
+     {
+      "ano": 2023,
+      "nome": "São Bento",
+      "div": "N",
+      "p": 0.268,
+      "passou": false,
+      "esp": 12.4,
+      "pts": 10
+     },
+     {
+      "ano": 2023,
+      "nome": "Água Santa",
+      "div": "N",
+      "p": 0.207,
+      "passou": true,
+      "esp": 12.4,
+      "pts": 23
+     },
+     {
+      "ano": 2023,
+      "nome": "Ferroviária",
+      "div": "D",
+      "p": 0.277,
+      "passou": false,
+      "esp": 12.5,
+      "pts": 9
+     },
+     {
+      "ano": 2024,
+      "nome": "Água Santa",
+      "div": "D",
+      "p": 0.085,
+      "passou": false,
+      "esp": 10.5,
+      "pts": 15
+     },
+     {
+      "ano": 2024,
+      "nome": "Santo André",
+      "div": "D",
+      "p": 0.188,
+      "passou": false,
+      "esp": 10.5,
+      "pts": 8
+     },
+     {
+      "ano": 2024,
+      "nome": "Inter de Limeira",
+      "div": "D",
+      "p": 0.054,
+      "passou": true,
+      "esp": 11.3,
+      "pts": 17
+     },
+     {
+      "ano": 2024,
+      "nome": "Portuguesa-SP",
+      "div": "N",
+      "p": 0.192,
+      "passou": true,
+      "esp": 10.4,
+      "pts": 10
+     },
+     {
+      "ano": 2025,
+      "nome": "Velo Clube",
+      "div": "N",
+      "p": 0.113,
+      "passou": false,
+      "esp": 11.6,
+      "pts": 13
+     },
+     {
+      "ano": 2025,
+      "nome": "Noroeste",
+      "div": "N",
+      "p": 0.185,
+      "passou": false,
+      "esp": 10.9,
+      "pts": 8
+     },
+     {
+      "ano": 2025,
+      "nome": "Portuguesa-SP",
+      "div": "D",
+      "p": 0.071,
+      "passou": false,
+      "esp": 11,
+      "pts": 13
+     },
+     {
+      "ano": 2025,
+      "nome": "Água Santa",
+      "div": "D",
+      "p": 0.172,
+      "passou": false,
+      "esp": 10.9,
+      "pts": 7
+     },
+     {
+      "ano": 2025,
+      "nome": "Inter de Limeira",
+      "div": "D",
+      "p": 0.066,
+      "passou": false,
+      "esp": 11.3,
+      "pts": 7
+     },
+     {
+      "ano": 2026,
+      "nome": "Capivariano",
+      "div": "N",
+      "p": 0.217,
+      "passou": true,
+      "esp": 8.2,
+      "pts": 13
+     },
+     {
+      "ano": 2026,
+      "nome": "Primavera-SP",
+      "div": "N",
+      "p": 0.218,
+      "passou": false,
+      "esp": 8.1,
+      "pts": 8
+     },
+     {
+      "ano": 2026,
+      "nome": "Portuguesa-SP",
+      "div": "D",
+      "p": 0.153,
+      "passou": true,
+      "esp": 7.4,
+      "pts": 15
+     },
+     {
+      "ano": 2026,
+      "nome": "Velo Clube",
+      "div": "D",
+      "p": 0.14,
+      "passou": false,
+      "esp": 7.2,
+      "pts": 5
+     },
+     {
+      "ano": 2026,
+      "nome": "Noroeste",
+      "div": "D",
+      "p": 0.195,
+      "passou": false,
+      "esp": 7.9,
+      "pts": 8
+     }
+    ]
+   },
+   "passa": false
+  },
+  "BSP": {
+   "bonus": [
+    0.025,
+    0.059
+   ],
+   "desconto": -0.168,
+   "r1pre": {
+    "adota": false,
+    "a": false,
+    "b": true,
+    "c": true,
+    "cFrouxa": true,
+    "d": true,
+    "agregado": {
+     "n": 750,
+     "media": -0.00032981526125874734,
+     "lo": -0.0015608511358385486,
+     "hi": 0.0009196639103035738
+    },
+    "anos": {
+     "2022": -0.002806001159318091,
+     "2023": 0.0032938679831959294,
+     "2024": -0.0007983363215104118,
+     "2025": -0.0011791154642539626
+    },
+    "melhoram": 3,
+    "confirma": {
+     "n": 180,
+     "media": -0.001592899528222314,
+     "lo": -0.0038643329076627803,
+     "hi": 0.0005909512747772728
+    },
+    "eceCand": 0.03921001898306765,
+    "eceBase": 0.04291079731108945,
+    "brierBase": 0.6460647319972959,
+    "brierBase2026": 0.6658752247321198
+   },
+   "r1": {
+    "adota": false,
+    "a": false,
+    "b": true,
+    "c": true,
+    "cFrouxa": true,
+    "d": true,
+    "agregado": {
+     "n": 750,
+     "media": -0.0002813879109671722,
+     "lo": -0.0012451688580794864,
+     "hi": 0.0006856986213239912
+    },
+    "anos": {
+     "2022": -0.0019347346418750768,
+     "2023": 0.0017489030738403577,
+     "2024": -0.00043997109504215903,
+     "2025": -0.0005788514369196064
+    },
+    "melhoram": 3,
+    "confirma": {
+     "n": 180,
+     "media": -0.0008585939019517548,
+     "lo": -0.002557585029532104,
+     "hi": 0.0007850266631196995
+    },
+    "eceCand": 0.0400093791728588,
+    "eceBase": 0.04098247512798922,
+    "brierBase": 0.6417665232976728,
+    "brierBase2026": 0.661498207225514
+   },
+   "quartas": {
+    "real": 7,
+    "esperado": 4.07,
+    "faixa90": [
+     2,
+     7
+    ],
+    "adequada": true,
+    "brier": 0.2291,
+    "ptsPorJogo": {
+     "esperado": 0.955,
+     "real": 1.05
+    },
+    "clubes": [
+     {
+      "ano": 2022,
+      "nome": "Santo André",
+      "div": "D",
+      "p": 0.046,
+      "passou": true,
+      "esp": 11.4,
+      "pts": 15
+     },
+     {
+      "ano": 2022,
+      "nome": "Ferroviária",
+      "div": "D",
+      "p": 0.154,
+      "passou": false,
+      "esp": 10.3,
+      "pts": 14
+     },
+     {
+      "ano": 2022,
+      "nome": "Água Santa",
+      "div": "N",
+      "p": 0.154,
+      "passou": false,
+      "esp": 10.7,
+      "pts": 11
+     },
+     {
+      "ano": 2022,
+      "nome": "São Bernardo",
+      "div": "D",
+      "p": 0.151,
+      "passou": true,
+      "esp": 10,
+      "pts": 16
+     },
+     {
+      "ano": 2022,
+      "nome": "Inter de Limeira",
+      "div": "D",
+      "p": 0.14,
+      "passou": false,
+      "esp": 10.5,
+      "pts": 14
+     },
+     {
+      "ano": 2023,
+      "nome": "Inter de Limeira",
+      "div": "D",
+      "p": 0.118,
+      "passou": false,
+      "esp": 13,
+      "pts": 11
+     },
+     {
+      "ano": 2023,
+      "nome": "Portuguesa-SP",
+      "div": "N",
+      "p": 0.215,
+      "passou": false,
+      "esp": 12.8,
+      "pts": 10
+     },
+     {
+      "ano": 2023,
+      "nome": "Santo André",
+      "div": "D",
+      "p": 0.213,
+      "passou": false,
+      "esp": 12.8,
+      "pts": 14
+     },
+     {
+      "ano": 2023,
+      "nome": "São Bento",
+      "div": "N",
+      "p": 0.271,
+      "passou": false,
+      "esp": 12.5,
+      "pts": 10
+     },
+     {
+      "ano": 2023,
+      "nome": "Água Santa",
+      "div": "N",
+      "p": 0.207,
+      "passou": true,
+      "esp": 12.5,
+      "pts": 23
+     },
+     {
+      "ano": 2023,
+      "nome": "Ferroviária",
+      "div": "D",
+      "p": 0.278,
+      "passou": false,
+      "esp": 12.5,
+      "pts": 9
+     },
+     {
+      "ano": 2024,
+      "nome": "Água Santa",
+      "div": "D",
+      "p": 0.076,
+      "passou": false,
+      "esp": 10.4,
+      "pts": 15
+     },
+     {
+      "ano": 2024,
+      "nome": "Santo André",
+      "div": "D",
+      "p": 0.181,
+      "passou": false,
+      "esp": 10.3,
+      "pts": 8
+     },
+     {
+      "ano": 2024,
+      "nome": "Inter de Limeira",
+      "div": "D",
+      "p": 0.051,
+      "passou": true,
+      "esp": 11.2,
+      "pts": 17
+     },
+     {
+      "ano": 2024,
+      "nome": "Portuguesa-SP",
+      "div": "N",
+      "p": 0.181,
+      "passou": true,
+      "esp": 10.3,
+      "pts": 10
+     },
+     {
+      "ano": 2025,
+      "nome": "Velo Clube",
+      "div": "N",
+      "p": 0.139,
+      "passou": false,
+      "esp": 11.9,
+      "pts": 13
+     },
+     {
+      "ano": 2025,
+      "nome": "Noroeste",
+      "div": "N",
+      "p": 0.203,
+      "passou": false,
+      "esp": 11.3,
+      "pts": 8
+     },
+     {
+      "ano": 2025,
+      "nome": "Portuguesa-SP",
+      "div": "D",
+      "p": 0.082,
+      "passou": false,
+      "esp": 11.3,
+      "pts": 13
+     },
+     {
+      "ano": 2025,
+      "nome": "Água Santa",
+      "div": "D",
+      "p": 0.19,
+      "passou": false,
+      "esp": 11.2,
+      "pts": 7
+     },
+     {
+      "ano": 2025,
+      "nome": "Inter de Limeira",
+      "div": "D",
+      "p": 0.081,
+      "passou": false,
+      "esp": 11.7,
+      "pts": 7
+     },
+     {
+      "ano": 2026,
+      "nome": "Capivariano",
+      "div": "N",
+      "p": 0.219,
+      "passou": true,
+      "esp": 8.2,
+      "pts": 13
+     },
+     {
+      "ano": 2026,
+      "nome": "Primavera-SP",
+      "div": "N",
+      "p": 0.22,
+      "passou": false,
+      "esp": 8.1,
+      "pts": 8
+     },
+     {
+      "ano": 2026,
+      "nome": "Portuguesa-SP",
+      "div": "D",
+      "p": 0.158,
+      "passou": true,
+      "esp": 7.4,
+      "pts": 15
+     },
+     {
+      "ano": 2026,
+      "nome": "Velo Clube",
+      "div": "D",
+      "p": 0.143,
+      "passou": false,
+      "esp": 7.2,
+      "pts": 5
+     },
+     {
+      "ano": 2026,
+      "nome": "Noroeste",
+      "div": "D",
+      "p": 0.194,
+      "passou": false,
+      "esp": 7.9,
+      "pts": 8
+     }
+    ]
+   },
+   "passa": false
+  }
+ },
+ "vai": null
+}

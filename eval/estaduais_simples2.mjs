@@ -57,9 +57,9 @@ const V0 = { ...DESENHO, spA: true, flaPal: true };
 
 // Um modelo: o sem série no degrau da Série D ou não, e os grupos de bônus { 'UF|div': nome }.
 const modelo = (nEqD, grupos = {}, semDesconto = false) => ({ nEqD, grupos, ...(semDesconto ? { semDesconto } : {}) });
-const vDe = m => { const nomes = [...new Set(Object.values(m.grupos))]; return { ...V0, ...(m.semDesconto ? { spA: false } : {}), ...(m.semEstado ? { uf: false } : {}), ...(m.estDN ? { estDN: true } : {}), ...(m.nEqD ? { nEqD: true } : {}), ...(nomes.length ? { bonus: Object.fromEntries(Object.entries(m.grupos).map(([k, g]) => [k, nomes.indexOf(g)])) } : {}) }; };
+const vDe = m => { const nomes = [...new Set(Object.values(m.grupos))]; return { ...V0, ...(m.semDesconto ? { spA: false } : {}), ...(m.semEstado ? { uf: false } : {}), ...(m.estDN ? { estDN: m.estDN } : {}), ...(m.nEqD ? { nEqD: true } : {}), ...(nomes.length ? { bonus: Object.fromEntries(Object.entries(m.grupos).map(([k, g]) => [k, nomes.indexOf(g)])) } : {}) }; };
 const comGrupos = (m, f) => { const g = { ...m.grupos }; f(g); return { ...m, grupos: g }; };
-const nomeDe = m => `${m.nEqD ? 'W' : 'S'}${Object.keys(m.grupos).length ? ' + ' + [...new Set(Object.values(m.grupos))].join(', ') : ''}${m.semDesconto ? ' sem desconto' : ''}${m.semEstado ? ' sem estado' : ''}${m.estDN ? ' + bônus D e sem série só nos estaduais' : ''}`;
+const nomeDe = m => `${m.nEqD ? 'W' : 'S'}${Object.keys(m.grupos).length ? ' + ' + [...new Set(Object.values(m.grupos))].join(', ') : ''}${m.semDesconto ? ' sem desconto' : ''}${m.semEstado ? ' sem estado' : ''}${m.estDN ? ` + bônus D e sem série só nos estaduais${m.estDN === true ? '' : ` (${m.estDN})`}` : ''}${m.intUF ? ` + estado inteiro em ${Object.keys(m.intUF).join(', ')}` : ''}${m.ufEst ? ` + estado inteiro dentro do estadual (${m.ufEst === true ? 'os quatro' : m.ufEst})` : ''}`;
 // a forma do clube num modelo (o que muda de um modelo a outro): o grupo dele e o sem série no degrau da D
 const forma = (m, sit) => `${m.grupos[`${sit.uf}|${sit.div}`] || ''}|${m.nEqD && sit.div === 'N' ? 'N=D' : ''}`;
 
@@ -67,20 +67,28 @@ const memoFit = {};
 const ajuste = (anos, m) => { const v = vDe(m), k = anos.join() + JSON.stringify(v); return (memoFit[k] ||= { v, ...ajustarSementes(anos, v, { extras: EXTRAS, sit: sitDe, lam: LAM }) }); };
 
 // Replay de um ano com o modelo ajustado nos outros anos de 2022–2025.
-function preverJ(ano, m) {
+// pre = true: pré-temporada (nenhum jogo mexe na força; a previsão de cada jogo é a de 1º de janeiro)
+function preverJ(ano, m, pre = false) {
   const f = ajuste(treino(ano), m), b = f.b, v = f.v;
   const jogos = [...B.jogos.filter(g => g.ano === ano).map(g => ({ ...g, ord: 1 })), ...PA.jogos.filter(g => g.ano === ano).map(g => ({ ...g, ord: 0 })), ...E.jogos.filter(g => g.ano === ano).map(g => ({ ...g, ord: 0 }))].sort((a, z) => a.data.localeCompare(z.data) || a.ord - z.ord);
   const clubes = [...new Set(jogos.flatMap(g => [g.casa, g.fora]))];
-  const forca = forcaSimetrica(Object.fromEntries(clubes.map(c => [c, rhoDe(sitDe(c, ano), v, b, INTENSIDADE)])));
+  // m.intUF = { UF: k }: o efeito do estado desse estado entra com intensidade k (no lugar da metade)
+  const extraUF = s => (m.intUF && ['D', 'N'].includes(s.div) && m.intUF[s.uf] !== undefined ? (m.intUF[s.uf] - INTENSIDADE.uf) * b[COL.uf[s.uf]] : 0);
+  const forca = forcaSimetrica(Object.fromEntries(clubes.map(c => { const s = sitDe(c, ano); return [c, rhoDe(s, v, b, INTENSIDADE) + extraUF(s)]; })));
   const Kn = Object.fromEntries(SERIES.map(s => [s, normalizadores(clubes.filter(c => B.divisao(c, ano) === s), forca)]));
   const cb = contextoDe(b, 'CB'), muS = b[COL.mu.SP], hS = b[COL.mando.SP], dS = b[COL.spA];
-  const eDN = v.estDN ? b[COL.estDN] : 0, ehDN = (c, a) => (['D', 'N'].includes(sitDe(c, a).div) ? 1 : 0);
-  const ctxEst = g => { const a = dS * (ehA(g.casa, ano) - ehA(g.fora, ano)) + eDN * (ehDN(g.casa, ano) - ehDN(g.fora, ano)), mc = Math.exp(muS + hS + a), mf = Math.exp(muS - a); return { total: mc + mf, pesoCasa: mc / (mc + mf) }; };
-  return replay(jogos, forca, g => (UFS4.includes(g.comp) ? ctxEst(g) : g.comp === 'CB' ? { ...cb, w: 1 } : { ...LIGA[g.comp], ...Kn[g.comp], w: 1 }));
+  const eDN = v.estDN ? b[COL.estDN] : 0, ehDN = (c, a) => { const x = sitDe(c, a); return ['D', 'N'].includes(x.div) && (v.estDN === true || x.uf === v.estDN) ? 1 : 0; };
+  // m.ufEst = 'SP' ou true (os quatro): dentro do estadual, o efeito do estado do clube da Série D ou sem série entra inteiro
+  const metadeEst = c => { if (!m.ufEst) return 0; const x = sitDe(c, ano); return ['D', 'N'].includes(x.div) && (m.ufEst === true ? UFS4.includes(x.uf) : x.uf === m.ufEst) && COL.uf[x.uf] !== undefined ? (1 - INTENSIDADE.uf) * b[COL.uf[x.uf]] : 0; };
+  const ctxEst = g => { const a = dS * (ehA(g.casa, ano) - ehA(g.fora, ano)) + eDN * (ehDN(g.casa, ano) - ehDN(g.fora, ano)) + metadeEst(g.casa) - metadeEst(g.fora), mc = Math.exp(muS + hS + a), mf = Math.exp(muS - a); return { total: mc + mf, pesoCasa: mc / (mc + mf) }; };
+  const ctx = g => (UFS4.includes(g.comp) ? ctxEst(g) : g.comp === 'CB' ? { ...cb, w: 1 } : { ...LIGA[g.comp], ...Kn[g.comp], w: 1 });
+  return replay(jogos, forca, pre ? g => ({ ...ctx(g), w: 0, wCasa: 0, wFora: 0 }) : ctx);
 }
 const memoR = {};
 export { modelo, ajuste, preverJ };
 export const R = m => (memoR[JSON.stringify(m)] ||= Object.fromEntries(TODOS.map(a => [a, preverJ(a, m)])));
+const memoP = {};
+export const Rpre = m => (memoP[JSON.stringify(m)] ||= Object.fromEntries(TODOS.map(a => [a, preverJ(a, m, true)])));
 
 // onde age: os jogos de algum clube cuja forma muda entre os dois modelos
 const ondeAge = (m1, m2) => x => [x.jogo.casa, x.jogo.fora].some(c => { const s = sitDe(c, x.jogo.ano); return forma(m1, s) !== forma(m2, s); });

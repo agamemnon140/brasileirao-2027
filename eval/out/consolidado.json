@@ -451,6 +451,9 @@
    "idaElastica": {
     "gols": 0.945
    }
+  },
+  "estadual": {
+   "estadoInteiro": true
   }
  }
 }

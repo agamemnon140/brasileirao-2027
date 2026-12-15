@@ -1,0 +1,30 @@
+
+W: D ou sem série no mata-mata principal, 2022–2026, os três: 15 reais; esperado 16 (90%: 13 a 20) → adequada · Brier 0.1011 · pontos por jogo na 1ª fase: esperado 1.03, real 1.06
+  RJ: 4 reais, esperado 4.7 (90%: 3 a 7) · Brier 0.0807 · pontos por jogo 0.99 × 1.08 reais (35 clubes-ano)
+  MG: 4 reais, esperado 3.5 (90%: 1 a 6) · Brier 0.09 · pontos por jogo 1.07 × 1.12 reais (37 clubes-ano)
+  RS: 7 reais, esperado 7.7 (90%: 6 a 10) · Brier 0.135 · pontos por jogo 1.04 × 0.98 reais (33 clubes-ano)
+
+IE4: D ou sem série no mata-mata principal, 2022–2026, os três: 15 reais; esperado 18 (90%: 14 a 22) → adequada · Brier 0.0997 · pontos por jogo na 1ª fase: esperado 1.06, real 1.06
+  RJ: 4 reais, esperado 5.5 (90%: 4 a 8) · Brier 0.0818 · pontos por jogo 1.03 × 1.08 reais (35 clubes-ano)
+  MG: 4 reais, esperado 3.9 (90%: 2 a 6) · Brier 0.0892 · pontos por jogo 1.08 × 1.12 reais (37 clubes-ano)
+  RS: 7 reais, esperado 8.6 (90%: 6 a 11) · Brier 0.1303 · pontos por jogo 1.08 × 0.98 reais (33 clubes-ano)
+
+antes (E3): D ou sem série no mata-mata principal, 2022–2026, os três: 15 reais; esperado 18 (90%: 14 a 22) → adequada · Brier 0.1019 · pontos por jogo na 1ª fase: esperado 1.06, real 1.06
+  RJ: 4 reais, esperado 5.2 (90%: 3 a 7) · Brier 0.0792 · pontos por jogo 1.02 × 1.08 reais (35 clubes-ano)
+  MG: 4 reais, esperado 4.9 (90%: 2 a 8) · Brier 0.098 · pontos por jogo 1.12 × 1.12 reais (37 clubes-ano)
+  RS: 7 reais, esperado 7.9 (90%: 6 a 10) · Brier 0.1304 · pontos por jogo 1.05 × 0.98 reais (33 clubes-ano)
+
+Formatos lidos: RJ 2022: semis, 4 vagas, tabela única · RJ 2023: semis, 4 vagas, tabela única · RJ 2024: semis, 4 vagas, tabela única · RJ 2025: semis, 4 vagas, tabela única · RJ 2026: quartas, 8 vagas, 2 grupos · MG 2022: semis, 4 vagas, tabela única · MG 2023: semis, 4 vagas, 3 grupos · MG 2024: semis, 4 vagas, 3 grupos · MG 2025: semis, 4 vagas, 3 grupos · MG 2026: semis, 4 vagas, 3 grupos · RS 2022: semis, 4 vagas, tabela única · RS 2023: semis, 4 vagas, tabela única · RS 2024: quartas, 8 vagas, tabela única · RS 2025: semis, 4 vagas, 3 grupos · RS 2026: quartas, 8 vagas, 2 grupos
+
+IE4 × W, pré-temporada, jogos de Carioca, Mineiro e Gaúcho com clube da D ou sem série: 2022–25 −0.0015 [−0.0045; +0.0015] n=690 · anos 3/4 (−0.0062 +0.0026 −0.0007 −0.0013) · 2026 −0.0022 [−0.0078; +0.0033] n=153 · calib 2.94→1.95 pp · não adota (falha a)
+   RJ: 2022–25 −0.0047 [−0.0107; +0.0013] n=248 · anos 3/4 (−0.0051 +0.0045 −0.0071 −0.0106) · 2026 −0.0062 [−0.0199; +0.0063] n=51 · calib 3.20→1.74 pp · não adota (falha a)
+   MG: 2022–25 +0.0030 [−0.0009; +0.0070] n=218 · anos 2/4 (−0.0025 +0.0018 +0.0145 −0.0003) · 2026 −0.0021 [−0.0060; +0.0016] n=51 · calib 3.79→3.14 pp · não adota (falha a, falha b)
+   RS: 2022–25 −0.0023 [−0.0078; +0.0030] n=224 · anos 2/4 (−0.0124 +0.0013 −0.0075 +0.0075) · 2026 +0.0015 [−0.0084; +0.0111] n=51 · calib 4.53→4.96 pp · não adota (falha a, falha b, falha c)
+
+IE4 nos outros estaduais: funciona pela régua
+
+Força de partida dentro do estadual com IE4 (estado inteiro para D e sem série):
+  SP: B -0.421 · C -0.446 · D -0.582 · D que caiu da C -0.521 · sem série -0.582 → a D fica abaixo da C (folga 0.075)
+  RJ: B -0.421 · C -0.446 · D -0.669 · D que caiu da C -0.608 · sem série -0.669 → a D fica abaixo da C (folga 0.162)
+  MG: B -0.421 · C -0.446 · D -0.741 · D que caiu da C -0.68 · sem série -0.741 → a D fica abaixo da C (folga 0.234)
+  RS: B -0.421 · C -0.446 · D -0.712 · D que caiu da C -0.651 · sem série -0.712 → a D fica abaixo da C (folga 0.205)

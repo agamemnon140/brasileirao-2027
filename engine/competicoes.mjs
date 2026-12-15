@@ -5,7 +5,7 @@
 // (no "e se") chamam as mesmas funções. Uma competição é um objeto de dados
 // (data/2027/competicoes.json):
 //   { id, nome, grupo, tipo: 'liga'|'estadual', formato, times, turnos: 1|2,
-//     tabela: null | [{casa, fora, rodada, data}], gols: {total, pesoCasa, descontoSerieA},
+//     tabela: null | [{casa, fora, rodada, data}], gols: {total, pesoCasa, descontoSerieA, metadeDoEstado},
 //     desempate: 'cbf'|'sorteio', zonas: [{id, rotulo, de, ate, tom}], fases, premissas }
 // Tipo 'copa' (Copa do Brasil, Libertadores, Sul-Americana, Supercopa e Recopa) e a Série D,
 // com grupos e mata-mata, têm os formatos em engine/copas.mjs; aqui ficam o estado e o Monte Carlo.
@@ -80,8 +80,13 @@ function paresIdaVolta(comp, jogos) {
   for (const v of Object.values(grupos)) if (v.length === 2) { const [a, b] = [...v].sort((x, y) => String(jogos[x].data).localeCompare(String(jogos[y].data))); out[a] = { tipo: 'ida' }; out[b] = { tipo: 'volta', ida: a }; }
   return out;
 }
+// Dentro do estadual (não é força do clube, entra no jogo): o desconto do clube da Série A
+// (premissa do dono, 15/12/2026) e, desde 15/12/2026 (IE4, eval/paulistas_intensidade.mjs), a outra
+// metade do efeito do estado para o clube da Série D e o sem série: no nacional o estado entra pela
+// metade; dentro do estadual, inteiro.
+export const ajusteNoEstadual = (comp, serie) => (comp.gols.descontoSerieA || 0) * (serie === 'A' ? 1 : 0) + (comp.gols.metadeDoEstado || 0) * (serie === 'D' || !serie ? 1 : 0);
 function contextoBase(comp, estado, casa, fora, jogo) {
-  const { total, pesoCasa, descontoSerieA = 0 } = comp.gols;
+  const { total, pesoCasa } = comp.gols;
   if (comp.tipo === 'liga') return { total, pesoCasa, Ka: estado.K[comp.id].Ka, Kd: estado.K[comp.id].Kd, w: 1 };
   if (comp.tipo === 'copa') {
     // copa: sem normalizador; final em campo neutro divide os gols ao meio; nas continentais
@@ -92,7 +97,7 @@ function contextoBase(comp, estado, casa, fora, jogo) {
     const mc = total * pesoCasa * Math.exp(A.porKm * s), mf = total * (1 - pesoCasa) / Math.exp(A.porKm * s);
     return { total: mc + mf, pesoCasa: mc / (mc + mf), w: 1 };
   }
-  const a = descontoSerieA * ((estado.serie[casa] === 'A' ? 1 : 0) - (estado.serie[fora] === 'A' ? 1 : 0));
+  const a = ajusteNoEstadual(comp, estado.serie[casa]) - ajusteNoEstadual(comp, estado.serie[fora]);
   const mc = total * pesoCasa * Math.exp(a), mf = total * (1 - pesoCasa) * Math.exp(-a);
   return { total: mc + mf, pesoCasa: mc / (mc + mf), w: 1 };
 }
@@ -141,16 +146,18 @@ export function preparar(comp, estado, cfg = CFG_MODELO, reais = []) {
   if (comp.tipo === 'copa') return prepararCopa(comp, estado, cfg, reais.filter(g => g.gc !== null && g.gf !== null));
   const { times } = comp, n = times.length, idx = Object.fromEntries(times.map((t, i) => [t, i])), K = estado.K[comp.id];
   const at0 = Float64Array.from(times, t => estado.forca.atk[t] / K.Ka), df0 = Float64Array.from(times, t => estado.forca.def[t] / K.Kd);
-  const { total, pesoCasa, descontoSerieA = 0 } = comp.gols;
+  const { total, pesoCasa } = comp.gols;
   let gols, neutro = null;
   if (comp.tipo === 'liga') gols = { mc: total * pesoCasa, mf: total * (1 - pesoCasa) };
   else {
-    const eA = times.map(t => (estado.serie[t] === 'A' ? 1 : 0)), esc = K.Ka * K.Kd, mc0 = total * pesoCasa * esc, mf0 = total * (1 - pesoCasa) * esc;
-    const dentro = { mc: mc0, mf: mf0 }, cima = { mc: mc0 * Math.exp(descontoSerieA), mf: mf0 * Math.exp(-descontoSerieA) }, baixo = { mc: mc0 * Math.exp(-descontoSerieA), mf: mf0 * Math.exp(descontoSerieA) };
-    gols = descontoSerieA ? (c, f) => (eA[c] === eA[f] ? dentro : eA[c] ? cima : baixo) : dentro;
-    // campo neutro (a final do Carioca): metade dos gols para cada lado, com o mesmo desconto
-    const mn = total * 0.5 * esc, nDentro = { mc: mn, mf: mn }, nCima = { mc: mn * Math.exp(descontoSerieA), mf: mn * Math.exp(-descontoSerieA) }, nBaixo = { mc: mn * Math.exp(-descontoSerieA), mf: mn * Math.exp(descontoSerieA) };
-    neutro = descontoSerieA ? (c, f) => (eA[c] === eA[f] ? nDentro : eA[c] ? nCima : nBaixo) : nDentro;
+    // o ajuste de cada clube dentro do estadual (ajusteNoEstadual), numa tabela por par de clubes
+    const aj = times.map(t => ajusteNoEstadual(comp, estado.serie[t])), esc = K.Ka * K.Kd, mc0 = total * pesoCasa * esc, mf0 = total * (1 - pesoCasa) * esc;
+    const tabelaDePares = (mc, mf) => { const T = new Array(n * n); for (let c = 0; c < n; c++) for (let f = 0; f < n; f++) { const a = aj[c] - aj[f]; T[c * n + f] = { mc: mc * Math.exp(a), mf: mf * Math.exp(-a) }; } return (c, f) => T[c * n + f]; };
+    const algum = aj.some(x => x !== aj[0]);
+    gols = algum ? tabelaDePares(mc0, mf0) : { mc: mc0, mf: mf0 };
+    // campo neutro (a final do Carioca): metade dos gols para cada lado, com o mesmo ajuste
+    const mn = total * 0.5 * esc;
+    neutro = algum ? tabelaDePares(mn, mn) : { mc: mn, mf: mn };
   }
   let jogos = null, pares = null;
   if (comp.tabela) jogos = comp.tabela.map(j => ({ c: idx[j.casa], f: idx[j.fora], r: j.rodada, data: j.data || null }));

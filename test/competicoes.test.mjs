@@ -100,10 +100,14 @@ test('desconto do clube de Série A vale só dentro do Paulistão e só contra q
   const base = contextoDoJogo(C.A1, estado, 'Palmeiras', 'Santos'), d = P.descontoSerieANoPaulistao, { total: T, pesoCasa: H } = P.paulistao;
   perto(base.total, T, 'entre dois da Série A'); perto(base.pesoCasa, H, 'entre dois da Série A');
   perto(contextoDoJogo(C.A1, estado, 'Juventus', 'Noroeste').total, T, 'entre dois de fora da Série A');
-  const casaA = contextoDoJogo(C.A1, estado, 'Palmeiras', 'Juventus'), foraA = contextoDoJogo(C.A1, estado, 'Juventus', 'Palmeiras');
-  perto(casaA.total * casaA.pesoCasa, T * H * Math.exp(d), 'Série A em casa: menos gols marcados');
-  perto(casaA.total * (1 - casaA.pesoCasa), T * (1 - H) * Math.exp(-d), 'Série A em casa: mais gols sofridos');
-  perto(foraA.total * foraA.pesoCasa, T * H * Math.exp(-d), 'Série A fora');
+  // contra um sem série, o desconto da Série A e (IE4) a outra metade do estado do sem série
+  const e = P.estado.SP, casaA = contextoDoJogo(C.A1, estado, 'Palmeiras', 'Juventus'), foraA = contextoDoJogo(C.A1, estado, 'Juventus', 'Palmeiras');
+  perto(casaA.total * casaA.pesoCasa, T * H * Math.exp(d - e), 'Série A em casa: menos gols marcados');
+  perto(casaA.total * (1 - casaA.pesoCasa), T * (1 - H) * Math.exp(-(d - e)), 'Série A em casa: mais gols sofridos');
+  perto(foraA.total * foraA.pesoCasa, T * H * Math.exp(e - d), 'Série A fora');
+  // contra um da Série C, só a metade do estado (a C não leva estado); entre dois da Série B, nada
+  const dc = contextoDoJogo(C.A1, estado, 'Portuguesa-SP', 'Guarani'); perto(dc.total * dc.pesoCasa, T * H * Math.exp(e), 'Série D × Série C');
+  perto(contextoDoJogo(C.A1, estado, 'Botafogo-SP', 'Ferroviária').pesoCasa, H, 'entre dois da Série B');
   assert.equal(casaA.Ka, undefined, 'estadual sem normalizador, como nos backtests');
   const liga = contextoDoJogo(C.A, estado, 'Palmeiras', 'Santos');
   assert.deepEqual([liga.total, liga.pesoCasa, liga.w], [2.46, 0.6, 1]); assert.ok(liga.Ka > 0.9 && liga.Ka < 1.1);

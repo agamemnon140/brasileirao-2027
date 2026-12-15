@@ -1,0 +1,18 @@
+antes × W, pré-temporada, jogos de estadual com D ou sem série: 2022–25 −0.0015 [−0.0047; +0.0016] n=1440 · anos 2/4 (−0.0098 +0.0039 +0.0011 −0.0009) · 2026 −0.0060 [−0.0128; +0.0007] n=333 · calib 3.64→2.48 pp · não adota (falha a, falha b)
+antes × W, pré-temporada, só Paulistão: 2022–25 −0.0030 [−0.0074; +0.0013] n=750 · anos 3/4 (−0.0134 +0.0039 −0.0023 −0.0004) · 2026 −0.0078 [−0.0177; +0.0022] n=180 · calib 4.29→3.06 pp · não adota (falha a)
+
+B4: clubes da Série D ou sem série nas quartas, 2022–2026: 7 reais; esperado 4.0 (90%: 1 a 7) → adequada · Brier 0.2276 · pontos por jogo na 1ª fase: esperado 0.95, real 1.05
+
+B4: bônus 0.111 ± 0.062 · desconto da Série A -0.132 · degrau da D -0.880
+  (1) B4 × W, pré-temporada: 2022–25 −0.0005 [−0.0014; +0.0004] n=1440 · anos 2/4 (−0.0034 +0.0026 −0.0015 +0.0001) · 2026 −0.0013 [−0.0027; +0.0001] n=333 · calib 3.64→3.21 pp · não adota (falha a, falha b)
+  (3) B4 × W, força que se atualiza: 2022–25 −0.0003 [−0.0011; +0.0004] n=1440 · anos 2/4 (−0.0021 +0.0017 −0.0009 +0.0000) · 2026 −0.0008 [−0.0019; +0.0003] n=333 · calib 3.14→2.78 pp · não adota (falha a, falha b)
+  (2) quartas: 7 reais, esperado 3.99 (90%: 1 a 7) → adequada · Brier 0.2276 · pontos por jogo 0.949 × 1.05 reais
+
+BSP: clubes da Série D ou sem série nas quartas, 2022–2026: 7 reais; esperado 4.1 (90%: 2 a 7) → adequada · Brier 0.2291 · pontos por jogo na 1ª fase: esperado 0.95, real 1.05
+
+BSP: bônus 0.025 ± 0.059 · desconto da Série A -0.168 · degrau da D -0.844
+  (1) BSP × W, pré-temporada: 2022–25 −0.0003 [−0.0016; +0.0009] n=750 · anos 3/4 (−0.0028 +0.0033 −0.0008 −0.0012) · 2026 −0.0016 [−0.0039; +0.0006] n=180 · calib 4.29→3.92 pp · não adota (falha a)
+  (3) BSP × W, força que se atualiza: 2022–25 −0.0003 [−0.0012; +0.0007] n=750 · anos 3/4 (−0.0019 +0.0017 −0.0004 −0.0006) · 2026 −0.0009 [−0.0026; +0.0008] n=180 · calib 4.10→4.00 pp · não adota (falha a)
+  (2) quartas: 7 reais, esperado 4.07 (90%: 2 a 7) → adequada · Brier 0.2291 · pontos por jogo 0.955 × 1.05 reais
+
+Vai ao dono: nenhuma candidata passou; a escolha é entre W e o de antes
