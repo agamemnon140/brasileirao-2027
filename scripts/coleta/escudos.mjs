@@ -534,7 +534,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   try { br = await commonsBrasil(Object.fromEntries(Object.keys(cbf.out).map(t => [t, { uf: pl.ufs[t], nomeCbf: pl.cbf[t]?.nomeCbf }]))); }
   catch (e) { console.log(`::warning::Commons dos brasileiros: ${e.message}; ficam os da CBF`); }
   console.log(`Lidos: CBF ${Object.keys(cbf.out).length} (${Object.keys(br).length} também no Commons), Wikidata ${Object.keys(wd.out).length}. Conferindo as imagens…`);
-  const guardado = so ? ler('data/2027/escudos.json') : { escudos: {}, sem: {} }, fora = o => Object.fromEntries(Object.entries(o).filter(([t]) => !so || !so.includes(t)));
+  const guardado = so ? ler('data/2027/escudos.json') : { escudos: {}, sem: {} }, valem = alvos(), fora = o => Object.fromEntries(Object.entries(o).filter(([t]) => valem[t] && !so?.includes(t))); // clube que saiu dos dados sai daqui
   const escudos = fora(guardado.escudos), naoConferidos = [], sem = { ...fora(guardado.sem), ...cbf.falhas, ...wd.falhas }, fila = Object.entries({ ...cbf.out, ...wd.out });
   const pedido = ler('scripts/coleta/pedido.json'), miniaturas = {};
   const anterior = (() => { try { return ler('data/2027/escudos.json'); } catch { return {}; } })(), antes = anterior.escudos || {};

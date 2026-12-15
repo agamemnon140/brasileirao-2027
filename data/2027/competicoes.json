@@ -6019,7 +6019,7 @@
     "Tabela da 1ª fase da federação, com data e hora; a federação pode ajustar.",
     "Regulamento de 2027 (FPF-PR): quartas dentro do grupo, semifinais entre os dois que sobram do mesmo grupo e final, tudo em ida e volta, com a volta na casa da melhor campanha. Empate no agregado vai aos pênaltis.",
     "Queda: os quatro que não vão às quartas, pela campanha, jogam 1º × 4º e 2º × 3º em ida e volta; caem os dois perdedores. O desempate por cartões não é simulado.",
-    "Fim em 07/03, o teto do calendário da CBF: o arbitral aprovou uma data a mais do que as reservadas para os estaduais."
+    "Fim em 07/03, como no regulamento."
    ],
    "ano": 2027,
    "grupos": [
@@ -6331,7 +6331,8 @@
     "Gols e mando comuns dos estaduais simulados (2,22 por jogo, 56,4% do mandante), ajustados com Paulistão, Carioca, Mineiro e Gaúcho de 2022–2026, sem número próprio do estado. O desconto do clube de Série A dentro do estadual é premissa do dono (15/12/2026). O clube sem série nacional vale como um da Série D. Conferido com os jogos deste estadual em eval/seis_estaduais.mjs.",
     "Tabela da 1ª fase da federação, com data e hora; a federação pode ajustar.",
     "Regulamento de 2027 (FCF): turno único; semifinais 1º × 4º e 2º × 3º em jogo único, na casa do melhor; disputa do 3º lugar e final em ida e volta, com a volta na casa do melhor da 1ª fase. Empate vai aos pênaltis.",
-    "Campeão, vice e 3º vão à Copa do Brasil de 2028; a quarta vaga é da Copa Santa Catarina. Caem o 9º e o 10º."
+    "Campeão, vice e 3º vão à Copa do Brasil de 2028; a quarta vaga é da Copa Santa Catarina. Caem o 9º e o 10º.",
+    "As datas do mata-mata ainda não saíram: o fim em 07/03 é estimativa."
    ],
    "ano": 2027,
    "times": [
@@ -7011,7 +7012,7 @@
     "rebaixado"
    ],
    "calendario": {
-    "inicio": "2027-01-09",
+    "inicio": "2027-01-10",
     "fim": "2027-03-07"
    },
    "premissas": [
@@ -7019,6 +7020,7 @@
     "Tabela básica da federação (21/10): as datas são as datas-base de cada rodada; o dia de cada jogo ainda sai.",
     "Regulamento de 2027 (FBF): turno único; semifinais 1º × 4º e 2º × 3º em jogo único, na casa do melhor da 1ª fase; final em jogo único, na casa da melhor campanha somada. Empate vai aos pênaltis. Caem o 9º e o 10º.",
     "O confronto direto desempata só entre dois clubes; cartões não são simulados.",
+    "Vagas na Copa do Brasil de 2028: o regulamento reserva a quarta ao campeão da Copa Governador do Estado de 2027, se ela acontecer; aqui as quatro saem do estadual.",
     "O Feira Forte é o Barcelona de Ilhéus de 2026, com nome e sede novos e a mesma vaga."
    ],
    "ano": 2027,
@@ -7701,7 +7703,8 @@
     "Tabela oficial da federação (19/11): nas sete primeiras rodadas as datas são as datas-base; o dia de cada jogo ainda sai.",
     "Regulamento de 2027 (FGF): três grupos de quatro, cada clube joga contra os oito dos outros dois; a classificação é uma só. Quartas em jogo único na casa do melhor; semifinais e final em ida e volta, pela campanha somada. Empate vai aos pênaltis.",
     "Copa Goiás com os eliminados nas quartas, em ida e volta: decide do 5º ao 8º lugar.",
-    "Cai o 12º. O 10º e o 11º jogam a permanência quando a diferença entre eles é de até 6 pontos; fica quem somar mais na 1ª fase e nesses dois jogos."
+    "Cai o 12º. O 10º e o 11º jogam a permanência quando a diferença entre eles é de até 6 pontos; fica quem somar mais na 1ª fase e nesses dois jogos.",
+    "As datas do mata-mata ainda não saíram: o fim em 07/03 é o teto do calendário da CBF."
    ],
    "ano": 2027,
    "times": [

@@ -177,12 +177,16 @@ ul.premissas li { margin: 4px 0; max-width: 70ch; }
 .jogo.digitado { border-color: var(--aviso); box-shadow: inset 4px 0 0 var(--aviso); }
 
 /* ------------------------------------------------------------------ mata-mata */
-.chave { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(150px, 1fr); gap: 14px; overflow-x: auto; margin: 0 -16px; padding: 4px 16px 10px; }
+.chave { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(160px, 1fr); gap: 14px; overflow-x: auto; margin: 0 -16px; padding: 4px 16px 10px; }
 .chave .fase { display: flex; flex-direction: column; gap: 6px; justify-content: space-around; }
 .chave .fase h3 { margin: 0 0 4px; font-size: 0.8125rem; color: var(--tinta-2); font-stretch: 100%; font-weight: 650; }
 .vaga { background: var(--superficie); border: 1px solid var(--regua); border-left: 4px solid var(--tinta); border-radius: 0 8px 8px 0; padding: 6px 8px; font-size: 0.8125rem; }
 .vaga .titulo { font-weight: 700; margin-bottom: 2px; }
 .vaga .cand { display: flex; justify-content: space-between; gap: 8px; }
+.vaga .cand > span:first-child { min-width: 0; }
+.vaga .cand > span:last-child { flex: none; }
+/* no estadual todo clube é do mesmo estado: a sigla sai da caixa estreita */
+.um-estado .uf { display: none; }
 .vaga .cand span:last-child { font-variant-numeric: tabular-nums; color: var(--tinta-2); }
 .barras { display: grid; grid-template-columns: minmax(7em, auto) 1fr 3em; gap: 4px 8px; align-items: center; font-size: 0.875rem; }
 .barras .trilho { background: var(--trilho); border-radius: 4px; height: 12px; overflow: hidden; }

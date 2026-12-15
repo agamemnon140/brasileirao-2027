@@ -345,7 +345,7 @@ function MataMata({ comp, proj, favorito, leituraAdv }) {
     <>
       <p>{COMO[comp.formato](comp)}</p>
       <h2>Quem chega a cada fase</h2>
-      <div className="chave">
+      <div className={`chave${comp.tipo === 'estadual' ? ' um-estado' : ''}`}>
         {fases.map(([de, id, nome]) => (
           <div className="fase" key={id}>
             <h3>{nome}</h3>

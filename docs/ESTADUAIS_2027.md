@@ -138,8 +138,9 @@ O que cada campo decide:
 - `regionais`: só as quatro das regras de 2027 (os nomes estão em `base2028.json`,
   `copaDoBrasil.regionais`).
 
-São Paulo é diferente: o Paulistão é simulado dentro do app e o resultado dele entra pelos
-jogos (`data/2027/resultados.json`), não por aqui. Em `SP` só entram `copas`.
+Dez estados são diferentes: SP, RJ, MG, RS, PR, SC, PE, BA, CE e GO são simulados jogo a jogo dentro
+do app, e o resultado deles entra pelos placares (`data/2027/resultados.json`, pela ingestão diária),
+não por aqui. Neles só entram `copas` e `encerramentoPrevisto`.
 
 ## Regras de preenchimento
 

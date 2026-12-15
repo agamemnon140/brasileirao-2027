@@ -11,14 +11,15 @@ têm números desde esta data.
 2. **Estaduais de 2027 sem resultado ainda: classificação sorteada (desde 14/12/2026).** Até
    aquela data, os estaduais, as copas estaduais e as copas regionais de 2027 repetiam a
    classificação de 2026 (a que o app de 2026 levantou: `EST_FILA_2027`, `CB27_UF`, `CB27_REG`).
-   Agora, nos 23 estados não simulados sem resultado de 2027, a classificação é sorteada a cada
+   Agora, nos 17 estados não simulados sem resultado de 2027, a classificação é sorteada a cada
    temporada pela de 2026 e pela série de cada clube em 2027, e a fila da Série D sai dela pelo
    molde de 2026; as copas estaduais ainda sem resultado têm o campeão sorteado por igual entre
    os clubes do estado fora das Séries A a C, mais um clube de fora da lista. Ver "O atalho dos
    estaduais", abaixo. As **copas regionais** seguem repetindo 2026. O **Paulistão A1** é
-   simulado e, desde 14/12/2026 (noite), também **Carioca, Mineiro e Gaúcho**: a classificação
-   geral de cada temporada faz a fila e as vagas desses quatro estados (docs/DECISOES.md,
-   "Carioca, Mineiro e Gaúcho no motor").
+   simulado e, desde 14 e 15/12/2026, também **Carioca, Mineiro, Gaúcho, Paranaense, Catarinense,
+   Pernambucano, Baiano, Cearense e Goiano**: a classificação geral de cada temporada faz a fila e as
+   vagas desses dez estados (docs/DECISOES.md, "Carioca, Mineiro e Gaúcho no motor" e "PR, SC, PE, BA,
+   CE e GO no motor").
 3. **Ranking Nacional de Clubes: exato desde 03/12/2026** (pedido do dono: "reconstruir ano
    a ano"). Os pontos de 2023 a 2026 de cada clube são refeitos dos jogos da CBF; só os de
    2027 são simulados. Ver "Ranking ano a ano", abaixo. A final da Copa do Brasil de 2026
