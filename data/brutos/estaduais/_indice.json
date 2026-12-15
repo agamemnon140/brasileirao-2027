@@ -1,170 +1,50 @@
 {
- "coletadoEm": "2026-12-15T16:03:51.966Z",
+ "coletadoEm": "2026-12-15T16:06:05.392Z",
  "itens": [
   {
-   "url": "fases:pe:1862",
-   "status": 200,
-   "bytes": 217584,
-   "ms": 3153,
-   "arquivo": "fases_pe_1862.json"
-  },
-  {
-   "url": "https://ge.globo.com/pe/futebol/campeonato-pernambucano/",
+   "url": "https://www.fbf.org.br/competicoes/1/2026/433",
    "status": 200,
    "tipo": "text/html; charset=UTF-8",
-   "bytes": 935642,
-   "ms": 1680,
-   "arquivo": "ge.globo.com_pe_futebol_campeonato-pernambucano_.html",
-   "final": "https://ge.globo.com/pe/futebol/campeonato-pernambucano/"
+   "bytes": 246029,
+   "ms": 932,
+   "arquivo": "fbf.org.br_competicoes_1_2026_433.html",
+   "final": "https://www.fbf.org.br/competicoes/1/2026/433"
   },
   {
-   "url": "fases:pe:979",
-   "status": 200,
-   "bytes": 235301,
-   "ms": 2381,
-   "arquivo": "fases_pe_979.json"
-  },
-  {
-   "url": "fases:go:1408",
-   "status": 200,
-   "bytes": 200368,
-   "ms": 3960,
-   "arquivo": "fases_go_1408.json"
-  },
-  {
-   "url": "fases:go:980",
-   "status": 200,
-   "bytes": 200570,
-   "ms": 2567,
-   "arquivo": "fases_go_980.json"
-  },
-  {
-   "url": "fgfano:2022",
-   "status": 200,
-   "bytes": 31973,
-   "ms": 274,
-   "arquivo": "fgfano_2022.json"
-  },
-  {
-   "url": "fgfano:2023",
-   "status": 200,
-   "bytes": 31538,
-   "ms": 302,
-   "arquivo": "fgfano_2023.json"
-  },
-  {
-   "url": "fgfano:2024",
-   "status": 200,
-   "bytes": 33895,
-   "ms": 242,
-   "arquivo": "fgfano_2024.json"
-  },
-  {
-   "url": "fgfano:2025",
-   "status": 200,
-   "bytes": 36328,
-   "ms": 271,
-   "arquivo": "fgfano_2025.json"
-  },
-  {
-   "url": "https://fcf.com.br/competicoes/2022/",
+   "url": "https://www.fbf.org.br/competicoes/1/2026/447",
    "status": 200,
    "tipo": "text/html; charset=UTF-8",
-   "bytes": 291097,
-   "ms": 2130,
-   "arquivo": "fcf.com.br_competicoes_2022_.html",
-   "final": "https://fcf.com.br/competicoes/2022/"
+   "bytes": 62769,
+   "ms": 84,
+   "arquivo": "fbf.org.br_competicoes_1_2026_447.html",
+   "final": "https://www.fbf.org.br/competicoes/1/2026/447"
   },
   {
-   "url": "https://fcf.com.br/competicoes/2023/",
+   "url": "https://www.fbf.org.br/competicoes/1/2026/448",
    "status": 200,
    "tipo": "text/html; charset=UTF-8",
-   "bytes": 293740,
-   "ms": 228,
-   "arquivo": "fcf.com.br_competicoes_2023_.html",
-   "final": "https://fcf.com.br/competicoes/2023/"
+   "bytes": 57853,
+   "ms": 75,
+   "arquivo": "fbf.org.br_competicoes_1_2026_448.html",
+   "final": "https://www.fbf.org.br/competicoes/1/2026/448"
   },
   {
-   "url": "https://fcf.com.br/competicoes/2024/",
+   "url": "https://www.fbf.org.br/jogo/detalhes/11940",
    "status": 200,
    "tipo": "text/html; charset=UTF-8",
-   "bytes": 294234,
-   "ms": 186,
-   "arquivo": "fcf.com.br_competicoes_2024_.html",
-   "final": "https://fcf.com.br/competicoes/2024/"
+   "bytes": 57315,
+   "ms": 72,
+   "arquivo": "fbf.org.br_jogo_detalhes_11940.html",
+   "final": "https://www.fbf.org.br/jogo/detalhes/11940"
   },
   {
-   "url": "https://fcf.com.br/competicoes/2025/",
+   "url": "https://ge.globo.com/ba/futebol/campeonato-baiano/",
    "status": 200,
    "tipo": "text/html; charset=UTF-8",
-   "bytes": 294004,
-   "ms": 203,
-   "arquivo": "fcf.com.br_competicoes_2025_.html",
-   "final": "https://fcf.com.br/competicoes/2025/"
-  },
-  {
-   "url": "https://www.fbf.org.br/competicoes/1/2022",
-   "status": 200,
-   "tipo": "text/html; charset=UTF-8",
-   "bytes": 69573,
-   "ms": 1170,
-   "arquivo": "fbf.org.br_competicoes_1_2022.html",
-   "final": "https://www.fbf.org.br/competicoes/1/2022"
-  },
-  {
-   "url": "https://www.fbf.org.br/competicoes/1/2023",
-   "status": 200,
-   "tipo": "text/html; charset=UTF-8",
-   "bytes": 69481,
-   "ms": 123,
-   "arquivo": "fbf.org.br_competicoes_1_2023.html",
-   "final": "https://www.fbf.org.br/competicoes/1/2023"
-  },
-  {
-   "url": "https://www.fbf.org.br/competicoes/1/2024",
-   "status": 200,
-   "tipo": "text/html; charset=UTF-8",
-   "bytes": 70063,
-   "ms": 139,
-   "arquivo": "fbf.org.br_competicoes_1_2024.html",
-   "final": "https://www.fbf.org.br/competicoes/1/2024"
-  },
-  {
-   "url": "https://www.fbf.org.br/competicoes/1/2025",
-   "status": 200,
-   "tipo": "text/html; charset=UTF-8",
-   "bytes": 70069,
-   "ms": 156,
-   "arquivo": "fbf.org.br_competicoes_1_2025.html",
-   "final": "https://www.fbf.org.br/competicoes/1/2025"
-  },
-  {
-   "url": "fcfce:ano:2022",
-   "status": 200,
-   "bytes": 3733,
-   "ms": 2949,
-   "arquivo": "fcfce_ano_2022.json"
-  },
-  {
-   "url": "fcfce:ano:2023",
-   "status": 200,
-   "bytes": 5340,
-   "ms": 1649,
-   "arquivo": "fcfce_ano_2023.json"
-  },
-  {
-   "url": "fcfce:ano:2024",
-   "status": 200,
-   "bytes": 6705,
-   "ms": 1928,
-   "arquivo": "fcfce_ano_2024.json"
-  },
-  {
-   "url": "fcfce:ano:2025",
-   "status": 200,
-   "bytes": 7605,
-   "ms": 5326,
-   "arquivo": "fcfce_ano_2025.json"
+   "bytes": 852714,
+   "ms": 2146,
+   "arquivo": "ge.globo.com_ba_futebol_campeonato-baiano_.html",
+   "final": "https://ge.globo.com/ba/futebol/campeonato-baiano/"
   }
  ]
 }
