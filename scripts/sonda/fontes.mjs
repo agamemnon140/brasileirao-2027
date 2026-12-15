@@ -212,10 +212,11 @@ async function seguir(rot, p, base, max = 4) {
 async function federacoes() {
   console.log('\n===== Federações: RJ, MG, RS, PR, SC =====');
 
-  // Leitura de 14/12/2026 (1ª rodada da sonda): Ferj, FMF, FGF, FPF-PR e FCF responderam 200,
-  // sem desafio; FPF, 403 "Just a moment..." até na página da tabela. A FMF e a FCF trazem os
-  // jogos no próprio HTML. Ferj (Next.js) e FGF montam a página por script; FPF-PR e FCF
-  // escolhem o campeonato por seletor. A 2ª rodada abaixo responde a essas quatro.
+  // Leitura de 14/12/2026 (docs/DECISOES.md, "Federações e a consulta da ESPN"): Ferj, FMF,
+  // FGF, FPF-PR e FCF responderam 200, sem desafio; FPF, 403 "Just a moment..." até na página
+  // da tabela. FMF, FGF, FPF-PR e FCF trazem os jogos, com placar, no próprio HTML; FPF-PR e
+  // FCF escolhem o campeonato por seletor (Paranaense 2026 = 33, Catarinense 2026 = 686). A
+  // Ferj (Next.js, montada no servidor) não listava jogo nenhum entre temporadas.
 
   console.log('\n--- Ferj (RJ) ---');
   const rjUrl = 'https://www.fferj.com.br/campeonatos/estadual/profissional/serie-a?genero=MASCULINO';
