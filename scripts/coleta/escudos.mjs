@@ -77,7 +77,7 @@ const BUSCA = {
   'Real Potosí': 'Club Real Potosí', 'Universidad de Chile': 'Club Universidad de Chile', 'Deportes La Serena': 'Club de Deportes La Serena',
   'Ñublense': 'Club Deportivo Ñublense', 'Recoleta': 'Deportivo Recoleta', 'Nacional-PAR': 'Club Nacional', 'Libertad-ECU': 'Libertad Fútbol Club',
   // os seis estaduais de 15/12
-  'Paranavaí': 'Atlético Clube Paranavaí', 'Íbis': 'Íbis Sport Club', 'Vitória das Tabocas': 'Associação Acadêmica e Desportiva Vitória das Tabocas', 'Fluminense de Feira': 'Fluminense de Feira Futebol Clube',
+  'Paranavaí': 'Atlético Clube Paranavaí', 'Íbis': 'Íbis Sport Club', 'Vitória das Tabocas': 'Acadêmica Vitória', 'Fluminense de Feira': 'Fluminense de Feira Futebol Clube',
   'SSA': 'SSA Futebol Clube', 'Itapipoca': 'Itapipoca Esporte Clube', 'Rio Verde': 'Esporte Clube Rio Verde',
   // os que entraram na revisão de 14/12
   'Aucas': 'Sociedad Deportiva Aucas', 'LDU Quito': 'Liga Deportiva Universitaria de Quito',
@@ -444,6 +444,7 @@ const ITEM_WD = {
   'Foz do Iguaçu': 'Q7208003', 'Jaguar': 'Q114367469', 'Tirol': 'Q109876427',
   'Maranhão': 'Q3287448', 'São Joseense': 'Q28680247', 'Porto Vitória': 'Q107970809', 'Monte Roraima': 'Q130543705',
   'Maricá': 'Q30932303', 'Real Ariquemes': 'Q25431383', 'Dourados': 'Q106325801',
+  'SSA': 'Q133865887', 'Feira Forte': 'Q106325458', // os dois itens não dizem o estado; o Feira Forte é o do Barcelona de Ilhéus, com o nome novo
   'Cusco FC': 'Q602397', 'Desportiva Aracaju': 'Q132680349',
 };
 // O artigo em português não tem escudo em PNG ou SVG e o de outra Wikipédia tem. (Carabobo: o
@@ -530,7 +531,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     if (wd.out[t]) Object.assign(wd.out[t], { reserva: [e.url], cbf: e.ref }); else { cbf.out[t] = { ...e, fonte: 'cbf' }; delete wd.falhas[t]; }
   }
   let br = {};
-  try { br = await commonsBrasil(Object.fromEntries(Object.keys(cbf.out).map(t => [t, { uf: pl.ufs[t], nomeCbf: pl.cbf[t].nomeCbf }]))); }
+  try { br = await commonsBrasil(Object.fromEntries(Object.keys(cbf.out).map(t => [t, { uf: pl.ufs[t], nomeCbf: pl.cbf[t]?.nomeCbf }]))); }
   catch (e) { console.log(`::warning::Commons dos brasileiros: ${e.message}; ficam os da CBF`); }
   console.log(`Lidos: CBF ${Object.keys(cbf.out).length} (${Object.keys(br).length} também no Commons), Wikidata ${Object.keys(wd.out).length}. Conferindo as imagens…`);
   const guardado = so ? ler('data/2027/escudos.json') : { escudos: {}, sem: {} }, fora = o => Object.fromEntries(Object.entries(o).filter(([t]) => !so || !so.includes(t)));
