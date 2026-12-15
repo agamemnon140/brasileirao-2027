@@ -9,6 +9,8 @@
 //                                                               por fase, a lista de jogos que ela pede ao abrir a aba
 //   ... --extras fcfce:422 ou fcfce:ano:2027                    FCF-CE: as fases e os jogos do campeonato 422, pelo JSON que a
 //                                                               página lê; ou os campeonatos do ano
+//   ... --extras fbf:465                                        FBF-BA: as rodadas da fase 465 e os jogos de cada uma
+//   ... --extras fgfano:2027                                    FGF-GO: a lista de competições do ano (seletor da página)
 //
 // Pedido pelo scripts/coleta/pedido.json: { "estaduais": { "extras": ["https://..."] } }.
 
@@ -93,11 +95,25 @@ async function fcfCe(pedido) {
   return { fases, jogos };
 }
 
+// FBF-BA: a página pede as rodadas de uma fase e, depois, os jogos de uma rodada (dois GETs que devolvem HTML).
+async function fbfFase(pedido) {
+  const fase = pedido.split(':')[1], ler = async u => { const r = await fetch('https://www.fbf.org.br/' + u, { headers: { ...NAVEGADOR, 'X-Requested-With': 'XMLHttpRequest' }, signal: AbortSignal.timeout(60000) }); return { status: r.status, texto: await r.text() }; };
+  const rodadas = await ler(`load_rodadas?fase_id=${fase}`), jogos = [];
+  for (const m of rodadas.texto.matchAll(/<option value="(\d+)"[^>]*>([^<]*)</g)) jogos.push({ rodada: m[1], nome: m[2].trim(), ...(await ler(`load_jogos?rodadas=${m[1]}`)) });
+  return { fase, rodadas, jogos };
+}
+async function fgfAno(pedido) {
+  const ano = pedido.split(':')[1], pag = 'https://www.fgf.esp.br/pt/competicoes/';
+  const r = await fetch(pag, { method: 'POST', headers: { ...NAVEGADOR, 'Content-Type': 'application/x-www-form-urlencoded', Referer: pag }, body: new URLSearchParams({ exercicio: ano }), signal: AbortSignal.timeout(60000) });
+  return { status: r.status, html: await r.text() };
+}
+
 async function baixar(url) {
   const t0 = Date.now();
   try {
-    if (/^(fases|fcfce):/.test(url)) {
-      const corpo = Buffer.from(JSON.stringify(await (url.startsWith('fases:') ? porFases(url) : fcfCe(url)), null, 1)), arq = url.replace(/:/g, '_') + '.json';
+    if (/^(fases|fcfce|fbf|fgfano):/.test(url)) {
+      const ler = { fases: porFases, fcfce: fcfCe, fbf: fbfFase, fgfano: fgfAno }[url.split(':')[0]];
+      const corpo = Buffer.from(JSON.stringify(await ler(url), null, 1)), arq = url.replace(/:/g, '_') + '.json';
       fs.writeFileSync(path.join(DESTINO, arq), corpo);
       return { url, status: 200, bytes: corpo.length, ms: Date.now() - t0, arquivo: arq };
     }

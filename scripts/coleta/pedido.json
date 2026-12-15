@@ -6,27 +6,15 @@
  "estaduais": {
   "soExtras": true,
   "extras": [
-   "https://federacaopr.com.br/campeonato/profissional/2027/103/",
-   "https://federacaopr.sfo3.digitaloceanspaces.com/wp-content/uploads/2026/11/23173128/Tabela_Paranaense_2027_1Div_A3.pdf",
-   "https://fcf.com.br/competicoes/2027/735/",
-   "fases:pe:1904",
-   "fases:pe:1651",
-   "fases:go:1643",
-   "https://www.fpf-pe.com.br/assets/uploads/179704574016.pdf",
-   "https://www.fgf.esp.br/pt/noticias/",
-   "https://www.fgf.esp.br/",
-   "https://www.fbf.org.br/competicoes/1/2026",
-   "https://www.fbf.org.br/competicoes/1/2027/465",
-   "https://www.fbf.org.br/load_rodadas?fase_id=465",
-   "https://www.fbf.org.br/jogo/detalhes/12640",
-   "https://www.fbf.org.br/documentos/geral/202610221041tab_basica_seriea_2027_211026.pdf",
-   "https://www.fbf.org.br/documentos/regulamento/202610221040reg_seriea_2027_211026.pdf",
-   "fcfce:422",
-   "fcfce:ano:2026",
-   "fcfce:ano:2027",
-   "https://ge.globo.com/sp/futebol/campeonato-paulista/",
-   "https://ge.globo.com/sp/futebol/campeonato-paulista-serie-a2/",
-   "https://ge.globo.com/sp/futebol/campeonato-paulista-segunda-divisao/"
+   "fbf:465",
+   "fbf:433",
+   "fbf:447",
+   "fbf:448",
+   "fcfce:439",
+   "fgfano:2027",
+   "https://www.fgf.esp.br/assets/js/main.js",
+   "https://ge.globo.com/sp/futebol/paulista-serie-a2/",
+   "https://www.fgf.esp.br/pt/noticias/view.php?q=25549"
   ]
  }
 }
