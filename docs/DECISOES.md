@@ -2600,6 +2600,24 @@ corte do ranking?".
 - Maior chance de entrar pelo ranking: Trem 54%, Altos 52%, Fluminense-PI 47%. Ninguém passa de
   55%, porque quem tem muitos pontos costuma entrar antes por outro caminho.
 
+### Copas estaduais de 2027 na aba Estaduais 2027 (14/12, 22h50)
+
+Pedido do dono: "Na aba de estaduais 2027 poderia mostrar as copas estaduais também não?".
+
+- Visão geral: tabela das 13 copas sorteadas, com o que cada uma vale em 2028 (Série D, Copa
+  do Brasil ou as duas), a chance de título de cada clube do sorteio e quando termina (datas das
+  copas ainda a publicar). Toque leva ao estado.
+- Estado: uma tabela por copa com todos os clubes do sorteio e o de fora da lista: título, e a
+  chance de a vaga de 2028 vir pela copa (D 28, CB 28), ordenável. No detalhe do estado (aba
+  Estados) segue a linha curta de antes.
+- Motor: `copasEstaduais[]` ganha `vagas` ({D, CB}), `foraD`, `foraCB` e, por clube, `d` e `cb`
+  (todos os clubes do sorteio, não só os seis primeiros). A da Copa do Brasil soma 100 por vaga;
+  a da Série D soma menos (Copa Paulista 80, Copa Rio 72): quando o campeão já tem vaga, o lugar
+  volta para a fila do estadual, como no molde de 2026.
+- Copa Paulista: título 5,3% para cada um dos 18 e o de fora; a vaga da Série D pela copa vai de
+  5,5% (Linense, sempre livre) a 1,6% (Portuguesa-SP e Primavera-SP, que quase sempre já entram
+  pelo Paulistão).
+
 ## Ordem do trabalho
 
 1. Feito em 03/12: este registro e a sonda de fontes.

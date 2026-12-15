@@ -81,9 +81,17 @@ test('atalho dos estaduais (14/12/2026): classificação sorteada, posição e s
   assert.ok(est('Madureira') > est('Maricá') + 5, `Madureira ${est('Madureira')} × Maricá ${est('Maricá')}`);
   // copas estaduais: campeões mais "clube de fora" somam 100%, e o de fora vale um participante a mais
   for (const c of R.copasEstaduais) {
-    const soma = c.campeoes.reduce((a, x) => a + x.p, 0) + c.fora; assert.ok(soma <= 100.01 && (c.clubes > 6 || soma > 99.9), `${c.nome}: ${soma}`);
+    const soma = c.campeoes.reduce((a, x) => a + x.p, 0) + c.fora; assert.ok(soma > 99.9 && soma <= 100.01, `${c.nome}: ${soma}`);
     perto(c.fora, 100 / (c.clubes + 1), 8, `${c.nome}: clube de fora`);
+    // a vaga pela copa (14/12/2026): a da Copa do Brasil sempre tem dono; a da Série D só quando o campeão está livre
+    const sD = c.campeoes.reduce((a, x) => a + x.d, 0) + c.foraD, sCB = c.campeoes.reduce((a, x) => a + x.cb, 0) + c.foraCB;
+    assert.equal(c.campeoes.length, c.clubes, `${c.nome}: todos os clubes do sorteio`);
+    perto(sCB, 100 * c.vagas.CB, 0.05, `${c.nome}: vaga na Copa do Brasil`);
+    assert.ok(sD <= 100 * c.vagas.D + 0.01 && (!c.vagas.D || sD > 50), `${c.nome}: vaga na Série D ${sD}`);
+    for (const x of c.campeoes) assert.ok(x.d <= x.p + 0.01, `${c.nome}, ${x.time}: só o campeão fica com a vaga da Série D`);
+    perto(c.foraD, c.vagas.D ? c.fora : 0, 0.01, `${c.nome}: o de fora da lista sempre está livre`);
   }
+  assert.ok(R.copasEstaduais.find(c => c.nome === 'Copa Paulista').vagas.D === 1 && R.copasEstaduais.find(c => c.nome === 'Copa Paulista').vagas.CB === 1, 'Copa Paulista: Série D e Copa do Brasil');
   assert.ok(R.copasEstaduais.some(c => c.nome === 'Copa Paulista') && R.copasEstaduais.some(c => c.nome === 'Copa FGF'), 'as copas da Copa do Brasil e as do molde da Série D');
   assert.ok(R.semDono.copaDoBrasil < 0.05 && R.semDono.serieD < 0.05, 'sem dono nos dados, quase nada: ' + JSON.stringify(R.semDono));
   assert.ok(R.foraDaLista.copaDoBrasil > 0.5 && R.foraDaLista.copaDoBrasil < 3 && R.foraDaLista.serieD > 0.2 && R.foraDaLista.serieD < 1.2, 'clube de fora da lista: ' + JSON.stringify(R.foraDaLista));

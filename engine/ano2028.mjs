@@ -213,7 +213,9 @@ export function projetar2028(entradas, { nS = N_SIMS_2028, seed = SEMENTE_2028, 
   // até doze colocados da copa (a vaga desce quando o campeão já tem outra): índices do universo; −1 = um clube de fora da lista
   const tirarCopa = k => { const P = poteCopa[k], n = P.length + 1, out = [], usado = new Set(); while (out.length < Math.min(12, n)) { const r = (rndC() * n) | 0; if (usado.has(r)) continue; usado.add(r); out.push(r === P.length ? -1 : P[r]); } return out; };
   const copaDaTemporada = new Map(), usouD = new Map(), campeaoCopa = new Map(); // campeaoCopa: chave → Int32Array (n + 1; o último é o clube de fora)
-  for (let k = 0; k < 27; k++) for (const nome of sorteiaCopa[k]) campeaoCopa.set(`${k}|${nome}`, new Int32Array(n + 1));
+  // viaCopaD / viaCopaCB: em quantas temporadas a vaga da copa (Série D, Copa do Brasil) ficou com cada clube
+  const viaCopaD = new Map(), viaCopaCB = new Map();
+  for (let k = 0; k < 27; k++) for (const nome of sorteiaCopa[k]) for (const M_ of [campeaoCopa, viaCopaD, viaCopaCB]) M_.set(`${k}|${nome}`, new Int32Array(n + 1));
   const campeaoD = (k, nome) => { const d = decididaD(k, nome); if (d) return d.length && d[0] >= 0 ? d[0] : -1; const L = copaDaTemporada.get(`${k}|${nome}`); return L ? L[0] : -1; };
   // a fila de um estado na temporada: o molde preenchido com a ordem (só quem está livre) e as copas
   const montarFila = (k, m, ok) => { const idx = [], copa = []; let p = 0;
@@ -363,9 +365,9 @@ export function projetar2028(entradas, { nS = N_SIMS_2028, seed = SEMENTE_2028, 
       let dados = 0;
       for (let j = 0; j < F.idx.length && dados < cota[k]; j++) {
         const i = F.idx[j], cp = F.copa[j];
-        if (i === -1) { if (cp) { foraD++; foraDUF[k]++; nVia.estadual++; nVia.fora++; usouD.set(`${k}|${cp}`, -1); } else { semDonoD++; semDonoDUF[k]++; } naUF.D[k]++; total++; dados++; continue; } // lugar de copa com clube de fora da lista, ou sem dono nos dados
+        if (i === -1) { if (cp) { foraD++; foraDUF[k]++; nVia.estadual++; nVia.fora++; usouD.set(`${k}|${cp}`, -1); const v = viaCopaD.get(`${k}|${cp}`); if (v) v[n]++; } else { semDonoD++; semDonoDUF[k]++; } naUF.D[k]++; total++; dados++; continue; } // lugar de copa com clube de fora da lista, ou sem dono nos dados
         if (!livre(i)) continue;
-        entra(i, 'estadual'); dados++; if (cp) usouD.set(`${k}|${cp}`, i);
+        entra(i, 'estadual'); dados++; if (cp) { usouD.set(`${k}|${cp}`, i); const v = viaCopaD.get(`${k}|${cp}`); if (v) v[i]++; }
       }
       if (dados < cota[k]) { const f = cota[k] - dados; semDonoD += f; semDonoDUF[k] += f; naUF.D[k] += f; total += f; }
     }
@@ -437,6 +439,7 @@ export function projetar2028(entradas, { nS = N_SIMS_2028, seed = SEMENTE_2028, 
           for (const x of L) { if (foiD !== undefined && x === foiD) continue; if (x === -1) { i = -1; break; } if (marca[x] & (A28 | C2 | PEGO)) continue; i = x; break; }
         }
         if (i === -1) foraCB++; else if (i === undefined) semDonoCB++; else { marca[i] |= PEGO; pegos.push(i); }
+        if (!c.de2027 && i !== undefined) { const v = viaCopaCB.get(`${k}|${c.nome}`); if (v) v[i === -1 ? n : i]++; }
       }
     }
     // Fase de entrada de quem vem dos estados, pelo regulamento de 2027 (arts. 13 a 15),
@@ -540,10 +543,14 @@ export function projetar2028(entradas, { nS = N_SIMS_2028, seed = SEMENTE_2028, 
       const clubes = e.O.map((i, j) => { const d = Array.from({ length: m }, (_, pos) => pc(e.hist[j * m + pos])), media = d.reduce((s2, v, pos) => s2 + v * (pos + 1), 0) / Math.max(1e-9, d.reduce((s2, v) => s2 + v, 0));
         return { time: nome_(i), serie27: U.lista[i].serie27 || null, pos2026: j + 1, campeao: d[0], top4: +d.slice(0, 4).reduce((s2, v) => s2 + v, 0).toFixed(2), media: +media.toFixed(2), dist: d }; }).sort((a, b) => a.media - b.media);
       return { uf: u, como: u === 'SP' ? 'simulado' : sorteado[k] ? 'sorteado' : E27.encerrados && E27.encerrados.includes(u) ? 'resultado' : 'parcial', clubes }; }),
-    // copas estaduais sorteadas: chance de cada clube ser campeão (os seis primeiros) e de um
-    // clube de fora da lista
-    copasEstaduais: [...campeaoCopa.entries()].map(([chave, c]) => { const [k, nome] = chave.split('|'), uf = UFS[+k];
-      return { uf, nome, fora: pc(c[n]), clubes: poteCopa[+k].length, campeoes: poteCopa[+k].filter(i => c[i] > 0).sort((a, b) => c[b] - c[a]).slice(0, 6).map(i => ({ time: nome_(i), p: pc(c[i]) })) }; })
+    // copas estaduais sorteadas: o que cada uma dá (lugares na fila da Série D pelo molde e vagas
+    // na Copa do Brasil), a chance de cada clube do sorteio ser campeão e de ficar com a vaga pela
+    // copa (a da Série D só se o campeão estiver livre; a da Copa do Brasil desce), e o mesmo para
+    // o clube de fora da lista
+    copasEstaduais: [...campeaoCopa.entries()].map(([chave, c]) => { const [k, nome] = chave.split('|'), uf = UFS[+k], vD = viaCopaD.get(chave), vCB = viaCopaCB.get(chave);
+      const cbDa = U.copaUF[uf].copas.find(x => x.nome === nome), dDa = (UFS[+k] === 'SP' || sorteado[+k] ? molde[uf] || [] : U.fila[uf].copa).filter(x => x === nome).length;
+      return { uf, nome, vagas: { D: dDa, CB: cbDa ? cbDa.vagas : 0 }, fora: pc(c[n]), foraD: pc(vD[n]), foraCB: pc(vCB[n]), clubes: poteCopa[+k].length,
+        campeoes: [...poteCopa[+k]].sort((a, b) => c[b] - c[a] || vCB[b] - vCB[a] || a - b).map(i => ({ time: nome_(i), serie27: U.lista[i].serie27 || null, p: pc(c[i]), d: pc(vD[i]), cb: pc(vCB[i]) })) }; })
       .sort((a, b) => a.uf.localeCompare(b.uf) || a.nome.localeCompare(b.nome))
   };
 }

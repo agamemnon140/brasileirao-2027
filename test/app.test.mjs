@@ -153,8 +153,8 @@ test('clube, 2028 e ajustes', () => {
     [{ aba: 'ranking', ranking: 'conmebol' }, ['Ranking de Clubes da Conmebol de 2028', 'fecha com a publicada em 308 dos 308 clubes', 'Boca Juniors', 'Grêmio', 'Só brasileiros', 'Campeonatos nacionais de 2027: quem pode ser campeão', 'Uruguai', 'Peñarol', 'o favorito foi campeão em']],
     [{ aba: 'ranking', ranking: 'conmebol', aberto: 'Grêmio|BRA' }, ['Grêmio: os pontos no ranking de 2028', 'o que 2027 acrescenta, na Libertadores', 'hoje é a 18ª']],
     [{ aba: 'ranking', ranking: 'conmebol', aberto: 'Internacional|BRA' }, ['não joga nenhuma das duas copas']],
-    [{ aba: 'estaduais' }, ['Estaduais de 2027: quem é favorito', 'Rio de Janeiro', 'Flamengo', 'Amapá', 'Santos-AP', 'a publicar']],
-    [{ aba: 'estaduais', uf: 'RJ' }, ['Estadual de Rio de Janeiro de 2027', 'Classificação sorteada a cada temporada', 'Top 4', 'CB 28', 'D 28', 'Madureira', 'Copa Rio', 'correlação 0,63']],
+    [{ aba: 'estaduais' }, ['Estaduais de 2027: quem é favorito', 'Rio de Janeiro', 'Flamengo', 'Amapá', 'Santos-AP', 'a publicar', 'Copas estaduais de 2027', 'Vale em 2028', 'Copa Paulista', 'Copa FGF', 'Série D + CB']],
+    [{ aba: 'estaduais', uf: 'RJ' }, ['Estadual de Rio de Janeiro de 2027', 'Classificação sorteada a cada temporada', 'Top 4', 'CB 28', 'D 28', 'Madureira', 'Copa Rio de 2027', 'clube de fora da lista', 'pulando quem ficou com a da Série D', 'correlação 0,63']],
     [{ aba: 'estaduais', uf: 'SP' }, ['Estadual de São Paulo de 2027', 'simulado jogo a jogo', 'Palmeiras']],
     [{ aba: 'ranking', ranking: 'mundial' }, ['Ranking da Conmebol para o Mundial de Clubes de 2029', 'Flamengo (campeão de 2025) e Palmeiras (campeão de 2026)', 'classificado', 'Estudiantes', 'Vaga pelo ranking', 'A Libertadores de 2028, que fecha o ranking, ainda não é simulada']]]) {
     const t = tela({ area: '2028', ano2028: ini }); ver(t, '2028 ' + JSON.stringify(ini));
