@@ -3268,7 +3268,7 @@ placar diferente. Jogo a jogo contra a Wikipédia: SC 36, PE 38, BA 45, CE 34 (m
 duas vezes, com os dois placares certos). Pela classificação da 1ª fase: PR 12 de 12, SC 12, PE 8 de
 8, CE 10 de 10, BA 9 de 10 e GO 9 de 12; as quatro diferenças são erros de digitação da Wikipédia em
 português (a soma de gols da Bahia não fecha; em Goiás a Wikipédia em inglês dá os números da
-federação). Sem segunda fonte em 2026: os mata-matas de PR, SC, BA e GO. ge × FPF-PE nos 26 jogos do
+federação). Sem segunda fonte em 2026: os mata-matas de PR, SC, BA e GO e oito jogos do CE. ge × FPF-PE nos 26 jogos do
 turno de outubro e novembro que o ge ainda mostra: 26 iguais, 3 com pênaltis. Calendário de 2027: os
 32 jogos que o ge lista batem em mando e dia.
 
@@ -3281,7 +3281,7 @@ turno de outubro e novembro que o ge ainda mostra: 26 iguais, 3 com pênaltis. C
 - Memória entre leituras: o ge só mostra a rodada corrente; se ele virar antes de a federação publicar,
   vale o que ele disse (`placares` em `ingestao.json`). O que a fonte diz hoje passa na frente.
 - Nova tentativa (até duas, com 15 s) quando a conexão cai ou o site dá erro 5xx: a FBF caiu numa das
-  seis leituras de hoje e respondeu na seguinte. Recusa (4xx) não se repete.
+  oito leituras de hoje e respondeu na seguinte. Recusa (4xx) não se repete.
 - Os placares vão para `estaduais_jogos.json`, fora de `resultados.json`: nada muda na projeção até os
   seis virarem competições do app. O porteiro passa a cobrar o Pernambucano a partir de 03/01.
 - Ensaio ao vivo pela Action (ramo `eval/seis-ensaio`): as seis lidas, todos os nomes reconhecidos.
