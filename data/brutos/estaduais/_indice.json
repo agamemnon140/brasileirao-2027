@@ -1,0 +1,410 @@
+{
+ "coletadoEm": "2026-12-15T15:55:51.350Z",
+ "itens": [
+  {
+   "url": "https://federacaopr.com.br/campeonato/profissional/",
+   "status": 200,
+   "tipo": "text/html; charset=UTF-8",
+   "bytes": 434254,
+   "ms": 12321,
+   "arquivo": "federacaopr.com.br_campeonato_profissional_.html",
+   "final": "https://federacaopr.com.br/campeonato/profissional/"
+  },
+  {
+   "url": "https://federacaopr.com.br/campeonato/profissional/2026/33/",
+   "status": 200,
+   "tipo": "text/html; charset=UTF-8",
+   "bytes": 541635,
+   "ms": 7207,
+   "arquivo": "federacaopr.com.br_campeonato_profissional_2026_33_.html",
+   "final": "https://federacaopr.com.br/campeonato/profissional/2026/33/"
+  },
+  {
+   "url": "https://federacaopr.com.br/campeonato/profissional/2027/",
+   "status": 200,
+   "tipo": "text/html; charset=UTF-8",
+   "bytes": 622301,
+   "ms": 2183,
+   "arquivo": "federacaopr.com.br_campeonato_profissional_2027_.html",
+   "final": "https://federacaopr.com.br/"
+  },
+  {
+   "url": "https://federacaopr.com.br/noticias/paranaense/fpf-realiza-arbitral-do-paranaense-2027-em-ponta-grossa/",
+   "status": 200,
+   "tipo": "text/html; charset=UTF-8",
+   "bytes": 162848,
+   "ms": 264,
+   "arquivo": "federacaopr.com.br_noticias_paranaense_fpf-realiza-arbitral-do-paranaense-2027-em-ponta-grossa_.html",
+   "final": "https://federacaopr.com.br/noticias/paranaense/fpf-realiza-arbitral-do-paranaense-2027-em-ponta-grossa/"
+  },
+  {
+   "url": "https://federacaopr.com.br/noticias/paranaense/",
+   "status": 200,
+   "tipo": "text/html; charset=UTF-8",
+   "bytes": 622301,
+   "ms": 1632,
+   "arquivo": "federacaopr.com.br_noticias_paranaense_.html",
+   "final": "https://federacaopr.com.br/"
+  },
+  {
+   "url": "https://fcf.com.br/competicoes/",
+   "status": 200,
+   "tipo": "text/html; charset=UTF-8",
+   "bytes": 293376,
+   "ms": 736,
+   "arquivo": "fcf.com.br_competicoes_.html",
+   "final": "https://fcf.com.br/competicoes/"
+  },
+  {
+   "url": "https://fcf.com.br/competicoes/2026/686/",
+   "status": 200,
+   "tipo": "text/html; charset=UTF-8",
+   "bytes": 589496,
+   "ms": 495,
+   "arquivo": "fcf.com.br_competicoes_2026_686_.html",
+   "final": "https://fcf.com.br/competicoes/2026/686/"
+  },
+  {
+   "url": "https://fcf.com.br/competicoes/2027/",
+   "status": 200,
+   "tipo": "text/html; charset=UTF-8",
+   "bytes": 291606,
+   "ms": 338,
+   "arquivo": "fcf.com.br_competicoes_2027_.html",
+   "final": "https://fcf.com.br/competicoes/2027/"
+  },
+  {
+   "url": "https://www.fpf-pe.com.br/pt/competicoes/",
+   "status": 200,
+   "tipo": "text/html; charset=UTF-8",
+   "bytes": 42283,
+   "ms": 757,
+   "arquivo": "fpf-pe.com.br_pt_competicoes_.html",
+   "final": "https://www.fpf-pe.com.br/pt/competicoes/"
+  },
+  {
+   "url": "https://fpf-pe.com.br/pt/competicoes/jogos.php?q=1904",
+   "status": 200,
+   "tipo": "text/html; charset=UTF-8",
+   "bytes": 49298,
+   "ms": 985,
+   "arquivo": "fpf-pe.com.br_pt_competicoes_jogos.php_q_1904.html",
+   "final": "https://fpf-pe.com.br/pt/competicoes/jogos.php?q=1904"
+  },
+  {
+   "url": "https://www.fpf-pe.com.br/pt/competicoes/jogos.php?q=1651",
+   "status": 200,
+   "tipo": "text/html; charset=UTF-8",
+   "bytes": 49846,
+   "ms": 412,
+   "arquivo": "fpf-pe.com.br_pt_competicoes_jogos.php_q_1651.html",
+   "final": "https://www.fpf-pe.com.br/pt/competicoes/jogos.php?q=1651"
+  },
+  {
+   "url": "https://www.fgf.esp.br/pt/competicoes/",
+   "status": 200,
+   "tipo": "text/html; charset=UTF-8",
+   "bytes": 38814,
+   "ms": 1042,
+   "arquivo": "fgf.esp.br_pt_competicoes_.html",
+   "final": "https://www.fgf.esp.br/pt/competicoes/"
+  },
+  {
+   "url": "https://www.fgf.esp.br/pt/competicoes/jogos.php?q=1643",
+   "status": 200,
+   "tipo": "text/html; charset=UTF-8",
+   "bytes": 42996,
+   "ms": 356,
+   "arquivo": "fgf.esp.br_pt_competicoes_jogos.php_q_1643.html",
+   "final": "https://www.fgf.esp.br/pt/competicoes/jogos.php?q=1643"
+  },
+  {
+   "url": "https://www.fbf.org.br/competicoes",
+   "status": 500,
+   "tipo": "application/json",
+   "bytes": 13331,
+   "ms": 827,
+   "arquivo": null,
+   "final": "https://www.fbf.org.br/competicoes"
+  },
+  {
+   "url": "https://www.fbf.org.br/competicoes/1",
+   "status": 200,
+   "tipo": "text/html; charset=UTF-8",
+   "bytes": 78352,
+   "ms": 346,
+   "arquivo": "fbf.org.br_competicoes_1.html",
+   "final": "https://www.fbf.org.br/competicoes/1"
+  },
+  {
+   "url": "https://www.fbf.org.br/",
+   "status": 200,
+   "tipo": "text/html; charset=UTF-8",
+   "bytes": 62204,
+   "ms": 82,
+   "arquivo": "fbf.org.br_.html",
+   "final": "https://www.fbf.org.br/"
+  },
+  {
+   "url": "https://www.futebolcearense.com.br/",
+   "status": 200,
+   "tipo": "text/html",
+   "bytes": 67226,
+   "ms": 1712,
+   "arquivo": "futebolcearense.com.br_.html",
+   "final": "https://www.futebolcearense.com.br/2023/homepage.asp"
+  },
+  {
+   "url": "https://www.futebolcearense.com.br/2023/campeonato.asp?id=422",
+   "status": 200,
+   "tipo": "text/html",
+   "bytes": 73528,
+   "ms": 311,
+   "arquivo": "futebolcearense.com.br_2023_campeonato.asp_id_422.html",
+   "final": "https://www.futebolcearense.com.br/2023/campeonato.asp?id=422"
+  },
+  {
+   "url": "https://site.api.espn.com/apis/site/v2/leagues/dropdown?sport=soccer&limit=1000&lang=pt&region=br",
+   "status": 200,
+   "tipo": "application/json;charset=UTF-8",
+   "bytes": 89571,
+   "ms": 151,
+   "arquivo": "site.api.espn.com_apis_site_v2_leagues_dropdown_sport_soccer_limit_1000_lang_pt_region_br.json",
+   "final": "https://site.api.espn.com/apis/site/v2/leagues/dropdown?sport=soccer&limit=1000&lang=pt&region=br"
+  },
+  {
+   "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.camp.paranaense/scoreboard?dates=2026",
+   "status": 400,
+   "tipo": "application/json;charset=UTF-8",
+   "bytes": 55,
+   "ms": 49,
+   "arquivo": null,
+   "final": "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.camp.paranaense/scoreboard?dates=2026"
+  },
+  {
+   "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.camp.catarinense/scoreboard?dates=2026",
+   "status": 400,
+   "tipo": "application/json;charset=UTF-8",
+   "bytes": 55,
+   "ms": 65,
+   "arquivo": null,
+   "final": "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.camp.catarinense/scoreboard?dates=2026"
+  },
+  {
+   "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.camp.pernambucano/scoreboard?dates=2026",
+   "status": 400,
+   "tipo": "application/json;charset=UTF-8",
+   "bytes": 55,
+   "ms": 41,
+   "arquivo": null,
+   "final": "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.camp.pernambucano/scoreboard?dates=2026"
+  },
+  {
+   "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.camp.baiano/scoreboard?dates=2026",
+   "status": 400,
+   "tipo": "application/json;charset=UTF-8",
+   "bytes": 55,
+   "ms": 42,
+   "arquivo": null,
+   "final": "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.camp.baiano/scoreboard?dates=2026"
+  },
+  {
+   "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.camp.cearense/scoreboard?dates=2026",
+   "status": 400,
+   "tipo": "application/json;charset=UTF-8",
+   "bytes": 55,
+   "ms": 41,
+   "arquivo": null,
+   "final": "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.camp.cearense/scoreboard?dates=2026"
+  },
+  {
+   "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.camp.goiano/scoreboard?dates=2026",
+   "status": 400,
+   "tipo": "application/json;charset=UTF-8",
+   "bytes": 55,
+   "ms": 47,
+   "arquivo": null,
+   "final": "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.camp.goiano/scoreboard?dates=2026"
+  },
+  {
+   "url": "https://ge.globo.com/pr/futebol/campeonato-paranaense/",
+   "status": 200,
+   "tipo": "text/html; charset=UTF-8",
+   "bytes": 861837,
+   "ms": 1697,
+   "arquivo": "ge.globo.com_pr_futebol_campeonato-paranaense_.html",
+   "final": "https://ge.globo.com/pr/futebol/campeonato-paranaense/"
+  },
+  {
+   "url": "https://ge.globo.com/sc/futebol/campeonato-catarinense/",
+   "status": 200,
+   "tipo": "text/html; charset=UTF-8",
+   "bytes": 848688,
+   "ms": 130,
+   "arquivo": "ge.globo.com_sc_futebol_campeonato-catarinense_.html",
+   "final": "https://ge.globo.com/sc/futebol/campeonato-catarinense/"
+  },
+  {
+   "url": "https://ge.globo.com/pe/futebol/campeonato-pernambucano/",
+   "status": 200,
+   "tipo": "text/html; charset=UTF-8",
+   "bytes": 935642,
+   "ms": 126,
+   "arquivo": "ge.globo.com_pe_futebol_campeonato-pernambucano_.html",
+   "final": "https://ge.globo.com/pe/futebol/campeonato-pernambucano/"
+  },
+  {
+   "url": "https://ge.globo.com/ba/futebol/campeonato-baiano/",
+   "status": 200,
+   "tipo": "text/html; charset=UTF-8",
+   "bytes": 852714,
+   "ms": 151,
+   "arquivo": "ge.globo.com_ba_futebol_campeonato-baiano_.html",
+   "final": "https://ge.globo.com/ba/futebol/campeonato-baiano/"
+  },
+  {
+   "url": "https://ge.globo.com/ce/futebol/campeonato-cearense/",
+   "status": 200,
+   "tipo": "text/html; charset=UTF-8",
+   "bytes": 851403,
+   "ms": 458,
+   "arquivo": "ge.globo.com_ce_futebol_campeonato-cearense_.html",
+   "final": "https://ge.globo.com/ce/futebol/campeonato-cearense/"
+  },
+  {
+   "url": "https://ge.globo.com/go/futebol/campeonato-goiano/",
+   "status": 200,
+   "tipo": "text/html; charset=UTF-8",
+   "bytes": 858173,
+   "ms": 129,
+   "arquivo": "ge.globo.com_go_futebol_campeonato-goiano_.html",
+   "final": "https://ge.globo.com/go/futebol/campeonato-goiano/"
+  },
+  {
+   "url": "https://pt.wikipedia.org/w/api.php?action=parse&prop=wikitext&format=json&redirects=1&page=Campeonato%20Paranaense%20de%20Futebol%20de%202026",
+   "status": 200,
+   "tipo": "application/json; charset=utf-8",
+   "bytes": 30871,
+   "ms": 475,
+   "arquivo": "wiki_Campeonato_Paranaense_de_Futebol_de_2026.json",
+   "final": "https://pt.wikipedia.org/w/api.php?action=parse&prop=wikitext&format=json&redirects=1&page=Campeonato%20Paranaense%20de%20Futebol%20de%202026"
+  },
+  {
+   "url": "https://pt.wikipedia.org/w/api.php?action=parse&prop=wikitext&format=json&redirects=1&page=Campeonato%20Paranaense%20de%20Futebol%20de%202027",
+   "status": 200,
+   "tipo": "application/json; charset=utf-8",
+   "bytes": 10622,
+   "ms": 53,
+   "arquivo": "wiki_Campeonato_Paranaense_de_Futebol_de_2027.json",
+   "final": "https://pt.wikipedia.org/w/api.php?action=parse&prop=wikitext&format=json&redirects=1&page=Campeonato%20Paranaense%20de%20Futebol%20de%202027"
+  },
+  {
+   "url": "https://pt.wikipedia.org/w/api.php?action=parse&prop=wikitext&format=json&redirects=1&page=Campeonato%20Catarinense%20de%20Futebol%20de%202026%20-%20S%C3%A9rie%20A",
+   "status": 200,
+   "tipo": "application/json; charset=utf-8",
+   "bytes": 35542,
+   "ms": 65,
+   "arquivo": "wiki_Campeonato_Catarinense_de_Futebol_de_2026_-_Serie_A.json",
+   "final": "https://pt.wikipedia.org/w/api.php?action=parse&prop=wikitext&format=json&redirects=1&page=Campeonato%20Catarinense%20de%20Futebol%20de%202026%20-%20S%C3%A9rie%20A"
+  },
+  {
+   "url": "https://pt.wikipedia.org/w/api.php?action=parse&prop=wikitext&format=json&redirects=1&page=Campeonato%20Catarinense%20de%20Futebol%20de%202027%20-%20S%C3%A9rie%20A",
+   "status": 200,
+   "tipo": "application/json; charset=utf-8",
+   "bytes": 14102,
+   "ms": 50,
+   "arquivo": "wiki_Campeonato_Catarinense_de_Futebol_de_2027_-_Serie_A.json",
+   "final": "https://pt.wikipedia.org/w/api.php?action=parse&prop=wikitext&format=json&redirects=1&page=Campeonato%20Catarinense%20de%20Futebol%20de%202027%20-%20S%C3%A9rie%20A"
+  },
+  {
+   "url": "https://pt.wikipedia.org/w/api.php?action=parse&prop=wikitext&format=json&redirects=1&page=Campeonato%20Baiano%20de%20Futebol%20de%202026",
+   "status": 200,
+   "tipo": "application/json; charset=utf-8",
+   "bytes": 47056,
+   "ms": 46,
+   "arquivo": "wiki_Campeonato_Baiano_de_Futebol_de_2026.json",
+   "final": "https://pt.wikipedia.org/w/api.php?action=parse&prop=wikitext&format=json&redirects=1&page=Campeonato%20Baiano%20de%20Futebol%20de%202026"
+  },
+  {
+   "url": "https://pt.wikipedia.org/w/api.php?action=parse&prop=wikitext&format=json&redirects=1&page=Campeonato%20Baiano%20de%20Futebol%20de%202027",
+   "status": 200,
+   "tipo": "application/json; charset=utf-8",
+   "bytes": 24405,
+   "ms": 42,
+   "arquivo": "wiki_Campeonato_Baiano_de_Futebol_de_2027.json",
+   "final": "https://pt.wikipedia.org/w/api.php?action=parse&prop=wikitext&format=json&redirects=1&page=Campeonato%20Baiano%20de%20Futebol%20de%202027"
+  },
+  {
+   "url": "https://pt.wikipedia.org/w/api.php?action=parse&prop=wikitext&format=json&redirects=1&page=Campeonato%20Cearense%20de%20Futebol%20de%202026",
+   "status": 200,
+   "tipo": "application/json; charset=utf-8",
+   "bytes": 87056,
+   "ms": 86,
+   "arquivo": "wiki_Campeonato_Cearense_de_Futebol_de_2026.json",
+   "final": "https://pt.wikipedia.org/w/api.php?action=parse&prop=wikitext&format=json&redirects=1&page=Campeonato%20Cearense%20de%20Futebol%20de%202026"
+  },
+  {
+   "url": "https://pt.wikipedia.org/w/api.php?action=parse&prop=wikitext&format=json&redirects=1&page=Campeonato%20Cearense%20de%20Futebol%20de%202027",
+   "status": 200,
+   "tipo": "application/json; charset=utf-8",
+   "bytes": 397,
+   "ms": 79,
+   "arquivo": "wiki_Campeonato_Cearense_de_Futebol_de_2027.json",
+   "final": "https://pt.wikipedia.org/w/api.php?action=parse&prop=wikitext&format=json&redirects=1&page=Campeonato%20Cearense%20de%20Futebol%20de%202027"
+  },
+  {
+   "url": "https://pt.wikipedia.org/w/api.php?action=parse&prop=wikitext&format=json&redirects=1&page=Campeonato%20Goiano%20de%20Futebol%20de%202026",
+   "status": 200,
+   "tipo": "application/json; charset=utf-8",
+   "bytes": 18379,
+   "ms": 52,
+   "arquivo": "wiki_Campeonato_Goiano_de_Futebol_de_2026.json",
+   "final": "https://pt.wikipedia.org/w/api.php?action=parse&prop=wikitext&format=json&redirects=1&page=Campeonato%20Goiano%20de%20Futebol%20de%202026"
+  },
+  {
+   "url": "https://pt.wikipedia.org/w/api.php?action=parse&prop=wikitext&format=json&redirects=1&page=Campeonato%20Goiano%20de%20Futebol%20de%202027",
+   "status": 200,
+   "tipo": "application/json; charset=utf-8",
+   "bytes": 397,
+   "ms": 95,
+   "arquivo": "wiki_Campeonato_Goiano_de_Futebol_de_2027.json",
+   "final": "https://pt.wikipedia.org/w/api.php?action=parse&prop=wikitext&format=json&redirects=1&page=Campeonato%20Goiano%20de%20Futebol%20de%202027"
+  },
+  {
+   "url": "https://pt.wikipedia.org/w/api.php?action=parse&prop=wikitext&format=json&redirects=1&page=Campeonato%20Pernambucano%20de%20Futebol%20de%202026",
+   "status": 200,
+   "tipo": "application/json; charset=utf-8",
+   "bytes": 50730,
+   "ms": 58,
+   "arquivo": "wiki_Campeonato_Pernambucano_de_Futebol_de_2026.json",
+   "final": "https://pt.wikipedia.org/w/api.php?action=parse&prop=wikitext&format=json&redirects=1&page=Campeonato%20Pernambucano%20de%20Futebol%20de%202026"
+  },
+  {
+   "url": "https://pt.wikipedia.org/w/api.php?action=parse&prop=wikitext&format=json&redirects=1&page=Campeonato%20Pernambucano%20de%20Futebol%20de%202026%E2%80%9327",
+   "status": 200,
+   "tipo": "application/json; charset=utf-8",
+   "bytes": 45616,
+   "ms": 52,
+   "arquivo": "wiki_Campeonato_Pernambucano_de_Futebol_de_2026_27.json",
+   "final": "https://pt.wikipedia.org/w/api.php?action=parse&prop=wikitext&format=json&redirects=1&page=Campeonato%20Pernambucano%20de%20Futebol%20de%202026%E2%80%9327"
+  },
+  {
+   "url": "https://pt.wikipedia.org/w/api.php?action=parse&prop=wikitext&format=json&redirects=1&page=Campeonato%20Pernambucano%20de%20Futebol%20de%202027",
+   "status": 200,
+   "tipo": "application/json; charset=utf-8",
+   "bytes": 45727,
+   "ms": 46,
+   "arquivo": "wiki_Campeonato_Pernambucano_de_Futebol_de_2027.json",
+   "final": "https://pt.wikipedia.org/w/api.php?action=parse&prop=wikitext&format=json&redirects=1&page=Campeonato%20Pernambucano%20de%20Futebol%20de%202027"
+  },
+  {
+   "url": "https://pt.wikipedia.org/w/api.php?action=parse&prop=wikitext&format=json&redirects=1&page=Campeonato%20Catarinense%20de%20Futebol%20de%202026",
+   "status": 200,
+   "tipo": "application/json; charset=utf-8",
+   "bytes": 402,
+   "ms": 120,
+   "arquivo": "wiki_Campeonato_Catarinense_de_Futebol_de_2026.json",
+   "final": "https://pt.wikipedia.org/w/api.php?action=parse&prop=wikitext&format=json&redirects=1&page=Campeonato%20Catarinense%20de%20Futebol%20de%202026"
+  }
+ ]
+}
