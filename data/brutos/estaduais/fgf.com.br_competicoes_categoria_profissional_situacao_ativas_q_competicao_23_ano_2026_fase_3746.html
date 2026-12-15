@@ -1,0 +1,1103 @@
+<!doctype html>
+<html lang="pt-BR" class="is-loading">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#104a35">
+    <script>
+    // Consulta antes da pintura para evitar um flash do loader nas próximas páginas.
+    try {
+        if (sessionStorage.getItem('fgf.siteLoader.seen') === '1') {
+            document.documentElement.classList.add('skip-site-loader');
+            document.documentElement.classList.remove('is-loading');
+        }
+    } catch (error) { /* Sem armazenamento, mantém a abertura normal. */ }
+    </script>
+    <style>html.skip-site-loader .site-loader{display:none!important}</style>
+    <meta name="description" content="Notícias, jogos, resultados, competições e iniciativas da Federação Gaúcha de Futebol.">
+    <title>Competições | Federação Gaúcha de Futebol</title>
+                <link rel="canonical" href="https://fgf.com.br/competicoes">
+                <link rel="icon" type="image/png" href="/assets/fgf.png">
+        <link rel="stylesheet" href="/assets/fonts.css?v=1.5.140">
+    <link rel="stylesheet" href="/assets/site.css?v=1.5.363">
+    <link rel="stylesheet" href="/assets/live-badge.css?v=de93bd19239198c4">
+    <link rel="stylesheet" href="/assets/article-gallery-mobile.css?v=1.5.157">
+    <link rel="stylesheet" href="/assets/news-toolbar-mobile.css?v=1.5.158">
+    <link rel="stylesheet" href="/assets/menu-agenda.css?v=19373815712a4ec0">
+            <link rel="stylesheet" href="/assets/home-refinements.css?v=97df51ebe6211668">
+        <link rel="stylesheet" href="/assets/fgf-plus/identity.css?v=4558d73d936d41aa">
+            <link rel="stylesheet" href="/assets/search.css?v=1.5.189">
+    <link rel="stylesheet" href="/assets/header-mobile-brand.css?v=47c1c72724c128ca">
+    <link rel="stylesheet" href="/assets/footer.css?v=8b7fbf4b320711e6">
+    <noscript><style>html.is-loading,html.is-loading body{overflow:auto}.site-loader{display:none!important}</style></noscript>
+</head>
+<body id="inicio">
+    <div class="site-loader" id="site-loader" data-site-loader role="status" aria-label="Carregando o site da Federação Gaúcha de Futebol">
+    <div class="site-loader__content">
+        <div class="site-loader__crest-wrap" aria-hidden="true">
+            <img class="site-loader__crest" src="/assets/fgf.png" alt="" width="120" height="120" decoding="sync">
+        </div>
+        <div class="site-loader__progress" aria-hidden="true"><span></span></div>
+        <span class="sr-only">Carregando…</span>
+    </div>
+</div>
+    <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+    <div class="reading-progress" aria-hidden="true"></div>
+    <svg xmlns="http://www.w3.org/2000/svg" class="icon-library" aria-hidden="true" focusable="false">
+    <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="icon-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="icon-play" viewBox="0 0 24 24"><path d="m9 5 11 7-11 7Z" fill="currentColor"/></symbol>
+    <symbol id="icon-shield" viewBox="0 0 24 24"><path d="m12 2 8 3v6c0 5-4 9-8 11-4-2-8-6-8-11V5Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+    <symbol id="icon-facebook" viewBox="0 0 24 24"><path d="M14.6 22v-9h3.1l.5-3.6h-3.6V7.1c0-1 .3-1.7 1.8-1.7H18V2.2c-.3 0-1.4-.2-2.7-.2-2.8 0-4.7 1.7-4.7 4.8v2.6H7.5V13h3.1v9Z" fill="currentColor"/></symbol>
+    <symbol id="icon-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="17.6" cy="6.5" r="1.1" fill="currentColor"/></symbol>
+    <symbol id="icon-youtube" viewBox="0 0 24 24"><path d="M21.4 5.7C20.7 4 12 4 12 4s-8.7 0-9.4 1.7C2 7.1 2 12 2 12s0 4.9.6 6.3C3.3 20 12 20 12 20s8.7 0 9.4-1.7c.6-1.4.6-6.3.6-6.3s0-4.9-.6-6.3Z" fill="currentColor"/><path d="m10 8 6 4-6 4Z" fill="var(--icon-cutout, #fff)"/></symbol>
+    <symbol id="icon-flickr" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="4" fill="currentColor"/><circle cx="8" cy="12" r="2.4" fill="var(--icon-cutout, #fff)"/><circle cx="16" cy="12" r="2.4" fill="var(--icon-cutout, #fff)"/></symbol>
+    <symbol id="icon-x" viewBox="-1.5 -1.5 27 27"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.6 5.5 22H2.3l7.3-8.4L1.8 2h6.5l4.5 6.8L18.9 2Zm-1.1 18h1.7L7.3 3.9H5.4L17.8 20Z" fill="currentColor"/></symbol>
+    <symbol id="icon-podcast" viewBox="0 0 24 24"><circle cx="12" cy="9" r="2" fill="currentColor"/><path d="M8 17a7 7 0 1 1 8 0M10 22l-1-7c0-3 6-3 6 0l-1 7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+</svg>
+
+    <div class="utility-bar">
+    <div class="container utility-inner">
+        <nav class="utility-links" aria-label="Acessos institucionais">
+                        <a href="https://ceaf.fgf.com.br/">Arbitragem</a>                        <a href="https://www.tjdrs.com.br">TJD</a>                        <a href="https://conecta.fgf.com.br/">Conecta</a>
+            <a href="/protocolo-zero">Protocolo Zero</a>
+        </nav>
+        <nav class="social-links" aria-label="Redes sociais da FGF">
+                        <a href="https://www.facebook.com/OficialFGF" aria-label="Facebook"><svg aria-hidden="true"><use href="#icon-facebook"></use></svg></a>
+                        <a href="https://www.instagram.com/oficialfgf" aria-label="Instagram"><svg aria-hidden="true"><use href="#icon-instagram"></use></svg></a>
+                        <a href="https://www.youtube.com/@FGFTV" aria-label="FGF TV"><svg aria-hidden="true"><use href="#icon-youtube"></use></svg></a>
+                        <a href="https://www.flickr.com/federacaogauchadefutebol" aria-label="Flickr"><svg aria-hidden="true"><use href="#icon-flickr"></use></svg></a>
+                        <a href="https://x.com/OficialFGF" aria-label="X"><svg aria-hidden="true"><use href="#icon-x"></use></svg></a>
+                    </nav>
+    </div>
+</div>
+<header class="site-header" data-header>
+    <div class="container header-inner">
+        <a class="brand" href="/" aria-label="Federação Gaúcha de Futebol — início">
+            <img src="/assets/footer-fgf.webp" alt="" width="402" height="520">
+            <span>Federação<br>Gaúcha de<br>Futebol</span>
+        </a>
+
+        <nav class="desktop-navigation" aria-label="Navegação principal">
+                        <details class="nav-dropdown" data-menu>
+                <summary>Federação<svg aria-hidden="true"><use href="#icon-chevron"></use></svg></summary>
+                <div class="mega-menu mega-menu--federacao"><div class="mega-menu__intro"><span class="eyebrow">A FGF</span><p>A instituição que representa o futebol gaúcho.</p></div><div class="mega-menu__groups"><section class="menu-group">
+    <h3>Gestão</h3>
+    <ul>
+                <li><a href="/presidente">Presidente</a></li>
+                <li><a href="/noticias/ato-da-presidencia">Atos da Presidência</a></li>
+                <li><a href="/ex-presidentes">Ex-Presidentes</a></li>
+                <li><a href="/diretoria">Diretoria</a></li>
+                <li><a href="/conselhofiscal">Conselho Fiscal</a></li>
+            </ul>
+    </section>
+<section class="menu-group">
+    <h3>Institucional</h3>
+    <ul>
+                <li><a href="/sede">Sede</a></li>
+                <li><a href="/organograma">Organograma</a></li>
+                <li><a href="/marcas">Marcas</a></li>
+                <li><a href="https://fgf.com.br/public/uploads/planejamentoestrategico.pdf">Planejamento Estratégico</a></li>
+            </ul>
+    </section>
+<section class="menu-group">
+    <h3>Transparência</h3>
+    <ul>
+                <li><a href="/reforma-estatutaria">Reforma Estatutária 2026</a></li>
+                <li><a href="/estatuto">Estatuto</a></li>
+                <li><a href="/demonstracoes-financeiras">Demonstrações Financeiras</a></li>
+            </ul>
+    </section>
+
+</div></div>
+            </details>
+            <a class="nav-link" href="/noticias">Notícias</a>
+                        <details class="nav-dropdown is-current" data-menu>
+                <summary>Competições<svg aria-hidden="true"><use href="#icon-chevron"></use></svg></summary>
+                <div class="mega-menu mega-menu--wide mega-menu--competicoes"><div class="mega-menu__groups"><div class="menu-column"><section class="menu-group">
+    <h3><a href="/competicoes?categoria=profissional">Futebol Profissional<span aria-hidden="true"> ↗</span></a></h3>
+    <ul>
+                <li><a href="/competicoes?categoria=profissional&amp;competicao=23">Gauchão</a></li>
+                <li><a href="/competicoes?categoria=profissional&amp;competicao=24">Gauchão Série A2</a></li>
+                <li><a href="/competicoes?categoria=profissional&amp;competicao=25">Gauchão Série B</a></li>
+                <li><a href="/competicoes?categoria=profissional&amp;competicao=26">Copa FGF</a></li>
+                <li><a href="/competicoes?categoria=profissional&amp;competicao=27">Recopa Gaúcha</a></li>
+            </ul>
+    </section>
+<section class="menu-group">
+    <h3><a href="/competicoes?categoria=amador">Competições de Base (Masculino)<span aria-hidden="true"> ↗</span></a></h3>
+    <ul>
+                <li><a href="/competicoes?categoria=amador&amp;competicao=603">Gauchão Sub 20 A1</a></li>
+                <li><a href="/competicoes?categoria=amador&amp;competicao=614">Gauchão Sub 20 A2</a></li>
+                <li><a href="/competicoes?categoria=amador&amp;competicao=596">Gauchão Sub 17 A1</a></li>
+                <li><a href="/competicoes?categoria=amador&amp;competicao=602">Gauchão Sub 17 A2</a></li>
+                <li><a href="/competicoes?categoria=amador&amp;competicao=62">Gauchão Sub 15</a></li>
+                <li><a href="/competicoes?categoria=amador&amp;competicao=717">Gauchão Sub 13</a></li>
+            </ul>
+    </section>
+
+</div><div class="menu-column"><section class="menu-group">
+    <h3><a href="/competicoes?categoria=feminino">Futebol Feminino<span aria-hidden="true"> ↗</span></a></h3>
+    <ul>
+                <li><a href="/competicoes?categoria=feminino&amp;competicao=59">Gauchão Feminino</a></li>
+                <li><a href="/competicoes?categoria=feminino&amp;competicao=803">Gauchão Feminino Sub 20</a></li>
+                <li><a href="/competicoes?categoria=feminino&amp;competicao=564">Gauchão Feminino Sub 17</a></li>
+                <li><a href="/competicoes?categoria=feminino&amp;competicao=708">Gauchão Feminino Sub 15</a></li>
+            </ul>
+    </section>
+<section class="menu-group">
+    <h3><a href="/competicoes?situacao=arquivadas">Competições Arquivadas<span aria-hidden="true"> ↗</span></a></h3>
+    <ul>
+                <li><a href="/competicoes?situacao=arquivadas&amp;competicao=31">Copa Internacional Sub 20</a></li>
+                <li><a href="/competicoes?situacao=arquivadas&amp;competicao=58">Estadual Sub 20</a></li>
+                <li><a href="/competicoes?situacao=arquivadas&amp;competicao=401">Estadual Sub 17</a></li>
+                <li><a href="/competicoes?situacao=arquivadas&amp;competicao=319">Gauchão Feminino Sub 18</a></li>
+                <li><a href="/competicoes?situacao=arquivadas&amp;competicao=370">Gauchão Feminino Sub 16</a></li>
+                <li><a href="/competicoes?situacao=arquivadas&amp;competicao=371">Gauchão Feminino Sub 14</a></li>
+                <li><a href="/competicoes?situacao=arquivadas&amp;competicao=498">Copa Gaúcha de Futebol Feminino Sub 17</a></li>
+            </ul>
+    </section>
+
+</div><div class="menu-column"><section class="menu-group">
+    <h3><a href="/competicoes?categoria=festival">Festival de Futebol Infantil<span aria-hidden="true"> ↗</span></a></h3>
+    <ul>
+                <li><a href="/competicoes?categoria=festival&amp;ano=2026&amp;competicao=100000024">Sub 11 (Masculino)</a></li>
+                <li><a href="/competicoes?categoria=festival&amp;ano=2026&amp;competicao=100000021">Sub 13 (Feminino)</a></li>
+            </ul>
+    </section>
+<section class="menu-group">
+    <h3>Serviços e documentos</h3>
+    <ul>
+                <li><a href="https://fgf.com.br/public/uploads/PLANO GERAL DE ACAO FUTEBOL GAUCHO - FGF.pdf">Plano Geral de Ação - PGA</a></li>
+                <li><a href="/calendario">Calendário</a></li>
+                <li><a href="https://www.fgf.com.br/noticia/fgf-divulga-tabela-de-emolumentos-de-2026">Taxas e Emolumentos</a></li>
+                <li><a href="/noticias/editais">Editais</a></li>
+                <li><a href="/laudos">Laudos</a></li>
+                <li><a href="https://fgf.com.br/public/uploads/filiacao/Proc_Fil_01_2025.pdf">Filiação</a></li>
+                <li><a href="/noticias/torcedores-impedidos">Torcedores Impedidos</a></li>
+                <li><a href="/noticias/boletins-oficiais">Boletins Oficiais</a></li>
+            </ul>
+    </section>
+
+</div><div class="menu-column"><section class="menu-group">
+    <h3><a href="/competicoes?categoria=copasul">Copa Sul 2026<span aria-hidden="true"> ↗</span></a></h3>
+    <ul>
+                <li><a href="/competicoes?categoria=copasul&amp;competicao=933">Copa Sul Sub 20</a></li>
+                <li><a href="/competicoes?categoria=copasul&amp;competicao=943">Copa Sul Sub 17</a></li>
+                <li><a href="/competicoes?categoria=copasul&amp;competicao=944">Copa Sul Sub 15</a></li>
+            </ul>
+        <a class="menu-agenda-cta" href="/agenda">Ver Agenda <svg aria-hidden="true"><use href="#icon-arrow"></use></svg></a>
+    <a class="menu-agenda-cta menu-clubs-cta" href="/clubes">Ver clubes <svg aria-hidden="true"><use href="#icon-arrow"></use></svg></a>
+    </section>
+
+</div></div></div>
+            </details>
+                        <details class="nav-dropdown" data-menu>
+                <summary>Registro<svg aria-hidden="true"><use href="#icon-chevron"></use></svg></summary>
+                <div class="mega-menu mega-menu--wide mega-menu--registro"><div class="mega-menu__groups"><section class="menu-group">
+    <h3>Registro de Atletas</h3>
+    <ul>
+                <li><a href="/noticias/circulares">Circulares</a></li>
+                <li><a href="/noticias/informacoes">Informações</a></li>
+                <li><a href="/noticias/propostas-de-renovacao-e-primeiro-contrato-de-atletas">Propostas de Renovação e Primeiro Contrato de Atletas</a></li>
+                <li><a href="https://e20.eligo.com.br:8420/FGF/app/ProLogin?Z_RENDERER=DEFAULT">Emissão de boletos</a></li>
+            </ul>
+    </section>
+
+</div></div>
+            </details>
+                        <details class="nav-dropdown" data-menu>
+                <summary>Outras áreas<svg aria-hidden="true"><use href="#icon-chevron"></use></svg></summary>
+                <div class="mega-menu mega-menu--wide mega-menu--outras-areas"><div class="mega-menu__groups"><section class="menu-group">
+    <h3>Outras áreas</h3>
+    <ul>
+                <li><a href="https://ceaf.fgf.com.br/">Arbitragem</a></li>
+                <li><a href="/medicina-e-saude">Medicina e Saúde</a></li>
+                <li><a href="https://www.tjdrs.com.br">TJDRS</a></li>
+                <li><a href="/protocolo-zero">Protocolo Zero</a></li>
+                <li><a href="https://conecta.fgf.com.br/">Conecta</a></li>
+                <li><a href="/selecao-gaucha">Seleção Gaúcha</a></li>
+            </ul>
+    </section>
+
+</div></div>
+            </details>
+                        <a class="nav-link" href="/videos" aria-label="FGF+ — vídeos"><img class="fgfplus-menu-logo fgfplus-menu-logo--light" src="/assets/fgf-plus/logo-verde-transparente.webp" alt="FGF+" width="720" height="240"><img class="fgfplus-menu-logo fgfplus-menu-logo--dark" src="/assets/fgf-plus/logo-branco.webp" alt="" aria-hidden="true" width="720" height="240"></a>
+        </nav>
+
+        <div class="header-actions">
+            <details class="search-disclosure" data-menu data-search>
+                <summary class="icon-button" aria-label="Abrir busca no site"><svg aria-hidden="true"><use href="#icon-search"></use></svg></summary>
+                <div class="search-popover">
+                    <form action="/busca" method="get" role="search">
+                        <label for="news-search">O que você procura?</label>
+                        <div class="search-input-row">
+                            <input id="news-search" type="search" name="q" value="" maxlength="120" placeholder="Buscar no site" autocomplete="off">
+                            <button class="button button--green" type="submit">Buscar<svg aria-hidden="true"><use href="#icon-arrow"></use></svg></button>
+                        </div>
+                    </form>
+                </div>
+            </details>
+
+            <details class="mobile-navigation" data-menu data-mobile-menu>
+                <summary class="icon-button" aria-label="Abrir menu principal">
+                    <svg class="menu-open-icon" aria-hidden="true"><use href="#icon-menu"></use></svg>
+                    <svg class="menu-close-icon" aria-hidden="true"><use href="#icon-close"></use></svg>
+                </summary>
+                <nav class="mobile-menu-panel" aria-label="Navegação para celular">
+                    <a class="mobile-direct-link" href="/noticias">Notícias<svg aria-hidden="true"><use href="#icon-arrow"></use></svg></a>
+                                        <details class="mobile-menu-group">
+                        <summary>Federação<svg aria-hidden="true"><use href="#icon-chevron"></use></svg></summary>
+                        <div class="mobile-submenu"><section class="menu-group">
+    <h3>Gestão</h3>
+    <ul>
+                <li><a href="/presidente">Presidente</a></li>
+                <li><a href="/noticias/ato-da-presidencia">Atos da Presidência</a></li>
+                <li><a href="/ex-presidentes">Ex-Presidentes</a></li>
+                <li><a href="/diretoria">Diretoria</a></li>
+                <li><a href="/conselhofiscal">Conselho Fiscal</a></li>
+            </ul>
+    </section>
+<section class="menu-group">
+    <h3>Institucional</h3>
+    <ul>
+                <li><a href="/sede">Sede</a></li>
+                <li><a href="/organograma">Organograma</a></li>
+                <li><a href="/marcas">Marcas</a></li>
+                <li><a href="https://fgf.com.br/public/uploads/planejamentoestrategico.pdf">Planejamento Estratégico</a></li>
+            </ul>
+    </section>
+<section class="menu-group">
+    <h3>Transparência</h3>
+    <ul>
+                <li><a href="/reforma-estatutaria">Reforma Estatutária 2026</a></li>
+                <li><a href="/estatuto">Estatuto</a></li>
+                <li><a href="/demonstracoes-financeiras">Demonstrações Financeiras</a></li>
+            </ul>
+    </section>
+
+</div>
+                    </details>
+                                        <details class="mobile-menu-group is-current">
+                        <summary>Competições<svg aria-hidden="true"><use href="#icon-chevron"></use></svg></summary>
+                        <div class="mobile-submenu"><div class="menu-column"><section class="menu-group">
+    <h3><a href="/competicoes?categoria=profissional">Futebol Profissional<span aria-hidden="true"> ↗</span></a></h3>
+    <ul>
+                <li><a href="/competicoes?categoria=profissional&amp;competicao=23">Gauchão</a></li>
+                <li><a href="/competicoes?categoria=profissional&amp;competicao=24">Gauchão Série A2</a></li>
+                <li><a href="/competicoes?categoria=profissional&amp;competicao=25">Gauchão Série B</a></li>
+                <li><a href="/competicoes?categoria=profissional&amp;competicao=26">Copa FGF</a></li>
+                <li><a href="/competicoes?categoria=profissional&amp;competicao=27">Recopa Gaúcha</a></li>
+            </ul>
+    </section>
+<section class="menu-group">
+    <h3><a href="/competicoes?categoria=amador">Competições de Base (Masculino)<span aria-hidden="true"> ↗</span></a></h3>
+    <ul>
+                <li><a href="/competicoes?categoria=amador&amp;competicao=603">Gauchão Sub 20 A1</a></li>
+                <li><a href="/competicoes?categoria=amador&amp;competicao=614">Gauchão Sub 20 A2</a></li>
+                <li><a href="/competicoes?categoria=amador&amp;competicao=596">Gauchão Sub 17 A1</a></li>
+                <li><a href="/competicoes?categoria=amador&amp;competicao=602">Gauchão Sub 17 A2</a></li>
+                <li><a href="/competicoes?categoria=amador&amp;competicao=62">Gauchão Sub 15</a></li>
+                <li><a href="/competicoes?categoria=amador&amp;competicao=717">Gauchão Sub 13</a></li>
+            </ul>
+    </section>
+
+</div><div class="menu-column"><section class="menu-group">
+    <h3><a href="/competicoes?categoria=feminino">Futebol Feminino<span aria-hidden="true"> ↗</span></a></h3>
+    <ul>
+                <li><a href="/competicoes?categoria=feminino&amp;competicao=59">Gauchão Feminino</a></li>
+                <li><a href="/competicoes?categoria=feminino&amp;competicao=803">Gauchão Feminino Sub 20</a></li>
+                <li><a href="/competicoes?categoria=feminino&amp;competicao=564">Gauchão Feminino Sub 17</a></li>
+                <li><a href="/competicoes?categoria=feminino&amp;competicao=708">Gauchão Feminino Sub 15</a></li>
+            </ul>
+    </section>
+<section class="menu-group">
+    <h3><a href="/competicoes?situacao=arquivadas">Competições Arquivadas<span aria-hidden="true"> ↗</span></a></h3>
+    <ul>
+                <li><a href="/competicoes?situacao=arquivadas&amp;competicao=31">Copa Internacional Sub 20</a></li>
+                <li><a href="/competicoes?situacao=arquivadas&amp;competicao=58">Estadual Sub 20</a></li>
+                <li><a href="/competicoes?situacao=arquivadas&amp;competicao=401">Estadual Sub 17</a></li>
+                <li><a href="/competicoes?situacao=arquivadas&amp;competicao=319">Gauchão Feminino Sub 18</a></li>
+                <li><a href="/competicoes?situacao=arquivadas&amp;competicao=370">Gauchão Feminino Sub 16</a></li>
+                <li><a href="/competicoes?situacao=arquivadas&amp;competicao=371">Gauchão Feminino Sub 14</a></li>
+                <li><a href="/competicoes?situacao=arquivadas&amp;competicao=498">Copa Gaúcha de Futebol Feminino Sub 17</a></li>
+            </ul>
+    </section>
+
+</div><div class="menu-column"><section class="menu-group">
+    <h3><a href="/competicoes?categoria=festival">Festival de Futebol Infantil<span aria-hidden="true"> ↗</span></a></h3>
+    <ul>
+                <li><a href="/competicoes?categoria=festival&amp;ano=2026&amp;competicao=100000024">Sub 11 (Masculino)</a></li>
+                <li><a href="/competicoes?categoria=festival&amp;ano=2026&amp;competicao=100000021">Sub 13 (Feminino)</a></li>
+            </ul>
+    </section>
+<section class="menu-group">
+    <h3>Serviços e documentos</h3>
+    <ul>
+                <li><a href="https://fgf.com.br/public/uploads/PLANO GERAL DE ACAO FUTEBOL GAUCHO - FGF.pdf">Plano Geral de Ação - PGA</a></li>
+                <li><a href="/calendario">Calendário</a></li>
+                <li><a href="https://www.fgf.com.br/noticia/fgf-divulga-tabela-de-emolumentos-de-2026">Taxas e Emolumentos</a></li>
+                <li><a href="/noticias/editais">Editais</a></li>
+                <li><a href="/laudos">Laudos</a></li>
+                <li><a href="https://fgf.com.br/public/uploads/filiacao/Proc_Fil_01_2025.pdf">Filiação</a></li>
+                <li><a href="/noticias/torcedores-impedidos">Torcedores Impedidos</a></li>
+                <li><a href="/noticias/boletins-oficiais">Boletins Oficiais</a></li>
+            </ul>
+    </section>
+
+</div><div class="menu-column"><section class="menu-group">
+    <h3><a href="/competicoes?categoria=copasul">Copa Sul 2026<span aria-hidden="true"> ↗</span></a></h3>
+    <ul>
+                <li><a href="/competicoes?categoria=copasul&amp;competicao=933">Copa Sul Sub 20</a></li>
+                <li><a href="/competicoes?categoria=copasul&amp;competicao=943">Copa Sul Sub 17</a></li>
+                <li><a href="/competicoes?categoria=copasul&amp;competicao=944">Copa Sul Sub 15</a></li>
+            </ul>
+        <a class="menu-agenda-cta" href="/agenda">Ver Agenda <svg aria-hidden="true"><use href="#icon-arrow"></use></svg></a>
+    <a class="menu-agenda-cta menu-clubs-cta" href="/clubes">Ver clubes <svg aria-hidden="true"><use href="#icon-arrow"></use></svg></a>
+    </section>
+
+</div></div>
+                    </details>
+                                        <details class="mobile-menu-group">
+                        <summary>Registro<svg aria-hidden="true"><use href="#icon-chevron"></use></svg></summary>
+                        <div class="mobile-submenu mobile-submenu--single"><section class="menu-group">
+    <h3>Registro de Atletas</h3>
+    <ul>
+                <li><a href="/noticias/circulares">Circulares</a></li>
+                <li><a href="/noticias/informacoes">Informações</a></li>
+                <li><a href="/noticias/propostas-de-renovacao-e-primeiro-contrato-de-atletas">Propostas de Renovação e Primeiro Contrato de Atletas</a></li>
+                <li><a href="https://e20.eligo.com.br:8420/FGF/app/ProLogin?Z_RENDERER=DEFAULT">Emissão de boletos</a></li>
+            </ul>
+    </section>
+
+</div>
+                    </details>
+                                        <details class="mobile-menu-group">
+                        <summary>Outras áreas<svg aria-hidden="true"><use href="#icon-chevron"></use></svg></summary>
+                        <div class="mobile-submenu mobile-submenu--single"><section class="menu-group">
+    <h3>Outras áreas</h3>
+    <ul>
+                <li><a href="https://ceaf.fgf.com.br/">Arbitragem</a></li>
+                <li><a href="/medicina-e-saude">Medicina e Saúde</a></li>
+                <li><a href="https://www.tjdrs.com.br">TJDRS</a></li>
+                <li><a href="/protocolo-zero">Protocolo Zero</a></li>
+                <li><a href="https://conecta.fgf.com.br/">Conecta</a></li>
+                <li><a href="/selecao-gaucha">Seleção Gaúcha</a></li>
+            </ul>
+    </section>
+
+</div>
+                    </details>
+                                        <a class="mobile-direct-link" href="/videos" aria-label="FGF+ — vídeos"><img class="fgfplus-menu-logo fgfplus-menu-logo--light" src="/assets/fgf-plus/logo-verde-transparente.webp" alt="FGF+" width="720" height="240"><img class="fgfplus-menu-logo fgfplus-menu-logo--dark" src="/assets/fgf-plus/logo-branco.webp" alt="" aria-hidden="true" width="720" height="240"><svg aria-hidden="true"><use href="#icon-arrow"></use></svg></a>
+                    <div class="mobile-campaigns"><a href="/protocolo-zero">Protocolo Zero</a><a href="https://conecta.fgf.com.br/">FGF Conecta</a></div>
+                </nav>
+            </details>
+        </div>
+    </div>
+</header>
+
+    <main id="conteudo" tabindex="-1">
+                <div class="container competitions-page"><h1 class="sr-only">Competições</h1>
+
+<form class="competition-edition" method="get" action="/competicoes"><input type="hidden" name="categoria" value="profissional"><input type="hidden" name="situacao" value="ativas"><input type="hidden" name="q" value=""><label>Competição<select name="competicao"><option value="23" selected>Gauchão</option><option value="24">Gauchão Série A2</option><option value="25">Gauchão Série B</option><option value="26">Copa FGF</option><option value="27">Recopa Gaúcha</option></select></label><label>Edição<select name="ano"><option value="2026" selected>2026</option><option value="2025">2025</option><option value="2024">2024</option><option value="2023">2023</option><option value="2022">2022</option><option value="2021">2021</option><option value="2020">2020</option><option value="2019">2019</option><option value="2018">2018</option><option value="2017">2017</option></select></label><button class="button button--green">Consultar edição</button></form>
+<header class="competition-title"><h2>Gauchão <span>2026</span></h2></header>
+<nav class="competition-phases" aria-label="Fases da competição"><a class="chip is-active" href="/competicoes?categoria=profissional&amp;situacao=ativas&amp;q=&amp;competicao=23&amp;ano=2026&amp;fase=3746" aria-current="page">Classificatória</a><a class="chip " href="/competicoes?categoria=profissional&amp;situacao=ativas&amp;q=&amp;competicao=23&amp;ano=2026&amp;fase=3844">Quartas de Final</a><a class="chip " href="/competicoes?categoria=profissional&amp;situacao=ativas&amp;q=&amp;competicao=23&amp;ano=2026&amp;fase=3845">Quadrangular 9º ao 12º</a><a class="chip " href="/competicoes?categoria=profissional&amp;situacao=ativas&amp;q=&amp;competicao=23&amp;ano=2026&amp;fase=3856">Semifinal</a><a class="chip " href="/competicoes?categoria=profissional&amp;situacao=ativas&amp;q=&amp;competicao=23&amp;ano=2026&amp;fase=3857">Troféu Farroupilha</a><a class="chip " href="/competicoes?categoria=profissional&amp;situacao=ativas&amp;q=&amp;competicao=23&amp;ano=2026&amp;fase=3879">Final</a></nav>
+
+<link rel="stylesheet" href="/assets/competition-insights.css?v=1.5.331">
+<section class="game-section competition-phase competition-phase--league" id="competicao-jogos">
+<span id="competicao-classificacao" class="competition-anchor"></span><div class="competition-group__layout competition-league-layout"><div class="competition-group__standings">
+<div class="competition-group"><h3>GRUPO A</h3><div class="competition-table" data-live-key="group-7245">
+        <table class="competition-standings-table competition-standings-table--form">
+        <colgroup>
+            <col class="standings-pos"><col class="standings-club"><col class="standings-stat standings-points"><col class="standings-stat"><col class="standings-record"><col class="standings-goals"><col class="standings-stat standings-goal-difference"><col span="2" class="standings-stat"><col class="standings-percent">
+            <col class="standings-form">        </colgroup>
+        <thead><tr>
+            <th scope="col">Pos.</th><th scope="col">Clube</th><th scope="col">P</th><th scope="col">J</th><th scope="col"><abbr title="Vitórias, empates e derrotas">V+E+D</abbr></th><th scope="col"><abbr title="Gols pró e gols contra">GP-GC</abbr></th><th scope="col"><abbr title="Saldo de gols">SG</abbr></th><th scope="col">CA</th><th scope="col">CV</th><th scope="col" class="standings-percentage">%</th>            <th scope="col" class="standings-form-cell">Últ. Jogos</th>        </tr></thead>
+        <tbody>
+                    <tr>
+                <td>
+                    1                </td>
+                <th scope="row"><span class="standings-club-name">
+                    <img src="https://www.fgf.com.br/public/uploads/clubes/14-65cfaff758870.png" width="26" height="26" alt="" loading="lazy" data-crest>                                            <span class="standings-club-name--full">Internacional</span>
+                        <abbr class="standings-club-abbreviation" title="Internacional">INT</abbr>
+                                                        </span></th>
+                <td>15</td><td>6</td><td>5+0+1</td><td>14-5</td><td>+9</td><td>17</td><td>0</td>                <td class="standings-percentage">83%</td>
+                                <td class="standings-form-cell">
+                                        <span class="competition-form">
+                                                    <span class="competition-form-token competition-form-token--V" title="Vitória"><span class="sr-only">Vitória </span></span>
+                                                    <span class="competition-form-token competition-form-token--V" title="Vitória"><span class="sr-only">Vitória </span></span>
+                                                    <span class="competition-form-token competition-form-token--V" title="Vitória"><span class="sr-only">Vitória </span></span>
+                                                    <span class="competition-form-token competition-form-token--D" title="Derrota"><span class="sr-only">Derrota </span></span>
+                                                    <span class="competition-form-token competition-form-token--V" title="Vitória"><span class="sr-only">Vitória </span></span>
+                                            </span>                </td>
+                            </tr>
+                    <tr>
+                <td>
+                    2                </td>
+                <th scope="row"><span class="standings-club-name">
+                    <img src="https://www.fgf.com.br/public/uploads/clubes/16172238736064e0c16c05f.jpg" width="26" height="26" alt="" loading="lazy" data-crest>                                            <span class="standings-club-name--full">Juventude</span>
+                        <abbr class="standings-club-abbreviation" title="Juventude">JUV</abbr>
+                                                        </span></th>
+                <td>12</td><td>6</td><td>3+3+0</td><td>8-3</td><td>+5</td><td>18</td><td>3</td>                <td class="standings-percentage">67%</td>
+                                <td class="standings-form-cell">
+                                        <span class="competition-form">
+                                                    <span class="competition-form-token competition-form-token--E" title="Empate"><span class="sr-only">Empate </span></span>
+                                                    <span class="competition-form-token competition-form-token--V" title="Vitória"><span class="sr-only">Vitória </span></span>
+                                                    <span class="competition-form-token competition-form-token--V" title="Vitória"><span class="sr-only">Vitória </span></span>
+                                                    <span class="competition-form-token competition-form-token--V" title="Vitória"><span class="sr-only">Vitória </span></span>
+                                                    <span class="competition-form-token competition-form-token--E" title="Empate"><span class="sr-only">Empate </span></span>
+                                            </span>                </td>
+                            </tr>
+                    <tr>
+                <td>
+                    3                </td>
+                <th scope="row"><span class="standings-club-name">
+                    <img src="https://www.fgf.com.br/public/uploads/clubes/ClubeS%C3%A3oJos%C3%A9.png" width="26" height="26" alt="" loading="lazy" data-crest>                                            <span class="standings-club-name--full">São José</span>
+                        <abbr class="standings-club-abbreviation" title="São José">SJO</abbr>
+                                                        </span></th>
+                <td>9</td><td>6</td><td>2+3+1</td><td>4-3</td><td>+1</td><td>15</td><td>0</td>                <td class="standings-percentage">50%</td>
+                                <td class="standings-form-cell">
+                                        <span class="competition-form">
+                                                    <span class="competition-form-token competition-form-token--E" title="Empate"><span class="sr-only">Empate </span></span>
+                                                    <span class="competition-form-token competition-form-token--V" title="Vitória"><span class="sr-only">Vitória </span></span>
+                                                    <span class="competition-form-token competition-form-token--D" title="Derrota"><span class="sr-only">Derrota </span></span>
+                                                    <span class="competition-form-token competition-form-token--E" title="Empate"><span class="sr-only">Empate </span></span>
+                                                    <span class="competition-form-token competition-form-token--V" title="Vitória"><span class="sr-only">Vitória </span></span>
+                                            </span>                </td>
+                            </tr>
+                    <tr>
+                <td>
+                    4                </td>
+                <th scope="row"><span class="standings-club-name">
+                    <img src="https://www.fgf.com.br/public/uploads/clubes/11-65aa80c94f6be.png" width="26" height="26" alt="" loading="lazy" data-crest>                                            <span class="standings-club-name--full">São Luiz</span>
+                        <abbr class="standings-club-abbreviation" title="São Luiz">SLU</abbr>
+                                                        </span></th>
+                <td>7</td><td>6</td><td>1+4+1</td><td>6-10</td><td>-4</td><td>8</td><td>0</td>                <td class="standings-percentage">39%</td>
+                                <td class="standings-form-cell">
+                                        <span class="competition-form">
+                                                    <span class="competition-form-token competition-form-token--E" title="Empate"><span class="sr-only">Empate </span></span>
+                                                    <span class="competition-form-token competition-form-token--E" title="Empate"><span class="sr-only">Empate </span></span>
+                                                    <span class="competition-form-token competition-form-token--V" title="Vitória"><span class="sr-only">Vitória </span></span>
+                                                    <span class="competition-form-token competition-form-token--D" title="Derrota"><span class="sr-only">Derrota </span></span>
+                                                    <span class="competition-form-token competition-form-token--E" title="Empate"><span class="sr-only">Empate </span></span>
+                                            </span>                </td>
+                            </tr>
+                    <tr>
+                <td>
+                    5                </td>
+                <th scope="row"><span class="standings-club-name">
+                    <img src="https://www.fgf.com.br/public/uploads/clubes/EsporteClubeAvenida.png" width="26" height="26" alt="" loading="lazy" data-crest>                                            <span class="standings-club-name--full">Avenida</span>
+                        <abbr class="standings-club-abbreviation" title="Avenida">AVE</abbr>
+                                                        </span></th>
+                <td>5</td><td>6</td><td>1+2+3</td><td>4-9</td><td>-5</td><td>12</td><td>0</td>                <td class="standings-percentage">28%</td>
+                                <td class="standings-form-cell">
+                                        <span class="competition-form">
+                                                    <span class="competition-form-token competition-form-token--D" title="Derrota"><span class="sr-only">Derrota </span></span>
+                                                    <span class="competition-form-token competition-form-token--E" title="Empate"><span class="sr-only">Empate </span></span>
+                                                    <span class="competition-form-token competition-form-token--V" title="Vitória"><span class="sr-only">Vitória </span></span>
+                                                    <span class="competition-form-token competition-form-token--E" title="Empate"><span class="sr-only">Empate </span></span>
+                                                    <span class="competition-form-token competition-form-token--D" title="Derrota"><span class="sr-only">Derrota </span></span>
+                                            </span>                </td>
+                            </tr>
+                    <tr>
+                <td>
+                    6                </td>
+                <th scope="row"><span class="standings-club-name">
+                    <img src="https://www.fgf.com.br/public/uploads/clubes/Guarany_Bage_RS.jpg" width="26" height="26" alt="" loading="lazy" data-crest>                                            <span class="standings-club-name--full">Guarany</span>
+                        <abbr class="standings-club-abbreviation" title="Guarany">GUA</abbr>
+                                                        </span></th>
+                <td>5</td><td>6</td><td>1+2+3</td><td>4-10</td><td>-6</td><td>17</td><td>1</td>                <td class="standings-percentage">28%</td>
+                                <td class="standings-form-cell">
+                                        <span class="competition-form">
+                                                    <span class="competition-form-token competition-form-token--D" title="Derrota"><span class="sr-only">Derrota </span></span>
+                                                    <span class="competition-form-token competition-form-token--V" title="Vitória"><span class="sr-only">Vitória </span></span>
+                                                    <span class="competition-form-token competition-form-token--D" title="Derrota"><span class="sr-only">Derrota </span></span>
+                                                    <span class="competition-form-token competition-form-token--D" title="Derrota"><span class="sr-only">Derrota </span></span>
+                                                    <span class="competition-form-token competition-form-token--E" title="Empate"><span class="sr-only">Empate </span></span>
+                                            </span>                </td>
+                            </tr>
+                </tbody>
+    </table>
+</div>
+</div><div class="competition-group"><h3>GRUPO B</h3><div class="competition-table" data-live-key="group-7246">
+        <table class="competition-standings-table competition-standings-table--form">
+        <colgroup>
+            <col class="standings-pos"><col class="standings-club"><col class="standings-stat standings-points"><col class="standings-stat"><col class="standings-record"><col class="standings-goals"><col class="standings-stat standings-goal-difference"><col span="2" class="standings-stat"><col class="standings-percent">
+            <col class="standings-form">        </colgroup>
+        <thead><tr>
+            <th scope="col">Pos.</th><th scope="col">Clube</th><th scope="col">P</th><th scope="col">J</th><th scope="col"><abbr title="Vitórias, empates e derrotas">V+E+D</abbr></th><th scope="col"><abbr title="Gols pró e gols contra">GP-GC</abbr></th><th scope="col"><abbr title="Saldo de gols">SG</abbr></th><th scope="col">CA</th><th scope="col">CV</th><th scope="col" class="standings-percentage">%</th>            <th scope="col" class="standings-form-cell">Últ. Jogos</th>        </tr></thead>
+        <tbody>
+                    <tr>
+                <td>
+                    1                </td>
+                <th scope="row"><span class="standings-club-name">
+                    <img src="https://www.fgf.com.br/public/uploads/clubes/13-65527e3fbb461.png" width="26" height="26" alt="" loading="lazy" data-crest>                                            <span class="standings-club-name--full">Grêmio</span>
+                        <abbr class="standings-club-abbreviation" title="Grêmio">GRE</abbr>
+                                                        </span></th>
+                <td>10</td><td>6</td><td>3+1+2</td><td>14-6</td><td>+8</td><td>10</td><td>2</td>                <td class="standings-percentage">56%</td>
+                                <td class="standings-form-cell">
+                                        <span class="competition-form">
+                                                    <span class="competition-form-token competition-form-token--E" title="Empate"><span class="sr-only">Empate </span></span>
+                                                    <span class="competition-form-token competition-form-token--D" title="Derrota"><span class="sr-only">Derrota </span></span>
+                                                    <span class="competition-form-token competition-form-token--V" title="Vitória"><span class="sr-only">Vitória </span></span>
+                                                    <span class="competition-form-token competition-form-token--V" title="Vitória"><span class="sr-only">Vitória </span></span>
+                                                    <span class="competition-form-token competition-form-token--D" title="Derrota"><span class="sr-only">Derrota </span></span>
+                                            </span>                </td>
+                            </tr>
+                    <tr>
+                <td>
+                    2                </td>
+                <th scope="row"><span class="standings-club-name">
+                    <img src="https://www.fgf.com.br/public/uploads/clubes/caxias.png" width="26" height="26" alt="" loading="lazy" data-crest>                                            <span class="standings-club-name--full">Caxias</span>
+                        <abbr class="standings-club-abbreviation" title="Caxias">CAX</abbr>
+                                                        </span></th>
+                <td>7</td><td>6</td><td>2+1+3</td><td>8-5</td><td>+3</td><td>18</td><td>3</td>                <td class="standings-percentage">39%</td>
+                                <td class="standings-form-cell">
+                                        <span class="competition-form">
+                                                    <span class="competition-form-token competition-form-token--D" title="Derrota"><span class="sr-only">Derrota </span></span>
+                                                    <span class="competition-form-token competition-form-token--D" title="Derrota"><span class="sr-only">Derrota </span></span>
+                                                    <span class="competition-form-token competition-form-token--D" title="Derrota"><span class="sr-only">Derrota </span></span>
+                                                    <span class="competition-form-token competition-form-token--V" title="Vitória"><span class="sr-only">Vitória </span></span>
+                                                    <span class="competition-form-token competition-form-token--V" title="Vitória"><span class="sr-only">Vitória </span></span>
+                                            </span>                </td>
+                            </tr>
+                    <tr>
+                <td>
+                    3                </td>
+                <th scope="row"><span class="standings-club-name">
+                    <img src="https://www.fgf.com.br/public/uploads/clubes/32-66c62f443ceac.png" width="26" height="26" alt="" loading="lazy" data-crest>                                            <span class="standings-club-name--full">Ypiranga</span>
+                        <abbr class="standings-club-abbreviation" title="Ypiranga">YPI</abbr>
+                                                        </span></th>
+                <td>7</td><td>6</td><td>1+4+1</td><td>7-9</td><td>-2</td><td>10</td><td>0</td>                <td class="standings-percentage">39%</td>
+                                <td class="standings-form-cell">
+                                        <span class="competition-form">
+                                                    <span class="competition-form-token competition-form-token--E" title="Empate"><span class="sr-only">Empate </span></span>
+                                                    <span class="competition-form-token competition-form-token--E" title="Empate"><span class="sr-only">Empate </span></span>
+                                                    <span class="competition-form-token competition-form-token--D" title="Derrota"><span class="sr-only">Derrota </span></span>
+                                                    <span class="competition-form-token competition-form-token--V" title="Vitória"><span class="sr-only">Vitória </span></span>
+                                                    <span class="competition-form-token competition-form-token--E" title="Empate"><span class="sr-only">Empate </span></span>
+                                            </span>                </td>
+                            </tr>
+                    <tr>
+                <td>
+                    4                </td>
+                <th scope="row"><span class="standings-club-name">
+                    <img src="https://www.fgf.com.br/public/uploads/clubes/nh.png" width="26" height="26" alt="" loading="lazy" data-crest>                                            <span class="standings-club-name--full">Novo Hamburgo</span>
+                        <abbr class="standings-club-abbreviation" title="Novo Hamburgo">NOV</abbr>
+                                                        </span></th>
+                <td>6</td><td>6</td><td>1+3+2</td><td>5-5</td><td>0</td><td>14</td><td>1</td>                <td class="standings-percentage">33%</td>
+                                <td class="standings-form-cell">
+                                        <span class="competition-form">
+                                                    <span class="competition-form-token competition-form-token--V" title="Vitória"><span class="sr-only">Vitória </span></span>
+                                                    <span class="competition-form-token competition-form-token--E" title="Empate"><span class="sr-only">Empate </span></span>
+                                                    <span class="competition-form-token competition-form-token--D" title="Derrota"><span class="sr-only">Derrota </span></span>
+                                                    <span class="competition-form-token competition-form-token--E" title="Empate"><span class="sr-only">Empate </span></span>
+                                                    <span class="competition-form-token competition-form-token--E" title="Empate"><span class="sr-only">Empate </span></span>
+                                            </span>                </td>
+                            </tr>
+                    <tr>
+                <td>
+                    5                </td>
+                <th scope="row"><span class="standings-club-name">
+                    <img src="https://www.fgf.com.br/public/uploads/clubes/188-6a1879257d1d4.png" width="26" height="26" alt="" loading="lazy" data-crest>                                            <span class="standings-club-name--full">Monsoon</span>
+                        <abbr class="standings-club-abbreviation" title="Monsoon">MON</abbr>
+                                                        </span></th>
+                <td>6</td><td>6</td><td>1+3+2</td><td>5-11</td><td>-6</td><td>17</td><td>0</td>                <td class="standings-percentage">33%</td>
+                                <td class="standings-form-cell">
+                                        <span class="competition-form">
+                                                    <span class="competition-form-token competition-form-token--E" title="Empate"><span class="sr-only">Empate </span></span>
+                                                    <span class="competition-form-token competition-form-token--D" title="Derrota"><span class="sr-only">Derrota </span></span>
+                                                    <span class="competition-form-token competition-form-token--V" title="Vitória"><span class="sr-only">Vitória </span></span>
+                                                    <span class="competition-form-token competition-form-token--E" title="Empate"><span class="sr-only">Empate </span></span>
+                                                    <span class="competition-form-token competition-form-token--D" title="Derrota"><span class="sr-only">Derrota </span></span>
+                                            </span>                </td>
+                            </tr>
+                    <tr>
+                <td>
+                    6                </td>
+                <th scope="row"><span class="standings-club-name">
+                    <img src="https://www.fgf.com.br/public/uploads/clubes/escudo%20inter%20sm.jpg" width="26" height="26" alt="" loading="lazy" data-crest>                                            <span class="standings-club-name--full">Internacional SM</span>
+                        <abbr class="standings-club-abbreviation" title="Internacional SM">ISM</abbr>
+                                                        </span></th>
+                <td>5</td><td>6</td><td>1+2+3</td><td>1-4</td><td>-3</td><td>13</td><td>1</td>                <td class="standings-percentage">28%</td>
+                                <td class="standings-form-cell">
+                                        <span class="competition-form">
+                                                    <span class="competition-form-token competition-form-token--V" title="Vitória"><span class="sr-only">Vitória </span></span>
+                                                    <span class="competition-form-token competition-form-token--D" title="Derrota"><span class="sr-only">Derrota </span></span>
+                                                    <span class="competition-form-token competition-form-token--D" title="Derrota"><span class="sr-only">Derrota </span></span>
+                                                    <span class="competition-form-token competition-form-token--D" title="Derrota"><span class="sr-only">Derrota </span></span>
+                                                    <span class="competition-form-token competition-form-token--E" title="Empate"><span class="sr-only">Empate </span></span>
+                                            </span>                </td>
+                            </tr>
+                </tbody>
+    </table>
+</div>
+</div><p class="competition-note">P: pontos · J: jogos · V: vitórias · E: empates · D: derrotas · GP/GC: gols pró/contra · SG: saldo · CA/CV: cartões amarelos/vermelhos.</p>
+<ul class="competition-form-legend" aria-label="Legenda dos últimos jogos">
+    <li><span class="competition-form-token competition-form-token--V" aria-hidden="true"></span> Vitória</li>
+    <li><span class="competition-form-token competition-form-token--E" aria-hidden="true"></span> Empate</li>
+    <li><span class="competition-form-token competition-form-token--D" aria-hidden="true"></span> Derrota</li>
+</ul>
+</div>
+<div class="competition-group__matches"><div class="competition-carousel" data-round-carousel><div class="competition-carousel__controls"><button type="button" data-round-prev aria-label="Rodada anterior" hidden>←</button><span data-round-label aria-live="polite">Rodada 6</span><button type="button" data-round-next aria-label="Próxima rodada" hidden>→</button></div>
+<div class="competition-rounds" data-round-track tabindex="0" aria-label="Jogos de todos os grupos: deslize para consultar as rodadas">
+<section class="competition-round" data-round-page aria-label="Rodada 1"><h4 class="sr-only">Rodada 1</h4><article class="competition-game">
+<a class="match-card" href="/jogo/juventudexypiranga-gauchao-10-01-2026">                    <div class="match-card__meta"><span title="Gauchão">Gauchão</span><span class="match-phase" title="Classificatória">Classificatória</span></div>
+                    <div class="match-card__teams">
+                        <span class="match-team"><span class="match-crest"><img src="https://www.fgf.com.br/public/uploads/clubes/16172238736064e0c16c05f.jpg" width="42" height="42" alt="" loading="lazy" decoding="async" data-crest></span><span class="match-team__name" title="Juventude">Juventude</span></span>
+                        <strong data-live-key="score-50448" class="match-score"><span class="fgf-live-score-anchor">1 × 1</span></strong>
+                        <span class="match-team"><span class="match-crest"><img src="https://www.fgf.com.br/public/uploads/clubes/32-66c62f443ceac.png" width="42" height="42" alt="" loading="lazy" decoding="async" data-crest></span><span class="match-team__name" title="Ypiranga">Ypiranga</span></span>
+                    </div>
+
+                    <div class="match-card__detail"><span class="match-date">Sáb, 10/01</span><span class="match-time">16:00</span><span class="match-stadium" title="Alfredo Jaconi">Alfredo Jaconi</span></div>
+</a></article>
+<article class="competition-game">
+<a class="match-card" href="/jogo/guaranyfcxmonsoonfc-gauchao-10-01-2026">                    <div class="match-card__meta"><span title="Gauchão">Gauchão</span><span class="match-phase" title="Classificatória">Classificatória</span></div>
+                    <div class="match-card__teams">
+                        <span class="match-team"><span class="match-crest"><img src="https://www.fgf.com.br/public/uploads/clubes/Guarany_Bage_RS.jpg" width="42" height="42" alt="" loading="lazy" decoding="async" data-crest></span><span class="match-team__name" title="Guarany">Guarany</span></span>
+                        <strong data-live-key="score-50445" class="match-score"><span class="fgf-live-score-anchor">1 × 1</span></strong>
+                        <span class="match-team"><span class="match-crest"><img src="https://www.fgf.com.br/public/uploads/clubes/188-6a1879257d1d4.png" width="42" height="42" alt="" loading="lazy" decoding="async" data-crest></span><span class="match-team__name" title="Monsoon">Monsoon</span></span>
+                    </div>
+
+                    <div class="match-card__detail"><span class="match-date">Sáb, 10/01</span><span class="match-time">19:00</span><span class="match-stadium" title="Estrela D&#039;alva">Estrela D&#039;alva</span></div>
+</a></article>
+<article class="competition-game">
+<a class="match-card" href="/jogo/avenidaxgremio-gauchao-10-01-2026">                    <div class="match-card__meta"><span title="Gauchão">Gauchão</span><span class="match-phase" title="Classificatória">Classificatória</span></div>
+                    <div class="match-card__teams">
+                        <span class="match-team"><span class="match-crest"><img src="https://www.fgf.com.br/public/uploads/clubes/EsporteClubeAvenida.png" width="42" height="42" alt="" loading="lazy" decoding="async" data-crest></span><span class="match-team__name" title="Avenida">Avenida</span></span>
+                        <strong data-live-key="score-50443" class="match-score"><span class="fgf-live-score-anchor">0 × 4</span></strong>
+                        <span class="match-team"><span class="match-crest"><img src="https://www.fgf.com.br/public/uploads/clubes/13-65527e3fbb461.png" width="42" height="42" alt="" loading="lazy" decoding="async" data-crest></span><span class="match-team__name" title="Grêmio">Grêmio</span></span>
+                    </div>
+
+                    <div class="match-card__detail"><span class="match-date">Sáb, 10/01</span><span class="match-time">21:00</span><span class="match-stadium" title="Estádio dos Eucaliptos">Estádio dos Eucaliptos</span></div>
+</a></article>
+<article class="competition-game">
+<a class="match-card" href="/jogo/saoluizxcaxias-gauchao-11-01-2026">                    <div class="match-card__meta"><span title="Gauchão">Gauchão</span><span class="match-phase" title="Classificatória">Classificatória</span></div>
+                    <div class="match-card__teams">
+                        <span class="match-team"><span class="match-crest"><img src="https://www.fgf.com.br/public/uploads/clubes/11-65aa80c94f6be.png" width="42" height="42" alt="" loading="lazy" decoding="async" data-crest></span><span class="match-team__name" title="São Luiz">São Luiz</span></span>
+                        <strong data-live-key="score-50447" class="match-score"><span class="fgf-live-score-anchor">1 × 1</span></strong>
+                        <span class="match-team"><span class="match-crest"><img src="https://www.fgf.com.br/public/uploads/clubes/caxias.png" width="42" height="42" alt="" loading="lazy" decoding="async" data-crest></span><span class="match-team__name" title="Caxias">Caxias</span></span>
+                    </div>
+
+                    <div class="match-card__detail"><span class="match-date">Dom, 11/01</span><span class="match-time">16:00</span><span class="match-stadium" title="19 de Outubro">19 de Outubro</span></div>
+</a></article>
+<article class="competition-game">
+<a class="match-card" href="/jogo/internacionalxnovohamburgo-gauchao-11-01-2026">                    <div class="match-card__meta"><span title="Gauchão">Gauchão</span><span class="match-phase" title="Classificatória">Classificatória</span></div>
+                    <div class="match-card__teams">
+                        <span class="match-team"><span class="match-crest"><img src="https://www.fgf.com.br/public/uploads/clubes/14-65cfaff758870.png" width="42" height="42" alt="" loading="lazy" decoding="async" data-crest></span><span class="match-team__name" title="Internacional">Internacional</span></span>
+                        <strong data-live-key="score-50444" class="match-score"><span class="fgf-live-score-anchor">2 × 1</span></strong>
+                        <span class="match-team"><span class="match-crest"><img src="https://www.fgf.com.br/public/uploads/clubes/nh.png" width="42" height="42" alt="" loading="lazy" decoding="async" data-crest></span><span class="match-team__name" title="Novo Hamburgo">Novo Hamburgo</span></span>
+                    </div>
+
+                    <div class="match-card__detail"><span class="match-date">Dom, 11/01</span><span class="match-time">18:00</span><span class="match-stadium" title="Beira-Rio">Beira-Rio</span></div>
+</a></article>
+<article class="competition-game">
+<a class="match-card" href="/jogo/saojosexinternacionalsm-gauchao-11-01-2026">                    <div class="match-card__meta"><span title="Gauchão">Gauchão</span><span class="match-phase" title="Classificatória">Classificatória</span></div>
+                    <div class="match-card__teams">
+                        <span class="match-team"><span class="match-crest"><img src="https://www.fgf.com.br/public/uploads/clubes/ClubeS%C3%A3oJos%C3%A9.png" width="42" height="42" alt="" loading="lazy" decoding="async" data-crest></span><span class="match-team__name" title="São José">São José</span></span>
+                        <strong data-live-key="score-50446" class="match-score"><span class="fgf-live-score-anchor">0 × 0</span></strong>
+                        <span class="match-team"><span class="match-crest"><img src="https://www.fgf.com.br/public/uploads/clubes/escudo%20inter%20sm.jpg" width="42" height="42" alt="" loading="lazy" decoding="async" data-crest></span><span class="match-team__name" title="Internacional SM">Internacional SM</span></span>
+                    </div>
+
+                    <div class="match-card__detail"><span class="match-date">Dom, 11/01</span><span class="match-time">19:00</span><span class="match-stadium" title="Francisco Novelletto">Francisco Novelletto</span></div>
+</a></article>
+</section><section class="competition-round" data-round-page aria-label="Rodada 2"><h4 class="sr-only">Rodada 2</h4><article class="competition-game">
+<a class="match-card" href="/jogo/internacionalsmxsaoluiz-gauchao-14-01-2026">                    <div class="match-card__meta"><span title="Gauchão">Gauchão</span><span class="match-phase" title="Classificatória">Classificatória</span></div>
+                    <div class="match-card__teams">
+                        <span class="match-team"><span class="match-crest"><img src="https://www.fgf.com.br/public/uploads/clubes/escudo%20inter%20sm.jpg" width="42" height="42" alt="" loading="lazy" decoding="async" data-crest></span><span class="match-team__name" title="Internacional SM">Internacional SM</span></span>
+                        <strong data-live-key="score-50937" class="match-score"><span class="fgf-live-score-anchor">0 × 0</span></strong>
+                        <span class="match-team"><span class="match-crest"><img src="https://www.fgf.com.br/public/uploads/clubes/11-65aa80c94f6be.png" width="42" height="42" alt="" loading="lazy" decoding="async" data-crest></span><span class="match-team__name" title="São Luiz">São Luiz</span></span>
+                    </div>
+
+                    <div class="match-card__detail"><span class="match-date">Qua, 14/01</span><span class="match-time">19:00</span><span class="match-stadium" title="Presidente Vargas">Presidente Vargas</span></div>
+</a></article>
+<article class="competition-game">
+<a class="match-card" href="/jogo/novohamburgoxjuventude-gauchao-14-01-2026">                    <div class="match-card__meta"><span title="Gauchão">Gauchão</span><span class="match-phase" title="Classificatória">Classificatória</span></div>
+                    <div class="match-card__teams">
+                        <span class="match-team"><span class="match-crest"><img src="https://www.fgf.com.br/public/uploads/clubes/nh.png" width="42" height="42" alt="" loading="lazy" decoding="async" data-crest></span><span class="match-team__name" title="Novo Hamburgo">Novo Hamburgo</span></span>
+                        <strong data-live-key="score-50944" class="match-score"><span class="fgf-live-score-anchor">1 × 1</span></strong>
+                        <span class="match-team"><span class="match-crest"><img src="https://www.fgf.com.br/public/uploads/clubes/16172238736064e0c16c05f.jpg" width="42" height="42" alt="" loading="lazy" decoding="async" data-crest></span><span class="match-team__name" title="Juventude">Juventude</span></span>
+                    </div>
+
+                    <div class="match-card__detail"><span class="match-date">Qua, 14/01</span><span class="match-time">19:00</span><span class="match-stadium" title="Estádio do Vale">Estádio do Vale</span></div>
+</a></article>
+<article class="competition-game">
+<a class="match-card" href="/jogo/gremioxsaojose-gauchao-14-01-2026">                    <div class="match-card__meta"><span title="Gauchão">Gauchão</span><span class="match-phase" title="Classificatória">Classificatória</span></div>
+                    <div class="match-card__teams">
+                        <span class="match-team"><span class="match-crest"><img src="https://www.fgf.com.br/public/uploads/clubes/13-65527e3fbb461.png" width="42" height="42" alt="" loading="lazy" decoding="async" data-crest></span><span class="match-team__name" title="Grêmio">Grêmio</span></span>
+                        <strong data-live-key="score-50939" class="match-score"><span class="fgf-live-score-anchor">0 × 1</span></strong>
+                        <span class="match-team"><span class="match-crest"><img src="https://www.fgf.com.br/public/uploads/clubes/ClubeS%C3%A3oJos%C3%A9.png" width="42" height="42" alt="" loading="lazy" decoding="async" data-crest></span><span class="match-team__name" title="São José">São José</span></span>
+                    </div>
+
+                    <div class="match-card__detail"><span class="match-date">Qua, 14/01</span><span class="match-time">21:30</span><span class="match-stadium" title="Arena do Grêmio">Arena do Grêmio</span></div>
+</a></article>
+<article class="competition-game">
+<a class="match-card" href="/jogo/caxiasxavenida-gauchao-14-01-2026">                    <div class="match-card__meta"><span title="Gauchão">Gauchão</span><span class="match-phase" title="Classificatória">Classificatória</span></div>
+                    <div class="match-card__teams">
+                        <span class="match-team"><span class="match-crest"><img src="https://www.fgf.com.br/public/uploads/clubes/caxias.png" width="42" height="42" alt="" loading="lazy" decoding="async" data-crest></span><span class="match-team__name" title="Caxias">Caxias</span></span>
+                        <strong data-live-key="score-50943" class="match-score"><span class="fgf-live-score-anchor">3 × 0</span></strong>
+                        <span class="match-team"><span class="match-crest"><img src="https://www.fgf.com.br/public/uploads/clubes/EsporteClubeAvenida.png" width="42" height="42" alt="" loading="lazy" decoding="async" data-crest></span><span class="match-team__name" title="Avenida">Avenida</span></span>
+                    </div>
+
+                    <div class="match-card__detail"><span class="match-date">Qua, 14/01</span><span class="match-time">21:30</span><span class="match-stadium" title="Centenário">Centenário</span></div>
+</a></article>
+<article class="competition-game">
+<a class="match-card" href="/jogo/ypirangaxguaranyfc-gauchao-15-01-2026">                    <div class="match-card__meta"><span title="Gauchão">Gauchão</span><span class="match-phase" title="Classificatória">Classificatória</span></div>
+                    <div class="match-card__teams">
+                        <span class="match-team"><span class="match-crest"><img src="https://www.fgf.com.br/public/uploads/clubes/32-66c62f443ceac.png" width="42" height="42" alt="" loading="lazy" decoding="async" data-crest></span><span class="match-team__name" title="Ypiranga">Ypiranga</span></span>
+                        <strong data-live-key="score-50938" class="match-score"><span class="fgf-live-score-anchor">1 × 1</span></strong>
+                        <span class="match-team"><span class="match-crest"><img src="https://www.fgf.com.br/public/uploads/clubes/Guarany_Bage_RS.jpg" width="42" height="42" alt="" loading="lazy" decoding="async" data-crest></span><span class="match-team__name" title="Guarany">Guarany</span></span>
+                    </div>
+
+                    <div class="match-card__detail"><span class="match-date">Qui, 15/01</span><span class="match-time">19:00</span><span class="match-stadium" title="Colosso da Lagoa">Colosso da Lagoa</span></div>
+</a></article>
+<article class="competition-game">
+<a class="match-card" href="/jogo/monsoonfcxinternacional-gauchao-15-01-2026">                    <div class="match-card__meta"><span title="Gauchão">Gauchão</span><span class="match-phase" title="Classificatória">Classificatória</span></div>
+                    <div class="match-card__teams">
+                        <span class="match-team"><span class="match-crest"><img src="https://www.fgf.com.br/public/uploads/clubes/188-6a1879257d1d4.png" width="42" height="42" alt="" loading="lazy" decoding="async" data-crest></span><span class="match-team__name" title="Monsoon">Monsoon</span></span>
+                        <strong data-live-key="score-50940" class="match-score"><span class="fgf-live-score-anchor">0 × 4</span></strong>
+                        <span class="match-team"><span class="match-crest"><img src="https://www.fgf.com.br/public/uploads/clubes/14-65cfaff758870.png" width="42" height="42" alt="" loading="lazy" decoding="async" data-crest></span><span class="match-team__name" title="Internacional">Internacional</span></span>
+                    </div>
+
+                    <div class="match-card__detail"><span class="match-date">Qui, 15/01</span><span class="match-time">19:00</span><span class="match-stadium" title="Francisco Novelletto">Francisco Novelletto</span></div>
+</a></article>
+</section><section class="competition-round" data-round-page aria-label="Rodada 3"><h4 class="sr-only">Rodada 3</h4><article class="competition-game">
+<a class="match-card" href="/jogo/novohamburgoxsaojose-gauchao-17-01-2026">                    <div class="match-card__meta"><span title="Gauchão">Gauchão</span><span class="match-phase" title="Classificatória">Classificatória</span></div>
+                    <div class="match-card__teams">
+                        <span class="match-team"><span class="match-crest"><img src="https://www.fgf.com.br/public/uploads/clubes/nh.png" width="42" height="42" alt="" loading="lazy" decoding="async" data-crest></span><span class="match-team__name" title="Novo Hamburgo">Novo Hamburgo</span></span>
+                        <strong data-live-key="score-50947" class="match-score"><span class="fgf-live-score-anchor">0 × 0</span></strong>
+                        <span class="match-team"><span class="match-crest"><img src="https://www.fgf.com.br/public/uploads/clubes/ClubeS%C3%A3oJos%C3%A9.png" width="42" height="42" alt="" loading="lazy" decoding="async" data-crest></span><span class="match-team__name" title="São José">São José</span></span>
+                    </div>
+
+                    <div class="match-card__detail"><span class="match-date">Sáb, 17/01</span><span class="match-time">16:00</span><span class="match-stadium" title="Estádio do Vale">Estádio do Vale</span></div>
+</a></article>
+<article class="competition-game">
+<a class="match-card" href="/jogo/internacionalsmxjuventude-gauchao-17-01-2026">                    <div class="match-card__meta"><span title="Gauchão">Gauchão</span><span class="match-phase" title="Classificatória">Classificatória</span></div>
+                    <div class="match-card__teams">
+                        <span class="match-team"><span class="match-crest"><img src="https://www.fgf.com.br/public/uploads/clubes/escudo%20inter%20sm.jpg" width="42" height="42" alt="" loading="lazy" decoding="async" data-crest></span><span class="match-team__name" title="Internacional SM">Internacional SM</span></span>
+                        <strong data-live-key="score-50949" class="match-score"><span class="fgf-live-score-anchor">0 × 1</span></strong>
+                        <span class="match-team"><span class="match-crest"><img src="https://www.fgf.com.br/public/uploads/clubes/16172238736064e0c16c05f.jpg" width="42" height="42" alt="" loading="lazy" decoding="async" data-crest></span><span class="match-team__name" title="Juventude">Juventude</span></span>
+                    </div>
+
+                    <div class="match-card__detail"><span class="match-date">Sáb, 17/01</span><span class="match-time">16:30</span><span class="match-stadium" title="Presidente Vargas">Presidente Vargas</span></div>
+</a></article>
+<article class="competition-game">
+<a class="match-card" href="/jogo/gremioxsaoluiz-gauchao-17-01-2026">                    <div class="match-card__meta"><span title="Gauchão">Gauchão</span><span class="match-phase" title="Classificatória">Classificatória</span></div>
+                    <div class="match-card__teams">
+                        <span class="match-team"><span class="match-crest"><img src="https://www.fgf.com.br/public/uploads/clubes/13-65527e3fbb461.png" width="42" height="42" alt="" loading="lazy" decoding="async" data-crest></span><span class="match-team__name" title="Grêmio">Grêmio</span></span>
+                        <strong data-live-key="score-50945" class="match-score"><span class="fgf-live-score-anchor">5 × 0</span></strong>
+                        <span class="match-team"><span class="match-crest"><img src="https://www.fgf.com.br/public/uploads/clubes/11-65aa80c94f6be.png" width="42" height="42" alt="" loading="lazy" decoding="async" data-crest></span><span class="match-team__name" title="São Luiz">São Luiz</span></span>
+                    </div>
+
+                    <div class="match-card__detail"><span class="match-date">Sáb, 17/01</span><span class="match-time">19:00</span><span class="match-stadium" title="Arena do Grêmio">Arena do Grêmio</span></div>
+</a></article>
+<article class="competition-game">
+<a class="match-card" href="/jogo/caxiasxguaranyfc-gauchao-18-01-2026">                    <div class="match-card__meta"><span title="Gauchão">Gauchão</span><span class="match-phase" title="Classificatória">Classificatória</span></div>
+                    <div class="match-card__teams">
+                        <span class="match-team"><span class="match-crest"><img src="https://www.fgf.com.br/public/uploads/clubes/caxias.png" width="42" height="42" alt="" loading="lazy" decoding="async" data-crest></span><span class="match-team__name" title="Caxias">Caxias</span></span>
+                        <strong data-live-key="score-50950" class="match-score"><span class="fgf-live-score-anchor">4 × 1</span></strong>
+                        <span class="match-team"><span class="match-crest"><img src="https://www.fgf.com.br/public/uploads/clubes/Guarany_Bage_RS.jpg" width="42" height="42" alt="" loading="lazy" decoding="async" data-crest></span><span class="match-team__name" title="Guarany">Guarany</span></span>
+                    </div>
+
+                    <div class="match-card__detail"><span class="match-date">Dom, 18/01</span><span class="match-time">16:00</span><span class="match-stadium" title="Centenário">Centenário</span></div>
+</a></article>
+<article class="competition-game">
+<a class="match-card" href="/jogo/ypirangaxinternacional-gauchao-18-01-2026">                    <div class="match-card__meta"><span title="Gauchão">Gauchão</span><span class="match-phase" title="Classificatória">Classificatória</span></div>
+                    <div class="match-card__teams">
+                        <span class="match-team"><span class="match-crest"><img src="https://www.fgf.com.br/public/uploads/clubes/32-66c62f443ceac.png" width="42" height="42" alt="" loading="lazy" decoding="async" data-crest></span><span class="match-team__name" title="Ypiranga">Ypiranga</span></span>
+                        <strong data-live-key="score-50946" class="match-score"><span class="fgf-live-score-anchor">2 × 1</span></strong>
+                        <span class="match-team"><span class="match-crest"><img src="https://www.fgf.com.br/public/uploads/clubes/14-65cfaff758870.png" width="42" height="42" alt="" loading="lazy" decoding="async" data-crest></span><span class="match-team__name" title="Internacional">Internacional</span></span>
+                    </div>
+
+                    <div class="match-card__detail"><span class="match-date">Dom, 18/01</span><span class="match-time">18:00</span><span class="match-stadium" title="Colosso da Lagoa">Colosso da Lagoa</span></div>
+</a></article>
+<article class="competition-game">
+<a class="match-card" href="/jogo/monsoonfcxavenida-gauchao-18-01-2026">                    <div class="match-card__meta"><span title="Gauchão">Gauchão</span><span class="match-phase" title="Classificatória">Classificatória</span></div>
+                    <div class="match-card__teams">
+                        <span class="match-team"><span class="match-crest"><img src="https://www.fgf.com.br/public/uploads/clubes/188-6a1879257d1d4.png" width="42" height="42" alt="" loading="lazy" decoding="async" data-crest></span><span class="match-team__name" title="Monsoon">Monsoon</span></span>
+                        <strong data-live-key="score-50948" class="match-score"><span class="fgf-live-score-anchor">0 × 0</span></strong>
+                        <span class="match-team"><span class="match-crest"><img src="https://www.fgf.com.br/public/uploads/clubes/EsporteClubeAvenida.png" width="42" height="42" alt="" loading="lazy" decoding="async" data-crest></span><span class="match-team__name" title="Avenida">Avenida</span></span>
+                    </div>
+
+                    <div class="match-card__detail"><span class="match-date">Dom, 18/01</span><span class="match-time">19:00</span><span class="match-stadium" title="Francisco Novelletto">Francisco Novelletto</span></div>
+</a></article>
+</section><section class="competition-round" data-round-page aria-label="Rodada 4"><h4 class="sr-only">Rodada 4</h4><article class="competition-game">
+<a class="match-card" href="/jogo/internacionalxinternacionalsm-gauchao-21-01-2026">                    <div class="match-card__meta"><span title="Gauchão">Gauchão</span><span class="match-phase" title="Classificatória">Classificatória</span></div>
+                    <div class="match-card__teams">
+                        <span class="match-team"><span class="match-crest"><img src="https://www.fgf.com.br/public/uploads/clubes/14-65cfaff758870.png" width="42" height="42" alt="" loading="lazy" decoding="async" data-crest></span><span class="match-team__name" title="Internacional">Internacional</span></span>
+                        <strong data-live-key="score-50952" class="match-score"><span class="fgf-live-score-anchor">2 × 0</span></strong>
+                        <span class="match-team"><span class="match-crest"><img src="https://www.fgf.com.br/public/uploads/clubes/escudo%20inter%20sm.jpg" width="42" height="42" alt="" loading="lazy" decoding="async" data-crest></span><span class="match-team__name" title="Internacional SM">Internacional SM</span></span>
+                    </div>
+
+                    <div class="match-card__detail"><span class="match-date">Qua, 21/01</span><span class="match-time">19:00</span><span class="match-stadium" title="Beira-Rio">Beira-Rio</span></div>
+</a></article>
+<article class="competition-game">
+<a class="match-card" href="/jogo/saoluizxnovohamburgo-gauchao-21-01-2026">                    <div class="match-card__meta"><span title="Gauchão">Gauchão</span><span class="match-phase" title="Classificatória">Classificatória</span></div>
+                    <div class="match-card__teams">
+                        <span class="match-team"><span class="match-crest"><img src="https://www.fgf.com.br/public/uploads/clubes/11-65aa80c94f6be.png" width="42" height="42" alt="" loading="lazy" decoding="async" data-crest></span><span class="match-team__name" title="São Luiz">São Luiz</span></span>
+                        <strong data-live-key="score-50956" class="match-score"><span class="fgf-live-score-anchor">1 × 0</span></strong>
+                        <span class="match-team"><span class="match-crest"><img src="https://www.fgf.com.br/public/uploads/clubes/nh.png" width="42" height="42" alt="" loading="lazy" decoding="async" data-crest></span><span class="match-team__name" title="Novo Hamburgo">Novo Hamburgo</span></span>
+                    </div>
+
+                    <div class="match-card__detail"><span class="match-date">Qua, 21/01</span><span class="match-time">19:00</span><span class="match-stadium" title="19 de Outubro">19 de Outubro</span></div>
+</a></article>
+<article class="competition-game">
+<a class="match-card" href="/jogo/guaranyfcxgremio-gauchao-21-01-2026">                    <div class="match-card__meta"><span title="Gauchão">Gauchão</span><span class="match-phase" title="Classificatória">Classificatória</span></div>
+                    <div class="match-card__teams">
+                        <span class="match-team"><span class="match-crest"><img src="https://www.fgf.com.br/public/uploads/clubes/Guarany_Bage_RS.jpg" width="42" height="42" alt="" loading="lazy" decoding="async" data-crest></span><span class="match-team__name" title="Guarany">Guarany</span></span>
+                        <strong data-live-key="score-50951" class="match-score"><span class="fgf-live-score-anchor">0 × 2</span></strong>
+                        <span class="match-team"><span class="match-crest"><img src="https://www.fgf.com.br/public/uploads/clubes/13-65527e3fbb461.png" width="42" height="42" alt="" loading="lazy" decoding="async" data-crest></span><span class="match-team__name" title="Grêmio">Grêmio</span></span>
+                    </div>
+
+                    <div class="match-card__detail"><span class="match-date">Qua, 21/01</span><span class="match-time">21:30</span><span class="match-stadium" title="Estrela D&#039;alva">Estrela D&#039;alva</span></div>
+</a></article>
+<article class="competition-game">
+<a class="match-card" href="/jogo/avenidaxypiranga-gauchao-21-01-2026">                    <div class="match-card__meta"><span title="Gauchão">Gauchão</span><span class="match-phase" title="Classificatória">Classificatória</span></div>
+                    <div class="match-card__teams">
+                        <span class="match-team"><span class="match-crest"><img src="https://www.fgf.com.br/public/uploads/clubes/EsporteClubeAvenida.png" width="42" height="42" alt="" loading="lazy" decoding="async" data-crest></span><span class="match-team__name" title="Avenida">Avenida</span></span>
+                        <strong data-live-key="score-50955" class="match-score"><span class="fgf-live-score-anchor">3 × 0</span></strong>
+                        <span class="match-team"><span class="match-crest"><img src="https://www.fgf.com.br/public/uploads/clubes/32-66c62f443ceac.png" width="42" height="42" alt="" loading="lazy" decoding="async" data-crest></span><span class="match-team__name" title="Ypiranga">Ypiranga</span></span>
+                    </div>
+
+                    <div class="match-card__detail"><span class="match-date">Qua, 21/01</span><span class="match-time">21:30</span><span class="match-stadium" title="Estádio dos Eucaliptos">Estádio dos Eucaliptos</span></div>
+</a></article>
+<article class="competition-game">
+<a class="match-card" href="/jogo/juventudexcaxias-gauchao-22-01-2026">                    <div class="match-card__meta"><span title="Gauchão">Gauchão</span><span class="match-phase" title="Classificatória">Classificatória</span></div>
+                    <div class="match-card__teams">
+                        <span class="match-team"><span class="match-crest"><img src="https://www.fgf.com.br/public/uploads/clubes/16172238736064e0c16c05f.jpg" width="42" height="42" alt="" loading="lazy" decoding="async" data-crest></span><span class="match-team__name" title="Juventude">Juventude</span></span>
+                        <strong data-live-key="score-50954" class="match-score"><span class="fgf-live-score-anchor">1 × 0</span></strong>
+                        <span class="match-team"><span class="match-crest"><img src="https://www.fgf.com.br/public/uploads/clubes/caxias.png" width="42" height="42" alt="" loading="lazy" decoding="async" data-crest></span><span class="match-team__name" title="Caxias">Caxias</span></span>
+                    </div>
+
+                    <div class="match-card__detail"><span class="match-date">Qui, 22/01</span><span class="match-time">19:00</span><span class="match-stadium" title="Alfredo Jaconi">Alfredo Jaconi</span></div>
+</a></article>
+<article class="competition-game">
+<a class="match-card" href="/jogo/saojosexmonsoonfc-gauchao-22-01-2026">                    <div class="match-card__meta"><span title="Gauchão">Gauchão</span><span class="match-phase" title="Classificatória">Classificatória</span></div>
+                    <div class="match-card__teams">
+                        <span class="match-team"><span class="match-crest"><img src="https://www.fgf.com.br/public/uploads/clubes/ClubeS%C3%A3oJos%C3%A9.png" width="42" height="42" alt="" loading="lazy" decoding="async" data-crest></span><span class="match-team__name" title="São José">São José</span></span>
+                        <strong data-live-key="score-50953" class="match-score"><span class="fgf-live-score-anchor">1 × 2</span></strong>
+                        <span class="match-team"><span class="match-crest"><img src="https://www.fgf.com.br/public/uploads/clubes/188-6a1879257d1d4.png" width="42" height="42" alt="" loading="lazy" decoding="async" data-crest></span><span class="match-team__name" title="Monsoon">Monsoon</span></span>
+                    </div>
+
+                    <div class="match-card__detail"><span class="match-date">Qui, 22/01</span><span class="match-time">21:30</span><span class="match-stadium" title="Francisco Novelletto">Francisco Novelletto</span></div>
+</a></article>
+</section><section class="competition-round" data-round-page aria-label="Rodada 5"><h4 class="sr-only">Rodada 5</h4><article class="competition-game">
+<a class="match-card" href="/jogo/saoluizxypiranga-gauchao-24-01-2026">                    <div class="match-card__meta"><span title="Gauchão">Gauchão</span><span class="match-phase" title="Classificatória">Classificatória</span></div>
+                    <div class="match-card__teams">
+                        <span class="match-team"><span class="match-crest"><img src="https://www.fgf.com.br/public/uploads/clubes/11-65aa80c94f6be.png" width="42" height="42" alt="" loading="lazy" decoding="async" data-crest></span><span class="match-team__name" title="São Luiz">São Luiz</span></span>
+                        <strong data-live-key="score-50958" class="match-score"><span class="fgf-live-score-anchor">2 × 2</span></strong>
+                        <span class="match-team"><span class="match-crest"><img src="https://www.fgf.com.br/public/uploads/clubes/32-66c62f443ceac.png" width="42" height="42" alt="" loading="lazy" decoding="async" data-crest></span><span class="match-team__name" title="Ypiranga">Ypiranga</span></span>
+                    </div>
+
+                    <div class="match-card__detail"><span class="match-date">Sáb, 24/01</span><span class="match-time">16:00</span><span class="match-stadium" title="19 de Outubro">19 de Outubro</span></div>
+</a></article>
+<article class="competition-game">
+<a class="match-card" href="/jogo/avenidaxnovohamburgo-gauchao-24-01-2026">                    <div class="match-card__meta"><span title="Gauchão">Gauchão</span><span class="match-phase" title="Classificatória">Classificatória</span></div>
+                    <div class="match-card__teams">
+                        <span class="match-team"><span class="match-crest"><img src="https://www.fgf.com.br/public/uploads/clubes/EsporteClubeAvenida.png" width="42" height="42" alt="" loading="lazy" decoding="async" data-crest></span><span class="match-team__name" title="Avenida">Avenida</span></span>
+                        <strong data-live-key="score-50962" class="match-score"><span class="fgf-live-score-anchor">1 × 1</span></strong>
+                        <span class="match-team"><span class="match-crest"><img src="https://www.fgf.com.br/public/uploads/clubes/nh.png" width="42" height="42" alt="" loading="lazy" decoding="async" data-crest></span><span class="match-team__name" title="Novo Hamburgo">Novo Hamburgo</span></span>
+                    </div>
+
+                    <div class="match-card__detail"><span class="match-date">Sáb, 24/01</span><span class="match-time">18:00</span><span class="match-stadium" title="Estádio dos Eucaliptos">Estádio dos Eucaliptos</span></div>
+</a></article>
+<article class="competition-game">
+<a class="match-card" href="/jogo/guaranyfcxinternacionalsm-gauchao-24-01-2026">                    <div class="match-card__meta"><span title="Gauchão">Gauchão</span><span class="match-phase" title="Classificatória">Classificatória</span></div>
+                    <div class="match-card__teams">
+                        <span class="match-team"><span class="match-crest"><img src="https://www.fgf.com.br/public/uploads/clubes/Guarany_Bage_RS.jpg" width="42" height="42" alt="" loading="lazy" decoding="async" data-crest></span><span class="match-team__name" title="Guarany">Guarany</span></span>
+                        <strong data-live-key="score-50959" class="match-score"><span class="fgf-live-score-anchor">1 × 0</span></strong>
+                        <span class="match-team"><span class="match-crest"><img src="https://www.fgf.com.br/public/uploads/clubes/escudo%20inter%20sm.jpg" width="42" height="42" alt="" loading="lazy" decoding="async" data-crest></span><span class="match-team__name" title="Internacional SM">Internacional SM</span></span>
+                    </div>
+
+                    <div class="match-card__detail"><span class="match-date">Sáb, 24/01</span><span class="match-time">20:00</span><span class="match-stadium" title="Estrela D&#039;alva">Estrela D&#039;alva</span></div>
+</a></article>
+<article class="competition-game">
+<a class="match-card" href="/jogo/juventudexmonsoonfc-gauchao-25-01-2026">                    <div class="match-card__meta"><span title="Gauchão">Gauchão</span><span class="match-phase" title="Classificatória">Classificatória</span></div>
+                    <div class="match-card__teams">
+                        <span class="match-team"><span class="match-crest"><img src="https://www.fgf.com.br/public/uploads/clubes/16172238736064e0c16c05f.jpg" width="42" height="42" alt="" loading="lazy" decoding="async" data-crest></span><span class="match-team__name" title="Juventude">Juventude</span></span>
+                        <strong data-live-key="score-50960" class="match-score"><span class="fgf-live-score-anchor">3 × 0</span></strong>
+                        <span class="match-team"><span class="match-crest"><img src="https://www.fgf.com.br/public/uploads/clubes/188-6a1879257d1d4.png" width="42" height="42" alt="" loading="lazy" decoding="async" data-crest></span><span class="match-team__name" title="Monsoon">Monsoon</span></span>
+                    </div>
+
+                    <div class="match-card__detail"><span class="match-date">Dom, 25/01</span><span class="match-time">18:00</span><span class="match-stadium" title="Alfredo Jaconi">Alfredo Jaconi</span></div>
+</a></article>
+<article class="competition-game">
+<a class="match-card" href="/jogo/internacionalxgremio-gauchao-25-01-2026">                    <div class="match-card__meta"><span title="Gauchão">Gauchão</span><span class="match-phase" title="Classificatória">Classificatória</span></div>
+                    <div class="match-card__teams">
+                        <span class="match-team"><span class="match-crest"><img src="https://www.fgf.com.br/public/uploads/clubes/14-65cfaff758870.png" width="42" height="42" alt="" loading="lazy" decoding="async" data-crest></span><span class="match-team__name" title="Internacional">Internacional</span></span>
+                        <strong data-live-key="score-50957" class="match-score"><span class="fgf-live-score-anchor">4 × 2</span></strong>
+                        <span class="match-team"><span class="match-crest"><img src="https://www.fgf.com.br/public/uploads/clubes/13-65527e3fbb461.png" width="42" height="42" alt="" loading="lazy" decoding="async" data-crest></span><span class="match-team__name" title="Grêmio">Grêmio</span></span>
+                    </div>
+
+                    <div class="match-card__detail"><span class="match-date">Dom, 25/01</span><span class="match-time">20:00</span><span class="match-stadium" title="Beira-Rio">Beira-Rio</span></div>
+</a></article>
+<article class="competition-game">
+<a class="match-card" href="/jogo/saojosexcaxias-gauchao-26-01-2026">                    <div class="match-card__meta"><span title="Gauchão">Gauchão</span><span class="match-phase" title="Classificatória">Classificatória</span></div>
+                    <div class="match-card__teams">
+                        <span class="match-team"><span class="match-crest"><img src="https://www.fgf.com.br/public/uploads/clubes/ClubeS%C3%A3oJos%C3%A9.png" width="42" height="42" alt="" loading="lazy" decoding="async" data-crest></span><span class="match-team__name" title="São José">São José</span></span>
+                        <strong data-live-key="score-50961" class="match-score"><span class="fgf-live-score-anchor">1 × 0</span></strong>
+                        <span class="match-team"><span class="match-crest"><img src="https://www.fgf.com.br/public/uploads/clubes/caxias.png" width="42" height="42" alt="" loading="lazy" decoding="async" data-crest></span><span class="match-team__name" title="Caxias">Caxias</span></span>
+                    </div>
+
+                    <div class="match-card__detail"><span class="match-date">Seg, 26/01</span><span class="match-time">19:00</span><span class="match-stadium" title="Francisco Novelletto">Francisco Novelletto</span></div>
+</a></article>
+</section><section class="competition-round" data-round-page data-round-current aria-label="Rodada 6"><h4 class="sr-only">Rodada 6</h4><article class="competition-game">
+<a class="match-card" href="/jogo/ypirangaxsaojose-gauchao-31-01-2026">                    <div class="match-card__meta"><span title="Gauchão">Gauchão</span><span class="match-phase" title="Classificatória">Classificatória</span></div>
+                    <div class="match-card__teams">
+                        <span class="match-team"><span class="match-crest"><img src="https://www.fgf.com.br/public/uploads/clubes/32-66c62f443ceac.png" width="42" height="42" alt="" loading="lazy" decoding="async" data-crest></span><span class="match-team__name" title="Ypiranga">Ypiranga</span></span>
+                        <strong data-live-key="score-50963" class="match-score"><span class="fgf-live-score-anchor">1 × 1</span></strong>
+                        <span class="match-team"><span class="match-crest"><img src="https://www.fgf.com.br/public/uploads/clubes/ClubeS%C3%A3oJos%C3%A9.png" width="42" height="42" alt="" loading="lazy" decoding="async" data-crest></span><span class="match-team__name" title="São José">São José</span></span>
+                    </div>
+
+                    <div class="match-card__detail"><span class="match-date">Sáb, 31/01</span><span class="match-time">16:30</span><span class="match-stadium" title="Colosso da Lagoa">Colosso da Lagoa</span></div>
+</a></article>
+<article class="competition-game">
+<a class="match-card" href="/jogo/monsoonfcxsaoluiz-gauchao-31-01-2026">                    <div class="match-card__meta"><span title="Gauchão">Gauchão</span><span class="match-phase" title="Classificatória">Classificatória</span></div>
+                    <div class="match-card__teams">
+                        <span class="match-team"><span class="match-crest"><img src="https://www.fgf.com.br/public/uploads/clubes/188-6a1879257d1d4.png" width="42" height="42" alt="" loading="lazy" decoding="async" data-crest></span><span class="match-team__name" title="Monsoon">Monsoon</span></span>
+                        <strong data-live-key="score-50964" class="match-score"><span class="fgf-live-score-anchor">2 × 2</span></strong>
+                        <span class="match-team"><span class="match-crest"><img src="https://www.fgf.com.br/public/uploads/clubes/11-65aa80c94f6be.png" width="42" height="42" alt="" loading="lazy" decoding="async" data-crest></span><span class="match-team__name" title="São Luiz">São Luiz</span></span>
+                    </div>
+
+                    <div class="match-card__detail"><span class="match-date">Sáb, 31/01</span><span class="match-time">16:30</span><span class="match-stadium" title="Francisco Novelletto">Francisco Novelletto</span></div>
+</a></article>
+<article class="competition-game">
+<a class="match-card" href="/jogo/gremioxjuventude-gauchao-31-01-2026">                    <div class="match-card__meta"><span title="Gauchão">Gauchão</span><span class="match-phase" title="Classificatória">Classificatória</span></div>
+                    <div class="match-card__teams">
+                        <span class="match-team"><span class="match-crest"><img src="https://www.fgf.com.br/public/uploads/clubes/13-65527e3fbb461.png" width="42" height="42" alt="" loading="lazy" decoding="async" data-crest></span><span class="match-team__name" title="Grêmio">Grêmio</span></span>
+                        <strong data-live-key="score-50965" class="match-score"><span class="fgf-live-score-anchor">1 × 1</span></strong>
+                        <span class="match-team"><span class="match-crest"><img src="https://www.fgf.com.br/public/uploads/clubes/16172238736064e0c16c05f.jpg" width="42" height="42" alt="" loading="lazy" decoding="async" data-crest></span><span class="match-team__name" title="Juventude">Juventude</span></span>
+                    </div>
+
+                    <div class="match-card__detail"><span class="match-date">Sáb, 31/01</span><span class="match-time">16:30</span><span class="match-stadium" title="Arena do Grêmio">Arena do Grêmio</span></div>
+</a></article>
+<article class="competition-game">
+<a class="match-card" href="/jogo/caxiasxinternacional-gauchao-31-01-2026">                    <div class="match-card__meta"><span title="Gauchão">Gauchão</span><span class="match-phase" title="Classificatória">Classificatória</span></div>
+                    <div class="match-card__teams">
+                        <span class="match-team"><span class="match-crest"><img src="https://www.fgf.com.br/public/uploads/clubes/caxias.png" width="42" height="42" alt="" loading="lazy" decoding="async" data-crest></span><span class="match-team__name" title="Caxias">Caxias</span></span>
+                        <strong data-live-key="score-50966" class="match-score"><span class="fgf-live-score-anchor">0 × 1</span></strong>
+                        <span class="match-team"><span class="match-crest"><img src="https://www.fgf.com.br/public/uploads/clubes/14-65cfaff758870.png" width="42" height="42" alt="" loading="lazy" decoding="async" data-crest></span><span class="match-team__name" title="Internacional">Internacional</span></span>
+                    </div>
+
+                    <div class="match-card__detail"><span class="match-date">Sáb, 31/01</span><span class="match-time">16:30</span><span class="match-stadium" title="Centenário">Centenário</span></div>
+</a></article>
+<article class="competition-game">
+<a class="match-card" href="/jogo/internacionalsmxavenida-gauchao-31-01-2026">                    <div class="match-card__meta"><span title="Gauchão">Gauchão</span><span class="match-phase" title="Classificatória">Classificatória</span></div>
+                    <div class="match-card__teams">
+                        <span class="match-team"><span class="match-crest"><img src="https://www.fgf.com.br/public/uploads/clubes/escudo%20inter%20sm.jpg" width="42" height="42" alt="" loading="lazy" decoding="async" data-crest></span><span class="match-team__name" title="Internacional SM">Internacional SM</span></span>
+                        <strong data-live-key="score-50967" class="match-score"><span class="fgf-live-score-anchor">1 × 0</span></strong>
+                        <span class="match-team"><span class="match-crest"><img src="https://www.fgf.com.br/public/uploads/clubes/EsporteClubeAvenida.png" width="42" height="42" alt="" loading="lazy" decoding="async" data-crest></span><span class="match-team__name" title="Avenida">Avenida</span></span>
+                    </div>
+
+                    <div class="match-card__detail"><span class="match-date">Sáb, 31/01</span><span class="match-time">16:30</span><span class="match-stadium" title="Presidente Vargas">Presidente Vargas</span></div>
+</a></article>
+<article class="competition-game">
+<a class="match-card" href="/jogo/novohamburgoxguaranyfc-gauchao-31-01-2026">                    <div class="match-card__meta"><span title="Gauchão">Gauchão</span><span class="match-phase" title="Classificatória">Classificatória</span></div>
+                    <div class="match-card__teams">
+                        <span class="match-team"><span class="match-crest"><img src="https://www.fgf.com.br/public/uploads/clubes/nh.png" width="42" height="42" alt="" loading="lazy" decoding="async" data-crest></span><span class="match-team__name" title="Novo Hamburgo">Novo Hamburgo</span></span>
+                        <strong data-live-key="score-50968" class="match-score"><span class="fgf-live-score-anchor">2 × 0</span></strong>
+                        <span class="match-team"><span class="match-crest"><img src="https://www.fgf.com.br/public/uploads/clubes/Guarany_Bage_RS.jpg" width="42" height="42" alt="" loading="lazy" decoding="async" data-crest></span><span class="match-team__name" title="Guarany">Guarany</span></span>
+                    </div>
+
+                    <div class="match-card__detail"><span class="match-date">Sáb, 31/01</span><span class="match-time">16:30</span><span class="match-stadium" title="Estádio do Vale">Estádio do Vale</span></div>
+</a></article>
+</section></div></div>
+</div></div>
+</section>
+<div class="competition-group__layout competition-support">
+<section class="game-section" id="competicao-artilharia"><h2>Artilharia</h2><div data-scorers-expandable><div class="competition-table competition-scorers-table"><table><colgroup><col><col style="width:80px"></colgroup><thead><tr><th scope="col">Atleta</th><th scope="col">Gols</th></tr></thead><tbody><tr><th scope="row"><span class="scorer-person"><img src="https://www.fgf.com.br/public/uploads/clubes/188-6a1879257d1d4.png" width="32" height="32" alt="" loading="lazy" data-crest><span><strong>Fabinho</strong><small>Monsoon Fc</small></span></span></th><td>6</td></tr><tr><th scope="row"><span class="scorer-person"><img src="https://www.fgf.com.br/public/uploads/clubes/EsporteClubeAvenida.png" width="32" height="32" alt="" loading="lazy" data-crest><span><strong>Wellisson</strong><small>Avenida</small></span></span></th><td>6</td></tr><tr><th scope="row"><span class="scorer-person"><img src="https://www.fgf.com.br/public/uploads/clubes/14-65cfaff758870.png" width="32" height="32" alt="" loading="lazy" data-crest><span><strong>Borre</strong><small>Internacional</small></span></span></th><td>5</td></tr><tr><th scope="row"><span class="scorer-person"><img src="https://www.fgf.com.br/public/uploads/clubes/nh.png" width="32" height="32" alt="" loading="lazy" data-crest><span><strong>Luam Parede</strong><small>Novo Hamburgo</small></span></span></th><td>5</td></tr><tr><th scope="row"><span class="scorer-person"><img src="https://www.fgf.com.br/public/uploads/clubes/13-65527e3fbb461.png" width="32" height="32" alt="" loading="lazy" data-crest><span><strong>Vinicius</strong><small>Grêmio</small></span></span></th><td>5</td></tr><tr><th scope="row"><span class="scorer-person"><img src="https://www.fgf.com.br/public/uploads/clubes/32-66c62f443ceac.png" width="32" height="32" alt="" loading="lazy" data-crest><span><strong>Cleiton</strong><small>Ypiranga</small></span></span></th><td>4</td></tr><tr><th scope="row"><span class="scorer-person"><img src="https://www.fgf.com.br/public/uploads/clubes/11-65aa80c94f6be.png" width="32" height="32" alt="" loading="lazy" data-crest><span><strong>Felipinho</strong><small>São Luiz</small></span></span></th><td>4</td></tr><tr><th scope="row"><span class="scorer-person"><img src="https://www.fgf.com.br/public/uploads/clubes/ClubeS%C3%A3oJos%C3%A9.png" width="32" height="32" alt="" loading="lazy" data-crest><span><strong>36 - Ronald Barcellos</strong><small>São José</small></span></span></th><td>3</td></tr><tr><th scope="row"><span class="scorer-person"><img src="https://www.fgf.com.br/public/uploads/clubes/13-65527e3fbb461.png" width="32" height="32" alt="" loading="lazy" data-crest><span><strong>Amuzu</strong><small>Grêmio</small></span></span></th><td>3</td></tr><tr><th scope="row"><span class="scorer-person"><img src="https://www.fgf.com.br/public/uploads/clubes/16172238736064e0c16c05f.jpg" width="32" height="32" alt="" loading="lazy" data-crest><span><strong>Bill</strong><small>Juventude</small></span></span></th><td>3</td></tr><tr data-scorer-overflow><th scope="row"><span class="scorer-person"><img src="https://www.fgf.com.br/public/uploads/clubes/14-65cfaff758870.png" width="32" height="32" alt="" loading="lazy" data-crest><span><strong>Vitinho</strong><small>Internacional</small></span></span></th><td>3</td></tr><tr data-scorer-overflow><th scope="row"><span class="scorer-person"><img src="https://www.fgf.com.br/public/uploads/clubes/Guarany_Bage_RS.jpg" width="32" height="32" alt="" loading="lazy" data-crest><span><strong>Welder</strong><small>Guarany FC</small></span></span></th><td>3</td></tr><tr data-scorer-overflow><th scope="row"><span class="scorer-person"><img src="https://www.fgf.com.br/public/uploads/clubes/14-65cfaff758870.png" width="32" height="32" alt="" loading="lazy" data-crest><span><strong>Alan Patrick</strong><small>Internacional</small></span></span></th><td>2</td></tr><tr data-scorer-overflow><th scope="row"><span class="scorer-person"><img src="https://www.fgf.com.br/public/uploads/clubes/nh.png" width="32" height="32" alt="" loading="lazy" data-crest><span><strong>Allison</strong><small>Novo Hamburgo</small></span></span></th><td>2</td></tr><tr data-scorer-overflow><th scope="row"><span class="scorer-person"><img src="https://www.fgf.com.br/public/uploads/clubes/ClubeS%C3%A3oJos%C3%A9.png" width="32" height="32" alt="" loading="lazy" data-crest><span><strong>Andrey</strong><small>São José</small></span></span></th><td>2</td></tr><tr data-scorer-overflow><th scope="row"><span class="scorer-person"><img src="https://www.fgf.com.br/public/uploads/clubes/14-65cfaff758870.png" width="32" height="32" alt="" loading="lazy" data-crest><span><strong>Bernabei</strong><small>Internacional</small></span></span></th><td>2</td></tr><tr data-scorer-overflow><th scope="row"><span class="scorer-person"><img src="https://www.fgf.com.br/public/uploads/clubes/14-65cfaff758870.png" width="32" height="32" alt="" loading="lazy" data-crest><span><strong>Braian Aguirre</strong><small>Internacional</small></span></span></th><td>2</td></tr><tr data-scorer-overflow><th scope="row"><span class="scorer-person"><img src="https://www.fgf.com.br/public/uploads/clubes/13-65527e3fbb461.png" width="32" height="32" alt="" loading="lazy" data-crest><span><strong>Edenilson</strong><small>Grêmio</small></span></span></th><td>2</td></tr><tr data-scorer-overflow><th scope="row"><span class="scorer-person"><img src="https://www.fgf.com.br/public/uploads/clubes/caxias.png" width="32" height="32" alt="" loading="lazy" data-crest><span><strong>Jeam</strong><small>Caxias</small></span></span></th><td>2</td></tr><tr data-scorer-overflow><th scope="row"><span class="scorer-person"><img src="https://www.fgf.com.br/public/uploads/clubes/caxias.png" width="32" height="32" alt="" loading="lazy" data-crest><span><strong>Jhonatan</strong><small>Caxias</small></span></span></th><td>2</td></tr><tr data-scorer-overflow><th scope="row"><span class="scorer-person"><img src="https://www.fgf.com.br/public/uploads/clubes/escudo%20inter%20sm.jpg" width="32" height="32" alt="" loading="lazy" data-crest><span><strong>João Felipe</strong><small>Internacional Sm</small></span></span></th><td>2</td></tr><tr data-scorer-overflow><th scope="row"><span class="scorer-person"><img src="https://www.fgf.com.br/public/uploads/clubes/16172238736064e0c16c05f.jpg" width="32" height="32" alt="" loading="lazy" data-crest><span><strong>Juan Christian</strong><small>Juventude</small></span></span></th><td>2</td></tr><tr data-scorer-overflow><th scope="row"><span class="scorer-person"><img src="https://www.fgf.com.br/public/uploads/clubes/escudo%20inter%20sm.jpg" width="32" height="32" alt="" loading="lazy" data-crest><span><strong>Mateus</strong><small>Internacional Sm</small></span></span></th><td>2</td></tr><tr data-scorer-overflow><th scope="row"><span class="scorer-person"><img src="https://www.fgf.com.br/public/uploads/clubes/escudo%20inter%20sm.jpg" width="32" height="32" alt="" loading="lazy" data-crest><span><strong>Michel</strong><small>Internacional Sm</small></span></span></th><td>2</td></tr><tr data-scorer-overflow><th scope="row"><span class="scorer-person"><img src="https://www.fgf.com.br/public/uploads/clubes/16172238736064e0c16c05f.jpg" width="32" height="32" alt="" loading="lazy" data-crest><span><strong>Patryck</strong><small>Juventude</small></span></span></th><td>2</td></tr><tr data-scorer-overflow><th scope="row"><span class="scorer-person"><img src="https://www.fgf.com.br/public/uploads/clubes/16172238736064e0c16c05f.jpg" width="32" height="32" alt="" loading="lazy" data-crest><span><strong>Rodrigo Sam</strong><small>Juventude</small></span></span></th><td>2</td></tr><tr data-scorer-overflow><th scope="row"><span class="scorer-person"><img src="https://www.fgf.com.br/public/uploads/clubes/caxias.png" width="32" height="32" alt="" loading="lazy" data-crest><span><strong>Tomas Bastos</strong><small>Caxias</small></span></span></th><td>2</td></tr><tr data-scorer-overflow><th scope="row"><span class="scorer-person"><img src="https://www.fgf.com.br/public/uploads/clubes/Guarany_Bage_RS.jpg" width="32" height="32" alt="" loading="lazy" data-crest><span><strong>Tony Junior</strong><small>Guarany FC</small></span></span></th><td>2</td></tr><tr data-scorer-overflow><th scope="row"><span class="scorer-person"><img src="https://www.fgf.com.br/public/uploads/clubes/EsporteClubeAvenida.png" width="32" height="32" alt="" loading="lazy" data-crest><span><strong>Adryel</strong><small>Avenida</small></span></span></th><td>1</td></tr><tr data-scorer-overflow><th scope="row"><span class="scorer-person"><img src="https://www.fgf.com.br/public/uploads/clubes/Guarany_Bage_RS.jpg" width="32" height="32" alt="" loading="lazy" data-crest><span><strong>Alberte</strong><small>Guarany FC</small></span></span></th><td>1</td></tr><tr data-scorer-overflow><th scope="row"><span class="scorer-person"><img src="https://www.fgf.com.br/public/uploads/clubes/14-65cfaff758870.png" width="32" height="32" alt="" loading="lazy" data-crest><span><strong>Alerrandro</strong><small>Internacional</small></span></span></th><td>1</td></tr><tr data-scorer-overflow><th scope="row"><span class="scorer-person"><img src="https://www.fgf.com.br/public/uploads/clubes/16172238736064e0c16c05f.jpg" width="32" height="32" alt="" loading="lazy" data-crest><span><strong>Alisson</strong><small>Juventude</small></span></span></th><td>1</td></tr><tr data-scorer-overflow><th scope="row"><span class="scorer-person"><img src="https://www.fgf.com.br/public/uploads/clubes/14-65cfaff758870.png" width="32" height="32" alt="" loading="lazy" data-crest><span><strong>Allex</strong><small>Internacional</small></span></span></th><td>1</td></tr><tr data-scorer-overflow><th scope="row"><span class="scorer-person"><img src="https://www.fgf.com.br/public/uploads/clubes/11-65aa80c94f6be.png" width="32" height="32" alt="" loading="lazy" data-crest><span><strong>Araujo</strong><small>São Luiz</small></span></span></th><td>1</td></tr><tr data-scorer-overflow><th scope="row"><span class="scorer-person"><img src="https://www.fgf.com.br/public/uploads/clubes/13-65527e3fbb461.png" width="32" height="32" alt="" loading="lazy" data-crest><span><strong>Arthur</strong><small>Grêmio</small></span></span></th><td>1</td></tr><tr data-scorer-overflow><th scope="row"><span class="scorer-person"><img src="https://www.fgf.com.br/public/uploads/clubes/nh.png" width="32" height="32" alt="" loading="lazy" data-crest><span><strong>Batista</strong><small>Novo Hamburgo</small></span></span></th><td>1</td></tr><tr data-scorer-overflow><th scope="row"><span class="scorer-person"><img src="https://www.fgf.com.br/public/uploads/clubes/14-65cfaff758870.png" width="32" height="32" alt="" loading="lazy" data-crest><span><strong>Bruno Herique</strong><small>Internacional</small></span></span></th><td>1</td></tr><tr data-scorer-overflow><th scope="row"><span class="scorer-person"><img src="https://www.fgf.com.br/public/uploads/clubes/188-6a1879257d1d4.png" width="32" height="32" alt="" loading="lazy" data-crest><span><strong>Cabeça</strong><small>Monsoon Fc</small></span></span></th><td>1</td></tr><tr data-scorer-overflow><th scope="row"><span class="scorer-person"><img src="https://www.fgf.com.br/public/uploads/clubes/188-6a1879257d1d4.png" width="32" height="32" alt="" loading="lazy" data-crest><span><strong>Caio Rangel</strong><small>Monsoon Fc</small></span></span></th><td>1</td></tr><tr data-scorer-overflow><th scope="row"><span class="scorer-person"><img src="https://www.fgf.com.br/public/uploads/clubes/caxias.png" width="32" height="32" alt="" loading="lazy" data-crest><span><strong>Calyson</strong><small>Caxias</small></span></span></th><td>1</td></tr><tr data-scorer-overflow><th scope="row"><span class="scorer-person"><img src="https://www.fgf.com.br/public/uploads/clubes/13-65527e3fbb461.png" width="32" height="32" alt="" loading="lazy" data-crest><span><strong>Cristaldo</strong><small>Grêmio</small></span></span></th><td>1</td></tr><tr data-scorer-overflow><th scope="row"><span class="scorer-person"><img src="https://www.fgf.com.br/public/uploads/clubes/32-66c62f443ceac.png" width="32" height="32" alt="" loading="lazy" data-crest><span><strong>Danielzinho</strong><small>Ypiranga</small></span></span></th><td>1</td></tr><tr data-scorer-overflow><th scope="row"><span class="scorer-person"><img src="https://www.fgf.com.br/public/uploads/clubes/11-65aa80c94f6be.png" width="32" height="32" alt="" loading="lazy" data-crest><span><strong>Denis</strong><small>São Luiz</small></span></span></th><td>1</td></tr><tr data-scorer-overflow><th scope="row"><span class="scorer-person"><img src="https://www.fgf.com.br/public/uploads/clubes/14-65cfaff758870.png" width="32" height="32" alt="" loading="lazy" data-crest><span><strong>Diego</strong><small>Internacional</small></span></span></th><td>1</td></tr><tr data-scorer-overflow><th scope="row"><span class="scorer-person"><img src="https://www.fgf.com.br/public/uploads/clubes/ClubeS%C3%A3oJos%C3%A9.png" width="32" height="32" alt="" loading="lazy" data-crest><span><strong>Diney</strong><small>São José</small></span></span></th><td>1</td></tr><tr data-scorer-overflow><th scope="row"><span class="scorer-person"><img src="https://www.fgf.com.br/public/uploads/clubes/caxias.png" width="32" height="32" alt="" loading="lazy" data-crest><span><strong>Dudu Vieira</strong><small>Caxias</small></span></span></th><td>1</td></tr><tr data-scorer-overflow><th scope="row"><span class="scorer-person"><img src="https://www.fgf.com.br/public/uploads/clubes/13-65527e3fbb461.png" width="32" height="32" alt="" loading="lazy" data-crest><span><strong>Enamorado</strong><small>Grêmio</small></span></span></th><td>1</td></tr><tr data-scorer-overflow><th scope="row"><span class="scorer-person"><img src="https://www.fgf.com.br/public/uploads/clubes/32-66c62f443ceac.png" width="32" height="32" alt="" loading="lazy" data-crest><span><strong>Estevao</strong><small>Ypiranga</small></span></span></th><td>1</td></tr><tr data-scorer-overflow><th scope="row"><span class="scorer-person"><img src="https://www.fgf.com.br/public/uploads/clubes/14-65cfaff758870.png" width="32" height="32" alt="" loading="lazy" data-crest><span><strong>Felix Torres</strong><small>Internacional</small></span></span></th><td>1</td></tr><tr data-scorer-overflow><th scope="row"><span class="scorer-person"><img src="https://www.fgf.com.br/public/uploads/clubes/13-65527e3fbb461.png" width="32" height="32" alt="" loading="lazy" data-crest><span><strong>G. Martins</strong><small>Grêmio</small></span></span></th><td>1</td></tr><tr data-scorer-overflow><th scope="row"><span class="scorer-person"><img src="https://www.fgf.com.br/public/uploads/clubes/ClubeS%C3%A3oJos%C3%A9.png" width="32" height="32" alt="" loading="lazy" data-crest><span><strong>Gabriel Lima</strong><small>São José</small></span></span></th><td>1</td></tr><tr data-scorer-overflow><th scope="row"><span class="scorer-person"><img src="https://www.fgf.com.br/public/uploads/clubes/ClubeS%C3%A3oJos%C3%A9.png" width="32" height="32" alt="" loading="lazy" data-crest><span><strong>Grafite</strong><small>São José</small></span></span></th><td>1</td></tr><tr data-scorer-overflow><th scope="row"><span class="scorer-person"><img src="https://www.fgf.com.br/public/uploads/clubes/11-65aa80c94f6be.png" width="32" height="32" alt="" loading="lazy" data-crest><span><strong>Guilherme Escuro</strong><small>São Luiz</small></span></span></th><td>1</td></tr><tr data-scorer-overflow><th scope="row"><span class="scorer-person"><img src="https://www.fgf.com.br/public/uploads/clubes/caxias.png" width="32" height="32" alt="" loading="lazy" data-crest><span><strong>Gustavo</strong><small>Caxias</small></span></span></th><td>1</td></tr><tr data-scorer-overflow><th scope="row"><span class="scorer-person"><img src="https://www.fgf.com.br/public/uploads/clubes/ClubeS%C3%A3oJos%C3%A9.png" width="32" height="32" alt="" loading="lazy" data-crest><span><strong>Gustavo Bagatini</strong><small>São José</small></span></span></th><td>1</td></tr><tr data-scorer-overflow><th scope="row"><span class="scorer-person"><img src="https://www.fgf.com.br/public/uploads/clubes/14-65cfaff758870.png" width="32" height="32" alt="" loading="lazy" data-crest><span><strong>Gustavo Prado</strong><small>Internacional</small></span></span></th><td>1</td></tr><tr data-scorer-overflow><th scope="row"><span class="scorer-person"><img src="https://www.fgf.com.br/public/uploads/clubes/nh.png" width="32" height="32" alt="" loading="lazy" data-crest><span><strong>Henrique Avila</strong><small>Novo Hamburgo</small></span></span></th><td>1</td></tr><tr data-scorer-overflow><th scope="row"><span class="scorer-person"><img src="https://www.fgf.com.br/public/uploads/clubes/32-66c62f443ceac.png" width="32" height="32" alt="" loading="lazy" data-crest><span><strong>Igor</strong><small>Ypiranga</small></span></span></th><td>1</td></tr><tr data-scorer-overflow><th scope="row"><span class="scorer-person"><img src="https://www.fgf.com.br/public/uploads/clubes/EsporteClubeAvenida.png" width="32" height="32" alt="" loading="lazy" data-crest><span><strong>Indio</strong><small>Avenida</small></span></span></th><td>1</td></tr><tr data-scorer-overflow><th scope="row"><span class="scorer-person"><img src="https://www.fgf.com.br/public/uploads/clubes/188-6a1879257d1d4.png" width="32" height="32" alt="" loading="lazy" data-crest><span><strong>Jean</strong><small>Monsoon Fc</small></span></span></th><td>1</td></tr><tr data-scorer-overflow><th scope="row"><span class="scorer-person"><img src="https://www.fgf.com.br/public/uploads/clubes/14-65cfaff758870.png" width="32" height="32" alt="" loading="lazy" data-crest><span><strong>João Victor</strong><small>Internacional</small></span></span></th><td>1</td></tr><tr data-scorer-overflow><th scope="row"><span class="scorer-person"><img src="https://www.fgf.com.br/public/uploads/clubes/nh.png" width="32" height="32" alt="" loading="lazy" data-crest><span><strong>Leandro</strong><small>Novo Hamburgo</small></span></span></th><td>1</td></tr><tr data-scorer-overflow><th scope="row"><span class="scorer-person"><img src="https://www.fgf.com.br/public/uploads/clubes/16172238736064e0c16c05f.jpg" width="32" height="32" alt="" loading="lazy" data-crest><span><strong>Luiz</strong><small>Juventude</small></span></span></th><td>1</td></tr><tr data-scorer-overflow><th scope="row"><span class="scorer-person"><img src="https://www.fgf.com.br/public/uploads/clubes/16172238736064e0c16c05f.jpg" width="32" height="32" alt="" loading="lazy" data-crest><span><strong>Manu Castro</strong><small>Juventude</small></span></span></th><td>1</td></tr><tr data-scorer-overflow><th scope="row"><span class="scorer-person"><img src="https://www.fgf.com.br/public/uploads/clubes/Guarany_Bage_RS.jpg" width="32" height="32" alt="" loading="lazy" data-crest><span><strong>Marquinhos</strong><small>Guarany FC</small></span></span></th><td>1</td></tr><tr data-scorer-overflow><th scope="row"><span class="scorer-person"><img src="https://www.fgf.com.br/public/uploads/clubes/caxias.png" width="32" height="32" alt="" loading="lazy" data-crest><span><strong>Mauricio</strong><small>Caxias</small></span></span></th><td>1</td></tr><tr data-scorer-overflow><th scope="row"><span class="scorer-person"><img src="https://www.fgf.com.br/public/uploads/clubes/13-65527e3fbb461.png" width="32" height="32" alt="" loading="lazy" data-crest><span><strong>Monsalve</strong><small>Grêmio</small></span></span></th><td>1</td></tr><tr data-scorer-overflow><th scope="row"><span class="scorer-person"><img src="https://www.fgf.com.br/public/uploads/clubes/Guarany_Bage_RS.jpg" width="32" height="32" alt="" loading="lazy" data-crest><span><strong>Murilo Cavalcante</strong><small>Guarany FC</small></span></span></th><td>1</td></tr><tr data-scorer-overflow><th scope="row"><span class="scorer-person"><img src="https://www.fgf.com.br/public/uploads/clubes/32-66c62f443ceac.png" width="32" height="32" alt="" loading="lazy" data-crest><span><strong>Nicolas</strong><small>Ypiranga</small></span></span></th><td>1</td></tr><tr data-scorer-overflow><th scope="row"><span class="scorer-person"><img src="https://www.fgf.com.br/public/uploads/clubes/188-6a1879257d1d4.png" width="32" height="32" alt="" loading="lazy" data-crest><span><strong>Pará</strong><small>Monsoon Fc</small></span></span></th><td>1</td></tr><tr data-scorer-overflow><th scope="row"><span class="scorer-person"><img src="https://www.fgf.com.br/public/uploads/clubes/16172238736064e0c16c05f.jpg" width="32" height="32" alt="" loading="lazy" data-crest><span><strong>Ray</strong><small>Juventude</small></span></span></th><td>1</td></tr><tr data-scorer-overflow><th scope="row"><span class="scorer-person"><img src="https://www.fgf.com.br/public/uploads/clubes/32-66c62f443ceac.png" width="32" height="32" alt="" loading="lazy" data-crest><span><strong>Renan Gorni</strong><small>Ypiranga</small></span></span></th><td>1</td></tr><tr data-scorer-overflow><th scope="row"><span class="scorer-person"><img src="https://www.fgf.com.br/public/uploads/clubes/13-65527e3fbb461.png" width="32" height="32" alt="" loading="lazy" data-crest><span><strong>Roger</strong><small>Grêmio</small></span></span></th><td>1</td></tr><tr data-scorer-overflow><th scope="row"><span class="scorer-person"><img src="https://www.fgf.com.br/public/uploads/clubes/nh.png" width="32" height="32" alt="" loading="lazy" data-crest><span><strong>Rone</strong><small>Novo Hamburgo</small></span></span></th><td>1</td></tr><tr data-scorer-overflow><th scope="row"><span class="scorer-person"><img src="https://www.fgf.com.br/public/uploads/clubes/13-65527e3fbb461.png" width="32" height="32" alt="" loading="lazy" data-crest><span><strong>Tete</strong><small>Grêmio</small></span></span></th><td>1</td></tr><tr data-scorer-overflow><th scope="row"><span class="scorer-person"><img src="https://www.fgf.com.br/public/uploads/clubes/14-65cfaff758870.png" width="32" height="32" alt="" loading="lazy" data-crest><span><strong>Thiago Maia</strong><small>Internacional</small></span></span></th><td>1</td></tr><tr data-scorer-overflow><th scope="row"><span class="scorer-person"><img src="https://www.fgf.com.br/public/uploads/clubes/11-65aa80c94f6be.png" width="32" height="32" alt="" loading="lazy" data-crest><span><strong>Thiago Santos</strong><small>São Luiz</small></span></span></th><td>1</td></tr><tr data-scorer-overflow><th scope="row"><span class="scorer-person"><img src="https://www.fgf.com.br/public/uploads/clubes/11-65aa80c94f6be.png" width="32" height="32" alt="" loading="lazy" data-crest><span><strong>Valber</strong><small>São Luiz</small></span></span></th><td>1</td></tr><tr data-scorer-overflow><th scope="row"><span class="scorer-person"><img src="https://www.fgf.com.br/public/uploads/clubes/11-65aa80c94f6be.png" width="32" height="32" alt="" loading="lazy" data-crest><span><strong>Victor</strong><small>São Luiz</small></span></span></th><td>1</td></tr><tr data-scorer-overflow><th scope="row"><span class="scorer-person"><img src="https://www.fgf.com.br/public/uploads/clubes/13-65527e3fbb461.png" width="32" height="32" alt="" loading="lazy" data-crest><span><strong>Viery</strong><small>Grêmio</small></span></span></th><td>1</td></tr><tr data-scorer-overflow><th scope="row"><span class="scorer-person"><img src="https://www.fgf.com.br/public/uploads/clubes/188-6a1879257d1d4.png" width="32" height="32" alt="" loading="lazy" data-crest><span><strong>Vinicius Garcia</strong><small>Monsoon Fc</small></span></span></th><td>1</td></tr><tr data-scorer-overflow><th scope="row"><span class="scorer-person"><img src="https://www.fgf.com.br/public/uploads/clubes/Guarany_Bage_RS.jpg" width="32" height="32" alt="" loading="lazy" data-crest><span><strong>Vitor Oliveira</strong><small>Guarany FC</small></span></span></th><td>1</td></tr><tr data-scorer-overflow><th scope="row"><span class="scorer-person"><img src="https://www.fgf.com.br/public/uploads/clubes/13-65527e3fbb461.png" width="32" height="32" alt="" loading="lazy" data-crest><span><strong>Wagner</strong><small>Grêmio</small></span></span></th><td>1</td></tr><tr data-scorer-overflow><th scope="row"><span class="scorer-person"><img src="https://www.fgf.com.br/public/uploads/clubes/EsporteClubeAvenida.png" width="32" height="32" alt="" loading="lazy" data-crest><span><strong>Wesley Pionteck</strong><small>Avenida</small></span></span></th><td>1</td></tr></tbody></table></div>
+<button type="button" class="button button--green" data-scorers-expand-button aria-expanded="false" hidden>Mostrar mais</button><script src="/assets/competition-scorers.js?v=1.5.249" defer></script></div></section>
+<section class="game-section" id="competicao-documentos"><h2>Documentos</h2><div class="game-documents">
+<a class="game-document" href="https://www.fgf.com.br/Layout/documentos/695c208c1c012direitos-comerciais-gaucha%CC%83o-2026---versao-final.pdf" target="_blank" rel="noopener noreferrer"><span><strong>Direitos Comerciais Gauchão Superbet 2026</strong><small>documentos-gerais · abrir em nova aba</small></span><span aria-hidden="true"><svg width="20" height="20" focusable="false" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+<a class="game-document" href="https://www.fgf.com.br/Layout/documentos/695d804e3778catividades-de-imprensa-2026---gauchao-superbet.pdf" target="_blank" rel="noopener noreferrer"><span><strong>Manual de Atividade de Imprensa</strong><small>documentos-gerais · abrir em nova aba</small></span><span aria-hidden="true"><svg width="20" height="20" focusable="false" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+<a class="game-document" href="https://www.fgf.com.br/Layout/documentos/693c9f182f677gaucha%CC%83o-superbet-2026---rec.pdf" target="_blank" rel="noopener noreferrer"><span><strong>REC - GAUCHÃO SUPERBET 2026</strong><small>regulamento · abrir em nova aba</small></span><span aria-hidden="true"><svg width="20" height="20" focusable="false" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+<a class="game-document" href="https://www.fgf.com.br/Layout/documentos/69618c0a17397rgc-fgf---2026.pdf" target="_blank" rel="noopener noreferrer"><span><strong>Regulamento Geral de Competições 2026</strong><small>regulamento-geral · abrir em nova aba</small></span><span aria-hidden="true"><svg width="20" height="20" focusable="false" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+<a class="game-document" href="https://www.fgf.com.br/Layout/documentos/69aefa8ba061ftabela-detalhada-gaucha%CC%83o-2026-2.pdf" target="_blank" rel="noopener noreferrer"><span><strong>TABELA GAUCHÃO SUPERBET 2026</strong><small>tabela · abrir em nova aba</small></span><span aria-hidden="true"><svg width="20" height="20" focusable="false" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+</div></section>
+</div>
+<section class="game-section competition-ombudsman" aria-labelledby="competition-ombudsman-title"><h2 id="competition-ombudsman-title">Ouvidoria</h2><p>Rogério Stumpf Pereira Junior</p><p>E-mail: <a href="mailto:ouvidoria.competicoes@fgf.com.br">ouvidoria.competicoes@fgf.com.br</a></p></section>
+</div>
+    </main>
+    <footer class="site-footer footer-editorial">
+    <div class="footer-editorial__panels">
+        <div class="footer-editorial__institution">
+            <a class="footer-editorial__brand" href="/" aria-label="Federação Gaúcha de Futebol · início">
+                <picture>
+                    <source media="(min-width: 681px)" srcset="/assets/footer-fgf.webp" width="402" height="520">
+                    <img src="/assets/fgf.png" alt="" width="100" height="100" loading="lazy" decoding="async">
+                </picture>
+                <span>Federação<br>Gaúcha de<br>Futebol</span>
+            </a>
+            <address class="footer-editorial__contact">
+                <span>Av. Ipiranga, 10 · Porto Alegre/RS</span>
+                <a href="tel:+555132146000">(51) 3214-6000</a>
+            </address>
+
+            <nav class="footer-editorial__shortcuts" aria-labelledby="footer-shortcuts-title">
+                <h2 id="footer-shortcuts-title">Acessos rápidos</h2>
+                <ul>
+                                        <li><a href="/agenda">Agenda de jogos</a></li>
+                                        <li><a href="/selecao-gaucha">Seleção Gaúcha</a></li>
+                                        <li><a href="/clubes">Clubes</a></li>
+                                        <li><a href="/medicina-e-saude">Medicina e Saúde</a></li>
+                                    </ul>
+            </nav>
+        </div>
+
+                <nav class="footer-editorial__social" aria-labelledby="footer-social-title">
+            <h2 id="footer-social-title">Acompanhe a FGF</h2>
+            <ul>
+                                                <li><a href="https://www.instagram.com/oficialfgf">
+                                        <svg class="footer-editorial__social-icon" aria-hidden="true"><use href="#icon-instagram"></use></svg>
+                                        <span>Instagram</span>
+                    <svg class="footer-editorial__external-arrow" aria-hidden="true"><use href="#icon-arrow"></use></svg>
+                </a></li>
+                                                <li><a href="https://www.youtube.com/@FGFTV">
+                                        <svg class="footer-editorial__social-icon" aria-hidden="true"><use href="#icon-youtube"></use></svg>
+                                        <span>YouTube</span>
+                    <svg class="footer-editorial__external-arrow" aria-hidden="true"><use href="#icon-arrow"></use></svg>
+                </a></li>
+                                                <li><a href="https://www.facebook.com/OficialFGF">
+                                        <svg class="footer-editorial__social-icon footer-editorial__social-icon--facebook" aria-hidden="true"><use href="#icon-facebook"></use></svg>
+                                        <span>Facebook</span>
+                    <svg class="footer-editorial__external-arrow" aria-hidden="true"><use href="#icon-arrow"></use></svg>
+                </a></li>
+                                                <li><a href="https://www.flickr.com/federacaogauchadefutebol">
+                                        <span class="footer-editorial__flickr" aria-hidden="true"></span>
+                                        <span>Flickr</span>
+                    <svg class="footer-editorial__external-arrow" aria-hidden="true"><use href="#icon-arrow"></use></svg>
+                </a></li>
+                                                <li><a href="https://x.com/OficialFGF">
+                                        <svg class="footer-editorial__social-icon" aria-hidden="true"><use href="#icon-x"></use></svg>
+                                        <span>X</span>
+                    <svg class="footer-editorial__external-arrow" aria-hidden="true"><use href="#icon-arrow"></use></svg>
+                </a></li>
+                            </ul>
+        </nav>
+            </div>
+    <div class="footer-bottom">
+        <div class="container">
+            <p>© 2026 Federação Gaúcha de Futebol.</p>
+            <a href="#inicio">Voltar ao topo<svg aria-hidden="true"><use href="#icon-arrow"></use></svg></a>
+        </div>
+    </div>
+</footer>
+
+    <dialog class="video-dialog" id="video-dialog" aria-labelledby="video-title">
+        <div class="video-dialog__header">
+            <h2 id="video-title">FGF+</h2>
+            <button type="button" class="icon-button video-dialog__close" id="video-close" aria-label="Fechar vídeo">
+                <svg aria-hidden="true"><use href="#icon-close"></use></svg>
+            </button>
+        </div>
+        <div class="video-dialog__player" id="video-player"></div>
+    </dialog>
+    <script src="/assets/site.js?v=7e024ddbaaa1150f" defer></script>
+                <script src="/assets/standings-mobile.js?v=32fe8d431829122f" defer></script>
+        <script src="/assets/live-scores.js?v=9d8de18e44f46d8c" defer></script>
+</body>
+</html>
+

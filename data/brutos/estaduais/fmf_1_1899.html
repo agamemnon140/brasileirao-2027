@@ -1,0 +1,1234 @@
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head><title>
+	FMF - Federação Mineira de Futebol
+</title><meta charset="utf-8" /><meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests" />
+    <script type="text/javascript">
+        // Navegadores atuais bloqueiam "unload"; o ASP.NET AJAX (ScriptResource.axd) ainda o registra.
+        (function (w) {
+            if (!w.addEventListener || !('onpagehide' in w)) return;
+            var add = w.addEventListener, remove = w.removeEventListener, mapa = [];
+            function wrapper(fn) {
+                for (var i = 0; i < mapa.length; i++) if (mapa[i].fn === fn) return mapa[i].wrap;
+                var wrap = function (e) { if (!e.persisted) return typeof fn === 'function' ? fn.call(this, e) : fn.handleEvent(e); };
+                mapa.push({ fn: fn, wrap: wrap });
+                return wrap;
+            }
+            w.addEventListener = function (type, fn, opt) {
+                if (type === 'unload' && fn) return add.call(this, 'pagehide', wrapper(fn), opt);
+                return add.apply(this, arguments);
+            };
+            w.removeEventListener = function (type, fn, opt) {
+                if (type === 'unload' && fn) return remove.call(this, 'pagehide', wrapper(fn), opt);
+                return remove.apply(this, arguments);
+            };
+        })(window);
+    </script>
+    <script src="../js/jquery/jquery-2.1.1.min.js" type="text/javascript"></script>
+    <style>
+        .sub-menu {
+            position: absolute;
+            top: 0;
+            left: 99%;
+            display: none;
+            z-index: 1000;
+            float: left;
+            min-width: 170px;
+            padding: 5px 0;
+            margin: 1px 0 0;
+            font-size: 14px;
+            text-align: left;
+            list-style: none;
+            background-color: #fff;
+            -webkit-background-clip: padding-box;
+            background-clip: padding-box;
+            border: 1px solid #ccc;
+            border: 1px solid rgba(0,0,0,.15);
+            border-radius: 4px;
+            -webkit-box-shadow: 0 6px 12px rgba(0,0,0,.175);
+            box-shadow: 0 6px 12px rgba(0,0,0,.175);
+        }
+
+        .bt-submenu:hover ul {
+            display: block;
+        }
+
+        .bt-submenu:hover[id=btSub15] ul {
+            top: 108px;
+        }
+        
+        .bt-submenu:hover[id=btSub14] ul {
+            top: 78px;
+        }
+
+        .bt-submenu:hover[id=btSub13] ul {
+            top: 78px;
+        }
+
+        .bt-submenu:hover[id=btPresidentes] ul {
+            top: 30px;
+        }
+
+        .bt-submenu:hover[id=btSub17] ul {
+            top: 134px;
+        }
+
+        .bt-submenu:hover[id=btSub20] ul {
+            top: 154px;
+        }
+
+        .bt-submenu:hover[id=btFeminino] ul {
+            top: 184px;
+        }
+
+        .bt-submenu:hover[id=btSfac] ul {
+            top: 210px;
+        }
+
+        .bt-submenu:hover[id=btApfut] ul {
+            top: 290px;
+        }
+
+        .sub-menu > li > a {
+            display: block;
+            padding: 3px 20px;
+            clear: both;
+            font-weight: 400;
+            line-height: 1.42857143;
+            color: #333;
+            white-space: nowrap;
+        }
+
+            .sub-menu > li > a:hover, .dropdown-menu > li > a:focus {
+                color: #262626;
+                text-decoration: none;
+                background-color: #f5f5f5;
+            }
+    </style>
+    <link href="../css/bootstrap.min.css" rel="stylesheet" type="text/css" /><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.1.0/css/font-awesome.min.css" rel="stylesheet" type="text/css" /><link href="../css/master.css" rel="stylesheet" type="text/css" /><link href="../css/esumula-specs.css" rel="stylesheet" type="text/css" /><link href="../css/docs.min.css" rel="stylesheet" type="text/css" /><link href="../css/fmf-modern.css?v=20261123b" rel="stylesheet" type="text/css" />
+    <script type="text/javascript">
+        // Lazy-load global: não atrasa o primeiro paint com imagens fora da tela
+        (function () {
+            function aplicarLazy() {
+                var imgs = document.getElementsByTagName('img');
+                for (var i = 0; i < imgs.length; i++) {
+                    var img = imgs[i];
+                    if (img.getAttribute('loading')) continue;
+                    var src = img.getAttribute('src') || '';
+                    if (src.indexOf('LogoFMF') >= 0 || img.className.indexOf('fmf-tv-full') >= 0) continue;
+                    img.setAttribute('loading', 'lazy');
+                    img.setAttribute('decoding', 'async');
+                }
+            }
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', aplicarLazy);
+            } else {
+                aplicarLazy();
+            }
+        })();
+    </script>
+    
+    <!--link rel="stylesheet" type="text/css" href="../Carousel/demo.css" /-->
+    <link rel="stylesheet" type="text/css" href="../Carousel/style.css" />
+    <link rel="stylesheet" type="text/css" href="../Carousel/jquery.jscrollpane.css"
+        media="all" />
+    <style type="text/css">
+        /* Mobile: carrossel vira pilha de rodadas (sem absolute/850px/altura fixa) */
+        @media (max-width: 991px) {
+            .ca-container {
+                width: 100% !important;
+                max-width: 100% !important;
+                height: auto !important;
+                min-height: 0 !important;
+                margin: 10px 0 14px !important;
+            }
+            .ca-wrapper {
+                position: relative !important;
+                width: 100% !important;
+                height: auto !important;
+                min-height: 0 !important;
+                overflow: visible !important;
+            }
+            .ca-item {
+                position: relative !important;
+                left: auto !important;
+                top: auto !important;
+                float: none !important;
+                display: block !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                height: auto !important;
+                min-height: 0 !important;
+                margin: 0 0 14px !important;
+                text-align: left !important;
+            }
+            .ca-item-main {
+                position: relative !important;
+                top: auto !important;
+                left: auto !important;
+                right: auto !important;
+                bottom: auto !important;
+                padding: 0 !important;
+                overflow: visible !important;
+                height: auto !important;
+            }
+            .ca-nav {
+                display: none !important;
+            }
+        }
+    </style>
+    <script type="text/javascript" src="../Carousel/jquery.contentcarousel.js"></script>
+    <script type="text/javascript" src="../Carousel/jquery.easing.1.3.js"></script>
+    <script type="text/javascript" src="../Carousel/jquery.mousewheel.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            // Mobile: limpa alturas/posições inline do plugin (CSS empilha as rodadas)
+            function fmfFixCarouselMobile() {
+                var vw = window.innerWidth || document.documentElement.clientWidth;
+                if (vw >= 992) {
+                    return;
+                }
+                $('.ca-container').each(function () {
+                    var $c = $(this);
+                    var $wrap = $c.children('.ca-wrapper');
+                    $c.css({ width: '', height: '' });
+                    $wrap.css({ width: '', height: '', minHeight: '', overflow: '' });
+                    $wrap.children('.ca-item').css({ width: '', height: '', left: '' });
+                });
+            }
+
+            var fmfCaTimer = null;
+            function fmfScheduleCarouselFix() {
+                clearTimeout(fmfCaTimer);
+                fmfCaTimer = setTimeout(fmfFixCarouselMobile, 80);
+            }
+
+            $(window).on('load resize orientationchange', fmfScheduleCarouselFix);
+            setTimeout(fmfFixCarouselMobile, 120);
+            setTimeout(fmfFixCarouselMobile, 500);
+            $(document).on('shown.bs.tab click', '.nav-tabs a, .ca-nav span', function () {
+                setTimeout(fmfFixCarouselMobile, 60);
+                setTimeout(fmfFixCarouselMobile, 420);
+            });
+
+            // Painel de arbitragem fora do carrossel (overflow:hidden quebrava o popover)
+            var $arbPanel = null;
+            var $arbScrim = null;
+            var $arbActive = null;
+
+            function ensureArbPanel() {
+                if ($arbPanel && $arbPanel.length) {
+                    return $arbPanel;
+                }
+                $arbScrim = $('<div class="fmf-arb-scrim" hidden></div>');
+                $arbPanel = $(
+                    '<div class="fmf-arb-panel" role="dialog" aria-modal="true" aria-label="Escala de arbitragem" hidden>' +
+                    '<div class="fmf-arb-panel-hd">' +
+                    '<strong>Escala de arbitragem</strong>' +
+                    '<button type="button" class="fmf-arb-panel-close" aria-label="Fechar">&times;</button>' +
+                    '</div>' +
+                    '<div class="fmf-arb-panel-bd">Carregando...</div>' +
+                    '</div>'
+                );
+                $('body').append($arbScrim).append($arbPanel);
+                $arbScrim.on('click', function () {
+                    hideArbPanel();
+                });
+                $arbPanel.on('click', '.fmf-arb-panel-close', function (e) {
+                    e.preventDefault();
+                    hideArbPanel();
+                });
+                return $arbPanel;
+            }
+
+            function hideArbPanel() {
+                if ($arbPanel) {
+                    $arbPanel.attr('hidden', true).removeClass('is-open is-sheet');
+                }
+                if ($arbScrim) {
+                    $arbScrim.attr('hidden', true);
+                }
+                $('body').removeClass('fmf-arb-open');
+                if ($arbActive) {
+                    $arbActive.removeClass('is-open').attr('aria-expanded', 'false');
+                    $arbActive = null;
+                }
+            }
+
+            function placeArbPanel($btn) {
+                var $p = ensureArbPanel();
+                $p.removeAttr('hidden').addClass('is-open');
+                $arbScrim.removeAttr('hidden');
+                $('body').addClass('fmf-arb-open');
+
+                var rect = $btn[0].getBoundingClientRect();
+                var vw = window.innerWidth || document.documentElement.clientWidth;
+                var vh = window.innerHeight || document.documentElement.clientHeight;
+
+                if (vw < 768) {
+                    // Mobile: bottom sheet centralizado, sem sobrepor o placar
+                    $p.addClass('is-sheet').css({
+                        position: 'fixed',
+                        left: '12px',
+                        right: '12px',
+                        bottom: '12px',
+                        top: 'auto',
+                        width: 'auto',
+                        maxWidth: 'none',
+                        maxHeight: Math.round(vh * 0.72) + 'px',
+                        zIndex: 10060
+                    });
+                    return;
+                }
+
+                $p.removeClass('is-sheet');
+                var maxW = Math.min(470, vw - 24);
+                $p.css({ width: maxW + 'px', maxWidth: 'calc(100vw - 24px)', right: 'auto', bottom: 'auto', maxHeight: '' });
+                var pw = $p.outerWidth();
+                var ph = $p.outerHeight();
+                var left = Math.round(rect.left - pw - 12);
+                if (left < 12) {
+                    left = Math.round(rect.right + 12);
+                }
+                if (left + pw > vw - 12) {
+                    left = Math.max(12, vw - pw - 12);
+                }
+                var top = Math.round(rect.top + (rect.height / 2) - (ph / 2));
+                if (top < 12) {
+                    top = 12;
+                }
+                if (top + ph > vh - 12) {
+                    top = Math.max(12, vh - ph - 12);
+                }
+                $p.css({ position: 'fixed', top: top + 'px', left: left + 'px', zIndex: 10060 });
+            }
+
+            function showArbFor($el) {
+                var $p = ensureArbPanel();
+                var $bd = $p.find('.fmf-arb-panel-bd');
+                $arbActive = $el.addClass('is-open').attr('aria-expanded', 'true');
+
+                if ($el.data('arb-html')) {
+                    $bd.html($el.data('arb-html'));
+                    placeArbPanel($el);
+                    return;
+                }
+
+                $bd.html('<div class="fmf-arb-loading">Carregando escala...</div>');
+                placeArbPanel($el);
+
+                var cod = parseInt($el.attr('data-jogo'), 10);
+                if (!cod) {
+                    $bd.html('<div class="fmf-arb-empty">Jogo inválido.</div>');
+                    placeArbPanel($el);
+                    return;
+                }
+
+                $.ajax({
+                    type: 'POST',
+                    contentType: 'application/json; charset=utf-8',
+                    url: 'ProxJogos.aspx/RetornaEscalaArbitragem',
+                    data: JSON.stringify({ iCodJogo: cod }),
+                    dataType: 'json',
+                    success: function (data) {
+                        var txt = (data && data.d && data.d.Text) ? data.d.Text : 'Sem informações de arbitragem';
+                        $el.data('arb-html', txt);
+                        if ($arbActive && $arbActive[0] === $el[0]) {
+                            $bd.html(txt);
+                            placeArbPanel($el);
+                        }
+                    },
+                    error: function () {
+                        if ($arbActive && $arbActive[0] === $el[0]) {
+                            $bd.html('<div class="fmf-arb-empty">Não foi possível carregar a escala.</div>');
+                            placeArbPanel($el);
+                        }
+                    }
+                });
+            }
+
+            $(document).on('click', 'a.fmf-arb-pop', function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                var $el = $(this);
+                if ($el.hasClass('is-open')) {
+                    hideArbPanel();
+                    return;
+                }
+                hideArbPanel();
+                showArbFor($el);
+            });
+
+            $(document).on('click', function (e) {
+                if (!$(e.target).closest('.fmf-arb-panel, .fmf-arb-scrim, a.fmf-arb-pop').length) {
+                    hideArbPanel();
+                }
+            });
+
+            $(document).on('keydown', function (e) {
+                if (e.keyCode === 27) {
+                    hideArbPanel();
+                }
+            });
+
+            $(window).on('scroll resize orientationchange', function () {
+                if ($arbActive) {
+                    placeArbPanel($arbActive);
+                }
+            });
+
+            $('#cmbAno').on('change', function (e) {
+                var valor = $("#cmbAno option:selected").val()
+                OpenWithPost('POST', 'ProxJogos.aspx?d=' + getParameterByName("d"), { request: valor });
+            });
+        });
+
+        function abreModalFases(iCodFiliado, iCodCompeticao) {
+            $("#modalLoading").modal('show');
+
+            $.ajax({
+                type: 'POST',
+                contentType: "application/json; charset=utf-8",
+                url: "ProxJogos.aspx/RetornaFasesTime",
+                data: "{'iCodFiliado': " + iCodFiliado + ", 'iCodCompeticao': " + iCodCompeticao + "}",
+                dataType: "json",
+                success: function (data) {
+                    if (data.d.Success == true) {
+                        setTimeout(function () {
+                            $("#ctl00_ContentModal_lblBodyModal").html(data.d.Text);
+                            $("#modalFases").modal("show");
+                            $("#modalLoading").modal('hide');
+                        }, 1000);
+                    }
+                },
+                error: function (data) {
+                    if (data.responseText != undefined) {
+                        alert(data.responseText);
+                    }
+                }
+            });
+        }
+
+        function geraRelatorio(iCodFaseCompeticao, iCodFiliado) {
+            $("#modalLoading").modal('show');
+            $("#modalFases").modal("hide");
+            $.ajax({
+                type: 'POST',
+                contentType: "application/json; charset=utf-8",
+                url: "ProxJogos.aspx/GeraRelatorio",
+                data: "{'iCodFiliado': " + iCodFiliado + ", 'iCodFaseCompeticao': " + iCodFaseCompeticao + "}",
+                dataType: "json",
+                success: function (data) {
+                    if (data.d.Success == true) {
+                        setTimeout(function () {
+                            window.open(data.d.Text);
+                            $("#modalLoading").modal('hide');
+                            $("#modalFases").modal("show");
+                        }, 1000);
+                    }
+                    else {
+                        alert("Erro ao gerar relatório");
+                    }
+                },
+                error: function (data) {
+                    if (data.responseText != undefined) {
+                        alert(data.responseText);
+                    }
+                }
+            });
+        }
+
+        function OpenWithPost(verb, url, data, target) {
+            var form = document.createElement("form");
+            form.action = url;
+            form.method = verb;
+            form.target = target || "_self";
+            if (data) {
+                for (var key in data) {
+                    var input = document.createElement("textarea");
+                    input.name = key;
+                    input.value = typeof data[key] === "object" ? JSON.stringify(data[key]) : data[key];
+                    form.appendChild(input);
+                }
+            }
+            form.style.display = 'none';
+            document.body.appendChild(form);
+            form.submit();
+        };
+        function getParameterByName(name) {
+            name = name.replace(/[\[]/, "\\[").replace(/[\]]/, "\\]");
+            var regex = new RegExp("[\\?&]" + name + "=([^&#]*)"),
+                results = regex.exec(location.search);
+            return results === null ? "" : decodeURIComponent(results[1].replace(/\+/g, " "));
+        }
+    </script>
+
+    <style>
+        /* Paste this css to your style sheet file or under head tag */
+        /* This only works with JavaScript, 
+        if it's not present, don't show loader */
+        .no-js #loader {
+            display: none;
+        }
+
+        .js #loader {
+            display: block;
+            position: absolute;
+            left: 100px;
+            top: 0;
+        }
+
+        .se-pre-con {
+            position: fixed;
+            left: 0px;
+            top: 0px;
+            width: 100%;
+            height: 100%;
+            z-index: 9999;
+            background: url(../imagem/loading.gif) center no-repeat #fff;
+        }
+
+        /*.btn {
+            width: 100%;
+        }*/
+    </style>
+    <script>
+        //paste this code under head tag or in a seperate js file.
+        // Wait for window load
+        // Esconde o overlay assim que o DOM fica pronto (não espera todas as imagens)
+        $(function () {
+            $(".se-pre-con").fadeOut("fast");
+        });
+        $(window).on("load", function () {
+            $(".se-pre-con").fadeOut("fast");
+        });
+    </script>
+
+    <!-- Google Tag Manager -->
+    <script>(function (w, d, s, l, i) {
+            w[l] = w[l] || []; w[l].push({
+                'gtm.start':
+                    new Date().getTime(), event: 'gtm.js'
+            }); var f = d.getElementsByTagName(s)[0],
+                j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+                    'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+        })(window, document, 'script', 'dataLayer', 'GTM-T7MGTP2');</script>
+    <!-- End Google Tag Manager -->
+</head>
+<body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript>
+        <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T7MGTP2" height="0" width="0" style="display:none;visibility:hidden"></iframe>
+    </noscript>
+    <!-- End Google Tag Manager (noscript) -->
+    <div class="se-pre-con"></div>
+    <form name="aspnetForm" method="post" action="./ProxJogos.aspx?d=1" id="aspnetForm">
+<div>
+<input type="hidden" name="__EVENTTARGET" id="__EVENTTARGET" value="" />
+<input type="hidden" name="__EVENTARGUMENT" id="__EVENTARGUMENT" value="" />
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="/wEPDwUKMTA1OTY3OTA0MA9kFgJmD2QWAgIBD2QWAmYPZBYGAgUPDxYCHgRUZXh0BRBNw5NEVUxPIEkgLSAyMDI3ZGQCBw8QDxYGHg1EYXRhVGV4dEZpZWxkBQ5ub21fY29tcGV0aWNhbx4ORGF0YVZhbHVlRmllbGQFDmNvZF9jb21wZXRpY2FvHgtfIURhdGFCb3VuZGdkEBUPEE3Dk0RVTE8gSSAtIDIwMjcQTcOTRFVMTyBJIC0gMjAyNhBNw5NEVUxPIEkgLSAyMDI1EE3Dk0RVTE8gSSAtIDIwMjQQTcOTRFVMTyBJIC0gMjAyMxBNw5NEVUxPIEkgLSAyMDIyEE3Dk0RVTE8gSSAtIDIwMjEQTcOTRFVMTyBJIC0gMjAyMBBNw5NEVUxPIEkgLSAyMDE5EE3Dk0RVTE8gSSAtIDIwMTgQTcOTRFVMTyBJIC0gMjAxNxBNw5NEVUxPIEkgLSAyMDE2EE3Dk0RVTE8gSSAtIDIwMTUQTcOTRFVMTyBJIC0gMjAxNBBNw5NEVUxPIEkgLSAyMDEzFQ8EMjAyOQQxODk5BDE3NzkEMTY3MgQxNTYyBDE0NDMEMTQxOAQxMzg1BDEyMjUDOTI5AzcxNAM1NDUDMzI1AzI3NwMyNzkUKwMPZ2dnZ2dnZ2dnZ2dnZ2dnFgECAWQCCQ9kFgwCAw8PFgIeB1Zpc2libGVoZBYCAgEPPCsACwBkAgQPDxYCHwRnZGQCBg8PFgIfAGVkZAIHDzwrAAsBAA8WCB4IRGF0YUtleXMWAB4LXyFJdGVtQ291bnRmHglQYWdlQ291bnQCAR4VXyFEYXRhU291cmNlSXRlbUNvdW50ZmRkAhAPZBYCAgEPPCsACwBkAhIPDxYCHwBlZGRky8jrTaa4apju50YUT6FLCUN2S0Y=" />
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+var theForm = document.forms['aspnetForm'];
+if (!theForm) {
+    theForm = document.aspnetForm;
+}
+function __doPostBack(eventTarget, eventArgument) {
+    if (!theForm.onsubmit || (theForm.onsubmit() != false)) {
+        theForm.__EVENTTARGET.value = eventTarget;
+        theForm.__EVENTARGUMENT.value = eventArgument;
+        theForm.submit();
+    }
+}
+//]]>
+</script>
+
+
+<script src="/WebResource.axd?d=0vMp_xnMvsneGBTRYQcpF1XWr8TMhJwi9fj70e7eoIVfKMBgUpN84FXE9P3_7TLh5e-2ubXDea2WEfl9U2yzvLjpACg1&amp;t=637458287700611034" type="text/javascript"></script>
+
+
+<script src="/ScriptResource.axd?d=EJ1IPkVuawL0HoO3XvXeil9132sODgfeRXK7osjZWnO6AKKvPTNCKb6_rEAdIB4bqtSnoXCEE-brgATiwNZAiaHr7SuVpO1U8vYGVz6ITjKt4EPZCwtOGT5UuRbNN-oRaAeLOnMa28D6h-QwicMcfdkxmZCUdHdvDwAfPbw3D0YJ6XCi0&amp;t=2fe674eb" type="text/javascript"></script>
+<script type="text/javascript">
+//<![CDATA[
+if (typeof(Sys) === 'undefined') throw new Error('ASP.NET Ajax client-side framework failed to load.');
+//]]>
+</script>
+
+<script src="/ScriptResource.axd?d=E8Cds9LCTlsb589mWomf6V25oys1hZFh5femsgZ2Z727_BN70YxmRwUWUn9QLE-H4KD9XeFyueA247GQXwuVIj_WtEwV3AIq5t7zxF2j9Q-qH6201jSoJ3AqhQZDvmlP0VgZy2IEt-oKEIg_S-V-e_oxdd5ixV1mzGIPN_C7Qa1dPw_HFobfbH47eAuCEl6GTYypSA2&amp;t=2fe674eb" type="text/javascript"></script>
+<div>
+
+	<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="0827712E" />
+	<input type="hidden" name="__EVENTVALIDATION" id="__EVENTVALIDATION" value="/wEdABAOrJKucOesFFsOgwNIeKgGyfYDBqikW7XCoJ6M1n+H+UmcEB+5XN1WEsF6szfHvmDVUdSxrnaAggjlzjT7dsoXMIkGF1DlqCv/JxcnO5wbQ/2lVsbf/Qr+o6vh3mbjErfwpLm9Cqalnsu7r0FheiRSPgp+jsEApat7w5HI+GIPzj9PF18ofThkMuExlDbJnfQtrlJ6xLf6Sc2iwfnSfb1EnI/slJhp/8tlXpZwuYDeRqFRd5BjW1CiTrrxbRcGL1u1VVUdf6lYWnZfSHZsexGixh70LmxEKfwxKHiXHKQCL3rkOsMpJAN0UTuplzrbCR2J5ON7rlUqI0b1xEsN1HAMr/p2GT/UUYojRC+xm+nHDw7N3yU=" />
+</div>
+        <div class="wrappertop">
+            <div id="wrapper">
+                <div class="jp-wrapper">
+                    <div style="text-align: center">
+                        <br />
+                        <img src="../Imagem/LogoFMF.png" />
+                    </div>
+                    <br />
+                    <div class="container_es clearfix">
+                        <a href="https://www.youtube.com/@canalfmf" class="fmf-tv">
+                            <img class="fmf-tv-full" src="../Imagem/banner-futebolmineirotv.jpg" alt="Futebol Mineiro TV" style="padding-bottom: 1rem" />
+                            <span class="fmf-tv-mobile" aria-hidden="true"><span class="fmf-tv-logo"></span><span class="fmf-tv-canal"></span></span>
+                        </a>
+                    </div>
+                    <div class="container_es clearfix">
+                        <div class="navbar navbar-default">
+                            <div class="navbar-header">
+                                <span class="navbar-brand visible-xs">MENU</span>
+                                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-ex1-collapse">
+                                    <span class="sr-only">Abrir menu</span>
+                                    <span class="icon-bar"></span>
+                                    <span class="icon-bar"></span>
+                                    <span class="icon-bar"></span>
+                                </button>
+                            </div>
+                            <div class="collapse navbar-collapse navbar-ex1-collapse">
+                                <ul class="nav navbar-nav">
+                                    <li class="dropdown fmf-menu-home  "><a href="../default.aspx" class="dropdown-toggle" title="Início" aria-label="Início">
+                                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.6 12 3.8l8.5 6.8" /><path d="M5.8 9v10.2c0 .6.4 1 1 1h3.7v-5.6h3v5.6h3.7c.6 0 1-.4 1-1V9" /></svg><span class="fmf-menu-home-txt">INÍCIO</span></a></li>
+                                    <li class="dropdown  "><a href="#" class="dropdown-toggle" data-toggle="dropdown">A FEDERAÇÃO </a>
+                                        <ul class="dropdown-menu">
+                                            <li><a href="../QuemSomos/Presidencia.aspx">PRESIDÊNCIA</a></li>
+                                            
+                                            <li><a href="../QuemSomos/Diretoria.aspx">CONSELHO FISCAL</a></li>
+                                            <li><a href="../QuemSomos/Juridico.aspx">JURÍDICO</a></li>
+                                            <li><a href="../QuemSomos/DepartamentoFutebol.aspx">DEPARTAMENTO DE FUTEBOL</a></li>
+                                            <li><a href="../QuemSomos/Comissao_Arbitragem.aspx">COMISSÃO DE ARBITRAGEM</a></li>
+                                            <li><a href="../QuemSomos/EMF.aspx">ESCOLA FMF</a></li>
+                                            <li><a href="../QuemSomos/Comunicacao.aspx">COMUNICAÇÃO</a></li>
+                                            <li><a href="../QuemSomos/Administrativo.aspx">ADMINISTRATIVO</a></li>
+                                        </ul>
+                                    </li>
+                                    <li class="dropdown  active  "><a href="#" class="dropdown-toggle" data-toggle="dropdown">COMPETIÇÕES </a>
+                                        <ul class="dropdown-menu">
+                                            <li class="bt-submenu">
+                                                <a href="../Competicoes/ProxJogos.aspx?d=1">MÓDULO I</a>
+                                                <ul class="sub-menu">
+                                                    <li><a href="../Competicoes/ProxJogos.aspx?d=28">Recopa</a></li>
+                                                    <li><a href="../Competicoes/ProxJogos.aspx?d=29">Troféu Inconfidência</a></li>
+                                                </ul>
+                                            </li>
+                                            <li><a href="../Competicoes/ProxJogos.aspx?d=2">MÓDULO II</a></li>
+                                            <li><a href="../Competicoes/ProxJogos.aspx?d=3">SEGUNDA DIVISÃO</a></li>
+                                            <li id="btSub13" class="bt-submenu">
+                                                <a href="../Competicoes/ProxJogos.aspx?d=40">SUB-13</a>
+                                                <ul class="sub-menu">
+                                                    <li><a href="../Competicoes/ProxJogos.aspx?d=40">1ª Divisão</a></li>
+                                                    <li><a href="../Competicoes/ProxJogos.aspx?d=41">2ª Divisão</a></li>
+                                                </ul>
+                                            </li>
+                                            <li id="btSub14" class="bt-submenu">
+                                                <a href="../Competicoes/ProxJogos.aspx?d=15">SUB-14</a>
+                                                <ul class="sub-menu">
+                                                    <li><a href="../Competicoes/ProxJogos.aspx?d=15">1ª Divisão</a></li>
+                                                    <li><a href="../Competicoes/ProxJogos.aspx?d=42">2ª Divisão</a></li>
+                                                    <li><a href="../Competicoes/ProxJogos.aspx?d=39">Troféu Inconfidência - Sub 14</a></li>
+                                                </ul>
+                                            </li>
+                                            <li id="btSub15" class="bt-submenu">
+                                                <a href="../Competicoes/ProxJogos.aspx?d=4">SUB-15</a>
+                                                <ul class="sub-menu">
+                                                    <li><a href="../Competicoes/ProxJogos.aspx?d=4">1ª Divisão</a></li>
+                                                    <li><a href="../Competicoes/ProxJogos.aspx?d=12">2ª Divisão</a></li>
+                                                    <li><a href="../Competicoes/ProxJogos.aspx?d=33">Copa Inconfidência - Sub 15</a></li>
+                                                </ul>
+                                            </li>
+                                            <li id="btSub17" class="bt-submenu">
+                                                <a href="../Competicoes/ProxJogos.aspx?d=5">SUB-17</a>
+                                                <ul class="sub-menu">
+                                                    <li><a href="../Competicoes/ProxJogos.aspx?d=5">1ª Divisão</a></li>
+                                                    <li><a href="../Competicoes/ProxJogos.aspx?d=13">2ª Divisão</a></li>
+                                                    <li><a href="../Competicoes/ProxJogos.aspx?d=34">Copa Inconfidência - Sub 17</a></li>
+                                                </ul>
+                                            </li>
+                                            <li id="btSub20" class="bt-submenu">
+                                                <a href="../Competicoes/ProxJogos.aspx?d=6">SUB-20</a>
+                                                <ul class="sub-menu">
+                                                    <li><a href="../Competicoes/ProxJogos.aspx?d=6">1ª Divisão</a></li>
+                                                    <li><a href="../Competicoes/ProxJogos.aspx?d=31">2ª Divisão</a></li>
+                                                    <li><a href="../Competicoes/ProxJogos.aspx?d=35">Troféu Inconfidência - Sub 20</a></li>
+                                                </ul>
+                                            </li>
+                                            <li id="btFeminino" class="bt-submenu">
+                                                <a href="../Competicoes/ProxJogos.aspx?d=7">FEMININO</a>
+                                                <ul class="sub-menu">
+                                                    <li><a href="../Competicoes/ProxJogos.aspx?d=7">FEMININO</a></li>
+                                                    <li><a href="../Competicoes/ProxJogos.aspx?d=36">FEMININO SUB-17</a></li>
+                                                    <li><a href="../Competicoes/ProxJogos.aspx?d=32">FEMININO SUB-20</a></li>
+                                                </ul>
+                                            </li>
+                                            <li id="btSfac" class="bt-submenu">
+                                                <a href="#">SFAC</a>
+                                                <ul class="sub-menu">
+                                                    <li><a href="../Competicoes/ProxJogos.aspx?d=38">COPA MASTER - MARCO ARTUR DE MENDONÇA</a></li>
+                                                    <li><a href="../Competicoes/ProxJogos.aspx?d=20">SFAC - FEMININO</a></li>
+                                                    <li><a href="../Competicoes/ProxJogos.aspx?d=21">SFAC ADULTO - SÉRIE A</a></li>
+                                                    <li><a href="../Competicoes/ProxJogos.aspx?d=22">SFAC ADULTO - SÉRIE B</a></li>
+                                                    <li><a href="../Competicoes/ProxJogos.aspx?d=23">SFAC ADULTO - SÉRIE C</a></li>
+                                                    <li><a href="../Competicoes/ProxJogos.aspx?d=24">SFAC JUNIOR – SUB 20 - MOD . 1</a></li>
+                                                    <li><a href="../Competicoes/ProxJogos.aspx?d=25">SFAC JUNIOR – SUB 20 - MOD . 2</a></li>
+                                                    <li><a href="../Competicoes/ProxJogos.aspx?d=26">SFAC JUVENIL – SUB 17</a></li>
+                                                    <li><a href="../Competicoes/ProxJogos.aspx?d=27">SFAC INFANTIL – SUB 15</a></li>
+                                                </ul>
+                                            </li>
+                                            <li><a href="../Competicoes/ProxJogos.aspx?d=9">TAÇA BH</a></li>
+                                            <li><a href="../Competicoes/ProxJogos.aspx?d=11">COPA ITATIAIA</a></li>
+                                            <li><a href="../Competicoes/ProxJogos.aspx?d=14">CORUJÃO</a></li>
+                                            <li><a href="../Competicoes/ProxJogos.aspx?d=19">MINEIRO AMADOR</a></li>
+                                            <li><a href="../Competicoes/ProxJogos.aspx?d=30">RECOPA AMADOR</a></li>
+                                        </ul>
+                                    </li>
+                                    <li class="dropdown  "><a href="#" class="dropdown-toggle"
+                                        data-toggle="dropdown">FILIADOS </a>
+                                        <ul class="dropdown-menu">
+                                            <li><a href="../Competicoes/Equipes.aspx?d=1">MÓDULO I</a></li>
+                                            <li><a href="../Competicoes/Equipes.aspx?d=2">MÓDULO II</a></li>
+                                            <li><a href="../Competicoes/Equipes.aspx?d=3">SEGUNDA DIVISÃO</a></li>
+                                            <li><a href="../Competicoes/Equipes.aspx?d=5">SUB-15 / SUB-17 - 1º DIVISÃO</a></li>
+                                            <li><a href="../Competicoes/Equipes.aspx?d=13">SUB-15 / SUB-17 - 2º DIVISÃO</a></li>
+                                            <li><a href="../Competicoes/Equipes.aspx?d=6">SUB-20 - 1º DIVISÃO</a></li>
+                                            <li><a href="../Competicoes/Equipes.aspx?d=31">SUB-20 - 2º DIVISÃO</a></li>
+                                            <li><a href="../Competicoes/Equipes.aspx?d=7">FEMININO</a></li>
+                                            <li><a href="../Competicoes/TorneFiliado.aspx">TORNE-SE UM FILIADO</a></li>
+                                        </ul>
+                                    </li>
+                                    <li class="dropdown  "><a href="#" class="dropdown-toggle"
+                                        data-toggle="dropdown">TJD </a>
+                                        <ul class="dropdown-menu">
+                                            <li><a href="../tjd/composicao.aspx">COMPOSIÇÃO</a></li>
+                                            <li><a href="../arquivos/Regimento_Interno_do_TJD_FMF-1.pdf" target="_blank">REGIMENTO
+                                            INTERNO</a></li>
+                                            <li><a href="../tjd/PautaTJD.aspx">PAUTA</a></li>
+                                            <li><a href="../tjd/DecisaoTJD.aspx">DECISÕES</a></li>
+                                            <li><a href="../tjd/AmadorPautaTJD.aspx">AMADOR PAUTA</a></li>
+                                            <li><a href="../tjd/AmadorDecisaoTJD.aspx">AMADOR DECISÕES</a></li>
+                                            <li><a href="../tjd/ComunicadoTJD.aspx">COMUNICADO</a></li>
+                                            <li><a href="../ArquivosSite.aspx?t=C3244CE74EEAFBAB1036B8058358EFB0">DOCUMENTOS TJD</a></li>
+                                            <li><a href="../ArquivosSite.aspx?t=B18E0B3DE250EE24138225B531A6CD42">RESOLUÇÕES TJD</a></li>
+                                        </ul>
+                                    </li>
+                                    <li class="dropdown  "><a href="../arbitragem.aspx">ARBITRAGEM</a>
+                                        <ul class="dropdown-menu">
+                                            <li><a href="../arbitragem.aspx">ARBITRAGEM</a></li>
+                                            <li><a href="../ArquivosSite.aspx?t=07FC62BCFC48FEE99D1B13CF04EEAA9B">EXCÊLENCIA</a></li>
+                                            <li><a href="../ArquivosSite.aspx?t=DCA44E55DAAA126AFFB6893A56080A4D">REGULAMENTO</a></li>
+                                            <li><a href="../ArquivosSite.aspx?t=1B92A99D0909C21CB7E5D0F04A331711">CATEGORIA</a></li>
+                                            <li><a href="../ArquivosSite.aspx?t=2090D61B5FD232EE128B84903F87781B">ESCOLA</a></li>
+                                            <li><a href="../ArquivosSite.aspx?t=7ABC73C7B2A163622AD6A809956195CA">REGRAS</a></li>
+                                            <li><a href="../ArquivosSite.aspx?t=BB627F04DA0ED3686BFB44041ADF90CA">AOS ARBITROS</a></li>
+                                            <li><a href="../Arbitragem/AudienciaPublica.aspx">AUDIÊNCIAS PUBLICAS</a></li>
+                                        </ul>
+                                    </li>
+                                    <li class="dropdown  "><a href="../Estadios.aspx">ESTÁDIOS</a></li>
+                                    <li class="dropdown  "><a href="#">DOCUMENTOS</a>
+                                        <ul class="dropdown-menu">
+                                            <li><a href="../Documentos/DocumentosNotas.aspx">NOTAS OFICIAIS</a></li>
+                                            <li><a href="../Documentos/DocumentosOficios.aspx">OFICIOS DCO</a></li>
+                                            <li><a href="../Documentos/OficiosPresidencia.aspx">OFICIOS DO PRESIDENTE</a></li>
+                                            <li><a href="../Documentos/DocumentosResolucoes.aspx">RESOLUÇÕES</a></li>
+                                            <li><a href="../Documentos/DocumentosEditais.aspx">EDITAIS DE CONVOCAÇÃO</a></li>
+                                            <li><a href="../Documentos/FutebolAmador.aspx">FUTEBOL AMADOR</a></li>
+                                            <li><a href="../Arquivos/LAUDO_DE_VISTORIA_ESTADIO_AMADOR_2015.docx">LAUDO FUTEBOL AMADOR</a></li>
+                                            <li><a href="../Documentos/TorcedoresImpedidos.aspx">TORCEDORES IMPEDIDOS</a></li>
+                                            <li><a href="../Arquivos/RGC_FMF_2026.pdf" target="_blank">RGC 2026</a></li>
+                                            <li><a href="../Arquivos/calendario_competicoes_fmf_2026.pdf" target="_blank">CALENDÁRIO DCO 2026</a></li>
+											<li><a href="../Arquivos/SFAC_2022.pdf" target="_blank">CALENDÁRIO SFAC 2022</a></li>
+                                            <li id="btApfut" class="bt-submenu"><a href="#">APFUT</a>
+                                                <ul class="sub-menu">
+                                                    <li><a href="../Legislacao/PrestacaoConta.aspx">PRESTAÇÃO DE CONTAS</a></li>
+                                                    <li><a href="../arquivos/Estatuto_FMF.pdf">ESTATUTO FMF</a></li>
+                                                    <li><a href="../arquivos/ata_eleicao_diretoria.pdf">TERMO DE POSSE DA DIRETORIA</a></li>
+                                                    <li><a href="../arquivos/Certidao_FGTS.pdf">CERTIDÃO FGTS</a></li>
+                                                    <li><a href="../arquivos/RegimentoInterno.pdf">REGIMENTO INTERNO / CONSELHO FISCAL</a></li>
+                                                </ul>
+                                            </li>
+                                            <li><a href="../ArquivosSite.aspx?t=D76729B8F1431C754E1873A7EB1A523F">PROPOSTAS CONTRATUAIS</a></li>
+                                        </ul>
+                                    </li>
+                                    <li class="dropdown  "><a href="#">LEGISLAÇÃO</a>
+                                        <ul class="dropdown-menu">
+                                            <li><a href="../Legislacao/TermoAudiencia.aspx">TERMOS DE AUDIÊNCIA</a></li>
+                                            <li><a href="../Legislacao/PrestacaoConta.aspx">PRESTAÇÃO DE CONTAS</a></li>
+                                            <li><a href="../arquivos/Estatuto_FMF.pdf" target="_blank">ESTATUTO FMF</a></li>
+                                            <li><a href="http://www.mpce.mp.br/nespeciais/nudetor/legislacao/Estatuto_do_Torcedor-Lei_10671.pdf"
+                                                target="_blank">ESTATUTO DO TORCEDOR</a></li>
+                                            <li><a href="http://legado.cbb.com.br/noticias/Novo_CBJD.PDF" target="_blank">CÓDIGO
+                                            BRASILEIRO DE JUSTIÇA DESPORTIVA</a></li>
+                                            <li><a href="../arquivos/codigo_tributario_2024.pdf" target="_blank">CÓDIGO TRIBUTÁRIO
+                                            FMF</a></li>
+                                            <li><a href="../arquivos/LeiPele.pdf" target="_blank">LEI 9.615/98 – LEI PELE</a></li>
+                                            <li class="dropdown"><a href="../Legislacao/Portaria290.aspx">PORTARIA 290 MINISTÉRIO
+                                            ESPORTE</a> </li>
+                                            <li class="dropdown"><a href="http://www.planalto.gov.br/ccivil_03/_Ato2015-2018/2015/Lei/L13155.htm" target="_blank">Lei 13.155 - PROFUT</a> </li>
+                                        </ul>
+                                    </li>
+                                    <li class="dropdown  "><a href="../arquivos/codigo_tributario_2024.pdf">TAXAS</a>
+                                        <ul class="dropdown-menu">
+                                            <li><a href="../arquivos/codigo_tributario_2024.pdf" target="_blank">CÓDIGO TRIBUTÁRIO
+                                            FMF</a></li>
+                                            <li><a href="../Transferencias/Interestadual.aspx">TRANSFERÊNCIA INTERESTADUAL</a></li>
+                                            <li><a href="https://esumula.fmf.com.br/arquivos/Arquivo_Site_13_16.pdf" target="_blank">TUTORIAL TRANSFERENCIA INTERESTADUAL</a></li>
+                                        </ul>
+                                    </li>
+                                    <li class="dropdown  "><a href="#">IMPRENSA</a>
+                                        <ul class="dropdown-menu">
+                                            <li><a href="../Credenciamento.aspx">CREDENCIAMENTO</a></li>
+                                            <li><a href="../Noticias/ListaNoticias.aspx">NOTÍCIAS</a></li>
+                                        </ul>
+                                    </li>
+                                    <li class="dropdown  "><a href="../Contato.aspx">CONTATO</a></li>
+                                </ul>
+                            </div>
+                            <!-- /.navbar-collapse -->
+                        </div>
+                    </div>
+                    
+    <script type="text/javascript">
+//<![CDATA[
+Sys.WebForms.PageRequestManager._initialize('ctl00$ContentPlaceHolder1$ScriptManager1', 'aspnetForm', [], [], [], 90, 'ctl00');
+//]]>
+</script>
+
+    <div class="container_es">
+        
+        <div class="box box-danger">
+            <div class="box-header">
+                <div class="row">
+                    <div class="col-md-9">
+                        <span id="ctl00_ContentPlaceHolder1_lblCompeticao" style="color:#BB1414;font-size:X-Large;font-weight:bold;padding-left: 10px">MÓDULO I - 2027</span>
+                    </div>
+                    <div class="col-md-3">
+                        <select name="ctl00$ContentPlaceHolder1$cmbAno" id="cmbAno" class="form-control input-sm">
+	<option value="2029">M&#211;DULO I - 2027</option>
+	<option selected="selected" value="1899">M&#211;DULO I - 2026</option>
+	<option value="1779">M&#211;DULO I - 2025</option>
+	<option value="1672">M&#211;DULO I - 2024</option>
+	<option value="1562">M&#211;DULO I - 2023</option>
+	<option value="1443">M&#211;DULO I - 2022</option>
+	<option value="1418">M&#211;DULO I - 2021</option>
+	<option value="1385">M&#211;DULO I - 2020</option>
+	<option value="1225">M&#211;DULO I - 2019</option>
+	<option value="929">M&#211;DULO I - 2018</option>
+	<option value="714">M&#211;DULO I - 2017</option>
+	<option value="545">M&#211;DULO I - 2016</option>
+	<option value="325">M&#211;DULO I - 2015</option>
+	<option value="277">M&#211;DULO I - 2014</option>
+	<option value="279">M&#211;DULO I - 2013</option>
+
+</select>
+                    </div>
+                </div>
+            </div>
+            <div id="ctl00_ContentPlaceHolder1_pnlTabela" class="box-body">
+	
+                <div class="nav-tabs-custom">
+                    <ul class="nav nav-tabs">
+                        <li class=" active "><a href="#tab_1-1" data-toggle="tab">Tabela</a></li>
+                        <li class=""><a href="#tab_2-2" data-toggle="tab">Classificação</a></li>
+                        <li><a href="#tab_3-3" data-toggle="tab">Artilharia</a></li>
+                        <li><a href="#tab_4-4" data-toggle="tab">Arbitragem</a></li>
+                        <li><a href="#tab_5-5" data-toggle="tab">Regulamento</a></li>
+                        <li><a href="#tab_6-6" data-toggle="tab">Documentos</a></li>
+                        <li><a href="#tab_7-7" data-toggle="tab">Alteração de Tabela</a></li>
+                        
+                        
+                    </ul>
+                    <div class="tab-content">
+                        <div class="tab-pane  active  red" id="tab_1-1">
+                            <span id="ctl00_ContentPlaceHolder1_LblTabela" style="font-size:X-Small;">Label</span>
+                        </div>
+                        <!-- /.tab-pane -->
+                        <div class="tab-pane " id="tab_2-2">
+                            <div class="box-body">
+                                
+                                <div id="ctl00_ContentPlaceHolder1_PnlComGrupo">
+		
+                                    <span id="ctl00_ContentPlaceHolder1_LblClassifica"></span>
+                                
+	</div>
+                                
+                                <br />
+                                
+                            </div>
+                        </div>
+                        <!-- /.tab-pane -->
+                        <div class="tab-pane" id="tab_3-3">
+                            <div class="box-header">
+                                <h3 class="box-title">ARTILHARIA</h3>
+                            </div>
+                            <div class="box-body">
+                                <table class="table table-condensed" cellspacing="0" cellpadding="2" border="0" id="ctl00_ContentPlaceHolder1_dtgArtilharia" style="color:Black;font-size:X-Small;width:100%;border-collapse:collapse;">
+		<tr style="color:White;background-color:#BB1414;">
+			<td align="center">Gols</td><td>Apelido</td><td>Nome</td><td>Clube</td>
+		</tr>
+	</table>
+                            </div>
+                        </div>
+                        <!-- /.tab-pane -->
+                        <div class="tab-pane" id="tab_4-4">
+                            <div class="box-header">
+                                <h3 class="box-title">ARBITRAGEM</h3>
+                                <span id="ctl00_ContentPlaceHolder1_lblTabelaArbitragem" style="font-size:X-Small;"></span>
+                            </div>
+                        </div>
+                        <!-- /.tab-pane -->
+                        <div class="tab-pane" id="tab_5-5">
+                            <div class="box-header">
+                                <h3 class="box-title">REGULAMENTO</h3>
+                            </div>
+                            <div class="box-body">
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <span id="ctl00_ContentPlaceHolder1_LblTitulo" class="form-control" style="color:White;background-color:#BD1414;font-size:Small;font-weight:bold;">ARQUIVOS ANEXOS</span>
+                                        <br />
+                                        <span id="ctl00_ContentPlaceHolder1_lblArquivosAnexos"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- /.tab-pane -->
+                        <div class="tab-pane" id="tab_6-6">
+                            <div class="box-header">
+                                <h3 class="box-title">DOCUMENTOS</h3>
+                            </div>
+                            <div class="box-body">
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <span id="ctl00_ContentPlaceHolder1_Label1" class="form-control" style="color:White;background-color:#BD1414;font-size:Small;font-weight:bold;">ARQUIVOS ANEXOS</span>
+                                        <br />
+                                        <span id="ctl00_ContentPlaceHolder1_lblDocumentosAnexos"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- /.tab-pane -->
+                        <div class="tab-pane" id="tab_7-7">
+                            <div class="box-header">
+                                <h3 class="box-title">ALTERAÇÃO DE TABELA</h3>
+                            </div>
+                            <div class="box-body">
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <span id="ctl00_ContentPlaceHolder1_Label2" class="form-control" style="color:White;background-color:#BD1414;font-size:Small;font-weight:bold;">ALTERAÇÃO DE TABELA</span>
+                                        <br />
+                                        <span id="ctl00_ContentPlaceHolder1_lblAlteracaoTabela"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- /.tab-pane -->
+                        <div class="tab-pane" id="tab_8-8">
+                            <div class="box box-danger">
+                                <div class="box-header">
+                                    <h3 style="padding-left: 10px; color: #bb1414">
+                                        <b>EQUIPES</b>
+                                    </h3>
+                                </div>
+                                <div class="box-body">
+                                    <div class="row">
+                                        <div class="col-lg-12">
+                                            <span id="ctl00_ContentPlaceHolder1_LblEquipes"></span>
+                                        </div>
+                                    </div>
+                                    <br />
+                                    <div class="row">
+                                        <div class="col-lg-12">
+                                            <span style="font-size: smaller">* Listas enviadas pelos clubes<br />
+                                                * Condição de jogo somente se atendidos os requisitos do Regulamento Específico da Competição</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- /.tab-pane -->
+                        <div class="tab-pane" id="tab_9-9">
+                            <div class="box box-danger">
+                                <div class="box-header">
+                                    <h3 style="padding-left: 10px; color: #bb1414">
+                                        <b>Classificação Geral</b>
+                                    </h3>
+                                </div>
+                                <div class="box-body">
+                                    <div class="row">
+                                        <div class="col-lg-12">
+                                            <div id="ctl00_ContentPlaceHolder1_pnlCnjSemGrupo">
+		
+                                                
+                                                <small>PG: Pontos Ganhos | J: Jogos | V: Vitórias | E: Empates | D: Derrotas | GP: Gols
+                                        Pró | GC: Gols Sofridos | SG: Saldo de Gols | %: Aproveitamento</small>
+                                            
+	</div>
+                                            
+                                            
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- /.tab-pane -->
+                    </div>
+                    <!-- /.tab-content -->
+                </div>
+            
+</div>
+        </div>
+    </div>
+    <br />
+    <br />
+    <span id="ctl00_ContentPlaceHolder1_LblJavaCarousel"></span>
+
+                </div>
+            </div>
+        </div>
+        <div class="wrappertop">
+            <div id="wrapperfx">
+                <div class="jp-wrapper">
+                    <div class="container_es clearfix">
+                        <h3>GALERIAS</h3>
+                        <div class="row fmf-galerias">
+                            <div class="col-sm-7 col-md-8">
+                                <div class="fmf-galerias-video">
+                                    <span id="ctl00_lblYT"></span>
+                                </div>
+                                
+                            </div>
+                            <div class="col-sm-5 col-md-4">
+                                <table width="100%" class="table fmf-galerias-links">
+                                    <tr>
+                                        <td>GOLS
+                                        </td>
+                                        <td>
+                                        </td>
+                                        <td>
+                                            <a href="https://www.youtube.com/user/canalfmf">
+                                                <img src="../imagem/Icvideo.png" width="20px" alt="Vídeo" />
+                                            </a>
+                                        </td>
+                                        <td></td>
+                                    </tr>
+                                    <tr>
+                                        <td>NA MÍDIA
+                                        </td>
+                                        <td></td>
+                                        <td>
+                                            <a href="../VerMidia.aspx?te=1&ti=0">
+                                                <img src="../imagem/IcFoto.png" width="20px" alt="Foto" /></a>
+                                        </td>
+                                        <td></td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="4">
+                                            <div class="box box-danger">
+                                                <div class="box-body">
+                                                    <div class="row">
+                                                        <center>
+                                                            <a id="informativoNaRede" href="https://www.fmf.com.br/Documentos/Jornal.aspx">
+                                                                <img src="../Imagem/bota0_na_rede.png" width="180px" style="padding: 5px" alt="Boletim NaRede" /></a></center>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="wrapper">
+            <div id="Div1">
+                <div class="jp-wrapper">
+                    <div class="container_es clearfix">
+                        <div class="row fmf-rodape-marcas">
+                            <div class="col-md-12">
+                                <div class="box box-danger">
+                                    <div class="box-header">
+                                        <h3 class="box-title">PATROCINADORES</h3>
+                                    </div>
+                                    <div class="box-body">
+                                        <div class="fmf-marcas-logos">
+                                            <a href="https://www.topper.com.br/" target="_blank" rel="noopener">
+                                                <img src="../patrocinio/Logo_Topper.png" alt="Topper" /></a>
+                                            <img src="../Patrocinio/logo_sicoob_site.png" alt="Sicoob" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="box box-danger">
+                                    <div class="box-header">
+                                        <h3 class="box-title">APOIO</h3>
+                                    </div>
+                                    <div class="box-body">
+                                        <div class="fmf-marcas-logos">
+                                            <a href="https://www.sescmg.com.br/" target="_blank" rel="noopener">
+                                                <img src="../patrocinio/sescpatrocinio.jpg" alt="Sesc" /></a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <p class="small">
+                                <br />
+                                © 2015 Federação Mineira de Futebol. Todos os direitos reservados.
+                            </p>
+                        </div>
+                        <div class="col-lg-6">
+                            <p class="small fmf-credito">
+                                <span>Manutenção e sustentação por</span>
+                                <a class="fmf-credito-logo" href="https://systemtechsolution.com/" target="_blank" rel="noopener" title="System Tech Solution">
+                                    <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 2L46 24L24 46L2 24L24 2Z" fill="#0F2B5B" /><path d="M24 8L40 24L24 40L8 24L24 8Z" fill="#163A6E" /><path d="M30 14L34 18L28 24L34 30L30 34L20 24L30 14Z" fill="#00C2E0" /><path d="M18 20L22 24L18 28L14 24L18 20Z" fill="#00C2E0" opacity="0.55" /></svg>
+                                    <span class="fmf-credito-marca"><strong>System</strong><small>Tech Solution</small></span>
+                                </a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="modalDiv" class="modal fade" role="dialog" style="max-width: 700px; margin-left: 27.5%; margin-top: 1%;">
+            <div class="jp-wrapper" style="max-width: 650px;">
+                <div class="body" align="center">
+                    <br />
+                    <div class="row">
+                        <div id="headerModal" class="col-lg-12" align="right">
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                        </div>
+                    </div>
+                    <br />
+                    <div class="row">
+                        <div class="col-lg-12" align="left" style="font-size: small">
+                            <h3>SOMOS A FEDERAÇÃO MINEIRA DE FUTEBOL E SERÁ UM PRAZER RESPONDER SUAS DÚVIDAS.</h3>
+                        </div>
+                    </div>
+                    <br />
+                    <span id="ctl00_lblContato">CONTATOS</span>
+                </div>
+            </div>
+        </div>
+        <div id="modalAviso" class="modal fade modal-wide" role="dialog" aria-labelledby="modal_modalAviso" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content" role="document">
+                    <div class="modal-header">
+                        <font style="font-size: 25px;">Concurso Infantil Colorindo os Mascotes do Modulo 1</font>
+                    </div>
+                    <div class="modal-body">
+                        <img src="/arquivos/logoModal.jpeg" alt="imagem" />
+                    </div>
+                    <div class="modal-footer">
+                        <div class="row">
+                            <div class="col-lg-6 col-md-6 col-sm-6 col-6">
+                                <button id="modal_negaanexo_btnFechar" data-dismiss="modal" class="btn btn-default" style="float: left">Entendi</button>
+                            </div>
+                            <div class="col-lg-6 col-md-6 col-sm-6 col-6">
+                                <a href="../NoticiaModal.aspx" class="btn btn-success" style="float: right">Quero conferir!</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="fmfTopo" class="fmf-topo" aria-hidden="true" hidden>
+            <button type="button" class="fmf-topo-subir" title="Voltar ao topo" aria-label="Voltar ao topo"><i class="fa fa-chevron-up"></i></button>
+            <button type="button" class="fmf-topo-fechar" title="Fechar" aria-label="Fechar"><i class="fa fa-times"></i></button>
+        </div>
+    
+
+<script type="text/javascript">
+//<![CDATA[
+OpenWithPost('POST', 'ProxJogos.aspx?d=1', { request: 1899 });//]]>
+</script>
+</form>
+    <script type="text/javascript">
+        (function () {
+            var topo = document.getElementById('fmfTopo');
+            if (!topo) return;
+            var chave = 'fmfTopoFechado';
+            var fechado = false;
+            try { fechado = sessionStorage.getItem(chave) === '1'; } catch (e) { }
+            function posicao() {
+                return Math.max(window.pageYOffset || 0, document.documentElement.scrollTop || 0, document.body.scrollTop || 0);
+            }
+            function atualizar() {
+                var mostrar = !fechado && posicao() > 400;
+                topo.classList.toggle('visivel', mostrar);
+                topo.setAttribute('aria-hidden', mostrar ? 'false' : 'true');
+            }
+            topo.querySelector('.fmf-topo-subir').addEventListener('click', function () {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                if (document.body.scrollTo) document.body.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+            topo.querySelector('.fmf-topo-fechar').addEventListener('click', function () {
+                fechado = true;
+                try { sessionStorage.setItem(chave, '1'); } catch (e) { }
+                atualizar();
+            });
+            document.addEventListener('scroll', atualizar, { passive: true, capture: true });
+            atualizar();
+        })();
+    </script>
+    
+    <div class="modal fade" id="modalFases" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">Selecione uma fase da competição</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Fechar">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <span id="ctl00_ContentModal_lblBodyModal"></span>
+                </div>
+                <div class="modal-footer">
+                    <div class="row">
+                        <div class="col-xs-12 col-sm-6 col-md-4 col-lg-4">
+                            <button type="button" class="btn btn-block btn-secondary" data-dismiss="modal">Voltar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal modal-wide fade" id="modalLoading" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" data-keyboard="false" data-backdrop="static">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="H1">Aguarde um momento, por favor</h5>
+                </div>
+                <div class="modal-body text-center" style="min-height: 100px;">
+                    <img src="../imagem/loading1.gif" height="100px;" alt="" />
+                    <br />
+                    Por favor aguarde. Isto pode levar alguns segundos.
+                </div>
+                <div class="modal-footer">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/master.js" type="text/javascript"></script>
+    
+    <script type="text/javascript">
+        $('ul.nav li.dropdown').hover(function () {
+            $(this).find('.dropdown-menu').stop(true, true).delay(200).fadeIn(500);
+        }, function () {
+            $(this).find('.dropdown-menu').stop(true, true).delay(200).fadeOut(500);
+        });
+    </script>
+    
+
+    <script src="../js/bootstrap.min.js" type="text/javascript"></script>
+</body>
+</html>

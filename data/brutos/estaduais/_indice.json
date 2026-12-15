@@ -1,212 +1,66 @@
 {
- "coletadoEm": "2026-12-15T02:02:09.545Z",
+ "coletadoEm": "2026-12-15T02:04:25.350Z",
  "itens": [
   {
-   "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.camp.paulista/scoreboard?dates=2026",
+   "url": "fmf:1:1899",
    "status": 200,
-   "tipo": "application/json;charset=UTF-8",
-   "bytes": 764363,
-   "ms": 649,
-   "arquivo": "site.api.espn.com_apis_site_v2_sports_soccer_bra.camp.paulista_scoreboard_dates_2026.json",
-   "final": "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.camp.paulista/scoreboard?dates=2026"
+   "bytes": 69995,
+   "ms": 5286,
+   "arquivo": "fmf_1_1899.html"
   },
   {
-   "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.camp.paulista/scoreboard?dates=2027",
+   "url": "https://www.fgf.com.br/competicoes?categoria=profissional&situacao=ativas&q=&competicao=23&ano=2026&fase=3746",
    "status": 200,
-   "tipo": "application/json;charset=UTF-8",
-   "bytes": 317913,
-   "ms": 130,
-   "arquivo": "site.api.espn.com_apis_site_v2_sports_soccer_bra.camp.paulista_scoreboard_dates_2027.json",
-   "final": "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.camp.paulista/scoreboard?dates=2027"
+   "tipo": "text/html; charset=UTF-8",
+   "bytes": 138066,
+   "ms": 4163,
+   "arquivo": "fgf.com.br_competicoes_categoria_profissional_situacao_ativas_q_competicao_23_ano_2026_fase_3746.html",
+   "final": "https://www.fgf.com.br/competicoes/?categoria=profissional&situacao=ativas&q=&competicao=23&ano=2026&fase=3746"
   },
   {
-   "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.camp.carioca/scoreboard?dates=2026",
+   "url": "https://www.fgf.com.br/competicoes?categoria=profissional&situacao=ativas&q=&competicao=23&ano=2026&fase=3844",
    "status": 200,
-   "tipo": "application/json;charset=UTF-8",
-   "bytes": 677344,
-   "ms": 132,
-   "arquivo": "site.api.espn.com_apis_site_v2_sports_soccer_bra.camp.carioca_scoreboard_dates_2026.json",
-   "final": "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.camp.carioca/scoreboard?dates=2026"
+   "tipo": "text/html; charset=UTF-8",
+   "bytes": 70955,
+   "ms": 672,
+   "arquivo": "fgf.com.br_competicoes_categoria_profissional_situacao_ativas_q_competicao_23_ano_2026_fase_3844.html",
+   "final": "https://www.fgf.com.br/competicoes/?categoria=profissional&situacao=ativas&q=&competicao=23&ano=2026&fase=3844"
   },
   {
-   "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.camp.carioca/scoreboard?dates=2027",
+   "url": "https://www.fgf.com.br/competicoes?categoria=profissional&situacao=ativas&q=&competicao=23&ano=2026&fase=3845",
    "status": 200,
-   "tipo": "application/json;charset=UTF-8",
-   "bytes": 184474,
-   "ms": 116,
-   "arquivo": "site.api.espn.com_apis_site_v2_sports_soccer_bra.camp.carioca_scoreboard_dates_2027.json",
-   "final": "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.camp.carioca/scoreboard?dates=2027"
+   "tipo": "text/html; charset=UTF-8",
+   "bytes": 90225,
+   "ms": 703,
+   "arquivo": "fgf.com.br_competicoes_categoria_profissional_situacao_ativas_q_competicao_23_ano_2026_fase_3845.html",
+   "final": "https://www.fgf.com.br/competicoes/?categoria=profissional&situacao=ativas&q=&competicao=23&ano=2026&fase=3845"
   },
   {
-   "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.camp.mineiro/scoreboard?dates=2026",
+   "url": "https://www.fgf.com.br/competicoes?categoria=profissional&situacao=ativas&q=&competicao=23&ano=2026&fase=3856",
    "status": 200,
-   "tipo": "application/json;charset=UTF-8",
-   "bytes": 628812,
-   "ms": 174,
-   "arquivo": "site.api.espn.com_apis_site_v2_sports_soccer_bra.camp.mineiro_scoreboard_dates_2026.json",
-   "final": "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.camp.mineiro/scoreboard?dates=2026"
+   "tipo": "text/html; charset=UTF-8",
+   "bytes": 70151,
+   "ms": 673,
+   "arquivo": "fgf.com.br_competicoes_categoria_profissional_situacao_ativas_q_competicao_23_ano_2026_fase_3856.html",
+   "final": "https://www.fgf.com.br/competicoes/?categoria=profissional&situacao=ativas&q=&competicao=23&ano=2026&fase=3856"
   },
   {
-   "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.camp.mineiro/scoreboard?dates=2027",
+   "url": "https://www.fgf.com.br/competicoes?categoria=profissional&situacao=ativas&q=&competicao=23&ano=2026&fase=3857",
    "status": 200,
-   "tipo": "application/json;charset=UTF-8",
-   "bytes": 188491,
-   "ms": 86,
-   "arquivo": "site.api.espn.com_apis_site_v2_sports_soccer_bra.camp.mineiro_scoreboard_dates_2027.json",
-   "final": "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.camp.mineiro/scoreboard?dates=2027"
+   "tipo": "text/html; charset=UTF-8",
+   "bytes": 73585,
+   "ms": 684,
+   "arquivo": "fgf.com.br_competicoes_categoria_profissional_situacao_ativas_q_competicao_23_ano_2026_fase_3857.html",
+   "final": "https://www.fgf.com.br/competicoes/?categoria=profissional&situacao=ativas&q=&competicao=23&ano=2026&fase=3857"
   },
   {
-   "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.camp.gaucho/scoreboard?dates=2026",
-   "status": 200,
-   "tipo": "application/json;charset=UTF-8",
-   "bytes": 681264,
-   "ms": 118,
-   "arquivo": "site.api.espn.com_apis_site_v2_sports_soccer_bra.camp.gaucho_scoreboard_dates_2026.json",
-   "final": "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.camp.gaucho/scoreboard?dates=2026"
-  },
-  {
-   "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.camp.gaucho/scoreboard?dates=2027",
-   "status": 200,
-   "tipo": "application/json;charset=UTF-8",
-   "bytes": 185332,
-   "ms": 94,
-   "arquivo": "site.api.espn.com_apis_site_v2_sports_soccer_bra.camp.gaucho_scoreboard_dates_2027.json",
-   "final": "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.camp.gaucho/scoreboard?dates=2027"
-  },
-  {
-   "url": "https://fmf.com.br/Competicoes/ProxJogos.aspx?d=1",
-   "status": 200,
-   "tipo": "text/html; charset=utf-8",
-   "bytes": 181340,
-   "ms": 2906,
-   "arquivo": "fmf.com.br_Competicoes_ProxJogos.aspx_d_1.html",
-   "final": "https://fmf.com.br/Competicoes/ProxJogos.aspx?d=1"
-  },
-  {
-   "url": "https://fmf.com.br/Competicoes/ProxJogos.aspx?d=2",
-   "status": 200,
-   "tipo": "text/html; charset=utf-8",
-   "bytes": 399792,
-   "ms": 5892,
-   "arquivo": "fmf.com.br_Competicoes_ProxJogos.aspx_d_2.html",
-   "final": "https://fmf.com.br/Competicoes/ProxJogos.aspx?d=2"
-  },
-  {
-   "url": "https://www.fgf.com.br/competicoes?categoria=profissional&competicao=23",
+   "url": "https://www.fgf.com.br/competicoes?categoria=profissional&situacao=ativas&q=&competicao=23&ano=2026&fase=3879",
    "status": 200,
    "tipo": "text/html; charset=UTF-8",
    "bytes": 67251,
-   "ms": 2596,
-   "arquivo": "fgf.com.br_competicoes_categoria_profissional_competicao_23.html",
-   "final": "https://www.fgf.com.br/competicoes/?categoria=profissional&competicao=23"
-  },
-  {
-   "url": "https://www.fgf.com.br/public/uploads/noticias/fgf-40be990de329fb8c340a98812a01463e.pdf",
-   "status": 200,
-   "tipo": "application/pdf",
-   "bytes": 51751,
-   "ms": 464,
-   "arquivo": "fgf.com.br_public_uploads_noticias_fgf-40be990de329fb8c340a98812a01463e.pdf.pdf",
-   "final": "https://www.fgf.com.br/public/uploads/noticias/fgf-40be990de329fb8c340a98812a01463e.pdf"
-  },
-  {
-   "url": "https://www.fferj.com.br/campeonatos/estadual/profissional/serie-a?genero=MASCULINO",
-   "status": 200,
-   "tipo": "text/html; charset=utf-8",
-   "bytes": 230654,
-   "ms": 871,
-   "arquivo": "fferj.com.br_campeonatos_estadual_profissional_serie-a_genero_MASCULINO.html",
-   "final": "https://www.fferj.com.br/campeonatos/estadual/profissional/serie-a?genero=MASCULINO"
-  },
-  {
-   "url": "https://pt.wikipedia.org/w/api.php?action=parse&prop=wikitext&format=json&redirects=1&page=Campeonato%20Paulista%20de%20Futebol%20de%202026",
-   "status": 200,
-   "tipo": "application/json; charset=utf-8",
-   "bytes": 56383,
-   "ms": 135,
-   "arquivo": "wiki_Campeonato_Paulista_de_Futebol_de_2026.json",
-   "final": "https://pt.wikipedia.org/w/api.php?action=parse&prop=wikitext&format=json&redirects=1&page=Campeonato%20Paulista%20de%20Futebol%20de%202026"
-  },
-  {
-   "url": "https://pt.wikipedia.org/w/api.php?action=parse&prop=wikitext&format=json&redirects=1&page=Campeonato%20Paulista%20de%20Futebol%20de%202026%20-%20S%C3%A9rie%20A2",
-   "status": 200,
-   "tipo": "application/json; charset=utf-8",
-   "bytes": 26268,
-   "ms": 49,
-   "arquivo": "wiki_Campeonato_Paulista_de_Futebol_de_2026_-_Serie_A2.json",
-   "final": "https://pt.wikipedia.org/w/api.php?action=parse&prop=wikitext&format=json&redirects=1&page=Campeonato%20Paulista%20de%20Futebol%20de%202026%20-%20S%C3%A9rie%20A2"
-  },
-  {
-   "url": "https://pt.wikipedia.org/w/api.php?action=parse&prop=wikitext&format=json&redirects=1&page=Campeonato%20Carioca%20de%20Futebol%20de%202026",
-   "status": 200,
-   "tipo": "application/json; charset=utf-8",
-   "bytes": 83203,
-   "ms": 72,
-   "arquivo": "wiki_Campeonato_Carioca_de_Futebol_de_2026.json",
-   "final": "https://pt.wikipedia.org/w/api.php?action=parse&prop=wikitext&format=json&redirects=1&page=Campeonato%20Carioca%20de%20Futebol%20de%202026"
-  },
-  {
-   "url": "https://pt.wikipedia.org/w/api.php?action=parse&prop=wikitext&format=json&redirects=1&page=Campeonato%20Mineiro%20de%20Futebol%20de%202026",
-   "status": 200,
-   "tipo": "application/json; charset=utf-8",
-   "bytes": 397,
-   "ms": 81,
-   "arquivo": "wiki_Campeonato_Mineiro_de_Futebol_de_2026.json",
-   "final": "https://pt.wikipedia.org/w/api.php?action=parse&prop=wikitext&format=json&redirects=1&page=Campeonato%20Mineiro%20de%20Futebol%20de%202026"
-  },
-  {
-   "url": "https://pt.wikipedia.org/w/api.php?action=parse&prop=wikitext&format=json&redirects=1&page=Campeonato%20Ga%C3%BAcho%20de%20Futebol%20de%202026",
-   "status": 200,
-   "tipo": "application/json; charset=utf-8",
-   "bytes": 402,
-   "ms": 73,
-   "arquivo": "wiki_Campeonato_Gaucho_de_Futebol_de_2026.json",
-   "final": "https://pt.wikipedia.org/w/api.php?action=parse&prop=wikitext&format=json&redirects=1&page=Campeonato%20Ga%C3%BAcho%20de%20Futebol%20de%202026"
-  },
-  {
-   "url": "https://pt.wikipedia.org/w/api.php?action=parse&prop=wikitext&format=json&redirects=1&page=Campeonato%20Paulista%20de%20Futebol%20de%202027",
-   "status": 200,
-   "tipo": "application/json; charset=utf-8",
-   "bytes": 15634,
-   "ms": 483,
-   "arquivo": "wiki_Campeonato_Paulista_de_Futebol_de_2027.json",
-   "final": "https://pt.wikipedia.org/w/api.php?action=parse&prop=wikitext&format=json&redirects=1&page=Campeonato%20Paulista%20de%20Futebol%20de%202027"
-  },
-  {
-   "url": "https://pt.wikipedia.org/w/api.php?action=parse&prop=wikitext&format=json&redirects=1&page=Campeonato%20Paulista%20de%20Futebol%20de%202027%20-%20S%C3%A9rie%20A2",
-   "status": 200,
-   "tipo": "application/json; charset=utf-8",
-   "bytes": 397,
-   "ms": 73,
-   "arquivo": "wiki_Campeonato_Paulista_de_Futebol_de_2027_-_Serie_A2.json",
-   "final": "https://pt.wikipedia.org/w/api.php?action=parse&prop=wikitext&format=json&redirects=1&page=Campeonato%20Paulista%20de%20Futebol%20de%202027%20-%20S%C3%A9rie%20A2"
-  },
-  {
-   "url": "https://pt.wikipedia.org/w/api.php?action=parse&prop=wikitext&format=json&redirects=1&page=Campeonato%20Carioca%20de%20Futebol%20de%202027",
-   "status": 200,
-   "tipo": "application/json; charset=utf-8",
-   "bytes": 22790,
-   "ms": 65,
-   "arquivo": "wiki_Campeonato_Carioca_de_Futebol_de_2027.json",
-   "final": "https://pt.wikipedia.org/w/api.php?action=parse&prop=wikitext&format=json&redirects=1&page=Campeonato%20Carioca%20de%20Futebol%20de%202027"
-  },
-  {
-   "url": "https://pt.wikipedia.org/w/api.php?action=parse&prop=wikitext&format=json&redirects=1&page=Campeonato%20Mineiro%20de%20Futebol%20de%202027",
-   "status": 200,
-   "tipo": "application/json; charset=utf-8",
-   "bytes": 397,
-   "ms": 67,
-   "arquivo": "wiki_Campeonato_Mineiro_de_Futebol_de_2027.json",
-   "final": "https://pt.wikipedia.org/w/api.php?action=parse&prop=wikitext&format=json&redirects=1&page=Campeonato%20Mineiro%20de%20Futebol%20de%202027"
-  },
-  {
-   "url": "https://pt.wikipedia.org/w/api.php?action=parse&prop=wikitext&format=json&redirects=1&page=Campeonato%20Ga%C3%BAcho%20de%20Futebol%20de%202027",
-   "status": 200,
-   "tipo": "application/json; charset=utf-8",
-   "bytes": 397,
-   "ms": 73,
-   "arquivo": "wiki_Campeonato_Gaucho_de_Futebol_de_2027.json",
-   "final": "https://pt.wikipedia.org/w/api.php?action=parse&prop=wikitext&format=json&redirects=1&page=Campeonato%20Ga%C3%BAcho%20de%20Futebol%20de%202027"
+   "ms": 668,
+   "arquivo": "fgf.com.br_competicoes_categoria_profissional_situacao_ativas_q_competicao_23_ano_2026_fase_3879.html",
+   "final": "https://www.fgf.com.br/competicoes/?categoria=profissional&situacao=ativas&q=&competicao=23&ano=2026&fase=3879"
   }
  ]
 }
