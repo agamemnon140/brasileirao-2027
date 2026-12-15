@@ -2886,6 +2886,47 @@ desconto do pequeno (S3), ele passa a fazer 0,40 a menos. É ele quem mais rende
 Série A no Paulistão (76 jogos, Bragantino e Mirassol). Com as três partes, são nove candidatas;
 nenhuma passou.
 
+### Princípio: entre dois modelos parecidos, o mais simples (15/12, 8h01 a 8h30)
+
+Dono: "uma coisa que me incomoda e deveria ser um dos nossos princípios é tentar ter regras
+relativamente estáveis — entre dois modelos parecidos deveríamos usar o mais simples, ou com menos
+parâmetros, para não overindex ao passado. Por exemplo — será que Paulista precisa de bônus
+diferentes para série b e c, ou série d e sem série? E será que o bônus para essas séries precisa
+ser diferente entre estadual". **Princípio registrado:** parâmetro a mais só fica se o modelo com
+ele passar pela R1 contra o modelo sem ele; na dúvida, o mais simples.
+
+Estudo em `eval/estaduais_simples.mjs` (saída em `eval/out/estaduais_simples.txt`). O degrau
+paulista (03/12, ajustado junto com as séries) e o do estadual (14/12) refeitos do mesmo jeito,
+nos jogos dos quatro estaduais de 2022 a 2026 (Paulistão A1 e A2, Carioca, Mineiro, Gaúcho: 2.236
+jogos), com a força de partida do fechamento sem o degrau paulista; o refeito reproduz o que está
+no ar (SP: C +0,090, D +0,320, sem série +0,473; os três como em 14/12), e o que está no ar empata
+com ele (−0,0001). Duas escadas, cada uma com a régua escrita antes de rodar; cada degrau entra se
+passar pela R1 contra o último que entrou, nos jogos dos quatro estaduais.
+
+Parte 1 (8h15): nenhum bônus → um bônus para todo clube abaixo da A (não entra, +0,0005) → B com
+C e D com sem série, comuns (entra, −0,0047) → o de D e sem série por estado (não entra, +0,0001)
+→ a forma de hoje, seis números (entra, −0,0046 [−0,0087; −0,0005], 4/4). Juntar D com sem série
+era a simplificação errada.
+
+Parte 2 (8h25, depois da parte 1, para achar o que da forma de hoje faz a diferença; bônus por
+divisão igual nos quatro estados):
+
+| Degrau | Contra | 2022–25 (IC 95%) | Anos | Entra? |
+|---|---|---|---|---|
+| D3: só o sem série, um número para os quatro | nenhum bônus | −0,0078 [−0,0128; −0,0027] | 4/4 | sim |
+| D2: D e sem série, cada um o seu | D3 | −0,0013 [−0,0026; +0,0001] | 2/4 | não |
+| D1: C, D e sem série | D3 | −0,0015 [−0,0030; +0,0001] | 3/4 | não |
+| Forma de hoje (seis números) | D3 | −0,0015 [−0,0038; +0,0009] | 3/4 | não |
+
+**Pelo princípio, fica D3:** o clube sem série nacional dos quatro estados leva +0,301 ± 0,024 na
+força de partida; o da Série D (e B, C) nada além do degrau nacional e do estado. As respostas às
+duas perguntas: o bônus não precisa ser diferente por divisão além de "sem série" (D, se separado,
+sai +0,14; C sai zero), nem diferente entre os estados (os seis números de hoje não ganham do um).
+Ressalva: no Paulistão sozinho, separar D e C ainda passa (D1 × D3 só em SP: −0,0020 [−0,0039;
+−0,0001]); nos quatro juntos, não. **Pendente do dono:** trocar o que está no ar (degrau paulista
+C, D, sem série e o do estadual por estado) por D3, o que muda o Paulistão no ar (o clube da Série
+D de SP perde +0,29; o sem série de SP vai de +0,46 a +0,30; RS de +0,19 a +0,30).
+
 ## Ordem do trabalho
 
 1. Feito em 03/12: este registro e a sonda de fontes.

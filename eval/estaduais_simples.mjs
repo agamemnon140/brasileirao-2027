@@ -1,0 +1,124 @@
+// ESTUDO (15/12/2026, manhã): o bônus do clube pequeno no estadual, do mais simples para cima.
+//
+//   node eval/estaduais_simples.mjs
+//
+// Princípio do dono (15/12, 8h01): "tentar ter regras relativamente estáveis — entre dois modelos
+// parecidos deveríamos usar o mais simples, ou com menos parâmetros, para não overindex ao passado.
+// Por exemplo — será que Paulista precisa de bônus diferentes para série b e c, ou série d e sem
+// série? E será que o bônus para essas séries precisa ser diferente entre estadual".
+//
+// Hoje há dois bônus com formas diferentes: o degrau paulista por divisão (C +0,098, D +0,288, sem
+// série +0,462; B zero), ajustado em 03/12 junto com as séries, e o degrau do estadual de 14/12 só
+// para o sem série, um por estado (RJ +0,278, MG +0,342, RS +0,191). Aqui os dois são refeitos do
+// mesmo jeito, nos jogos dos quatro estaduais (Paulistão A1 e A2, Carioca, Mineiro, Gaúcho de 2022 a
+// 2026), com a força de partida do fechamento sem o degrau paulista, os gols, o mando e o desconto
+// da Série A do Paulistão nos quatro (como hoje), e o bônus na força de partida do clube (vale em
+// todo jogo dele, como hoje).
+//
+// RÉGUA, ESCRITA ANTES DE RODAR (15/12/2026, 8h15). Uma escada do mais simples para cima; cada
+// degrau só entra se passar pela R1 de 03/12, nos jogos dos quatro estaduais, contra o último que
+// entrou. Fica o último que entrou.
+//   M0  nenhum bônus.
+//   U1  um bônus para todo clube abaixo da Série A (B, C, D e sem série), igual nos quatro estados.
+//   U2  dois bônus, B e C juntos, D e sem série juntos, iguais nos quatro estados.
+//   R2  como U2, com o bônus de D e sem série de cada estado (o de B e C, comum).
+//   C0  a forma de hoje: em SP um por divisão (C, D, sem série; B zero); nos outros três, só o sem
+//       série, um por estado.
+// Informados: C0 contra o que ficar, e os números no ar hoje (o degrau paulista do ajuste conjunto
+// e o do estadual de 14/12) contra o que ficar.
+//
+// PARTE 2, RÉGUA ESCRITA ANTES DE RODAR (15/12/2026, 8h25), depois do resultado da parte 1 (C0
+// passou contra U2 em 4 de 4 anos): qual parte da forma de hoje faz a diferença. Outra escada,
+// com o bônus por divisão igual nos quatro estados, do mais simples para cima:
+//   M0 → D3  só o sem série, um bônus para os quatro estados.
+//      → D2  D e sem série, cada um o seu, iguais nos quatro.
+//      → D1  C, D e sem série, cada um o seu, iguais nos quatro (B zero).
+//      → C0  a forma de hoje (seis números).
+// Mesma regra: cada degrau entra se passar pela R1 contra o último que entrou; fica o último.
+import fs from 'node:fs';
+import path from 'node:path';
+import { carregarBrasil, SERIES, RAIZ } from './lib/dados.mjs';
+import { carregarPaulistao } from './lib/paulistao.mjs';
+import { carregarEstaduais, ESTADOS } from './lib/estaduais.mjs';
+import { rhoDe, contextoDe, COL } from './lib/sementes.mjs';
+import { ajustar, errosPadrao } from './lib/poisson.mjs';
+import { replay, forcaSimetrica, normalizadores } from './lib/replay.mjs';
+import { regraR1, linhaR1, ANOS_ESCOLHA, ANO_CONFIRMA } from './lib/metricas.mjs';
+import { LIGA } from './copa_do_brasil.mjs';
+import { fitDe } from './estadual.mjs';
+import { INTENSIDADE } from './desenho.mjs';
+import { FINAL, sitDe, prever } from './estaduais_rj_mg_rs.mjs';
+
+const B = carregarBrasil(), P = carregarPaulistao(), E = carregarEstaduais();
+const TODOS = [...ANOS_ESCOLHA, ANO_CONFIRMA], treino = ano => ANOS_ESCOLHA.filter(a => a !== ano);
+const UFS4 = ['SP', ...ESTADOS], ehA = (c, ano) => (B.divisao(c, ano) === 'A' ? 1 : 0);
+const jogosEst = [...P.jogos, ...E.jogos];
+// a força de partida do fechamento sem o degrau paulista (o bônus de cada modelo entra no lugar)
+const rho0 = (sit, b) => rhoDe(sit, FINAL, b, INTENSIDADE) - (sit.uf === 'SP' && FINAL.spDivs.includes(sit.div) ? b[COL.sp[sit.div]] * (INTENSIDADE.sp ?? 1) : 0);
+
+// Cada modelo: o grupo do bônus de um clube (estado, divisão) ou null.
+const MODELOS = {
+  M0: () => null,
+  U1: (uf, div) => (['B', 'C', 'D', 'N'].includes(div) ? 'abaixo da A' : null),
+  U2: (uf, div) => (['B', 'C'].includes(div) ? 'B e C' : ['D', 'N'].includes(div) ? 'D e sem série' : null),
+  R2: (uf, div) => (['B', 'C'].includes(div) ? 'B e C' : ['D', 'N'].includes(div) ? `D e sem série ${uf}` : null),
+  D3: (uf, div) => (div === 'N' ? 'sem série' : null),
+  D2: (uf, div) => (['D', 'N'].includes(div) ? div : null),
+  D1: (uf, div) => (['C', 'D', 'N'].includes(div) ? div : null),
+  C0: (uf, div) => (uf === 'SP' ? (['C', 'D', 'N'].includes(div) ? `SP ${div}` : null) : div === 'N' ? `sem série ${uf}` : null),
+};
+const grupoDe = (m, sit) => (UFS4.includes(sit.uf) ? MODELOS[m](sit.uf, sit.div) : null);
+
+const memo = {};
+export function ajustarBonus(anos, m) {
+  return (memo[anos.join() + m] ||= (() => {
+    const fit = fitDe(anos, FINAL), b = fit.b, dS = b[COL.spA], muS = b[COL.mu.SP], hS = b[COL.mando.SP], L = [], cols = [];
+    const col = g => { if (g === null) return null; let j = cols.indexOf(g); if (j < 0) { cols.push(g); j = cols.length - 1; } return j; };
+    for (const g of jogosEst) {
+      if (!anos.includes(g.ano)) continue;
+      const sc = sitDe(g.casa, g.ano), sf = sitDe(g.fora, g.ano), d = rho0(sc, b) - rho0(sf, b) + dS * (ehA(g.casa, g.ano) - ehA(g.fora, g.ano));
+      const x = [], jc = col(grupoDe(m, sc)), jf = col(grupoDe(m, sf));
+      if (jc !== null) x.push([jc, 1]); if (jf !== null) x.push([jf, -1]);
+      L.push({ y: g.gc, o: d + muS + hS, x }); L.push({ y: g.gf, o: -d + muS, x: x.map(([j, u]) => [j, -u]) });
+    }
+    if (!cols.length) return { fit, bonus: {}, ep: {} };
+    const f = ajustar(L, cols.length), ep = errosPadrao(L, f.b);
+    return { fit, bonus: Object.fromEntries(cols.map((g, j) => [g, f.b[j]])), ep: Object.fromEntries(cols.map((g, j) => [g, ep[j]])) };
+  })());
+}
+
+// Replay de um ano (como em eval/estaduais_rj_mg_rs.mjs), com o bônus do modelo ajustado nos outros anos.
+export function preverM(ano, m) {
+  const f = ajustarBonus(treino(ano), m), b = f.fit.b;
+  const jogos = [...B.jogos.filter(g => g.ano === ano).map(g => ({ ...g, ord: 1 })), ...jogosEst.filter(g => g.ano === ano).map(g => ({ ...g, ord: 0 }))].sort((a, z) => a.data.localeCompare(z.data) || a.ord - z.ord);
+  const clubes = [...new Set(jogos.flatMap(g => [g.casa, g.fora]))];
+  const rho = c => { const s = sitDe(c, ano), g = grupoDe(m, s); return rho0(s, b) + (g !== null ? f.bonus[g] ?? 0 : 0); };
+  const forca = forcaSimetrica(Object.fromEntries(clubes.map(c => [c, rho(c)])));
+  const Kn = Object.fromEntries(SERIES.map(s => [s, normalizadores(clubes.filter(c => B.divisao(c, ano) === s), forca)]));
+  const cb = contextoDe(b, 'CB'), muS = b[COL.mu.SP], hS = b[COL.mando.SP], dS = b[COL.spA];
+  const ctxEst = g => { const a = dS * (ehA(g.casa, ano) - ehA(g.fora, ano)), mc = Math.exp(muS + hS + a), mf = Math.exp(muS - a); return { total: mc + mf, pesoCasa: mc / (mc + mf) }; };
+  return replay(jogos, forca, g => (UFS4.includes(g.comp) ? ctxEst(g) : g.comp === 'CB' ? { ...cb, w: 1 } : { ...LIGA[g.comp], ...Kn[g.comp], w: 1 }));
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(RAIZ, 'eval', 'estaduais_simples.mjs')) {
+  const doEstadual = x => UFS4.includes(x.jogo.comp), R = Object.fromEntries(Object.keys(MODELOS).map(m => [m, Object.fromEntries(TODOS.map(a => [a, preverM(a, m)]))]));
+  R.HOJE = Object.fromEntries(TODOS.map(a => [a, prever(a, { degN: true })]));
+  const saida = { regua: 'escada M0 → U1 → U2 → R2 → C0; cada degrau entra se passar pela R1 contra o último que entrou, nos jogos dos quatro estaduais', comparacoes: {}, numeros: {} };
+  const cmp = (a, z, rotulo = '') => { const r = regraR1(R[a], R[z], doEstadual); saida.comparacoes[`${a} × ${z}`] = r; console.log(linhaR1(`${a} × ${z}${rotulo}`, r)); for (const uf of UFS4) console.log(linhaR1(`   ${uf}`, regraR1(R[a], R[z], x => x.jogo.comp === uf))); return r.adota; };
+  let fica = 'M0';
+  for (const m of ['U1', 'U2', 'R2', 'C0']) if (cmp(m, fica)) fica = m;
+  saida.fica = fica;
+  console.log(`\nFica: ${fica}`);
+  console.log('\nInformados:');
+  if (fica !== 'C0') cmp('C0', fica, ' (a forma de hoje contra o que fica)');
+  if (fica !== 'HOJE') cmp('HOJE', fica, ' (os números no ar contra o que fica)');
+  console.log('\nParte 2 (régua das 8h25)');
+  let fica2 = 'M0';
+  for (const m of ['D3', 'D2', 'D1', 'C0']) if (cmp(m, fica2)) fica2 = m;
+  saida.fica2 = fica2;
+  console.log(`\nFica (parte 2): ${fica2}`);
+  if (fica2 !== 'C0') cmp('C0', fica2, ' (a forma de hoje contra o que fica, informado)');
+  console.log('\nBônus ajustados em 2022–2026 (± erro-padrão):');
+  for (const m of Object.keys(MODELOS)) { const f = ajustarBonus(TODOS, m); saida.numeros[m] = Object.fromEntries(Object.entries(f.bonus).map(([g, v]) => [g, `${v.toFixed(3)} ± ${f.ep[g].toFixed(3)}`])); console.log(`  ${m}: ${Object.entries(saida.numeros[m]).map(([g, v]) => `${g} ${v}`).join(' · ') || '—'}`); }
+  fs.writeFileSync(path.join(RAIZ, 'eval', 'out', 'estaduais_simples.json'), JSON.stringify(saida, null, 1) + '\n');
+}
