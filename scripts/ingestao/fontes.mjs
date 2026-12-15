@@ -12,12 +12,11 @@
 //                    tabela da copa em competicoes.json); jogo fora dela fica no relatório.
 //
 //   PARANAENSE (PR), CATARINENSE (SC), PERNAMBUCANO (PE), BAIANO (BA), CEARENSE (CE), GOIANO (GO)
-//                    federação + ge (15/12/2026). A ESPN não tem nenhum dos seis. Ainda não são
-//                    competições do app: gravam em estaduais_jogos.json, fora da projeção
+//                    federação + ge (15/12/2026). A ESPN não tem nenhum dos seis
 //
-// Carioca, Mineiro e Gaúcho ainda não são competições do app (o jogo a jogo é o passo seguinte
-// do plano de 14/12): os jogos deles ficam em data/2027/estaduais_jogos.json, fora de
-// resultados.json, para não mexer na projeção antes da hora.
+// Todas são competições do app e gravam em data/2027/resultados.json. Estadual lido antes de entrar no
+// app usa destino 'estaduais' (data/2027/estaduais_jogos.json, fora da projeção), como Carioca, Mineiro
+// e Gaúcho até 14/12/2026 e os seis até 15/12.
 import { espn, fmf, fgf, fgfFases, wikipedia, cbf, ge, fpfPr, fcfSc, porFases, fbf, fbfFases, fcfCe } from './leitores.mjs';
 import { edicoes } from '../coleta/cbf.mjs';
 
@@ -43,14 +42,14 @@ export const COMPETICOES = {
   GAUCHO: { uf: 'RS', nome: 'Gaúcho', destino: 'resultados', minimo: 2, fontes: [{ tipo: 'fgf', competicao: 23 }, { tipo: 'espn', slug: 'bra.camp.gaucho' }] },
   // Os ids são os das edições de 2027 nos sites das federações, vistos em 15/12/2026. `fases` traduz
   // o rótulo da federação quando normalizarFase não basta.
-  PARANAENSE: { uf: 'PR', nome: 'Paranaense', destino: 'estaduais', minimo: 2, fontes: [{ tipo: 'fpfpr', id: 103 }, { tipo: 'ge', pagina: 'pr/futebol/campeonato-paranaense' }] },
-  CATARINENSE: { uf: 'SC', nome: 'Catarinense', destino: 'estaduais', minimo: 2, fontes: [{ tipo: 'fcfsc', id: 735 }, { tipo: 'ge', pagina: 'sc/futebol/campeonato-catarinense' }] },
+  PARANAENSE: { uf: 'PR', nome: 'Paranaense', destino: 'resultados', minimo: 2, fontes: [{ tipo: 'fpfpr', id: 103 }, { tipo: 'ge', pagina: 'pr/futebol/campeonato-paranaense' }] },
+  CATARINENSE: { uf: 'SC', nome: 'Catarinense', destino: 'resultados', minimo: 2, fontes: [{ tipo: 'fcfsc', id: 735 }, { tipo: 'ge', pagina: 'sc/futebol/campeonato-catarinense' }] },
   // 3º ao 6º jogam a "Segunda Fase" em ida e volta antes da semifinal
-  PERNAMBUCANO: { uf: 'PE', nome: 'Pernambucano', destino: 'estaduais', minimo: 2, fases: [[/^segunda fase/, 'fase2']], fontes: [{ tipo: 'fpfpe', id: 1904 }, { tipo: 'ge', pagina: 'pe/futebol/campeonato-pernambucano' }] },
-  BAIANO: { uf: 'BA', nome: 'Baiano', destino: 'estaduais', minimo: 2, fontes: [{ tipo: 'fbf', competicao: 1 }, { tipo: 'ge', pagina: 'ba/futebol/campeonato-baiano' }] },
-  CEARENSE: { uf: 'CE', nome: 'Cearense', destino: 'estaduais', minimo: 2, fontes: [{ tipo: 'fcfce', id: 439 }, { tipo: 'ge', pagina: 'ce/futebol/campeonato-cearense' }] },
+  PERNAMBUCANO: { uf: 'PE', nome: 'Pernambucano', destino: 'resultados', minimo: 2, fases: [[/^segunda fase/, 'fase2']], fontes: [{ tipo: 'fpfpe', id: 1904 }, { tipo: 'ge', pagina: 'pe/futebol/campeonato-pernambucano' }] },
+  BAIANO: { uf: 'BA', nome: 'Baiano', destino: 'resultados', minimo: 2, fontes: [{ tipo: 'fbf', competicao: 1 }, { tipo: 'ge', pagina: 'ba/futebol/campeonato-baiano' }] },
+  CEARENSE: { uf: 'CE', nome: 'Cearense', destino: 'resultados', minimo: 2, fontes: [{ tipo: 'fcfce', id: 439 }, { tipo: 'ge', pagina: 'ce/futebol/campeonato-cearense' }] },
   // a FGF-GO ainda não abriu a edição de 2027 no site (só o PDF da tabela): o id é achado na lista do ano
-  GOIANO: { uf: 'GO', nome: 'Goiano', destino: 'estaduais', minimo: 2,
+  GOIANO: { uf: 'GO', nome: 'Goiano', destino: 'resultados', minimo: 2,
     // "2ª Fase", "Play-Off - 5º a 8º Colocado": o ª e o º continuam no rótulo (daí o \D)
     fases: [[/^1\D fase/, 'liga'], [/^2\D fase/, 'quartas'], [/^3\D fase/, 'semis'], [/^fase final play-?off|copa goias.*\bfinal/, 'copa-goias-final'], [/copa goias|^play-?off.*5\D a 8\D/, 'copa-goias-semis'], [/^fase final/, 'final']],
     fontes: [{ tipo: 'fgfgo', titulo: /1ª Divisão/ }, { tipo: 'ge', pagina: 'go/futebol/campeonato-goiano' }] },

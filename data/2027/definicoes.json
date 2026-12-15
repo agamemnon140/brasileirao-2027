@@ -317,16 +317,16 @@
       "zonas": [
         { "id": "direto", "rotulo": "Semifinal direta", "de": 1, "ate": 2, "tom": "bom" },
         { "id": "classificado", "rotulo": "Entre os 6", "de": 1, "ate": 6, "tom": "bom" },
-        { "id": "rebaixado", "rotulo": "Turno dos pequenos", "de": 9, "ate": 10, "tom": "ruim" }
+        { "id": "rebaixado", "rotulo": "Turno Forró", "de": 9, "ate": 10, "tom": "ruim" }
       ],
       "colunas": ["classificado", "direto", "semi", "final", "titulo", "rebaixado"],
       "calendario": { "inicio": "2027-01-02", "fim": "2027-03-13" },
       "premissas": [
         "Gols e mando comuns dos estaduais simulados (2,22 por jogo, 56,4% do mandante), ajustados com Paulistão, Carioca, Mineiro e Gaúcho de 2022–2026, sem número próprio do estado. O desconto do clube de Série A dentro do estadual é premissa do dono (15/12/2026). O clube sem série nacional vale como um da Série D. Conferido com os jogos deste estadual em eval/seis_estaduais.mjs.",
-        "É o Turno Frevo, a fase que vale o título. O turno de outubro e novembro de 2026, de onde vieram Central, Íbis e Petrolina, não entra na conta.",
+        "É o Turno Frevo, a fase que vale o título. O Turno Forró, de outubro e novembro de 2026, de onde vieram Central, Íbis e Petrolina, não entra na conta.",
         "Tabela da 1ª fase da federação, com data e hora; um jogo da 2ª rodada ficou para 06/02.",
         "Regulamento de 2027 (FPF-PE): 1º e 2º vão direto à semifinal; 3º × 6º e 4º × 5º em ida e volta; semifinal em jogo único na casa do 1º e do 2º; final em ida e volta, com a volta na casa do melhor da 1ª fase. Empate vai aos pênaltis.",
-        "O 9º e o 10º voltam ao turno dos pequenos na edição seguinte."
+        "O 9º e o 10º voltam ao Turno Forró na edição seguinte."
       ]
     },
     {

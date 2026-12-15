@@ -1,8 +1,8 @@
 // A visão de 2028: o que as competições de 2027 decidem para o ano seguinte.
 //
-// As sete competições nacionais e continentais e os estaduais simulados (Paulistão A1 e, desde
-// 14/12/2026, Carioca, Mineiro e Gaúcho) são sorteados juntos, uma
-// temporada de cada por vez, e a cada temporada as regras de vaga são aplicadas ao conjunto:
+// As sete competições nacionais e continentais e os estaduais simulados (Paulistão A1; desde
+// 14/12/2026, Carioca, Mineiro e Gaúcho; desde 15/12/2026, Paranaense, Catarinense, Pernambucano,
+// Baiano, Cearense e Goiano) são sorteados juntos, uma temporada de cada por vez, e a cada temporada as regras de vaga são aplicadas ao conjunto:
 // quem joga cada série em 2028, quem vai à Libertadores, à Sul-Americana e à Copa do Brasil
 // e como fica o Ranking Nacional de Clubes. Os jogos de cada competição são sorteados em
 // separado, mas a FORMA é do clube (engine/forma.mjs, regra de 05/12/2026): cada clube tem um
@@ -11,14 +11,14 @@
 //
 // PREMISSAS, todas rotuladas na tela (docs/DECISOES.md, "Visão de 2028"):
 //   1. As regras de 2027 valem para 2028.
-//   2. Estaduais de 2027 não simulados (todos menos SP, RJ, MG e RS) sem resultado ainda (repete2026 e participantes em
+//   2. Estaduais de 2027 não simulados (todos menos os de ESTADUAL_SIMULADO) sem resultado ainda (repete2026 e participantes em
 //      estaduais_2027.json): a classificação é SORTEADA a cada temporada (o atalho de
 //      14/12/2026, eval/estaduais_atalho.mjs): nota de cada clube pela posição no estadual de
 //      2026 e pela série nacional de 2027, mais um ruído de Gumbel; os clubes da Série A de 2027
 //      ficam no alto. A fila da Série D sai dessa ordem pelo molde de 2026 (de onde veio cada
 //      lugar). Copas estaduais ainda não decididas em 2027: campeão sorteado por igual entre os
 //      clubes do estado fora das Séries A a C de 2027, mais um "clube de fora da lista" (vaga
-//      sem dono). Copas regionais repetem 2026. Paulistão A1, Carioca, Mineiro e Gaúcho são
+//      sem dono). Copas regionais repetem 2026. Os de ESTADUAL_SIMULADO são
 //      simulados jogo a jogo: a classificação geral de cada temporada faz a fila e as vagas.
 //   3. Ranking Nacional: a CBF publica o total e não o ano a ano. Os pontos de 2021, que
 //      saem da janela de 2027 para 2028, são estimados por uma reta entre os dois números
@@ -96,7 +96,7 @@ export const ATALHO_ESTADUAIS = { posicao: -2.091, serie: { B: 4.516, C: 2.517, 
 // ou 0%), vaga do estado igual ao atalho.
 export const TOPO_ESTADUAIS = { z: -1.441, serie: { A: 2.778, B: 1.428, C: 0.303, D: 0.165 }, novo: 0.2, kappa: { comA: 1.51, semA: 2.21 } };
 // Estado → a competição que dá a classificação do estadual na visão de 2028, quando simulada.
-export const ESTADUAL_SIMULADO = { SP: 'A1', RJ: 'CARIOCA', MG: 'MINEIRO', RS: 'GAUCHO' };
+export const ESTADUAL_SIMULADO = { SP: 'A1', RJ: 'CARIOCA', MG: 'MINEIRO', RS: 'GAUCHO', PR: 'PARANAENSE', SC: 'CATARINENSE', PE: 'PERNAMBUCANO', BA: 'BAIANO', CE: 'CEARENSE', GO: 'GOIANO' };
 export const UFS = ['AC', 'AL', 'AM', 'AP', 'BA', 'CE', 'DF', 'ES', 'GO', 'MA', 'MG', 'MS', 'MT', 'PA', 'PB', 'PE', 'PI', 'PR', 'RJ', 'RN', 'RO', 'RR', 'RS', 'SC', 'SE', 'SP', 'TO'];
 
 // ------------------------------------------------------------------------ ranking
@@ -183,8 +183,7 @@ export function projetar2028(entradas, { nS = N_SIMS_2028, seed = SEMENTE_2028, 
   const base = entradas.base2028, cfg = cfgDe(ajustes), estado = estadoDe(entradas, { ajustes });
   const U = universo(entradas.clubes, base), n = U.lista.length, C = Object.fromEntries(entradas.competicoes.map(c => [c.id, c]));
   const P = {}, M = {};
-  // Estaduais simulados jogo a jogo (14/12/2026, noite: Carioca, Mineiro e Gaúcho; o Paulistão
-  // desde o começo): a classificação geral da simulação, no lugar do atalho
+  // Estaduais simulados jogo a jogo (ESTADUAL_SIMULADO): a classificação geral da simulação, no lugar do atalho
   const simulado = UFS.map(u => (ESTADUAL_SIMULADO[u] && C[ESTADUAL_SIMULADO[u]] && !C[ESTADUAL_SIMULADO[u]].aguardando ? ESTADUAL_SIMULADO[u] : null));
   const IDS = ['A', 'B', 'C', 'D', 'CB', 'LIB', 'SULA', ...simulado.filter(Boolean)];
   for (const id of IDS) {
@@ -546,7 +545,7 @@ export function projetar2028(entradas, { nS = N_SIMS_2028, seed = SEMENTE_2028, 
     estaduais: base.estaduais2027 || null,
     atalho: { ...ATALHO_ESTADUAIS, topo: TOPO_ESTADUAIS, sorteados: UFS.filter((u, k) => sorteado[k]) },
     // a classificação de cada estadual de 2027: chance de cada posição, por clube (na ordem da
-    // posição média). Sorteado, simulado (Paulistão, Carioca, Mineiro, Gaúcho) ou o resultado de 2027 que já entrou.
+    // posição média). Sorteado, simulado (ESTADUAL_SIMULADO) ou o resultado de 2027 que já entrou.
     estaduais2027: UFS.map((u, k) => { const e = EST[k], m = e.O.length;
       const clubes = e.O.map((i, j) => { const d = Array.from({ length: m }, (_, pos) => pc(e.hist[j * m + pos])), media = d.reduce((s2, v, pos) => s2 + v * (pos + 1), 0) / Math.max(1e-9, d.reduce((s2, v) => s2 + v, 0));
         return { time: nome_(i), serie27: U.lista[i].serie27 || null, pos2026: j + 1, campeao: d[0], top4: +d.slice(0, 4).reduce((s2, v) => s2 + v, 0).toFixed(2), media: +media.toFixed(2), dist: d }; }).sort((a, b) => a.media - b.media);
