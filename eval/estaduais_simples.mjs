@@ -44,6 +44,15 @@
 //   D3a  o bônus e o desconto, os dois ajustados juntos nos quatro estaduais.
 // D3a entra se passar pela R1 contra D3s; senão fica D3s. D3 (o desconto do fechamento, fixo)
 // contra D3s, informado.
+//
+// PARTE 4, RÉGUA ESCRITA ANTES DE RODAR (15/12/2026, 8h20; dono, 8h14: "você testou também se tem
+// algum ganho significativo de diferenciar por estado? Ex ter o bônus da série d para o paulista").
+// Sobre D3 (−0,20 da Série A e um bônus do sem série para os quatro):
+//   X1  mais um bônus para o clube da Série D só em São Paulo.
+//   X2  o bônus do sem série de cada estado (quatro números no lugar de um).
+// Cada uma contra D3 pela R1 nos jogos dos quatro estaduais. Passando as duas, as duas juntas
+// contra a de maior ganho. Nenhuma passa: fica D3. Aviso: com as partes 1 a 3, já são onze
+// comparações nesta manhã; uma passagem por pouco pede cautela.
 import fs from 'node:fs';
 import path from 'node:path';
 import { carregarBrasil, SERIES, RAIZ } from './lib/dados.mjs';
@@ -73,6 +82,9 @@ const MODELOS = {
   R2: (uf, div) => (['B', 'C'].includes(div) ? 'B e C' : ['D', 'N'].includes(div) ? `D e sem série ${uf}` : null),
   D3: (uf, div) => (div === 'N' ? 'sem série' : null),
   D2: (uf, div) => (['D', 'N'].includes(div) ? div : null),
+  X1: (uf, div) => (div === 'N' ? 'sem série' : div === 'D' && uf === 'SP' ? 'Série D de SP' : null),
+  X2: (uf, div) => (div === 'N' ? `sem série ${uf}` : null),
+  X12: (uf, div) => (div === 'N' ? `sem série ${uf}` : div === 'D' && uf === 'SP' ? 'Série D de SP' : null),
   D3s: (uf, div) => (div === 'N' ? 'sem série' : null),
   D3a: (uf, div) => (div === 'N' ? 'sem série' : null),
   D1: (uf, div) => (['C', 'D', 'N'].includes(div) ? div : null),
@@ -137,6 +149,11 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(RAIZ, 'eva
   const fica3 = cmp('D3a', 'D3s') ? 'D3a' : 'D3s'; saida.fica3 = fica3;
   cmp('D3', 'D3s', ' (o desconto do fechamento, fixo; informado)');
   console.log(`\nFica (parte 3): ${fica3}`);
+  console.log('\nParte 4 (régua das 8h20): diferenciar por estado');
+  const x1 = cmp('X1', 'D3'), x2 = cmp('X2', 'D3');
+  let fica4 = x1 && x2 ? null : x1 ? 'X1' : x2 ? 'X2' : 'D3';
+  if (!fica4) { const melhor = saida.comparacoes['X1 × D3'].agregado.media <= saida.comparacoes['X2 × D3'].agregado.media ? 'X1' : 'X2'; fica4 = cmp('X12', melhor) ? 'X12' : melhor; }
+  saida.fica4 = fica4; console.log(`\nFica (parte 4): ${fica4}`);
   console.log('\nBônus ajustados em 2022–2026 (± erro-padrão):');
   for (const m of Object.keys(MODELOS)) { const f = ajustarBonus(TODOS, m); saida.numeros[m] = Object.fromEntries(Object.entries(f.bonus).map(([g, v]) => [g, `${v.toFixed(3)} ± ${f.ep[g].toFixed(3)}`])); console.log(`  ${m}: ${Object.entries(saida.numeros[m]).map(([g, v]) => `${g} ${v}`).join(' · ') || '—'}`); }
   fs.writeFileSync(path.join(RAIZ, 'eval', 'out', 'estaduais_simples.json'), JSON.stringify(saida, null, 1) + '\n');

@@ -2936,6 +2936,21 @@ fixo o ganho é o mesmo (−0,0049), então fica o −0,20 que já está no ar (
 estaduais pelo princípio: **dois números para os quatro**, desconto de −0,20 para o clube da Série
 A e +0,30 para o clube sem série nacional.
 
+Parte 4 (dono, 8h14: "você testou também se tem algum ganho significativo de diferenciar por
+estado? Ex ter o bônus da série d para o paulista"; régua das 8h20, antes de rodar), sobre a regra
+de dois números:
+
+| Candidata | 2022–25 (IC 95%) | Anos | Número (2022–26) | Entra? |
+|---|---|---|---|---|
+| X1: bônus da Série D só em SP | −0,0017 [−0,0035; +0,0000] | 2/4 | +0,252 ± 0,043 | não |
+| X2: bônus do sem série por estado (4 no lugar de 1) | +0,0006 [−0,0004; +0,0017] | 0/4 | SP +0,35, RJ +0,28, MG +0,34, RS +0,19 | não |
+
+**Nenhuma passa; fica a regra de dois números.** A Série D de SP é a que mais chega perto: no
+ajuste o número é claro (+0,25), mas o ganho fora da amostra vem quase todo de 2022 (−0,0072) e
+piora em 2023; mesmo só no Paulistão o IC passa do zero (−0,0032 [−0,0067; +0,0001]). Diferenças
+entre estados no sem série não ganham nada. Com as partes 1 a 4, foram onze comparações nesta
+manhã.
+
 ## Ordem do trabalho
 
 1. Feito em 03/12: este registro e a sonda de fontes.
