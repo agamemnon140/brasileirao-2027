@@ -41,7 +41,8 @@ export function juntar(porFonte, { minimo = 2 } = {}) {
     for (const g of jogos) {
       const data = (PREFERENCIA.map(f => g.find(y => y.fonte === f && y.data)).find(Boolean) || {}).data || null;
       const fase = g.reduce((f, y) => faseMaisEspecifica(f, y.fase), null);
-      const rodada = (g.find(y => y.rodada) || {}).rodada, base = { casa: g[0].casa, fora: g[0].fora, data, fase, ...(rodada ? { rodada } : {}) };
+      const rodada = (g.find(y => y.rodada) || {}).rodada, hora = (g.find(y => y.hora && y.data === data) || {}).hora;
+      const base = { casa: g[0].casa, fora: g[0].fora, data, fase, ...(rodada ? { rodada } : {}), ...(hora ? { hora } : {}) };
       if (data && !g.every(y => y.adiado)) agenda.push(base);
       const com = g.filter(y => y.encerrado && y.gc !== null && y.gf !== null);
       if (!com.length) continue;

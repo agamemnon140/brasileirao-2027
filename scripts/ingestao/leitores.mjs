@@ -27,7 +27,7 @@ export function normalizarFase(rotulo) {
   const paralelo = /taca[- ]rio/.test(s) ? 'taca-rio' : /inconfid/.test(s) ? 'inconfidencia' : /farroup/.test(s) ? 'farroupilha' : null;
   if (paralelo) return etapa ? `${paralelo}-${etapa}` : paralelo;
   if (/releg|rebaix|descenso|quadrangular|grupo x|perman/.test(s)) return 'rebaixamento';
-  if (/(3|terceiro).{0,3} lugar/.test(s)) return 'terceiro';
+  if (/lugar/.test(s)) return /3|terceiro/.test(s) ? 'terceiro' : /5|quinto/.test(s) ? 'quinto' : 'lugar';
   return etapa || 'liga';
 }
 // Entre duas fases do mesmo jogo, fica a mais específica ('farroupilha-final' a 'farroupilha').
@@ -170,19 +170,20 @@ function blocos(w, inicio) { // conteúdo de cada {{...}} que começa com `inici
 }
 const campos = txt => { const o = {}; for (const m of txt.matchAll(/\n\s*\|\s*([a-z_0-9A-Z]+)\s*=([^\n]*)/g)) o[m[1].trim()] = m[2].trim(); return o; };
 
-export function wikipedia(wikitexto, ano) {
+// naTabela: lê também a matriz que vem dentro da tabela de classificação ("Sports table", como no
+// Baiano e no Catarinense). Fica desligado na ingestão: a tabela de um quadrangular repetiria pares da
+// 1ª fase, sem data para separar.
+export function wikipedia(wikitexto, ano, { naTabela = false } = {}) {
   const w = typeof wikitexto === 'string' && /^\s*\{\s*"/.test(wikitexto) ? JSON.parse(wikitexto).parse.wikitext['*'] : String(wikitexto);
   const out = [], naMatriz = new Set();
-  // a matriz vem em módulo próprio ("sports results") ou dentro da tabela de classificação
-  // ("Sports table", como no Baiano e no Catarinense); o mesmo par só conta uma vez
-  for (const b of [...blocos(w, '{{#invoke:sports results'), ...blocos(w, '{{#invoke:Sports table')]) {
+  for (const b of [...blocos(w, '{{#invoke:sports results'), ...(naTabela ? blocos(w, '{{#invoke:Sports table') : [])]) {
     const f = campos(b.txt), nome = {};
     for (const [k, v] of Object.entries(f)) if (k.startsWith('name_')) nome[k.slice(5)] = nomeWiki(v);
     for (const [k, v] of Object.entries(f)) {
       const m = k.match(/^match_([A-Za-z0-9]+)_([A-Za-z0-9]+)$/); if (!m) continue;
       // célula vazia é par que não joga nesta fase (ou jogo ainda sem placar): não entra
       const p = placarWiki(v); if (!nome[m[1]] || !nome[m[2]] || !p) continue;
-      const par = `${nome[m[1]]}|${nome[m[2]]}`; if (naMatriz.has(par)) continue; naMatriz.add(par);
+      const par = `${nome[m[1]]}|${nome[m[2]]}`; if (naTabela && naMatriz.has(par)) continue; naMatriz.add(par);
       out.push({ casa: nome[m[1]], fora: nome[m[2]], data: null, hora: null, gc: p ? p.gc : null, gf: p ? p.gf : null, penC: null, penF: null,
         encerrado: !!p, adiado: false, fase: 'liga', numero: null, local: null });
     }
