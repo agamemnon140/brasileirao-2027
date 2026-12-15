@@ -345,3 +345,10 @@ test('Ajustes, Forças: ranking dos clubes simulados com filtros e os critérios
   assert.ok(sp.includes(`${nSp} de ${n} clubes`) && sp.includes('sem série'), 'só os paulistas sem série');
   assert.ok(tela({ area: 'ajustes', telaAjustes: { aba: 'forcas', pais: 'ARG', serie: 'A' } }).includes('Nenhum clube com esses filtros'));
 });
+
+test('celular (15/12/2026): a copa dos eliminados do estadual tem rótulo curto na coluna, com o nome inteiro no título', () => {
+  for (const [comp, nome, curto] of [['CARIOCA', 'Taça Rio', 'T. Rio'], ['MINEIRO', 'Troféu Inconfidência', 'Inconf.'], ['GAUCHO', 'Taça Farroupilha', 'Farroup.']]) {
+    const html = app.renderizar({ comp });
+    assert.ok(html.includes(`title="${nome}"`) && html.includes(`>${curto}<`), `${comp}: ${curto}`);
+  }
+});

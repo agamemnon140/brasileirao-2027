@@ -22,7 +22,9 @@ export const hojeISO = () => new Date().toLocaleDateString('sv-SE', { timeZone: 
 
 // Rótulos curtos das colunas, para caber no celular.
 const CURTO = { titulo: 'Título', libertadores: 'Lib.', pre: 'Pré', sula: 'Sula', rebaixado: 'Queda', acesso: 'Acesso', direto: 'Direto', playoff: 'Playoff', classificado: 'Top 8', avanca: 'Top 4', semi: 'Semi', final: 'Final', vice: 'Vice', oitavas: 'Oit.', quartas: 'Quar.', grupos: 'Grupos' };
-export const curto = col => CURTO[col.id] || col.rotulo;
+// A copa dos eliminados nas quartas de cada estadual (a coluna "consolacao" traz o nome inteiro)
+const CURTO_COPA = { 'Taça Rio': 'T. Rio', 'Troféu Inconfidência': 'Inconf.', 'Taça Farroupilha': 'Farroup.' };
+export const curto = col => (col.id === 'consolacao' ? CURTO_COPA[col.rotulo] : CURTO[col.id]) || col.rotulo;
 
 export const serieDoClube = t => ENTRADAS.clubes[t]?.serie || null;
 const PAIS = { ARG: 'Argentina', BOL: 'Bolívia', CHI: 'Chile', COL: 'Colômbia', ECU: 'Equador', PAR: 'Paraguai', PER: 'Peru', URU: 'Uruguai', VEN: 'Venezuela' };
