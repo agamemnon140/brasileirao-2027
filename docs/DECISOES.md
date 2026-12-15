@@ -2699,9 +2699,24 @@ FMF não abriu pela Action). **Ensaio ao vivo pela Action (14/12, 23h15, ramo
 `eval/ingestao-ensaio`):** todas as fontes leram e todos os nomes foram reconhecidos; só a página
 da A2 de 2027 falta na Wikipédia.
 
-**O que fica pendente:** Copa do Brasil (06/01) e copas continentais ainda sem leitor na
-ingestão: o porteiro vai cobrá-las e o resumo do job diz "sem leitor"; a Ferj como terceira fonte
-do Carioca (conferir em 13/01); medir em janeiro o atraso de cada fonte (a Wikipédia pode atrasar
+**Copa do Brasil (23h24, "Sim" do dono ao leitor pela API da CBF):** a CBF é a fonte oficial e
+única da copa (decisão 14), mínimo 1. Cada jogo lido é procurado na chave já sorteada no app (a
+tabela da copa): o par dá os nomes (por igualdade, id da CBF de `NOMES`, `nomeNaCbf`, forma
+reduzida ou apelido), a fase e a rodada; mando invertido é problema; jogo fora da chave (fase
+ainda não sorteada no app) só é contado. Só entra placar de jogo de dia que já passou (a fonte pode
+mostrar placar parcial de jogo em andamento), regra que vale para todas as fontes. Ensaio ao vivo
+(14/12, 23h30): a API já lista a edição de 2027, ainda sem nenhum jogo; a FGF também ainda não
+mostra os jogos do Gaúcho de 2027.
+
+**Alarme geral (23h35):** além de divergência e de jogo à espera da segunda fonte, o job fica
+vermelho quando um jogo de competição com leitor continua sem placar 2 dias depois da data (fonte
+fora do ar ou vazia, nome não reconhecido). Competição sem leitor (Supercopa, Recopa, copas
+continentais) só aparece no resumo.
+
+**O que fica pendente:** Supercopa, Recopa e copas continentais ainda sem leitor na ingestão: o
+porteiro vai cobrá-las e o resumo do job diz "sem leitor"; a chave de cada fase seguinte da Copa do
+Brasil entra no app quando a CBF sortear (até lá o placar da fase fica "fora da chave"); a Ferj como
+terceira fonte do Carioca (conferir em 13/01); medir em janeiro o atraso de cada fonte (a Wikipédia pode atrasar
 um dia o Paulistão e o Carioca, que precisam dela como segunda fonte; um segundo horário de leitura
 resolveria, mas muda a decisão 13 de um gatilho só); a A2.
 
@@ -2725,9 +2740,8 @@ resolveria, mas muda a decisão 13 de um gatilho só); a A2.
 5. Feito em 03/12: navegação nova e as três direções de cor, no app; Gramado é o padrão.
 6. Ingestão: API da CBF, Conmebol, Paulistão por duas fontes; ligar o porteiro ao gatilho
    diário. A projeção e o arquivo de previsões pela Action já existem (workflow "Publicar").
-   Feito em 14/12: os estaduais (Paulistão A1 e A2, Carioca, Mineiro, Gaúcho) e o gatilho
-   diário. **Falta, com prazo: a Copa do Brasil (06/01) pela API da CBF; o Mineiro começa em
-   03/01 e já está coberto.**
+   Feito em 14/12: os estaduais (Paulistão A1 e A2, Carioca, Mineiro, Gaúcho), a Copa do
+   Brasil pela API da CBF e o gatilho diário. Falta: Supercopa, Recopa e copas continentais.
 7. Competições, na ordem do calendário. Com números desde 03/12: Paulistão A1 e A2, Séries
    A, B e C, e, sobre lista e sorteio projetados, Série D, Libertadores e Sul-Americana. Falta
    trocar cada projeção pela lista e pela chave oficiais quando saírem. Copa do Brasil: lista,
