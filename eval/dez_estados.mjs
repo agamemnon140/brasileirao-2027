@@ -28,6 +28,9 @@
 //      no lugar entra: o Brier não piora com o IC acima de zero), nos jogos dos seis.
 //   4. Informado, não decide: tudo de novo visto da pré-temporada (força de 1º de janeiro), que é o que o
 //      app mostra hoje.
+//   5. (Acrescentado depois de ver 1 a 4; não decide.) De onde vem o ganho de W10 (cada grupo de números
+//      trocado sozinho), estado a estado, o piso do erro de calibração (placares sorteados do próprio
+//      modelo: o que o acaso daria com o modelo certo) e o que sobra por divisão.
 import fs from 'node:fs';
 import path from 'node:path';
 import { carregarBrasil, SERIES, RAIZ } from './lib/dados.mjs';
@@ -37,7 +40,8 @@ import { carregarSeis, SEIS } from './lib/seisEstaduais.mjs';
 import { ajustarSementes, rhoDe, contextoDe, COL, UFS } from './lib/sementes.mjs';
 import { ajustar, errosPadrao } from './lib/poisson.mjs';
 import { replay, forcaSimetrica, normalizadores } from './lib/replay.mjs';
-import { regraR1, linhaR1, ic, brier, media, ANOS_ESCOLHA, ANO_CONFIRMA } from './lib/metricas.mjs';
+import { regraR1, linhaR1, ic, brier, media, calibracao, ANOS_ESCOLHA, ANO_CONFIRMA } from './lib/metricas.mjs';
+import { mulberry32 } from '../engine/rng.mjs';
 import { LIGA } from './copa_do_brasil.mjs';
 import { DESENHO, INTENSIDADE } from './desenho.mjs';
 import { sitDe as sit4 } from './estaduais_rj_mg_rs.mjs';
@@ -57,6 +61,8 @@ const vDe = m => (m.n === 'proprio' ? { ...V, nEqD: false } : m.n === 'fora4' ? 
 
 const memo = {};
 export function ajuste(anos, m) {
+  // m.troca: o do ar, só com estas colunas vindas do ajuste com dez estados (parte 5)
+  if (m.troca) { const a = ajuste(anos, {}), z = ajuste(anos, { dez: true }), b = [...a.b]; for (const j of m.troca) b[j] = z.b[j]; return { ...a, b }; }
   const k = anos.join() + (m.dez ? 10 : 4) + (m.n || '');
   return (memo[k] ||= { v: vDe(m), ...ajustarSementes(anos, vDe(m), { extras: m.dez ? EXTRAS10 : EXTRAS4, sit, lam: LAM }) });
 }
@@ -116,5 +122,14 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(RAIZ, 'eva
   for (const [n, m] of Object.entries(MODELOS)) { const f = ajuste(TODOS, m), c = contextoDe(f.b, 'SP'), cb = contextoDe(f.b, 'CB'), x = (j, k = 1) => `${(f.b[j] * k).toFixed(3)} ± ${f.ep[j].toFixed(3)}`;
     const o = saida.numeros[n] = { jogos: f.jogos, B: x(COL.nivel.B), C: x(COL.nivel.C), D: x(COL.nivel.D), ...(m.n === 'proprio' ? { semSerie: x(COL.nivel.N) } : {}), ...(m.n === 'fora4' ? { semSerieFora4: x(COL.bonus[0]) } : {}), descontoSerieA: x(COL.spA), estaduais: `${c.total.toFixed(3)} gols, ${(100 * c.pesoCasa).toFixed(1)}%`, copaDoBrasil: `${cb.total.toFixed(2)} gols, ${(100 * cb.pesoCasa).toFixed(1)}%`, memoriaA: x(COL.memoria.A), flaPal: x(COL.flaPal), estadoMetade: Object.fromEntries(DEZ.map(u => [u, +(f.b[COL.uf[u]] * INTENSIDADE.uf).toFixed(3)])) };
     console.log(`   ${n}: ${JSON.stringify(o)}`); }
+  console.log('\n5. De onde vem o ganho de W10 (não decide)'); const D = saida.depois = { grupos: {}, estados: {}, calibracao: {}, divisoes: {} }, n = COL.nivel;
+  for (const [rot, cols] of [['só os degraus da B, C e D', [n.B, n.C, n.D]], ['só o efeito de cada estado', Object.values(COL.uf)], ['só gols, mando e desconto dos estaduais', [COL.mu.SP, COL.mando.SP, COL.spA]]]) D.grupos[rot] = mostrar(`   ${rot}, nos seis`, { troca: cols }, W4, dosSeis);
+  for (const u of DEZ) { const d = TODOS.flatMap(a => { const c = rodar(W10)[a].filter(x => x.jogo.comp === u), b = rodar(W4)[a].filter(x => x.jogo.comp === u); return c.map((x, i) => brier(x, x.gc, x.gf) - brier(b[i], x.gc, x.gf)); }), i = D.estados[u] = ic(d); console.log(`   ${u}, 2022–2026: ${f4(i.media)} [${f4(i.lo)}; ${f4(i.hi)}] n=${i.n}`); }
+  for (const [k, m] of [['W4', W4], ['W10', W10]]) { const L = TODOS.flatMap(a => rodar(m)[a].filter(dosSeis)), rnd = mulberry32(11), s = Array.from({ length: 600 }, () => calibracao(L.map(x => { const u = rnd(); return { pH: x.pH, pD: x.pD, pA: x.pA, gc: u < x.pH ? 1 : 0, gf: u < x.pH + x.pD ? 0 : 1 }; })).ece).sort((a, b) => a - b), pp = v => +(100 * v).toFixed(2);
+    const c = D.calibracao[k] = { medido: pp(calibracao(L).ece), acaso: pp(s[300]), acaso90: [pp(s[30]), pp(s[570])] }; console.log(`   erro de calibração nos seis, ${k}: ${c.medido} pp; só o acaso, com o modelo certo: ${c.acaso} (90%: ${c.acaso90.join(' a ')})`); }
+  const pts = (m, d) => TODOS.flatMap(a => rodar(m, true)[a].filter(x => dosSeis(x) && x.jogo.fase === 'liga' && div(x.jogo.casa, a) !== div(x.jogo.fora, a)).flatMap(x => { const p = x.gc > x.gf ? 3 : x.gc === x.gf ? 1 : 0, q = x.gf > x.gc ? 3 : x.gc === x.gf ? 1 : 0; return [...(div(x.jogo.casa, a) === d ? [[`${x.jogo.casa}|${a}`, 3 * x.pH + x.pD, p]] : []), ...(div(x.jogo.fora, a) === d ? [[`${x.jogo.fora}|${a}`, 3 * x.pA + x.pD, q]] : [])]; }));
+  // IC por clube-temporada: os jogos do mesmo clube no mesmo ano não são independentes
+  const icClube = L => { const g = {}; for (const [k, e, q] of L) (g[k] ||= []).push(q - e); const G = Object.values(g), rnd = mulberry32(7), ms = Array.from({ length: 4000 }, () => { let s = 0, t = 0; for (let i = 0; i < G.length; i++) { const x = G[(rnd() * G.length) | 0]; for (const v of x) s += v; t += x.length; } return s / t; }).sort((a, b) => a - b); return [+ms[100].toFixed(2), +ms[3899].toFixed(2)]; };
+  for (const d of ['A', 'B', 'C', 'D', 'N']) { const a = pts(W4, d), z = pts(W10, d), x = D.divisoes[d] = { esperadoW4: +media(a.map(v => v[1])).toFixed(2), esperadoW10: +media(z.map(v => v[1])).toFixed(2), real: +media(z.map(v => v[2])).toFixed(2), sobra: +media(z.map(v => v[2] - v[1])).toFixed(2), ic: icClube(z), n: z.length }; console.log(`   ${d === 'N' ? 'sem série' : 'Série ' + d}, pontos por jogo na 1ª fase contra outra divisão, da pré-temporada: W4 ${x.esperadoW4}, W10 ${x.esperadoW10}, real ${x.real}; sobra ${x.sobra} [${x.ic.join('; ')}] n=${x.n}`); }
   fs.writeFileSync(path.join(RAIZ, 'eval', 'out', 'dez_estados.json'), JSON.stringify(saida, null, 1) + '\n');
 }
