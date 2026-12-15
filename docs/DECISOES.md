@@ -3011,6 +3011,47 @@ geral e, tocando no clube, as peças da força. Abaixo, "Como a força de partid
 números tirados de `parametros.json` (mudam sozinhos quando o fechamento muda). Os dados já vinham
 na projeção publicada (`forca`); nada novo no motor.
 
+### A simplificação refeita do jeito certo (15/12, 8h39–8h52)
+
+Dono (8h39): "Quero que recalcule a simplificação do jeito certo então". `eval/estaduais_simples2.mjs`
+(régua escrita antes de rodar, no cabeçalho). Cada modelo é um ajuste conjunto como o do fechamento
+(Séries A a D, Copa do Brasil, Paulistão A1 e A2 e, desde aqui, Carioca, Mineiro e Gaúcho, os
+quatro com o contexto do Paulistão), e o bônus de cada grupo (estado e divisão) é uma coluna que
+vale em todo jogo do clube. Escada do mais simples para cima, cada degrau pela R1 contra o anterior.
+`eval/lib/sementes.mjs` ganhou as colunas de bônus (`v.bonus`), o sem série no degrau da D
+(`v.nEqD`) e `opt.lam`; o fechamento e os estudos anteriores dão o mesmo resultado de antes.
+
+- Base **W**: o sem série com o degrau da Série D em todo lugar, sem bônus de estado nem de
+  divisão. O sem série com degrau próprio não passa (+0,0002 [−0,0015; +0,0020]).
+- Bônus comum aos quatro estados: sem série +0,0004, Série D −0,0003, Série C −0,0009 (3 de 4
+  anos, IC até +0,0006). Nenhum passa.
+- Estado a estado: SP Série C −0,0038 [−0,0098; +0,0022] (4 de 4 anos), SP Série D −0,0028
+  [−0,0064; +0,0007], SP sem série −0,0001, sem série por estado +0,0011. Nenhum passa. O mais
+  perto é a Série C de SP, a que tinha derrubado o W da manhã.
+- **Conferência:** o modelo no ar contra W, nos jogos de todo clube abaixo da A dos quatro estados
+  e de todo sem série: −0,0003 [−0,0016; +0,0010], 2 de 4 anos. A forma de hoje refeita no mesmo
+  ajuste: −0,0005 [−0,0019; +0,0009]. Nenhum passa; W passa pela conferência. Nos jogos nacionais
+  dos paulistas da Série C, o que antes era +0,0079 com o IC acima de zero agora é −0,0036
+  [−0,0103; +0,0032]: o erro da manhã era o ajuste só nos estaduais.
+- **Passo 5, o desconto da Série A nos estaduais** (acrescentado às 8h46, antes de rodar; pelo
+  mesmo princípio): W contra W sem o desconto, nos jogos de estadual com clube da A: −0,0024
+  [−0,0049; +0,00005], 4 de 4 anos, 2026 −0,0021, calibração 3,00 → 1,94 pp. **Falha (a) por um
+  fio.** Sem o desconto, o ajuste baixa o degrau de todas as divisões (B −0,42 → −0,30, C −0,45 →
+  −0,33, D −0,84 → −0,73): o desconto age também nos jogos nacionais.
+- Verificação (`eval/estaduais_simples2_todos.mjs`): todas as comparações medidas em todos os jogos.
+  Nada muda de lado: nenhum bônus passa; no ar × W +0,0003 [−0,0004; +0,0010] (a favor de W; só
+  nos nacionais +0,0006 [−0,0001; +0,0013]); o desconto −0,0004 [−0,0007; +0,0000], de novo um fio.
+
+Números de W (2022–2026): degrau B −0,421, C −0,446, D −0,841 (sem série igual à D); estado
+(metade) SP +0,129, RJ +0,086, MG +0,050, RS +0,064; desconto −0,169. Contra o no ar, a força de
+partida mudaria: SP Série C −0,07, SP Série D −0,18, SP sem série −0,09, MG sem série −0,10, RJ sem
+série −0,03, RS sem série +0,04, RJ/MG/RS Série C +0,03, sem série de outros estados +0,24 (o
+degrau do sem série passa a ser o da D); Série B igual.
+
+**Nada foi ao ar.** Aplicar W troca o degrau paulista, o do estadual de 14/12 e o degrau próprio
+do sem série por um degrau só e o efeito do estado também para SP. Decisões do dono: (1) aplicar W;
+(2) o desconto: pela régua sai, por um fio; ficar com ele seria premissa rotulada.
+
 ## Ordem do trabalho
 
 1. Feito em 03/12: este registro e a sonda de fontes.

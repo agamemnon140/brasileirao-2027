@@ -40,6 +40,9 @@ export const COL = {
   // Série A, 14/12/2026 (eval/memoria_intervalo.mjs), no lugar do G4: a memória cresce quando o
   // intervalo entre os campeonatos encurta, e um bônus para Flamengo e Palmeiras
   intervalo: n++, flaPal: n++,
+  // 15/12/2026 (eval/estaduais_simples2.mjs): bônus de grupos de clubes por estado e divisão, na
+  // força de partida (v.bonus = { 'UF|div': casa }); oito casas livres
+  bonus: Array.from({ length: 8 }, () => n++),
 };
 export const P = n;
 export const RIDGES_UF = [10, 30, 100, 300];
@@ -50,7 +53,10 @@ const vale = (opt, chave) => opt === true || (Array.isArray(opt) && opt.includes
 export function xClube(sit, v) {
   const x = [], kt = `${sit.tipo}|${sit.div}`;
   // nEqD (15/12/2026, eval/estaduais_simples.mjs, parte 6): o sem série com o degrau da Série D
-  if (sit.div !== 'A') x.push([COL.nivel[v.nEqD && sit.div === 'N' ? 'D' : sit.div], 1]);
+  // (nEqDUfs: só nesses estados)
+  const nD = v.nEqD || (v.nEqDUfs && v.nEqDUfs.includes(sit.uf));
+  if (sit.div !== 'A') x.push([COL.nivel[nD && sit.div === 'N' ? 'D' : sit.div], 1]);
+  if (v.bonus && sit.uf) { const k = v.bonus[`${sit.uf}|${sit.div}`]; if (k !== undefined) x.push([COL.bonus[k], 1]); }
   if (sit.tipo === 'ficou' && sit.dev && vale(v.memoria, sit.div)) x.push([COL.memoria[sit.div], sit.dev]);
   if (kt === 'caiu|B' && v.caiuB === 'posicao' && sit.posAnt) x.push([COL.caiuB[sit.posAnt <= 18 ? '17-18' : '19-20'], 1]);
   else if (COL.troca[kt] !== undefined && vale(v.troca, kt)) x.push([COL.troca[kt], 1]);
@@ -87,7 +93,9 @@ const ridgeDe = lam => { const r = new Array(P).fill(0); for (const u of UFS) r[
 
 export function ajustarSementes(anos, v, opt = {}) {
   let lam = 0;
-  if (v.uf) {
+  // opt.lam (15/12/2026): o encolhimento do estado dado, sem a escolha por validação
+  if (v.uf && opt.lam !== undefined) lam = opt.lam;
+  else if (v.uf) {
     // escolhe o encolhimento do estado deixando um ano de fora dentro do próprio treino
     let melhor = -Infinity;
     for (const cand of RIDGES_UF) {
@@ -112,6 +120,7 @@ GRUPO[COL.g12B] = 'g12|B';
 GRUPO[COL.elite] = 'elite|A';
 GRUPO[COL.intervalo] = 'memoria|A';
 GRUPO[COL.flaPal] = 'flaPal|A';
+for (const j of COL.bonus) GRUPO[j] = 'bonus';
 export const grupoDe = j => GRUPO[j];
 // intensidade: { peça: multiplicador } aplicado ao coeficiente ajustado na hora de montar a
 // força de partida (1 = como ajustado; 0,5 = metade do efeito). O ajuste em si não muda.
