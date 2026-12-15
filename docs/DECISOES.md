@@ -2567,6 +2567,22 @@ classificados de outro modo e podemos ver isso? Podemos também clicar para expa
   com a linha de corte da temporada do meio entre as linhas. Abre nos 12 de cada lado do corte;
   um botão mostra a fila inteira.
 
+### Série D de 2028: a vaga do clube de fora da lista é do estado (14/12, 22h)
+
+Pergunta do dono: "As vagas sem dono parecem esquisitas agora que definimos esse novo conceito
+do sorteio… elas tem dono e são estaduais não?". Têm. Desde o atalho, a copa estadual de 2027 é
+sorteada entre os clubes do estado fora das Séries A a C e mais um que não está na lista; quando
+ele ganha, a vaga é da federação, com dono sem nome.
+
+- O motor separa os dois casos: `foraDaLista` (Série D 0,63; Copa do Brasil 1,4 por temporada)
+  e `semDono`, que fica só para vaga que os dados não preenchem (0,01). Na Série D, a vaga do
+  clube de fora da lista conta em "vagas dos estados" (64,0 = 63,4 com nome + 0,6 sem nome),
+  com a linha "dessas, de um clube de fora da lista"; por estado, `estados[].foraD`.
+- A copa sorteada passa a ter até doze colocados (eram quatro): quando o campeão e os seguintes
+  já têm vaga, a da Copa do Brasil desce até alguém, em vez de sobrar (0,08 → 0).
+- Textos da área 2028 (Série D, Copa do Brasil, detalhe do estado) trocam "sem dono" por "clube
+  de fora da lista"; "sem dono nos dados" só aparece se houver.
+
 ## Ordem do trabalho
 
 1. Feito em 03/12: este registro e a sonda de fontes.

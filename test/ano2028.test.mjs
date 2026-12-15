@@ -33,13 +33,14 @@ test('2028 fecha: 20, 20, 28 e 96 clubes nas séries, 128 na Copa do Brasil, sei
   for (const [s, n] of [['A', 20], ['B', 20], ['C', 28], ['D', 96]]) perto(R.estados.reduce((a, e) => a + e[s], 0), n, 0.08, 'Série ' + s); // 27 valores arredondados
   assert.deepEqual(R.estados.map(e => e.uf), UFS);
   assert.deepEqual(['A', 'B', 'C', 'D'].map(s => R.estados.reduce((a, e) => a + e.em2027[s], 0)), [20, 20, 24, 96]);
-  perto(soma(R.serieD) + R.semDono.serieD, 96, 0.02, 'Série D');
-  perto(soma(R.serieD, 'caiu'), 2, 0.001, 'dois caem da Série C'); perto(soma(R.serieD, 'estadual') + R.semDono.serieD, 64, 0.02, '64 vagas das federações');
+  perto(soma(R.serieD) + R.semDono.serieD + R.foraDaLista.serieD, 96, 0.02, 'Série D');
+  perto(soma(R.serieD, 'caiu'), 2, 0.001, 'dois caem da Série C'); perto(soma(R.serieD, 'estadual') + R.semDono.serieD + R.foraDaLista.serieD, 64, 0.02, '64 vagas das federações');
+  perto(R.serieDVagas.estadual.media, 64, 0.06, 'a vaga do clube de fora da lista conta como vaga do estado');
   for (const x of R.serieD) perto(x.caiu + x.estadual + x.fase3 + x.ranking, x.p, 0.03, x.time);
   perto(soma(R.sulAmericana), 6, 0.001, 'Sul-Americana');
   const lib = soma(R.libertadores); assert.ok(lib > 7.5 && lib < 8.4, 'Libertadores: ' + lib); perto(soma(R.libertadores, 'pre'), 2, 0.001, 'pré');
-  perto(soma(R.copaDoBrasil) + R.semDono.copaDoBrasil, 128, 0.05, 'Copa do Brasil');
-  perto(soma(R.copaDoBrasil, 'serieA'), 20, 0.001, 'Série A'); perto(soma(R.copaDoBrasil, 'estadual') + R.semDono.copaDoBrasil, 102, 0.006, 'estados'); // as vagas sem dono saem arredondadas a 0,01
+  perto(soma(R.copaDoBrasil) + R.semDono.copaDoBrasil + R.foraDaLista.copaDoBrasil, 128, 0.05, 'Copa do Brasil');
+  perto(soma(R.copaDoBrasil, 'serieA'), 20, 0.001, 'Série A'); perto(soma(R.copaDoBrasil, 'estadual') + R.semDono.copaDoBrasil + R.foraDaLista.copaDoBrasil, 102, 0.006, 'estados'); // as vagas sem dono saem arredondadas a 0,01
   perto(soma(R.copaDoBrasil, 'fase2'), 62, 0.006, 'pulam a 1ª fase: 60 na 2ª e dois da Série B na 3ª (regulamento de 2027)');
   // ninguém vai às duas copas continentais, e ninguém joga a Série D estando nas Séries A a C de 2028
   for (const x of R.libertadores) { const s = R.sulAmericana.find(y => y.time === x.time); assert.ok(x.p + (s ? s.p : 0) <= 100.01, x.time); }
@@ -84,7 +85,8 @@ test('atalho dos estaduais (14/12/2026): classificação sorteada, posição e s
     perto(c.fora, 100 / (c.clubes + 1), 8, `${c.nome}: clube de fora`);
   }
   assert.ok(R.copasEstaduais.some(c => c.nome === 'Copa Paulista') && R.copasEstaduais.some(c => c.nome === 'Copa FGF'), 'as copas da Copa do Brasil e as do molde da Série D');
-  assert.ok(R.semDono.copaDoBrasil < 3, 'a vaga de copa sem campeão nos dados deixou de ficar sem dono: ' + R.semDono.copaDoBrasil);
+  assert.ok(R.semDono.copaDoBrasil < 0.05 && R.semDono.serieD < 0.05, 'sem dono nos dados, quase nada: ' + JSON.stringify(R.semDono));
+  assert.ok(R.foraDaLista.copaDoBrasil > 0.5 && R.foraDaLista.copaDoBrasil < 3 && R.foraDaLista.serieD > 0.2 && R.foraDaLista.serieD < 1.2, 'clube de fora da lista: ' + JSON.stringify(R.foraDaLista));
   // com o resultado de 2027, o estado sai do sorteio: a fila escrita à mão vale, e o lugar "@" da copa é sorteado
   const E2 = structuredClone(E), b = E2.base2028;
   b.estaduais2027 = { ...b.estaduais2027, repetem2026: b.estaduais2027.repetem2026.filter(u => u !== 'RJ'), encerrados: ['RJ'] };

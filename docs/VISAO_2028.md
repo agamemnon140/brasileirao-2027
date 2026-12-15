@@ -168,8 +168,8 @@ de 2028, sai das mesmas temporadas sorteadas.
   cada clube (`fontes/campeoes_nacionais.json`, de `npm run campeoes-nacionais`): a força do
   clube nas copas da Conmebol (pontos de 2016 a 2026, cada ano valendo 0,7 do seguinte, somados
   ao coeficiente histórico) e o nível de entrada nas copas. Medido nos títulos de 2018 a 2026.
-- Limites: o sorteio do campeão nacional não conversa com as copas sorteadas; vaga sem dono não
-  pontua; os campeões de 2026 da Colômbia (2º semestre), do Peru e da Bolívia ainda não entraram.
+- Limites: o sorteio do campeão nacional não conversa com as copas sorteadas; vaga continental
+  sem dono não pontua; os campeões de 2026 da Colômbia (2º semestre), do Peru e da Bolívia ainda não entraram.
 - Quando a Conmebol publicar o ranking de 2027: trocar a âncora (`base2028` passa a ser o total
   de 2027 menos um décimo de cada ano de 2017 a 2026, mais o histórico de 2017).
 
@@ -181,9 +181,9 @@ de 2028, sai das mesmas temporadas sorteadas.
   campeão continental em 13%.
 - **Sul-Americana de 2028**: quase plana, com quinze clubes entre 30% e 33%.
 - **Série D de 2028** (com o atalho dos estaduais, 14/12/2026): 247 clubes com 1% ou mais
-  (eram 151). Das 96 vagas, 2 são de quem cai da Série C, 63,4 das federações, 14,9 da 3ª
-  fase da Série D e 15,1 do ranking; 0,6 fica sem dono. Antes do atalho: 62,7, 8,8 e 21,2,
-  com 1,3 sem dono. Paulistas: Portuguesa-SP 87%, Noroeste 73%, Primavera-SP 72%,
+  (eram 151). Das 96 vagas, 2 são de quem cai da Série C, 64 das federações (0,6 delas de um
+  clube de fora da lista, campeão de copa estadual sorteada), 14,4 da 3ª fase da Série D e
+  15,6 do ranking. Antes do atalho: 62,7 das federações, 8,8 e 21,2, com 1,3 sem dono. Paulistas: Portuguesa-SP 87%, Noroeste 73%, Primavera-SP 72%,
   Capivariano 71%, Juventus 69%, Velo Clube e XV de Piracicaba 36%, São José-SP 34% (eram
   89%: a Copa Paulista de 2027 é sorteada), Água Santa 5% (eram 61%: a linha de corte do
   ranking subiu de 559 para 962 pontos).
@@ -218,9 +218,11 @@ potes nas copas continentais.
 1. O sorteio dos estaduais usa um ruído só para todos os estados e não tem clube novo (quem
    sobe da 2ª divisão entra no fim da ordem quando a lista de participantes chegar). A
    classificação parcial (em_andamento) é tomada como está, sem sortear quem segue vivo.
-2. Vaga sem dono: só a de um clube de fora da lista que ganha uma copa estadual sorteada (1,5
-   na Copa do Brasil e 0,6 na Série D, em média). Até 14/12/2026 eram seis na Copa do Brasil
-   (copas de CE, MS, MT, PB, PR e SC sem campeão nos dados) e 1,3 na Série D.
+2. Clube de fora da lista: a copa estadual sorteada inclui um clube que não está na lista (2ª
+   divisão do estado, por exemplo). Quando ele ganha, a vaga é do estado, sem nome: 1,4 na Copa
+   do Brasil e 0,6 na Série D, em média (`foraDaLista`). Vaga sem dono nos dados, ~0. Até
+   14/12/2026 eram seis sem dono na Copa do Brasil (copas de CE, MS, MT, PB, PR e SC sem
+   campeão nos dados) e 1,3 na Série D.
 3. A Série D e as copas de 2027 que alimentam a conta ainda são lista e sorteio projetados.
 4. No ranking, os pontos de 2027 de quem cai no mata-mata da Série D ou fica do 3º ao 8º
    na Série C entram pela média da faixa (a simulação não ordena a campanha dentro da

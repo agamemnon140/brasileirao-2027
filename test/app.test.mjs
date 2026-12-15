@@ -147,7 +147,7 @@ test('clube, 2028 e ajustes', () => {
   assert.ok(!app.CLUBES.some(c => c.startsWith('Vaga em aberto') || c === 'Boca Juniors'), 'vaga e clube estrangeiro não são escolhíveis');
   const y = tela({ area: '2028' }); ver(y, '2028');
   assert.ok(y.includes('Série A de 2028: 20 vagas') && y.includes('Flamengo') && y.includes('sobe da Série B') && y.includes('Premissa') && y.includes('Estados'));
-  for (const [ini, textos] of [[{ serie: 'D' }, ['Série D de 2028: 96 vagas', 'vaga do estado', 'ranking da CBF', 'vaga sem dono']], [{ aba: 'estados' }, ['Clubes de cada estado em 2028', 'Série D', 'SP']],
+  for (const [ini, textos] of [[{ serie: 'D' }, ['Série D de 2028: 96 vagas', 'vaga do estado', 'ranking da CBF', 'clube de fora da lista']], [{ aba: 'estados' }, ['Clubes de cada estado em 2028', 'Série D', 'SP']],
     [{ aba: 'copas' }, ['Brasileiros na Libertadores de 2028', 'Grupos', 'Pré', 'Flamengo']], [{ aba: 'copas', copa: 'sula' }, ['Brasileiros na Sul-Americana de 2028']],
     [{ aba: 'copas', copa: 'cb' }, ['Copa do Brasil de 2028: 128 vagas', '2ª fase', 'Paysandu']], [{ aba: 'ranking' }, ['Ranking Nacional de Clubes de 2028', 'refeitos dos jogos', 'dá o total publicado para 235 dos 235 clubes', 'Flamengo']],
     [{ aba: 'ranking', ranking: 'conmebol' }, ['Ranking de Clubes da Conmebol de 2028', 'fecha com a publicada em 308 dos 308 clubes', 'Boca Juniors', 'Grêmio', 'Só brasileiros', 'Campeonatos nacionais de 2027: quem pode ser campeão', 'Uruguai', 'Peñarol', 'o favorito foi campeão em']],
@@ -303,7 +303,7 @@ test('pedidos de 05/12 (noite): classificação atual, potes, histórico, últim
   const y = tela({ area: '2028', ano2028: { serie: 'D' } });
   // a fila do ranking, na ordem do ranking, com a linha de corte e quem entra por outro caminho (14/12/2026)
   const FR = app.PUBLICADA.ano2028.serieDVagas.filaRanking, iC = FR.findIndex(x => x.pts < app.PUBLICADA.ano2028.serieDVagas.corte.p50);
-  for (const x of ['Como as 96 vagas se dividem', 'Classificados duas vezes', 'A fila do ranking da CBF', 'linha de corte, na temporada do meio', 'Outro', 'Ver a fila inteira', 'clube de fora da lista', FR[iC].time]) assert.ok(y.includes(x), '2028, Série D: ' + x);
+  for (const x of ['Como as 96 vagas se dividem', 'Classificados duas vezes', 'A fila do ranking da CBF', 'linha de corte, na temporada do meio', 'Outro', 'Ver a fila inteira', 'dessas, de um clube de fora da lista', 'tem dono; só não tem nome', FR[iC].time]) assert.ok(y.includes(x), '2028, Série D: ' + x);
   for (let k = 1; k < FR.length; k++) assert.ok(FR[k].pts <= FR[k - 1].pts, 'fila na ordem do ranking');
   for (const x of FR) assert.ok(Math.abs(x.acima + x.outro + x.ranking + x.fora - 100) < 0.6, `${x.time}: os quatro destinos somam 100`);
 });

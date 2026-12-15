@@ -245,17 +245,17 @@ function VagasD({ favorito, uf = '' }) {
   // a fila do ranking na ordem do ranking; sem "ver todos", os 12 de cada lado da linha de corte
   const F = (V.filaRanking || []).filter(x => doEstado(uf, x)), corte = V.corte.p50, iCorte = F.findIndex(x => x.pts < corte);
   const ini = uf || todaFila ? 0 : Math.max(0, (iCorte < 0 ? F.length : iCorte) - 12), fim = uf || todaFila ? F.length : Math.min(F.length, (iCorte < 0 ? F.length : iCorte) + 12);
-  const foraDaLista = (Y.estados || []).filter(e => e.semDonoD > 0.005).sort((a, b) => b.semDonoD - a.semDonoD);
+  const foraDaLista = (Y.estados || []).filter(e => e.foraD > 0.005).sort((a, b) => b.foraD - a.foraD);
   return (
     <div className="cartoes">
       <div className="cartao">
         <h3>Como as 96 vagas se dividem</h3>
         <table className="pecas"><tbody>
-          {[['caem da Série C', V.caiu], ['vagas dos estados', V.estadual], ['3ª fase da Série D de 2027, sem subir', V.fase3], ['ranking da CBF', V.ranking]].map(([r, x]) => <tr key={r}><th scope="row" className="clube" style={{ fontWeight: 500 }}>{r}</th><td>{num1(x.media)}</td><td className="apagado pequeno">{faixa(x)}</td></tr>)}
-          <tr><th scope="row" className="clube" style={{ fontWeight: 500 }}>clube de fora da lista</th><td>{num1(V.semDono)}</td><td /></tr>
+          {[['caem da Série C', V.caiu], ['vagas dos estados', V.estadual], ...(V.fora && V.fora.media > 0 ? [['dessas, de um clube de fora da lista', V.fora, true]] : []), ['3ª fase da Série D de 2027, sem subir', V.fase3], ['ranking da CBF', V.ranking]].map(([r, x, sub]) => <tr key={r}><th scope="row" className="clube" style={{ fontWeight: sub ? 400 : 500, paddingLeft: sub ? '1.2em' : undefined }}>{r}</th><td>{num1(x.media)}</td><td className="apagado pequeno">{faixa(x)}</td></tr>)}
+          {V.semDono > 0.005 && <tr><th scope="row" className="clube" style={{ fontWeight: 500 }}>sem dono nos dados</th><td>{num1(V.semDono)}</td><td /></tr>}
         </tbody></table>
         <p className="pequeno apagado" style={{ margin: '6px 0 0' }}>Média das temporadas sorteadas e, ao lado, a faixa de 8 em cada 10. Na ordem do regulamento: quem já entrou por um caminho não ocupa a vaga de outro.</p>
-        {V.semDono > 0.005 && <p className="pequeno apagado" style={{ margin: '6px 0 0' }}>Clube de fora da lista: o lugar da fila da federação que vem de uma copa estadual ({foraDaLista.map(e => `${NOME_UF[e.uf]} ${num2(e.semDonoD)}`).join(', ')}). A copa de 2027 é sorteada por igual entre os clubes do estado fora das Séries A a C e mais um, que não está na lista (um da 2ª divisão, por exemplo, como o Gramadense na Copa FGF de 2026). Quando ele ganha, a vaga conta para o estado, sem nome.</p>}
+        {foraDaLista.length > 0 && <p className="pequeno apagado" style={{ margin: '6px 0 0' }}>Clube de fora da lista: em seis estados um lugar da fila da federação vem de uma copa estadual ({foraDaLista.map(e => `${NOME_UF[e.uf]} ${num2(e.foraD)}`).join(', ')}). A copa de 2027 é sorteada por igual entre os clubes do estado fora das Séries A a C e mais um que não está na lista (um da 2ª divisão, como o Gramadense, campeão da Copa FGF de 2026). Quando ele ganha, a vaga é do estado e tem dono; só não tem nome.</p>}
       </div>
       <div className="cartao">
         <h3>Classificados duas vezes</h3>
@@ -376,7 +376,7 @@ function Series28({ favorito, inicial, abertoInicial, uf = '' }) {
             </Linha28>
           ); })}</div>}</Corte>
           {Y.serieD.filter(x => doEstado(uf, x)).length > d.length && <p className="pequeno apagado">Mais {Y.serieD.filter(x => doEstado(uf, x)).length - d.length} clubes têm menos de 1% de chance e não aparecem.</p>}
-          <p className="estado">Soma das chances: {num1(Y.serieD.reduce((a, x) => a + x.p, 0) / 100)} clubes, mais {num1(Y.semDono.serieD)} vaga sem dono (copa estadual sem campeão nos dados). As vagas das federações supõem que os estaduais de 2027 repetem os de 2026; em São Paulo vale o Paulistão simulado.</p>
+          <p className="estado">Soma das chances: {num1(Y.serieD.reduce((a, x) => a + x.p, 0) / 100)} clubes da lista{Y.foraDaLista ? `, mais ${num1(Y.foraDaLista.serieD)} vaga de um clube de fora da lista (campeão de copa estadual sorteada)` : ''}{Y.semDono.serieD > 0.005 ? ` e ${num1(Y.semDono.serieD)} sem dono nos dados` : ''}. As vagas das federações saem da classificação sorteada de cada estadual de 2027 (ou do resultado, onde já entrou); em São Paulo vale o Paulistão simulado.</p>
         </>
       )}
     </>
@@ -413,7 +413,8 @@ function DetalheEstado({ e }) {
         </>
       )}
       <CopasDoEstado uf={e.uf} />
-      {e.semDonoD > 0.005 && <p className="pequeno apagado">A Série D conta {num1(e.semDonoD)} vaga do estado sem dono, em média: a de um clube de fora da lista que ganha a copa estadual sorteada.</p>}
+      {e.foraD > 0.005 && <p className="pequeno apagado">Outro clube de {NOME_UF[e.uf]}, de fora da lista: {pct(e.foraD * 100)}% de chance de ficar com uma vaga do estado na Série D, ganhando a copa estadual sorteada.</p>}
+      {e.semDonoD > 0.005 && <p className="pequeno apagado">A Série D conta {num1(e.semDonoD)} vaga do estado sem dono nos dados.</p>}
     </>
   );
 }
@@ -584,7 +585,7 @@ function Copas28({ favorito, inicial, abertoInicial, uf = '' }) {
             </table></div>
           )}</Corte>
           <p className="pequeno apagado">Colunas: vai à Copa do Brasil; pela Série A; como campeão; pela vaga do estado; pula a 1ª fase. {DICA_ORDEM}</p>
-          <p className="estado">{num1(Y.semDono.copaDoBrasil)} vagas de estado ficam sem dono, em média: as que um clube de fora da lista leva numa copa estadual sorteada. As vagas dos estaduais saem da classificação sorteada (ou do resultado de 2027, onde já entrou); as das copas regionais supõem que 2027 repete 2026; em São Paulo vale o Paulistão simulado.</p>
+          <p className="estado">{num1(Y.foraDaLista ? Y.foraDaLista.copaDoBrasil : 0)} vaga de estado, em média, vai para um clube de fora da lista que ganha uma copa estadual sorteada (tem dono, só não tem nome){Y.semDono.copaDoBrasil > 0.005 ? `; ${num1(Y.semDono.copaDoBrasil)} fica sem dono nos dados` : ''}. As vagas dos estaduais saem da classificação sorteada (ou do resultado de 2027, onde já entrou); as das copas regionais supõem que 2027 repete 2026; em São Paulo vale o Paulistão simulado.</p>
         </>
       )}
     </>
