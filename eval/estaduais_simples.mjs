@@ -35,6 +35,15 @@
 //      → D1  C, D e sem série, cada um o seu, iguais nos quatro (B zero).
 //      → C0  a forma de hoje (seis números).
 // Mesma regra: cada degrau entra se passar pela R1 contra o último que entrou; fica o último.
+//
+// PARTE 3, RÉGUA ESCRITA ANTES DE RODAR (15/12/2026, 8h15 da tarde do dono: 8h11 "Mas o pênalti
+// para série A ficou?"; escrita às 8h20). Em todos os modelos acima o desconto da Série A ficou o do
+// fechamento (−0,20, ajustado com o Paulistão), igual nos quatro. Pelo princípio ele também tem de
+// se provar ao lado do bônus único:
+//   D3s  só o bônus do sem série, sem desconto da Série A (o bônus reajustado).
+//   D3a  o bônus e o desconto, os dois ajustados juntos nos quatro estaduais.
+// D3a entra se passar pela R1 contra D3s; senão fica D3s. D3 (o desconto do fechamento, fixo)
+// contra D3s, informado.
 import fs from 'node:fs';
 import path from 'node:path';
 import { carregarBrasil, SERIES, RAIZ } from './lib/dados.mjs';
@@ -64,26 +73,32 @@ const MODELOS = {
   R2: (uf, div) => (['B', 'C'].includes(div) ? 'B e C' : ['D', 'N'].includes(div) ? `D e sem série ${uf}` : null),
   D3: (uf, div) => (div === 'N' ? 'sem série' : null),
   D2: (uf, div) => (['D', 'N'].includes(div) ? div : null),
+  D3s: (uf, div) => (div === 'N' ? 'sem série' : null),
+  D3a: (uf, div) => (div === 'N' ? 'sem série' : null),
   D1: (uf, div) => (['C', 'D', 'N'].includes(div) ? div : null),
   C0: (uf, div) => (uf === 'SP' ? (['C', 'D', 'N'].includes(div) ? `SP ${div}` : null) : div === 'N' ? `sem série ${uf}` : null),
 };
+// O desconto da Série A em cada modelo: o do fechamento (padrão), nenhum ou ajustado com o bônus.
+const DESCONTO = { D3s: 'nenhum', D3a: 'ajustado' }, descontoDe = m => DESCONTO[m] || 'fixo';
 const grupoDe = (m, sit) => (UFS4.includes(sit.uf) ? MODELOS[m](sit.uf, sit.div) : null);
 
 const memo = {};
 export function ajustarBonus(anos, m) {
   return (memo[anos.join() + m] ||= (() => {
-    const fit = fitDe(anos, FINAL), b = fit.b, dS = b[COL.spA], muS = b[COL.mu.SP], hS = b[COL.mando.SP], L = [], cols = [];
+    const fit = fitDe(anos, FINAL), b = fit.b, dS = descontoDe(m) === 'fixo' ? b[COL.spA] : 0, muS = b[COL.mu.SP], hS = b[COL.mando.SP], L = [], cols = descontoDe(m) === 'ajustado' ? ['desconto da Série A'] : [];
     const col = g => { if (g === null) return null; let j = cols.indexOf(g); if (j < 0) { cols.push(g); j = cols.length - 1; } return j; };
     for (const g of jogosEst) {
       if (!anos.includes(g.ano)) continue;
       const sc = sitDe(g.casa, g.ano), sf = sitDe(g.fora, g.ano), d = rho0(sc, b) - rho0(sf, b) + dS * (ehA(g.casa, g.ano) - ehA(g.fora, g.ano));
       const x = [], jc = col(grupoDe(m, sc)), jf = col(grupoDe(m, sf));
       if (jc !== null) x.push([jc, 1]); if (jf !== null) x.push([jf, -1]);
+      if (descontoDe(m) === 'ajustado') { const a = ehA(g.casa, g.ano) - ehA(g.fora, g.ano); if (a) x.push([0, a]); }
       L.push({ y: g.gc, o: d + muS + hS, x }); L.push({ y: g.gf, o: -d + muS, x: x.map(([j, u]) => [j, -u]) });
     }
-    if (!cols.length) return { fit, bonus: {}, ep: {} };
+    if (!cols.length) return { fit, bonus: {}, ep: {}, dS };
     const f = ajustar(L, cols.length), ep = errosPadrao(L, f.b);
-    return { fit, bonus: Object.fromEntries(cols.map((g, j) => [g, f.b[j]])), ep: Object.fromEntries(cols.map((g, j) => [g, ep[j]])) };
+    const bonus = Object.fromEntries(cols.map((g, j) => [g, f.b[j]]));
+    return { fit, bonus, ep: Object.fromEntries(cols.map((g, j) => [g, ep[j]])), dS: descontoDe(m) === 'ajustado' ? bonus['desconto da Série A'] : dS };
   })());
 }
 
@@ -95,7 +110,7 @@ export function preverM(ano, m) {
   const rho = c => { const s = sitDe(c, ano), g = grupoDe(m, s); return rho0(s, b) + (g !== null ? f.bonus[g] ?? 0 : 0); };
   const forca = forcaSimetrica(Object.fromEntries(clubes.map(c => [c, rho(c)])));
   const Kn = Object.fromEntries(SERIES.map(s => [s, normalizadores(clubes.filter(c => B.divisao(c, ano) === s), forca)]));
-  const cb = contextoDe(b, 'CB'), muS = b[COL.mu.SP], hS = b[COL.mando.SP], dS = b[COL.spA];
+  const cb = contextoDe(b, 'CB'), muS = b[COL.mu.SP], hS = b[COL.mando.SP], dS = f.dS;
   const ctxEst = g => { const a = dS * (ehA(g.casa, ano) - ehA(g.fora, ano)), mc = Math.exp(muS + hS + a), mf = Math.exp(muS - a); return { total: mc + mf, pesoCasa: mc / (mc + mf) }; };
   return replay(jogos, forca, g => (UFS4.includes(g.comp) ? ctxEst(g) : g.comp === 'CB' ? { ...cb, w: 1 } : { ...LIGA[g.comp], ...Kn[g.comp], w: 1 }));
 }
@@ -118,6 +133,10 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(RAIZ, 'eva
   saida.fica2 = fica2;
   console.log(`\nFica (parte 2): ${fica2}`);
   if (fica2 !== 'C0') cmp('C0', fica2, ' (a forma de hoje contra o que fica, informado)');
+  console.log('\nParte 3 (régua das 8h20): o desconto da Série A ao lado do bônus único');
+  const fica3 = cmp('D3a', 'D3s') ? 'D3a' : 'D3s'; saida.fica3 = fica3;
+  cmp('D3', 'D3s', ' (o desconto do fechamento, fixo; informado)');
+  console.log(`\nFica (parte 3): ${fica3}`);
   console.log('\nBônus ajustados em 2022–2026 (± erro-padrão):');
   for (const m of Object.keys(MODELOS)) { const f = ajustarBonus(TODOS, m); saida.numeros[m] = Object.fromEntries(Object.entries(f.bonus).map(([g, v]) => [g, `${v.toFixed(3)} ± ${f.ep[g].toFixed(3)}`])); console.log(`  ${m}: ${Object.entries(saida.numeros[m]).map(([g, v]) => `${g} ${v}`).join(' · ') || '—'}`); }
   fs.writeFileSync(path.join(RAIZ, 'eval', 'out', 'estaduais_simples.json'), JSON.stringify(saida, null, 1) + '\n');

@@ -2927,6 +2927,15 @@ Ressalva: no Paulistão sozinho, separar D e C ainda passa (D1 × D3 só em SP: 
 C, D, sem série e o do estadual por estado) por D3, o que muda o Paulistão no ar (o clube da Série
 D de SP perde +0,29; o sem série de SP vai de +0,46 a +0,30; RS de +0,19 a +0,30).
 
+Parte 3 (dono, 8h11: "Mas o pênalti para série A ficou?"; régua das 8h20, antes de rodar): em
+todos os modelos acima o desconto da Série A ficou o do fechamento (−0,20), igual nos quatro; pelo
+princípio ele também tem de se provar ao lado do bônus único. Bônus e desconto ajustados juntos nos
+quatro estaduais contra só o bônus: −0,0049 [−0,0085; −0,0014], 4/4 anos, calibração 3,37 → 2,49 pp:
+**o desconto fica.** Ajustado junto, sai −0,230 ± 0,027 (bônus +0,294); com o −0,20 do fechamento
+fixo o ganho é o mesmo (−0,0049), então fica o −0,20 que já está no ar (regra estável). A regra dos
+estaduais pelo princípio: **dois números para os quatro**, desconto de −0,20 para o clube da Série
+A e +0,30 para o clube sem série nacional.
+
 ## Ordem do trabalho
 
 1. Feito em 03/12: este registro e a sonda de fontes.
