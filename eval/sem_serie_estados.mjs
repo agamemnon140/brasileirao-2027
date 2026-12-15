@@ -46,7 +46,7 @@ const memo = {};
 export function desconto(anos, grupo) {
   return (memo[anos.join() + grupo.join()] ||= (() => {
     const f = ajuste(anos, MODELOS.W4), b = f.b, L = [];
-    for (const g of EST) { if (!anos.includes(g.ano) || !grupo.includes(g.comp)) continue; const n = ehN(g.casa, g.ano) - ehN(g.fora, g.ano); if (!n) continue;
+    for (const g of EST) { if (!anos.includes(g.ano) || !(grupo.includes(g.comp) || (g.sigla === 'A2' && grupo.includes('A2')))) continue; const n = ehN(g.casa, g.ano) - ehN(g.fora, g.ano); if (!n) continue;
       const d = rhoDe(sit(g.casa, g.ano), f.v, b, INTENSIDADE) + metade(g.casa, g.ano, b) - rhoDe(sit(g.fora, g.ano), f.v, b, INTENSIDADE) - metade(g.fora, g.ano, b) + b[COL.spA] * (ehA(g.casa, g.ano) - ehA(g.fora, g.ano));
       L.push({ y: g.gc, o: b[COL.mu.SP] + b[COL.mando.SP] + d, x: [[0, n]] }, { y: g.gf, o: b[COL.mu.SP] - d, x: [[0, -n]] }); }
     if (!L.length) return { x: 0, ep: Infinity, jogos: 0 }; const r = ajustar(L, 1); return { x: r.b[0], ep: errosPadrao(L, r.b)[0], jogos: L.length / 2 };
@@ -54,22 +54,22 @@ export function desconto(anos, grupo) {
 }
 // cand: { grupos: [['PE'], ['GO']] } ou { cega: true }; {} é o modelo do ar
 export function valores(ano, cand) {
-  const t = treino(ano), o = {};
-  if (cand.cega) { for (const u of DEZ) { const d = desconto(t, [u]); if (d.jogos >= 30 && Math.abs(d.x) > 2 * d.ep) o[u] = d.x; } return o; }
-  for (const g of cand.grupos || []) { const d = desconto(t, g); for (const u of g) o[u] = d.x; } return o;
+  const t = treino(ano), o = {}, k = cand.escala ?? 1;
+  if (cand.cega) { for (const u of DEZ) { const d = desconto(t, [u]); if (d.jogos >= 30 && Math.abs(d.x) > 2 * d.ep) o[u] = k * d.x; } return o; }
+  for (const g of cand.grupos || []) { const d = desconto(t, g); for (const u of g) o[u] = k * d.x; } return o;
 }
 export function prever(ano, cand = {}, pre = false) {
   const f = ajuste(treino(ano), MODELOS.W4), b = f.b, v = f.v, N = valores(ano, cand), de = (js, ord) => js.filter(g => g.ano === ano).map(g => ({ ...g, ord }));
   const jogos = [...de(B.jogos, 1), ...de(EST, 0)].sort((p, q) => p.data.localeCompare(q.data) || p.ord - q.ord), clubes = [...new Set(jogos.flatMap(g => [g.casa, g.fora]))];
   const forca = forcaSimetrica(Object.fromEntries(clubes.map(c => [c, rhoDe(sit(c, ano), v, b, INTENSIDADE)]))), Kn = Object.fromEntries(SERIES.map(s => [s, normalizadores(clubes.filter(c => B.divisao(c, ano) === s), forca)])), cb = contextoDe(b, 'CB');
-  const ctxEst = g => { const x = b[COL.spA] * (ehA(g.casa, ano) - ehA(g.fora, ano)) + metade(g.casa, ano, b) - metade(g.fora, ano, b) + (N[g.comp] || 0) * (ehN(g.casa, ano) - ehN(g.fora, ano)), mc = Math.exp(b[COL.mu.SP] + b[COL.mando.SP] + x), mf = Math.exp(b[COL.mu.SP] - x); return { total: mc + mf, pesoCasa: mc / (mc + mf) }; };
+  const ctxEst = g => { const x = b[COL.spA] * (ehA(g.casa, ano) - ehA(g.fora, ano)) + metade(g.casa, ano, b) - metade(g.fora, ano, b) + ((N[g.comp] || 0) + (g.sigla === 'A2' ? N.A2 || 0 : 0)) * (ehN(g.casa, ano) - ehN(g.fora, ano)), mc = Math.exp(b[COL.mu.SP] + b[COL.mando.SP] + x), mf = Math.exp(b[COL.mu.SP] - x); return { total: mc + mf, pesoCasa: mc / (mc + mf) }; };
   const ctx = g => (DEZ.includes(g.comp) ? ctxEst(g) : g.comp === 'CB' ? { ...cb, w: 1 } : { ...LIGA[g.comp], ...Kn[g.comp], w: 1 });
   return replay(jogos, forca, pre ? g => ({ ...ctx(g), w: 0 }) : ctx);
 }
-const memoR = {}, rodar = (cand, pre = false) => (memoR[JSON.stringify(cand) + pre] ||= Object.fromEntries(TODOS.map(a => [a, prever(a, cand, pre)])));
-export const age = us => x => us.includes(x.jogo.comp) && ehN(x.jogo.casa, x.jogo.ano) !== ehN(x.jogo.fora, x.jogo.ano);
+const memoR = {}; export const rodar = (cand, pre = false) => (memoR[JSON.stringify(cand) + pre] ||= Object.fromEntries(TODOS.map(a => [a, prever(a, cand, pre)])));
+export const age = us => x => (us.includes(x.jogo.comp) || (x.jogo.sigla === 'A2' && us.includes('A2'))) && ehN(x.jogo.casa, x.jogo.ano) !== ehN(x.jogo.fora, x.jogo.ano);
 // o IC de ic() com outra cobertura
-const icq = (d, q) => { const rnd = mulberry32(20261203), N = d.length, n = 8000, ms = new Float64Array(n); for (let b = 0; b < n; b++) { let t = 0; for (let i = 0; i < N; i++) t += d[(rnd() * N) | 0]; ms[b] = t / N; } ms.sort(); return { lo: ms[Math.floor((1 - q) / 2 * n)], hi: ms[Math.ceil((1 - (1 - q) / 2) * n) - 1] }; };
+export const icq = (d, q) => { const rnd = mulberry32(20261203), N = d.length, n = 8000, ms = new Float64Array(n); for (let b = 0; b < n; b++) { let t = 0; for (let i = 0; i < N; i++) t += d[(rnd() * N) | 0]; ms[b] = t / N; } ms.sort(); return { lo: ms[Math.floor((1 - q) / 2 * n)], hi: ms[Math.ceil((1 - (1 - q) / 2) * n) - 1] }; };
 
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(RAIZ, 'eval', 'sem_serie_estados.mjs')) {
   const saida = { estados: {}, grupos: {}, onde: {}, cega: {} }, f4 = x => (x >= 0 ? '+' : '−') + Math.abs(x).toFixed(4);
