@@ -1,0 +1,10 @@
+{
+ "_obs": "Gravado por scripts/ingerir.mjs (a Action \"Ingestão diária\"). O que a última leitura deixou de fora: divergências entre fontes (nada entra até resolver), jogos à espera da segunda fonte (desde quando), nomes não reconhecidos, fontes que não responderam e competições sem leitor. Não editar à mão.",
+ "dia": null,
+ "lidas": [],
+ "gravados": 0,
+ "divergencias": [],
+ "aguardando": [],
+ "problemas": [],
+ "semLeitor": []
+}

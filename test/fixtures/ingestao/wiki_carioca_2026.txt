@@ -1,0 +1,50 @@
+== Taça Guanabara ==
+=== Confrontos ===
+==== Primeira rodada ====
+{{Footballbox
+|data   =14 de janeiro
+|hora   =17:00
+|report =[https://www.ferj360.com.br/carioca/uploads/sumula_fechada_12200_3579.pdf Súmula (FERJ)]
+|time1  ={{Futebol Volta Redonda}}
+|placar = 1 – 0
+|time2  ={{Futebol Boavista-RJ}}
+|gols1  =[[Patrick Machado|PK]] {{Gol|40}}
+|gols2  =
+|estadio=[[Estádio Raulino de Oliveira]], [[Volta Redonda]]
+|publico=339
+|renda  ={{Fmtn|R$|7000.00}}
+|arbitro= Wagner do Nascimento Magalhães
+
+}}
+== Taça Rio ==
+=== Final ===
+{{Footballbox
+|data   =7 de março
+|hora   =18:00
+|report =<!-- [ Súmula (FERJ)]<br />[ ge]<br />[ Soccerway] -->
+|time1  ={{Futebol Botafogo}}
+|placar =3 — 1
+|time2  ={{Futebol Bangu}}
+|gols1  =[[Edenilson]] {{gol|17}}<BR>{{Tooltip|Caio Valle}} {{gol|51}}<BR>[[Joaquin Correa|Correa]] {{gol|58}}
+|gols2  ={{Tooltip|Luizinho}} {{gol|74}}
+|estadio=[[Estádio Olímpico Nilton Santos|Estádio Nilton Santos]], [[Rio de Janeiro]]
+|publico=
+|renda  =
+|arbitro=
+}}
+== Fase final ==
+=== Final ===
+{{Footballbox
+|data   =8 de março
+|hora   =18:00
+|report =[https://www.ferj360.com.br/carioca/uploads/sumula_fechada_12390_3770.pdf Súmula (FERJ)]<br />[https://fferjwebsite.blob.core.windows.net/media/upload/campeonato/5fa5d8ddf8a742f98aeb2ba0b6fbd5a3.pdf Borderô (FERJ)]<br />[https://br.soccerway.com/jogo/flamengo-WjxY29qB/fluminense-EV9L3kU4/?mid=bohghNrJ Soccerway]
+|time1  ={{Futebol Fluminense}}
+|placar =0 – 0
+|time2  ={{Futebol Flamengo}}
+|gols1  =
+|gols2  =
+|estadio=[[Estádio Jornalista Mário Filho|Estádio do Maracanã]], Rio de Janeiro
+|publico=69315
+|renda  ={{Fmtn|R$|5270903.50}}
+|arbitro={{Arbitro|BR-RJ|RJ|Bruno Arleu de Araújo}}
+}}

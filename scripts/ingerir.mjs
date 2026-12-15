@@ -1,0 +1,130 @@
+// Ingestão dos estaduais (14/12/2026): lê as fontes das competições que o porteiro mandou ler,
+// junta (scripts/ingestao/juntar.mjs) e grava só o que as fontes confirmam.
+//
+//   node scripts/ingerir.mjs                    o que o porteiro manda ler hoje
+//   node scripts/ingerir.mjs --comps A1,MINEIRO  estas, hoje
+//   node scripts/ingerir.mjs --tudo             todas as de scripts/ingestao/fontes.mjs
+//   ... --dia 2027-01-11                        outro dia (o porteiro e o "há quantos dias")
+//
+// Onde grava:
+//   data/2027/resultados.json       A1 e A2 (competições do app): { comp, casa, fora, gc, gf, data,
+//                                   rodada, fase, penC, penF, fontes }. Jogo já guardado não é
+//                                   trocado: se a fonte disser outra coisa, vira divergência.
+//   data/2027/estaduais_jogos.json  Carioca, Mineiro e Gaúcho (ainda fora do app): a tabela de
+//                                   cada um, os jogos com placar e a agenda (jogo com data que
+//                                   alguma fonte lista e a tabela não tem: o mata-mata), que o
+//                                   porteiro também cobra.
+//   data/2027/ingestao.json         o que ficou de fora: divergências, jogos à espera da segunda
+//                                   fonte, nome que não se reconheceu, fonte que não respondeu,
+//                                   competição sem leitor.
+//
+// Sai com código 2 quando há divergência ou jogo esperando há mais de 2 dias: na Action o job
+// fica vermelho (e o GitHub avisa o dono), depois de gravar o que deu para gravar.
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { COMPETICOES, lerFonte } from './ingestao/fontes.mjs';
+import { tradutor } from './ingestao/nomes.mjs';
+import { juntar } from './ingestao/juntar.mjs';
+import { oQueLer, hojeEmSaoPaulo, entradasDoPorteiro } from './porteiro.mjs';
+
+const RAIZ = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
+const ARQ = { resultados: 'data/2027/resultados.json', estaduais: 'data/2027/estaduais_jogos.json', relatorio: 'data/2027/ingestao.json', comps: 'data/2027/competicoes.json' };
+const OBS_RELATORIO = 'Gravado por scripts/ingerir.mjs (a Action "Ingestão diária"). O que a última leitura deixou de fora: divergências entre fontes (nada entra até resolver), jogos à espera da segunda fonte (desde quando), nomes não reconhecidos, fontes que não responderam e competições sem leitor. Não editar à mão.';
+const dias = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
+const chave = g => `${g.comp}|${g.casa}|${g.fora}|${g.fase && g.fase !== 'liga' ? g.fase : 'liga'}`;
+
+// Põe os jogos confirmados de uma competição na lista guardada. Devolve { jogos, novos, conflitos }.
+// tabela: a da competição (dá a rodada). Jogo guardado com outro placar não muda: é conflito.
+export function aplicar(guardados, comp, confirmados, tabela = []) {
+  const porChave = new Map(guardados.map(g => [chave(g), g])), novos = [], conflitos = [];
+  for (const c of confirmados) {
+    const fase = c.fase && c.fase !== 'liga' ? c.fase : undefined;
+    const rodada = fase ? undefined : (tabela.find(t => t.casa === c.casa && t.fora === c.fora) || {}).rodada;
+    const g = { comp, casa: c.casa, fora: c.fora, gc: c.gc, gf: c.gf, data: c.data, ...(rodada ? { rodada } : {}), ...(fase ? { fase } : {}),
+      ...(c.penC !== undefined && c.penC !== null ? { penC: c.penC, penF: c.penF } : {}), fontes: c.fontes };
+    const velho = porChave.get(chave(g));
+    if (velho && velho.gc !== null && velho.gf !== null) {
+      if (velho.gc !== g.gc || velho.gf !== g.gf || (g.penC !== undefined && velho.penC !== undefined && (velho.penC !== g.penC || velho.penF !== g.penF)))
+        conflitos.push({ ...g, guardado: `${velho.gc}-${velho.gf}` });
+      continue;
+    }
+    porChave.set(chave(g), g); novos.push(g);
+  }
+  const jogos = [...porChave.values()].sort((a, b) => String(a.data).localeCompare(String(b.data)) || a.comp.localeCompare(b.comp) || a.casa.localeCompare(b.casa));
+  return { jogos, novos, conflitos };
+}
+
+// Uma competição: lê as fontes, traduz os nomes, junta. Devolve o resultado da junção e o que
+// não deu para ler. buscar: injeção para os testes (padrão: fetch).
+export async function lerCompeticao(id, participantes, ano = 2027, buscar) {
+  const cfg = COMPETICOES[id], t = tradutor(participantes), porFonte = {}, problemas = [];
+  for (const f of cfg.fontes) {
+    const r = await lerFonte(f, ano, buscar);
+    if (r.erro) { problemas.push({ comp: id, fonte: r.fonte, erro: r.erro }); continue; }
+    porFonte[r.fonte] = [];
+    for (const j of r.jogos) {
+      const a = t(j.casa), b = t(j.fora);
+      if (a.erro || b.erro) { problemas.push({ comp: id, fonte: r.fonte, erro: a.erro || b.erro }); continue; }
+      porFonte[r.fonte].push({ ...j, casa: a.nome, fora: b.nome });
+    }
+  }
+  return { ...juntar(porFonte, { minimo: cfg.minimo }), problemas, fontesLidas: Object.keys(porFonte) };
+}
+
+const ler = rel => JSON.parse(fs.readFileSync(path.join(RAIZ, rel), 'utf8'));
+const gravarSeMudou = (rel, obj) => {
+  const novo = JSON.stringify(obj, null, 1) + '\n', p = path.join(RAIZ, rel);
+  if (fs.existsSync(p) && fs.readFileSync(p, 'utf8') === novo) return false;
+  fs.writeFileSync(p, novo); return true;
+};
+
+async function principal() {
+  const arg = n => { const i = process.argv.indexOf('--' + n); return i > 0 ? process.argv[i + 1] : null; };
+  const dia = arg('dia') || hojeEmSaoPaulo();
+  const { competicoes, resultados } = entradasDoPorteiro(RAIZ);
+  const pedidas = process.argv.includes('--tudo') ? Object.keys(COMPETICOES) : arg('comps') ? arg('comps').split(',') : oQueLer(competicoes, resultados, dia).map(x => x.comp);
+  const R = ler(ARQ.resultados), E = ler(ARQ.estaduais), C = ler(ARQ.comps).competicoes, anterior = fs.existsSync(path.join(RAIZ, ARQ.relatorio)) ? ler(ARQ.relatorio) : {};
+  const rel = { _obs: OBS_RELATORIO, dia, lidas: [], gravados: 0, divergencias: [], aguardando: [], problemas: [], semLeitor: [] };
+  const desdeAntes = new Map((anterior.aguardando || []).map(a => [`${a.comp}|${a.casa}|${a.fora}|${a.data}`, a.desde]));
+  for (const id of pedidas) {
+    if (!COMPETICOES[id]) { rel.semLeitor.push(id); continue; }
+    const cfg = COMPETICOES[id], noApp = C.find(c => c.id === id);
+    const participantes = noApp ? noApp.times : E.competicoes[id].participantes, tabela = noApp ? noApp.tabela || [] : E.competicoes[id].tabela;
+    const r = await lerCompeticao(id, participantes);
+    rel.lidas.push({ comp: id, fontes: r.fontesLidas });
+    rel.problemas.push(...r.problemas);
+    rel.divergencias.push(...r.divergencias.map(d => ({ comp: id, ...d })));
+    for (const a of r.aguardando) {
+      const k = `${id}|${a.casa}|${a.fora}|${a.data}`;
+      rel.aguardando.push({ comp: id, ...a, minimo: cfg.minimo, desde: desdeAntes.get(k) || dia });
+    }
+    const alvo = cfg.destino === 'resultados' ? R : E;
+    const ap = aplicar(alvo.jogos, id, r.gravar, tabela);
+    alvo.jogos = ap.jogos; rel.gravados += ap.novos.length;
+    rel.divergencias.push(...ap.conflitos.map(c => ({ comp: id, casa: c.casa, fora: c.fora, data: c.data, fase: c.fase || 'liga', detalhe: `guardado ${c.guardado}; fontes ${c.gc}-${c.gf} (${c.fontes.join(', ')})` })));
+    // agenda: jogo com data que as fontes listam e a tabela não tem (o mata-mata, quando marcado)
+    const naTabela = new Set(tabela.map(t => `${t.casa}|${t.fora}`));
+    const outros = (E.agenda || []).filter(a => a.comp !== id);
+    const novos = r.agenda.filter(a => a.fase !== 'liga' || !naTabela.has(`${a.casa}|${a.fora}`)).map(a => ({ comp: id, casa: a.casa, fora: a.fora, data: a.data, fase: a.fase }));
+    E.agenda = [...outros, ...novos].sort((a, b) => a.data.localeCompare(b.data) || a.comp.localeCompare(b.comp));
+  }
+  const mudou = [gravarSeMudou(ARQ.resultados, R), gravarSeMudou(ARQ.estaduais, E)];
+  // o relatório só é regravado quando muda o que ele diz (não a cada dia de leitura sem novidade)
+  const estavel = o => { const { dia: _d, lidas: _l, gravados: _g, ...resto } = o || {}; return JSON.stringify(resto); };
+  if (estavel(rel) !== estavel(anterior)) gravarSeMudou(ARQ.relatorio, rel);
+
+  const atrasados = rel.aguardando.filter(a => dias(a.desde, dia) > 2);
+  const linhas = [`## Ingestão de ${dia}`, '', `Lidas: ${rel.lidas.map(l => `${l.comp} (${l.fontes.join(' + ') || 'nenhuma fonte'})`).join(', ') || 'nenhuma'}. Jogos novos gravados: ${rel.gravados}.`];
+  if (rel.divergencias.length) linhas.push('', '**Divergências (nada entra até resolver):**', ...rel.divergencias.map(d => `- ${d.comp} ${d.data} ${d.casa} × ${d.fora} (${d.fase}): ${d.detalhe}`));
+  if (rel.aguardando.length) linhas.push('', '**À espera de mais uma fonte:**', ...rel.aguardando.map(a => `- ${a.comp} ${a.data} ${a.casa} × ${a.fora}: ${a.detalhe} (desde ${a.desde})`));
+  if (rel.problemas.length) linhas.push('', '**Fontes e nomes:**', ...[...new Set(rel.problemas.map(p => `- ${p.comp} ${p.fonte}: ${p.erro}`))]);
+  if (rel.semLeitor.length) linhas.push('', `**Sem leitor ainda:** ${rel.semLeitor.join(', ')}`);
+  const resumo = linhas.join('\n');
+  console.log(resumo);
+  if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, resumo + '\n');
+  if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `mudou=${mudou.some(Boolean)}\n`);
+  if (rel.divergencias.length || atrasados.length) process.exitCode = 2;
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await principal();
