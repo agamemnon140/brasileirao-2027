@@ -2600,6 +2600,39 @@ corte do ranking?".
 - Maior chance de entrar pelo ranking: Trem 54%, Altos 52%, Fluminense-PI 47%. Ninguém passa de
   55%, porque quem tem muitos pontos costuma entrar antes por outro caminho.
 
+### Copas estaduais de 2027 na aba Estaduais 2027 (14/12, 22h50)
+
+Pedido do dono: "Na aba de estaduais 2027 poderia mostrar as copas estaduais também não?".
+
+- Visão geral: tabela das 13 copas sorteadas, com o que cada uma vale em 2028 (Série D, Copa
+  do Brasil ou as duas), a chance de título de cada clube do sorteio e quando termina (datas das
+  copas ainda a publicar). Toque leva ao estado.
+- Estado: uma tabela por copa com todos os clubes do sorteio e o de fora da lista: título, e a
+  chance de a vaga de 2028 vir pela copa (D 28, CB 28), ordenável. No detalhe do estado (aba
+  Estados) segue a linha curta de antes.
+- Motor: `copasEstaduais[]` ganha `vagas` ({D, CB}), `foraD`, `foraCB` e, por clube, `d` e `cb`
+  (todos os clubes do sorteio, não só os seis primeiros). A da Copa do Brasil soma 100 por vaga;
+  a da Série D soma menos (Copa Paulista 80, Copa Rio 72): quando o campeão já tem vaga, o lugar
+  volta para a fila do estadual, como no molde de 2026.
+- Copa Paulista: título 5,3% para cada um dos 18 e o de fora; a vaga da Série D pela copa vai de
+  5,5% (Linense, sempre livre) a 1,6% (Portuguesa-SP e Primavera-SP, que quase sempre já entram
+  pelo Paulistão).
+
+### Quando terminam as copas estaduais de 2027 (14/12, 23h)
+
+Pedido do dono: "Pode pesquisar um pouco melhor quando essas copas serão terminadas?".
+
+- Nenhuma federação publicou a copa de 2027; a CBF só marca os estaduais (até 07/03). Vale a
+  final de 2026 de cada uma, com fonte, em `encerramentoPrevisto.copasEm2026` (o `compor2027`
+  aceita só copa do estado e data de 2026). A tela mostra "~dd/mm" e ordena as copas por ela.
+- O "2º semestre" estava errado para duas: Copa Grão-Pará (07/03) e Copa Alagoas (01/04) correm
+  junto com o estadual. As outras: Copa ES 01/07, Copa FGF 24/07, Copa do Governador 30/08, Copa
+  Rio 26/09, Copa Paulista 17/10, Copa FMF 10/11, Copa Paraná 21/11, Copa SC 29/11, Taça Fares
+  Lopes 05/12, Copa MS e Copa Paraíba 06/12.
+- Roteiro (`docs/ESTADUAIS_2027.md`): as buscas de 08/03 e 05/04 passam a trazer as copas que
+  já acabaram (Grão-Pará e Alagoas). As cinco de julho a outubro ficam sorteadas até a busca de
+  07/12; uma busca em agosto e outra no fim de outubro tirariam o atraso (decisão do dono).
+
 ## Ordem do trabalho
 
 1. Feito em 03/12: este registro e a sonda de fontes.

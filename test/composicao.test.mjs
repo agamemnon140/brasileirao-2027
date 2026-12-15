@@ -266,6 +266,9 @@ test('estaduais de 2027 (14/12/2026): datas previstas, lugar de copa na fila esc
   assert.throws(com('MG', { situacao: 'repete2026', encerramentoPrevisto: { estadual: '07/03/2027', fontes: ['https://exemplo.org'], conferidoEm: '2026-12-14' } }), /AAAA-MM-DD/);
   assert.throws(com('MG', { situacao: 'repete2026', encerramentoPrevisto: { estadual: '2027-03-07', conferidoEm: '2026-12-14' } }), /sem fonte/);
   assert.throws(com('MG', { situacao: 'repete2026', encerramentoPrevisto: { copas: { 'Copa Rio': '2027-09-26' }, fontes: ['https://exemplo.org'], conferidoEm: '2026-12-14' } }), /não existe nas regras deste estado/);
+  // a final de 2026 como estimativa (14/12/2026): só copa do estado e só data de 2026
+  assert.throws(com('RJ', { situacao: 'repete2026', encerramentoPrevisto: { copasEm2026: { 'Copa Rio': '2027-09-26' }, fontes: ['https://exemplo.org'], conferidoEm: '2026-12-14' } }), /data de 2026/);
+  assert.throws(com('MG', { situacao: 'repete2026', encerramentoPrevisto: { copasEm2026: { 'Copa Rio': '2026-09-26' }, fontes: ['https://exemplo.org'], conferidoEm: '2026-12-14' } }), /não existe nas regras deste estado/);
   assert.throws(com('RS', { situacao: 'repete2026', ...prova, copas: [{ nome: 'Copa Gaúcha', decidida: true, ordem: ['RS1'] }] }), /não existe nas regras de 2027/);
 });
 

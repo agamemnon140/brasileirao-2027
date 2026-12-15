@@ -8,7 +8,17 @@
    "situacao": "repete2026"
   },
   "AL": {
-   "situacao": "repete2026"
+   "situacao": "repete2026",
+   "encerramentoPrevisto": {
+    "copasEm2026": {
+     "Copa Alagoas": "2026-04-01"
+    },
+    "fontes": [
+     "https://www.tribunadosertao.com.br/esportes/2026/04/01/882110-csa-cala-o-fumeirao-vence-o-classico-contra-o-asa-e-conquista-o-titulo-da-copa-alagoas"
+    ],
+    "conferidoEm": "2026-12-14",
+    "obs": "Copa Alagoas de 2026: de 28/01 a 01/04 (final CSA 3 x 2 ASA), em paralelo ao Alagoano. A data de 2027 ainda não saiu: vale a de 2026 como estimativa."
+   }
   },
   "AM": {
    "situacao": "repete2026"
@@ -33,18 +43,33 @@
    "encerramentoPrevisto": {
     "estadual": "2027-03-07",
     "teto": true,
+    "copasEm2026": {
+     "Taça Fares Lopes": "2026-12-05"
+    },
     "fontes": [
-     "https://diariodonordeste.verdesmares.com.br/jogada/cbf-divulga-calendario-do-futebol-brasileiro-para-2027-veja-datas-das-competicoes-1.3797779"
+     "https://diariodonordeste.verdesmares.com.br/jogada/cbf-divulga-calendario-do-futebol-brasileiro-para-2027-veja-datas-das-competicoes-1.3797779",
+     "https://diariodonordeste.verdesmares.com.br/opiniao/colunistas/vladimir-marques/icasa-e-campeao-da-fares-lopes-se-garante-na-copa-do-brasil-e-mostra-forca-para-retomada-1.3810145"
     ],
     "conferidoEm": "2026-12-14",
-    "obs": "Teto do calendário da CBF para estadual com clube da Série A (07/03). A federação ainda não publicou a data da final."
+    "obs": "Teto do calendário da CBF para estadual com clube da Série A (07/03). A federação ainda não publicou a data da final. Taça Fares Lopes de 2026: de 01/11 a 05/12 (final Icasa 5 x 0 Vila Real). A data de 2027 ainda não saiu: vale a de 2026 como estimativa."
    }
   },
   "DF": {
    "situacao": "repete2026"
   },
   "ES": {
-   "situacao": "repete2026"
+   "situacao": "repete2026",
+   "encerramentoPrevisto": {
+    "copasEm2026": {
+     "Copa ES": "2026-07-01"
+    },
+    "fontes": [
+     "https://www.agazeta.com.br/futebol-capixaba/nos-penaltis-vitoria-vence-vilavelhense-e-vai-a-final-da-copa-es-0626",
+     "https://eshoje.com.br/?p=878628"
+    ],
+    "conferidoEm": "2026-12-14",
+    "obs": "Copa ES de 2026: final em 01/07 (Rio Branco de Venda Nova campeão). A data de 2027 ainda não saiu: vale a de 2026 como estimativa."
+   }
   },
   "GO": {
    "situacao": "repete2026",
@@ -77,21 +102,59 @@
    "situacao": "repete2026",
    "encerramentoPrevisto": {
     "estadual": "2027-03-07",
+    "copasEm2026": {
+     "Copa MS": "2026-12-06"
+    },
     "fontes": [
-     "https://acritica.net/esportes/futebol/estadual-ms-calendario-2027/"
+     "https://acritica.net/esportes/futebol/estadual-ms-calendario-2027/",
+     "https://acritica.net/esportes/copa-ms-2026-data-vaga-copa-do-brasil-2027/",
+     "https://correiodoestado.com.br/esportes/2026/12/06/naviraiense-e-campeao-da-copa-ms-e-garante-vaga-na-copa-do-brasil.html"
     ],
     "conferidoEm": "2026-12-14",
-    "obs": "Previsto de 09/01 a 07/03 (A Crítica, sobre o calendário da FFMS)."
+    "obs": "Previsto de 09/01 a 07/03 (A Crítica, sobre o calendário da FFMS). Copa MS de 2026: de 28/10 a 06/12 (Naviraiense campeão nos pênaltis). A data de 2027 ainda não saiu: vale a de 2026 como estimativa."
    }
   },
   "MT": {
-   "situacao": "repete2026"
+   "situacao": "repete2026",
+   "encerramentoPrevisto": {
+    "copasEm2026": {
+     "Copa FMF": "2026-11-10"
+    },
+    "fontes": [
+     "https://www.fmfmt.com.br/pt/noticias/view.php?id=2341",
+     "https://mtesporte.com.br/esportes-geral/cuiaba-conquista-a-copa-fmf-2026-e-garante-vaga-na-copa-do-brasil-de-2027/"
+    ],
+    "conferidoEm": "2026-12-14",
+    "obs": "Copa FMF de 2026: de 12/09 a 10/11 (final Cuiabá 2 x 0 Chapada, jogo único). A data de 2027 ainda não saiu: vale a de 2026 como estimativa."
+   }
   },
   "PA": {
-   "situacao": "repete2026"
+   "situacao": "repete2026",
+   "encerramentoPrevisto": {
+    "copasEm2026": {
+     "Copa Grão-Pará": "2026-03-07"
+    },
+    "fontes": [
+     "https://en.wikipedia.org/wiki/2026_Copa_Gr%C3%A3o-Par%C3%A1",
+     "https://www.oliberal.com/esportes/futebol/com-um-a-menos-capitao-poco-vence-o-castanhal-e-conquista-a-copa-grao-para-de-2026-1.1094155"
+    ],
+    "conferidoEm": "2026-12-14",
+    "obs": "Copa Grão-Pará de 2026: de 22/02 a 07/03, com os eliminados nas quartas e semifinais do Parazão (Capitão Poço campeão). A data de 2027 ainda não saiu: vale a de 2026 como estimativa."
+   }
   },
   "PB": {
-   "situacao": "repete2026"
+   "situacao": "repete2026",
+   "encerramentoPrevisto": {
+    "copasEm2026": {
+     "Copa Paraíba": "2026-12-06"
+    },
+    "fontes": [
+     "https://jornaldaparaiba.com.br/_/221340",
+     "https://jornaldaparaiba.com.br/_/222966"
+    ],
+    "conferidoEm": "2026-12-14",
+    "obs": "Copa Paraíba de 2026: de 08/11 a 06/12 (Treze campeão). A data de 2027 ainda não saiu: vale a de 2026 como estimativa."
+   }
   },
   "PE": {
    "situacao": "repete2026"
@@ -104,23 +167,32 @@
    "encerramentoPrevisto": {
     "estadual": "2027-03-07",
     "teto": true,
+    "copasEm2026": {
+     "Copa Paraná": "2026-11-21"
+    },
     "fontes": [
-     "https://diariodonordeste.verdesmares.com.br/jogada/cbf-divulga-calendario-do-futebol-brasileiro-para-2027-veja-datas-das-competicoes-1.3797779"
+     "https://diariodonordeste.verdesmares.com.br/jogada/cbf-divulga-calendario-do-futebol-brasileiro-para-2027-veja-datas-das-competicoes-1.3797779",
+     "https://www.band.com.br/esportes/parana-clube-derrota-athletico-na-abertura-da-copa-parana",
+     "https://bemparana.com.br/esportes/parana-clube/ingressos-para-a-final-athletico-x-parana-na-arena-da-baixada"
     ],
     "conferidoEm": "2026-12-14",
-    "obs": "Teto do calendário da CBF para estadual com clube da Série A (07/03). A federação ainda não publicou a data da final."
+    "obs": "Teto do calendário da CBF para estadual com clube da Série A (07/03). A federação ainda não publicou a data da final. Copa Paraná de 2026: de 29/08 a 21/11 (volta da final, Athletico campeão). A data de 2027 ainda não saiu: vale a de 2026 como estimativa."
    }
   },
   "RJ": {
    "situacao": "repete2026",
    "encerramentoPrevisto": {
     "estadual": "2027-03-07",
+    "copasEm2026": {
+     "Copa Rio": "2026-09-26"
+    },
     "fontes": [
      "https://bnldata.com.br/?p=191802",
-     "https://diariodorio.com/esporte/2026/11/28/carioca-2027-ferj-divulga-tabela-completa-com-datas-dos-jogos-e-classicos-veja-os-confrontos.html"
+     "https://diariodorio.com/esporte/2026/11/28/carioca-2027-ferj-divulga-tabela-completa-com-datas-dos-jogos-e-classicos-veja-os-confrontos.html",
+     "https://folhadoleste.com.br/?p=187288"
     ],
     "conferidoEm": "2026-12-14",
-    "obs": "Ferj (28/11/2026): começa em 13/01 e a final, em jogo único, é em 07/03."
+    "obs": "Ferj (28/11/2026): começa em 13/01 e a final, em jogo único, é em 07/03. Copa Rio de 2026: volta da final em 26/09 (Boavista x Nova Iguaçu). A data de 2027 ainda não saiu: vale a de 2026 como estimativa."
    }
   },
   "RN": {
@@ -137,29 +209,60 @@
    "encerramentoPrevisto": {
     "estadual": "2027-03-07",
     "teto": true,
+    "copasEm2026": {
+     "Copa FGF": "2026-07-24"
+    },
     "fontes": [
-     "https://diariodonordeste.verdesmares.com.br/jogada/cbf-divulga-calendario-do-futebol-brasileiro-para-2027-veja-datas-das-competicoes-1.3797779"
+     "https://diariodonordeste.verdesmares.com.br/jogada/cbf-divulga-calendario-do-futebol-brasileiro-para-2027-veja-datas-das-competicoes-1.3797779",
+     "https://www.betexplorer.com/football/brazil/copa-fgf/",
+     "https://www.fgf.com.br/public/uploads/noticias/6a95ee1c1097c-PORTARIA_DCO_006_2026%20-%20COPA%20FGF%202026%20OK%20(1).pdf"
     ],
     "conferidoEm": "2026-12-14",
-    "obs": "Teto do calendário da CBF para estadual com clube da Série A (07/03). A federação ainda não publicou a data da final."
+    "obs": "Teto do calendário da CBF para estadual com clube da Série A (07/03). A federação ainda não publicou a data da final. Copa FGF de 2026: de maio a 24/07 (volta da final, Gramadense campeão sobre o Brasil de Pelotas). A data de 2027 ainda não saiu: vale a de 2026 como estimativa."
    }
   },
   "SC": {
-   "situacao": "repete2026"
+   "situacao": "repete2026",
+   "encerramentoPrevisto": {
+    "copasEm2026": {
+     "Copa Santa Catarina": "2026-11-29"
+    },
+    "fontes": [
+     "https://noticias-do-brasil.news/brasil/cidades/copa-sc-2026-nove-equipes-final-em-29-de-novembro.html",
+     "https://www.nsctotal.com.br/?p=8023636"
+    ],
+    "conferidoEm": "2026-12-14",
+    "obs": "Copa Santa Catarina de 2026: de 30/08 a 29/11 (data marcada da final). A data de 2027 ainda não saiu: vale a de 2026 como estimativa."
+   }
   },
   "SE": {
-   "situacao": "repete2026"
+   "situacao": "repete2026",
+   "encerramentoPrevisto": {
+    "copasEm2026": {
+     "Copa do Governador": "2026-08-30"
+    },
+    "fontes": [
+     "https://noticias-do-brasil.news/esportes/futebol/copa-governo-do-estado-2026-tabela-e-artilharia.html",
+     "https://www.betexplorer.com/football/brazil/copa-governo-sergipe/"
+    ],
+    "conferidoEm": "2026-12-14",
+    "obs": "Copa Governo do Estado de 2026: de 29/07 a 30/08 (volta da final, Desportiva Aracaju campeã). A data de 2027 ainda não saiu: vale a de 2026 como estimativa."
+   }
   },
   "SP": {
    "situacao": "repete2026",
    "encerramentoPrevisto": {
     "estadual": "2027-03-07",
     "teto": true,
+    "copasEm2026": {
+     "Copa Paulista": "2026-10-17"
+    },
     "fontes": [
-     "https://diariodonordeste.verdesmares.com.br/jogada/cbf-divulga-calendario-do-futebol-brasileiro-para-2027-veja-datas-das-competicoes-1.3797779"
+     "https://diariodonordeste.verdesmares.com.br/jogada/cbf-divulga-calendario-do-futebol-brasileiro-para-2027-veja-datas-das-competicoes-1.3797779",
+     "https://www.band.com.br/esportes/futebol/nos-penaltis-sao-jose-ec-e-campeao-da-copa-paulista"
     ],
     "conferidoEm": "2026-12-14",
-    "obs": "Teto do calendário da CBF para estadual com clube da Série A (07/03). A federação ainda não publicou a data da final."
+    "obs": "Teto do calendário da CBF para estadual com clube da Série A (07/03). A federação ainda não publicou a data da final. Copa Paulista de 2026: final em 17/10 (São José campeão nos pênaltis). A data de 2027 ainda não saiu: vale a de 2026 como estimativa."
    }
   },
   "TO": {
