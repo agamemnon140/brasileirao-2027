@@ -1,0 +1,384 @@
+{
+ "anos": [
+  {
+   "id": 128,
+   "year": 2026
+  }
+ ],
+ "campeonatos": [
+  {
+   "id": 422,
+   "championship": "Cearense Superbet",
+   "regulation": "",
+   "category": {
+    "id": 1,
+    "category": "Série A",
+    "professional": "1",
+    "order": 2
+   },
+   "year": {
+    "id": 128,
+    "year": null
+   },
+   "start": "2026-01-06",
+   "maxSubstitutions": 3,
+   "totalRelated": 18,
+   "abbreviation": null,
+   "gamesResults": 0,
+   "photo": "adm/campeonatos/escudos/logo_422.png",
+   "parentChampionship": null
+  },
+  {
+   "id": 423,
+   "championship": "Cearense",
+   "regulation": "",
+   "category": {
+    "id": 2,
+    "category": "Série B",
+    "professional": "1",
+    "order": 3
+   },
+   "year": {
+    "id": 128,
+    "year": null
+   },
+   "start": "2026-03-15",
+   "maxSubstitutions": 3,
+   "totalRelated": 18,
+   "abbreviation": null,
+   "gamesResults": 0,
+   "photo": "adm/campeonatos/escudos/logo_423.png",
+   "parentChampionship": null
+  },
+  {
+   "id": 424,
+   "championship": "Cearense",
+   "regulation": "",
+   "category": {
+    "id": 12,
+    "category": "Masculino Sub/13",
+    "professional": "",
+    "order": 11
+   },
+   "year": {
+    "id": 128,
+    "year": null
+   },
+   "start": "2026-04-18",
+   "maxSubstitutions": 3,
+   "totalRelated": 18,
+   "abbreviation": null,
+   "gamesResults": 0,
+   "photo": "adm/campeonatos/escudos/logo_424.png",
+   "parentChampionship": null
+  },
+  {
+   "id": 425,
+   "championship": "Cearense",
+   "regulation": "",
+   "category": {
+    "id": 14,
+    "category": "Masculino Sub/15",
+    "professional": "",
+    "order": 10
+   },
+   "year": {
+    "id": 128,
+    "year": null
+   },
+   "start": "2026-04-11",
+   "maxSubstitutions": 3,
+   "totalRelated": 18,
+   "abbreviation": null,
+   "gamesResults": 0,
+   "photo": "adm/campeonatos/escudos/logo_425.png",
+   "parentChampionship": null
+  },
+  {
+   "id": 426,
+   "championship": "Cearense",
+   "regulation": "",
+   "category": {
+    "id": 13,
+    "category": "Masculino Sub/17",
+    "professional": "",
+    "order": 9
+   },
+   "year": {
+    "id": 128,
+    "year": null
+   },
+   "start": "2026-04-18",
+   "maxSubstitutions": 3,
+   "totalRelated": 18,
+   "abbreviation": null,
+   "gamesResults": 0,
+   "photo": "adm/campeonatos/escudos/logo_426.png",
+   "parentChampionship": null
+  },
+  {
+   "id": 427,
+   "championship": "Cearense",
+   "regulation": "",
+   "category": {
+    "id": 15,
+    "category": "Masculino Sub/20",
+    "professional": "",
+    "order": 8
+   },
+   "year": {
+    "id": 128,
+    "year": null
+   },
+   "start": "2026-04-11",
+   "maxSubstitutions": 3,
+   "totalRelated": 18,
+   "abbreviation": null,
+   "gamesResults": 0,
+   "photo": "adm/campeonatos/escudos/logo_427.png",
+   "parentChampionship": null
+  },
+  {
+   "id": 428,
+   "championship": "Cearense",
+   "regulation": "",
+   "category": {
+    "id": 3,
+    "category": "Série C",
+    "professional": "1",
+    "order": 4
+   },
+   "year": {
+    "id": 128,
+    "year": null
+   },
+   "start": "2026-07-26",
+   "maxSubstitutions": 3,
+   "totalRelated": 18,
+   "abbreviation": null,
+   "gamesResults": 0,
+   "photo": "adm/campeonatos/escudos/logo_428.png",
+   "parentChampionship": null
+  },
+  {
+   "id": 429,
+   "championship": "Copa",
+   "regulation": "",
+   "category": {
+    "id": 38,
+    "category": "Manjadinho Sub/12",
+    "professional": "",
+    "order": 34
+   },
+   "year": {
+    "id": 128,
+    "year": null
+   },
+   "start": "2026-07-04",
+   "maxSubstitutions": 3,
+   "totalRelated": 18,
+   "abbreviation": null,
+   "gamesResults": 0,
+   "photo": "adm/campeonatos/escudos/logo_429.png",
+   "parentChampionship": null
+  },
+  {
+   "id": 430,
+   "championship": "Copa",
+   "regulation": "",
+   "category": {
+    "id": 34,
+    "category": "Manjadinho Sub/14",
+    "professional": "",
+    "order": 30
+   },
+   "year": {
+    "id": 128,
+    "year": null
+   },
+   "start": "2026-07-04",
+   "maxSubstitutions": 3,
+   "totalRelated": 18,
+   "abbreviation": null,
+   "gamesResults": 0,
+   "photo": "adm/campeonatos/escudos/logo_430.png",
+   "parentChampionship": null
+  },
+  {
+   "id": 431,
+   "championship": "Copa",
+   "regulation": "",
+   "category": {
+    "id": 50,
+    "category": "Manjadinho Sub/15 - Cariri",
+    "professional": "",
+    "order": 39
+   },
+   "year": {
+    "id": 128,
+    "year": null
+   },
+   "start": "2026-07-04",
+   "maxSubstitutions": 3,
+   "totalRelated": 18,
+   "abbreviation": null,
+   "gamesResults": 0,
+   "photo": "adm/campeonatos/escudos/logo_431.png",
+   "parentChampionship": null
+  },
+  {
+   "id": 432,
+   "championship": "Copa",
+   "regulation": "",
+   "category": {
+    "id": 51,
+    "category": "Manjadinha Sub/15 - Cariri",
+    "professional": "",
+    "order": 40
+   },
+   "year": {
+    "id": 128,
+    "year": null
+   },
+   "start": "2026-07-04",
+   "maxSubstitutions": 3,
+   "totalRelated": 18,
+   "abbreviation": null,
+   "gamesResults": 0,
+   "photo": "adm/campeonatos/escudos/logo_432.png",
+   "parentChampionship": null
+  },
+  {
+   "id": 433,
+   "championship": "Copa",
+   "regulation": "",
+   "category": {
+    "id": 53,
+    "category": "Cariri Masculino Sub/17",
+    "professional": "1",
+    "order": 42
+   },
+   "year": {
+    "id": 128,
+    "year": null
+   },
+   "start": "2026-08-22",
+   "maxSubstitutions": 3,
+   "totalRelated": 18,
+   "abbreviation": null,
+   "gamesResults": 0,
+   "photo": "adm/campeonatos/escudos/logo_433.png",
+   "parentChampionship": null
+  },
+  {
+   "id": 434,
+   "championship": "Cearense",
+   "regulation": "",
+   "category": {
+    "id": 37,
+    "category": "Masculino Sub 20 Amador",
+    "professional": "",
+    "order": 33
+   },
+   "year": {
+    "id": 128,
+    "year": null
+   },
+   "start": "2026-09-02",
+   "maxSubstitutions": 3,
+   "totalRelated": 18,
+   "abbreviation": null,
+   "gamesResults": 0,
+   "photo": "adm/campeonatos/escudos/logo_434.png",
+   "parentChampionship": null
+  },
+  {
+   "id": 435,
+   "championship": "Taça",
+   "regulation": "",
+   "category": {
+    "id": 47,
+    "category": "Fares Lopes",
+    "professional": "1",
+    "order": 37
+   },
+   "year": {
+    "id": 128,
+    "year": null
+   },
+   "start": "2026-10-31",
+   "maxSubstitutions": 3,
+   "totalRelated": 18,
+   "abbreviation": null,
+   "gamesResults": 0,
+   "photo": "adm/campeonatos/escudos/logo_435.png",
+   "parentChampionship": null
+  },
+  {
+   "id": 436,
+   "championship": "Interligas",
+   "regulation": "",
+   "category": {
+    "id": 13,
+    "category": "Masculino Sub/17",
+    "professional": "",
+    "order": 9
+   },
+   "year": {
+    "id": 128,
+    "year": null
+   },
+   "start": "2026-09-19",
+   "maxSubstitutions": 3,
+   "totalRelated": 18,
+   "abbreviation": null,
+   "gamesResults": 0,
+   "photo": "adm/campeonatos/escudos/logo_436.png",
+   "parentChampionship": null
+  },
+  {
+   "id": 437,
+   "championship": "Cearense",
+   "regulation": "",
+   "category": {
+    "id": 6,
+    "category": "Feminino ",
+    "professional": "",
+    "order": 12
+   },
+   "year": {
+    "id": 128,
+    "year": null
+   },
+   "start": "2026-10-17",
+   "maxSubstitutions": 3,
+   "totalRelated": 18,
+   "abbreviation": null,
+   "gamesResults": 0,
+   "photo": "adm/campeonatos/escudos/logo_437.png",
+   "parentChampionship": null
+  },
+  {
+   "id": 438,
+   "championship": "Cearense",
+   "regulation": "",
+   "category": {
+    "id": 35,
+    "category": "Feminino Sub/17",
+    "professional": "",
+    "order": 31
+   },
+   "year": {
+    "id": 128,
+    "year": null
+   },
+   "start": "2026-10-17",
+   "maxSubstitutions": 3,
+   "totalRelated": 18,
+   "abbreviation": null,
+   "gamesResults": 0,
+   "photo": "adm/campeonatos/escudos/logo_438.png",
+   "parentChampionship": null
+  }
+ ]
+}

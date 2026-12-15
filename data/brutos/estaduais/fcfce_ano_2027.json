@@ -1,0 +1,32 @@
+{
+ "anos": [
+  {
+   "id": 129,
+   "year": 2027
+  }
+ ],
+ "campeonatos": [
+  {
+   "id": 439,
+   "championship": "Cearense Série A 2027",
+   "regulation": "",
+   "category": {
+    "id": 1,
+    "category": "Série A",
+    "professional": "1",
+    "order": 2
+   },
+   "year": {
+    "id": 129,
+    "year": null
+   },
+   "start": "2027-01-05",
+   "maxSubstitutions": 3,
+   "totalRelated": 18,
+   "abbreviation": null,
+   "gamesResults": 0,
+   "photo": "adm/campeonatos/escudos/logo_439.png",
+   "parentChampionship": null
+  }
+ ]
+}
