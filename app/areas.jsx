@@ -995,25 +995,22 @@ function Forcas({ favorito, inicial = {} }) {
 function ComoAForcaEMontada() {
   const P = ENTRADAS.parametros, C = ENTRADAS.clubes, d = P.degrau;
   const umFicou = Object.values(C).find(c => c.serie === 'A' && c.tipo === 'ficou' && c.em2026?.ppj), mediaA = umFicou ? umFicou.em2026.ppj - umFicou.dev : null;
-  const est = Object.entries(P.estado).filter(([u]) => u !== 'SP').sort((a, b) => a[1] - b[1]), [piorUf, melhorUf] = [est[0], est.at(-1)];
+  const est = Object.entries(P.estado).sort((a, b) => a[1] - b[1]), [piorUf, melhorUf] = [est[0], est.at(-1)];
   const paises = Object.entries(P.continentais.pais).sort((a, b) => b[1] - a[1]);
-  const semSerieUf = P.estadual?.semSerie ? Object.entries(P.estadual.semSerie) : [];
   return (
     <>
       <h2>Como a força de partida é montada</h2>
       <p>Um número por clube, somado de peças. Cada peça saiu de um ajuste com os jogos de 2022 a 2026 e foi testada em jogos que ficaram de fora do ajuste (a régua do projeto, em docs/DECISOES.md).</p>
       <ul className="criterios">
-        <li><strong>A série de 2027.</strong> Série A 0; Série B {comSinal(d.B)}; Série C {comSinal(d.C)}; Série D {comSinal(d.D)}; sem série nacional {comSinal(d.N)}.</li>
+        <li><strong>A série de 2027.</strong> Série A 0; Série B {comSinal(d.B)}; Série C {comSinal(d.C)}; Série D {comSinal(d.D)}; sem série nacional, o mesmo da Série D.</li>
         <li><strong>Série A: a campanha de 2026.</strong> Quem ficou leva {num2(P.serieA.memoria)} por ponto por jogo acima ou abaixo da média da Série A de 2026{mediaA ? ` (${num2(mediaA)})` : ''}. Quem subiu da B: {comSinal(P.serieA.promovido)}. Flamengo e Palmeiras: {comSinal(P.serieA.flamengoPalmeiras)}.</li>
         <li><strong>Série B.</strong> Quem caiu da A: {comSinal(P.serieB.rebaixado)}. Um dos 12 grandes (G12): {comSinal(P.serieB.g12)}.</li>
         <li><strong>Série C.</strong> Só o degrau da série.</li>
         <li><strong>Série D.</strong> Quem caiu da C: {comSinal(P.serieD.rebaixado)}. Quem estreia: {comSinal(P.serieD.estreante)}.</li>
         <li><strong>O estado, para Série D e sem série.</strong> Metade do que o estado rende acima ou abaixo da média: de {comSinal(piorUf[1])} ({NOME_UF[piorUf[0]]}) a {comSinal(melhorUf[1])} ({NOME_UF[melhorUf[0]]}).</li>
-        <li><strong>São Paulo, no lugar do estado.</strong> Série C {comSinal(P.paulista.C)}, Série D {comSinal(P.paulista.D)}, sem série {comSinal(P.paulista.N)}.</li>
-        {semSerieUf.length > 0 && <li><strong>Rio, Minas e Rio Grande do Sul, sem série.</strong> {semSerieUf.map(([u, v]) => `${NOME_UF[u]} ${comSinal(v)}`).join(', ')}.</li>}
         <li><strong>Clube estrangeiro.</strong> O degrau do país, de {comSinal(paises[0][1])} ({nomeDoPais(paises[0][0])}) a {comSinal(paises.at(-1)[1])} ({nomeDoPais(paises.at(-1)[0])}), mais {num2(P.continentais.forcaConmebol)} por ponto nas copas da Conmebol de 2016 a 2026 (cada ano vale 0,7 do seguinte).</li>
       </ul>
-      <p className="pequeno apagado">Não entram na força, entram no jogo: o mando de campo, o desconto de {comSinal(P.descontoSerieANoPaulistao)} do clube da Série A nos estaduais, a altitude da casa do estrangeiro e o campo neutro. Durante a temporada, cada jogo com placar move o ataque e a defesa do clube na direção do resultado (aprendizado Conservador); a força de agora é a média das duas, na mesma escala. Nas simulações, a incerteza sobre cada clube cresce a cada rodada futura (o drift).</p>
+      <p className="pequeno apagado">Não entram na força, entram no jogo: o mando de campo, o desconto de {comSinal(P.descontoSerieANoPaulistao)} do clube da Série A nos estaduais (premissa, pela escalação reserva no começo do ano), a altitude da casa do estrangeiro e o campo neutro. Durante a temporada, cada jogo com placar move o ataque e a defesa do clube na direção do resultado (aprendizado Conservador); a força de agora é a média das duas, na mesma escala. Nas simulações, a incerteza sobre cada clube cresce a cada rodada futura (o drift).</p>
     </>
   );
 }

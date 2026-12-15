@@ -57,9 +57,9 @@ const V0 = { ...DESENHO, spA: true, flaPal: true };
 
 // Um modelo: o sem série no degrau da Série D ou não, e os grupos de bônus { 'UF|div': nome }.
 const modelo = (nEqD, grupos = {}, semDesconto = false) => ({ nEqD, grupos, ...(semDesconto ? { semDesconto } : {}) });
-const vDe = m => { const nomes = [...new Set(Object.values(m.grupos))]; return { ...V0, ...(m.semDesconto ? { spA: false } : {}), ...(m.nEqD ? { nEqD: true } : {}), ...(nomes.length ? { bonus: Object.fromEntries(Object.entries(m.grupos).map(([k, g]) => [k, nomes.indexOf(g)])) } : {}) }; };
+const vDe = m => { const nomes = [...new Set(Object.values(m.grupos))]; return { ...V0, ...(m.semDesconto ? { spA: false } : {}), ...(m.semEstado ? { uf: false } : {}), ...(m.nEqD ? { nEqD: true } : {}), ...(nomes.length ? { bonus: Object.fromEntries(Object.entries(m.grupos).map(([k, g]) => [k, nomes.indexOf(g)])) } : {}) }; };
 const comGrupos = (m, f) => { const g = { ...m.grupos }; f(g); return { ...m, grupos: g }; };
-const nomeDe = m => `${m.nEqD ? 'W' : 'S'}${Object.keys(m.grupos).length ? ' + ' + [...new Set(Object.values(m.grupos))].join(', ') : ''}${m.semDesconto ? ' sem desconto' : ''}`;
+const nomeDe = m => `${m.nEqD ? 'W' : 'S'}${Object.keys(m.grupos).length ? ' + ' + [...new Set(Object.values(m.grupos))].join(', ') : ''}${m.semDesconto ? ' sem desconto' : ''}${m.semEstado ? ' sem estado' : ''}`;
 // a forma do clube num modelo (o que muda de um modelo a outro): o grupo dele e o sem série no degrau da D
 const forma = (m, sit) => `${m.grupos[`${sit.uf}|${sit.div}`] || ''}|${m.nEqD && sit.div === 'N' ? 'N=D' : ''}`;
 

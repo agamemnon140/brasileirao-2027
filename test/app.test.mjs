@@ -337,7 +337,7 @@ test('Ajustes, Forças: ranking dos clubes simulados com filtros e os critérios
   const melhor = Object.keys(F).filter(c => !app.ENTRADAS.clubes[c].vaga).sort((a, b) => F[b].rho - F[a].rho)[0];
   assert.ok(t.includes(`# Clube Série Força Geral 1 ${melhor}`), `o primeiro é ${melhor}`);
   // os critérios vêm de parametros.json
-  for (const v of [P.degrau.D, P.degrau.N, P.serieB.g12, P.paulista.D]) assert.ok(t.includes(String(Math.abs(v).toFixed(2)).replace('.', ',')), String(v));
+  for (const v of [P.degrau.D, P.serieB.g12, Math.min(...Object.values(P.estado)), P.descontoSerieANoPaulistao]) assert.ok(t.includes(String(Math.abs(v).toFixed(2)).replace('.', ',')), String(v));
   // filtros: país, série e estado
   const arg = tela({ area: 'ajustes', telaAjustes: { aba: 'forcas', pais: 'ARG', momento: 'agora' } }), nArg = Object.values(app.ENTRADAS.clubes).filter(c => c.pais === 'ARG').length;
   assert.ok(arg.includes(`${nArg} de ${n} clubes`) && arg.includes('Desde o começo') && !arg.includes(' Flamengo RJ'), 'só os argentinos, com a coluna de agora');

@@ -31,7 +31,8 @@ export function rhoDePartida(sit, P) {
     if (sit.forcaConmebol) soma(`pontos nas copas da Conmebol (${String(sit.forcaConmebol.toFixed(2)).replace('.', ',')})`, (P.continentais.forcaConmebol || 0) * sit.forcaConmebol);
     return { rho: pecas.reduce((s, p) => s + p[1], 0), pecas };
   }
-  if (div !== 'A') soma(div === 'N' ? 'sem série nacional' : `degrau da Série ${div}`, P.degrau[div]);
+  // 15/12/2026 (eval/estaduais_simples2.mjs, W): o sem série vale o degrau da Série D em todo lugar
+  if (div !== 'A') soma(div === 'N' ? 'sem série nacional (o degrau da Série D)' : `degrau da Série ${div}`, P.degrau[div]);
   if (div === 'A' && sit.tipo === 'ficou') soma('campanha na Série A do ano anterior', memoriaDaSerieA(P) * (sit.dev || 0));
   if (div === 'A' && sit.tipo === 'subiu') soma('subiu da Série B', P.serieA.promovido);
   // 14/12/2026 (docs/DECISOES.md, "A memória do ano anterior e o intervalo"): no lugar do G4
@@ -41,10 +42,8 @@ export function rhoDePartida(sit, P) {
   if (div === 'D' && sit.tipo === 'caiu') soma('caiu da Série C', P.serieD.rebaixado);
   if (div === 'D' && sit.tipo === 'novo') soma('estreia na Série D', P.serieD.estreante);
   if ((div === 'D' || div === 'N') && sit.uf && P.estado[sit.uf] !== undefined) soma(`estado (${sit.uf})`, P.estado[sit.uf]);
-  if (sit.uf === 'SP' && P.paulista[div] !== undefined) soma('degrau paulista', P.paulista[div]);
-  // 14/12/2026, noite (eval/estaduais_rj_mg_rs.mjs): o clube sem série nacional do Rio, de Minas e
-  // do Rio Grande do Sul, que joga o estadual de igual para igual com os da Série D
-  if (div === 'N' && sit.uf && P.estadual?.semSerie?.[sit.uf] !== undefined) soma(`degrau do estadual (${sit.uf})`, P.estadual.semSerie[sit.uf]);
+  // Até 15/12/2026 havia ainda o degrau paulista (C, D, sem série) e o do estadual do Rio, de Minas e
+  // do Rio Grande do Sul; com W, nenhum dos dois passou pela régua (docs/DECISOES.md).
   return { rho: pecas.reduce((s, p) => s + p[1], 0), pecas };
 }
 

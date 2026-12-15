@@ -3048,9 +3048,45 @@ partida mudaria: SP Série C −0,07, SP Série D −0,18, SP sem série −0,09
 série −0,03, RS sem série +0,04, RJ/MG/RS Série C +0,03, sem série de outros estados +0,24 (o
 degrau do sem série passa a ser o da D); Série B igual.
 
-**Nada foi ao ar.** Aplicar W troca o degrau paulista, o do estadual de 14/12 e o degrau próprio
-do sem série por um degrau só e o efeito do estado também para SP. Decisões do dono: (1) aplicar W;
-(2) o desconto: pela régua sai, por um fio; ficar com ele seria premissa rotulada.
+**Nada foi ao ar nesse passo.** Aplicar W troca o degrau paulista, o do estadual de 14/12 e o
+degrau próprio do sem série por um degrau só e o efeito do estado também para SP. Decisões do dono:
+(1) aplicar W; (2) o desconto: pela régua sai, por um fio; ficar com ele seria premissa rotulada.
+Decididas às 8h56: W no ar, desconto como premissa (seção seguinte).
+
+### W no ar, com o desconto como premissa (15/12, 8h56)
+
+Dono (8h56): "Quero subir a W e manter o desconto como premissa. Só antes de fazer isso - o
+desnível entre os estados na série d se mantém?"
+
+**O desnível se mantém.** Verificação `eval/estaduais_simples2_estado.mjs` (régua escrita antes,
+8h58): W contra W sem o efeito do estado. Nos jogos de clube da Série D ou sem série (onde ele age)
+passa: −0,0018 [−0,0036; −0,0000], 3 de 4 anos, 2026 −0,0053 [−0,0090; −0,0015]; todo o ganho vem
+dos jogos nacionais (−0,0013 [−0,0023; −0,0003], passa); nos estaduais vai ao contrário, sem
+fechar o IC (+0,0008). Em todos os jogos falha (a) por um fio (−0,0008 [−0,0016; +0,0000]). Pela
+régua, um sim e um não: o dono decide; fica, como o dono pediu W (que tem o estado). A ordem dos
+estados na Série D quase não muda: DF passa SP no topo (SP perde o degrau paulista), RJ e ES trocam;
+o resto igual. Amplitude de 0,66 para 0,57 (o que sai é o degrau paulista), desvio entre estados
+de 0,136 para 0,128.
+
+**O que foi ao ar** (`eval/consolidado.mjs` tira os parâmetros de 2027 do ajuste W; as linhas R1 do
+fechamento de 14/12 ficam impressas para o registro):
+- Força de partida: degrau B −0,421, C −0,446, D −0,841, sem série = D; estado (Série D e sem
+  série, metade) também para SP (+0,129); saem o degrau paulista (C +0,098, D +0,288, sem série
+  +0,462) e o do estadual de 14/12 (RJ +0,278, MG +0,342, RS +0,191). As outras peças saem do mesmo
+  ajuste: memória 0,147, Flamengo e Palmeiras +0,225, promovido −0,096, G12 +0,243.
+- Os cinco estaduais (A1, A2, Carioca, Mineiro, Gaúcho): 2,22 gols, mandante 56,4% (de 2,23 e
+  56,3%); desconto do clube da Série A −0,169 (de −0,20), **premissa rotulada do dono**: na régua
+  falhou por um fio; o número é o do ajuste.
+- `engine/forca.mjs` sem as peças "degrau paulista" e "degrau do estadual"; texto da subaba Forças;
+  premissas dos três estaduais em `definicoes.json`; testes (180, todos passam).
+
+Efeito na projeção: no A1, os paulistas da Série D caem pela metade nas quartas (Portuguesa 27 →
+13%, Primavera 24 → 13%, Capivariano 24 → 14%), Guarani 42 → 34%; títulos quase iguais (Palmeiras
+32%, Bragantino 11%, Mirassol 10%). No A2, Inter de Limeira (Série B) 9,5 → 14,7% de título; os da
+Série D perdem uns 10 pontos de classificação. Carioca: Flamengo 39%, Botafogo 23 → 21%. Mineiro:
+Cruzeiro 36 → 39%, Atlético-MG 32 → 33%. Gaúcho: Internacional 34 → 32%, Grêmio 25%, Juventude 17
+→ 19%. Na Série D, os paulistas perdem ~11 pontos de avançar (Velo Clube 82 → 71%) e os
+cariocas ganham ~11 (Bangu 52 → 64%). Série A: o Flamengo 34,6 → 34,1% de título.
 
 ## Ordem do trabalho
 

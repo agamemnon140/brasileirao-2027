@@ -177,7 +177,7 @@
     },
     {
       "id": "A1", "nome": "Paulistão A1", "grupo": "estadual", "tipo": "estadual", "formato": "mataMata8", "turnos": 1, "desempate": "sorteio",
-      "gols": { "total": 2.23, "pesoCasa": 0.563 },
+      "gols": { "total": 2.22, "pesoCasa": 0.564 },
       "fases": { "quartas": "unico", "semis": "unico", "final": "idaVolta", "premio": "titulo" },
       "zonas": [
         { "id": "classificado", "rotulo": "Entre os 8", "de": 1, "ate": 8, "tom": "bom" },
@@ -193,7 +193,7 @@
     },
     {
       "id": "A2", "nome": "Paulistão A2", "grupo": "estadual", "tipo": "estadual", "formato": "mataMata8", "turnos": 1, "desempate": "sorteio",
-      "gols": { "total": 2.23, "pesoCasa": 0.563 },
+      "gols": { "total": 2.22, "pesoCasa": 0.564 },
       "fases": { "quartas": "idaVolta", "semis": "idaVolta", "final": "idaVolta", "premio": "acesso" },
       "zonas": [
         { "id": "classificado", "rotulo": "Entre os 8", "de": 1, "ate": 8, "tom": "bom" },
@@ -209,7 +209,7 @@
     },
     {
       "id": "CARIOCA", "nome": "Carioca", "uf": "RJ", "grupo": "estadual", "tipo": "estadual", "formato": "gruposCruzados", "turnos": 1, "desempate": "sorteio",
-      "gols": { "total": 2.23, "pesoCasa": 0.563 },
+      "gols": { "total": 2.22, "pesoCasa": 0.564 },
       "fases": {
         "quartas": "unico",
         "semis": "idaVolta",
@@ -224,7 +224,7 @@
       "colunas": ["quartas", "semi", "final", "titulo", "consolacao", "rebaixado"],
       "calendario": { "inicio": "2027-01-13", "fim": "2027-03-07" },
       "premissas": [
-        "Gols e mando do Paulistão (2,23 por jogo, 56,3% do mandante) e o desconto do clube de Série A dentro do estadual: no estudo de 14/12/2026 (eval/estaduais_rj_mg_rs.mjs) os números próprios do estado não bateram os do Paulistão. O clube sem série nacional leva o degrau do estadual na força de partida.",
+        "Gols e mando dos quatro estaduais simulados (2,22 por jogo, 56,4% do mandante), ajustados juntos com Paulistão, Carioca, Mineiro e Gaúcho de 2022–2026; os números próprios do estado não bateram os comuns (eval/estaduais_rj_mg_rs.mjs). O desconto do clube de Série A dentro do estadual é premissa do dono (15/12/2026). O clube sem série nacional vale como um da Série D (eval/estaduais_simples2.mjs).",
         "Tabela da 1ª fase lida das fontes (ESPN e federação), com as datas-base; a federação pode ajustar.",
         "Regulamento de 2026 até sair o de 2027 (a Ferj publicou a tabela em 28/11 e a final em jogo único em 07/03): quartas em jogo único na casa da melhor campanha; semifinais em ida e volta entre os dois do mesmo grupo; final no Maracanã, tratada como campo neutro. Empate vai aos pênaltis.",
         "Taça Rio com os eliminados nas quartas: semifinais em ida e volta entre os do mesmo grupo, final em jogo único na casa da melhor campanha. Grupo X com os 5º e 6º de cada grupo, em turno e returno; cai o último (a repescagem com a Série A2 não é simulada)."
@@ -232,7 +232,7 @@
     },
     {
       "id": "MINEIRO", "nome": "Mineiro", "uf": "MG", "grupo": "estadual", "tipo": "estadual", "formato": "gruposCruzados", "turnos": 1, "desempate": "sorteio",
-      "gols": { "total": 2.23, "pesoCasa": 0.563 },
+      "gols": { "total": 2.22, "pesoCasa": 0.564 },
       "fases": {
         "quartas": "idaVolta",
         "semis": "idaVolta",
@@ -247,7 +247,7 @@
       "colunas": ["quartas", "semi", "final", "titulo", "consolacao", "rebaixado"],
       "calendario": { "inicio": "2027-01-03", "fim": "2027-03-07" },
       "premissas": [
-        "Gols e mando do Paulistão (2,23 por jogo, 56,3% do mandante) e o desconto do clube de Série A dentro do estadual: no estudo de 14/12/2026 (eval/estaduais_rj_mg_rs.mjs) os números próprios do estado não bateram os do Paulistão. O clube sem série nacional leva o degrau do estadual na força de partida.",
+        "Gols e mando dos quatro estaduais simulados (2,22 por jogo, 56,4% do mandante), ajustados juntos com Paulistão, Carioca, Mineiro e Gaúcho de 2022–2026; os números próprios do estado não bateram os comuns (eval/estaduais_rj_mg_rs.mjs). O desconto do clube de Série A dentro do estadual é premissa do dono (15/12/2026). O clube sem série nacional vale como um da Série D (eval/estaduais_simples2.mjs).",
         "Tabela da 1ª fase lida das fontes (ESPN e federação), com as datas-base; a federação pode ajustar.",
         "Formato novo de 2027 (imprensa, sem o regulamento): quartas em ida e volta dentro do grupo, com a volta na casa da melhor campanha (31/01 e 06/02); semifinais e final em ida e volta. Semifinais pela campanha somada (1ª × 4ª e 2ª × 3ª), como em 2026. Empate no agregado vai aos pênaltis.",
         "Troféu Inconfidência com os eliminados nas quartas, em ida e volta, pela campanha. Caem os dois de pior campanha na 1ª fase entre os que não passam às quartas."
@@ -255,7 +255,7 @@
     },
     {
       "id": "GAUCHO", "nome": "Gaúcho", "uf": "RS", "grupo": "estadual", "tipo": "estadual", "formato": "gruposCruzados", "turnos": 1, "desempate": "sorteio",
-      "gols": { "total": 2.23, "pesoCasa": 0.563 },
+      "gols": { "total": 2.22, "pesoCasa": 0.564 },
       "fases": {
         "quartas": "unico",
         "semis": "idaVolta",
@@ -270,7 +270,7 @@
       "colunas": ["quartas", "semi", "final", "titulo", "consolacao", "rebaixado"],
       "calendario": { "inicio": "2027-01-09", "fim": "2027-03-07" },
       "premissas": [
-        "Gols e mando do Paulistão (2,23 por jogo, 56,3% do mandante) e o desconto do clube de Série A dentro do estadual: no estudo de 14/12/2026 (eval/estaduais_rj_mg_rs.mjs) os números próprios do estado não bateram os do Paulistão. O clube sem série nacional leva o degrau do estadual na força de partida.",
+        "Gols e mando dos quatro estaduais simulados (2,22 por jogo, 56,4% do mandante), ajustados juntos com Paulistão, Carioca, Mineiro e Gaúcho de 2022–2026; os números próprios do estado não bateram os comuns (eval/estaduais_rj_mg_rs.mjs). O desconto do clube de Série A dentro do estadual é premissa do dono (15/12/2026). O clube sem série nacional vale como um da Série D (eval/estaduais_simples2.mjs).",
         "Tabela da 1ª fase lida das fontes (ESPN e federação), com as datas-base; a federação pode ajustar.",
         "Regulamento de 2026 até sair o de 2027: quartas em jogo único na casa da melhor campanha; semifinais pela campanha somada da 1ª fase e das quartas (1ª × 4ª e 2ª × 3ª) e final, em ida e volta com a volta na casa da melhor campanha. Empate vai aos pênaltis. Fim em 07/03, o teto do calendário da CBF.",
         "Taça Farroupilha com os eliminados nas quartas, semifinais e final em ida e volta pela campanha; o campeão é o 5º colocado (vaga na Copa do Brasil). Quadrangular do 9º ao 12º em turno e returno; caem os dois últimos."
