@@ -54,6 +54,7 @@ export function desconto(anos, grupo) {
 }
 // cand: { grupos: [['PE'], ['GO']] } ou { cega: true }; {} é o modelo do ar
 export function valores(ano, cand) {
+  if (cand.fixo) return cand.fixo[ano] || {}; // números dados de fora (eval/sem_serie_ano_seguinte.mjs)
   const t = treino(ano), o = {}, k = cand.escala ?? 1;
   if (cand.cega) { for (const u of DEZ) { const d = desconto(t, [u]); if (d.jogos >= 30 && Math.abs(d.x) > 2 * d.ep) o[u] = k * d.x; } return o; }
   for (const g of cand.grupos || []) { const d = desconto(t, g); for (const u of g) o[u] = k * d.x; } return o;
