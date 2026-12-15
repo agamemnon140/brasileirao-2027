@@ -2844,6 +2844,25 @@ levam desconto e caem). **Decisão do dono, pendente:** ficar com a régua (E3, 
 adotar P1 por decisão (o desconto por data no motor, para os três; o Paulistão pediria o mesmo
 teste).
 
+**Parte 2 (7h43 a 8h10).** Dono: "O desconto só nas primeiras semanas não passa? Tvz valendo para
+times grandes independente se são da série a (e não valendo para times pequenos ex Mirassol mesmo
+que sejam)". Régua escrita às 7h55, antes de rodar, com os grandes fixados antes de olhar
+(Flamengo, Fluminense, Vasco, Botafogo, Atlético-MG, Cruzeiro, Grêmio, Internacional, em qualquer
+série); cada uma contra E3:
+
+| Candidata | 2022–25 (IC 95%) | Anos | 2026 | Desconto no começo (2022–26) |
+|---|---|---|---|---|
+| Q1: Série A, só nas três primeiras semanas | −0,0007 [−0,0051; +0,0038] | 2/4 | −0,0045 | −0,264 ± 0,048 |
+| Q2: grandes, só nas três primeiras semanas | +0,0021 [−0,0032; +0,0073] | 2/4 | −0,0039 | −0,245 ± 0,048 |
+| Q3: grandes, começo e resto | +0,0022 [−0,0027; +0,0070] | 2/4 | −0,0038 | −0,248 (resto −0,040) |
+
+**Nenhuma passa; fica E3.** O desconto do começo sai sempre perto de −0,25, qualquer que seja a
+definição, mas não vira acerto fora da amostra. "Grande" vai pior que "Série A": em 2022, com
+Vasco, Cruzeiro e Grêmio na Série B, a lista dos grandes perde 0,014 (eles jogaram o estadual a
+sério). Nesses três estados o pequeno da Série A é pouco (América-MG, Juventude); o caso do
+Mirassol é do Paulistão, que não foi testado aqui. São cinco candidatas contra o mesmo E3, nenhuma
+passou.
+
 ## Ordem do trabalho
 
 1. Feito em 03/12: este registro e a sonda de fontes.

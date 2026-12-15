@@ -56,6 +56,11 @@ const GRANDES = [...new Set(E.jogos.flatMap(g => [g.casa, g.fora]).filter(c => T
 export const JANELA = 21;
 const K = ESTADOS.length, CE = { mu: k => k, mando: k => K + k, dA: 2 * K, degN: k => 2 * K + 1 + k, dClube: j => 3 * K + 1 + j, dAcedo: 3 * K + 1 + GRANDES.length }, NPAR = 3 * K + 2 + GRANDES.length;
 const cedo = g => g.dia < JANELA;
+// `grandes` (15/12/2026, 7h55, eval/estaduais_reservas.mjs, parte 2): o desconto vale para os
+// grandes tradicionais dos três estados, em qualquer série, e não para o clube pequeno da Série A.
+// Lista fixada antes de olhar: os quatro do Rio, os dois de Minas, os dois do Rio Grande do Sul.
+export const GRANDES_TRADICIONAIS = { '20016': 'Flamengo', '20014': 'Fluminense', '20012': 'Vasco', '20004': 'Botafogo', '20003': 'Atlético-MG', '20021': 'Cruzeiro', '20013': 'Grêmio', '20011': 'Internacional' };
+const leva = (cand, c, ano) => (cand.grandes ? (c in GRANDES_TRADICIONAIS ? 1 : 0) : ehA(c, ano));
 
 // Ajuste dos números dos estaduais nos anos dados, com a força de partida fixa (como o do
 // Paulistão no fechamento). `cand`: { proprio, dA, degN, dClube }.
@@ -66,8 +71,10 @@ export function ajustarEstaduais(anos, cand) {
     for (const g of E.jogos) {
       if (!anos.includes(g.ano)) continue;
       const k = ESTADOS.indexOf(g.comp), d = rhoDe(sitDe(g.casa, g.ano), FINAL, fit.b, INTENSIDADE) - rhoDe(sitDe(g.fora, g.ano), FINAL, fit.b, INTENSIDADE);
-      const a = ehA(g.casa, g.ano) - ehA(g.fora, g.ano), n = ehN(g.casa, g.ano) - ehN(g.fora, g.ano), x = [], o = cand.dA || cand.dClube || cand.janela ? d : d + dA0 * a;
-      if (cand.janela) x.push([cedo(g) ? CE.dAcedo : CE.dA, a]);
+      const a = leva(cand, g.casa, g.ano) - leva(cand, g.fora, g.ano), n = ehN(g.casa, g.ano) - ehN(g.fora, g.ano), x = [], o = cand.dA || cand.dClube || cand.janela ? d : d + dA0 * a;
+      // janela 'so': desconto só no começo, nenhum depois
+      if (cand.janela === 'so') { if (cedo(g)) x.push([CE.dAcedo, a]); }
+      else if (cand.janela) x.push([cedo(g) ? CE.dAcedo : CE.dA, a]);
       else if (cand.dA) x.push([CE.dA, a]);
       if (cand.dClube) { const jc = GRANDES.indexOf(g.casa), jf = GRANDES.indexOf(g.fora); if (ehA(g.casa, g.ano)) x.push([CE.dClube(jc), 1]); if (ehA(g.fora, g.ano)) x.push([CE.dClube(jf), -1]); }
       if (cand.degN && n) x.push([CE.degN(k), n]);
@@ -88,7 +95,7 @@ function numeros(cand, f) {
   const sp = contextoDe(f.fit.b, 'SP');
   return Object.fromEntries(ESTADOS.map((uf, k) => {
     const ctx = cand.proprio ? (() => { const e = Math.exp(f.b[CE.mando(k)]); return { total: Math.exp(f.b[CE.mu(k)]) * (1 + e), pesoCasa: e / (1 + e) }; })() : sp;
-    return [uf, { ...ctx, dA: cand.dA || cand.janela ? f.b[CE.dA] : f.dA0, dAcedo: cand.janela ? f.b[CE.dAcedo] : null, degN: cand.degN ? f.b[CE.degN(k)] : 0 }];
+    return [uf, { ...ctx, dA: cand.janela === 'so' ? 0 : cand.dA || cand.janela ? f.b[CE.dA] : f.dA0, dAcedo: cand.janela ? f.b[CE.dAcedo] : null, degN: cand.degN ? f.b[CE.degN(k)] : 0 }];
   }));
 }
 
@@ -103,7 +110,7 @@ export function prever(ano, cand, { preTemporada = false } = {}) {
   const Kn = Object.fromEntries(SERIES.map(s => [s, normalizadores(clubes.filter(c => B.divisao(c, ano) === s), forca)]));
   const cb = contextoDe(fit.b, 'CB'), muS = fit.b[COL.mu.SP], hS = fit.b[COL.mando.SP], dS = fit.b[COL.spA];
   const ctxSP = g => { const a = dS * (ehA(g.casa, ano) - ehA(g.fora, ano)), mc = Math.exp(muS + hS + a), mf = Math.exp(muS - a); return { total: mc + mf, pesoCasa: mc / (mc + mf) }; };
-  const ctxE = g => { const n = N[g.comp], da = c => (ehA(c, ano) ? dClube(c) ?? (n.dAcedo !== null && cedo(g) ? n.dAcedo : n.dA) : 0), a = da(g.casa) - da(g.fora), mc = n.total * n.pesoCasa * Math.exp(a), mf = n.total * (1 - n.pesoCasa) * Math.exp(-a); return { total: mc + mf, pesoCasa: mc / (mc + mf) }; };
+  const ctxE = g => { const n = N[g.comp], da = c => (leva(cand, c, ano) ? dClube(c) ?? (n.dAcedo !== null && cedo(g) ? n.dAcedo : n.dA) : 0), a = da(g.casa) - da(g.fora), mc = n.total * n.pesoCasa * Math.exp(a), mf = n.total * (1 - n.pesoCasa) * Math.exp(-a); return { total: mc + mf, pesoCasa: mc / (mc + mf) }; };
   // preTemporada: a força do começo do ano, sem atualizar com nenhum jogo (o que o app mostra em 1º de janeiro)
   const w = preTemporada ? { w: 0 } : {};
   return replay(jogos, forca, g => ({ ...(g.comp === 'SP' ? ctxSP(g) : ESTADOS.includes(g.comp) ? ctxE(g) : g.comp === 'CB' ? { ...cb, w: 1 } : { ...LIGA[g.comp], ...Kn[g.comp], w: 1 }), ...w }));

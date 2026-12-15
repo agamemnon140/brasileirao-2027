@@ -25,6 +25,19 @@
 //   janeiro): pontos esperados de cada clube na 1ª fase contra os pontos que ele fez. Erro
 //   quadrático médio por clube e a sobra média (feitos − esperados) por tipo de clube (Série A,
 //   sem série, os outros), a da Série A separada em começo e resto.
+//
+// PARTE 2, RÉGUA ESCRITA ANTES DE RODAR (15/12/2026, 7h55). Pergunta do dono (7h43): "O desconto
+// só nas primeiras semanas não passa? Tvz valendo para times grandes independente se são da série
+// a (e não valendo para times pequenos ex Mirassol mesmo que sejam)". Grandes: a lista tradicional
+// dos três estados, fixada antes de olhar (Flamengo, Fluminense, Vasco, Botafogo, Atlético-MG,
+// Cruzeiro, Grêmio, Internacional), em qualquer série.
+//   Q1  E3 com o desconto da Série A só nas três primeiras semanas (um número), nenhum depois.
+//   Q2  E3 com o desconto dos grandes só nas três primeiras semanas (um número), nenhum depois.
+//   Q3  E3 com o desconto dos grandes em duas partes, começo e resto (como P1, com os grandes).
+//   Cada uma contra E3 pela R1. Nenhuma passa: fica E3. Passando mais de uma, fica a de maior
+//   ganho agregado, salvo se ela não passar pela R1 contra uma que passou com menos números
+//   (aí fica a mais simples). Aviso: com P1, P2 e estas três, são cinco candidatas contra o mesmo
+//   E3; uma passagem por pouco pede cautela.
 import fs from 'node:fs';
 import path from 'node:path';
 import { carregarBrasil, RAIZ } from './lib/dados.mjs';
@@ -35,7 +48,8 @@ import { prever, ajustarEstaduais, JANELA } from './estaduais_rj_mg_rs.mjs';
 const B = carregarBrasil(), E = carregarEstaduais(), TODOS = [...ANOS_ESCOLHA, ANO_CONFIRMA];
 const doEstadual = x => ESTADOS.includes(x.jogo.comp);
 const tipo = (c, ano) => (B.divisao(c, ano) === 'A' ? 'A' : E.situacao(c, ano).div === 'N' ? 'N' : 'outros');
-const CANDS = { E0: {}, E3: { degN: true }, P1: { degN: true, janela: true }, P2: { janela: true } };
+const CANDS = { E0: {}, E3: { degN: true }, P1: { degN: true, janela: true }, P2: { janela: true },
+  Q1: { degN: true, janela: 'so' }, Q2: { degN: true, janela: 'so', grandes: true }, Q3: { degN: true, janela: true, grandes: true } };
 const rodar = (cand, opt) => Object.fromEntries(TODOS.map(a => [a, prever(a, cand, opt)]));
 
 // A temporada inteira vista de 1º de janeiro: pontos esperados × feitos na 1ª fase
@@ -77,5 +91,17 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(RAIZ, 'eva
     console.log(`  ${k}: erro por clube ${t.eqm['2022–25']} pts (2022–25), ${t.eqm[2026]} (2026) · sobra por jogo: ${Object.entries(t.sobraPorJogo).map(([a, b]) => `${a} ${b.media >= 0 ? '+' : ''}${b.media.toFixed(3)} (${b.jogos})`).join(' · ')}`);
     if (k === 'E3') saida.clubesE3 = t.linhas.filter(x => tipo(x.c, x.ano) === 'A').map(x => `${x.ano} ${x.uf} ${B.nomes[x.c]}: esperado ${x.esp.toFixed(1)}, fez ${x.fez}`);
   }
+  // parte 2
+  console.log('\nParte 2 (régua das 7h55)');
+  const passa = {};
+  for (const k of ['Q1', 'Q2', 'Q3']) passa[k] = cmp(k, 'E3');
+  const nPar = { Q1: 1, Q2: 1, Q3: 2 }, ganho = k => saida.comparacoes[`${k} × E3`].agregado.media, ok = Object.keys(passa).filter(k => passa[k]).sort((a, b) => ganho(a) - ganho(b));
+  let fica2 = ok[0] || 'E3';
+  for (const k of ok.slice(1)) if (nPar[k] < nPar[fica2] && !cmp(fica2, k)) fica2 = k;
+  saida.fica2 = fica2;
+  for (const k of ['Q1', 'Q2', 'Q3']) { const f = ajustarEstaduais(TODOS, CANDS[k]); saida[`numeros${k}`] = { dAcomeco: `${f.b.at(-1).toFixed(3)} ± ${f.ep.at(-1).toFixed(3)}`, ...(k === 'Q3' ? { dAresto: `${f.b[6].toFixed(3)} ± ${f.ep[6].toFixed(3)}` } : {}), degN: Object.fromEntries(ESTADOS.map((u, i) => [u, +f.b[7 + i].toFixed(3)])) }; }
+  console.log(`Fica: ${fica2}\nNúmeros (2022–2026): Q1 ${JSON.stringify(saida.numerosQ1)}\n  Q2 ${JSON.stringify(saida.numerosQ2)}\n  Q3 ${JSON.stringify(saida.numerosQ3)}`);
+  for (const k of ['Q1', 'Q2', 'Q3']) { const t = temporadaInteira(rodar(CANDS[k], { preTemporada: true })); saida.temporadaInteira[k] = { eqm: t.eqm, sobraPorJogo: t.sobraPorJogo };
+    console.log(`  ${k} de 1º de janeiro: erro por clube ${t.eqm['2022–25']} pts (2022–25), ${t.eqm[2026]} (2026) · sobra por jogo: ${Object.entries(t.sobraPorJogo).map(([a, b]) => `${a} ${b.media >= 0 ? '+' : ''}${b.media.toFixed(3)}`).join(' · ')}`); }
   fs.writeFileSync(path.join(RAIZ, 'eval', 'out', 'estaduais_reservas.json'), JSON.stringify(saida, (k, v) => (k === 'prevs' ? undefined : v), 1) + '\n');
 }
