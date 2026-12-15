@@ -4,10 +4,11 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { oQueLer, hojeEmSaoPaulo } from '../scripts/porteiro.mjs';
+import { ESTADUAIS_SIMULADOS } from '../scripts/compor2027.mjs';
 
-// Carioca, Mineiro e Gaúcho (competições do app desde 14/12/2026, noite) ficam de fora: o porteiro deles
-// tem o teste próprio em test/ingestao.test.mjs
-const comps = JSON.parse(fs.readFileSync(fileURLToPath(new URL('../data/2027/competicoes.json', import.meta.url)), 'utf8')).competicoes.filter(c => !['CARIOCA', 'MINEIRO', 'GAUCHO'].includes(c.id));
+// Os estaduais lidos das fontes (competições do app desde 14 e 15/12/2026) ficam de fora: o porteiro
+// deles tem o teste próprio em test/ingestao.test.mjs
+const comps = JSON.parse(fs.readFileSync(fileURLToPath(new URL('../data/2027/competicoes.json', import.meta.url)), 'utf8')).competicoes.filter(c => !(c.id in ESTADUAIS_SIMULADOS));
 const r1 = comps.find(c => c.id === 'A1').tabela.filter(j => j.rodada === 1), placar = j => ({ comp: 'A1', casa: j.casa, fora: j.fora, gc: 1, gf: 0 });
 // a 1ª fase da Copa do Brasil (06/01) é o primeiro jogo de 2027 com data na tabela
 const cb1 = comps.find(c => c.id === 'CB').tabela.map(j => ({ comp: 'CB', casa: j.casa, fora: j.fora, gc: 1, gf: 0 }));
