@@ -61,6 +61,13 @@ jobs:
             echo "Nada pedido."
           fi
 
+      - name: Estaduais (páginas brutas das fontes)
+        id: estaduais
+        continue-on-error: true
+        run: |
+          extras=$(node -e 'const e = JSON.parse(require("fs").readFileSync("scripts/coleta/pedido.json", "utf8")).estaduais; if (!e) process.exit(0); process.stdout.write("--extras " + ((e.extras || []).join(",") || ","))')
+          if [ -n "$extras" ]; then node scripts/coleta/estaduais_brutos.mjs $extras; else echo "Nada pedido."; fi
+
       # Grava o que foi coletado mesmo quando alguma coleta não fechou: o dado bruto é o
       # que permite investigar. O job termina vermelho no passo seguinte.
       - name: Commit se mudou
@@ -77,5 +84,5 @@ jobs:
           fi
 
       - name: Falhar se alguma coleta não fechou
-        if: steps.cbf.outcome == 'failure' || steps.conmebol.outcome == 'failure' || steps.escudos.outcome == 'failure'
+        if: steps.cbf.outcome == 'failure' || steps.conmebol.outcome == 'failure' || steps.escudos.outcome == 'failure' || steps.estaduais.outcome == 'failure'
         run: exit 1
