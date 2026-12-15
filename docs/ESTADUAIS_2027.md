@@ -15,15 +15,36 @@ dos campeonatos estaduais".
 ## Os momentos
 
 O calendário de 2027 da CBF (divulgado em 09/10/2026): estaduais de 10/01 a 07/03, e os que
-têm clube da Série A acabam até 07/03 sem exceção; copas regionais de 24/03 a 13/06; copas
-estaduais no segundo semestre (a Copa MS, por exemplo, vai de 28/10 a 06/12).
+têm clube da Série A acabam até 07/03 sem exceção; copas regionais de 24/03 a 13/06. A CBF não
+marca as copas estaduais: cada federação faz a sua. Enquanto as datas de 2027 não saem, vale
+quando cada copa terminou em 2026 (`copasEm2026`, conferido em 14/12/2026):
+
+| Copa | Final em 2026 | Vale em 2028 | Quem busca |
+|---|---|---|---|
+| Copa Grão-Pará (PA) | 07/03, junto com o Parazão | Copa do Brasil | 08/03/2027 |
+| Copa Alagoas (AL) | 01/04, junto com o Alagoano | Copa do Brasil | 05/04/2027 |
+| Copa ES (ES) | 01/07 | Série D | 07/12/2027 |
+| Copa FGF (RS) | 24/07 | Série D | 07/12/2027 |
+| Copa do Governador (SE) | 30/08 | Série D | 07/12/2027 |
+| Copa Rio (RJ) | 26/09 | Série D e Copa do Brasil | 07/12/2027 |
+| Copa Paulista (SP) | 17/10 | Série D e Copa do Brasil | 07/12/2027 |
+| Copa FMF (MT) | 10/11 | Copa do Brasil | 07/12/2027 |
+| Copa Paraná (PR) | 21/11 | Copa do Brasil | 07/12/2027 |
+| Copa Santa Catarina (SC) | 29/11 | Série D e Copa do Brasil | 07/12/2027 |
+| Taça Fares Lopes (CE) | 05/12 | Copa do Brasil | 07/12/2027 |
+| Copa MS (MS) | 06/12 | Copa do Brasil | 07/12/2027 |
+| Copa Paraíba (PB) | 06/12 | Copa do Brasil | 07/12/2027 |
+
+As cinco que acabam entre julho e outubro ficam sorteadas meses depois de decididas, até a
+busca de 07/12. Uma busca a mais em agosto (Copa ES e Copa FGF) e outra no fim de outubro
+(Copa do Governador, Copa Rio e Copa Paulista) tirariam o atraso; fica a critério do dono.
 
 | Quando | O que buscar | Como fica o arquivo |
 |---|---|---|
 | seg 04/01/2027 | Quem joga a 1ª divisão de cada um dos 26 estaduais fora de São Paulo, e a data prevista da final de cada estadual (e de cada copa estadual que já tenha data). De passagem: a final da Copa do Brasil de 2026, o RNC 2027 da CBF e o ranking da Conmebol de dezembro de 2026 (ver "Ranking" abaixo). | estados em `participantes`; `encerramentoPrevisto` |
 | seg 08/02/2027 | Classificação parcial: quem já caiu (posição final) e quem segue vivo (ordem do momento). | estados em `em_andamento` |
-| seg 08/03/2027 | Classificação final dos estaduais encerrados até 07/03 e a fila de cada federação para a Série D de 2028. | estados em `encerrado` |
-| seg 05/04/2027 | Os estaduais que acabam depois (sem clube da Série A) e o que ficou pendente. | os que faltavam em `encerrado` |
+| seg 08/03/2027 | Classificação final dos estaduais encerrados até 07/03 e a fila de cada federação para a Série D de 2028. Também as copas estaduais que já acabaram (a Copa Grão-Pará terminou em 07/03 em 2026). | estados em `encerrado`; `copas` |
+| seg 05/04/2027 | Os estaduais que acabam depois (sem clube da Série A) e o que ficou pendente, com as copas que acabaram desde a última busca (a Copa Alagoas terminou em 01/04 em 2026). | os que faltavam em `encerrado`; `copas` |
 | seg 14/06/2027 | Campeão e ordem das copas regionais; pendências. | bloco `regionais` |
 | ter 07/12/2027 | Campeões das copas estaduais que dão vaga (Copa Paulista, Copa Rio, Copa FGF e as outras da lista de cada estado). | `copas` de cada estado |
 
@@ -77,11 +98,13 @@ Situação de cada estado, da menos para a mais informada:
 
 Datas (desde 14/12/2026), em qualquer situação:
 
-- `encerramentoPrevisto`: `{ "estadual": "AAAA-MM-DD", "copas": { "Copa Rio": "AAAA-MM-DD" },
+- `encerramentoPrevisto`: `{ "estadual": "AAAA-MM-DD", "copas": { "Copa Rio": "AAAA-MM-DD" }, "copasEm2026": { "Copa Rio": "2026-09-26" },
   "fontes": [...], "conferidoEm": "AAAA-MM-DD", "obs": "..." }`. A data da final do estadual e
   das copas do estado que dão vaga. `"teto": true` quando a data é só o limite da CBF (07/03
-  para estadual com clube da Série A) e a federação ainda não publicou a final. A área 2028
-  mostra a tabela "Quando cada estadual de 2027 termina".
+  para estadual com clube da Série A) e a federação ainda não publicou a final. `copasEm2026`:
+  a final da edição de 2026 de cada copa, estimativa enquanto `copas` não tem a de 2027 (a tela
+  mostra "~dd/mm"). Quando a federação publicar, a data vai para `copas` e `copasEm2026` fica.
+  A área 2028 mostra a tabela "Quando cada estadual de 2027 termina".
 - `regionaisPrevisto` (no alto do arquivo): `{ "fim": "AAAA-MM-DD", "teto": true, "fontes": [...],
   "conferidoEm": "..." }`.
 

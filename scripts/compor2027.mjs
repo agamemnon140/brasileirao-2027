@@ -173,9 +173,11 @@ export function aplicarEstaduais2027(base, est, conhece) {
       if (!d || typeof d !== 'object') erro(`${o} tem de ser um objeto`);
       if (d.estadual !== undefined && d.estadual !== null && !DATA.test(d.estadual)) erro(`${o}.estadual tem de ser AAAA-MM-DD`);
       for (const [nome, v] of Object.entries(d.copas || {})) { if (!copasDoEstado.has(nome)) erro(`${o}: copa "${nome}" não existe nas regras deste estado (${[...copasDoEstado].join(', ') || 'nenhuma'})`); if (!DATA.test(v)) erro(`${o}.copas["${nome}"] tem de ser AAAA-MM-DD`); }
+      // a final da edição de 2026 de cada copa: estimativa da de 2027 enquanto a federação não publica a data
+      for (const [nome, v] of Object.entries(d.copasEm2026 || {})) { if (!copasDoEstado.has(nome)) erro(`${o}: copa "${nome}" não existe nas regras deste estado (${[...copasDoEstado].join(', ') || 'nenhuma'})`); if (!DATA.test(v) || !v.startsWith('2026-')) erro(`${o}.copasEm2026["${nome}"] tem de ser uma data de 2026 (AAAA-MM-DD)`); }
       if (!Array.isArray(d.fontes) || !d.fontes.length || d.fontes.some(f => !/^https?:\/\//.test(f))) erro(`${o} sem fonte (fontes: endereços das páginas)`);
       if (!DATA.test(d.conferidoEm || '')) erro(`${o} sem conferidoEm (AAAA-MM-DD)`);
-      datas[uf] = { estadual: d.estadual || null, teto: !!d.teto, copas: d.copas || {}, fontes: d.fontes, conferidoEm: d.conferidoEm, ...(d.obs ? { obs: d.obs } : {}) };
+      datas[uf] = { estadual: d.estadual || null, teto: !!d.teto, copas: d.copas || {}, ...(d.copasEm2026 ? { copasEm2026: d.copasEm2026 } : {}), fontes: d.fontes, conferidoEm: d.conferidoEm, ...(d.obs ? { obs: d.obs } : {}) };
     }
     const outrasVias = new Map((e.outrasVias || []).map(v => { if (!v || typeof v.clube !== 'string' || typeof v.via !== 'string' || !v.via.trim()) erro(`${onde}: outrasVias pede clube e via`); return [v.clube, v.via]; }));
     if (e.situacao !== 'repete2026') {

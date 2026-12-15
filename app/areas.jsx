@@ -194,14 +194,14 @@ function FimDosEstaduais({ uf = '' }) {
   return (
     <>
       <h3>Quando cada estadual de 2027 termina</h3>
-      <p className="pequeno">Até a data, a vaga do estado sai do sorteio; depois, do resultado (as tarefas agendadas buscam). "Até" é só o teto do calendário da CBF para estadual com clube da Série A: a federação ainda não publicou a final.</p>
+      <p className="pequeno">Até a data, a vaga do estado sai do sorteio; depois, do resultado (as tarefas agendadas buscam). "Até" é só o teto do calendário da CBF para estadual com clube da Série A: a federação ainda não publicou a final. Nas copas, "~" é quando a copa terminou em 2026.</p>
       <div className="rolagem"><table className="projecao">
         <thead><tr><th className="clube">Estado</th><th>Estadual</th><th>Copas estaduais</th><th>Hoje</th></tr></thead>
         <tbody>{linhas.map(({ u, d }) => {
-          const copas = [...new Set([...copasDe(u), ...Object.keys(d?.copas || {})])];
+          const copas = [...new Set([...copasDe(u), ...Object.keys(d?.copas || {}), ...Object.keys(d?.copasEm2026 || {})])];
           return (<tr key={u}><th scope="row" className="clube">{NOME_UF[u]}</th>
             <td>{d && d.estadual ? `${d.teto ? 'até ' : ''}${ddmmaa(d.estadual)}` : <span className="apagado">a publicar</span>}</td>
-            <td className="pequeno">{copas.length ? copas.map(c => `${c}${d && d.copas && d.copas[c] ? ` (${ddmmaa(d.copas[c])})` : ''}`).join(', ') : <span className="apagado">·</span>}</td>
+            <td className="pequeno">{copas.length ? copas.map(c => `${c} (${fimDaCopa({ uf: u, nome: c })})`).join(', ') : <span className="apagado">·</span>}</td>
             <td className="pequeno apagado">{situacao(u)}</td></tr>);
         })}</tbody>
       </table></div>
@@ -213,7 +213,10 @@ function FimDosEstaduais({ uf = '' }) {
 // Copa do Brasil.
 const valeDaCopa = (c, curto = false) => { const D = c.vagas?.D > 0, CB = c.vagas?.CB > 0, n = CB && c.vagas.CB > 1 ? ` (${c.vagas.CB})` : '';
   return curto ? (D && CB ? `Série D + CB${n}` : D ? 'Série D' : CB ? `Copa do Brasil${n}` : '·') : [D ? 'Série D' : null, CB ? `Copa do Brasil${n}` : null].filter(Boolean).join(' e ') || 'nada em 2028'; };
-const fimDaCopa = c => { const d = Y.estaduais?.datas?.[c.uf]?.copas?.[c.nome]; return d ? ddmmaa(d) : 'a publicar'; };
+// Fim de uma copa estadual de 2027: a data publicada ou, enquanto não sai, a da final de 2026
+// (com "~"). `chave` ordena pela época do ano.
+const dataDaCopa = (uf, nome) => { const D = Y.estaduais?.datas?.[uf]; if (D?.copas?.[nome]) return { iso: D.copas[nome], est: false }; const v = D?.copasEm2026?.[nome]; return v ? { iso: `2027${v.slice(4)}`, est: true } : null; };
+const fimDaCopa = c => { const d = dataDaCopa(c.uf, c.nome); return !d ? 'a publicar' : d.est ? `~${ddmmaa(d.iso).slice(0, 5)}` : ddmmaa(d.iso); };
 // As copas estaduais do estado. `compacto` (detalhe do estado, aba Estados): uma linha por copa.
 // Inteiro (aba Estaduais 2027): a tabela de cada copa, com a chance de título e a de ficar com a
 // vaga de 2028 por ela (pedido do dono, 14/12/2026).
@@ -236,7 +239,7 @@ function TabelaDaCopa({ c, favorito }) {
   return (
     <>
       <h3>{c.nome} de 2027</h3>
-      <p className="pequeno">Vale {valeDaCopa(c)} em 2028. Termina: {fimDaCopa(c)}. Campeão sorteado por igual entre os {c.clubes} clubes do estado fora das Séries A a C de 2027{c.uf === 'SP' ? ' (os do Paulistão A1 e A2)' : ''} e um de fora da lista: {pct(100 / (c.clubes + 1))}% para cada um. Nos campeões de 2026, a posição no estadual não ajudava a prever.</p>
+      <p className="pequeno">Vale {valeDaCopa(c)} em 2028. Termina: {fimDaCopa(c)}{dataDaCopa(c.uf, c.nome)?.est ? ' (quando terminou em 2026; a data de 2027 ainda não saiu)' : ''}. Campeão sorteado por igual entre os {c.clubes} clubes do estado fora das Séries A a C de 2027{c.uf === 'SP' ? ' (os do Paulistão A1 e A2)' : ''} e um de fora da lista: {pct(100 / (c.clubes + 1))}% para cada um. Nos campeões de 2026, a posição no estadual não ajudava a prever.</p>
       <div className="rolagem"><table className="projecao">
         <thead><tr><ThOrd id="clube" o={o} dir={1} className="clube">Clube</ThOrd><ThOrd id="p" o={o} className="col-chance" title="Campeão da copa em 2027">Título</ThOrd>{D && <ThOrd id="d" o={o} className="col-chance" title="Vaga na Série D de 2028 pela copa">D 28</ThOrd>}{CB && <ThOrd id="cb" o={o} className="col-chance" title="Vaga na Copa do Brasil de 2028 pela copa">CB 28</ThOrd>}</tr></thead>
         <tbody>
@@ -251,13 +254,14 @@ function TabelaDaCopa({ c, favorito }) {
 }
 // Todas as copas estaduais sorteadas: o que cada uma vale, quantos clubes vão ao sorteio e quando termina.
 function CopasEstaduais27({ setUf }) {
-  const L = [...(Y.copasEstaduais || [])].sort((a, b) => NOME_UF[a.uf].localeCompare(NOME_UF[b.uf], 'pt-BR') || a.nome.localeCompare(b.nome, 'pt-BR'));
+  const chave = c => dataDaCopa(c.uf, c.nome)?.iso || '9999';
+  const L = [...(Y.copasEstaduais || [])].sort((a, b) => chave(a).localeCompare(chave(b)) || a.nome.localeCompare(b.nome, 'pt-BR'));
   if (!L.length) return null;
   const decididas = (Y.estaduais && Y.estaduais.copasDecididas) || [];
   return (
     <>
       <h2>Copas estaduais de 2027</h2>
-      <p>Jogadas no 2º semestre, dão vaga na Série D ou na Copa do Brasil de 2028. Enquanto não terminam, o campeão é sorteado por igual entre os clubes do estado fora das Séries A a C de 2027 e um de fora da lista (a 2ª divisão do estado, por exemplo). "Cada": a chance de título de cada clube do sorteio; CB é a Copa do Brasil. Toque numa copa para ver a chance de cada clube de ficar com a vaga.</p>
+      <p>Dão vaga na Série D ou na Copa do Brasil de 2028. A Copa Grão-Pará e a Copa Alagoas correm junto com o estadual e acabam em março e abril; as outras vão de julho a dezembro. Na ordem em que terminam; "~" é a data da final de 2026, enquanto a federação não publica a de 2027. Enquanto não terminam, o campeão é sorteado por igual entre os clubes do estado fora das Séries A a C de 2027 e um de fora da lista (a 2ª divisão do estado, por exemplo). "Cada": a chance de título de cada clube do sorteio; CB é a Copa do Brasil. Toque numa copa para ver a chance de cada clube de ficar com a vaga.</p>
       <div className="rolagem"><table className="projecao">
         <thead><tr><th className="clube">Copa</th><th className="clube">Vale em 2028</th><th className="col-chance" title="Chance de título de cada clube do sorteio (os da lista e um de fora)">Cada</th><th>Termina</th></tr></thead>
         <tbody>{L.map(c => (
