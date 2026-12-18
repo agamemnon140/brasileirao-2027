@@ -65,7 +65,8 @@ function idasDe(comps, resultados) {
   const juntar = (comp, fase, j) => { if (tiposDasFases(comp)[fase] !== 'idaVolta') return; const k = `${comp.id}|${fase}|${[j.casa, j.fora].sort().join('~')}`; ((porPar[k] ||= { comp, fase, jogos: [] }).jogos).push(j); };
   for (const comp of comps) {
     if (comp.tabela && Array.isArray(comp.fases)) for (const j of comp.tabela) juntar(comp, faseDoJogo(comp, j), j);
-    for (const g of resultados) if (g.comp === comp.id && !(comp.tabela && Array.isArray(comp.fases))) juntar(comp, faseDoJogo(comp, g), g);
+    // nas continentais a tabela não traz o confronto que depende da fase anterior: a ida dele vem do placar
+    for (const g of resultados) if (g.comp === comp.id && (comp.chave || !(comp.tabela && Array.isArray(comp.fases)))) juntar(comp, faseDoJogo(comp, g), g);
   }
   for (const { comp, fase, jogos } of Object.values(porPar)) {
     const vistos = new Map(); for (const j of jogos) vistos.set(`${j.casa}|${j.fora}`, j); // o mesmo jogo pela tabela e pelo placar conta uma vez
@@ -126,7 +127,7 @@ export function montarEstado({ clubes, P, comps, resultados = [], extras = [], c
   }
   const jogos = [...resultados.filter(g => g.gc !== null && g.gf !== null && porId[g.comp]).sort((a, b) => ordemDe(a).localeCompare(ordemDe(b))), ...extras];
   // voltaDaSerie: a volta do drift de cada série (a forma é do clube: engine/forma.mjs)
-  const estado = { partida, serie, forca, K, clubes, comps: porId, voltaDaSerie: voltaDasSeries(comps), mataMata: P.mataMata || null };
+  const estado = { partida, serie, forca, K, clubes, comps: porId, voltaDaSerie: voltaDasSeries(comps), mataMata: P.mataMata || null, comPlacar: jogos };
   // a ida real com os gols × idaGols na atualização da força, a menos que o ajuste da tela desligue o mata-mata
   const mm = mmDe(estado, cfg); if (mm) { estado.idaGols = mm.idaGols; estado.idas = idasDe(comps.filter(c => porId[c.id]), resultados.filter(g => g.gc !== null && g.gf !== null)); }
   estado.previsoes = replay(jogos, forca, g => contextoDoJogo(porId[g.comp], estado, g.casa, g.fora, g), { alpha: cfg.alphas[cfg.defaultAlpha] });
@@ -504,7 +505,7 @@ export function jogosComChances(comp, estado, { reais = [], cfg = CFG_MODELO } =
   };
   return prep.jogos.map((j, k) => {
     const p = chanceDe(j, k), fx = prep.fixos && prep.fixos[k];
-    return { casa: prep.times[j.c], fora: prep.times[j.f], rodada: j.r, data: j.data, ...(j.neutro ? { neutro: true } : {}), ...(j.nome ? { nome: j.nome } : {}), pH: p.pH, pD: p.pD, pA: p.pA, lC: p.lC, lF: p.lF, placar: fx || null };
+    return { casa: prep.times[j.c], fora: prep.times[j.f], rodada: j.r, data: j.data, ...(j.neutro ? { neutro: true } : {}), ...(j.nome ? { nome: j.nome } : {}), ...(j.fase ? { fase: j.fase } : {}), pH: p.pH, pD: p.pD, pA: p.pA, lC: p.lC, lF: p.lF, placar: fx || null };
   });
 }
 

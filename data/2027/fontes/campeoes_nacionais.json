@@ -1,5 +1,5 @@
 {
- "_obs": "Gerado por `node scripts/fontes/campeoes_nacionais.mjs`; não editar. Modelo de título nacional dos nove países: a chance de um clube é proporcional a exp(forca·√(d + h) + nivel[n]), e \"outro\" é um clube sem título nem ponto nos três anos anteriores e fora das copas do ano. `clubes`: o que se sabe de cada um antes de 2027, [t, r, h, d] = [títulos nacionais com decaimento, pontos nas duas copas da Conmebol de 2024 a 2026 em milhares, coeficiente histórico do ranking de 2026 em milhares, pontos de 2016 a 2026 em milhares com cada ano valendo `decaimentoPontos` do seguinte]. O título colombiano do 2º semestre de 2026 (final em 16/12) ainda não entrou; os do Peru (Alianza Lima) e da Bolívia (Always Ready) entraram em 14/12.",
+ "_obs": "Gerado por `node scripts/fontes/campeoes_nacionais.mjs`; não editar. Modelo de título nacional dos nove países: a chance de um clube é proporcional a exp(forca·√(d + h) + nivel[n]), e \"outro\" é um clube sem título nem ponto nos três anos anteriores e fora das copas do ano. `clubes`: o que se sabe de cada um antes de 2027, [t, r, h, d] = [títulos nacionais com decaimento, pontos nas duas copas da Conmebol de 2024 a 2026 em milhares, coeficiente histórico do ranking de 2026 em milhares, pontos de 2016 a 2026 em milhares com cada ano valendo `decaimentoPontos` do seguinte]. Os títulos de 2026 estão todos: o último a entrar foi o colombiano do 2º semestre (Santa Fe, 16/12).",
  "modelo": "nível e √(pontos + histórico)",
  "decaimento": 0.85,
  "decaimentoPontos": 0.7,
@@ -10,9 +10,9 @@
   "fora das copas"
  ],
  "coeficientes": {
-  "forca": 1.8,
-  "nivel": [0, 0.072, -0.282, -0.601],
-  "outro": 0.762
+  "forca": 1.772,
+  "nivel": [0, 0.043, -0.33, -0.645],
+  "outro": 0.701
  },
  "titulosPorAno": {
   "ARG": 2,
@@ -30,50 +30,50 @@
    2018,
    2026
   ],
-  "titulos": 97,
+  "titulos": 98,
   "paisAnos": 81,
-  "perda": 2.08,
+  "perda": 2.085,
   "acerto": 0.309,
   "todosIguais": {
-   "perda": 2.712,
+   "perda": 2.711,
    "acerto": 0.062
   },
   "anterior": {
    "modelo": "nível, √pontos e √histórico",
-   "perda": 2.131,
+   "perda": 2.134,
    "acerto": 0.284
   },
-  "comTitulos": 2.095,
+  "comTitulos": 2.1,
   "soTitulos": 2.391,
   "descontos": [
    {
     "desconto": 0.5,
-    "perda": 2.08,
-    "acerto": 0.284
+    "perda": 2.086,
+    "acerto": 0.309
    },
    {
     "desconto": 0.6,
-    "perda": 2.079,
+    "perda": 2.084,
     "acerto": 0.296
    },
    {
     "desconto": 0.7,
-    "perda": 2.08,
+    "perda": 2.085,
     "acerto": 0.309
    },
    {
     "desconto": 0.8,
-    "perda": 2.085,
+    "perda": 2.089,
     "acerto": 0.321
    },
    {
     "desconto": 0.9,
-    "perda": 2.098,
-    "acerto": 0.309
+    "perda": 2.101,
+    "acerto": 0.296
    },
    {
     "desconto": 1,
-    "perda": 2.121,
+    "perda": 2.123,
     "acerto": 0.296
    }
   ],
@@ -81,7 +81,7 @@
  },
  "clubes": {
   "Oriente Petrolero|BOL": [0, 0, 0.3, 0.049],
-  "Santa Fe|COL": [1.047, 0.713, 0.442, 0.89],
+  "Santa Fe|COL": [2.047, 0.713, 0.442, 0.89],
   "Huracán|ARG": [0, 0.36, 0.184, 0.349],
   "Caracas|VEN": [0.321, 0.662, 0.228, 0.659],
   "Racing|ARG": [0.321, 3.068, 0.523, 2.545],

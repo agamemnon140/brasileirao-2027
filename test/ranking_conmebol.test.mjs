@@ -45,10 +45,13 @@ test('a performance de 2016 a 2025 refeita dos jogos fecha com a publicada no ra
   assert.equal(gravado.conferido.conferem, 308); assert.equal(gravado.conferido.clubes, 308);
 });
 
-test('o ranking de 2027 refeito é o que a imprensa projeta para os potes, e a base de 2028 é a mesma conta um ano à frente', () => {
-  // classificacaogeral.com.br em 12/12/2026 (a fonte dos potes): total de 2027. Nela faltam o título
-  // do River no Clausura (12/12, +25) e o da Colômbia ainda divide os 50 (o Junior leva 25).
-  const projecao = { 'Palmeiras|BRA': 10804.6, 'Flamengo|BRA': 9436.7, 'Boca Juniors|ARG': 8074.3, 'River Plate|ARG': 8000.8 + 25, 'Atlético Mineiro|BRA': 6202.7, 'Peñarol|URU': 5815.9, 'São Paulo|BRA': 5654.4,
+test('o ranking de 2027 refeito é o oficial de 14/12/2026, e a base de 2028 é a mesma conta um ano à frente', () => {
+  const publicado = Object.fromEntries(ler('data/2027/fontes/ranking_conmebol.json').ranking.map(([, t, p, total]) => [`${t}|${p}`, total]));
+  for (const l of linhas) assert.ok(Math.abs(total2027(l.chave ? clubes[l.chave] : null, l) - publicado[`${l.nome}|${l.pais}`]) < 0.051, l.nome);
+  // título tardio: o do Santa Fe (16/12/2026) não está no ranking de 2027 e vale 22,5 na base de 2028
+  const sf = de('Independiente Santa Fe', 'COL'), sem = structuredClone(clubes[sf.chave]); assert.equal(sem.anos[2026].tardio, 25); delete sem.anos[2026].tardio;
+  assert.equal(r1(total2027(clubes[sf.chave], sf)), 1666.2); assert.equal(total2027(sem, sf), total2027(clubes[sf.chave], sf)); assert.ok(Math.abs(base2028(clubes[sf.chave], sf) - base2028(sem, sf) - 22.5) < 1e-9);
+  const projecao = { 'Palmeiras|BRA': 10804.6, 'Flamengo|BRA': 9436.7, 'Boca Juniors|ARG': 8074.3, 'River Plate|ARG': 8025.8, 'Atlético Mineiro|BRA': 6202.7, 'Peñarol|URU': 5815.9, 'São Paulo|BRA': 5654.4,
     'Fluminense|BRA': 5508.8, 'LDU Quito|ECU': 5447, 'Nacional|URU': 5408.4, 'Grêmio|BRA': 3856.9, 'Internacional|BRA': 3922.8, 'Junior|COL': 2069, 'Talleres de Córdoba|ARG': 1275.5 };
   for (const [k, v] of Object.entries(projecao)) { const [nome, pais] = k.split('|'), l = de(nome, pais); assert.equal(r1(total2027(clubes[l.chave], l)), v, k); }
   assert.equal(gravado.clubes.find(c => c.nome === 'Grêmio').pos2027, 18, 'o Grêmio é o 18º de 2027');
@@ -107,11 +110,11 @@ test('ranking da Conmebol de 2028 na visão: base, pontos de 2027 e posição de
 test('campeões nacionais de 2027: chances por país, medidas fora da amostra, e o sorteio na visão de 2028', async () => {
   const { montar, ajustar, chances, MODELOS, ESCOLHA, PAISES, TITULOS_POR_ANO } = await import('../scripts/fontes/campeoes_nacionais.mjs');
   const M = ler('data/2027/fontes/campeoes_nacionais.json'), E = lerEntradas(), N = E.base2028.conmebol.nacionais;
-  // os dados do ajuste: nove países, 2018 a 2026; Peru (Alianza Lima) e Bolívia (Always Ready) de 2026 entraram em 14/12
+  // os dados do ajuste: nove países, 2018 a 2026; todos os títulos de 2026, até o do Santa Fe (16/12)
   const { casos } = montar(ESCOLHA.decaimento);
-  assert.equal(casos.length, 81); assert.equal(casos.reduce((s, c) => s + c.campeoes.length, 0), 97);
+  assert.equal(casos.length, 81); assert.equal(casos.reduce((s, c) => s + c.campeoes.length, 0), 98);
   const de26 = p => casos.find(c => c.ano === 2026 && c.pais === p), nome26 = p => de26(p).campeoes.map(i => de26(p).cand[i].k);
-  assert.deepEqual(nome26('PER'), ['Alianza Lima|PER']); assert.deepEqual(nome26('BOL'), ['Always Ready|BOL']);
+  assert.deepEqual(nome26('PER'), ['Alianza Lima|PER']); assert.deepEqual(nome26('BOL'), ['Always Ready|BOL']); assert.deepEqual(nome26('COL').sort(), ['Junior|COL', 'Santa Fe|COL']);
   const uru18 = casos.find(c => c.ano === 2018 && c.pais === 'URU'); assert.equal(uru18.cand[uru18.campeoes[0]].k, 'Peñarol|URU');
   // os coeficientes gravados são os do ajuste, e a força nas copas pesa a favor
   const w = ajustar(casos, MODELOS[ESCOLHA.modelo]), c = M.coeficientes;
@@ -141,5 +144,5 @@ test('campeões nacionais de 2027: chances por país, medidas fora da amostra, e
   const Y = projetar2028(E, { nS: 4000, seed: 5 }), V = Y.conmebol.nacionais;
   for (const x of V.paises) { const m = N.paises.find(k => k.pais === x.pais), f = x.favoritos[0], p = m.cand[0][1], esperado = (x.titulos === 2 ? 1 - (1 - p) ** 2 : p) * 100;
     assert.equal(f.time, m.cand[0][0]); assert.ok(Math.abs(f.p - esperado) < 3.5, `${x.pais}: ${f.p} ≠ ${esperado}`); }
-  assert.ok(V.avaliacao.titulos === 97 && V.modelo === ESCOLHA.modelo);
+  assert.ok(V.avaliacao.titulos === 98 && V.modelo === ESCOLHA.modelo);
 });

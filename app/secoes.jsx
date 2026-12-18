@@ -168,7 +168,7 @@ function Projecao({ comp, proj, favorito }) {
               ? 'a incerteza de todos os clubes desta copa é puxada de volta à força de partida (5% do desvio por data) e para de crescer: os brasileiros como na Série A, e os estrangeiros tratados como clubes de primeira divisão'
               : `para os clubes das Séries A, B e C essa incerteza é puxada de volta à força de partida (5% do desvio por ${copa ? 'data' : 'rodada'}) e para de crescer, como na liga deles; para os demais (Série D e sem série) cresce sem limite`}. Nas ligas isso foi medido; {copa ? 'nas copas, a regra não previu melhor nem pior que deixar todos soltos' : 'no Paulistão não há medida'}.{continental ? ' Aqui a escolha pesa: com o estrangeiro preso como o brasileiro, a soma das chances de título dos brasileiros na projeção de 05/12 ficou em 61% na Libertadores e 46% na Sul-Americana; com todos soltos era 55% e 43%, e com o brasileiro preso e o estrangeiro solto seria 46% e 35%.' : ''}</li>}
             {!copa && comp.tipo !== 'estadual' && <li>{comp.volta < 1 ? 'A incerteza sobre a força de cada clube cresce a cada rodada futura e é puxada de volta à força de partida (5% do desvio por rodada): para de crescer por volta do meio do campeonato.' : `A incerteza sobre a força de cada clube cresce a cada rodada futura, sem limite${comp.grupos ? ': na Série D é a forma que acerta a largura das faixas de pontos' : ''}.`}</li>}
-            <li>{proj.nS.toLocaleString('pt-BR')} temporadas sorteadas{proj.mandoSorteado ? ', com o mando sorteado em cada uma' : ''}{copa && !decisao ? (comp.tabela ? ', com os confrontos da 2ª fase em diante sorteados de novo em cada uma' : ', com os confrontos sorteados de novo em cada uma') : ''}.</li>
+            <li>{proj.nS.toLocaleString('pt-BR')} temporadas sorteadas{proj.mandoSorteado ? ', com o mando sorteado em cada uma' : ''}{copa && !decisao ? (comp.chave ? ', com os grupos e o mata-mata sorteados de novo em cada uma' : comp.tabela ? ', com os confrontos da 2ª fase em diante sorteados de novo em cada uma' : ', com os confrontos sorteados de novo em cada uma') : ''}.</li>
           </ul>
         </div>
       </details>
@@ -189,7 +189,7 @@ function Tres({ pH, pD, pA }) {
 function Jogo({ j, comp, eSe, rotuloComp }) {
   const chave = `${comp.id}|${j.casa}|${j.fora}`, digitado = eSe.placares[chave], real = j.placar && !digitado;
   const [gc, setGc] = useState(digitado ? String(digitado.gc) : ''), [gf, setGf] = useState(digitado ? String(digitado.gf) : '');
-  const mudar = (a, b) => { setGc(a); setGf(b); if (a !== '' && b !== '' && +a >= 0 && +b >= 0) eSe.definir({ comp: comp.id, casa: j.casa, fora: j.fora, gc: +a, gf: +b, rodada: j.rodada, data: j.data, ...(j.neutro ? { neutro: true } : {}) }); else if (digitado) eSe.remover(chave); };
+  const mudar = (a, b) => { setGc(a); setGf(b); if (a !== '' && b !== '' && +a >= 0 && +b >= 0) eSe.definir({ comp: comp.id, casa: j.casa, fora: j.fora, gc: +a, gf: +b, rodada: j.rodada, data: j.data, ...(j.neutro ? { neutro: true } : {}), ...(j.fase ? { fase: j.fase } : {}) }); else if (digitado) eSe.remover(chave); };
   return (
     <div className={`jogo${digitado ? ' digitado' : ''}`}>
       <div className="meta"><span>{rotuloComp ? `${rotuloComp}, ` : ''}{j.nome ? j.nome.toLowerCase() : `rodada ${j.rodada}`}{j.data ? `, ${diaBR(j.data)}` : ''}{j.neutro ? ', campo neutro' : ''}</span><span>{digitado ? 'placar digitado por você' : real ? 'encerrado' : `gols esperados ${num1(j.lC)} a ${num1(j.lF)}`}</span></div>
@@ -208,7 +208,7 @@ function Jogo({ j, comp, eSe, rotuloComp }) {
 
 // Sem tabela oficial: mostra as chances de um clube contra cada adversário (os do grupo, na
 // Série D; qualquer participante, nas copas, onde os confrontos saem de sorteio).
-function SemTabela({ comp, proj, estado, favorito }) {
+function SemTabela({ comp, proj, estado, favorito, cabeca = null }) {
   const [clube, setClube] = useState(noComp(comp, favorito) || proj.linhas[0].time), copa = comp.tipo === 'copa';
   const adversarios = useMemo(() => (comp.grupos ? comp.grupos.find(g => g.times.includes(clube)).times : comp.times).filter(t => t !== clube), [comp, clube]);
   const linhas = useMemo(() => chancesDoClube(comp, estado, clube, adversarios).sort((a, b) => a.casa[0] - b.casa[0]), [comp, estado, clube, adversarios]);
@@ -216,12 +216,12 @@ function SemTabela({ comp, proj, estado, favorito }) {
   const ordenadas = o.aplicar(linhas, id => (id === 'clube' ? l => l.t : (c => c && (l => l[c[0]][c[1]]))(COLS.find(c => c[0] + c[1] === id))));
   return (
     <>
-      <div className="vazio">
+      {cabeca || <div className="vazio">
         <h2>{copa ? 'Os confrontos ainda não foram sorteados' : 'A tabela ainda não saiu'}</h2>
         <p>{copa ? `Cada temporada simulada sorteia a chave de novo. Enquanto o sorteio oficial não sai, veja a chance de um clube contra cada adversário possível.${comp.altitude ? ' A altitude do estádio do mandante entra na conta.' : ''}`
           : comp.grupos ? 'Dentro do grupo todo par se enfrenta uma vez em cada casa; falta a ordem das rodadas, e os grupos são projetados. Veja a chance de um clube contra os adversários do grupo.'
           : `${comp.turnos === 2 ? 'Os jogos já são conhecidos, porque todo par se enfrenta uma vez em cada casa; falta a ordem das rodadas.' : 'Cada par se enfrenta uma vez; falta saber quem manda cada jogo e a ordem das rodadas.'} Enquanto isso, veja a chance de um clube contra cada adversário.`}</p>
-      </div>
+      </div>}
       <div className="ferramentas"><EscolherClube valor={clube} onChange={setClube} clubes={[...comp.times].sort((a, b) => a.localeCompare(b, 'pt-BR'))} /></div>
       <div className="rolagem">
         <table>
@@ -242,6 +242,35 @@ function SemTabela({ comp, proj, estado, favorito }) {
   );
 }
 
+// As fases prévias de uma copa continental, como a Conmebol sorteou (comp.chave): os dois jogos de
+// cada confronto e a chance de cada um passar. O confronto que depende da fase anterior aparece
+// com quem pode chegar a ele.
+function Previas({ comp, proj, eSe }) {
+  const K = comp.chave, linha = t => proj.linhas.find(l => l.time === t), certo = t => comp.times.includes(t);
+  const lado = x => { if (certo(x)) return [x]; const c = K.fase1.find(y => y.id === x); return [c.ida, c.decide]; };
+  const da2 = id => { const c = K.fase2.find(y => y.id === id); return [...lado(c.decide), ...lado(c.ida)]; };
+  const ou = l => l.join(' ou '), jogo = (f, casa, fora) => proj.jogos.find(j => j.fase === f && j.casa === casa && j.fora === fora);
+  const seguinte = { fase1: K.fase2 ? 'fase2' : 'grupos', fase2: 'fase3', fase3: 'grupos' };
+  // fase 1 e 2: a chance de passar é a de jogar a seguinte (quem está no confronto não entra nela por outro caminho)
+  const passa = (f, times) => times.map(t => [t, linha(t).ev[seguinte[f]] || 0]).sort((a, b) => b[1] - a[1]).map(([t, v]) => `${t} ${pct(v)}%`).join(', ');
+  const FASES_DA_CHAVE = comp.fases.filter(f => K[f.id]);
+  return FASES_DA_CHAVE.map(f => (
+    <section key={f.id}>
+      <h2>{f.nome}</h2>
+      {f.id === 'fase3' ? (<>
+        {K.fase3.map(([a, b]) => <p key={a}><strong>{ou(da2(a))}</strong> × <strong>{ou(da2(b))}</strong><br /><span className="pequeno apagado">Chega aos grupos: {passa('fase3', [...da2(a), ...da2(b)])}.</span></p>)}
+        <p className="estado">A chave é fixa. Decide em casa o mais bem colocado no ranking da Conmebol. Ida em {diaBR(f.datas[0])}, volta em {diaBR(f.datas[1])}; os eliminados vão aos grupos da Sul-Americana.</p>
+      </>) : K[f.id].map(c => { const sabido = certo(c.ida); return (
+        <div key={c.decide}>
+          <h3>{ou(lado(c.ida))} × {c.decide}</h3>
+          <p className="pequeno apagado">Passa: {passa(f.id, [...lado(c.ida), c.decide])}. {sabido ? '' : `Ida em ${diaBR(f.datas[0])}, volta em ${diaBR(f.datas[1])}. `}O {c.decide} decide em casa.</p>
+          {sabido && [jogo(f.id, c.ida, c.decide), jogo(f.id, c.decide, c.ida)].map(j => <Jogo key={j.casa + j.fora} j={j} comp={comp} eSe={eSe} />)}
+        </div>
+      ); })}
+    </section>
+  ));
+}
+
 // Agenda de todas as competições que já têm tabela, por data (docs/DECISOES.md, 16).
 const agendaGeral = () => comNumeros(COMPETICOES).flatMap(c => (PUBLICADA.competicoes[c.id]?.jogos || []).filter(j => j.data).map(j => ({ ...j, comp: c })))
   .sort((a, b) => a.data.localeCompare(b.data) || a.comp.nome.localeCompare(b.comp.nome));
@@ -255,8 +284,14 @@ function Jogos({ comp, proj, estado, eSe, favorito }) {
   const agenda = modo === 'data' ? agendaGeral() : null;
   return (
     <>
-      <div className="ferramentas"><Troca rotulo="Como listar" valor={modo} onChange={setModo} opcoes={[['rodada', decisao || chaveDaCopa ? 'Os jogos' : 'Por rodada'], ['data', 'Por data, todas as competições']]} /></div>
-      {modo === 'rodada' && chaveDaCopa ? (
+      <div className="ferramentas"><Troca rotulo="Como listar" valor={modo} onChange={setModo} opcoes={[['rodada', decisao || chaveDaCopa || comp.chave ? 'Os jogos' : 'Por rodada'], ['data', 'Por data, todas as competições']]} /></div>
+      {modo === 'rodada' && comp.chave ? (
+        <>
+          <p className="estado">Confrontos e mandos do sorteio da Conmebol de {dataBR(comp.chave.sorteadaEm)}. Ida e volta: empate no agregado vai aos pênaltis, 50% para cada lado.</p>
+          <Previas comp={comp} proj={proj} eSe={eSe} />
+          <SemTabela comp={comp} proj={proj} estado={estado} favorito={favorito} cabeca={<><h2>Um clube contra cada adversário</h2><p className="estado">Os grupos saem em {dataBR(comp.chave.sorteioDosGrupos)}. Até lá, a chance de um clube contra cada adversário possível, com a altitude do estádio do mandante na conta.</p></>} />
+        </>
+      ) : modo === 'rodada' && chaveDaCopa ? (
         <>
           {proj.jogos.map(j => <Jogo key={j.casa + j.fora} j={j} comp={comp} eSe={eSe} />)}
           <p className="estado">Os {proj.jogos.length} jogos da 1ª fase, com os mandantes do sorteio da CBF. Jogo único: empate vai aos pênaltis, 50% para cada lado. As fases seguintes ainda não foram sorteadas; os adversários prováveis estão em Mata-mata.</p>
@@ -313,7 +348,7 @@ const COMO = {
   quadrangulares: () => 'Os oito primeiros formam dois quadrangulares (1º, 4º, 5º e 8º; 2º, 3º, 6º e 7º), em turno e returno. Sobem os dois primeiros de cada grupo e os líderes fazem a final.',
   serieD: () => 'Passam os quatro primeiros de cada grupo. Na 2ª fase os grupos vizinhos se cruzam: o 1º de um enfrenta o 4º do outro, e o 2º enfrenta o 3º. A 3ª fase e as oitavas seguem chave fixa; nas quartas os oito são reordenados pela campanha (1º × 8º, 4º × 5º, 2º × 7º e 3º × 6º). Sobem os quatro semifinalistas e os dois vencedores do playoff entre os eliminados das quartas. Tudo em ida e volta: decide em casa a melhor campanha e empate vai aos pênaltis.',
   copaDoBrasil: () => 'São 40 clubes na 1ª fase, já sorteada pela CBF; os 20 vencedores encontram outros 60 na 2ª, oito entram na 3ª e os 20 da Série A, na 5ª. Até a 4ª fase, jogo único contra um adversário próximo (a até 800 km, sorteado a cada temporada; na 2ª fase, sem clube do mesmo estado nem dois da Série B; na 3ª, os oito que entram nela mandam o jogo). Na 5ª, os 16 mais bem colocados no ranking da CBF enfrentam os outros 16. Ida e volta até a semifinal e final em jogo único. Os adversários abaixo, da 2ª fase em diante, são os prováveis, não os certos.',
-  libertadores: () => 'Três fases preliminares em ida e volta levam quatro clubes aos grupos, onde 28 já estão. Passam os dois primeiros de cada grupo; nas oitavas o líder de um grupo enfrenta o vice de outro, por sorteio, e decide em casa. Final em jogo único. Os terceiros de grupo e os eliminados da Fase 3 descem para a Sul-Americana.',
+  libertadores: () => 'Três fases preliminares em ida e volta, com a chave já sorteada, levam quatro clubes aos grupos, onde 28 já estão. Passam os dois primeiros de cada grupo; nas oitavas o líder de um grupo enfrenta o vice de outro, por sorteio, e decide em casa. Final em jogo único. Os terceiros de grupo e os eliminados da Fase 3 descem para a Sul-Americana.',
   sulAmericana: comp => `Oito países fazem a Fase 1 em confrontos nacionais ${comp.fases.find(f => f.id === 'fase1')?.jogos === 'idaVolta' ? 'de ida e volta (até 2026 era jogo único)' : 'de jogo único'}; Brasil e Argentina entram nos grupos. Só o líder de cada grupo vai direto às oitavas: o vice enfrenta, no playoff, um terceiro de grupo da Libertadores. Final em jogo único.`
 };
 const NOME_FASE = { quartas: 'Quartas', semis: 'Semifinal', semi: 'Semifinal', final: 'Final', playoff: 'Playoff de acesso', acesso: 'Playoff de acesso', quadrangular: 'Quadrangular', fase2: '2ª fase', fase3: '3ª fase', oitavas: 'Oitavas', grupos: 'Fase de grupos', terceiro: 'Disputa do 3º lugar' };
@@ -376,7 +411,7 @@ function MataMata({ comp, proj, favorito, leituraAdv }) {
       </div>
       <p className="estado">{se
         ? `Só as temporadas em que o ${clube} chega a cada fase: entre elas, em quantas enfrenta cada adversário.${emGrupo ? ' Na fase de grupos ele pega mais de um adversário, e a soma passa de 100%.' : ''}`
-        : `Em quantas das temporadas sorteadas o ${clube} enfrenta cada adversário naquela fase, contando as em que ele não chega lá.`}{comp.tipo === 'copa' ? ' Com a chave sorteada de novo a cada temporada, a lista é longa e cada chance é pequena.' : ''}</p>
+        : `Em quantas das temporadas sorteadas o ${clube} enfrenta cada adversário naquela fase, contando as em que ele não chega lá.`}{comp.tipo === 'copa' ? ` ${comp.chave ? 'Dos grupos em diante, com' : 'Com'} a chave sorteada de novo a cada temporada, a lista é longa e cada chance é pequena.` : ''}</p>
     </>
   );
 }
@@ -424,7 +459,7 @@ function Temporada({ comp, estado, eSe, favorito, inicial }) {
   const o = useOrdem(), classificacao = o.aplicar(T.classificacao.map((x, i) => ({ ...x, lugar: i + 1 })), id => (id === 'clube' ? x => x.time : ['P', 'J', 'V', 'SG', 'GP'].includes(id) ? x => x[id] : null));
   return (
     <>
-      <p>Uma temporada sorteada, do primeiro jogo ao último. É um dos futuros possíveis, não o mais provável: as chances saem de {PUBLICADA.nS.toLocaleString('pt-BR')} destas.{comp.tipo === 'copa' && comp.formato !== 'final' ? (comp.tabela ? ' Da 2ª fase em diante, os confrontos desta temporada também foram sorteados.' : ' Os confrontos desta temporada também foram sorteados.') : ''}</p>
+      <p>Uma temporada sorteada, do primeiro jogo ao último. É um dos futuros possíveis, não o mais provável: as chances saem de {PUBLICADA.nS.toLocaleString('pt-BR')} destas.{comp.tipo === 'copa' && comp.formato !== 'final' ? (comp.chave ? ' Dos grupos em diante, os confrontos desta temporada também foram sorteados.' : comp.tabela ? ' Da 2ª fase em diante, os confrontos desta temporada também foram sorteados.' : ' Os confrontos desta temporada também foram sorteados.') : ''}</p>
       <div className="ferramentas"><button type="button" className="botao cheio" onClick={() => setSeed(Math.floor(Math.random() * 1e9))}>Sortear outra temporada</button></div>
       {T.eventos.titulo && <p><strong>Campeão: {T.eventos.titulo[0]}.</strong>{T.eventos.acesso ? ` Sobem: ${T.eventos.acesso.join(', ')}.` : ''}</p>}
       {T.fases.length > 0 && comp.formato !== 'final' && <h2>{longo ? 'Mata-mata' : 'Fase final'}</h2>}
@@ -603,14 +638,14 @@ function Classificacao({ comp, favorito }) {
   const listas = Object.entries(E).map(([id, v]) => [id, Array.isArray(v) ? v : Object.values(v).flat()]);
   const posicao = t => (comp.potes?.ordem[t] && !ENTRADAS.clubes[t]?.vaga ? <span className="apagado pequeno"> {comp.potes.ordem[t]}º</span> : null);
   const lista = L => <div className="lista-clubes">{L.map(t => <div key={t} className={t === favorito ? 'favorito' : ''}><Nome t={t} />{posicao(t)}</div>)}</div>;
-  const fonte = comp.potes ? `${comp.potes.fonte}, com os títulos nacionais conhecidos em ${dataBR(comp.potes.publicadoEm)}` : '';
-  const regra = 'Clube que nunca pontuou vai atrás de todos, em ordem sorteada a cada simulação; vaga ainda sem dono entra com a posição do mais bem colocado dos candidatos, como a imprensa monta os potes. O ranking oficial deve sair antes do sorteio de 17/12; até lá vale este, que bate com a projeção da imprensa nas 50 primeiras posições, fora os títulos nacionais de 2026 que ela não contava.';
+  const fonte = comp.potes ? `${comp.potes.fonte}, de ${dataBR(comp.potes.publicadoEm)}` : '';
+  const regra = 'Clube que nunca pontuou vai atrás de todos, em ordem sorteada a cada simulação.';
   let potes = null;
   if (comp.potes && comp.formato === 'libertadores') {
     const P = potesProvaveis(comp), nG = (P.length + 4) / 4;
     potes = (<>
       <h2>Potes prováveis do sorteio dos grupos</h2>
-      <p>O campeão de 2026 ({comp.potes.campeao}) à frente e os demais que entram direto pela posição no ranking da Conmebol ({fonte}); ao lado do nome, a posição. {regra} Os quatro que passam da Fase 3 fecham o pote 4. Sem dois clubes do mesmo país no grupo, a não ser os que vêm da Fase 3.</p>
+      <p>O campeão de 2026 ({comp.potes.campeao}) à frente e os demais que entram direto pela posição no ranking da Conmebol ({fonte}); ao lado do nome, a posição. Os quatro que passam da Fase 3 fecham o pote 4. Sem dois clubes do mesmo país no grupo, a não ser os que vêm da Fase 3.</p>
       <div className="cartoes estreitos">{[0, 1, 2, 3].map(k => (
         <div className="cartao" key={k}><h3>Pote {k + 1}</h3>{lista(P.slice(k * nG, k < 3 ? (k + 1) * nG : undefined))}{k === 3 && <p className="pequeno apagado" style={{ margin: '4px 0 0' }}>+ os 4 que passam da Fase 3</p>}</div>
       ))}</div>

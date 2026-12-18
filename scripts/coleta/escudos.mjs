@@ -79,6 +79,8 @@ const BUSCA = {
   // os seis estaduais de 15/12
   'Paranavaí': 'Atlético Clube Paranavaí', 'Íbis': 'Íbis Sport Club', 'Vitória das Tabocas': 'Acadêmica Vitória', 'Fluminense de Feira': 'Fluminense de Feira Futebol Clube',
   'SSA': 'SSA Futebol Clube', 'Itapipoca': 'Itapipoca Esporte Clube', 'Rio Verde': 'Esporte Clube Rio Verde',
+  // os que entraram em 18/12, com o sorteio das fases prévias
+  'Universidad Católica-CHI': 'Club Deportivo Universidad Católica', 'Bucaramanga': 'Atlético Bucaramanga',
   // os que entraram na revisão de 14/12
   'Aucas': 'Sociedad Deportiva Aucas', 'LDU Quito': 'Liga Deportiva Universitaria de Quito',
   // os que entraram na revisão de 13/12

@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { ENTRADAS, PUBLICADA, COMPETICOES, CALENDARIO } from './dados.js';
 import { UltimasTemporadas } from './historico.jsx';
 import { colunasDe, valorDe, comNumeros, composicao2028, AJUSTES_PADRAO, mesmoModelo } from '../engine/projecao.mjs';
-import { pct, num1, num2, dataHoraBR, diaBR, curto, Nome, Escudo, useOrdem, ThOrd, DICA_ORDEM, Troca, EscolherClubePorSerie, Barras, Chance, FaixaPontos, eixoDePontos, Escada, CADEIA, usePosicaoSob, nomeDoPais } from './pecas.jsx';
+import { pct, num1, num2, dataHoraBR, dataBR, diaBR, curto, Nome, Escudo, useOrdem, ThOrd, DICA_ORDEM, Troca, EscolherClubePorSerie, Barras, Chance, FaixaPontos, eixoDePontos, Escada, CADEIA, usePosicaoSob, nomeDoPais } from './pecas.jsx';
 
 const ord = n => `${n}º`, ordF = n => `${n}ª`, mil = v => Math.round(v).toLocaleString('pt-BR');
 const C2028 = composicao2028(ENTRADAS, PUBLICADA);
@@ -738,8 +738,8 @@ function Conmebol28({ favorito, abertoInicial, uf = '' }) {
           ); })}</tbody>
         </table></div>
       )}</Corte>
-      <p className="estado">O que cada clube leva dos anos anteriores parte do ranking de 2026 publicado pela Conmebol. Os pontos de cada ano foram refeitos dos jogos das duas copas, de 2016 a 2026, com a tabela do Manual de Clubes: a performance refeita fecha com a publicada em {K.conferido.conferem} dos {K.conferido.clubes} clubes. "Hoje" é a posição no ranking de 2027 refeito do mesmo jeito; o oficial ainda não saiu.</p>
-      <p className="estado">O campeão nacional de cada país leva 50 pontos (25 para cada um, onde o ano tem dois campeões). O do Brasil é quem vence a Série A sorteada; os dos outros nove países são sorteados a cada temporada pela chance de cada clube, abaixo. {K.pendentes2026.length > 0 && `Campeões nacionais de 2026 ainda sem dono nos dados: ${K.pendentes2026.join(', ')}. `}As vagas ainda em aberto nas copas de 2027 não pontuam para ninguém.</p>
+      <p className="estado">O que cada clube leva dos anos anteriores parte do ranking de 2026 publicado pela Conmebol. Os pontos de cada ano foram refeitos dos jogos das duas copas, de 2016 a 2026, com a tabela do Manual de Clubes: a performance refeita fecha com a publicada em {K.conferido.conferem} dos {K.conferido.clubes} clubes. "Hoje" é a posição no ranking oficial de 2027, de {dataBR(K.conferido2027.publicadoEm)}, que o refeito repete nos {K.conferido2027.clubes} clubes.</p>
+      <p className="estado">O campeão nacional de cada país leva 50 pontos (25 para cada um, onde o ano tem dois campeões). O do Brasil é quem vence a Série A sorteada; os dos outros nove países são sorteados a cada temporada pela chance de cada clube, abaixo.</p>
       {K.nacionais && <Nacionais27 N={K.nacionais} />}
     </>
   );

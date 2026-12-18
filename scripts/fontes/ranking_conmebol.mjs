@@ -12,6 +12,9 @@
 // performance refeita de 2016 a 2025 com a publicada no ranking de 2026
 // (fontes/ranking_conmebol_2026_oficial.json), clube a clube.
 //
+// Desde 18/12/2026 o ranking de 2027 refeito também é conferido com o oficial, emitido em
+// 14/12/2026 (fontes/ranking_conmebol.json): total e posição, clube a clube. Só grava se fechar.
+//
 // A base para 2028 não parte da conta refeita, e sim do total publicado: o que foi refeito entra
 // só na diferença entre um ranking e o seguinte (ver `base2028`). Um erro num ano antigo pesa
 // então dois décimos do que pesaria.
@@ -64,8 +67,7 @@ const CAMPEAO_MANUAL = { 'sula|2016': 'Chapecoense|BRA' };
 // Campeões nacionais que a tabela de participantes da Libertadores do ano seguinte não mostra,
 // porque o clube aparece lá com o título continental. ano do título → país → clubes. Os de
 // 2023 a 2025 são conferidos pela performance publicada: sem eles o clube não fecha.
-// Os de 2026 não têm conferência (o ranking de 2027 ainda não saiu) e vêm da imprensa de cada
-// país, como os participantes das copas de 2027 (fontes/continentais_participantes.json).
+// Os de 2026 vêm da imprensa de cada país e foram conferidos pelo ranking de 2027 publicado.
 // O Uruguai teve dois campeões em 2016 (a temporada 2015–16 e o torneio de transição). Os
 // campeões mexicanos também levam o bônus, embora não joguem as copas desde 2017.
 const LOCAL_MANUAL = {
@@ -79,18 +81,20 @@ const LOCAL_MANUAL = {
   2023: { ECU: ['LDU Quito|ECU'], MEX: ['Tigres|MEX', 'América|MEX'] },
   2024: { BRA: ['Botafogo|BRA'], BOL: ['Bolívar|BOL'], MEX: ['América|MEX'] },
   2025: { BRA: ['Flamengo|BRA'], MEX: ['Toluca|MEX'] },
-  // 2026, da imprensa de cada país em 13/12/2026. "?" é um campeão que ainda falta decidir: fica
-  // com a parte dele, sem dono. Argentina: Belgrano (Apertura) e River Plate (Clausura). Colômbia:
-  // Junior (Apertura) e a final do 2º semestre em 16/12. Peru: Alianza Lima, nos pênaltis contra o
-  // Universitario na final de 13/12. Bolívia: Always Ready, campeão da liga encerrada em 13/12.
+  // 2026, da imprensa de cada país. Argentina: Belgrano (Apertura) e River Plate (Clausura).
+  // Colômbia: Junior (Apertura) e Santa Fe (2º semestre, final de 16/12: título tardio). Peru:
+  // Alianza Lima, nos pênaltis contra o Universitario na final de 13/12. Bolívia: Always Ready,
+  // campeão da liga encerrada em 13/12. México: o Cruz Azul saiu da conferência com o ranking
+  // oficial de 2027, que lhe dá 50 pontos a mais do que os jogos.
   2026: { BRA: ['Flamengo|BRA'], ARG: ['Belgrano|ARG', 'River Plate|ARG'], URU: ['Peñarol|URU'], PAR: ['Olimpia|PAR'], CHI: ['Colo-Colo|CHI'],
-    ECU: ['Independiente del Valle|ECU'], VEN: ['Carabobo|VEN'], COL: ['Junior|COL', '?|COL'], PER: ['Alianza Lima|PER'], BOL: ['Always Ready|BOL'] },
+    ECU: ['Independiente del Valle|ECU'], VEN: ['Carabobo|VEN'], COL: ['Junior|COL'], PER: ['Alianza Lima|PER'], BOL: ['Always Ready|BOL'], MEX: ['Cruz Azul|MEX'] },
 };
-export const PENDENTES_2026 = ['Colômbia (2º semestre)'], CAMPEOES_2026_EM = '2026-12-14';
+export const CAMPEOES_2026_EM = '2026-12-17';
 // Título decidido depois de o ranking do ano ser publicado: não está no total oficial de 2026 e
 // entra do ranking seguinte em diante. (Junior, campeão colombiano em 16/12/2025; o ranking de
-// 2026 saiu no dia 15 e deu ao Santa Fe, campeão do 1º semestre, metade dos 50 pontos.)
-const TITULO_TARDIO = { 2025: { COL: ['Junior|COL'] } };
+// 2026 saiu no dia 15 e deu ao Santa Fe, campeão do 1º semestre, metade dos 50 pontos. O mesmo em
+// 2026: Santa Fe campeão em 16/12, o ranking de 2027 é do dia 14 e deu ao Junior a metade dele.)
+const TITULO_TARDIO = { 2025: { COL: ['Junior|COL'] }, 2026: { COL: ['Santa Fe|COL'] } };
 
 // ------------------------------------------------------------------ leitura
 
@@ -203,7 +207,7 @@ export function anoAAno(opc = {}) {
       a[copa] += regra(copa, c, ano); a.hist += historicoDaCampanha(copa, c);
       (a.campanha ||= {})[copa] = c;
     }
-    for (const ks of Object.values(L[ano])) for (const k of ks) { if (k.startsWith('?')) continue; const a = (de(k).anos[ano] ||= { lib: 0, sula: 0, local: 0, hist: 0 }); a[tardio[ano]?.has(k) ? 'tardio' : 'local'] = (a[tardio[ano]?.has(k) ? 'tardio' : 'local'] || 0) + CAMPEAO_LOCAL / ks.size; }
+    for (const ks of Object.values(L[ano])) for (const k of ks) { const a = (de(k).anos[ano] ||= { lib: 0, sula: 0, local: 0, hist: 0 }); a[tardio[ano]?.has(k) ? 'tardio' : 'local'] = (a[tardio[ano]?.has(k) ? 'tardio' : 'local'] || 0) + CAMPEAO_LOCAL / ks.size; }
   }
   return { clubes, locais: L, avisos };
 }
@@ -241,13 +245,13 @@ export function base2028(c, oficial) {
   for (const [ano, a] of Object.entries(c?.anos || {})) delta += peso(Number(ano), 2028) * tardioDe(a);
   return (oficial ? oficial.total : 0) + delta;
 }
-// O mesmo para o ranking de 2027 (o que a Conmebol publica em dezembro de 2026): confere com a
-// projeção que a imprensa usa para os potes.
+// O mesmo para o ranking de 2027, que a Conmebol emitiu em 14/12/2026. O título tardio de 2026
+// (Santa Fe, 16/12) não está nele: entra do ranking de 2028 em diante.
 export function total2027(c, oficial) {
   const A = ano => bruto(c?.anos[ano]), H = ano => c?.anos[ano]?.hist || 0;
   let delta = H(2016) - 0.1 * A(2016) + A(2026);
   for (let ano = 2017; ano <= 2025; ano++) delta -= 0.1 * A(ano);
-  for (const [ano, a] of Object.entries(c?.anos || {})) delta += peso(Number(ano), 2027) * tardioDe(a);
+  for (const [ano, a] of Object.entries(c?.anos || {})) if (Number(ano) < 2026) delta += peso(Number(ano), 2027) * tardioDe(a);
   return (oficial ? oficial.total : 0) + delta;
 }
 
@@ -298,12 +302,20 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     const anos = c ? Object.fromEntries(Object.entries(c.anos).map(([ano, a]) => [ano, [r2(a.lib), r2(a.sula), r2(a.local + (a.tardio || 0)), r2(a.hist)]]).filter(([, v]) => v.some(Boolean))) : {};
     return { nome: l.nome, pais: l.pais, nosJogos: c ? c.nome : null, oficial2026: l.pos ? [l.pos, l.historico, l.performance, l.total] : null, anos, total2027: r2(total2027(c, l)), base2028: r2(base2028(c, l)) };
   });
+  // posição de 2027 como a Conmebol a dá: quem empata no total (uma casa) divide a posição
   const ordem27 = [...clubes].sort((a, b) => b.total2027 - a.total2027);
-  ordem27.forEach((c, i) => { c.pos2027 = i + 1; });
+  ordem27.forEach((c, i) => { const ant = ordem27[i - 1]; c.pos2027 = ant && r1(ant.total2027) === r1(c.total2027) ? ant.pos2027 : i + 1; });
+  // a conferência com o ranking oficial de 2027: total e posição de todo clube
+  const of27 = ler('data/2027/fontes/ranking_conmebol.json'), porNome = new Map(clubes.map(c => [`${c.nome}|${c.pais}`, c]));
+  const erradas27 = of27.ranking.filter(([pos, nome, p, total]) => { const c = porNome.get(`${nome}|${p}`); return !c || Math.abs(c.total2027 - total) > 0.051 || c.pos2027 !== pos; });
+  for (const [pos, nome, p, total] of erradas27) { const c = porNome.get(`${nome}|${p}`); console.log(`  2027: ${nome} (${p}): oficial ${pos}º com ${total}, refeito ${c ? `${c.pos2027}º com ${c.total2027}` : 'fora da lista'}`); }
+  console.log(`Ranking de 2027 refeito: fecha com o oficial em ${of27.ranking.length - erradas27.length} de ${of27.ranking.length} clubes.`);
+  if (erradas27.length || of27.ranking.length !== clubes.length) { console.error('ranking_conmebol: o ranking de 2027 refeito não fecha com o oficial; nada gravado'); process.exit(1); }
   const saida = {
-    _obs: 'Gerado por `node scripts/fontes/ranking_conmebol.mjs`; não editar. Pontos de cada clube no Ranking de Clubes da Conmebol, ano a ano, refeitos dos jogos da Libertadores e da Sul-Americana (data/conmebol) com a tabela de pontos do Manual de Clubes de 2026. `anos`: [Libertadores, Sul-Americana, campeão local, o que o ano vale como histórico], a 100%. `total2027` é o ranking que a Conmebol publica em dezembro de 2026, refeito; `base2028` é o que o clube leva para o ranking de 2028 antes da temporada de 2027 (o total publicado em 2026 mais as diferenças de peso de cada ano).',
+    _obs: 'Gerado por `node scripts/fontes/ranking_conmebol.mjs`; não editar. Pontos de cada clube no Ranking de Clubes da Conmebol, ano a ano, refeitos dos jogos da Libertadores e da Sul-Americana (data/conmebol) com a tabela de pontos do Manual de Clubes de 2026. `anos`: [Libertadores, Sul-Americana, campeão local, o que o ano vale como histórico], a 100%. `total2027` e `pos2027` são o ranking que a Conmebol emitiu em 14/12/2026, refeito e conferido com o oficial (fontes/ranking_conmebol.json); `base2028` é o que o clube leva para o ranking de 2028 antes da temporada de 2027 (o total publicado em 2026 mais as diferenças de peso de cada ano).',
     conferido: { ranking: oficial.ano, janela: oficial.janela, clubes: R.linhas.length, conferem: R.linhas.length - R.erradas.length },
-    campeoesLocais2026: { lidoEm: CAMPEOES_2026_EM, pendentes: PENDENTES_2026 },
+    conferido2027: { publicadoEm: of27.publicadoEm, clubes: of27.ranking.length, conferem: of27.ranking.length - erradas27.length },
+    campeoesLocais2026: { lidoEm: CAMPEOES_2026_EM },
     colunas: { oficial2026: ['pos', 'historico', 'performance', 'total'], anos: ['lib', 'sula', 'local', 'hist'] },
     clubes,
   };

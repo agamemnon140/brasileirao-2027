@@ -1,5 +1,5 @@
 {
- "_obs": "Editado à mão em 03/12/2026; revisto em 13/12/2026, país por país, e em 14/12/2026 (Equador). Quem joga a Libertadores e a Sul-Americana de 2027 e em que fase entra, pelo que a imprensa de cada país publicou até 13/12 (as listas da Conmebol saem com o sorteio das fases prévias, em 17/12). Clube que falta entra como vaga do país (\"vaga\": true). Equador fechado em 13/12: Aucas 3º (64 pontos, Fase 2 da Libertadores) e LDU Quito 4ª (63, Sul-Americana). Em aberto em 14/12, duas decisões, que valem cinco vagas (e a quarta colombiana da Sul-Americana, que depende também da final da Copa BetPlay, América de Cali × Once Caldas, até 19/12): Colômbia (final Santa Fe × Bucaramanga, volta em 16/12: o campeão vai aos grupos; se for o Santa Fe, o América de Cali vai à Fase 2 e o Bucaramanga à Sul-Americana; se for o Bucaramanga, o Santa Fe vai à Fase 2) e Chile (Universidad Católica × Everton, jogo único em 14/12, 20h, no Claro Arena: quem ganha vai à Fase 2, quem perde à Sul-Americana). Nas vagas da Libertadores, `candidatos` diz quem pode ficar com ela: para os potes, a vaga entra com a posição do mais bem colocado deles, como a imprensa monta os potes. No modelo o clube estrangeiro vale pelo país e pela altitude da casa (docs/DECISOES.md, 10), então o nome importa pouco; a altitude (\"alt\", em metros) é a da cidade onde o clube manda os jogos, pela tabela de eval/lib/continentais.mjs, e só pesa acima de 1.500 m. Fora da tabela, porque nenhum jogo continental de 2022 a 2026 foi lá, altitude aproximada da cidade: La Serena (30), Limache (90), Puerto Cabello (5), Acarigua (190, Portuguesa-VEN). Vaga em aberto sorteia a altitude, a cada simulação, entre as casas dos clubes daquele país nas copas de 2022 a 2026.",
+ "_obs": "Editado à mão em 03/12/2026; revisto em 13/12, 14/12 e, pela última vez, em 18/12/2026, com o sorteio das fases prévias (17/12): as 91 vagas têm dono. Quem joga a Libertadores e a Sul-Americana de 2027 e em que fase entra. As cinco vagas que estavam abertas: Santa Fe campeão colombiano do 2º semestre (16/12), nos grupos; América de Cali, na Fase 2, e Bucaramanga, na Sul-Americana; Everton, na Fase 2, e Universidad Católica do Chile, na Sul-Americana. O sorteio está em `sorteioPrevias`. No modelo o clube estrangeiro vale pelo país e pela altitude da casa (docs/DECISOES.md, 10), então o nome importa pouco; a altitude (\"alt\", em metros) é a da cidade onde o clube manda os jogos, pela tabela de eval/lib/continentais.mjs, e só pesa acima de 1.500 m. Fora da tabela, porque nenhum jogo continental de 2022 a 2026 foi lá, altitude aproximada da cidade: La Serena (30), Limache (90), Puerto Cabello (5), Acarigua (190, Portuguesa-VEN).",
  "fontes": [
   "https://www.elonce.com/deportes/todo-definido-los-equipos-argentinos-clasificados-a-la-libertadores-y-la-sudamericana-2027.htm",
   "https://futbol.unitel.bo/division-profesional/asi-quedaron-definidos-los-equipos-clasificados-para-la-libertadores-y-sudamericana-PD25376933",
@@ -33,7 +33,7 @@
   "https://www.faroldabahia.com.br/noticia/seis-clubes-brasileiros-garantem-vaga-na-sul-americana-de-2027"
  ],
  "vagasPorPais": {
-  "_obs": "Distribuição de sempre da Conmebol. Libertadores (47): Argentina e Brasil com 6 nos grupos (cinco pela liga e o campeão continental: Boca, da Sul-Americana, e Palmeiras, da Libertadores) e 1 e 2 na Fase 2; os outros oito países com 2 nos grupos e 2 nas prévias (Chile e Colômbia, os dois na Fase 2; os demais, um na Fase 2 e um na Fase 1). Sul-Americana (44): Argentina e Brasil com 6 nos grupos; os outros oito países com 4 na primeira fase, em dois confrontos nacionais de jogo único.",
+  "_obs": "Distribuição de sempre da Conmebol. Libertadores (47): Argentina e Brasil com 6 nos grupos (cinco pela liga e o campeão continental: Boca, da Sul-Americana, e Palmeiras, da Libertadores) e 1 e 2 na Fase 2; os outros oito países com 2 nos grupos e 2 nas prévias (Chile e Colômbia, os dois na Fase 2; os demais, um na Fase 2 e um na Fase 1). Sul-Americana (44): Argentina e Brasil com 6 nos grupos; os outros oito países com 4 na primeira fase, em dois confrontos nacionais de ida e volta.",
   "libertadores": { "grupos": 28, "fase2": 13, "fase1": 6 },
   "sulAmericana": { "grupos": 12, "fase1": 32 }
  },
@@ -44,7 +44,7 @@
    { "nome": "River Plate", "pais": "ARG", "alt": 25 },
    { "nome": "Bolívar", "pais": "BOL", "alt": 3640 }, { "nome": "Always Ready", "pais": "BOL", "alt": 4090 },
    { "nome": "Colo-Colo", "pais": "CHI", "alt": 550 }, { "nome": "Universidad de Chile", "pais": "CHI", "alt": 550 },
-   { "nome": "Junior", "pais": "COL", "alt": 18 }, { "nome": "Colômbia, campeão do 2º semestre", "pais": "COL", "vaga": true, "candidatos": ["Independiente Santa Fe|COL", "Bucaramanga|COL"] },
+   { "nome": "Junior", "pais": "COL", "alt": 18 }, { "nome": "Independiente Santa Fe", "pais": "COL", "alt": 2640 },
    { "nome": "Independiente del Valle", "pais": "ECU", "alt": 2800 }, { "nome": "Macará", "pais": "ECU", "alt": 2580 },
    { "nome": "Olimpia", "pais": "PAR", "alt": 110 }, { "nome": "Nacional-PAR", "pais": "PAR", "alt": 110 },
    { "nome": "Alianza Lima", "pais": "PER", "alt": 150 }, { "nome": "Universitario", "pais": "PER", "alt": 150 },
@@ -55,8 +55,8 @@
    { "nome": "Athletico-PR", "pais": "BRA" }, { "nome": "Santos", "pais": "BRA" },
    { "nome": "Independiente Rivadavia", "pais": "ARG", "alt": 750 },
    { "nome": "The Strongest", "pais": "BOL", "alt": 3640 },
-   { "nome": "Coquimbo Unido", "pais": "CHI", "alt": 30 }, { "nome": "Chile, 4ª vaga", "pais": "CHI", "vaga": true, "candidatos": ["Universidad Católica|CHI", "Everton de Viña del Mar|CHI"] },
-   { "nome": "Atlético Nacional", "pais": "COL", "alt": 1495 }, { "nome": "Colômbia, 4ª vaga", "pais": "COL", "vaga": true, "candidatos": ["América de Cali|COL", "Independiente Santa Fe|COL"] },
+   { "nome": "Coquimbo Unido", "pais": "CHI", "alt": 30 }, { "nome": "Everton de Viña del Mar", "pais": "CHI", "alt": 10 },
+   { "nome": "Atlético Nacional", "pais": "COL", "alt": 1495 }, { "nome": "América de Cali", "pais": "COL", "alt": 1018 },
    { "nome": "Aucas", "pais": "ECU", "alt": 2800 },
    { "nome": "Libertad", "pais": "PAR", "alt": 110 },
    { "nome": "Sport Huancayo", "pais": "PER", "alt": 3260 },
@@ -80,14 +80,47 @@
   ],
   "fase1": [
    { "nome": "Nacional Potosí", "pais": "BOL", "alt": 3960 }, { "nome": "Oriente Petrolero", "pais": "BOL", "alt": 416 }, { "nome": "Aurora", "pais": "BOL", "alt": 2560 }, { "nome": "Guabirá", "pais": "BOL", "alt": 300 },
-   { "nome": "Deportes La Serena", "pais": "CHI", "alt": 30 }, { "nome": "Deportes Limache", "pais": "CHI", "alt": 90 }, { "nome": "Ñublense", "pais": "CHI", "alt": 124 }, { "nome": "Chile, 4ª vaga da Sul-Americana", "pais": "CHI", "vaga": true },
-   { "nome": "Independiente Medellín", "pais": "COL", "alt": 1495 }, { "nome": "Once Caldas", "pais": "COL", "alt": 2150 }, { "nome": "Deportivo Cali", "pais": "COL", "alt": 1000 }, { "nome": "Colômbia, 4ª vaga da Sul-Americana", "pais": "COL", "vaga": true },
+   { "nome": "Deportes La Serena", "pais": "CHI", "alt": 30 }, { "nome": "Deportes Limache", "pais": "CHI", "alt": 90 }, { "nome": "Ñublense", "pais": "CHI", "alt": 124 }, { "nome": "Universidad Católica-CHI", "pais": "CHI", "alt": 550 },
+   { "nome": "Independiente Medellín", "pais": "COL", "alt": 1495 }, { "nome": "Once Caldas", "pais": "COL", "alt": 2150 }, { "nome": "Deportivo Cali", "pais": "COL", "alt": 1000 }, { "nome": "Bucaramanga", "pais": "COL", "alt": 960 },
    { "nome": "Libertad-ECU", "pais": "ECU", "alt": 2060 }, { "nome": "Guayaquil City", "pais": "ECU", "alt": 5 }, { "nome": "Barcelona-ECU", "pais": "ECU", "alt": 5 }, { "nome": "LDU Quito", "pais": "ECU", "alt": 2800 },
    { "nome": "Cerro Porteño", "pais": "PAR", "alt": 110 }, { "nome": "Guaraní-PAR", "pais": "PAR", "alt": 110 }, { "nome": "Sportivo Trinidense", "pais": "PAR", "alt": 110 }, { "nome": "Sportivo Ameliano", "pais": "PAR", "alt": 110 },
    { "nome": "Deportivo Garcilaso", "pais": "PER", "alt": 3400 }, { "nome": "Sporting Cristal", "pais": "PER", "alt": 150 }, { "nome": "Cusco FC", "pais": "PER", "alt": 3400 }, { "nome": "Cienciano", "pais": "PER", "alt": 3400 },
    { "nome": "Racing-URU", "pais": "URU", "alt": 40 }, { "nome": "Deportivo Maldonado", "pais": "URU", "alt": 20 }, { "nome": "Montevideo Wanderers", "pais": "URU", "alt": 40 }, { "nome": "Albion", "pais": "URU", "alt": 40 },
    { "nome": "Academia Puerto Cabello", "pais": "VEN", "alt": 5 }, { "nome": "Portuguesa-VEN", "pais": "VEN", "alt": 190 }, { "nome": "Universidad Central", "pais": "VEN", "alt": 900 }, { "nome": "Estudiantes de Mérida", "pais": "VEN", "alt": 1600 }
   ]
+ },
+ "sorteioPrevias": {
+  "_obs": "O sorteio da Conmebol de 17/12/2026, em Luque. Cada confronto é [quem manda a ida, quem decide em casa]. Libertadores: E1 a E3 são os da Fase 1 e C1 a C8 os da Fase 2, com a numeração da Conmebol; \"E1\" no lugar de um clube é o vencedor daquele confronto. Na Fase 3 a chave é fixa (C1 × C8, C2 × C7, C3 × C6, C4 × C5) e a volta é na casa do mais bem colocado no ranking da Conmebol (como nos quatro confrontos de 2026). Sul-Americana: os 16 confrontos nacionais da Fase 1; os grupos das duas copas saem em 17/03/2027.",
+  "data": "2026-12-17",
+  "grupos": "2027-03-17",
+  "fontes": [
+   "https://www.goal.com/br/listas/sorteio-define-caminhos-santos-athletico-libertadores-veja-adversarios-fase-grupos/blt3be69e063271b967",
+   "https://informemanaus.com.br/sorteio-libertadores-2027-santos-everton-real-potosi-melgar/12/",
+   "https://www.diariouno.com.ar/ovacion/futbol/asi-se-juega-la-copa-sudamericana-2027-se-sorteo-la-fase-previa-equipos-argentinos-ni-brasilenos-n1626882",
+   "https://depor.com/futbol-internacional/copa-sudamericana/sorteo-de-la-copa-sudamericana-en-vivo-hoy-ver-partidos-y-fixture-de-fase-preliminar-via-espn-directv-futbol-libre-tv-video-noticia/",
+   "https://d10.ultimahora.com/cerro-porteno-ante-guarani-partidazo-en-la-sudamericana",
+   "https://www.elfutbolero.com.ec/liga-pro-a/liga-de-quito/oficial-liga-de-quito-enfrentara-en-la-copa-sudamericana-a-libertad-20261217.html"
+  ],
+  "libertadores": {
+   "fase1": { "E1": ["Real Potosí", "Melgar"], "E2": ["Deportivo La Guaira", "Nacional-URU"], "E3": ["Recoleta", "Universidad Católica-ECU"] },
+   "fase2": {
+    "C1": ["Coquimbo Unido", "América de Cali"], "C2": ["E1", "Athletico-PR"], "C3": ["E2", "Deportivo Táchira"], "C4": ["Aucas", "Montevideo City Torque"],
+    "C5": ["E3", "Libertad"], "C6": ["Independiente Rivadavia", "The Strongest"], "C7": ["Sport Huancayo", "Atlético Nacional"], "C8": ["Everton de Viña del Mar", "Santos"]
+   },
+   "fase3": [["C1", "C8"], ["C2", "C7"], ["C3", "C6"], ["C4", "C5"]]
+  },
+  "sulAmericana": {
+   "fase1": [
+    ["Nacional Potosí", "Aurora"], ["Guabirá", "Oriente Petrolero"],
+    ["Universidad Católica-CHI", "Deportes La Serena"], ["Ñublense", "Deportes Limache"],
+    ["Independiente Medellín", "Once Caldas"], ["Deportivo Cali", "Bucaramanga"],
+    ["Libertad-ECU", "LDU Quito"], ["Guayaquil City", "Barcelona-ECU"],
+    ["Guaraní-PAR", "Cerro Porteño"], ["Sportivo Ameliano", "Sportivo Trinidense"],
+    ["Cienciano", "Sporting Cristal"], ["Cusco FC", "Deportivo Garcilaso"],
+    ["Montevideo Wanderers", "Deportivo Maldonado"], ["Albion", "Racing-URU"],
+    ["Universidad Central", "Portuguesa-VEN"], ["Estudiantes de Mérida", "Academia Puerto Cabello"]
+   ]
+  }
  },
  "recopa": {
   "_obs": "Editado à mão em 06/12/2026. Os campeões continentais de 2026, que fazem a Recopa Sul-Americana de 2027: ida em 17/02 na casa do campeão da Sul-Americana, volta em 24/02 na do campeão da Libertadores. O campeão da Libertadores tem de bater com o de fontes/ranking_conmebol.json.",

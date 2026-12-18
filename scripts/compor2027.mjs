@@ -387,28 +387,20 @@ export function gerar() {
   const defs = ler('data/2027/definicoes.json').competicoes, nomesDe = s => series[s].map(id => NOMES[id]);
   const times = { A: nomesDe('A'), B: nomesDe('B'), C: nomesDe('C'), D: gruposD.flatMap(g => g.times), CB: Object.values(entradasCB).flat(), LIB: timesLIB, SULA: [...timesSULA, ...timesLIB], SUPER: super_, RECOPA: recopa, A1: sorteio.times, A2: a2.times, ...timesEst };
   // Potes dos sorteios continentais: a posição de cada participante no Ranking de Clubes da
-  // Conmebol de 2027 refeito dos jogos (fontes/ranking_conmebol_ano_a_ano.json, `pos2027`), que dá
-  // a posição de todo clube que já pontuou, e não só dos 50 da projeção da imprensa
-  // (fontes/ranking_conmebol.json fica como conferência: test/potes.test.mjs). Clube que nunca
-  // pontuou fica sem posição e vai para trás no sorteio, em ordem sorteada. Vaga sem dono: a
-  // posição do mais bem colocado dos `candidatos` (continentais_participantes.json), como a
-  // imprensa monta os potes; sem candidatos, sem posição. Troca pelo ranking oficial quando sair.
+  // Conmebol de 2027 (fontes/ranking_conmebol_ano_a_ano.json, `pos2027`), refeito dos jogos e
+  // conferido com o oficial de 14/12/2026 nas 308 linhas (scripts/fontes/ranking_conmebol.mjs), que dá
+  // a posição de todo clube que já pontuou. Clube que nunca pontuou fica sem posição e vai para
+  // trás no sorteio dos grupos, em ordem sorteada.
   const rkC = ler('data/2027/fontes/ranking_conmebol.json'), rc = ler('data/2027/fontes/ranking_conmebol_ano_a_ano.json');
-  const posC = new Map(), pos27 = new Map(rc.clubes.filter(c => c.pos2027).map(c => [`${c.nome}|${c.pais}`, c.pos2027]));
+  const posC = new Map();
   for (const c of ligarRanking(clubes).lista) if (c.app && c.pos27) posC.set(c.nome, c.pos27);
-  for (const x of [...Object.values(cont.libertadores).flat(), ...Object.values(cont.sulAmericana).flat()]) {
-    if (!x.candidatos) continue;
-    if (!x.vaga) throw new Error(`compor: ${x.nome} tem candidatos e não é vaga`);
-    const p = x.candidatos.map(k => { if (!pos27.has(k)) throw new Error(`compor: candidato ${k}, de ${x.nome}, sem posição no ranking refeito`); return pos27.get(k); });
-    posC.set(x.nome, Math.min(...p));
-  }
-  const potesDe = (lista, campeao) => ({ fonte: 'ranking de 2027 refeito dos jogos', publicadoEm: rc.campeoesLocais2026.lidoEm, ...(campeao ? { campeao } : {}), ordem: Object.fromEntries(lista.filter(t => posC.has(t)).map(t => [t, posC.get(t)])) });
+  const potesDe = (lista, campeao) => ({ fonte: rkC.fonte, publicadoEm: rkC.publicadoEm, ...(campeao ? { campeao } : {}), ordem: Object.fromEntries(lista.filter(t => posC.has(t)).map(t => [t, posC.get(t)])) });
   if (!timesLIB.includes(rkC.campeaoDaLibertadores)) throw new Error(`compor: o campeão da Libertadores (${rkC.campeaoDaLibertadores}) não está na edição de 2027`);
   if (R.campeaoDaLibertadores !== rkC.campeaoDaLibertadores) throw new Error('compor: o campeão da Libertadores da Recopa não bate com o de fontes/ranking_conmebol.json');
-  for (const [t, pais] of rkC.ranking) { const c = clubes[t]; if (c && (c.pais || 'BRA') !== pais) throw new Error(`compor: ${t} é de ${c.pais || 'BRA'} aqui e de ${pais} no ranking da Conmebol`); }
+  const chaves = chavesDasPrevias(cont.sorteioPrevias, entradasLIB, entradasSULA, clubes, posC);
   const golsCB = defs.find(d => d.id === 'CB').gols;
   const sedesCB = Object.fromEntries(Object.entries(fCB.sedes).map(([t, x]) => [t, [x.lat, x.lon]]));
-  const extras = { D: { grupos: gruposD }, CB: { entradas: entradasCB, sedes: sedesCB, rnc: fCB.rnc2027.pontos }, LIB: { gols: golsCont, altitude, degrauForaBrArg: P.continentais.libertadoresForaBrArg, entradas: entradasLIB, potes: potesDe(timesLIB, rkC.campeaoDaLibertadores) }, SULA: { gols: golsCont, altitude, entradas: entradasSULA, potes: potesDe([...timesSULA, ...timesLIB]) },
+  const extras = { D: { grupos: gruposD }, CB: { entradas: entradasCB, sedes: sedesCB, rnc: fCB.rnc2027.pontos }, LIB: { gols: golsCont, altitude, degrauForaBrArg: P.continentais.libertadoresForaBrArg, entradas: entradasLIB, chave: chaves.LIB, potes: potesDe(timesLIB, rkC.campeaoDaLibertadores) }, SULA: { gols: golsCont, altitude, entradas: entradasSULA, chave: chaves.SULA, potes: potesDe([...timesSULA, ...timesLIB]) },
     SUPER: { gols: golsCB, entradas: { final: super_ } }, RECOPA: { gols: golsCont, altitude, entradas: { final: recopa } },
     ...Object.fromEntries(Object.entries(gruposEst).map(([id, grupos]) => [id, { grupos }])) };
   // A2: turno único da FPF (tabela básica de 11/12). Cada rodada com os 16, cada par uma vez.
@@ -451,6 +443,8 @@ export function gerar() {
     if (datas.length !== f.datas.length) throw new Error(`compor: ${id} ${f.id} tem ${datas.length} data(s) no calendário e ${f.datas.length} na definição`);
     return { ...f, datas };
   });
+  // os jogos das fases prévias já sorteadas em que os dois clubes são conhecidos
+  for (const id of ['LIB', 'SULA']) tabelas[id] = jogosDaChave(extras[id].chave, fasesComCalendario(id, defs.find(d => d.id === id).fases), clubes);
   const competicoes = defs.map(d => {
     if (d.aguardando) return d;
     if (d.id === 'SUPER' && !super_) return { ...d, ano: 2027, aguardando: `A final da Copa do Brasil de 2026 (${finalistasCB.join(' × ')}) ainda não tem placar nos dados da CBF: o adversário do ${campeaoA} sai dela.` };
@@ -504,6 +498,42 @@ export function gerar() {
     competicoes: { _obs: 'Gerado por `node scripts/compor2027.mjs` a partir de definicoes.json, dos jogos de 2026 e de fontes/; não editar.', competicoes }
   };
 }
+// As fases prévias das copas continentais, como a Conmebol sorteou (fontes/continentais_participantes.json,
+// `sorteioPrevias`). Cada confronto: { id, ida, decide }, quem manda a ida e quem decide em casa; na
+// Fase 2 da Libertadores, 'E1' no lugar de um clube é o vencedor daquele confronto da Fase 1. Confere com
+// a lista de participantes e com os potes do sorteio: nas Fases 1 e 2 da Libertadores decide em casa a
+// metade mais bem colocada no ranking entre os que entram na fase, e ninguém pega um do mesmo país.
+function chavesDasPrevias(sorteio, LIB, SULA, clubes, pos) {
+  const { libertadores: L, sulAmericana: S } = sorteio, erro = m => { throw new Error(`compor: sorteio das fases prévias: ${m}`); };
+  const igual = (a, b, o) => { if ([...a].sort().join('|') !== [...b].sort().join('|')) erro(`${o}: ${[...a].sort().join(', ')} ≠ ${[...b].sort().join(', ')}`); };
+  const pais = t => clubes[t].pais || 'BRA', melhores = (l, k) => [...l].sort((a, b) => pos.get(a) - pos.get(b)).slice(0, k);
+  const confrontos = o => Object.entries(o).map(([id, [ida, decide]]) => ({ id, ida, decide }));
+  const f1 = confrontos(L.fase1), f2 = confrontos(L.fase2), ids1 = f1.map(c => c.id);
+  igual(f1.flatMap(c => [c.ida, c.decide]), LIB.fase1, 'Fase 1 da Libertadores'); igual(f2.flatMap(c => [c.ida, c.decide]), [...LIB.fase2, ...ids1], 'Fase 2 da Libertadores');
+  igual(f1.map(c => c.decide), melhores(LIB.fase1, 3), 'cabeças da Fase 1'); igual(f2.map(c => c.decide), melhores(LIB.fase2, 8), 'cabeças da Fase 2');
+  for (const c of f2) if (clubes[c.ida] && pais(c.ida) === pais(c.decide)) erro(`${c.ida} × ${c.decide}, do mesmo país`);
+  igual(L.fase3.flat(), f2.map(c => c.id), 'Fase 3 da Libertadores');
+  const s1 = S.fase1.map(([ida, decide]) => ({ ida, decide }));
+  igual(s1.flatMap(c => [c.ida, c.decide]), Object.values(SULA.fase1).flat(), 'Fase 1 da Sul-Americana');
+  for (const c of s1) if (pais(c.ida) !== pais(c.decide)) erro(`${c.ida} × ${c.decide}, de países diferentes`);
+  const datas = { sorteadaEm: sorteio.data, sorteioDosGrupos: sorteio.grupos };
+  return { LIB: { ...datas, fase1: f1, fase2: f2, fase3: L.fase3 }, SULA: { ...datas, fase1: s1 } };
+}
+// Os jogos da chave com os dois clubes conhecidos, nas datas-base da fase: todas as idas, depois as
+// voltas. O confronto que depende da fase anterior (ou da Fase 3 inteira) entra quando se souber quem passa.
+function jogosDaChave(chave, fases, clubes) {
+  const jogos = [];
+  let rodada = 0;
+  for (const f of fases) {
+    const certos = (chave[f.id] || []).filter(c => clubes[c.ida] && clubes[c.decide]);
+    if (!certos.length) continue;
+    const jogo = (casa, fora, k) => ({ casa, fora, rodada: rodada + k + 1, data: f.datas[k], fase: f.id, nome: `${f.nome}, ${k ? 'volta' : 'ida'}` });
+    jogos.push(...certos.map(c => jogo(c.ida, c.decide, 0)), ...certos.map(c => jogo(c.decide, c.ida, 1)));
+    rodada += 2;
+  }
+  return jogos;
+}
+
 // Ranking de Clubes da Conmebol: o que cada clube leva para o ranking de 2028 antes de a
 // temporada de 2027 começar (fontes/ranking_conmebol_ano_a_ano.json), com o nome do app para
 // quem o app conhece. Todo clube da Libertadores e da Sul-Americana de 2027 tem de estar na
@@ -543,7 +573,7 @@ function rankingDaConmebol(clubes, competicoes) {
   for (const c of lista) { const k = `${c.nome}|${c.pais}`; if (nomes.has(k)) throw new Error(`compor: ${k} duas vezes no ranking da Conmebol`); nomes.add(k); }
   forcaConmebol(clubes, lista, fonteDe, jogam);
   mundial(lista, fonteDe);
-  return { conferido: rc.conferido, pendentes2026: rc.campeoesLocais2026.pendentes, novos, clubes: lista, nacionais: campeoesNacionais(lista, fonteDe) };
+  return { conferido: rc.conferido, conferido2027: rc.conferido2027, novos, clubes: lista, nacionais: campeoesNacionais(lista, fonteDe) };
 }
 
 // Ranking da FIFA para o Mundial de Clubes de 2029 (engine/rankingConmebol.mjs, MUNDIAL): os pontos
@@ -583,12 +613,8 @@ function forcaConmebol(clubes, lista, fonteDe, jogam) {
 
 // A chance de cada clube ganhar o campeonato nacional do seu país em 2027, pelo modelo de
 // fontes/campeoes_nacionais.json. O nível de cada um é como ele entra nas copas de 2027
-// (fontes/continentais_participantes.json); as vagas ainda sem dono ficam de fora. Clube sem
+// (fontes/continentais_participantes.json). Clube sem
 // ponto recente e fora das copas é o "outro", como no ajuste.
-// Clubes que jogam uma das copas de 2027 mas ainda não se sabe em que vaga (as decisões abertas
-// em 13/12, no _obs de continentais_participantes.json): entram pelo nível mais baixo que lhes
-// cabe. Apagar cada um quando a vaga fechar e o clube entrar na lista de participantes.
-const NIVEL_PENDENTE = { 'LDU Quito|ECU': 2, 'Aucas|ECU': 2, 'Independiente Santa Fe|COL': 1, 'Bucaramanga|COL': 1, 'América de Cali|COL': 2, 'Universidad Católica|CHI': 2, 'Everton de Viña del Mar|CHI': 2 };
 function campeoesNacionais(lista, fonteDe) {
   const M = ler('data/2027/fontes/campeoes_nacionais.json'), part = ler('data/2027/fontes/continentais_participantes.json');
   const nivel = new Map();
@@ -599,7 +625,7 @@ function campeoesNacionais(lista, fonteDe) {
     const cand = [];
     for (const c of lista) {
       if (c.pais !== p) continue;
-      const f = fonteDe.get(`${c.nome}|${c.pais}`), [t, r, , d] = (f?.nosJogos && M.clubes[`${f.nosJogos}|${p}`]) || [0, 0, 0, 0], nv = c.app && nivel.has(c.nome) ? nivel.get(c.nome) : NIVEL_PENDENTE[`${c.nome}|${p}`] ?? 3;
+      const f = fonteDe.get(`${c.nome}|${c.pais}`), [t, r, , d] = (f?.nosJogos && M.clubes[`${f.nosJogos}|${p}`]) || [0, 0, 0, 0], nv = c.app && nivel.has(c.nome) ? nivel.get(c.nome) : 3;
       if (nv === 3 && !t && !r) continue;
       cand.push({ nome: c.nome, d, h: (f?.oficial2026?.[1] || 0) / 1000, nv });
     }

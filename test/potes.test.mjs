@@ -1,5 +1,5 @@
-// Potes dos sorteios da Libertadores e da Sul-Americana de 2027 (14/12/2026): a posição de todos
-// vem do ranking refeito dos jogos, conferido com a projeção da imprensa; na Sul-Americana, o
+// Potes dos sorteios da Libertadores e da Sul-Americana de 2027: a posição de todos vem do
+// ranking refeito dos jogos, que fecha com o oficial de 14/12/2026; na Sul-Americana, o
 // pote de cada clube só se fecha depois da Fase 1, e a projeção traz a chance de cada um.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -11,18 +11,17 @@ const ler = a => JSON.parse(fs.readFileSync(fileURLToPath(new URL(`../${a}`, imp
 const comps = ler('data/2027/competicoes.json').competicoes, C = Object.fromEntries(comps.map(c => [c.id, c]));
 const estado = montarEstado({ clubes: ler('data/2027/clubes.json').clubes, P: ler('data/2027/parametros.json'), comps });
 
-test('posição para os potes: o ranking refeito bate com a projeção da imprensa nos 50 primeiros, fora os títulos nacionais que ela não contava', () => {
-  const proj = ler('data/2027/fontes/ranking_conmebol.json').ranking, O = { ...C.LIB.potes.ordem, ...C.SULA.potes.ordem };
-  const difere = proj.map(([t], k) => [t, k + 1]).filter(([t, k]) => O[t] !== undefined && O[t] !== k).map(([t, k]) => `${t} ${k}→${O[t]}`);
-  assert.deepEqual(difere, ['Universidad de Chile 41→42', 'Alianza Lima 42→41'], 'só o título peruano de 13/12 muda a ordem');
-  // vaga sem dono: a posição do mais bem colocado dos candidatos
-  const A = ler('data/2027/fontes/ranking_conmebol_ano_a_ano.json').clubes, pos = k => A.find(c => `${c.nome}|${c.pais}` === k).pos2027;
-  const P = ler('data/2027/fontes/continentais_participantes.json').libertadores, vagas = [...P.grupos, ...P.fase2].filter(x => x.candidatos);
-  assert.equal(vagas.length, 3);
-  for (const x of vagas) assert.equal(C.LIB.potes.ordem[x.nome], Math.min(...x.candidatos.map(pos)), x.nome);
-  // na Sul-Americana, quem nunca pontuou fica sem posição (e vai para trás, em ordem sorteada)
-  assert.deepEqual(C.SULA.times.filter(t => !(t in C.SULA.potes.ordem)).sort(), ['Albion', 'Chile, 4ª vaga da Sul-Americana', 'Colômbia, 4ª vaga da Sul-Americana', 'Deportes La Serena', 'Deportes Limache', 'Instituto']);
-  assert.ok(C.SULA.potes.ordem['LDU Quito'] === 9 && C.LIB.potes.ordem.Aucas === 114);
+test('posição para os potes: o ranking refeito é o oficial de 2027, nas 308 linhas (total e posição)', () => {
+  const of = ler('data/2027/fontes/ranking_conmebol.json'), rc = ler('data/2027/fontes/ranking_conmebol_ano_a_ano.json'), por = new Map(rc.clubes.map(c => [`${c.nome}|${c.pais}`, c]));
+  assert.equal(of.publicadoEm, '2026-12-14'); assert.equal(of.ranking.length, 308); assert.equal(rc.clubes.length, 308);
+  assert.deepEqual(of.ranking.filter(([pos, t, p, total]) => { const c = por.get(`${t}|${p}`); return !c || c.pos2027 !== pos || Math.abs(c.total2027 - total) > 0.051; }), []);
+  assert.deepEqual(rc.conferido2027, { publicadoEm: '2026-12-14', clubes: 308, conferem: 308 });
+  // a lista oficial está em ordem, e quem empata divide a posição
+  of.ranking.forEach(([pos, t, , total], i) => { if (i) { const a = of.ranking[i - 1]; assert.ok(total <= a[3], t); assert.equal(pos, total === a[3] ? a[0] : i + 1, t); } });
+  // a posição de cada participante é a do ranking; sem posição, só quem nunca pontuou
+  const O = { ...C.LIB.potes.ordem, ...C.SULA.potes.ordem };
+  for (const [t, v] of Object.entries({ 'Palmeiras': 1, 'Atlético-MG': 5, 'LDU Quito': 9, 'Athletico-PR': 19, 'Santos': 24, 'Universidad Católica-CHI': 31, 'América de Cali': 33, 'Alianza Lima': 41, 'Universidad de Chile': 42, 'Independiente Santa Fe': 45, 'Bucaramanga': 95, 'Aucas': 114, 'Recoleta': 116, 'Cusco FC': 124, 'Everton de Viña del Mar': 128 })) assert.equal(O[t], v, t);
+  assert.deepEqual(C.SULA.times.filter(t => !(t in O)).sort(), ['Albion', 'Deportes La Serena', 'Deportes Limache', 'Instituto']);
 });
 
 test('Sul-Americana: um clube de cada pote em cada grupo, e os quatro que caem na Fase 3 da Libertadores no pote 4', () => {

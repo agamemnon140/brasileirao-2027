@@ -90,8 +90,8 @@ test('Supercopa e Recopa: os jogos marcados com as chances, sem fases nem mata-m
 });
 
 test('Série D e copas: aviso de projeção sobre projeção em todas as seções, e as telas próprias de cada uma', () => {
-  for (const id of ['D', 'LIB', 'SULA']) for (const s of ['projecao', 'jogos', 'matamata', 'temporada', 'evolucao']) { const t = tela({ comp: id, secao: s }); assert.ok(t.includes('Projeção sobre projeção') && !t.includes('ainda sem números'), `${id} ${s}`); }
-  for (const id of ['A', 'B', 'C', 'CB', 'A1', 'A2']) assert.ok(!tela({ comp: id }).includes('Projeção sobre projeção'), id);
+  for (const s of ['projecao', 'jogos', 'matamata', 'temporada', 'evolucao']) { const t = tela({ comp: 'D', secao: s }); assert.ok(t.includes('Projeção sobre projeção') && !t.includes('ainda sem números'), `D ${s}`); }
+  for (const id of ['A', 'B', 'C', 'CB', 'LIB', 'SULA', 'A1', 'A2']) assert.ok(!tela({ comp: id }).includes('Projeção sobre projeção'), id);
   const d = tela({ comp: 'D' });
   for (const x of ['Todos os grupos', 'Grupo A1', 'Top 4', 'Oit.', 'Quar.', 'Acesso', 'Ordem pela chance de acesso', 'Em que posição do grupo cada um termina', 'Passa do grupo: o 4º faz', 'Antes da tabela oficial', 'app de 2026']) assert.ok(d.includes(x), 'D: ' + x);
   const dj = tela({ comp: 'D', secao: 'jogos', favorito: 'Portuguesa-SP' }), linhasDj = app.renderizar({ comp: 'D', secao: 'jogos', favorito: 'Portuguesa-SP' }).match(/<th scope="row" class="clube"><span class="nome-clube">(?:<img[^>]*>|<span class="escudo[^"]*"[^>]*><\/span>)<span class="n">[^<]+/g).map(x => x.split('>').at(-1));
@@ -113,6 +113,13 @@ test('Série D e copas: aviso de projeção sobre projeção em todas as seçõe
   for (const x of ['Como sai cada confronto', '40 clubes', '60 clubes', '8 clubes', 'a até 800 km', 'regulamento de 2027']) assert.ok(cbf.includes(x), 'CB fases: ' + x);
   const lib = tela({ comp: 'LIB' });
   for (const x of ['Brasileiros', 'River Plate', 'The Strongest', 'Aucas', 'Em que posição do grupo cada um termina', 'Passa do grupo: o 2º faz', 'a cada quilômetro que o visitante sobe', 'Boca Juniors']) assert.ok(lib.includes(x), 'LIB: ' + x);
+  // a chave sorteada pela Conmebol em 17/12: os jogos marcados, quem pode chegar a cada confronto e a chance de passar
+  const lj = tela({ comp: 'LIB', secao: 'jogos', favorito: 'Santos' });
+  for (const x of ['sorteio da Conmebol de 17/12/2026', 'Fase 1', 'Real Potosí × Melgar', 'Real Potosí ou Melgar × Athletico-PR', 'Everton de Viña del Mar × Santos', 'Passa: Santos ', 'O Santos decide em casa', 'América de Cali ou Coquimbo Unido', 'Os grupos saem em 17/03/2027', 'Santos contra']) assert.ok(lj.includes(x), 'LIB jogos: ' + x);
+  assert.ok(!lj.includes('ainda não foram sorteados') && lib.includes('Fases prévias sorteadas pela Conmebol') && lib.includes('com os grupos e o mata-mata sorteados de novo'));
+  const sj = tela({ comp: 'SULA', secao: 'jogos' });
+  for (const x of ['Guaraní-PAR × Cerro Porteño', 'Libertad-ECU × LDU Quito', 'fase 1, ida', 'Os grupos saem em 17/03/2027']) assert.ok(sj.includes(x), 'SULA jogos: ' + x);
+  assert.ok(tela({ comp: 'SULA' }).includes('Fase 1 sorteada pela Conmebol') && tela({ comp: 'SULA', secao: 'temporada' }).includes('Dos grupos em diante, os confrontos desta temporada'));
   const lt = tela({ comp: 'LIB', secao: 'temporada' });
   assert.ok(lt.includes('Fase de grupos, como saiu no sorteio') && lt.includes('Grupo H') && lt.includes('Fase 2: 8 confrontos') && lt.includes('Os 96 jogos dos grupos'));
   // adversários prováveis: as duas leituras
@@ -276,7 +283,7 @@ test('escudos: todo nome de clube leva escudo, bandeira ou inicial; endereços s
     assert.ok(e && e.fonte !== 'cbf' && e.reserva?.length, `${t}: escudo sem fundo, com a reserva da CBF`);
   }
   assert.match(html, /<img class="escudo (wikidata|wikipedia)"[^>]*src="https:\/\/[a-z.]*wikimedia\.org\//, 'escudo sem fundo na tabela da Série A');
-  // vaga de país com a bandeira: a que houver na Libertadores (a argentina fechou em 13/12; depois do sorteio de 17/12 pode não sobrar nenhuma)
+  // desde 18/12 nenhuma vaga de país está aberta; se uma voltar a aparecer, leva a bandeira
   const dadosClubes = JSON.parse(fs.readFileSync(path.join(RAIZ, 'data/2027/clubes.json'), 'utf8')).clubes, EN = { ARG: 'Argentina', BOL: 'Bolivia', CHI: 'Chile', COL: 'Colombia', ECU: 'Ecuador', PAR: 'Paraguay', PER: 'Peru', URU: 'Uruguay', VEN: 'Venezuela' };
   const vaga = app.COMPETICOES.find(c => c.id === 'LIB').times.find(t => dadosClubes[t]?.vaga);
   if (vaga) assert.ok(app.renderizar({ comp: 'LIB', secao: 'projecao' }).includes(`Flag_of_${EN[dadosClubes[vaga].pais]}.svg`), `vaga de país com a bandeira (${vaga})`);
