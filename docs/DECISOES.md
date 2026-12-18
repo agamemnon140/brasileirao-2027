@@ -3412,7 +3412,7 @@ Pedido do dono: lançar os confrontos sorteados em 17/12 e conferir os potes pel
 - **Títulos nacionais** (`campeoes_nacionais.json`) refeitos com o do Santa Fe, sem mudar a forma do modelo:
   98 títulos, perda 2,085 (era 2,080).
 - **Efeito.** Chegar aos grupos: Athletico-PR 53% → 61%, Santos 52% → 60% (os adversários sorteados
-  são mais fracos que a média dos possíveis, e a volta da Fase 3 é em casa contra quase todos da chave). Título brasileiro na Libertadores 64,5% → 64,1%, na Sul-Americana 43,8% → 43,0%. Nenhuma outra
+  são mais fracos que a média dos possíveis, e a volta da Fase 3 é em casa contra qualquer um da chave). Título brasileiro na Libertadores 64,5% → 64,1%, na Sul-Americana 43,8% → 43,0%. Nenhuma outra
   competição muda.
 - **Fica aberto.** Não há leitor automático para a Libertadores e a Sul-Americana: a Fase 1 começa em 03/02.
   Depois dela, os confrontos que dependem da fase anterior precisam entrar na tabela para aparecer em Jogos (a
