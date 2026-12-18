@@ -1,6 +1,6 @@
 {
  "_obs": "Gerado por `node scripts/coleta/escudos.mjs` (workflow \"Coletar dados\"); não editar. Só o endereço publicado pela fonte, conferido no dia: a imagem não é copiada. Clube sem escudo aqui aparece no app com a inicial.",
- "lidoEm": "2026-12-15T17:10:08.216Z",
+ "lidoEm": "2026-12-18T03:55:58.498Z",
  "escudos": {
   "ABC": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/ABC_FC_-_RN.svg/120px-ABC_FC_-_RN.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
@@ -107,6 +107,13 @@
    "cbf": "C 2026, id 64052 (Amazonas SAF)",
    "tipo": "image/png",
    "bytes": 26012
+  },
+  "América de Cali": {
+   "url": "https://thumb.wikimedia.org/wikipedia/pt/thumb/7/77/Am%C3%A9rica_de_Cali_logo.svg/120px-Am%C3%A9rica_de_Cali_logo.svg.png?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "fonte": "wikipedia",
+   "ref": "Q391987 (América de Cáli), artigo \"América de Cali\" (pt), América_de_Cali_logo.svg",
+   "tipo": "image/png",
+   "bytes": 9601
   },
   "América de Propriá": {
    "url": "https://thumb.wikimedia.org/wikipedia/pt/thumb/2/22/AmericaSE.png/120px-AmericaSE.png?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -574,6 +581,13 @@
    "tipo": "image/png",
    "bytes": 10074
   },
+  "Bucaramanga": {
+   "url": "https://thumb.wikimedia.org/wikipedia/pt/thumb/8/8f/Club_Atl%C3%A9tico_Bucaramanga_logo.svg/120px-Club_Atl%C3%A9tico_Bucaramanga_logo.svg.png?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "fonte": "wikipedia",
+   "ref": "Q757418 (Atlético Bucaramanga), artigo \"Atlético Bucaramanga\" (pt), Club_Atlético_Bucaramanga_logo.svg",
+   "tipo": "image/png",
+   "bytes": 10153
+  },
   "Caldense": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/AA_Caldense_-_MG.svg/120px-AA_Caldense_-_MG.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
    "reserva": [
@@ -734,13 +748,6 @@
    "cbf": "D 2026, id 20112 (Central de Caruaru)",
    "tipo": "image/png",
    "bytes": 9844
-  },
-  "Centro Oeste": {
-   "url": "https://thumb.wikimedia.org/wikipedia/pt/thumb/c/c2/Centro_Oeste_FC.png/120px-Centro_Oeste_FC.png?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "fonte": "wikipedia",
-   "ref": "Q114045942 (Centro Oeste Futebol Clube, manual), artigo \"Centro Oeste Futebol Clube\" (pt), Centro_Oeste_FC.png",
-   "tipo": "image/png",
-   "bytes": 25829
   },
   "Cerro Porteño": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Escudo_del_Club_Cerro_Porte%C3%B1o.svg/120px-Escudo_del_Club_Cerro_Porte%C3%B1o.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
@@ -1086,6 +1093,13 @@
    "ref": "Q786500 (Estudiantes de Mérida Fútbol Club), artigo \"Estudiantes de Mérida Fútbol Club\" (pt), Logo_de_Estudiantes_de_Mérida.png",
    "tipo": "image/png",
    "bytes": 25507
+  },
+  "Everton de Viña del Mar": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Everton_De_Vi%C3%B1a_Del_Mar.png/120px-Everton_De_Vi%C3%B1a_Del_Mar.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+   "fonte": "wikidata",
+   "ref": "Q1103684 (Everton de Viña del Mar), Everton De Viña Del Mar.png",
+   "tipo": "image/png",
+   "bytes": 12915
   },
   "Falcon": {
    "url": "https://thumb.wikimedia.org/wikipedia/pt/thumb/6/6f/Falcon_FC.png/120px-Falcon_FC.png?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -1540,6 +1554,13 @@
    "tipo": "image/png",
    "bytes": 18698
   },
+  "Independiente Santa Fe": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Independiente_Santa_Fe_logo.svg/120px-Independiente_Santa_Fe_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+   "fonte": "wikidata",
+   "ref": "Q1424072 (Santa Fe Corporación Deportiva), Independiente Santa Fe logo.svg",
+   "tipo": "image/png",
+   "bytes": 7061
+  },
   "Inhumas": {
    "url": "https://thumb.wikimedia.org/wikipedia/pt/thumb/d/da/InhumasEC.png/120px-InhumasEC.png?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
    "reserva": [
@@ -1677,13 +1698,6 @@
    "cbf": "D 2026, id 35152 (Jacuipense)",
    "tipo": "image/png",
    "bytes": 26295
-  },
-  "Jaguar": {
-   "url": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/8a/Associa%C3%A7%C3%A3o_Desportiva_Jaboat%C3%A3o_dos_Guararapes.png/120px-Associa%C3%A7%C3%A3o_Desportiva_Jaboat%C3%A3o_dos_Guararapes.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "fonte": "wikipedia",
-   "ref": "Q114367469 (Associação Desportiva Jaboatão dos Guararapes, manual), artigo \"Associação Desportiva Jaboatão dos Guararapes\" (en), Associação_Desportiva_Jaboatão_dos_Guararapes.png",
-   "tipo": "image/png",
-   "bytes": 19113
   },
   "Jataiense": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Associa%C3%A7%C3%A3o_Esportiva_Jataiense_2025%281%29.png/120px-Associa%C3%A7%C3%A3o_Esportiva_Jataiense_2025%281%29.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
@@ -3162,6 +3176,13 @@
    "cbf": "D 2026, id 20287 (União)",
    "tipo": "image/png",
    "bytes": 19973
+  },
+  "Universidad Católica-CHI": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Escudo-universidad-catolica-chile.png/120px-Escudo-universidad-catolica-chile.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+   "fonte": "wikidata",
+   "ref": "Q427446 (Club Deportivo Universidad Católica), Escudo-universidad-catolica-chile.png",
+   "tipo": "image/png",
+   "bytes": 10266
   },
   "Universidad Católica-ECU": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/UCat%C3%B3lica.png/120px-UCat%C3%B3lica.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",

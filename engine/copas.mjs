@@ -28,11 +28,15 @@
 //   região     na Copa do Brasil, as fases de `comp.sorteio.proximidade` são sorteadas entre
 //              adversários próximos (`sorteioRegional`), e a 1ª fase, já sorteada pela CBF,
 //              vem pronta em `comp.tabela`.
+//   chave      nas copas continentais, as fases prévias como a Conmebol sorteou em 17/12/2026
+//              (`comp.chave`): Fases 1, 2 e 3 da Libertadores e a Fase 1 da Sul-Americana têm
+//              confrontos e mando fixos, e o placar real ou digitado entra no confronto. Dos grupos
+//              em diante o sorteio segue simulado. Sem `chave`, as prévias também são sorteadas.
 //   altitude   nas copas continentais, a subida do visitante acima de 1.500 m (decisão 10).
 import { boxMuller, poissonRandom } from './core.mjs';
 import { novaCampanha, somarJogo, lambdas, ordenar, chaves, confronto, driftDe } from './simulacao.mjs';
 import { diaDe, voltaDoClube } from './forma.mjs';
-import { mmDe, doConfronto } from './mataMata.mjs';
+import { mmDe, doConfronto, indexarDepoisDaLiga } from './mataMata.mjs';
 import { embaralhar, turnoEReturno } from './sorteio.mjs';
 
 // ------------------------------------------------------------------------ relógio
@@ -250,8 +254,10 @@ const mediana = v => { const s = [...v].sort((a, b) => a - b); return s[Math.flo
 // Tudo o que a simulação de uma copa precisa, em índices.
 //   comp.entradas  { fase: [nomes] } (ou, na 1ª fase da Sul-Americana, { fase1: { PAÍS: [nomes] } })
 //   comp.fases     [{ id, nome, jogos: 'unico'|'idaVolta'|'neutro'|'grupos', datas: [ISO] }]
-//   comp.tabela    só nas decisões (formato 'final'): os jogos marcados, [{ casa, fora, data, neutro, nome }]
-//   reais          placares reais ou digitados; só as decisões aceitam, porque só nelas a chave é conhecida
+//   comp.chave     { fase: [{ id, ida, decide }] }: as fases prévias já sorteadas das continentais
+//   comp.tabela    os jogos marcados, [{ casa, fora, data, fase, neutro, nome }]: as decisões (formato
+//                  'final'), a 1ª fase da Copa do Brasil e, nas continentais, os da chave
+//   reais          placares reais ou digitados; só entram em fase de chave conhecida
 export function prepararCopa(comp, estado, cfg, reais = []) {
   const { times } = comp, n = times.length, idx = Object.fromEntries(times.map((t, i) => [t, i])), C = estado.clubes;
   const at0 = Float64Array.from(times, t => estado.forca.atk[t]), df0 = Float64Array.from(times, t => estado.forca.def[t]);
@@ -270,7 +276,7 @@ export function prepararCopa(comp, estado, cfg, reais = []) {
   const vagas = times.map((t, i) => [i, casasDe(t)]).filter(x => x[1]);
   // Decisão com os jogos marcados: o placar que já existe entra no lugar do sorteado e o drift
   // conta só as datas ainda sem placar (a força de agora já leu o jogo real).
-  let jogos = [], fixos = null, penaltis = null, fasesDoRelogio = comp.fases;
+  let jogos = [], fixos = null, penaltis = null, reaisMM = null, fasesDoRelogio = comp.fases;
   if (comp.formato === 'final') {
     const T = comp.tabela, F = comp.fases;
     if (!T || F.length !== 1 || F[0].datas.length !== T.length || T.some((j, k) => j.data !== F[0].datas[k])) throw new Error(`${comp.id}: a decisão precisa de uma fase só, com uma data por jogo da tabela`);
@@ -290,6 +296,21 @@ export function prepararCopa(comp, estado, cfg, reais = []) {
     fixos = T.map(j => { const g = mapa.get(chave(j)); return g ? [g.gc, g.gf] : null; });
     penaltis = T.map(j => { const g = mapa.get(chave(j)); return g && g.gc === g.gf && g.penC != null && g.penF != null && g.penC !== g.penF ? (g.penC > g.penF ? 'melhor' : 'pior') : null; });
     fasesDoRelogio = comp.fases.map(f => (T.some(j => j.fase === f.id) && T.every((j, k) => j.fase !== f.id || fixos[k]) ? { ...f, datas: [] } : f));
+  } else if (comp.chave) {
+    // Fases prévias já sorteadas. O placar casa pelo par de clubes e pela fase, como no mata-mata das
+    // Séries (engine/mataMata.mjs): vale também para o confronto que só se conhece depois da fase
+    // anterior. O digitado na tela vem sem a fase: é a do jogo na tabela.
+    const T = comp.tabela || [], marcado = new Map(T.map(j => [`${j.casa}|${j.fora}`, j]));
+    const R = reais.map(g => ({ ...g, fase: g.fase || marcado.get(`${g.casa}|${g.fora}`)?.fase }));
+    if (R.some(g => !comp.chave[g.fase])) throw new Error(`${comp.id}: placar de um jogo fora das fases já sorteadas; falta a chave oficial`);
+    for (const g of R) if (!cabeNaChave(comp.chave, g)) throw new Error(`${comp.id}: placar de ${g.casa} × ${g.fora}, que não é confronto da chave sorteada (${g.fase})`);
+    ({ reaisMM } = indexarDepoisDaLiga(comp, idx, R, Object.fromEntries(comp.fases.map(f => [f.id, f.jogos]))));
+    jogos = T.map(j => ({ c: idx[j.casa], f: idx[j.fora], r: j.rodada, data: j.data, neutro: false, nome: j.nome, fase: j.fase }));
+    const mapa = new Map(R.map(g => [`${g.fase}|${g.casa}|${g.fora}`, g]));
+    fixos = T.map(j => { const g = mapa.get(`${j.fase}|${j.casa}|${j.fora}`); return g ? [g.gc, g.gf] : null; });
+    // a data da fase (ida ou volta) só deixa de ter drift quando todos os confrontos dela têm placar
+    const jogados = (fase, k) => [...(reaisMM || [])].filter(([q, v]) => q.startsWith(`${fase}|`) && v.length > k).length;
+    fasesDoRelogio = comp.fases.map(f => (comp.chave[f.id] ? { ...f, datas: f.datas.filter((d, k) => jogados(f.id, k) < comp.chave[f.id].length) } : f));
   } else if (reais.length) throw new Error(`${comp.id}: placar real em copa ainda não entra na simulação; falta a chave oficial`);
   // a volta é do clube: as classes de volta desta copa (a maior primeiro; 1 = solto) e a de cada clube
   const vs = times.map(t => voltaDoClube(estado, t, cfg)), voltas = [...new Set(vs)].sort((a, b) => b - a), s = relogio(fasesDoRelogio, cfg.drift, voltas);
@@ -308,15 +329,36 @@ export function prepararCopa(comp, estado, cfg, reais = []) {
     jogos, pares: null, fixos, rodadaReal: 0, rodadas: 0, maxJogos: comp.fases.some(f => f.jogos === 'grupos') ? 6 : 0, nPos: comp.fases.some(f => f.jogos === 'grupos') ? 4 : 0, sigma: cfg.drift,
     // potes: posição de cada clube no ranking da Conmebol e o campeão da edição anterior
     rank: comp.potes ? Float64Array.from(times, t => comp.potes.ordem[t] ?? SEM_RANKING) : null, campeao: comp.potes?.campeao ? idx[comp.potes.campeao] : -1,
+    chave: comp.chave ? chaveEmIndices(comp.chave, idx) : null, reaisMM,
     mm: mmDe(estado, cfg) };
   if (comp.potes?.campeao && prep.campeao === undefined) throw new Error(`${comp.id}: o campeão dos potes (${comp.potes.campeao}) não está na competição`);
   if (comp.depende) {
     const outra = estado.comps[comp.depende];
-    prep.lib = prepararCopa(outra, estado, cfg);
+    prep.lib = prepararCopa(outra, estado, cfg, (estado.comPlacar || []).filter(g => g.comp === outra.id)); // quem desce sai também dos placares dela
     prep.deLib = outra.times.map(t => idx[t]);
     if (prep.deLib.some(i => i === undefined)) throw new Error(`${comp.id}: falta clube da ${outra.nome} em times`);
   }
   return prep;
+}
+
+// Se um jogo pode ser daquela fase pela chave: um clube de cada lado de um confronto, contando quem
+// ainda pode chegar a ele ('E1' vale pelos dois clubes do confronto da Fase 1).
+function cabeNaChave(chave, g) {
+  const de = (fase, id) => (chave[fase] || []).find(c => c.id === id), lado = x => { const c = de('fase1', x); return c ? [c.ida, c.decide] : [x]; };
+  const dos2 = id => { const c = de('fase2', id); return [...lado(c.ida), ...lado(c.decide)]; };
+  const pares = g.fase === 'fase3' ? chave.fase3.map(([a, b]) => [dos2(a), dos2(b)]) : chave[g.fase].map(c => [lado(c.ida), lado(c.decide)]);
+  return pares.some(([a, b]) => (a.includes(g.casa) && b.includes(g.fora)) || (b.includes(g.casa) && a.includes(g.fora)));
+}
+
+// A chave das prévias em índices: em cada confronto, { ida, decide } é o índice do clube ou, na Fase 2
+// da Libertadores, ~k: o vencedor do k-ésimo confronto da Fase 1. Fase 3: pares de confrontos da Fase 2.
+function chaveEmIndices(chave, idx) {
+  const ordem = l => Object.fromEntries(l.map((c, k) => [c.id, k])), e1 = ordem(chave.fase1);
+  const i = x => { if (idx[x] !== undefined) return idx[x]; if (e1[x] !== undefined) return ~e1[x]; throw new Error(`chave: ${x} não é clube nem confronto da Fase 1`); };
+  const lado = l => l.map(c => ({ ida: i(c.ida), decide: i(c.decide) }));
+  if (!chave.fase2) return { fase1: lado(chave.fase1) };
+  const c2 = ordem(chave.fase2);
+  return { fase1: lado(chave.fase1), fase2: lado(chave.fase2), fase3: chave.fase3.map(([a, b]) => [c2[a], c2[b]]) };
 }
 
 // ------------------------------------------------------------------------ peças
@@ -341,6 +383,13 @@ function abrir(prep, rnd, rndD, registrar) {
   };
   S.passar = passo => driftLog(n, at, df, passo, rnd, prep.at0, prep.df0, prep.classe, S.cur);
   return S;
+}
+
+// Uma fase prévia de ida e volta já sorteada: `pares` é [[quem decide em casa, o outro]...]. O placar
+// real do par, quando há, entra no lugar do sorteado.
+function faseSorteada(S, fase, pares) {
+  S.ev[fase] = pares.flat(); S.passar(S.prep.s[fase]);
+  return pares.map(([a, b]) => { const x = doConfronto(S.prep.reaisMM, fase, a, b, 'idaVolta'); return S.jogar(x.melhor, x.pior, 'idaVolta', fase, x.reais); });
 }
 
 const RODIZIO_4 = turnoEReturno([0, 1, 2, 3]); // seis rodadas, todo par em cada casa
@@ -455,10 +504,17 @@ function libertadores(prep, rnd, rndD, registrar, soAteOsGrupos = false) {
     else pares = sortearPares(lista, rndD, proibido);
     return pares.map(([a, b]) => S.jogar(a, b, 'idaVolta', fase));
   };
-  const f1 = previa(E.fase1, 'fase1', null, E.fase1);
-  const v1 = f1.map(c => c.vencedor);
-  const f2 = previa(E.fase2.concat(v1), 'fase2', (a, b) => pais[a] === pais[b], E.fase2, v1);
-  const f3 = previa(f2.map(c => c.vencedor), 'fase3');
+  let f3;
+  if (prep.chave) {
+    const K = prep.chave, f1 = faseSorteada(S, 'fase1', K.fase1.map(c => [c.decide, c.ida])), quem = x => (x < 0 ? f1[~x].vencedor : x);
+    const f2 = faseSorteada(S, 'fase2', K.fase2.map(c => [quem(c.decide), quem(c.ida)]));
+    // Fase 3: a chave é fixa, e a volta é na casa do mais bem colocado no ranking da Conmebol
+    f3 = faseSorteada(S, 'fase3', K.fase3.map(([x, y]) => { const a = f2[x].vencedor, b = f2[y].vencedor; return prep.rank[a] <= prep.rank[b] ? [a, b] : [b, a]; }));
+  } else {
+    const f1 = previa(E.fase1, 'fase1', null, E.fase1), v1 = f1.map(c => c.vencedor);
+    const f2 = previa(E.fase2.concat(v1), 'fase2', (a, b) => pais[a] === pais[b], E.fase2, v1);
+    f3 = previa(f2.map(c => c.vencedor), 'fase3');
+  }
   const vindos = f3.map(c => c.vencedor);
   ev.grupos = E.grupos.concat(vindos);
   const { T, chave, ordens } = faseDeGrupos(S, ev.grupos, vindos, prep.s.grupos, 'grupos');
@@ -487,12 +543,16 @@ function sulAmericana(prep, rnd, rndD, registrar, libPronta = null) {
   const L = libPronta || libertadores(prep.lib, rnd, rndD, false, true), S = abrir(prep, rnd, rndD, registrar), { E, n } = prep, { ev } = S, m = prep.deLib;
   prep.lib.vagas.forEach(([i]) => { S.alt[m[i]] = L.alt[i]; });
   S.pos = new Int16Array(n).fill(-1); S.pts = new Int16Array(n); S.vit = new Int16Array(n);
-  ev.fase1 = Object.values(E.fase1).flat();
-  S.passar(prep.s.fase1);
   // Fase 1 entre clubes do mesmo país: jogo único de 2023 a 2026, ida e volta em 2027 (vale o
-  // que a definição da competição disser). Quem decide em casa sai do sorteio dos pares.
-  const tipoDaFase1 = prep.comp.fases.find(f => f.id === 'fase1').jogos;
-  const venc = Object.values(E.fase1).flatMap(doPais => sortearPares(doPais, rndD).map(([a, b]) => S.jogar(a, b, tipoDaFase1, 'fase1').vencedor));
+  // que a definição da competição disser). Sem a chave, pares e mando sorteados em cada país.
+  let venc;
+  if (prep.chave) venc = faseSorteada(S, 'fase1', prep.chave.fase1.map(c => [c.decide, c.ida])).map(c => c.vencedor);
+  else {
+    ev.fase1 = Object.values(E.fase1).flat();
+    S.passar(prep.s.fase1);
+    const tipoDaFase1 = prep.comp.fases.find(f => f.id === 'fase1').jogos;
+    venc = Object.values(E.fase1).flatMap(doPais => sortearPares(doPais, rndD).map(([a, b]) => S.jogar(a, b, tipoDaFase1, 'fase1').vencedor));
+  }
   const daLib = L.desce.grupos.map(i => m[i]);
   ev.grupos = E.grupos.concat(venc, daLib);
   const { T, chave, ordens } = faseDeGrupos(S, ev.grupos, daLib, prep.s.grupos, 'grupos');

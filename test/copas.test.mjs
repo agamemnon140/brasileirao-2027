@@ -245,11 +245,11 @@ test('potes: o campeão e os mais bem colocados no ranking em cima, quem vem da 
 
 test('Libertadores e Sul-Americana de 2027 com os potes prováveis: Palmeiras e os do topo do ranking nunca se cruzam nos grupos', () => {
   const L = C.LIB, pote1 = ['Palmeiras', 'Flamengo', 'Boca Juniors', 'River Plate', 'Peñarol', 'Fluminense', 'Independiente del Valle', 'Olimpia'], pote2 = ['Grêmio', 'Bolívar', 'Cruzeiro', 'Colo-Colo', 'Universitario', 'Junior', 'Rosario Central', 'Alianza Lima'],
-    pote3 = ['Universidad de Chile', 'Colômbia, campeão do 2º semestre', 'Argentinos Juniors', 'Always Ready', 'Platense', 'Bahia', 'Carabobo', 'Liverpool'], pote4 = ['Nacional-PAR', 'Macará', 'Metropolitanos', 'Belgrano'];
+    pote3 = ['Universidad de Chile', 'Independiente Santa Fe', 'Argentinos Juniors', 'Always Ready', 'Platense', 'Bahia', 'Carabobo', 'Liverpool'], pote4 = ['Nacional-PAR', 'Macará', 'Metropolitanos', 'Belgrano'];
   assert.equal(L.potes.campeao, 'Palmeiras'); assert.equal(L.potes.publicadoEm, '2026-12-14'); assert.equal(L.potes.ate, undefined);
   // a posição de todos vem do ranking refeito: a ordem dos que entram direto dá os quatro potes
   assert.deepEqual(L.entradas.grupos.slice().sort((a, b) => L.potes.ordem[a] - L.potes.ordem[b]), [...pote1, ...pote2, ...pote3, ...pote4]);
-  assert.ok(L.times.every(t => L.potes.ordem[t] > 0), 'na Libertadores todo clube tem posição (ou o candidato da vaga)');
+  assert.ok(L.times.every(t => L.potes.ordem[t] > 0), 'na Libertadores todo clube tem posição');
   assert.ok(Object.keys(L.potes.ordem).every(t => L.times.includes(t)) && Object.keys(C.SULA.potes.ordem).every(t => C.SULA.times.includes(t)), 'só quem joga a copa tem posição');
   assert.equal(C.SULA.potes.campeao, undefined, 'o campeão da Sul-Americana vai à Libertadores: sem cabeça fixa');
   for (let seed = 1; seed <= 120; seed++) {
@@ -265,12 +265,6 @@ test('Libertadores e Sul-Americana de 2027 com os potes prováveis: Palmeiras e 
       const doGrupo = T.grupos.find(g => g.linhas.some(x => x.time === br)).linhas.map(x => x.time);
       assert.ok(doGrupo.some(x => ['Boca Juniors', 'River Plate', 'Peñarol', 'Independiente del Valle', 'Olimpia'].includes(x)), `semente ${seed}: ${doGrupo}`);
     }
-    // Fase 2: Athletico-PR e Santos são cabeças de chave e não se enfrentam
-    const f2 = T.fases.filter(f => f.fase === 'fase2');
-    assert.equal(f2.length, 8); assert.ok(!f2.some(f => [f.melhor, f.pior].includes('Athletico-PR') && [f.melhor, f.pior].includes('Santos')));
-    for (const f of f2) if (['Athletico-PR', 'Santos'].includes(f.pior)) assert.fail(`semente ${seed}: ${f.pior} deveria decidir em casa`);
-    // as cabeças da Fase 2: os oito mais bem colocados entre os 13 que entram nela. O Aucas (114º) não é; o Táchira (56º) é
-    assert.deepEqual(f2.map(f => f.melhor).sort(), ['Athletico-PR', 'Atlético Nacional', 'Chile, 4ª vaga', 'Colômbia, 4ª vaga', 'Deportivo Táchira', 'Libertad', 'Santos', 'The Strongest'], `semente ${seed}: cabeças da Fase 2`);
   }
   // Sul-Americana de 2027: Fase 1 em ida e volta (jogo único até 2026)
   { const T = umaTemporada(C.SULA, estado, 3), f1 = T.fases.filter(f => f.fase === 'fase1'); assert.equal(f1.length, 16); assert.ok(f1.every(f => f.jogos.length === 2), 'cada confronto da Fase 1 com dois jogos'); }
@@ -322,6 +316,49 @@ test('Supercopa e Recopa: placar real ou digitado decide, empate no agregado vai
   assert.equal(preparar(R, estado, CFG_MODELO, [g(R, 'Boca Juniors', 'Palmeiras', 1, 0), g(R, 'Palmeiras', 'Boca Juniors', 0, 0)]).s.final.s, 0);
   assert.throws(() => preparar(R, estado, CFG_MODELO, [g(R, 'Palmeiras', 'Flamengo', 1, 0)]), /sem jogo correspondente/);
   assert.throws(() => preparar(C.CB, estado, CFG_MODELO, [{ comp: 'CB', casa: 'Flamengo', fora: 'Palmeiras', gc: 1, gf: 0 }]), /chave sorteada/);
+});
+
+test('fases prévias sorteadas: em toda temporada os confrontos e mandos da Conmebol; na Fase 3 decide em casa o mais bem colocado no ranking', () => {
+  const K = C.LIB.chave, R = C.LIB.potes.ordem;
+  for (let seed = 1; seed <= 60; seed++) {
+    const T = umaTemporada(C.LIB, estado, seed), F = n => T.fases.filter(x => x.fase === n), f1 = F('fase1'), f2 = F('fase2'), f3 = F('fase3');
+    const quem = x => { const k = K.fase1.findIndex(c => c.id === x); return k < 0 ? x : f1[k].vencedor; };
+    assert.deepEqual(f1.map(c => [c.pior, c.melhor]), K.fase1.map(c => [c.ida, c.decide]), `semente ${seed}: Fase 1`);
+    assert.deepEqual(f2.map(c => [c.pior, c.melhor]), K.fase2.map(c => [quem(c.ida), c.decide]), `semente ${seed}: Fase 2`);
+    assert.deepEqual(f3.map(c => [c.melhor, c.pior].sort()), K.fase3.map(par => par.map(id => f2[K.fase2.findIndex(c => c.id === id)].vencedor).sort()), `semente ${seed}: Fase 3`);
+    for (const c of f3) assert.ok(R[c.melhor] < R[c.pior] && c.jogos[1].casa === c.melhor, `semente ${seed}: ${c.melhor} decide em casa`);
+    const S = umaTemporada(C.SULA, estado, seed).fases.filter(x => x.fase === 'fase1');
+    assert.deepEqual(S.map(c => [c.pior, c.melhor, c.jogos[0].casa]), C.SULA.chave.fase1.map(c => [c.ida, c.decide, c.ida]), `semente ${seed}: Sul-Americana`);
+  }
+  // sem a chave (outro ano, ou um estudo), o motor segue sorteando com as cabeças do ranking
+  const livre = { ...C.LIB, chave: undefined, tabela: null }, f2 = umaTemporada(livre, estado, 5).fases.filter(f => f.fase === 'fase2');
+  assert.deepEqual(f2.map(f => f.melhor).sort(), K.fase2.map(c => c.decide).sort());
+});
+
+test('fases prévias: o placar real entra no confronto, decide quem passa e quem desce, e o que não cabe na chave é recusado', () => {
+  const g = (casa, fora, gc, gf, extra = {}) => ({ comp: 'LIB', casa, fora, gc, gf, ...extra }), ev = (r, t, k) => r.linhas.find(l => l.time === t).ev[k] || 0;
+  // o digitado na tela, sem a fase: vale a do jogo na tabela
+  const ida = simMC(C.LIB, estado, { nS: 300, seed: 4, reais: [g('Everton de Viña del Mar', 'Santos', 4, 0)] }), antes = simMC(C.LIB, estado, { nS: 300, seed: 4 });
+  assert.ok(ev(ida, 'Santos', 'fase3') < ev(antes, 'Santos', 'fase3') - 40, `${ev(antes, 'Santos', 'fase3')} → ${ev(ida, 'Santos', 'fase3')}`); assert.equal(ida.jogosRealizados, 1);
+  const fim = [g('Everton de Viña del Mar', 'Santos', 4, 0), g('Santos', 'Everton de Viña del Mar', 1, 0)];
+  const r = simMC(C.LIB, estado, { nS: 100, seed: 4, reais: fim }); assert.deepEqual([ev(r, 'Santos', 'fase3'), ev(r, 'Everton de Viña del Mar', 'fase3')], [0, 100]);
+  // pênaltis no dado decidem o agregado empatado
+  const pen = simMC(C.LIB, estado, { nS: 60, seed: 4, reais: [g('Recoleta', 'Universidad Católica-ECU', 1, 0, { fase: 'fase1', data: '2027-02-03' }), g('Universidad Católica-ECU', 'Recoleta', 1, 0, { fase: 'fase1', data: '2027-02-10', penC: 2, penF: 4 })] });
+  assert.deepEqual([ev(pen, 'Recoleta', 'fase2'), ev(pen, 'Universidad Católica-ECU', 'fase2')], [100, 0]);
+  // confronto que só se conhece depois da Fase 1: entra com a fase, mesmo sem estar na tabela
+  const p1 = [g('Real Potosí', 'Melgar', 0, 1), g('Melgar', 'Real Potosí', 1, 0)], c2 = [g('Melgar', 'Athletico-PR', 3, 0, { fase: 'fase2' }), g('Athletico-PR', 'Melgar', 0, 0, { fase: 'fase2' })];
+  const q = simMC(C.LIB, estado, { nS: 60, seed: 4, reais: [...p1, ...c2] }); assert.deepEqual([ev(q, 'Melgar', 'fase3'), ev(q, 'Athletico-PR', 'fase3')], [100, 0]);
+  // a data só deixa de ter drift com todos os confrontos dela jogados
+  const s = reais => preparar(C.LIB, estado, CFG_MODELO, reais).s, cheia = s([]).fase1.s;
+  const idas = C.LIB.tabela.filter(j => j.nome === 'Fase 1, ida').map(j => g(j.casa, j.fora, 0, 0)), voltas = C.LIB.tabela.filter(j => j.nome === 'Fase 1, volta').map(j => g(j.casa, j.fora, 1, 0));
+  assert.equal(s(idas.slice(0, 2)).fase1.s, cheia); assert.ok(s(idas).fase1.s > 0 && s(idas).fase1.s < cheia); assert.equal(s([...idas, ...voltas]).fase1.s, 0); assert.ok(s([...idas, ...voltas]).fase2.s > 0);
+  // a Sul-Americana lê os placares da Libertadores para saber quem desce: o Santos, fora na Fase 2, não chega aos grupos dela
+  const e2 = montarEstado({ clubes, P, comps, resultados: fim.map((x, k) => ({ ...x, fase: 'fase2', data: k ? '2027-02-24' : '2027-02-17' })) });
+  const sula = simMC(C.SULA, e2, { nS: 150, seed: 4 }); assert.equal(ev(sula, 'Santos', 'grupos') + ev(sula, 'Santos', 'playoff'), 0); assert.ok(ev(sula, 'Athletico-PR', 'grupos') > 0);
+  // o que não cabe na chave
+  assert.throws(() => preparar(C.LIB, estado, CFG_MODELO, [g('Santos', 'Aucas', 1, 0, { fase: 'fase2' })]), /não é confronto da chave/);
+  assert.throws(() => preparar(C.LIB, estado, CFG_MODELO, [g('Flamengo', 'Bolívar', 1, 0, { fase: 'grupos' })]), /chave oficial/);
+  assert.throws(() => preparar(C.SULA, estado, CFG_MODELO, [{ ...g('LDU Quito', 'Barcelona-ECU', 1, 0), comp: 'SULA', fase: 'fase1' }]), /não é confronto da chave/);
 });
 
 // ------------------------------------------------------------------ Copa do Brasil de 2027

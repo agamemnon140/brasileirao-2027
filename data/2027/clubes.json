@@ -3470,7 +3470,7 @@
    "alt": 30,
    "forcaConmebol": 0.847
   },
-  "Chile, 4ª vaga": {
+  "Everton de Viña del Mar": {
    "cbf": null,
    "uf": null,
    "pais": "CHI",
@@ -3479,8 +3479,8 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "vaga": true,
-   "forcaConmebol": 0.661
+   "alt": 10,
+   "forcaConmebol": 0.361
   },
   "Atlético Nacional": {
    "cbf": null,
@@ -3494,7 +3494,7 @@
    "alt": 1495,
    "forcaConmebol": 1.35
   },
-  "Colômbia, 4ª vaga": {
+  "América de Cali": {
    "cbf": null,
    "uf": null,
    "pais": "COL",
@@ -3503,8 +3503,8 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "vaga": true,
-   "forcaConmebol": 1.083
+   "alt": 1018,
+   "forcaConmebol": 1.422
   },
   "Aucas": {
    "cbf": null,
@@ -3698,7 +3698,7 @@
    "alt": 18,
    "forcaConmebol": 1.081
   },
-  "Colômbia, campeão do 2º semestre": {
+  "Independiente Santa Fe": {
    "cbf": null,
    "uf": null,
    "pais": "COL",
@@ -3707,8 +3707,8 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "vaga": true,
-   "forcaConmebol": 1.083
+   "alt": 2640,
+   "forcaConmebol": 1.154
   },
   "Independiente del Valle": {
    "cbf": null,
@@ -3912,7 +3912,7 @@
    "alt": 124,
    "forcaConmebol": 0.415
   },
-  "Chile, 4ª vaga da Sul-Americana": {
+  "Universidad Católica-CHI": {
    "cbf": null,
    "uf": null,
    "pais": "CHI",
@@ -3921,8 +3921,8 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "vaga": true,
-   "forcaConmebol": 0.661
+   "alt": 550,
+   "forcaConmebol": 1.41
   },
   "Independiente Medellín": {
    "cbf": null,
@@ -3960,7 +3960,7 @@
    "alt": 1000,
    "forcaConmebol": 0.98
   },
-  "Colômbia, 4ª vaga da Sul-Americana": {
+  "Bucaramanga": {
    "cbf": null,
    "uf": null,
    "pais": "COL",
@@ -3969,8 +3969,8 @@
    "tipo": null,
    "dev": 0,
    "g12": false,
-   "vaga": true,
-   "forcaConmebol": 1.083
+   "alt": 960,
+   "forcaConmebol": 0.567
   },
   "Libertad-ECU": {
    "cbf": null,

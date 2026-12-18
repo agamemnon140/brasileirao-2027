@@ -71,8 +71,8 @@ export function montar(decaimento, decaimentoPontos = DECAIMENTO_PONTOS) {
   for (let ano = PRIMEIRO; ano <= ULTIMO; ano++) {
     const nivel = nivelEm(ano);
     for (const p of PAISES) {
-      const campeoes = [...(L[ano][p] || [])].filter(k => !k.startsWith('?'));
-      if (!campeoes.length) continue; // sem campeão conhecido (nenhum em 14/12/2026: a Colômbia tem o do 1º semestre)
+      const campeoes = [...(L[ano][p] || [])];
+      if (!campeoes.length) continue; // sem campeão conhecido (nenhum de 2018 a 2026)
       const cand = [];
       for (const k of new Set([...Object.keys(nivel), ...Object.keys(clubes)])) {
         if (!k.endsWith(`|${p}`)) continue;
@@ -182,7 +182,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   for (const k of Object.keys(clubes)) { const [, p] = k.split('|'); if (!PAISES.includes(p)) continue; const f = antesDe(k, 2027); if (f.t || f.d || f.h) porClube[k] = [r3(f.t), r3(f.r), r3(f.h), r3(f.d)]; }
   const outroReal = casos.reduce((s, c) => s + c.campeoes.filter(i => i < 0).length, 0);
   const saida = {
-    _obs: 'Gerado por `node scripts/fontes/campeoes_nacionais.mjs`; não editar. Modelo de título nacional dos nove países: a chance de um clube é proporcional a exp(forca·√(d + h) + nivel[n]), e "outro" é um clube sem título nem ponto nos três anos anteriores e fora das copas do ano. `clubes`: o que se sabe de cada um antes de 2027, [t, r, h, d] = [títulos nacionais com decaimento, pontos nas duas copas da Conmebol de 2024 a 2026 em milhares, coeficiente histórico do ranking de 2026 em milhares, pontos de 2016 a 2026 em milhares com cada ano valendo `decaimentoPontos` do seguinte]. O título colombiano do 2º semestre de 2026 (final em 16/12) ainda não entrou; os do Peru (Alianza Lima) e da Bolívia (Always Ready) entraram em 14/12.',
+    _obs: 'Gerado por `node scripts/fontes/campeoes_nacionais.mjs`; não editar. Modelo de título nacional dos nove países: a chance de um clube é proporcional a exp(forca·√(d + h) + nivel[n]), e "outro" é um clube sem título nem ponto nos três anos anteriores e fora das copas do ano. `clubes`: o que se sabe de cada um antes de 2027, [t, r, h, d] = [títulos nacionais com decaimento, pontos nas duas copas da Conmebol de 2024 a 2026 em milhares, coeficiente histórico do ranking de 2026 em milhares, pontos de 2016 a 2026 em milhares com cada ano valendo `decaimentoPontos` do seguinte]. Os títulos de 2026 estão todos: o último a entrar foi o colombiano do 2º semestre (Santa Fe, 16/12).',
     modelo: ESCOLHA.modelo, decaimento: ESCOLHA.decaimento, decaimentoPontos: ESCOLHA.decaimentoPontos, niveis: NIVEIS,
     coeficientes: { forca: r3(w[0]), nivel: [0, r3(w[1]), r3(w[2]), r3(w[3])], outro: r3(w[4]) },
     titulosPorAno: TITULOS_POR_ANO,

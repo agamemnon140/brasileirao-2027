@@ -3383,6 +3383,41 @@ Nenhum número das catorze competições que já estavam no app mudou.
 Governador do Estado, se ela acontecer; aqui as quatro saem do estadual. As datas do mata-mata de SC e GO
 ainda não saíram. Se a FGF-GO não abrir a edição de 2027, o Goiano fica só com o ge (ver acima).
 
+### Sorteio das fases prévias e ranking oficial da Conmebol (18/12)
+
+Pedido do dono: lançar os confrontos sorteados em 17/12 e conferir os potes pelo ranking oficial.
+
+- **Participantes.** As cinco vagas abertas em 14/12 fecharam: Santa Fe campeão colombiano (16/12), nos grupos
+  da Libertadores; América de Cali e Everton na Fase 2; Bucaramanga e Universidad Católica do Chile na
+  Sul-Americana. Não há mais vaga sem dono; `candidatos` e `NIVEL_PENDENTE` saíram de `compor2027.mjs`.
+- **Ranking oficial de 2027**, emitido em 14/12: entrou em `fontes/ranking_conmebol.json` no lugar da projeção
+  da imprensa, com as 308 linhas. O refeito dos jogos fecha com ele em total e posição, e o script só grava se
+  fechar. Duas coisas que a conferência mostrou: o Cruz Azul leva 50 pontos de campeão mexicano de 2026, e quem
+  empata divide a posição. Os potes que estavam no ar estavam certos (Alianza Lima 41º, no pote 2;
+  Universidad de Chile 42ª, no 3). Como os totais de 2027 são os mesmos, trocar a âncora da base de 2028 não
+  mudaria nenhum número: ela segue no ranking de 2026.
+- **Título tardio.** O do Santa Fe é posterior ao ranking: fica fora do total de 2027 e vale 22,5 pontos na base
+  de 2028, como o do Junior em 2025.
+- **Chave.** Em `sorteioPrevias` (`fontes/continentais_participantes.json`), com quem manda a ida e quem decide em
+  casa. `compor2027.mjs` confere com a lista e com o ranking: as cabeças sorteadas são as que o ranking dá, nas
+  Fases 1 e 2 da Libertadores. Na Fase 3 a chave é fixa e decide em casa o mais bem colocado no ranking (era
+  sorteio; em 2026 foi assim nos quatro confrontos). Na Sul-Americana, os 16 confrontos e mandos da Fase 1.
+- **No motor** (`engine/copas.mjs`, `comp.chave`). Confrontos fixos nas prévias; dos grupos em diante, sorteio
+  como antes. Placar real ou digitado entra no confronto, inclusive no que só se conhece depois da fase anterior,
+  e placar que não cabe na chave é erro. A Sul-Americana passa a ler os placares da Libertadores para saber quem
+  desce.
+- **Na tela.** Jogos mostra cada confronto com a chance de passar, os dois jogos e, na Fase 3, quem pode se
+  cruzar. Sai o aviso "Projeção sobre projeção" das duas copas. A premissa "todos os clubes de um país têm a mesma
+  força" estava vencida desde 14/12 (força própria pelo ranking da Conmebol) e foi corrigida.
+- **Títulos nacionais** (`campeoes_nacionais.json`) refeitos com o do Santa Fe, sem mudar a forma do modelo:
+  98 títulos, perda 2,085 (era 2,080).
+- **Efeito.** Chegar aos grupos: Athletico-PR 53% → 61%, Santos 52% → 60% (os adversários sorteados
+  são mais fracos que a média dos possíveis, e a volta da Fase 3 é em casa contra qualquer um da chave). Título brasileiro na Libertadores 64,5% → 64,1%, na Sul-Americana 43,8% → 43,0%. Nenhuma outra
+  competição muda.
+- **Fica aberto.** Não há leitor automático para a Libertadores e a Sul-Americana: a Fase 1 começa em 03/02.
+  Depois dela, os confrontos que dependem da fase anterior precisam entrar na tabela para aparecer em Jogos (a
+  simulação já aceita os placares). Grupos em 17/03.
+
 ## Ordem do trabalho
 
 1. Feito em 03/12: este registro e a sonda de fontes.
@@ -3409,8 +3444,9 @@ ainda não saíram. Se a FGF-GO não abrir a edição de 2027, o Goiano fica só
    jogo e na visão de 2028. Em 15/12: Paranaense, Catarinense, Pernambucano, Baiano, Cearense e
    Goiano, das tabelas e da leitura automática (PR #42) à simulação no app (PR #44).
 7. Competições, na ordem do calendário. Com números desde 03/12: Paulistão A1 e A2, Séries
-   A, B e C, e, sobre lista e sorteio projetados, Série D, Libertadores e Sul-Americana. Falta
-   trocar cada projeção pela lista e pela chave oficiais quando saírem. Copa do Brasil: lista,
+   A, B e C, e, sobre lista e sorteio projetados, Série D. Falta
+   trocar a projeção pela lista e pela chave oficiais quando saírem. Libertadores e Sul-Americana: lista e chave das
+   fases prévias oficiais desde 18/12; os grupos, em 17/03. Copa do Brasil: lista,
    regulamento e sorteio da 1ª fase oficiais desde 11/12; a chave de cada fase seguinte entra
    quando a CBF sortear, no lugar do sorteio pela regra. Área 2028: completa desde 03/12, com as
    premissas de `docs/VISAO_2028.md`.
@@ -3430,6 +3466,8 @@ ainda não saíram. Se a FGF-GO não abrir a edição de 2027, o Goiano fica só
 - Brasileiros na Libertadores de 2027 (03/12/2026): https://tribunademinas.com.br/noticias/esportes/03-12-2026/brasileirao-2026-veja-os-times-rebaixados-e-os-classificados-a-libertadores-e-sul-americana-de-2027.html e https://www.itatiaia.com.br/esportes/futebol/futebol-internacional/copa-libertadores/libertadores-de-2027-veja-todos-os-times-classificados-para-a-proxima-edicao-do-torneio/
 - Classificados à Libertadores de 2027 por país (26/11/2026): https://www.tnh1.com.br/noticia/nid/veja-todos-os-times-ja-classificados-para-a-libertadores-2027/
 - Brasileiros e estrangeiros na Sul-Americana de 2027 (03/12/2026): https://www.band.com.br/esportes/futebol/copa-sul-americana/copa-sul-americana-2027-veja-os-seis-brasileiros-classificados e https://www.faroldabahia.com.br/noticia/seis-clubes-brasileiros-garantem-vaga-na-sul-americana-de-2027
+- Sorteio das fases prévias da Libertadores e da Sul-Americana (17/12/2026): as fontes estão em `sorteioPrevias`, em `data/2027/fontes/continentais_participantes.json`
+- Ranking de Clubes da Conmebol de 2027 (14/12/2026): https://cdn.conmebol.com/wp-content/uploads/2026/12/Ranking-de-Clubes-Conmebol-2027.pdf e https://noataque.com.br/futebol/noticia/2026/12/15/conmebol-encerra-misterio-e-divulga-ranking-de-clubes-2027-completo/
 - Série D e Copa do Brasil de 2027 projetadas: app de 2026, https://github.com/agamemnon140/brasileiro-2026 (`build2027Alloc`, `sorteio2027`, `buildCB2027`)
 - Visão de 2028 (premissas, regras e limites): `docs/VISAO_2028.md`; no Projeto, `claude/brasileirao_2027_visao_2028.md`
 - Ranking da CBF ano a ano (03/12/2026): seção "Ranking ano a ano" de `docs/VISAO_2028.md`; RNC 2026 publicado em https://stcbfsiteprdimgbrs.blob.core.windows.net/img-site/cdn/RNC_Ranking_Nacional_dos_Clubes_2026_27e24418e7.pdf; desempate de Mirassol e Grêmio na Série A de 2026 em https://www.portaldecamaqua.com.br/noticias/114782/tabela-brasileirao-2026-gremio-escapa-do-rebaixamento-inter-cai-e-classificacao-tem-mudancas-na-ultima-rodada.html

@@ -3253,9 +3253,11 @@
    "clubes": 308,
    "conferem": 308
   },
-  "pendentes2026": [
-   "Colômbia (2º semestre)"
-  ],
+  "conferido2027": {
+   "publicadoEm": "2026-12-14",
+   "clubes": 308,
+   "conferem": 308
+  },
   "novos": [
    "Instituto",
    "Deportes La Serena",
@@ -3669,10 +3671,11 @@
     }
    },
    {
-    "nome": "Universidad Católica",
+    "nome": "Universidad Católica-CHI",
     "pais": "CHI",
     "base": 2310.6,
     "pos27": 31,
+    "app": true,
     "mundial": {
      "p25": 0,
      "p26": 20,
@@ -3684,7 +3687,8 @@
     "nome": "América de Cali",
     "pais": "COL",
     "base": 2181,
-    "pos27": 33
+    "pos27": 33,
+    "app": true
    },
    {
     "nome": "San Lorenzo",
@@ -3839,8 +3843,9 @@
    {
     "nome": "Independiente Santa Fe",
     "pais": "COL",
-    "base": 1447.4,
+    "base": 1469.9,
     "pos27": 45,
+    "app": true,
     "mundial": {
      "p25": 0,
      "p26": 11,
@@ -4087,6 +4092,7 @@
     "pais": "COL",
     "base": 377.4,
     "pos27": 95,
+    "app": true,
     "mundial": {
      "p25": 9,
      "p26": 0,
@@ -4211,13 +4217,13 @@
     "nome": "Cerro Largo",
     "pais": "URU",
     "base": 254.7,
-    "pos27": 119
+    "pos27": 120
    },
    {
     "nome": "Monagas",
     "pais": "VEN",
     "base": 223,
-    "pos27": 120
+    "pos27": 121
    },
    {
     "nome": "San Antonio Bulo Bulo",
@@ -4242,13 +4248,13 @@
     "nome": "Sportivo Luqueño",
     "pais": "PAR",
     "base": 248.5,
-    "pos27": 121
+    "pos27": 122
    },
    {
     "nome": "Universidad César Vallejo",
     "pais": "PER",
     "base": 218.4,
-    "pos27": 124
+    "pos27": 125
    },
    {
     "nome": "Blooming",
@@ -4260,19 +4266,20 @@
     "nome": "Tigres",
     "pais": "MEX",
     "base": 264,
-    "pos27": 122
+    "pos27": 123
    },
    {
     "nome": "Patronato",
     "pais": "ARG",
     "base": 206.4,
-    "pos27": 126
+    "pos27": 127
    },
    {
     "nome": "Everton de Viña del Mar",
     "pais": "CHI",
     "base": 206.5,
-    "pos27": 128
+    "pos27": 128,
+    "app": true
    },
    {
     "nome": "Deportivo La Guaira",
@@ -4291,7 +4298,7 @@
     "nome": "Banfield",
     "pais": "ARG",
     "base": 213.6,
-    "pos27": 125
+    "pos27": 126
    },
    {
     "nome": "Academia Puerto Cabello",
@@ -4321,8 +4328,8 @@
    {
     "nome": "Cruz Azul",
     "pais": "MEX",
-    "base": 238,
-    "pos27": 127
+    "base": 283,
+    "pos27": 119
    },
    {
     "nome": "Portuguesa-VEN",
@@ -4467,7 +4474,7 @@
     "nome": "Cusco FC",
     "pais": "PER",
     "base": 221.5,
-    "pos27": 123,
+    "pos27": 124,
     "app": true,
     "mundial": {
      "p25": 0,
@@ -4634,7 +4641,7 @@
     "nome": "Minervén",
     "pais": "VEN",
     "base": 100,
-    "pos27": 176
+    "pos27": 175
    },
    {
     "nome": "Guabirá",
@@ -4666,7 +4673,7 @@
     "nome": "Rayo Zuliano",
     "pais": "VEN",
     "base": 69.3,
-    "pos27": 185
+    "pos27": 184
    },
    {
     "nome": "Santos Laguna",
@@ -4740,7 +4747,7 @@
     "nome": "Atlético San Cristóbal",
     "pais": "VEN",
     "base": 66,
-    "pos27": 191
+    "pos27": 190
    },
    {
     "nome": "Unión Atlético Maracaibo",
@@ -4752,13 +4759,13 @@
     "nome": "Unión Huaral",
     "pais": "PER",
     "base": 64,
-    "pos27": 193
+    "pos27": 192
    },
    {
     "nome": "Marítimo",
     "pais": "VEN",
     "base": 64,
-    "pos27": 194
+    "pos27": 192
    },
    {
     "nome": "Mineros de Guayana",
@@ -4788,7 +4795,7 @@
     "nome": "Olmedo",
     "pais": "ECU",
     "base": 60,
-    "pos27": 197
+    "pos27": 196
    },
    {
     "nome": "Águilas Doradas",
@@ -4800,26 +4807,26 @@
     "nome": "Criciúma",
     "pais": "BRA",
     "base": 56,
-    "pos27": 201,
+    "pos27": 200,
     "app": true
    },
    {
     "nome": "Universidad San Martín de Porres",
     "pais": "PER",
     "base": 56,
-    "pos27": 202
+    "pos27": 200
    },
    {
     "nome": "Ferro Carril Oeste",
     "pais": "ARG",
     "base": 56,
-    "pos27": 203
+    "pos27": 200
    },
    {
     "nome": "Club Tijuana",
     "pais": "MEX",
     "base": 56,
-    "pos27": 204
+    "pos27": 200
    },
    {
     "nome": "Royal Pari",
@@ -4856,13 +4863,13 @@
     "nome": "Atlético Colegiales",
     "pais": "PAR",
     "base": 48,
-    "pos27": 209
+    "pos27": 208
    },
    {
     "nome": "Paysandu",
     "pais": "BRA",
     "base": 48,
-    "pos27": 210,
+    "pos27": 208,
     "app": true
    },
    {
@@ -4919,19 +4926,19 @@
     "nome": "Valencia Fútbol Club",
     "pais": "VEN",
     "base": 32,
-    "pos27": 221
+    "pos27": 220
    },
    {
     "nome": "Valdéz",
     "pais": "ECU",
     "base": 32,
-    "pos27": 222
+    "pos27": 220
    },
    {
     "nome": "Necaxa",
     "pais": "MEX",
     "base": 32,
-    "pos27": 223
+    "pos27": 220
    },
    {
     "nome": "UTC Cajamarca",
@@ -4955,13 +4962,13 @@
     "nome": "Universitario de Vinto",
     "pais": "BOL",
     "base": 22.5,
-    "pos27": 229
+    "pos27": 228
    },
    {
     "nome": "Paraná",
     "pais": "BRA",
     "base": 28,
-    "pos27": 226,
+    "pos27": 225,
     "app": true
    },
    {
@@ -4999,26 +5006,26 @@
     "nome": "Quilmes",
     "pais": "ARG",
     "base": 24,
-    "pos27": 231
+    "pos27": 230
    },
    {
     "nome": "Pepeganga",
     "pais": "VEN",
     "base": 24,
-    "pos27": 232
+    "pos27": 230
    },
    {
     "nome": "Santo André",
     "pais": "BRA",
     "base": 24,
-    "pos27": 233,
+    "pos27": 230,
     "app": true
    },
    {
     "nome": "Boyacá Chicó",
     "pais": "COL",
     "base": 24,
-    "pos27": 234
+    "pos27": 230
    },
    {
     "nome": "Deportivo Pasto",
@@ -5030,7 +5037,7 @@
     "nome": "Atlético Palmaflor",
     "pais": "BOL",
     "base": 15,
-    "pos27": 245
+    "pos27": 244
    },
    {
     "nome": "Unión San Felipe",
@@ -5049,31 +5056,31 @@
     "nome": "31 de Octubre",
     "pais": "BOL",
     "base": 20,
-    "pos27": 238
+    "pos27": 237
    },
    {
     "nome": "Unión Magdalena",
     "pais": "COL",
     "base": 20,
-    "pos27": 239
+    "pos27": 237
    },
    {
     "nome": "Defensor Arica",
     "pais": "PER",
     "base": 20,
-    "pos27": 240
+    "pos27": 237
    },
    {
     "nome": "Chaco Petrolero",
     "pais": "BOL",
     "base": 20,
-    "pos27": 241
+    "pos27": 237
    },
    {
     "nome": "Paulista",
     "pais": "BRA",
     "base": 20,
-    "pos27": 242
+    "pos27": 237
    },
    {
     "nome": "Curicó Unido",
@@ -5085,7 +5092,7 @@
     "nome": "Deportivo Maldonado",
     "pais": "URU",
     "base": 15,
-    "pos27": 247,
+    "pos27": 246,
     "app": true
    },
    {
@@ -5098,38 +5105,38 @@
     "nome": "Náutico",
     "pais": "BRA",
     "base": 16,
-    "pos27": 249,
+    "pos27": 248,
     "app": true
    },
    {
     "nome": "Lara FC",
     "pais": "VEN",
     "base": 16,
-    "pos27": 250
+    "pos27": 248
    },
    {
     "nome": "Deportivo Canarias",
     "pais": "VEN",
     "base": 16,
-    "pos27": 251
+    "pos27": 248
    },
    {
     "nome": "Espoli",
     "pais": "ECU",
     "base": 16,
-    "pos27": 252
+    "pos27": 248
    },
    {
     "nome": "Rocha FC",
     "pais": "URU",
     "base": 16,
-    "pos27": 253
+    "pos27": 248
    },
    {
     "nome": "León de Huánuco",
     "pais": "PER",
     "base": 16,
-    "pos27": 254
+    "pos27": 248
    },
    {
     "nome": "Orense",
@@ -5166,7 +5173,7 @@
     "nome": "Colegio San Agustín",
     "pais": "PER",
     "base": 12,
-    "pos27": 258
+    "pos27": 257
    },
    {
     "nome": "Hermanos Colmenárez",
@@ -5197,7 +5204,7 @@
     "nome": "Carlos A. Mannucci",
     "pais": "PER",
     "base": 6,
-    "pos27": 266
+    "pos27": 265
    },
    {
     "nome": "Coronel Bolognesi",
@@ -5209,20 +5216,20 @@
     "nome": "Universitario de La Paz",
     "pais": "BOL",
     "base": 8,
-    "pos27": 262
+    "pos27": 261
    },
    {
     "nome": "Bangu",
     "pais": "BRA",
     "base": 8,
-    "pos27": 263,
+    "pos27": 261,
     "app": true
    },
    {
     "nome": "Cortuluá",
     "pais": "COL",
     "base": 8,
-    "pos27": 264
+    "pos27": 261
    },
    {
     "nome": "Llaneros de Guanare",
@@ -5241,7 +5248,7 @@
     "nome": "D.C. United",
     "pais": null,
     "base": 7.2,
-    "pos27": 269
+    "pos27": 268
    },
    {
     "nome": "Deportivo Santaní",
@@ -5253,7 +5260,7 @@
     "nome": "Independiente FBC",
     "pais": "PAR",
     "base": 3,
-    "pos27": 274
+    "pos27": 273
    },
    {
     "nome": "Club General Díaz",
@@ -5265,25 +5272,25 @@
     "nome": "Rampla Juniors",
     "pais": "URU",
     "base": 1.5,
-    "pos27": 280
+    "pos27": 279
    },
    {
     "nome": "Sport Rosario",
     "pais": "PER",
     "base": 1.5,
-    "pos27": 281
+    "pos27": 279
    },
    {
     "nome": "Jaguares de Córdoba",
     "pais": "COL",
     "base": 1.5,
-    "pos27": 282
+    "pos27": 279
    },
    {
     "nome": "Deportes Temuco",
     "pais": "CHI",
     "base": 1.5,
-    "pos27": 283
+    "pos27": 279
    },
    {
     "nome": "Litoral",
@@ -5295,19 +5302,19 @@
     "nome": "Atlético Chalaco",
     "pais": "PER",
     "base": 4,
-    "pos27": 276
+    "pos27": 275
    },
    {
     "nome": "Atlético Torino",
     "pais": "PER",
     "base": 4,
-    "pos27": 277
+    "pos27": 275
    },
    {
     "nome": "Deportivo Filanbanco",
     "pais": "ECU",
     "base": 4,
-    "pos27": 278
+    "pos27": 275
    },
    {
     "nome": "Fuerza Amarilla",
@@ -5319,31 +5326,31 @@
     "nome": "Patriotas Boyacá",
     "pais": "COL",
     "base": 0,
-    "pos27": 287
+    "pos27": 286
    },
    {
     "nome": "Comerciantes Unidos",
     "pais": "PER",
     "base": 0,
-    "pos27": 288
+    "pos27": 286
    },
    {
     "nome": "Atlético Venezuela",
     "pais": "VEN",
     "base": 0,
-    "pos27": 289
+    "pos27": 286
    },
    {
     "nome": "Club Petrolero",
     "pais": "BOL",
     "base": 0,
-    "pos27": 290
+    "pos27": 286
    },
    {
     "nome": "Estudiantes de Caracas",
     "pais": "VEN",
     "base": 0,
-    "pos27": 291
+    "pos27": 286
    },
    {
     "nome": "Puebla",
@@ -5367,13 +5374,13 @@
     "nome": "Sport Ancash",
     "pais": "PER",
     "base": 2.4,
-    "pos27": 285
+    "pos27": 284
    },
    {
     "nome": "Figueirense",
     "pais": "BRA",
     "base": 0,
-    "pos27": 293,
+    "pos27": 292,
     "app": true
    },
    {
@@ -5432,7 +5439,7 @@
     "nome": "Recoleta",
     "pais": "PAR",
     "base": 272.7,
-    "pos27": 117,
+    "pos27": 116,
     "app": true
    },
    {
@@ -5475,50 +5482,50 @@
      2018,
      2026
     ],
-    "titulos": 97,
+    "titulos": 98,
     "paisAnos": 81,
-    "perda": 2.08,
+    "perda": 2.085,
     "acerto": 0.309,
     "todosIguais": {
-     "perda": 2.712,
+     "perda": 2.711,
      "acerto": 0.062
     },
     "anterior": {
      "modelo": "nível, √pontos e √histórico",
-     "perda": 2.131,
+     "perda": 2.134,
      "acerto": 0.284
     },
-    "comTitulos": 2.095,
+    "comTitulos": 2.1,
     "soTitulos": 2.391,
     "descontos": [
      {
       "desconto": 0.5,
-      "perda": 2.08,
-      "acerto": 0.284
+      "perda": 2.086,
+      "acerto": 0.309
      },
      {
       "desconto": 0.6,
-      "perda": 2.079,
+      "perda": 2.084,
       "acerto": 0.296
      },
      {
       "desconto": 0.7,
-      "perda": 2.08,
+      "perda": 2.085,
       "acerto": 0.309
      },
      {
       "desconto": 0.8,
-      "perda": 2.085,
+      "perda": 2.089,
       "acerto": 0.321
      },
      {
       "desconto": 0.9,
-      "perda": 2.098,
-      "acerto": 0.309
+      "perda": 2.101,
+      "acerto": 0.296
      },
      {
       "desconto": 1,
-      "perda": 2.121,
+      "perda": 2.123,
       "acerto": 0.296
      }
     ],
@@ -5531,51 +5538,51 @@
      "cand": [
       [
        "Boca Juniors",
-       0.2885
+       0.2896
       ],
       [
        "River Plate",
-       0.2397
+       0.2413
       ],
       [
        "Estudiantes",
-       0.1203
+       0.1162
       ],
       [
        "Racing Club",
-       0.0477
+       0.0467
       ],
       [
        "Lanús",
-       0.0468
+       0.0458
       ],
       [
        "Vélez Sarsfield",
-       0.0349
+       0.0344
       ],
       [
        "Independiente",
-       0.0331
+       0.0326
       ],
       [
        "Rosario Central",
-       0.0308
+       0.032
       ],
       [
        "Platense",
-       0.0193
-      ],
-      [
-       "San Lorenzo",
-       0.0186
+       0.0202
       ],
       [
        "Independiente Rivadavia",
-       0.0184
+       0.0187
+      ],
+      [
+       "San Lorenzo",
+       0.0185
       ],
       [
        "Argentinos Juniors",
-       0.0175
+       0.0184
       ],
       [
        "Defensa y Justicia",
@@ -5587,11 +5594,11 @@
       ],
       [
        "Belgrano",
-       0.0078
+       0.0083
       ],
       [
        "Tigre",
-       0.0077
+       0.0078
       ],
       [
        "Huracán",
@@ -5599,34 +5606,34 @@
       ],
       [
        "Central Córdoba",
-       0.0065
+       0.0066
       ],
       [
        "Godoy Cruz",
-       0.0059
+       0.006
       ],
       [
        "Barracas Central",
-       0.0054
+       0.0055
       ],
       [
        "Gimnasia La Plata",
-       0.005
+       0.0051
       ],
       [
        "Unión Santa Fe",
-       0.0044
+       0.0045
       ],
       [
        "Deportivo Riestra",
-       0.0041
+       0.0042
       ],
       [
        "Instituto",
-       0.0028
+       0.0029
       ]
      ],
-     "outro": 0.0081
+     "outro": 0.008
     },
     {
      "pais": "BOL",
@@ -5634,47 +5641,47 @@
      "cand": [
       [
        "Bolívar",
-       0.3851
+       0.3867
       ],
       [
        "The Strongest",
-       0.1387
+       0.1376
       ],
       [
        "Always Ready",
-       0.0738
+       0.076
       ],
       [
        "Oriente Petrolero",
-       0.0454
+       0.0447
       ],
       [
        "Jorge Wilstermann",
-       0.0408
+       0.0402
       ],
       [
        "Nacional Potosí",
-       0.0401
+       0.0396
       ],
       [
        "Real Potosí",
-       0.0336
+       0.0341
       ],
       [
        "Blooming",
-       0.0317
+       0.0314
       ],
       [
        "San Antonio Bulo Bulo",
-       0.0275
+       0.0272
       ],
       [
        "Guabirá",
-       0.0242
+       0.024
       ],
       [
        "Aurora",
-       0.0216
+       0.0215
       ],
       [
        "Club San José",
@@ -5686,7 +5693,7 @@
       ],
       [
        "Gualberto Villarroel SJ",
-       0.0203
+       0.0202
       ],
       [
        "Real Tomayapo",
@@ -5697,7 +5704,7 @@
        0.0145
       ]
      ],
-     "outro": 0.0444
+     "outro": 0.044
     },
     {
      "pais": "CHI",
@@ -5705,59 +5712,59 @@
      "cand": [
       [
        "Colo-Colo",
-       0.2463
-      ],
-      [
-       "Universidad Católica",
-       0.1647
+       0.247
       ],
       [
        "Universidad de Chile",
-       0.158
+       0.1596
+      ],
+      [
+       "Universidad Católica-CHI",
+       0.1577
       ],
       [
        "Coquimbo Unido",
-       0.0852
+       0.0844
       ],
       [
        "Palestino",
-       0.0493
+       0.048
       ],
       [
        "Unión Española",
-       0.0369
-      ],
-      [
-       "O'Higgins",
-       0.0326
-      ],
-      [
-       "Audax Italiano",
-       0.0285
-      ],
-      [
-       "Ñublense",
-       0.0275
-      ],
-      [
-       "Huachipato",
-       0.0267
+       0.0361
       ],
       [
        "Everton de Viña del Mar",
-       0.0249
+       0.0357
+      ],
+      [
+       "O'Higgins",
+       0.032
+      ],
+      [
+       "Audax Italiano",
+       0.028
+      ],
+      [
+       "Ñublense",
+       0.027
+      ],
+      [
+       "Huachipato",
+       0.0262
       ],
       [
        "Unión La Calera",
-       0.0204
+       0.0202
       ],
       [
        "Deportes Iquique",
-       0.0183
+       0.0181
       ],
       [
        "Cobresal",
-       0.0178
+       0.0177
       ],
       [
        "Deportes La Serena",
@@ -5768,66 +5775,66 @@
        0.013
       ]
      ],
-     "outro": 0.0369
+     "outro": 0.0363
     },
     {
      "pais": "COL",
      "titulos": 2,
      "cand": [
       [
-       "Atlético Nacional",
-       0.1855
+       "América de Cali",
+       0.2011
       ],
       [
-       "América de Cali",
-       0.148
+       "Atlético Nacional",
+       0.1772
       ],
       [
        "Independiente Santa Fe",
-       0.1303
+       0.1199
       ],
       [
        "Junior",
-       0.1063
+       0.1054
       ],
       [
        "Independiente Medellín",
-       0.0811
+       0.0766
       ],
       [
        "Deportivo Cali",
-       0.0669
+       0.0634
       ],
       [
        "Once Caldas",
-       0.0594
+       0.0564
       ],
       [
        "Millonarios",
-       0.0496
+       0.0471
       ],
       [
        "Deportes Tolima",
-       0.0482
+       0.0458
       ],
       [
        "Bucaramanga",
-       0.0452
+       0.0304
       ],
       [
        "Deportivo Pereira",
-       0.0214
+       0.0206
       ],
       [
        "Alianza",
-       0.014
+       0.0136
       ],
       [
        "Águilas Doradas",
-       0.0116
+       0.0113
       ]
      ],
-     "outro": 0.0325
+     "outro": 0.0312
     },
     {
      "pais": "ECU",
@@ -5835,66 +5842,66 @@
      "cand": [
       [
        "LDU Quito",
-       0.3188
+       0.3089
       ],
       [
        "Independiente del Valle",
-       0.2424
+       0.2485
       ],
       [
        "Barcelona-ECU",
-       0.1262
+       0.124
       ],
       [
        "Universidad Católica-ECU",
-       0.0536
+       0.0547
       ],
       [
        "Emelec",
-       0.0433
+       0.0432
       ],
       [
        "Macará",
-       0.0377
+       0.0398
       ],
       [
        "El Nacional",
-       0.0283
+       0.0284
       ],
       [
        "Aucas",
-       0.0263
+       0.0272
       ],
       [
        "Deportivo Cuenca",
-       0.02
+       0.0202
       ],
       [
        "Mushuc Runa",
-       0.0194
+       0.0196
       ],
       [
        "Delfín",
-       0.0152
+       0.0154
       ],
       [
        "Libertad-ECU",
-       0.0121
+       0.0123
       ],
       [
        "Guayaquil City",
-       0.0107
+       0.0109
       ],
       [
        "Orense",
-       0.0094
+       0.0096
       ],
       [
        "Técnico Universitario",
-       0.0092
+       0.0095
       ]
      ],
-     "outro": 0.0274
+     "outro": 0.0278
     },
     {
      "pais": "PAR",
@@ -5902,46 +5909,46 @@
      "cand": [
       [
        "Olimpia",
-       0.3553
+       0.3602
       ],
       [
        "Cerro Porteño",
-       0.2205
+       0.2138
       ],
       [
        "Libertad",
-       0.1901
+       0.1893
       ],
       [
        "Guaraní-PAR",
-       0.059
+       0.0584
       ],
       [
        "Recoleta",
-       0.0397
+       0.0405
       ],
       [
        "Nacional-PAR",
-       0.0371
+       0.039
       ],
       [
        "Sportivo Ameliano",
-       0.0237
+       0.0238
       ],
       [
        "Sportivo Luqueño",
-       0.0173
+       0.0174
       ],
       [
        "Sportivo Trinidense",
-       0.0172
+       0.0174
       ],
       [
        "2 de Mayo",
-       0.0106
+       0.0108
       ]
      ],
-     "outro": 0.0295
+     "outro": 0.0294
     },
     {
      "pais": "PER",
@@ -5949,39 +5956,39 @@
      "cand": [
       [
        "Universitario",
-       0.255
-      ],
-      [
-       "Sporting Cristal",
-       0.1604
+       0.2586
       ],
       [
        "Alianza Lima",
-       0.157
+       0.1605
+      ],
+      [
+       "Sporting Cristal",
+       0.1555
       ],
       [
        "Cienciano",
-       0.0963
+       0.0941
       ],
       [
        "Melgar",
-       0.0871
+       0.0874
       ],
       [
        "Cusco FC",
-       0.0372
+       0.0369
       ],
       [
        "Sport Huancayo",
-       0.034
+       0.0346
       ],
       [
        "Deportivo Garcilaso",
-       0.0294
+       0.0292
       ],
       [
        "Universidad César Vallejo",
-       0.0229
+       0.0228
       ],
       [
        "Alianza Atlético",
@@ -5993,14 +6000,14 @@
       ],
       [
        "Deportivo Binacional",
-       0.0158
+       0.0159
       ],
       [
        "ADT",
-       0.0149
+       0.015
       ]
      ],
-     "outro": 0.0459
+     "outro": 0.0454
     },
     {
      "pais": "URU",
@@ -6008,58 +6015,58 @@
      "cand": [
       [
        "Peñarol",
-       0.4207
+       0.4241
       ],
       [
        "Nacional-URU",
-       0.3636
+       0.3573
       ],
       [
        "Montevideo City Torque",
-       0.0547
+       0.0553
       ],
       [
        "Liverpool",
-       0.0216
+       0.0228
       ],
       [
        "Racing-URU",
-       0.0185
+       0.0186
       ],
       [
        "Defensor Sporting Club",
-       0.0173
+       0.0174
       ],
       [
        "Montevideo Wanderers",
-       0.0169
+       0.017
       ],
       [
        "Danubio",
-       0.0148
+       0.0149
       ],
       [
        "Boston River",
-       0.0131
+       0.0132
       ],
       [
        "Juventud de Las Piedras",
-       0.012
+       0.0122
       ],
       [
        "Cerro Largo",
-       0.0117
+       0.0118
       ],
       [
        "Deportivo Maldonado",
-       0.0083
+       0.0084
       ],
       [
        "Albion",
-       0.007
+       0.0071
       ]
      ],
-     "outro": 0.0198
+     "outro": 0.0199
     },
     {
      "pais": "VEN",
@@ -6067,43 +6074,43 @@
      "cand": [
       [
        "Deportivo Táchira",
-       0.1589
-      ],
-      [
-       "Caracas FC",
-       0.1057
-      ],
-      [
-       "Deportivo La Guaira",
-       0.1024
+       0.1587
       ],
       [
        "Carabobo",
-       0.1023
+       0.1058
+      ],
+      [
+       "Caracas FC",
+       0.1036
+      ],
+      [
+       "Deportivo La Guaira",
+       0.103
       ],
       [
        "Universidad Central",
-       0.0855
-      ],
-      [
-       "Academia Puerto Cabello",
-       0.078
+       0.0841
       ],
       [
        "Metropolitanos",
-       0.074
+       0.0769
+      ],
+      [
+       "Academia Puerto Cabello",
+       0.0769
       ],
       [
        "Portuguesa-VEN",
-       0.0633
+       0.0626
       ],
       [
        "Estudiantes de Mérida",
-       0.0578
+       0.0572
       ],
       [
        "Monagas",
-       0.038
+       0.0378
       ],
       [
        "Zamora FC",
@@ -6114,7 +6121,7 @@
        0.0289
       ]
      ],
-     "outro": 0.0757
+     "outro": 0.075
     }
    ]
   }

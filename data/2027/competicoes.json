@@ -2000,13 +2000,12 @@
      ]
     }
    ],
-   "projetada": "Participantes pelo que a imprensa de cada país publicou até 13/12/2026 e sorteios simulados; as listas da Conmebol e o sorteio das fases prévias saem em 17/12.",
    "premissas": [
-    "Brasileiros: Palmeiras, Flamengo, Cruzeiro, Fluminense, Bahia e Grêmio nos grupos; Athletico-PR e Santos na Fase 2. Estrangeiros: os classificados segundo a imprensa de cada país até 13/12, 43 dos 47 com nome. Faltam o campeão colombiano do 2º semestre (grupos) e três vagas da Fase 2: a 4ª da Colômbia, a 3ª do Equador e a 4ª do Chile.",
-    "Clube estrangeiro vale pelo país e pela altitude da casa, não pela campanha: é o que passou no backtest. Todos os clubes de um país têm a mesma força.",
-    "Sorteios a cada simulação, com os potes prováveis: nos grupos, o Palmeiras (campeão de 2026) e os sete mais bem colocados no ranking da Conmebol formam o pote 1, os oito seguintes o pote 2 e assim por diante; quem vem da Fase 3 fecha o pote 4. Nas Fases 1 e 2, a metade mais bem colocada é cabeça de chave e decide em casa. O ranking de 2027 ainda não foi publicado: vale a projeção não oficial de 12/12/2026, a mesma que a imprensa usa (Grêmio no pote 2, atrás de Independiente del Valle e Olimpia). Depois do 50º, a ordem é a dos potes que a imprensa montou; quem não aparece nela entra atrás, em ordem sorteada.",
+    "Participantes fechados em 16/12/2026. Brasileiros: Palmeiras, Flamengo, Cruzeiro, Fluminense, Bahia e Grêmio nos grupos; Athletico-PR e Santos na Fase 2.",
+    "Clube estrangeiro não tem a campanha nacional medida: vale pelo país, pelos pontos que fez nas copas da Conmebol e pela altitude da casa.",
+    "Fases 1, 2 e 3: a chave e os mandos do sorteio da Conmebol de 17/12/2026. Nas Fases 1 e 2 decide em casa quem era cabeça de chave; na Fase 3, o mais bem colocado no ranking da Conmebol. Os grupos saem em 17/03/2027: até lá cada temporada sorteia os seus, com os potes prováveis do ranking oficial de 2027: o Palmeiras (campeão de 2026) e os sete mais bem colocados no pote 1, os oito seguintes no pote 2 e assim por diante; quem vem da Fase 3 fecha o pote 4.",
     "Final em jogo único e campo neutro, sem altitude. Empate em mata-mata vai aos pênaltis, 50% para cada lado.",
-    "Datas-base do calendário da CBF de 2027; a da Fase 1, que não tem brasileiro, é aproximada."
+    "Datas-base do calendário da CBF de 2027; as da Fase 1, que não tem brasileiro, são as da Conmebol (3 e 10 de fevereiro). Cada jogo pode cair de terça a quinta da mesma semana."
    ],
    "ano": 2027,
    "gols": {
@@ -2400,9 +2399,9 @@
      "Independiente Rivadavia",
      "The Strongest",
      "Coquimbo Unido",
-     "Chile, 4ª vaga",
+     "Everton de Viña del Mar",
      "Atlético Nacional",
-     "Colômbia, 4ª vaga",
+     "América de Cali",
      "Aucas",
      "Libertad",
      "Sport Huancayo",
@@ -2427,7 +2426,7 @@
      "Colo-Colo",
      "Universidad de Chile",
      "Junior",
-     "Colômbia, campeão do 2º semestre",
+     "Independiente Santa Fe",
      "Independiente del Valle",
      "Macará",
      "Olimpia",
@@ -2440,14 +2439,95 @@
      "Carabobo"
     ]
    },
+   "chave": {
+    "sorteadaEm": "2026-12-17",
+    "sorteioDosGrupos": "2027-03-17",
+    "fase1": [
+     {
+      "id": "E1",
+      "ida": "Real Potosí",
+      "decide": "Melgar"
+     },
+     {
+      "id": "E2",
+      "ida": "Deportivo La Guaira",
+      "decide": "Nacional-URU"
+     },
+     {
+      "id": "E3",
+      "ida": "Recoleta",
+      "decide": "Universidad Católica-ECU"
+     }
+    ],
+    "fase2": [
+     {
+      "id": "C1",
+      "ida": "Coquimbo Unido",
+      "decide": "América de Cali"
+     },
+     {
+      "id": "C2",
+      "ida": "E1",
+      "decide": "Athletico-PR"
+     },
+     {
+      "id": "C3",
+      "ida": "E2",
+      "decide": "Deportivo Táchira"
+     },
+     {
+      "id": "C4",
+      "ida": "Aucas",
+      "decide": "Montevideo City Torque"
+     },
+     {
+      "id": "C5",
+      "ida": "E3",
+      "decide": "Libertad"
+     },
+     {
+      "id": "C6",
+      "ida": "Independiente Rivadavia",
+      "decide": "The Strongest"
+     },
+     {
+      "id": "C7",
+      "ida": "Sport Huancayo",
+      "decide": "Atlético Nacional"
+     },
+     {
+      "id": "C8",
+      "ida": "Everton de Viña del Mar",
+      "decide": "Santos"
+     }
+    ],
+    "fase3": [
+     [
+      "C1",
+      "C8"
+     ],
+     [
+      "C2",
+      "C7"
+     ],
+     [
+      "C3",
+      "C6"
+     ],
+     [
+      "C4",
+      "C5"
+     ]
+    ]
+   },
    "potes": {
-    "fonte": "ranking de 2027 refeito dos jogos",
+    "fonte": "ranking oficial da Conmebol de 2027",
     "publicadoEm": "2026-12-14",
     "campeao": "Palmeiras",
     "ordem": {
      "Real Potosí": 206,
      "Universidad Católica-ECU": 65,
-     "Recoleta": 117,
+     "Recoleta": 116,
      "Melgar": 57,
      "Nacional-URU": 10,
      "Deportivo La Guaira": 90,
@@ -2456,9 +2536,9 @@
      "Independiente Rivadavia": 69,
      "The Strongest": 46,
      "Coquimbo Unido": 61,
-     "Chile, 4ª vaga": 31,
+     "Everton de Viña del Mar": 128,
      "Atlético Nacional": 30,
-     "Colômbia, 4ª vaga": 33,
+     "América de Cali": 33,
      "Aucas": 114,
      "Libertad": 23,
      "Sport Huancayo": 161,
@@ -2481,7 +2561,7 @@
      "Colo-Colo": 26,
      "Universidad de Chile": 42,
      "Junior": 36,
-     "Colômbia, campeão do 2º semestre": 45,
+     "Independiente Santa Fe": 45,
      "Independiente del Valle": 13,
      "Macará": 104,
      "Olimpia": 14,
@@ -2506,9 +2586,9 @@
     "Independiente Rivadavia",
     "The Strongest",
     "Coquimbo Unido",
-    "Chile, 4ª vaga",
+    "Everton de Viña del Mar",
     "Atlético Nacional",
-    "Colômbia, 4ª vaga",
+    "América de Cali",
     "Aucas",
     "Libertad",
     "Sport Huancayo",
@@ -2531,7 +2611,7 @@
     "Colo-Colo",
     "Universidad de Chile",
     "Junior",
-    "Colômbia, campeão do 2º semestre",
+    "Independiente Santa Fe",
     "Independiente del Valle",
     "Macará",
     "Olimpia",
@@ -2543,7 +2623,136 @@
     "Metropolitanos",
     "Carabobo"
    ],
-   "tabela": null
+   "tabela": [
+    {
+     "casa": "Real Potosí",
+     "fora": "Melgar",
+     "rodada": 1,
+     "data": "2027-02-03",
+     "fase": "fase1",
+     "nome": "Fase 1, ida"
+    },
+    {
+     "casa": "Deportivo La Guaira",
+     "fora": "Nacional-URU",
+     "rodada": 1,
+     "data": "2027-02-03",
+     "fase": "fase1",
+     "nome": "Fase 1, ida"
+    },
+    {
+     "casa": "Recoleta",
+     "fora": "Universidad Católica-ECU",
+     "rodada": 1,
+     "data": "2027-02-03",
+     "fase": "fase1",
+     "nome": "Fase 1, ida"
+    },
+    {
+     "casa": "Melgar",
+     "fora": "Real Potosí",
+     "rodada": 2,
+     "data": "2027-02-10",
+     "fase": "fase1",
+     "nome": "Fase 1, volta"
+    },
+    {
+     "casa": "Nacional-URU",
+     "fora": "Deportivo La Guaira",
+     "rodada": 2,
+     "data": "2027-02-10",
+     "fase": "fase1",
+     "nome": "Fase 1, volta"
+    },
+    {
+     "casa": "Universidad Católica-ECU",
+     "fora": "Recoleta",
+     "rodada": 2,
+     "data": "2027-02-10",
+     "fase": "fase1",
+     "nome": "Fase 1, volta"
+    },
+    {
+     "casa": "Coquimbo Unido",
+     "fora": "América de Cali",
+     "rodada": 3,
+     "data": "2027-02-17",
+     "fase": "fase2",
+     "nome": "Fase 2, ida"
+    },
+    {
+     "casa": "Aucas",
+     "fora": "Montevideo City Torque",
+     "rodada": 3,
+     "data": "2027-02-17",
+     "fase": "fase2",
+     "nome": "Fase 2, ida"
+    },
+    {
+     "casa": "Independiente Rivadavia",
+     "fora": "The Strongest",
+     "rodada": 3,
+     "data": "2027-02-17",
+     "fase": "fase2",
+     "nome": "Fase 2, ida"
+    },
+    {
+     "casa": "Sport Huancayo",
+     "fora": "Atlético Nacional",
+     "rodada": 3,
+     "data": "2027-02-17",
+     "fase": "fase2",
+     "nome": "Fase 2, ida"
+    },
+    {
+     "casa": "Everton de Viña del Mar",
+     "fora": "Santos",
+     "rodada": 3,
+     "data": "2027-02-17",
+     "fase": "fase2",
+     "nome": "Fase 2, ida"
+    },
+    {
+     "casa": "América de Cali",
+     "fora": "Coquimbo Unido",
+     "rodada": 4,
+     "data": "2027-02-24",
+     "fase": "fase2",
+     "nome": "Fase 2, volta"
+    },
+    {
+     "casa": "Montevideo City Torque",
+     "fora": "Aucas",
+     "rodada": 4,
+     "data": "2027-02-24",
+     "fase": "fase2",
+     "nome": "Fase 2, volta"
+    },
+    {
+     "casa": "The Strongest",
+     "fora": "Independiente Rivadavia",
+     "rodada": 4,
+     "data": "2027-02-24",
+     "fase": "fase2",
+     "nome": "Fase 2, volta"
+    },
+    {
+     "casa": "Atlético Nacional",
+     "fora": "Sport Huancayo",
+     "rodada": 4,
+     "data": "2027-02-24",
+     "fase": "fase2",
+     "nome": "Fase 2, volta"
+    },
+    {
+     "casa": "Santos",
+     "fora": "Everton de Viña del Mar",
+     "rodada": 4,
+     "data": "2027-02-24",
+     "fase": "fase2",
+     "nome": "Fase 2, volta"
+    }
+   ]
   },
   {
    "id": "SULA",
@@ -2640,11 +2849,10 @@
      ]
     }
    ],
-   "projetada": "Participantes pelo que a imprensa de cada país publicou até 13/12/2026 e sorteios simulados; as listas da Conmebol e o sorteio das fases prévias saem em 17/12.",
    "premissas": [
-    "Brasileiros nos grupos: Red Bull Bragantino, Vasco, Atlético-MG, São Paulo, Corinthians e Coritiba. Os outros oito países jogam a Fase 1 entre si, em ida e volta (até 2026 era jogo único); 29 dos 32 já têm nome, e faltam uma vaga do Chile, uma da Colômbia e uma do Equador.",
+    "Participantes fechados em 16/12/2026. Brasileiros nos grupos: Red Bull Bragantino, Vasco, Atlético-MG, São Paulo, Corinthians e Coritiba. Os outros oito países jogam a Fase 1 entre si, em ida e volta (até 2026 era jogo único), com os confrontos e mandos do sorteio da Conmebol de 17/12/2026.",
     "Quem cai da Libertadores entra aqui: os quatro eliminados da Fase 3 vão aos grupos e os oito terceiros de grupo enfrentam os vices no playoff. A Libertadores é simulada junto para dizer quem desce; por isso todo clube dela aparece na lista.",
-    "Clube estrangeiro vale pelo país e pela altitude da casa. Sorteios a cada simulação, com os potes prováveis: os 28 que chegam aos grupos pela própria Sul-Americana entram em ordem do ranking da Conmebol (projeção não oficial do de 2027, de 12/12/2026), oito por pote, e os quatro que descem da Fase 3 da Libertadores fecham o pote 4. Vaga sem nome e clube fora dos 50 primeiros entram atrás dos outros, em ordem sorteada. Sem repetir país nos grupos (quem vem da Libertadores é isento). Na Fase 1 e no playoff, quem decide em casa sai de sorteio.",
+    "Clube estrangeiro vale pelo país, pelos pontos que fez nas copas da Conmebol e pela altitude da casa. Os grupos saem em 17/03/2027: até lá cada temporada sorteia os seus, com os potes prováveis: os 28 que chegam pela própria Sul-Americana entram em ordem do ranking oficial da Conmebol de 2027, oito por pote, e os quatro que descem da Fase 3 da Libertadores fecham o pote 4. Clube que nunca pontuou entra atrás dos outros, em ordem sorteada. Sem repetir país nos grupos (quem vem da Libertadores é isento). No playoff, quem decide em casa sai de sorteio.",
     "Final em jogo único e campo neutro (20/11, em Santa Cruz de la Sierra). Datas-base do calendário da CBF de 2027; as da Fase 1, que não tem brasileiro, são as da Conmebol (2 a 4 e 9 a 11 de março)."
    ],
    "ano": 2027,
@@ -3035,13 +3243,13 @@
       "Deportes La Serena",
       "Deportes Limache",
       "Ñublense",
-      "Chile, 4ª vaga da Sul-Americana"
+      "Universidad Católica-CHI"
      ],
      "COL": [
       "Independiente Medellín",
       "Once Caldas",
       "Deportivo Cali",
-      "Colômbia, 4ª vaga da Sul-Americana"
+      "Bucaramanga"
      ],
      "ECU": [
       "Libertad-ECU",
@@ -3089,8 +3297,78 @@
      "Barracas Central"
     ]
    },
+   "chave": {
+    "sorteadaEm": "2026-12-17",
+    "sorteioDosGrupos": "2027-03-17",
+    "fase1": [
+     {
+      "ida": "Nacional Potosí",
+      "decide": "Aurora"
+     },
+     {
+      "ida": "Guabirá",
+      "decide": "Oriente Petrolero"
+     },
+     {
+      "ida": "Universidad Católica-CHI",
+      "decide": "Deportes La Serena"
+     },
+     {
+      "ida": "Ñublense",
+      "decide": "Deportes Limache"
+     },
+     {
+      "ida": "Independiente Medellín",
+      "decide": "Once Caldas"
+     },
+     {
+      "ida": "Deportivo Cali",
+      "decide": "Bucaramanga"
+     },
+     {
+      "ida": "Libertad-ECU",
+      "decide": "LDU Quito"
+     },
+     {
+      "ida": "Guayaquil City",
+      "decide": "Barcelona-ECU"
+     },
+     {
+      "ida": "Guaraní-PAR",
+      "decide": "Cerro Porteño"
+     },
+     {
+      "ida": "Sportivo Ameliano",
+      "decide": "Sportivo Trinidense"
+     },
+     {
+      "ida": "Cienciano",
+      "decide": "Sporting Cristal"
+     },
+     {
+      "ida": "Cusco FC",
+      "decide": "Deportivo Garcilaso"
+     },
+     {
+      "ida": "Montevideo Wanderers",
+      "decide": "Deportivo Maldonado"
+     },
+     {
+      "ida": "Albion",
+      "decide": "Racing-URU"
+     },
+     {
+      "ida": "Universidad Central",
+      "decide": "Portuguesa-VEN"
+     },
+     {
+      "ida": "Estudiantes de Mérida",
+      "decide": "Academia Puerto Cabello"
+     }
+    ]
+   },
    "potes": {
-    "fonte": "ranking de 2027 refeito dos jogos",
+    "fonte": "ranking oficial da Conmebol de 2027",
     "publicadoEm": "2026-12-14",
     "ordem": {
      "Red Bull Bragantino": 39,
@@ -3109,9 +3387,11 @@
      "Aurora": 216,
      "Guabirá": 177,
      "Ñublense": 112,
+     "Universidad Católica-CHI": 31,
      "Independiente Medellín": 43,
      "Once Caldas": 60,
      "Deportivo Cali": 55,
+     "Bucaramanga": 95,
      "Libertad-ECU": 255,
      "Guayaquil City": 265,
      "Barcelona-ECU": 28,
@@ -3122,10 +3402,10 @@
      "Sportivo Ameliano": 111,
      "Deportivo Garcilaso": 142,
      "Sporting Cristal": 34,
-     "Cusco FC": 123,
+     "Cusco FC": 124,
      "Cienciano": 58,
      "Racing-URU": 93,
-     "Deportivo Maldonado": 247,
+     "Deportivo Maldonado": 246,
      "Montevideo Wanderers": 110,
      "Academia Puerto Cabello": 92,
      "Portuguesa-VEN": 129,
@@ -3133,7 +3413,7 @@
      "Estudiantes de Mérida": 115,
      "Real Potosí": 206,
      "Universidad Católica-ECU": 65,
-     "Recoleta": 117,
+     "Recoleta": 116,
      "Melgar": 57,
      "Nacional-URU": 10,
      "Deportivo La Guaira": 90,
@@ -3142,9 +3422,9 @@
      "Independiente Rivadavia": 69,
      "The Strongest": 46,
      "Coquimbo Unido": 61,
-     "Chile, 4ª vaga": 31,
+     "Everton de Viña del Mar": 128,
      "Atlético Nacional": 30,
-     "Colômbia, 4ª vaga": 33,
+     "América de Cali": 33,
      "Aucas": 114,
      "Libertad": 23,
      "Sport Huancayo": 161,
@@ -3167,7 +3447,7 @@
      "Colo-Colo": 26,
      "Universidad de Chile": 42,
      "Junior": 36,
-     "Colômbia, campeão do 2º semestre": 45,
+     "Independiente Santa Fe": 45,
      "Independiente del Valle": 13,
      "Macará": 104,
      "Olimpia": 14,
@@ -3200,11 +3480,11 @@
     "Deportes La Serena",
     "Deportes Limache",
     "Ñublense",
-    "Chile, 4ª vaga da Sul-Americana",
+    "Universidad Católica-CHI",
     "Independiente Medellín",
     "Once Caldas",
     "Deportivo Cali",
-    "Colômbia, 4ª vaga da Sul-Americana",
+    "Bucaramanga",
     "Libertad-ECU",
     "Guayaquil City",
     "Barcelona-ECU",
@@ -3236,9 +3516,9 @@
     "Independiente Rivadavia",
     "The Strongest",
     "Coquimbo Unido",
-    "Chile, 4ª vaga",
+    "Everton de Viña del Mar",
     "Atlético Nacional",
-    "Colômbia, 4ª vaga",
+    "América de Cali",
     "Aucas",
     "Libertad",
     "Sport Huancayo",
@@ -3261,7 +3541,7 @@
     "Colo-Colo",
     "Universidad de Chile",
     "Junior",
-    "Colômbia, campeão do 2º semestre",
+    "Independiente Santa Fe",
     "Independiente del Valle",
     "Macará",
     "Olimpia",
@@ -3273,7 +3553,264 @@
     "Metropolitanos",
     "Carabobo"
    ],
-   "tabela": null
+   "tabela": [
+    {
+     "casa": "Nacional Potosí",
+     "fora": "Aurora",
+     "rodada": 1,
+     "data": "2027-03-03",
+     "fase": "fase1",
+     "nome": "Fase 1, ida"
+    },
+    {
+     "casa": "Guabirá",
+     "fora": "Oriente Petrolero",
+     "rodada": 1,
+     "data": "2027-03-03",
+     "fase": "fase1",
+     "nome": "Fase 1, ida"
+    },
+    {
+     "casa": "Universidad Católica-CHI",
+     "fora": "Deportes La Serena",
+     "rodada": 1,
+     "data": "2027-03-03",
+     "fase": "fase1",
+     "nome": "Fase 1, ida"
+    },
+    {
+     "casa": "Ñublense",
+     "fora": "Deportes Limache",
+     "rodada": 1,
+     "data": "2027-03-03",
+     "fase": "fase1",
+     "nome": "Fase 1, ida"
+    },
+    {
+     "casa": "Independiente Medellín",
+     "fora": "Once Caldas",
+     "rodada": 1,
+     "data": "2027-03-03",
+     "fase": "fase1",
+     "nome": "Fase 1, ida"
+    },
+    {
+     "casa": "Deportivo Cali",
+     "fora": "Bucaramanga",
+     "rodada": 1,
+     "data": "2027-03-03",
+     "fase": "fase1",
+     "nome": "Fase 1, ida"
+    },
+    {
+     "casa": "Libertad-ECU",
+     "fora": "LDU Quito",
+     "rodada": 1,
+     "data": "2027-03-03",
+     "fase": "fase1",
+     "nome": "Fase 1, ida"
+    },
+    {
+     "casa": "Guayaquil City",
+     "fora": "Barcelona-ECU",
+     "rodada": 1,
+     "data": "2027-03-03",
+     "fase": "fase1",
+     "nome": "Fase 1, ida"
+    },
+    {
+     "casa": "Guaraní-PAR",
+     "fora": "Cerro Porteño",
+     "rodada": 1,
+     "data": "2027-03-03",
+     "fase": "fase1",
+     "nome": "Fase 1, ida"
+    },
+    {
+     "casa": "Sportivo Ameliano",
+     "fora": "Sportivo Trinidense",
+     "rodada": 1,
+     "data": "2027-03-03",
+     "fase": "fase1",
+     "nome": "Fase 1, ida"
+    },
+    {
+     "casa": "Cienciano",
+     "fora": "Sporting Cristal",
+     "rodada": 1,
+     "data": "2027-03-03",
+     "fase": "fase1",
+     "nome": "Fase 1, ida"
+    },
+    {
+     "casa": "Cusco FC",
+     "fora": "Deportivo Garcilaso",
+     "rodada": 1,
+     "data": "2027-03-03",
+     "fase": "fase1",
+     "nome": "Fase 1, ida"
+    },
+    {
+     "casa": "Montevideo Wanderers",
+     "fora": "Deportivo Maldonado",
+     "rodada": 1,
+     "data": "2027-03-03",
+     "fase": "fase1",
+     "nome": "Fase 1, ida"
+    },
+    {
+     "casa": "Albion",
+     "fora": "Racing-URU",
+     "rodada": 1,
+     "data": "2027-03-03",
+     "fase": "fase1",
+     "nome": "Fase 1, ida"
+    },
+    {
+     "casa": "Universidad Central",
+     "fora": "Portuguesa-VEN",
+     "rodada": 1,
+     "data": "2027-03-03",
+     "fase": "fase1",
+     "nome": "Fase 1, ida"
+    },
+    {
+     "casa": "Estudiantes de Mérida",
+     "fora": "Academia Puerto Cabello",
+     "rodada": 1,
+     "data": "2027-03-03",
+     "fase": "fase1",
+     "nome": "Fase 1, ida"
+    },
+    {
+     "casa": "Aurora",
+     "fora": "Nacional Potosí",
+     "rodada": 2,
+     "data": "2027-03-10",
+     "fase": "fase1",
+     "nome": "Fase 1, volta"
+    },
+    {
+     "casa": "Oriente Petrolero",
+     "fora": "Guabirá",
+     "rodada": 2,
+     "data": "2027-03-10",
+     "fase": "fase1",
+     "nome": "Fase 1, volta"
+    },
+    {
+     "casa": "Deportes La Serena",
+     "fora": "Universidad Católica-CHI",
+     "rodada": 2,
+     "data": "2027-03-10",
+     "fase": "fase1",
+     "nome": "Fase 1, volta"
+    },
+    {
+     "casa": "Deportes Limache",
+     "fora": "Ñublense",
+     "rodada": 2,
+     "data": "2027-03-10",
+     "fase": "fase1",
+     "nome": "Fase 1, volta"
+    },
+    {
+     "casa": "Once Caldas",
+     "fora": "Independiente Medellín",
+     "rodada": 2,
+     "data": "2027-03-10",
+     "fase": "fase1",
+     "nome": "Fase 1, volta"
+    },
+    {
+     "casa": "Bucaramanga",
+     "fora": "Deportivo Cali",
+     "rodada": 2,
+     "data": "2027-03-10",
+     "fase": "fase1",
+     "nome": "Fase 1, volta"
+    },
+    {
+     "casa": "LDU Quito",
+     "fora": "Libertad-ECU",
+     "rodada": 2,
+     "data": "2027-03-10",
+     "fase": "fase1",
+     "nome": "Fase 1, volta"
+    },
+    {
+     "casa": "Barcelona-ECU",
+     "fora": "Guayaquil City",
+     "rodada": 2,
+     "data": "2027-03-10",
+     "fase": "fase1",
+     "nome": "Fase 1, volta"
+    },
+    {
+     "casa": "Cerro Porteño",
+     "fora": "Guaraní-PAR",
+     "rodada": 2,
+     "data": "2027-03-10",
+     "fase": "fase1",
+     "nome": "Fase 1, volta"
+    },
+    {
+     "casa": "Sportivo Trinidense",
+     "fora": "Sportivo Ameliano",
+     "rodada": 2,
+     "data": "2027-03-10",
+     "fase": "fase1",
+     "nome": "Fase 1, volta"
+    },
+    {
+     "casa": "Sporting Cristal",
+     "fora": "Cienciano",
+     "rodada": 2,
+     "data": "2027-03-10",
+     "fase": "fase1",
+     "nome": "Fase 1, volta"
+    },
+    {
+     "casa": "Deportivo Garcilaso",
+     "fora": "Cusco FC",
+     "rodada": 2,
+     "data": "2027-03-10",
+     "fase": "fase1",
+     "nome": "Fase 1, volta"
+    },
+    {
+     "casa": "Deportivo Maldonado",
+     "fora": "Montevideo Wanderers",
+     "rodada": 2,
+     "data": "2027-03-10",
+     "fase": "fase1",
+     "nome": "Fase 1, volta"
+    },
+    {
+     "casa": "Racing-URU",
+     "fora": "Albion",
+     "rodada": 2,
+     "data": "2027-03-10",
+     "fase": "fase1",
+     "nome": "Fase 1, volta"
+    },
+    {
+     "casa": "Portuguesa-VEN",
+     "fora": "Universidad Central",
+     "rodada": 2,
+     "data": "2027-03-10",
+     "fase": "fase1",
+     "nome": "Fase 1, volta"
+    },
+    {
+     "casa": "Academia Puerto Cabello",
+     "fora": "Estudiantes de Mérida",
+     "rodada": 2,
+     "data": "2027-03-10",
+     "fase": "fase1",
+     "nome": "Fase 1, volta"
+    }
+   ]
   },
   {
    "id": "SUPER",

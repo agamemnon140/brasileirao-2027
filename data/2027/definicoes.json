@@ -114,13 +114,12 @@
         { "id": "semi", "nome": "Semifinal", "jogos": "idaVolta", "datas": ["2027-10-20", "2027-10-27"] },
         { "id": "final", "nome": "Final", "jogos": "neutro", "datas": ["2027-11-27"] }
       ],
-      "projetada": "Participantes pelo que a imprensa de cada país publicou até 13/12/2026 e sorteios simulados; as listas da Conmebol e o sorteio das fases prévias saem em 17/12.",
       "premissas": [
-        "Brasileiros: Palmeiras, Flamengo, Cruzeiro, Fluminense, Bahia e Grêmio nos grupos; Athletico-PR e Santos na Fase 2. Estrangeiros: os classificados segundo a imprensa de cada país até 13/12, 43 dos 47 com nome. Faltam o campeão colombiano do 2º semestre (grupos) e três vagas da Fase 2: a 4ª da Colômbia, a 3ª do Equador e a 4ª do Chile.",
-        "Clube estrangeiro vale pelo país e pela altitude da casa, não pela campanha: é o que passou no backtest. Todos os clubes de um país têm a mesma força.",
-        "Sorteios a cada simulação, com os potes prováveis: nos grupos, o Palmeiras (campeão de 2026) e os sete mais bem colocados no ranking da Conmebol formam o pote 1, os oito seguintes o pote 2 e assim por diante; quem vem da Fase 3 fecha o pote 4. Nas Fases 1 e 2, a metade mais bem colocada é cabeça de chave e decide em casa. O ranking de 2027 ainda não foi publicado: vale a projeção não oficial de 12/12/2026, a mesma que a imprensa usa (Grêmio no pote 2, atrás de Independiente del Valle e Olimpia). Depois do 50º, a ordem é a dos potes que a imprensa montou; quem não aparece nela entra atrás, em ordem sorteada.",
+        "Participantes fechados em 16/12/2026. Brasileiros: Palmeiras, Flamengo, Cruzeiro, Fluminense, Bahia e Grêmio nos grupos; Athletico-PR e Santos na Fase 2.",
+        "Clube estrangeiro não tem a campanha nacional medida: vale pelo país, pelos pontos que fez nas copas da Conmebol e pela altitude da casa.",
+        "Fases 1, 2 e 3: a chave e os mandos do sorteio da Conmebol de 17/12/2026. Nas Fases 1 e 2 decide em casa quem era cabeça de chave; na Fase 3, o mais bem colocado no ranking da Conmebol. Os grupos saem em 17/03/2027: até lá cada temporada sorteia os seus, com os potes prováveis do ranking oficial de 2027: o Palmeiras (campeão de 2026) e os sete mais bem colocados no pote 1, os oito seguintes no pote 2 e assim por diante; quem vem da Fase 3 fecha o pote 4.",
         "Final em jogo único e campo neutro, sem altitude. Empate em mata-mata vai aos pênaltis, 50% para cada lado.",
-        "Datas-base do calendário da CBF de 2027; a da Fase 1, que não tem brasileiro, é aproximada."
+        "Datas-base do calendário da CBF de 2027; as da Fase 1, que não tem brasileiro, são as da Conmebol (3 e 10 de fevereiro). Cada jogo pode cair de terça a quinta da mesma semana."
       ]
     },
     {
@@ -139,11 +138,10 @@
         { "id": "semi", "nome": "Semifinal", "jogos": "idaVolta", "datas": ["2027-10-20", "2027-10-27"] },
         { "id": "final", "nome": "Final", "jogos": "neutro", "datas": ["2027-11-20"] }
       ],
-      "projetada": "Participantes pelo que a imprensa de cada país publicou até 13/12/2026 e sorteios simulados; as listas da Conmebol e o sorteio das fases prévias saem em 17/12.",
       "premissas": [
-        "Brasileiros nos grupos: Red Bull Bragantino, Vasco, Atlético-MG, São Paulo, Corinthians e Coritiba. Os outros oito países jogam a Fase 1 entre si, em ida e volta (até 2026 era jogo único); 29 dos 32 já têm nome, e faltam uma vaga do Chile, uma da Colômbia e uma do Equador.",
+        "Participantes fechados em 16/12/2026. Brasileiros nos grupos: Red Bull Bragantino, Vasco, Atlético-MG, São Paulo, Corinthians e Coritiba. Os outros oito países jogam a Fase 1 entre si, em ida e volta (até 2026 era jogo único), com os confrontos e mandos do sorteio da Conmebol de 17/12/2026.",
         "Quem cai da Libertadores entra aqui: os quatro eliminados da Fase 3 vão aos grupos e os oito terceiros de grupo enfrentam os vices no playoff. A Libertadores é simulada junto para dizer quem desce; por isso todo clube dela aparece na lista.",
-        "Clube estrangeiro vale pelo país e pela altitude da casa. Sorteios a cada simulação, com os potes prováveis: os 28 que chegam aos grupos pela própria Sul-Americana entram em ordem do ranking da Conmebol (projeção não oficial do de 2027, de 12/12/2026), oito por pote, e os quatro que descem da Fase 3 da Libertadores fecham o pote 4. Vaga sem nome e clube fora dos 50 primeiros entram atrás dos outros, em ordem sorteada. Sem repetir país nos grupos (quem vem da Libertadores é isento). Na Fase 1 e no playoff, quem decide em casa sai de sorteio.",
+        "Clube estrangeiro vale pelo país, pelos pontos que fez nas copas da Conmebol e pela altitude da casa. Os grupos saem em 17/03/2027: até lá cada temporada sorteia os seus, com os potes prováveis: os 28 que chegam pela própria Sul-Americana entram em ordem do ranking oficial da Conmebol de 2027, oito por pote, e os quatro que descem da Fase 3 da Libertadores fecham o pote 4. Clube que nunca pontuou entra atrás dos outros, em ordem sorteada. Sem repetir país nos grupos (quem vem da Libertadores é isento). No playoff, quem decide em casa sai de sorteio.",
         "Final em jogo único e campo neutro (20/11, em Santa Cruz de la Sierra). Datas-base do calendário da CBF de 2027; as da Fase 1, que não tem brasileiro, são as da Conmebol (2 a 4 e 9 a 11 de março)."
       ]
     },

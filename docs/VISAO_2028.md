@@ -171,10 +171,10 @@ de 2028, sai das mesmas temporadas sorteadas.
   cada clube (`fontes/campeoes_nacionais.json`, de `npm run campeoes-nacionais`): a força do
   clube nas copas da Conmebol (pontos de 2016 a 2026, cada ano valendo 0,7 do seguinte, somados
   ao coeficiente histórico) e o nível de entrada nas copas. Medido nos títulos de 2018 a 2026.
-- Limites: o sorteio do campeão nacional não conversa com as copas sorteadas; vaga continental
-  sem dono não pontua; os campeões de 2026 da Colômbia (2º semestre), do Peru e da Bolívia ainda não entraram.
-- Quando a Conmebol publicar o ranking de 2027: trocar a âncora (`base2028` passa a ser o total
-  de 2027 menos um décimo de cada ano de 2017 a 2026, mais o histórico de 2017).
+- Limites: o sorteio do campeão nacional não conversa com as copas sorteadas. Os campeões nacionais de 2026 entraram todos
+  (o último, o Santa Fe, em 16/12, é título tardio: conta do ranking de 2028 em diante).
+- O ranking de 2027 saiu em 14/12/2026 e o refeito fecha com ele nos 308 clubes. A âncora segue no de 2026:
+  com os totais iguais, partir do de 2027 dá a mesma base.
 
 ## O que sai (20.000 temporadas)
 

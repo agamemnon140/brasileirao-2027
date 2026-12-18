@@ -522,7 +522,7 @@ export function projetar2028(entradas, { nS = N_SIMS_2028, seed = SEMENTE_2028, 
       // ao menos um dos títulos, onde há dois) nas temporadas sorteadas
       const N = base.conmebol.nacionais, nacionais = N ? { modelo: N.modelo, avaliacao: N.avaliacao, paises: N.paises.map((x, k) => ({ pais: x.pais, titulos: x.titulos, outro: +(x.outro * 100).toFixed(1),
         favoritos: x.cand.slice(0, 5).map((c, j) => ({ time: c[0], p: pc(KC.paises[k].vezes[j]) })) })) } : null;
-      return { clubes: linhas, total: nC, conferido: base.conmebol.conferido, pendentes2026: base.conmebol.pendentes2026, nacionais };
+      return { clubes: linhas, total: nC, conferido: base.conmebol.conferido, conferido2027: base.conmebol.conferido2027, nacionais };
     })() : null,
     // Ranking do Mundial de Clubes de 2029 ao fim de 2027: os clubes com pontos, pela média.
     // `campeao27`: chance de ganhar a Libertadores de 2027 (vaga direta); `vaga`: chance de estar

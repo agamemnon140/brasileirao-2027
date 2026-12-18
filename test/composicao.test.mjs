@@ -120,8 +120,8 @@ test('todas as vinte competições têm participantes (a Supercopa, depois da fi
     if (c.id === 'SUPER' && finalCB2026Pendente) { assert.match(c.aguardando, /final da Copa do Brasil de 2026 \(Palmeiras × Grêmio\)/); continue; }
     assert.equal(c.aguardando, undefined, c.id); assert.equal(new Set(c.times).size, c.times.length, `${c.id}: clube repetido`); for (const t of c.times) assert.ok(clubes[t], `${c.id}: ${t} fora de clubes.json`);
   }
-  for (const id of ['D', 'LIB', 'SULA']) assert.ok(comps[id].projetada.length > 40 && comps[id].premissas.length >= 4, id);
-  for (const id of ['A', 'B', 'C', 'CB', 'A1', 'A2', 'SUPER', 'RECOPA', ...Object.keys(ESTADUAIS_SIMULADOS)]) assert.equal(comps[id].projetada, undefined, id);
+  assert.ok(comps.D.projetada.length > 40); for (const id of ['D', 'LIB', 'SULA']) assert.ok(comps[id].premissas.length >= 4, id);
+  for (const id of ['A', 'B', 'C', 'CB', 'LIB', 'SULA', 'A1', 'A2', 'SUPER', 'RECOPA', ...Object.keys(ESTADUAIS_SIMULADOS)]) assert.equal(comps[id].projetada, undefined, id);
   assert.ok(comps.CB.premissas.length >= 4);
 });
 
@@ -210,6 +210,24 @@ test('Copa do Brasil: a lista da CBF, 40 na 1ª fase, 60 na 2ª, oito na 3ª e a
   for (const t of [...e.fase1, ...e.fase2, ...e.fase3]) { assert.equal(F.sedes[t].uf, clubes[t].uf, t); assert.equal(comps.CB.sedes[t].length, 2); }
   assert.ok(Object.keys(comps.CB.rnc).every(t => comps.CB.times.includes(t)));
   assert.deepEqual(['Flamengo', 'Palmeiras', 'Botafogo', 'Novorizontino', 'Vila Nova'].map(t => comps.CB.rnc[t]), [15832, 15480, 12264, 5609, 5128]);
+});
+
+test('copas continentais: a chave das fases prévias é a do sorteio de 17/12/2026, com as cabeças do ranking oficial decidindo em casa', () => {
+  const L = comps.LIB, S = comps.SULA, R = L.potes.ordem, decide = f => L.chave[f].map(c => c.decide);
+  assert.deepEqual([L.chave.fase1.length, L.chave.fase2.length, L.chave.fase3.length, S.chave.fase1.length], [3, 8, 4, 16]);
+  const melhores = (l, k) => [...l].sort((a, b) => R[a] - R[b]).slice(0, k);
+  conjunto(decide('fase1'), melhores(L.entradas.fase1, 3), 'cabeças da Fase 1'); conjunto(decide('fase2'), melhores(L.entradas.fase2, 8), 'cabeças da Fase 2');
+  const de = t => L.chave.fase2.find(c => c.decide === t);
+  assert.equal(de('Santos').ida, 'Everton de Viña del Mar'); assert.equal(de('Athletico-PR').ida, 'E1'); assert.deepEqual(L.chave.fase1[0], { id: 'E1', ida: 'Real Potosí', decide: 'Melgar' });
+  assert.deepEqual(L.chave.fase3, [['C1', 'C8'], ['C2', 'C7'], ['C3', 'C6'], ['C4', 'C5']]);
+  conjunto(S.chave.fase1.flatMap(c => [c.ida, c.decide]), Object.values(S.entradas.fase1).flat(), 'Fase 1 da Sul-Americana');
+  for (const c of S.chave.fase1) assert.equal(clubes[c.ida].pais, clubes[c.decide].pais, c.ida);
+  // a tabela: ida e volta de todo confronto com os dois clubes conhecidos (3 da Fase 1 e 5 da Fase 2; os 16 da Sul-Americana)
+  assert.deepEqual([L.tabela.length, S.tabela.length], [16, 32]);
+  const jogo = (c, casa, fora) => { const j = c.tabela.find(x => x.casa === casa && x.fora === fora); return j && [j.data, j.fase, j.nome]; };
+  assert.deepEqual(jogo(L, 'Everton de Viña del Mar', 'Santos'), ['2027-02-17', 'fase2', 'Fase 2, ida']); assert.deepEqual(jogo(L, 'Santos', 'Everton de Viña del Mar'), ['2027-02-24', 'fase2', 'Fase 2, volta']);
+  assert.deepEqual(jogo(S, 'Guaraní-PAR', 'Cerro Porteño'), ['2027-03-03', 'fase1', 'Fase 1, ida']); assert.deepEqual(jogo(S, 'LDU Quito', 'Libertad-ECU'), ['2027-03-10', 'fase1', 'Fase 1, volta']);
+  assert.ok([...L.times, ...S.times].every(t => !clubes[t].vaga), 'nenhuma vaga sem dono');
 });
 
 test('copas continentais: 47 e 44 clubes, os brasileiros publicados, país e altitude de cada estrangeiro', () => {

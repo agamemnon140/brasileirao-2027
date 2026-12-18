@@ -1,5 +1,5 @@
 {
- "_obs": "Gerado por `node scripts/fontes/ranking_conmebol.mjs`; não editar. Pontos de cada clube no Ranking de Clubes da Conmebol, ano a ano, refeitos dos jogos da Libertadores e da Sul-Americana (data/conmebol) com a tabela de pontos do Manual de Clubes de 2026. `anos`: [Libertadores, Sul-Americana, campeão local, o que o ano vale como histórico], a 100%. `total2027` é o ranking que a Conmebol publica em dezembro de 2026, refeito; `base2028` é o que o clube leva para o ranking de 2028 antes da temporada de 2027 (o total publicado em 2026 mais as diferenças de peso de cada ano).",
+ "_obs": "Gerado por `node scripts/fontes/ranking_conmebol.mjs`; não editar. Pontos de cada clube no Ranking de Clubes da Conmebol, ano a ano, refeitos dos jogos da Libertadores e da Sul-Americana (data/conmebol) com a tabela de pontos do Manual de Clubes de 2026. `anos`: [Libertadores, Sul-Americana, campeão local, o que o ano vale como histórico], a 100%. `total2027` e `pos2027` são o ranking que a Conmebol emitiu em 14/12/2026, refeito e conferido com o oficial (fontes/ranking_conmebol.json); `base2028` é o que o clube leva para o ranking de 2028 antes da temporada de 2027 (o total publicado em 2026 mais as diferenças de peso de cada ano).",
  "conferido": {
   "ranking": 2026,
   "janela": [
@@ -9,11 +9,13 @@
   "clubes": 308,
   "conferem": 308
  },
+ "conferido2027": {
+  "publicadoEm": "2026-12-14",
+  "clubes": 308,
+  "conferem": 308
+ },
  "campeoesLocais2026": {
-  "lidoEm": "2026-12-14",
-  "pendentes": [
-   "Colômbia (2º semestre)"
-  ]
+  "lidoEm": "2026-12-17"
  },
  "colunas": {
   "oficial2026": [
@@ -1096,10 +1098,10 @@
     "2021": [220, 0, 0, 12],
     "2023": [0, 195, 0, 12],
     "2025": [25, 0, 25, 0],
-    "2026": [340, 348, 0, 40.8]
+    "2026": [340, 348, 25, 40.8]
    },
    "total2027": 1666.2,
-   "base2028": 1447.4,
+   "base2028": 1469.9,
    "pos2027": 45
   },
   {
@@ -1907,7 +1909,7 @@
    },
    "total2027": 289.6,
    "base2028": 254.7,
-   "pos2027": 119
+   "pos2027": 120
   },
   {
    "nome": "Monagas",
@@ -1925,7 +1927,7 @@
    },
    "total2027": 280,
    "base2028": 223,
-   "pos2027": 120
+   "pos2027": 121
   },
   {
    "nome": "San Antonio Bulo Bulo",
@@ -1969,7 +1971,7 @@
    },
    "total2027": 275.2,
    "base2028": 248.5,
-   "pos2027": 121
+   "pos2027": 122
   },
   {
    "nome": "Universidad César Vallejo",
@@ -1985,7 +1987,7 @@
    },
    "total2027": 252.8,
    "base2028": 218.4,
-   "pos2027": 124
+   "pos2027": 125
   },
   {
    "nome": "Blooming",
@@ -2017,7 +2019,7 @@
    },
    "total2027": 271.5,
    "base2028": 264,
-   "pos2027": 122
+   "pos2027": 123
   },
   {
    "nome": "Patronato",
@@ -2029,7 +2031,7 @@
    },
    "total2027": 240.8,
    "base2028": 206.4,
-   "pos2027": 126
+   "pos2027": 127
   },
   {
    "nome": "Everton de Viña del Mar",
@@ -2078,7 +2080,7 @@
    },
    "total2027": 241.6,
    "base2028": 213.6,
-   "pos2027": 125
+   "pos2027": 126
   },
   {
    "nome": "Puerto Cabello",
@@ -2145,11 +2147,12 @@
    "nosJogos": "Cruz Azul",
    "oficial2026": [120, 228, 15, 243],
    "anos": {
-    "2021": [0, 0, 25, 0]
+    "2021": [0, 0, 25, 0],
+    "2026": [0, 0, 50, 0]
    },
-   "total2027": 240.5,
-   "base2028": 238,
-   "pos2027": 127
+   "total2027": 290.5,
+   "base2028": 283,
+   "pos2027": 119
   },
   {
    "nome": "Portuguesa FC (Venezuela)",
@@ -2460,7 +2463,7 @@
    },
    "total2027": 271,
    "base2028": 221.5,
-   "pos2027": 123
+   "pos2027": 124
   },
   {
    "nome": "Magallanes",
@@ -2784,7 +2787,7 @@
    "anos": {},
    "total2027": 100,
    "base2028": 100,
-   "pos2027": 176
+   "pos2027": 175
   },
   {
    "nome": "Guabirá",
@@ -2847,7 +2850,7 @@
    },
    "total2027": 79.2,
    "base2028": 69.3,
-   "pos2027": 185
+   "pos2027": 184
   },
   {
    "nome": "Santos Laguna",
@@ -2977,7 +2980,7 @@
    "anos": {},
    "total2027": 66,
    "base2028": 66,
-   "pos2027": 191
+   "pos2027": 190
   },
   {
    "nome": "Unión Atlético Maracaibo",
@@ -2997,7 +3000,7 @@
    "anos": {},
    "total2027": 64,
    "base2028": 64,
-   "pos2027": 193
+   "pos2027": 192
   },
   {
    "nome": "Marítimo",
@@ -3007,7 +3010,7 @@
    "anos": {},
    "total2027": 64,
    "base2028": 64,
-   "pos2027": 194
+   "pos2027": 192
   },
   {
    "nome": "Mineros de Guayana",
@@ -3066,7 +3069,7 @@
    "anos": {},
    "total2027": 60,
    "base2028": 60,
-   "pos2027": 197
+   "pos2027": 196
   },
   {
    "nome": "Águilas Doradas",
@@ -3091,7 +3094,7 @@
    "anos": {},
    "total2027": 56,
    "base2028": 56,
-   "pos2027": 201
+   "pos2027": 200
   },
   {
    "nome": "Universidad San Martín de Porres",
@@ -3101,7 +3104,7 @@
    "anos": {},
    "total2027": 56,
    "base2028": 56,
-   "pos2027": 202
+   "pos2027": 200
   },
   {
    "nome": "Ferro Carril Oeste",
@@ -3111,7 +3114,7 @@
    "anos": {},
    "total2027": 56,
    "base2028": 56,
-   "pos2027": 203
+   "pos2027": 200
   },
   {
    "nome": "Club Tijuana",
@@ -3121,7 +3124,7 @@
    "anos": {},
    "total2027": 56,
    "base2028": 56,
-   "pos2027": 204
+   "pos2027": 200
   },
   {
    "nome": "Royal Pari",
@@ -3193,7 +3196,7 @@
    "anos": {},
    "total2027": 48,
    "base2028": 48,
-   "pos2027": 209
+   "pos2027": 208
   },
   {
    "nome": "Paysandu",
@@ -3203,7 +3206,7 @@
    "anos": {},
    "total2027": 48,
    "base2028": 48,
-   "pos2027": 210
+   "pos2027": 208
   },
   {
    "nome": "Club Aurora",
@@ -3306,7 +3309,7 @@
    "anos": {},
    "total2027": 32,
    "base2028": 32,
-   "pos2027": 221
+   "pos2027": 220
   },
   {
    "nome": "Valdéz",
@@ -3316,7 +3319,7 @@
    "anos": {},
    "total2027": 32,
    "base2028": 32,
-   "pos2027": 222
+   "pos2027": 220
   },
   {
    "nome": "Necaxa",
@@ -3326,7 +3329,7 @@
    "anos": {},
    "total2027": 32,
    "base2028": 32,
-   "pos2027": 223
+   "pos2027": 220
   },
   {
    "nome": "UTC Cajamarca",
@@ -3378,7 +3381,7 @@
    },
    "total2027": 25.5,
    "base2028": 22.5,
-   "pos2027": 229
+   "pos2027": 228
   },
   {
    "nome": "Paraná",
@@ -3388,7 +3391,7 @@
    "anos": {},
    "total2027": 28,
    "base2028": 28,
-   "pos2027": 226
+   "pos2027": 225
   },
   {
    "nome": "Plaza Colonia",
@@ -3447,7 +3450,7 @@
    "anos": {},
    "total2027": 24,
    "base2028": 24,
-   "pos2027": 231
+   "pos2027": 230
   },
   {
    "nome": "Pepeganga",
@@ -3457,7 +3460,7 @@
    "anos": {},
    "total2027": 24,
    "base2028": 24,
-   "pos2027": 232
+   "pos2027": 230
   },
   {
    "nome": "Santo André",
@@ -3467,7 +3470,7 @@
    "anos": {},
    "total2027": 24,
    "base2028": 24,
-   "pos2027": 233
+   "pos2027": 230
   },
   {
    "nome": "Boyacá Chicó",
@@ -3477,7 +3480,7 @@
    "anos": {},
    "total2027": 24,
    "base2028": 24,
-   "pos2027": 234
+   "pos2027": 230
   },
   {
    "nome": "Deportivo Pasto",
@@ -3503,7 +3506,7 @@
    },
    "total2027": 18,
    "base2028": 15,
-   "pos2027": 245
+   "pos2027": 244
   },
   {
    "nome": "Unión San Felipe",
@@ -3533,7 +3536,7 @@
    "anos": {},
    "total2027": 20,
    "base2028": 20,
-   "pos2027": 238
+   "pos2027": 237
   },
   {
    "nome": "Unión Magdalena",
@@ -3543,7 +3546,7 @@
    "anos": {},
    "total2027": 20,
    "base2028": 20,
-   "pos2027": 239
+   "pos2027": 237
   },
   {
    "nome": "Defensor Arica",
@@ -3553,7 +3556,7 @@
    "anos": {},
    "total2027": 20,
    "base2028": 20,
-   "pos2027": 240
+   "pos2027": 237
   },
   {
    "nome": "Chaco Petrolero",
@@ -3563,7 +3566,7 @@
    "anos": {},
    "total2027": 20,
    "base2028": 20,
-   "pos2027": 241
+   "pos2027": 237
   },
   {
    "nome": "Paulista",
@@ -3573,7 +3576,7 @@
    "anos": {},
    "total2027": 20,
    "base2028": 20,
-   "pos2027": 242
+   "pos2027": 237
   },
   {
    "nome": "Curicó Unido",
@@ -3597,7 +3600,7 @@
    },
    "total2027": 17.5,
    "base2028": 15,
-   "pos2027": 247
+   "pos2027": 246
   },
   {
    "nome": "Deportivo Anzoátegui",
@@ -3620,7 +3623,7 @@
    "anos": {},
    "total2027": 16,
    "base2028": 16,
-   "pos2027": 249
+   "pos2027": 248
   },
   {
    "nome": "Lara FC",
@@ -3630,7 +3633,7 @@
    "anos": {},
    "total2027": 16,
    "base2028": 16,
-   "pos2027": 250
+   "pos2027": 248
   },
   {
    "nome": "Deportivo Canarias",
@@ -3640,7 +3643,7 @@
    "anos": {},
    "total2027": 16,
    "base2028": 16,
-   "pos2027": 251
+   "pos2027": 248
   },
   {
    "nome": "Espoli",
@@ -3650,7 +3653,7 @@
    "anos": {},
    "total2027": 16,
    "base2028": 16,
-   "pos2027": 252
+   "pos2027": 248
   },
   {
    "nome": "Rocha FC",
@@ -3660,7 +3663,7 @@
    "anos": {},
    "total2027": 16,
    "base2028": 16,
-   "pos2027": 253
+   "pos2027": 248
   },
   {
    "nome": "León de Huánuco",
@@ -3670,7 +3673,7 @@
    "anos": {},
    "total2027": 16,
    "base2028": 16,
-   "pos2027": 254
+   "pos2027": 248
   },
   {
    "nome": "Orense",
@@ -3742,7 +3745,7 @@
    "anos": {},
    "total2027": 12,
    "base2028": 12,
-   "pos2027": 258
+   "pos2027": 257
   },
   {
    "nome": "Hermanos Colmenárez",
@@ -3800,7 +3803,7 @@
    },
    "total2027": 7.5,
    "base2028": 6,
-   "pos2027": 266
+   "pos2027": 265
   },
   {
    "nome": "Coronel Bolognesi",
@@ -3820,7 +3823,7 @@
    "anos": {},
    "total2027": 8,
    "base2028": 8,
-   "pos2027": 262
+   "pos2027": 261
   },
   {
    "nome": "Bangu",
@@ -3830,7 +3833,7 @@
    "anos": {},
    "total2027": 8,
    "base2028": 8,
-   "pos2027": 263
+   "pos2027": 261
   },
   {
    "nome": "Cortuluá",
@@ -3840,7 +3843,7 @@
    "anos": {},
    "total2027": 8,
    "base2028": 8,
-   "pos2027": 264
+   "pos2027": 261
   },
   {
    "nome": "Llaneros de Guanare",
@@ -3872,7 +3875,7 @@
    "anos": {},
    "total2027": 7.2,
    "base2028": 7.2,
-   "pos2027": 269
+   "pos2027": 268
   },
   {
    "nome": "Deportivo Santaní",
@@ -3896,7 +3899,7 @@
    },
    "total2027": 4.5,
    "base2028": 3,
-   "pos2027": 274
+   "pos2027": 273
   },
   {
    "nome": "Club General Díaz",
@@ -3920,7 +3923,7 @@
    },
    "total2027": 3,
    "base2028": 1.5,
-   "pos2027": 280
+   "pos2027": 279
   },
   {
    "nome": "Sport Rosario",
@@ -3932,7 +3935,7 @@
    },
    "total2027": 3,
    "base2028": 1.5,
-   "pos2027": 281
+   "pos2027": 279
   },
   {
    "nome": "Jaguares de Córdoba",
@@ -3944,7 +3947,7 @@
    },
    "total2027": 3,
    "base2028": 1.5,
-   "pos2027": 282
+   "pos2027": 279
   },
   {
    "nome": "Deportes Temuco",
@@ -3956,7 +3959,7 @@
    },
    "total2027": 3,
    "base2028": 1.5,
-   "pos2027": 283
+   "pos2027": 279
   },
   {
    "nome": "Litoral",
@@ -3976,7 +3979,7 @@
    "anos": {},
    "total2027": 4,
    "base2028": 4,
-   "pos2027": 276
+   "pos2027": 275
   },
   {
    "nome": "Atlético Torino",
@@ -3986,7 +3989,7 @@
    "anos": {},
    "total2027": 4,
    "base2028": 4,
-   "pos2027": 277
+   "pos2027": 275
   },
   {
    "nome": "Deportivo Filanbanco",
@@ -3996,7 +3999,7 @@
    "anos": {},
    "total2027": 4,
    "base2028": 4,
-   "pos2027": 278
+   "pos2027": 275
   },
   {
    "nome": "Fuerza Amarilla",
@@ -4020,7 +4023,7 @@
    },
    "total2027": 1.5,
    "base2028": 0,
-   "pos2027": 287
+   "pos2027": 286
   },
   {
    "nome": "Comerciantes Unidos",
@@ -4032,7 +4035,7 @@
    },
    "total2027": 1.5,
    "base2028": 0,
-   "pos2027": 288
+   "pos2027": 286
   },
   {
    "nome": "Atlético Venezuela",
@@ -4044,7 +4047,7 @@
    },
    "total2027": 1.5,
    "base2028": 0,
-   "pos2027": 289
+   "pos2027": 286
   },
   {
    "nome": "Club Petrolero",
@@ -4056,7 +4059,7 @@
    },
    "total2027": 1.5,
    "base2028": 0,
-   "pos2027": 290
+   "pos2027": 286
   },
   {
    "nome": "Estudiantes de Caracas",
@@ -4068,7 +4071,7 @@
    },
    "total2027": 1.5,
    "base2028": 0,
-   "pos2027": 291
+   "pos2027": 286
   },
   {
    "nome": "Puebla",
@@ -4112,7 +4115,7 @@
    "anos": {},
    "total2027": 2.4,
    "base2028": 2.4,
-   "pos2027": 285
+   "pos2027": 284
   },
   {
    "nome": "Figueirense",
@@ -4124,7 +4127,7 @@
    },
    "total2027": 0,
    "base2028": 0,
-   "pos2027": 293
+   "pos2027": 292
   },
   {
    "nome": "Juventud de Las Piedras",
@@ -4146,7 +4149,7 @@
    "anos": {},
    "total2027": 0,
    "base2028": 0,
-   "pos2027": 294
+   "pos2027": 292
   },
   {
    "nome": "Atlético Huila",
@@ -4156,7 +4159,7 @@
    "anos": {},
    "total2027": 0,
    "base2028": 0,
-   "pos2027": 295
+   "pos2027": 292
   },
   {
    "nome": "Envigado",
@@ -4166,7 +4169,7 @@
    "anos": {},
    "total2027": 0,
    "base2028": 0,
-   "pos2027": 296
+   "pos2027": 292
   },
   {
    "nome": "Portuguesa",
@@ -4176,7 +4179,7 @@
    "anos": {},
    "total2027": 0,
    "base2028": 0,
-   "pos2027": 297
+   "pos2027": 292
   },
   {
    "nome": "Everest Guayaquil",
@@ -4186,7 +4189,7 @@
    "anos": {},
    "total2027": 0,
    "base2028": 0,
-   "pos2027": 298
+   "pos2027": 292
   },
   {
    "nome": "La Paz FC",
@@ -4196,7 +4199,7 @@
    "anos": {},
    "total2027": 0,
    "base2028": 0,
-   "pos2027": 299
+   "pos2027": 292
   },
   {
    "nome": "Estudiantes Tecos",
@@ -4206,7 +4209,7 @@
    "anos": {},
    "total2027": 0,
    "base2028": 0,
-   "pos2027": 300
+   "pos2027": 292
   },
   {
    "nome": "Provincial Osorno",
@@ -4216,7 +4219,7 @@
    "anos": {},
    "total2027": 0,
    "base2028": 0,
-   "pos2027": 301
+   "pos2027": 292
   },
   {
    "nome": "Central Español",
@@ -4226,7 +4229,7 @@
    "anos": {},
    "total2027": 0,
    "base2028": 0,
-   "pos2027": 302
+   "pos2027": 292
   },
   {
    "nome": "Alajuelense",
@@ -4236,7 +4239,7 @@
    "anos": {},
    "total2027": 0,
    "base2028": 0,
-   "pos2027": 303
+   "pos2027": 292
   },
   {
    "nome": "Motagua",
@@ -4246,7 +4249,7 @@
    "anos": {},
    "total2027": 0,
    "base2028": 0,
-   "pos2027": 304
+   "pos2027": 292
   },
   {
    "nome": "Yaracuyanos",
@@ -4256,7 +4259,7 @@
    "anos": {},
    "total2027": 0,
    "base2028": 0,
-   "pos2027": 305
+   "pos2027": 292
   },
   {
    "nome": "Unión Comercio",
@@ -4266,7 +4269,7 @@
    "anos": {},
    "total2027": 0,
    "base2028": 0,
-   "pos2027": 306
+   "pos2027": 292
   },
   {
    "nome": "El Tanque Sisley",
@@ -4276,7 +4279,7 @@
    "anos": {},
    "total2027": 0,
    "base2028": 0,
-   "pos2027": 307
+   "pos2027": 292
   },
   {
    "nome": "Joinville",
@@ -4286,7 +4289,7 @@
    "anos": {},
    "total2027": 0,
    "base2028": 0,
-   "pos2027": 308
+   "pos2027": 292
   },
   {
    "nome": "Independiente Rivadavia",
@@ -4358,7 +4361,7 @@
    },
    "total2027": 303,
    "base2028": 272.7,
-   "pos2027": 117
+   "pos2027": 116
   }
  ]
 }
