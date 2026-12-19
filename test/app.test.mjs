@@ -42,7 +42,7 @@ test('projeção: todos os clubes, as colunas da competição, "<1" no lugar de 
     if (comp.times.length <= 48) for (const c of comp.times) assert.ok(t.includes(c), `${comp.id}: ${c}`);
     else assert.ok(t.includes(`Mostrar os outros ${comp.times.length - 40} clubes`) && t.includes([...L].sort((a, b) => b.ev.titulo - a.ev.titulo)[0].time), comp.id); }
   const a = tela({ comp: 'A' });
-  for (const col of ['Título', 'Lib.', 'Pré', 'Sula', 'Queda', 'Em que posição cada um termina', 'Quantos pontos bastam', 'Premissas e como foi calculado', 'Antes da tabela oficial']) assert.ok(a.includes(col), col);
+  for (const col of ['Título', 'Lib.', 'Pré', 'Sula', 'Queda', 'Em que posição cada um termina', 'Quantos pontos bastam', 'Premissas e como foi calculado', 'Tabela oficial, nenhum jogo disputado']) assert.ok(a.includes(col), col);
   assert.ok(!/ 0,0 | 100 /.test(a.split('Em que posição')[0].split('Queda')[1] || ''), 'nenhuma chance aparece como 0 ou 100');
   assert.ok(app.renderizar({ comp: 'A', favorito: 'Bahia' }).includes('class="favorito"'));
   const a1 = tela({ comp: 'A1' });
@@ -57,7 +57,9 @@ test('jogos: com tabela, a rodada atual com as três chances e o campo de placar
   assert.ok(a1.includes('Rodada 1 de 8') && a1.includes('Capivariano') && a1.includes('mandante') && a1.includes('dom, 10/01') && a1.includes('Por data, todas as competições'));
   assert.equal((html.match(/type="number"/g) || []).length, 16, 'oito jogos, dois campos de placar cada');
   const a = tela({ comp: 'A', secao: 'jogos', favorito: 'Vasco' });
-  assert.ok(a.includes('A tabela ainda não saiu') && a.includes('Vasco contra') && a.includes('Flamengo'));
+  assert.ok(a.includes('Rodada 1 de 38') && a.includes('qua, 27/01') && a.includes('Vila Nova') && !a.includes('A tabela ainda não saiu'), 'Série A: tabela da CBF desde 19/12');
+  const b = tela({ comp: 'B', secao: 'jogos', favorito: 'Botafogo' });
+  assert.ok(b.includes('A tabela ainda não saiu') && b.includes('Botafogo contra') && b.includes('Internacional'));
 });
 
 test('"e se": avisa que os números não são os publicados e espera a simulação do aparelho', () => {

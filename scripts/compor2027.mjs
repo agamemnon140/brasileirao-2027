@@ -245,7 +245,7 @@ export function aplicarEstaduais2027(base, est, conhece) {
 
 export function gerar() {
   const { B, series } = composicao(), clubes = {};
-  const sorteio = ler('data/2027/fontes/a1_sorteio.json'), a2 = ler('data/2027/fontes/a2_participantes.json'), tabA1 = ler('data/2027/fontes/a1_tabela.json'), tabA2 = ler('data/2027/fontes/a2_tabela.json'), P = ler('data/2027/parametros.json');
+  const sorteio = ler('data/2027/fontes/a1_sorteio.json'), a2 = ler('data/2027/fontes/a2_participantes.json'), tabA1 = ler('data/2027/fontes/a1_tabela.json'), tabA2 = ler('data/2027/fontes/a2_tabela.json'), tabSA = ler('data/2027/fontes/serie_a_tabela.json'), P = ler('data/2027/parametros.json');
   const registrar = (nome, id, serie, extra = {}) => {
     const ant = id ? B.divisao(id, 2026) : 'N', c = id ? B.campanha[2026]?.[id] : null, tipo = extra.tipo || tipoDe(ant, serie || 'N');
     clubes[nome] = { cbf: id || null, uf: (id && B.uf[id]) || extra.uf || null, serie, em2026: ant === 'N' ? null : { serie: ant, ...(c ? { pos: c.pos, de: c.n, ppj: +c.ppj.toFixed(4), j: c.j, p: c.p, gp: c.gp, gs: c.gs, ataque: c.ataque, defesa: c.defesa } : {}) },
@@ -414,8 +414,22 @@ export function gerar() {
     }
     if (pares.size !== a2.times.length * nR / 2) throw new Error('compor: a tabela da A2 repete confronto');
   }
+  // Série A: tabela básica da CBF (19/12). Cada rodada com os 20, cada par uma vez em cada casa, o
+  // returno na ordem do turno com o mando invertido e as datas-base do calendário.
+  {
+    const ts = nomesDe('A'), n = ts.length - 1, R = tabSA.rodadas, pares = new Set();
+    if (R.length !== 2 * n || R.some((r, k) => r.rodada !== k + 1)) throw new Error(`compor: a tabela da Série A tem ${R.length} rodadas; turno e returno pedem ${2 * n}, em ordem`);
+    for (const r of R) {
+      const naRodada = r.jogos.flat();
+      if (naRodada.length !== ts.length || new Set(naRodada).size !== ts.length || naRodada.some(t => !ts.includes(t))) throw new Error(`compor: a rodada ${r.rodada} da Série A não tem cada participante uma vez`);
+      if (r.data !== calF.ligas.A.rodadas[r.rodada]) throw new Error(`compor: a data da rodada ${r.rodada} da Série A não bate com o calendário da CBF`);
+      for (const [a, b] of r.jogos) pares.add(`${a}|${b}`);
+    }
+    if (pares.size !== ts.length * n) throw new Error('compor: a tabela da Série A repete confronto com o mesmo mando');
+    for (let k = 0; k < n; k++) { const volta = new Set(R[k + n].jogos.map(([a, b]) => `${b}|${a}`)); if (R[k].jogos.some(([a, b]) => !volta.has(`${a}|${b}`))) throw new Error(`compor: a rodada ${k + n + 1} da Série A não é a ${k + 1} com o mando invertido`); }
+  }
   const tabelaDe = t => t.rodadas.flatMap(r => r.jogos.map(([casa, fora]) => ({ casa, fora, rodada: r.rodada, data: r.data })));
-  const tabelas = { A1: tabelaDe(tabA1), A2: tabelaDe(tabA2), SUPER: tabelaSuper, RECOPA: tabelaRecopa, ...tabelasEst,
+  const tabelas = { A: tabelaDe(tabSA), A1: tabelaDe(tabA1), A2: tabelaDe(tabA2), SUPER: tabelaSuper, RECOPA: tabelaRecopa, ...tabelasEst,
     CB: jogosCB1.map(([casa, fora]) => ({ casa, fora, rodada: 1, data: fCB.fase1.data, fase: 'fase1', nome: '1ª fase' })) };
   const datasDasDecisoes = { SUPER: calF.supercopa, RECOPA: calF.recopa };
   for (const id of Object.keys(datasDasDecisoes)) { const d = defs.find(x => x.id === id); if (d.fases.length !== 1 || d.fases[0].datas.join() !== datasDasDecisoes[id].join()) throw new Error(`compor: as datas da ${d.nome} na definição não batem com o calendário da CBF`); }

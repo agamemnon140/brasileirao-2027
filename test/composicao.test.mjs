@@ -111,6 +111,18 @@ test('Paulistão A2: a tabela da FPF, turno único com 7 ou 8 mandos para cada u
   assert.deepEqual([tab[0].casa, tab[0].fora, tab[0].data, tab.at(-1).data], ['Monte Azul', 'São José-SP', '2027-01-17', '2027-03-20']);
 });
 
+test('Série A: a tabela básica da CBF, 380 jogos, returno espelhado, 9 ou 10 mandos por turno e as datas-base do calendário', () => {
+  const tab = comps.A.tabela, chave = j => `${j.casa}|${j.fora}`, daRodada = r => tab.filter(j => j.rodada === r);
+  assert.equal(tab.length, 380); assert.equal(new Set(tab.map(chave)).size, 380, 'cada par uma vez em cada casa');
+  for (let r = 1; r <= 38; r++) assert.equal(new Set(daRodada(r).flatMap(j => [j.casa, j.fora])).size, 20, `rodada ${r}`);
+  for (let r = 1; r <= 19; r++) assert.deepEqual(daRodada(r).map(chave).sort(), daRodada(r + 19).map(j => `${j.fora}|${j.casa}`).sort(), `rodadas ${r} e ${r + 19}`);
+  for (const t of comps.A.times) assert.ok([9, 10].includes(tab.filter(j => j.casa === t && j.rodada <= 19).length), t);
+  assert.deepEqual(Array.from({ length: 38 }, (_, k) => daRodada(k + 1)[0].data), comps.A.datas.rodadas);
+  // o jogo 330 está impresso como rodada 34 no PDF; é da 33
+  assert.equal(tab.find(j => j.casa === 'Vila Nova' && j.fora === 'Novorizontino').rodada, 33);
+  assert.deepEqual([chave(tab[0]), tab[0].data, chave(tab.at(-1)), tab.at(-1).data], ['Fluminense|Mirassol', '2027-01-27', 'Fortaleza|São Paulo', '2027-12-01']);
+});
+
 // A Supercopa espera o placar da final da Copa do Brasil de 2026 nos dados da CBF.
 const finalCB2026Pendente = ler('data/2027/fontes/ranking_ano_a_ano.json').pendencias.some(x => x.ano === 2026);
 

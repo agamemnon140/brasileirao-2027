@@ -461,7 +461,7 @@ FPF pelo Chrome do dono como desempate (decisão 14).
 - O ranking de clubes da Conmebol de dezembro de 2026: os potes usam o de dezembro de 2025.
 - Os regulamentos de 2027 das Séries A, B e C e do Paulistão: formato, desempate e vagas
   estão no app como premissa (ver "Construção do app").
-- A tabela das Séries A e B (a CBF costuma publicar em meados de dezembro) e a da Série C e
+- A tabela da Série B (a da Série A saiu em 19/12) e a da Série C e
   da A2: até lá a ordem das rodadas é provisória e, onde há turno único, o mando é sorteado.
 - O efeito da força de partida nas projeções de pré-temporada (eventos de zona): o backtest
   de dezembro mediu só o Brier por jogo.
@@ -3444,6 +3444,31 @@ Sul-Americana? Não estava; aprovou aplicar as duas mudanças abaixo, com merge.
 - Fontes: https://www.abc.com.py/deportes/futbol/libertadores/2026/12/17/los-cambios-en-la-copa-libertadores-2027-la-nueva-regla-en-octavos-el-var-y-los-estadios/
   e https://www.mdzol.com/deportes/2026/12/17/atentos-boca-y-river-los-importantes-cambios-que-anuncio-la-conmebol-para-la-libertadores-2027-2002967.html
 
+### Tabela básica da Série A (19/12)
+
+Pedido do dono: confirmar a tabela do Brasileirão e pôr no app. A CBF a publicou em 19/12, um dia depois do
+Conselho Técnico.
+
+- **Fonte.** `data/2027/fontes/serie_a_tabela.json`: 38 rodadas, 380 jogos, mando do time da esquerda (REC, art. 14).
+  `compor2027.mjs` confere a cada geração: 20 clubes por rodada, cada par uma vez em cada casa, returno igual ao turno
+  com o mando invertido (rodada r + 19) e as datas do calendário.
+- **Conferência.** O texto do PDF foi lido em blocos, turno e returno em separado, e as duas leituras fecham nos 190
+  pares. Os 38 jogos do Flamengo batem com a lista da imprensa. O PDF imprime "34" ao lado do jogo 330 (Vila Nova ×
+  Novorizontino), que é da rodada 33.
+- **Datas.** A tabela dá de um a três dias por rodada. No app fica a data-base do calendário da CBF, que cai dentro da
+  janela nas 38. Dia, hora e estádio saem na tabela detalhada.
+- **Efeito**, com 200 mil temporadas de cada jeito: no máximo 0,4 ponto percentual no título e 1,0 na queda (Cruzeiro,
+  10,2% → 11,1%) e no G4. É a ordem dos jogos: sem drift, a tabela oficial e a provisória dão o mesmo número, e cinco
+  ordens quaisquer mexem o mesmo tanto.
+- **Na tela.** A aba Jogos da Série A passa a ter rodada a rodada, chances e placar digitado ("e se"); a agenda por data
+  inclui a Série A.
+- **Regulamento** (REC da Série A, publicado em 15/12). Confirma o que estava como premissa: desempate por vitórias,
+  saldo, gols pró e confronto direto, este só entre dois clubes (pontos e depois saldo; art. 15); 1º a 4º nos grupos da
+  Libertadores, 5º na fase preliminar e os seis seguintes na Sul-Americana (arts. 6º e 7º); caem quatro (art. 8º).
+  Depois do confronto direto vêm vermelhos, amarelos e sorteio; o motor vai direto ao sorteio.
+- **Fica aberto.** Não há leitor automático dos placares da Série A: a 1ª rodada é em 27/01. Tabelas das Séries B, C
+  e D.
+
 ## Ordem do trabalho
 
 1. Feito em 03/12: este registro e a sonda de fontes.
@@ -3471,7 +3496,7 @@ Sul-Americana? Não estava; aprovou aplicar as duas mudanças abaixo, com merge.
    Goiano, das tabelas e da leitura automática (PR #42) à simulação no app (PR #44).
 7. Competições, na ordem do calendário. Com números desde 03/12: Paulistão A1 e A2, Séries
    A, B e C, e, sobre lista e sorteio projetados, Série D. Falta
-   trocar a projeção pela lista e pela chave oficiais quando saírem. Libertadores e Sul-Americana: lista e chave das
+   trocar a projeção pela lista e pela chave oficiais quando saírem. Série A: tabela oficial desde 19/12. Libertadores e Sul-Americana: lista e chave das
    fases prévias oficiais desde 18/12; os grupos, em 17/03. Copa do Brasil: lista,
    regulamento e sorteio da 1ª fase oficiais desde 11/12; a chave de cada fase seguinte entra
    quando a CBF sortear, no lugar do sorteio pela regra. Área 2028: completa desde 03/12, com as
@@ -3506,5 +3531,7 @@ Sul-Americana? Não estava; aprovou aplicar as duas mudanças abaixo, com merge.
 - Copa do Brasil de 2027, regulamento (REC) e diretriz do sorteio da 1ª fase: https://stcbfsiteprdimgbrs.blob.core.windows.net/img-site/cdn/REC_Copa_do_Brasil_2027_2b7fe1f8f7.pdf e https://stcbfsiteprdimgbrs.blob.core.windows.net/img-site/cdn/Sorteio_da_Fase_1_da_Copa_do_Brasil_2027_a74974a83e.pdf (anúncio: https://www.cbf.com.br/futebol-brasileiro/noticias/copa-brasil/a/copa-do-brasil-2027-tera-confrontos-regionalizados-nas-quatro-primeiras-fases-entenda)
 - Sorteio da 1ª fase, 10/12/2026 (mandante em negrito): https://www.cbf.com.br/futebol-brasileiro/noticias/copa-brasil-masculino/a/cbf-sorteia-os-confrontos-da-primeira-fase-da-copa-do-brasil-veja-os-jogos
 - RNC 2027 completo (CBF, 07/12/2026): https://www.oliberal.com/esportes/palmeiras-passa-o-corinthians-e-sao-paulo-despenca-veja-ranking-da-cbf-atualizado-e-completo-1.1202238
+- Tabela básica da Série A de 2027 (CBF, 19/12/2026): https://www.cbf.com.br/futebol-brasileiro/noticias/campeonato-brasileiro-serie-a/a/cbf-divulga-tabela-do-campeonato-brasileiro-serie-a-2027 (PDF: https://stcbfsiteprdimgbrs.blob.core.windows.net/img-site/cdn/Tabela_Basica_Brasileiro_Serie_A_2027_f920fb0603.pdf); jogos do Flamengo em https://www.nsctotal.com.br/esportes/quais-sao-os-jogos-do-flamengo-no-brasileirao-2027
+- Regulamento da Série A de 2027 (REC, 15/12/2026): https://stcbfsiteprdimgbrs.blob.core.windows.net/img-site/cdn/REC_Brasileiro_Serie_A_2027_bf53ea2cb5.pdf
 - Coordenadas dos municípios (IBGE): https://github.com/kelvins/municipios-brasileiros
 - Registros anteriores no Projeto: `claude/avaliacao_2026_decisoes.md`, `claude/avaliacao_2026_resultados.md`, `claude/paulistao_2027_decisoes.md`
