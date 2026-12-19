@@ -3418,6 +3418,30 @@ Pedido do dono: lançar os confrontos sorteados em 17/12 e conferir os potes pel
   Depois dela, os confrontos que dependem da fase anterior precisam entrar na tabela para aparecer em Jogos (a
   simulação já aceita os placares). Grupos em 17/03.
 
+### Oitavas sem reencontro de grupo na Libertadores e mando do playoff da Sul-Americana (19/12)
+
+Pergunta do dono: a regra nova da Libertadores sobre clubes do mesmo grupo está no simulador? Vale para a
+Sul-Americana? Não estava; aprovou aplicar as duas mudanças abaixo, com merge.
+
+- **Libertadores.** Pelo Manual de Clubes de 2027 (2.2.3.2, divulgado em 17/12), dois clubes do mesmo grupo não se
+  enfrentam nas oitavas; das quartas em diante, podem, e mesmo país segue liberado. O motor sorteava os vices sem
+  veto: um reencontro por temporada, em média, e ao menos um em 63% delas (em 2026 houve três). A regra entra como
+  dado da fase (`semMesmoGrupo` em `definicoes.json`) e o motor repete o sorteio até não sair par vetado. A Conmebol
+  usa outro procedimento (a bola que repetiria o grupo vai para a próxima chave livre), com diferença mínima nas
+  chances de cada par; ficou o mais simples.
+- **Sul-Americana.** A regra não vale lá, segundo a imprensa (MDZ, Olé, Soy del Millo), porque os vices passam antes
+  pelo playoff: o líder pode reencontrar o vice do grupo. Nada muda nas oitavas.
+- **Playoff da Sul-Americana.** O motor sorteava quem decide em casa. Nos 32 confrontos de 2023 a 2026 a volta foi
+  na casa do vice da Sul-Americana, e é o que vale agora (há teste sobre os dados). Premissa pelo histórico: o
+  manual de 2027 da Sul-Americana não foi lido.
+- **Efeito**, medido com 400 mil temporadas de cada jeito na Libertadores e 200 mil na Sul-Americana, porque nas 20
+  mil da projeção o ruído é maior que ele. Libertadores: a maior mudança é o Fluminense nas quartas, 46,2% → 45,5%;
+  títulos iguais (Flamengo 20,5%, Palmeiras 18,5%, brasileiros 64%). Sul-Americana: São Paulo nas oitavas 66,2% →
+  67,0%, Always Ready 1,9 ponto a menos; títulos iguais. Na projeção publicada os títulos da Libertadores oscilam até
+  0,8 ponto (brasileiros 64,1% → 63,3%): é sorteio, não efeito da regra.
+- Fontes: https://www.abc.com.py/deportes/futbol/libertadores/2026/12/17/los-cambios-en-la-copa-libertadores-2027-la-nueva-regla-en-octavos-el-var-y-los-estadios/
+  e https://www.mdzol.com/deportes/2026/12/17/atentos-boca-y-river-los-importantes-cambios-que-anuncio-la-conmebol-para-la-libertadores-2027-2002967.html
+
 ## Ordem do trabalho
 
 1. Feito em 03/12: este registro e a sonda de fontes.
