@@ -421,10 +421,14 @@ function faseDeGrupos(S, clubes, isentos, passos, nomeDaFase) {
 }
 
 // Oitavas em diante de uma copa continental. `cabecas` enfrentam `desafiantes` por sorteio e
-// decidem em casa; depois, sorteio a cada fase e decide em casa quem tem a melhor semente
+// decidem em casa. `mesmoGrupo(a, b)`, quando dado, veta o par de clubes que vieram do mesmo
+// grupo: o sorteio se repete até não sair nenhum (cada líder tem um só vice vetado, então sempre
+// há sorteio possível). Dali em diante o reencontro vale. Depois, sorteio a cada fase e decide em casa quem tem a melhor semente
 // (`semente[i]`, menor é melhor). Final em jogo único e campo neutro.
-function mataMataContinental(S, cabecas, desafiantes, semente) {
-  const { prep, rndD, ev } = S, d = embaralhar(desafiantes, rndD);
+function mataMataContinental(S, cabecas, desafiantes, semente, mesmoGrupo = null) {
+  const { prep, rndD, ev } = S;
+  let d = embaralhar(desafiantes, rndD);
+  while (mesmoGrupo && d.some((x, k) => mesmoGrupo(cabecas[k], x))) d = embaralhar(desafiantes, rndD);
   ev.oitavas = cabecas.concat(desafiantes);
   S.passar(prep.s.oitavas);
   let vivos = cabecas.map((c, k) => S.jogar(c, d[k], 'idaVolta', 'oitavas').vencedor);
@@ -523,7 +527,9 @@ function libertadores(prep, rnd, rndD, registrar, soAteOsGrupos = false) {
   if (!soAteOsGrupos) {
     const lideres = ordenar(T, ordens.map(o => o[0]), 'conmebol', chave), vices = ordenar(T, ordens.map(o => o[1]), 'conmebol', chave), semente = new Int16Array(n);
     lideres.concat(vices).forEach((i, k) => { semente[i] = k; });
-    mataMataContinental(S, lideres, vices, semente);
+    // a proibição é do regulamento da edição (Manual de Clubes de 2027, 2.2.3.2): vem da definição da fase
+    const viceDe = new Map(ordens.map(o => [o[0], o[1]])), veta = prep.comp.fases.find(f => f.id === 'oitavas').semMesmoGrupo;
+    mataMataContinental(S, lideres, vices, semente, veta ? (a, b) => viceDe.get(a) === b : null);
   }
   return { ...fim(S), desce, alt: S.alt };
 }
@@ -533,7 +539,8 @@ function libertadores(prep, rnd, rndD, registrar, soAteOsGrupos = false) {
 // 44 clubes diretos e 12 que descem da Libertadores. Fase 1: oito países, quatro clubes cada,
 // dois confrontos nacionais em jogo único. Grupos: 16 vencedores + 6 do Brasil + 6 da
 // Argentina + os 4 eliminados da Fase 3 da Libertadores. O líder de cada grupo vai às
-// oitavas; o vice enfrenta um terceiro de grupo da Libertadores no playoff.
+// oitavas; o vice enfrenta um terceiro de grupo da Libertadores no playoff. Nas oitavas o líder
+// pode reencontrar o vice do próprio grupo: a proibição de 2027 é só da Libertadores.
 // A Libertadores é simulada junto, até o fim dos grupos, só para dizer quem desce: a força
 // com que o clube chega aqui é a da própria Sul-Americana, não a que ele tinha lá.
 // `libPronta`: a Libertadores da mesma temporada, já sorteada (a visão de 2028 sorteia as duas
@@ -559,8 +566,8 @@ function sulAmericana(prep, rnd, rndD, registrar, libPronta = null) {
   const lideres = ordenar(T, ordens.map(o => o[0]), 'conmebol', chave), vices = ordens.map(o => o[1]), terceiros = embaralhar(L.desce.playoff.map(i => m[i]), rndD);
   ev.playoff = vices.concat(terceiros);
   S.passar(prep.s.playoff);
-  // no playoff, quem decide em casa sai de sorteio: o regulamento de 2027 não foi publicado
-  const classificados = vices.map((v, k) => (rndD() < 0.5 ? S.jogar(v, terceiros[k], 'idaVolta', 'playoff') : S.jogar(terceiros[k], v, 'idaVolta', 'playoff')).vencedor);
+  // no playoff a volta é na casa do vice da Sul-Americana: foi assim nos 32 confrontos de 2023 a 2026
+  const classificados = vices.map((v, k) => S.jogar(v, terceiros[k], 'idaVolta', 'playoff').vencedor);
   const semente = new Int16Array(n);
   lideres.concat(embaralhar(classificados, rndD)).forEach((i, k) => { semente[i] = k; });
   mataMataContinental(S, lideres, classificados, semente);

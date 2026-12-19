@@ -109,7 +109,7 @@
         { "id": "fase2", "nome": "Fase 2", "jogos": "idaVolta", "datas": ["2027-02-17", "2027-02-24"] },
         { "id": "fase3", "nome": "Fase 3", "jogos": "idaVolta", "datas": ["2027-03-03", "2027-03-10"] },
         { "id": "grupos", "nome": "Grupos", "jogos": "grupos", "datas": ["2027-04-07", "2027-04-14", "2027-04-28", "2027-05-05", "2027-05-19", "2027-05-26"] },
-        { "id": "oitavas", "nome": "Oitavas", "jogos": "idaVolta", "datas": ["2027-08-11", "2027-08-18"] },
+        { "id": "oitavas", "nome": "Oitavas", "jogos": "idaVolta", "datas": ["2027-08-11", "2027-08-18"], "semMesmoGrupo": true },
         { "id": "quartas", "nome": "Quartas", "jogos": "idaVolta", "datas": ["2027-09-15", "2027-09-22"] },
         { "id": "semi", "nome": "Semifinal", "jogos": "idaVolta", "datas": ["2027-10-20", "2027-10-27"] },
         { "id": "final", "nome": "Final", "jogos": "neutro", "datas": ["2027-11-27"] }
@@ -118,6 +118,7 @@
         "Participantes fechados em 16/12/2026. Brasileiros: Palmeiras, Flamengo, Cruzeiro, Fluminense, Bahia e Grêmio nos grupos; Athletico-PR e Santos na Fase 2.",
         "Clube estrangeiro não tem a campanha nacional medida: vale pelo país, pelos pontos que fez nas copas da Conmebol e pela altitude da casa.",
         "Fases 1, 2 e 3: a chave e os mandos do sorteio da Conmebol de 17/12/2026. Nas Fases 1 e 2 decide em casa quem era cabeça de chave; na Fase 3, o mais bem colocado no ranking da Conmebol. Os grupos saem em 17/03/2027: até lá cada temporada sorteia os seus, com os potes prováveis do ranking oficial de 2027: o Palmeiras (campeão de 2026) e os sete mais bem colocados no pote 1, os oito seguintes no pote 2 e assim por diante; quem vem da Fase 3 fecha o pote 4.",
+        "Oitavas por sorteio, líder contra vice, e o líder decide em casa. Regra nova de 2027 (Manual de Clubes da Conmebol, 17/12/2026): dois clubes do mesmo grupo não se enfrentam nas oitavas; das quartas em diante, podem. Clubes do mesmo país podem se enfrentar em todas as fases.",
         "Final em jogo único e campo neutro, sem altitude. Empate em mata-mata vai aos pênaltis, 50% para cada lado.",
         "Datas-base do calendário da CBF de 2027; as da Fase 1, que não tem brasileiro, são as da Conmebol (3 e 10 de fevereiro). Cada jogo pode cair de terça a quinta da mesma semana."
       ]
@@ -141,7 +142,7 @@
       "premissas": [
         "Participantes fechados em 16/12/2026. Brasileiros nos grupos: Red Bull Bragantino, Vasco, Atlético-MG, São Paulo, Corinthians e Coritiba. Os outros oito países jogam a Fase 1 entre si, em ida e volta (até 2026 era jogo único), com os confrontos e mandos do sorteio da Conmebol de 17/12/2026.",
         "Quem cai da Libertadores entra aqui: os quatro eliminados da Fase 3 vão aos grupos e os oito terceiros de grupo enfrentam os vices no playoff. A Libertadores é simulada junto para dizer quem desce; por isso todo clube dela aparece na lista.",
-        "Clube estrangeiro vale pelo país, pelos pontos que fez nas copas da Conmebol e pela altitude da casa. Os grupos saem em 17/03/2027: até lá cada temporada sorteia os seus, com os potes prováveis: os 28 que chegam pela própria Sul-Americana entram em ordem do ranking oficial da Conmebol de 2027, oito por pote, e os quatro que descem da Fase 3 da Libertadores fecham o pote 4. Clube que nunca pontuou entra atrás dos outros, em ordem sorteada. Sem repetir país nos grupos (quem vem da Libertadores é isento). No playoff, quem decide em casa sai de sorteio.",
+        "Clube estrangeiro vale pelo país, pelos pontos que fez nas copas da Conmebol e pela altitude da casa. Os grupos saem em 17/03/2027: até lá cada temporada sorteia os seus, com os potes prováveis: os 28 que chegam pela própria Sul-Americana entram em ordem do ranking oficial da Conmebol de 2027, oito por pote, e os quatro que descem da Fase 3 da Libertadores fecham o pote 4. Clube que nunca pontuou entra atrás dos outros, em ordem sorteada. Sem repetir país nos grupos (quem vem da Libertadores é isento). No playoff, a volta é na casa do vice da Sul-Americana, como nos 32 confrontos de 2023 a 2026. A proibição de repetir duelo de grupo nas oitavas é só da Libertadores: aqui o líder pode reencontrar o vice do próprio grupo.",
         "Final em jogo único e campo neutro (20/11, em Santa Cruz de la Sierra). Datas-base do calendário da CBF de 2027; as da Fase 1, que não tem brasileiro, são as da Conmebol (2 a 4 e 9 a 11 de março)."
       ]
     },

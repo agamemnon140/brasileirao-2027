@@ -154,7 +154,7 @@ test('Libertadores, uma temporada: prévias, grupos sem repetir país, líder co
     assert.equal(T.grupos.length, 8); assert.equal(T.jogos.length, 96);
     for (const g of T.grupos) { assert.equal(g.linhas.length, 4); for (const l of g.linhas) assert.equal(l.J, 6); const p = g.linhas.filter(l => !vindos.has(l.time)).map(l => paisDe(l.time)); assert.equal(new Set(p).size, p.length, 'país repetido no grupo'); }
     const lideres = T.grupos.map(g => g.linhas[0].time), vices = T.grupos.map(g => g.linhas[1].time);
-    for (const c of F('oitavas')) { assert.ok(lideres.includes(c.melhor) && vices.includes(c.pior)); assert.equal(c.jogos[1].casa, c.melhor, 'o líder decide em casa'); }
+    for (const c of F('oitavas')) { assert.ok(lideres.includes(c.melhor) && vices.includes(c.pior)); assert.equal(c.jogos[1].casa, c.melhor, 'o líder decide em casa'); assert.notEqual(lideres.indexOf(c.melhor), vices.indexOf(c.pior), 'líder e vice do mesmo grupo nas oitavas'); }
     assert.equal(F('final')[0].jogos.length, 1);
     assert.deepEqual([...T.eventos.sula].sort(), [...F('fase3').map(c => (c.vencedor === c.melhor ? c.pior : c.melhor)), ...T.grupos.map(g => g.linhas[2].time)].sort());
     assert.equal(T.eventos.grupos.length, 32);
@@ -171,8 +171,24 @@ test('Sul-Americana, uma temporada: Fase 1 dentro de cada país e em ida e volta
     assert.equal(nosGrupos.length, 32); assert.equal(nosGrupos.filter(t => lib.has(t)).length, 4, 'os quatro eliminados da Fase 3 da Libertadores');
     for (const t of C.SULA.entradas.grupos) assert.ok(nosGrupos.includes(t), t);
     const vices = T.grupos.map(g => g.linhas[1].time), lideres = T.grupos.map(g => g.linhas[0].time);
-    for (const c of F('playoff')) { const [a, b] = [c.melhor, c.pior]; assert.ok((vices.includes(a) && lib.has(b) && !nosGrupos.includes(b)) || (vices.includes(b) && lib.has(a) && !nosGrupos.includes(a)), 'vice de grupo contra terceiro da Libertadores'); }
+    for (const c of F('playoff')) { assert.ok(vices.includes(c.melhor) && lib.has(c.pior) && !nosGrupos.includes(c.pior), 'vice de grupo contra terceiro da Libertadores'); assert.equal(c.jogos[1].casa, c.melhor, 'a volta na casa do vice da Sul-Americana'); }
     for (const c of F('oitavas')) assert.ok(lideres.includes(c.melhor) && F('playoff').some(p => p.vencedor === c.pior));
+  }
+});
+
+test('oitavas: na Libertadores de 2027 ninguém reencontra o grupo; na Sul-Americana, e sem a regra, pode; das quartas em diante, pode nas duas', () => {
+  const reencontros = (comp, fases, n) => { let k = 0; for (let seed = 1; seed <= n; seed++) { const T = umaTemporada(comp, estado, seed), g = {}; T.grupos.forEach((x, i) => x.linhas.forEach(l => { g[l.time] = i; })); for (const c of T.fases) if (fases.includes(c.fase) && g[c.melhor] !== undefined && g[c.melhor] === g[c.pior]) k++; } return k; };
+  assert.equal(C.LIB.fases.find(f => f.id === 'oitavas').semMesmoGrupo, true); assert.equal(C.SULA.fases.find(f => f.id === 'oitavas').semMesmoGrupo, undefined);
+  assert.equal(reencontros(C.LIB, ['oitavas'], 150), 0); assert.ok(reencontros(C.LIB, ['quartas', 'semi', 'final'], 150) > 0); assert.ok(reencontros(C.SULA, ['oitavas'], 60) > 0);
+  const antiga = { ...C.LIB, fases: C.LIB.fases.map(({ semMesmoGrupo, ...f }) => f) }; assert.ok(reencontros(antiga, ['oitavas'], 60) > 20, 'pela regra de 2026, cerca de um por temporada');
+});
+
+test('playoff da Sul-Americana de 2023 a 2026: a volta foi sempre na casa do vice de grupo dela', () => {
+  for (const ano of [2023, 2024, 2025, 2026]) {
+    const J = ler(`data/conmebol/sula/${ano}.json`).jogos, emGrupo = new Set(J.filter(j => /group/i.test((j.secao || '') + (j.grupo || ''))).flatMap(j => [j.casa, j.fora])), pares = {};
+    for (const j of J.filter(x => /play-?off/i.test(x.secao || ''))) (pares[[j.casa, j.fora].sort().join('|')] ||= []).push(j);
+    assert.equal(Object.keys(pares).length, 8, String(ano));
+    for (const v of Object.values(pares)) { const volta = v.sort((a, b) => a.data.localeCompare(b.data)).at(-1); assert.ok(emGrupo.has(volta.casa) && !emGrupo.has(volta.fora), `${ano}: ${volta.casa} × ${volta.fora}`); }
   }
 });
 
