@@ -3427,8 +3427,10 @@ Sul-Americana? Não estava; aprovou aplicar as duas mudanças abaixo, com merge.
   enfrentam nas oitavas; das quartas em diante, podem, e mesmo país segue liberado. O motor sorteava os vices sem
   veto: um reencontro por temporada, em média, e ao menos um em 63% delas (em 2026 houve três). A regra entra como
   dado da fase (`semMesmoGrupo` em `definicoes.json`) e o motor repete o sorteio até não sair par vetado. A Conmebol
-  usa outro procedimento (a bola que repetiria o grupo vai para a próxima chave livre), com diferença mínima nas
-  chances de cada par; ficou o mais simples.
+  usa outro procedimento (a bola que repetiria o grupo vai para a próxima chave livre). Com líderes e vices tirados
+  por bola, os dois dão a mesma chance, 1 em 7, a cada par permitido (conferido em 20 milhões de sorteios); ficou o
+  mais simples. Se os líderes tivessem chave fixa não seria igual (um par com 25%, os outros com 12%): conferir no
+  manual, que não foi lido direto.
 - **Sul-Americana.** A regra não vale lá, segundo a imprensa (MDZ, Olé, Soy del Millo), porque os vices passam antes
   pelo playoff: o líder pode reencontrar o vice do grupo. Nada muda nas oitavas.
 - **Playoff da Sul-Americana.** O motor sorteava quem decide em casa. Nos 32 confrontos de 2023 a 2026 a volta foi
