@@ -31,6 +31,8 @@ export const APELIDOS = {
   'vasco da gama': 'Vasco',
   'americano campos': 'Americano',
   'america mineiro': 'América-MG',
+  'atletico mineiro': 'Atlético-MG', // na CBF o clube tem dois ids: 20003 e, desde a SAF, 62194
+  'athletico paranaense': 'Athletico-PR',
   'minas do sul': 'Itabirito', // o clube de Varginha que a FMF lista como Minas do Sul; ESPN e repositório: Itabirito
   'caxias do sul': 'Caxias',
   'gremio novorizontino': 'Novorizontino',

@@ -291,7 +291,7 @@ export function prepararCopa(comp, estado, cfg, reais = []) {
     // vai ao sorteio de 50%. Fase com todos os placares não tem mais drift na sua data.
     const T = comp.tabela, chave = g => `${g.casa}|${g.fora}`, mapa = new Map(reais.map(g => [chave(g), g]));
     if (reais.some(g => !T.some(j => chave(j) === chave(g)))) throw new Error(`${comp.id}: placar de um jogo que não está na chave sorteada`);
-    jogos = T.map(j => ({ c: idx[j.casa], f: idx[j.fora], r: j.rodada, data: j.data, neutro: false, nome: j.nome || null, fase: j.fase }));
+    jogos = T.map(j => ({ c: idx[j.casa], f: idx[j.fora], r: j.rodada, data: j.data, ...(j.hora ? { hora: j.hora } : {}), neutro: false, nome: j.nome || null, fase: j.fase }));
     if (jogos.some(j => j.c === undefined || j.f === undefined || !comp.fases.some(f => f.id === j.fase))) throw new Error(`${comp.id}: jogo da chave com clube ou fase que não está na copa`);
     fixos = T.map(j => { const g = mapa.get(chave(j)); return g ? [g.gc, g.gf] : null; });
     penaltis = T.map(j => { const g = mapa.get(chave(j)); return g && g.gc === g.gf && g.penC != null && g.penF != null && g.penC !== g.penF ? (g.penC > g.penF ? 'melhor' : 'pior') : null; });

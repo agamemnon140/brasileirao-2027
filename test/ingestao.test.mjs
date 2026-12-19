@@ -8,7 +8,8 @@ import { fileURLToPath } from 'node:url';
 import { espn, fmf, fgf, fgfFases, wikipedia, normalizarFase, cbf, ge, fpfPr, fcfSc, porFases, fbf, fbfFases, fcfCe, anoPeloDia } from '../scripts/ingestao/leitores.mjs';
 import { reduzir, tradutor, tradutorPorChave } from '../scripts/ingestao/nomes.mjs';
 import { juntar } from '../scripts/ingestao/juntar.mjs';
-import { aplicar, lerCompeticao, comMemoria } from '../scripts/ingerir.mjs';
+import { aplicar, lerCompeticao, comMemoria, rodadasSemPlacar, datasDaFonte } from '../scripts/ingerir.mjs';
+import { NOMES } from '../scripts/compor2027.mjs';
 import { COMPETICOES, lerFonte } from '../scripts/ingestao/fontes.mjs';
 import { oQueLer, entradasDoPorteiro } from '../scripts/porteiro.mjs';
 import { numerarRodadas, tabelaDaFederacao, TABELA_DA_FEDERACAO } from '../scripts/ingestao/tabelas.mjs';
@@ -287,4 +288,50 @@ test('PR, SC, PE, BA, CE e GO: tabela completa, grupos do regulamento, nomes das
   assert.throws(() => tabelaDaFederacao('CATARINENSE', []), /pede 45/);
   const t = tradutor(TABELA_DA_FEDERACAO.BAIANO.grupos.flat());
   assert.deepEqual(['Feira FC', 'Barcelona de Ilhéus', 'Fluminense', 'SSA FC', 'Porto', 'Vitória'].map(n => t(n).nome), ['Feira Forte', 'Feira Forte', 'Fluminense de Feira', 'SSA', 'Porto-BA', 'Vitória']);
+});
+
+// ---- Série A pela API da CBF (19/12/2026)
+const cbfJogo = (casa, fora, rodada, data, gc = null, gf = null, hora = '16:00', ids = []) => ({ rodada: String(rodada), data: ' ' + data.split('-').reverse().join('/'), hora, mandante: { id: ids[0] || null, nome: casa, gols: gc === null ? null : String(gc), panaltis: '0' }, visitante: { id: ids[1] || null, nome: fora, gols: gf === null ? null : String(gf), panaltis: '0' } });
+const anosDaA = { campeonatos: [{ nome: 'Campeonato Brasileiro', categorias: [{ nome: 'Série A', anos: '2026,2027', id_campeonato: '111,222' }] }] };
+
+test('Série A: os nomes que a CBF usou em 2026 acham os 20 clubes na tabela de 2027', () => {
+  const tab = appDe('A').tabela, t = tradutorPorChave(tab, { porIdCbf: NOMES }), achados = new Set();
+  const usados = new Map(['A', 'B'].flatMap(s => cbf(JSON.parse(fs.readFileSync(`${RAIZ}/data/cbf/${s}/2026.json`, 'utf8')).jogos)).map(g => [g.idCasa, g.casa]));
+  for (const [idCasa, casa] of usados) for (const j of tab.filter(x => x.rodada <= 2)) { const x = t({ casa, idCasa, fora: j.fora }); if (x.jogo) achados.add(x.jogo.casa); const y = t({ casa: j.casa, fora: casa, idFora: idCasa }); if (y.jogo) achados.add(y.jogo.fora); }
+  assert.deepEqual([...achados].sort(), [...timesDe('A')].sort());
+  assert.equal(t({ casa: 'Atlético Mineiro', idCasa: '62194', fora: 'Juventude' }).jogo.casa, 'Atlético-MG', 'o id da SAF não é o da tabela NOMES');
+});
+
+test('Série A pela ingestão: só as rodadas com jogo sem placar, e vale o dia da CBF, não a data-base', async () => {
+  const tab = appDe('A').tabela.filter(j => j.rodada <= 3).map(j => ({ ...j, data: ['2027-01-27', '2027-02-03', '2027-02-10'][j.rodada - 1] }));
+  const guardados = tab.filter(j => j.rodada === 1).map(j => ({ comp: 'A', casa: j.casa, fora: j.fora, gc: 1, gf: 0 }));
+  assert.deepEqual(rodadasSemPlacar('A', tab, guardados), [2, 3]);
+  assert.deepEqual(rodadasSemPlacar('A', tab, guardados.slice(1)), [1, 2, 3], 'um jogo adiado mantém a rodada dele na leitura');
+  const pedidos = [], buscar = async url => {
+    pedidos.push(url); if (/anos$/.test(url)) return JSON.stringify(anosDaA);
+    const r = +url.match(/rodada\/(\d+)/)[1];
+    return JSON.stringify({ jogos: [{ grupo: 'GRUPO ÚNICO', jogo: r === 2 ? [cbfJogo('Flamengo', 'Athletico Paranaense', 2, '2027-02-04', 2, 1, '21:30')] : [cbfJogo('Palmeiras', 'Vasco da Gama Saf', 3, '2027-02-11', null, null, '00:00')] }] });
+  };
+  const r = await lerCompeticao('A', [], 2027, buscar, tab, [], [2, 3]);
+  assert.deepEqual(pedidos.slice(1).map(u => u.match(/campeonato\/(\d+)\/rodada\/(\d+)/).slice(1).join('/')), ['222/2', '222/3'], 'a edição de 2027 e só as duas rodadas');
+  assert.deepEqual(r.gravar.map(g => [g.casa, g.fora, g.gc, g.gf, g.data]), [['Flamengo', 'Athletico-PR', 2, 1, '2027-02-04']], 'a data é a da CBF');
+  assert.equal(aplicar([], 'A', r.gravar, tab, '2027-02-04').novos.length, 0, 'no dia do jogo, não: o placar pode ser parcial');
+  assert.deepEqual(aplicar([], 'A', r.gravar, tab, '2027-02-05').novos[0], { comp: 'A', casa: 'Flamengo', fora: 'Athletico-PR', gc: 2, gf: 1, data: '2027-02-04', rodada: 2, fontes: ['cbf'] });
+  assert.deepEqual(datasDaFonte(tab, r.lidos, {}, '2027-02-05'), { 'Flamengo|Athletico-PR': { data: '2027-02-04', hora: '21:30' }, 'Palmeiras|Vasco': { data: '2027-02-11' } }, 'meia-noite é hora ainda não marcada');
+});
+
+test('jogo adiado: sem dia novo na CBF fica sem data e para de cobrar; com dia novo, cobra no dia seguinte a ele', () => {
+  const tab = [['A', 'B'], ['C', 'D'], ['E', 'F']].map(([casa, fora]) => ({ casa, fora, rodada: 5, data: '2027-03-10' }));
+  const lido = (casa, fora, dataDaFonte, encerrado, hora = '19:00') => ({ casa, fora, rodada: 5, dataDaFonte, hora, encerrado });
+  const rodada = [lido('A', 'B', '2027-03-10', true), lido('C', 'D', '2027-03-11', true)], velho = lido('E', 'F', '2027-03-10', false);
+  const deve = (datas, dia) => oQueLer([{ id: 'A', tabela: tab.map(t => ({ ...t, data: datas[`${t.casa}|${t.fora}`]?.data ?? (datas[`${t.casa}|${t.fora}`] ? null : t.data) })) }], [['A', 'B'], ['C', 'D']].map(([casa, fora]) => ({ comp: 'A', casa, fora, gc: 1, gf: 1 })), dia).length;
+  const dois = datasDaFonte(tab, [...rodada, velho], {}, '2027-03-12');
+  assert.equal(dois['E|F'].data, '2027-03-10', 'até dois dias depois pode ser só o placar que atrasou'); assert.equal(deve(dois, '2027-03-13'), 1);
+  const tres = datasDaFonte(tab, [...rodada, velho], dois, '2027-03-13');
+  assert.deepEqual(tres['E|F'], { data: null, adiado: true }); assert.equal(deve(tres, '2027-04-30'), 0);
+  const marcado = datasDaFonte(tab, [lido('E', 'F', '2027-05-19', false, '21:30')], tres, '2027-05-03');
+  assert.deepEqual(marcado['E|F'], { data: '2027-05-19', hora: '21:30' }); assert.equal(deve(marcado, '2027-05-19'), 0); assert.equal(deve(marcado, '2027-05-20'), 1);
+  // a rodada inteira sem placar é problema da fonte: as datas ficam e a cobrança (e o alarme) continua
+  const parada = datasDaFonte(tab, [lido('A', 'B', '2027-03-10', false), lido('C', 'D', '2027-03-11', false), velho], {}, '2027-03-20');
+  assert.ok(Object.values(parada).every(x => x.data)); assert.equal(deve(parada, '2027-03-20'), 1);
 });

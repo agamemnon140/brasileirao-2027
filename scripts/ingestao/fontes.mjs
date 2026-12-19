@@ -10,6 +10,11 @@
 //   CB               API do site da CBF, fonte oficial e única (decisão 14: "CBF pela API do site,
 //                    sem PDF"), mínimo 1. Só entra placar de jogo da chave já sorteada no app (a
 //                    tabela da copa em competicoes.json); jogo fora dela fica no relatório.
+//   A (Série A)      a mesma API da CBF, também fonte única (19/12/2026). Lê só as rodadas que ainda têm
+//                    jogo sem placar no app: pega o placar, a remarcação e o jogo antecipado.
+//
+// datas: true = além do placar, guarda o dia e a hora que a fonte dá (data/2027/datas_cbf.json, que
+// scripts/compor2027.mjs põe na tabela do app). É o que faz o porteiro cobrar no dia certo.
 //
 //   PARANAENSE (PR), CATARINENSE (SC), PERNAMBUCANO (PE), BAIANO (BA), CEARENSE (CE), GOIANO (GO)
 //                    federação + ge (15/12/2026). A ESPN não tem nenhum dos seis
@@ -37,7 +42,8 @@ export const COMPETICOES = {
   A1: { uf: 'SP', nome: 'Paulistão A1', destino: 'resultados', minimo: 2, fontes: [{ tipo: 'espn', slug: 'bra.camp.paulista' }, { tipo: 'wikipedia', pagina: 'Campeonato Paulista de Futebol de 2027' }] },
   A2: { uf: 'SP', nome: 'Paulistão A2', destino: 'resultados', minimo: 1, fontes: [{ tipo: 'wikipedia', pagina: 'Campeonato Paulista de Futebol de 2027 - Série A2' }] },
   CARIOCA: { uf: 'RJ', nome: 'Carioca', destino: 'resultados', minimo: 2, fontes: [{ tipo: 'espn', slug: 'bra.camp.carioca' }, { tipo: 'wikipedia', pagina: 'Campeonato Carioca de Futebol de 2027' }] },
-  CB: { nome: 'Copa do Brasil', destino: 'resultados', minimo: 1, chave: true, fontes: [{ tipo: 'cbf', sigla: 'CB' }] },
+  A: { nome: 'Série A', destino: 'resultados', minimo: 1, chave: true, datas: true, porRodada: true, fontes: [{ tipo: 'cbf', sigla: 'A' }] },
+  CB: { nome: 'Copa do Brasil', destino: 'resultados', minimo: 1, chave: true, datas: true, fontes: [{ tipo: 'cbf', sigla: 'CB' }] },
   MINEIRO: { uf: 'MG', nome: 'Mineiro', destino: 'resultados', minimo: 2, fontes: [{ tipo: 'fmf', d: 1 }, { tipo: 'espn', slug: 'bra.camp.mineiro' }] },
   GAUCHO: { uf: 'RS', nome: 'Gaúcho', destino: 'resultados', minimo: 2, fontes: [{ tipo: 'fgf', competicao: 23 }, { tipo: 'espn', slug: 'bra.camp.gaucho' }] },
   // Os ids são os das edições de 2027 nos sites das federações, vistos em 15/12/2026. `fases` traduz
@@ -124,7 +130,9 @@ export async function lerFonte(f, ano, buscar = texto, fases = undefined) {
       const api = 'https://www.cbf.com.br/api/cbf', id = edicoes(JSON.parse(await buscar(`${api}/campeonatos/anos`)))[f.sigla]?.[String(ano)];
       if (!id) return { fonte: 'cbf', erro: `a CBF ainda não lista a edição de ${ano}` };
       const respostas = [];
-      for (let r = 1, vazias = 0; r <= 8 && vazias < 2; r++) {
+      // liga: as rodadas pedidas (f.rodadas); copa: da 1ª em diante, até duas vazias seguidas
+      for (let k = 0, vazias = 0; k < (f.rodadas ? f.rodadas.length : 8) && (f.rodadas || vazias < 2); k++) {
+        const r = f.rodadas ? f.rodadas[k] : k + 1;
         const j = JSON.parse(await buscar(`${api}/jogos/campeonato/${id}/rodada/${r}/fase`));
         const n = (j.jogos || []).reduce((s, g) => s + (g.jogo || []).length, 0);
         if (n) { respostas.push(j); vazias = 0; } else vazias++;

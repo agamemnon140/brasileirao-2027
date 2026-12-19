@@ -163,7 +163,7 @@ export function preparar(comp, estado, cfg = CFG_MODELO, reais = []) {
     neutro = algum ? tabelaDePares(mn, mn) : { mc: mn, mf: mn };
   }
   let jogos = null, pares = null;
-  if (comp.tabela) jogos = comp.tabela.map(j => ({ c: idx[j.casa], f: idx[j.fora], r: j.rodada, data: j.data || null }));
+  if (comp.tabela) jogos = comp.tabela.map(j => ({ c: idx[j.casa], f: idx[j.fora], r: j.rodada, data: j.data || null, ...(j.hora ? { hora: j.hora } : {}) }));
   // grupos (Série D): turno e returno dentro de cada grupo, todas as rodadas juntas
   else if (comp.grupos) jogos = comp.grupos.flatMap(g => turnoEReturno(g.times).map(j => ({ c: idx[j.casa], f: idx[j.fora], r: j.rodada, data: null }))).sort((a, b) => a.r - b.r);
   else if (comp.turnos === 2) jogos = turnoEReturno(times).map(j => ({ c: idx[j.casa], f: idx[j.fora], r: j.rodada, data: null }));
@@ -505,7 +505,7 @@ export function jogosComChances(comp, estado, { reais = [], cfg = CFG_MODELO } =
   };
   return prep.jogos.map((j, k) => {
     const p = chanceDe(j, k), fx = prep.fixos && prep.fixos[k];
-    return { casa: prep.times[j.c], fora: prep.times[j.f], rodada: j.r, data: j.data, ...(j.neutro ? { neutro: true } : {}), ...(j.nome ? { nome: j.nome } : {}), ...(j.fase ? { fase: j.fase } : {}), pH: p.pH, pD: p.pD, pA: p.pA, lC: p.lC, lF: p.lF, placar: fx || null };
+    return { casa: prep.times[j.c], fora: prep.times[j.f], rodada: j.r, data: j.data, ...(j.hora ? { hora: j.hora } : {}), ...(j.neutro ? { neutro: true } : {}), ...(j.nome ? { nome: j.nome } : {}), ...(j.fase ? { fase: j.fase } : {}), pH: p.pH, pD: p.pD, pA: p.pA, lC: p.lC, lF: p.lF, placar: fx || null };
   });
 }
 

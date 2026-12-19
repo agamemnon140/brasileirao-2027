@@ -117,10 +117,13 @@ test('Série A: a tabela básica da CBF, 380 jogos, returno espelhado, 9 ou 10 m
   for (let r = 1; r <= 38; r++) assert.equal(new Set(daRodada(r).flatMap(j => [j.casa, j.fora])).size, 20, `rodada ${r}`);
   for (let r = 1; r <= 19; r++) assert.deepEqual(daRodada(r).map(chave).sort(), daRodada(r + 19).map(j => `${j.fora}|${j.casa}`).sort(), `rodadas ${r} e ${r + 19}`);
   for (const t of comps.A.times) assert.ok([9, 10].includes(tab.filter(j => j.casa === t && j.rodada <= 19).length), t);
-  assert.deepEqual(Array.from({ length: 38 }, (_, k) => daRodada(k + 1)[0].data), comps.A.datas.rodadas);
+  // as datas-base, na fonte; a tabela do app troca pelo dia que a CBF marca (data/2027/datas_cbf.json)
+  assert.deepEqual(ler('data/2027/fontes/serie_a_tabela.json').rodadas.map(r => r.data), comps.A.datas.rodadas);
+  const marcadas = ler('data/2027/datas_cbf.json').jogos.A || {};
+  for (const j of tab) if (marcadas[chave(j)]) assert.equal(j.data, marcadas[chave(j)].data, chave(j)); else assert.equal(j.data, comps.A.datas.rodadas[j.rodada - 1], chave(j));
   // o jogo 330 está impresso como rodada 34 no PDF; é da 33
   assert.equal(tab.find(j => j.casa === 'Vila Nova' && j.fora === 'Novorizontino').rodada, 33);
-  assert.deepEqual([chave(tab[0]), tab[0].data, chave(tab.at(-1)), tab.at(-1).data], ['Fluminense|Mirassol', '2027-01-27', 'Fortaleza|São Paulo', '2027-12-01']);
+  assert.deepEqual([chave(tab[0]), chave(tab.at(-1))], ['Fluminense|Mirassol', 'Fortaleza|São Paulo']);
 });
 
 // A Supercopa espera o placar da final da Copa do Brasil de 2026 nos dados da CBF.

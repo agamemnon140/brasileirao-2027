@@ -17,7 +17,7 @@
 import { faseMaisEspecifica } from './leitores.mjs';
 
 const dia = d => (d ? Date.parse(d + 'T12:00:00Z') / 864e5 : null);
-const PREFERENCIA = ['fmf', 'fgf', 'ferj', 'fpfpr', 'fcfsc', 'fpfpe', 'fgfgo', 'fbf', 'fcfce', 'espn', 'ge', 'wikipedia']; // de quem é a data, quando discordam
+const PREFERENCIA = ['cbf', 'fmf', 'fgf', 'ferj', 'fpfpr', 'fcfsc', 'fpfpe', 'fgfgo', 'fbf', 'fcfce', 'espn', 'ge', 'wikipedia']; // de quem é a data, quando discordam
 
 export function juntar(porFonte, { minimo = 2 } = {}) {
   const pares = new Map();
