@@ -33,6 +33,8 @@ export const APELIDOS = {
   'america mineiro': 'América-MG',
   'atletico mineiro': 'Atlético-MG', // na CBF o clube tem dois ids: 20003 e, desde a SAF, 62194
   'athletico paranaense': 'Athletico-PR',
+  // Copa do Brasil de 2027, como a API da CBF escreve (1ª fase, lida em 19/12/2026)
+  'uniao atletico': 'União Araguainense', 'cap': 'Atlético Piauiense', 'associacao atletica bataguassu': 'Bataguassu', 'uniao sao joao de araras': 'União São João',
   'minas do sul': 'Itabirito', // o clube de Varginha que a FMF lista como Minas do Sul; ESPN e repositório: Itabirito
   'caxias do sul': 'Caxias',
   'gremio novorizontino': 'Novorizontino',
@@ -79,7 +81,7 @@ export function tradutor(participantes) {
 // Copa do Brasil: cada jogo da fonte é procurado na chave já sorteada (a tabela da copa no app), e
 // o par decide o nome. Entre 128 clubes há formas reduzidas repetidas (Atlético-MG e Atlético-GO
 // são "atletico"), mas dentro de um par não. Um nome bate com o do repositório por igualdade, pelo
-// id da CBF (NOMES de scripts/compor2027.mjs), pelo nome que a CBF usa (nomeNaCbf), pela forma
+// id da CBF (NOMES de scripts/compor2027.mjs e o cadastro em clubes.json), pelo nome que a CBF usa (nomeNaCbf), pela forma
 // reduzida ou pelos APELIDOS. Devolve { jogo da tabela } ou { erro, foraDaChave }.
 export function tradutorPorChave(tabela, { porIdCbf = {}, nomeNaCbf = {} } = {}) {
   const bate = (bruto, id, repo) => bruto === repo || (id && porIdCbf[id] === repo) || nomeNaCbf[repo] === bruto

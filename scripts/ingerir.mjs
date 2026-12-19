@@ -118,7 +118,7 @@ export async function lerCompeticao(id, participantes, ano = 2027, buscar, tabel
   const cfg = COMPETICOES[id], porFonte = {}, problemas = [];
   let foraDaChave = 0;
   const t = cfg.chave ? null : tradutor(participantes);
-  const naChave = cfg.chave ? tradutorPorChave(tabela, { porIdCbf: NOMES, nomeNaCbf: nomeNaCbf() }) : null;
+  const naChave = cfg.chave ? tradutorPorChave(tabela, { porIdCbf: porIdCbf(), nomeNaCbf: nomeNaCbf() }) : null;
   for (const f of cfg.fontes) {
     const r = await lerFonte(cfg.porRodada && rodadas ? { ...f, rodadas } : f, ano, buscar, cfg.fases);
     if (r.erro) { problemas.push({ comp: id, fonte: r.fonte, erro: r.erro }); continue; }
@@ -142,6 +142,8 @@ export async function lerCompeticao(id, participantes, ano = 2027, buscar, tabel
   const lidos = cfg.datas ? Object.values(porFonte).flat() : [];
   return { ...juntar(comMemoria(porFonte, lembrados), { minimo: cfg.minimo }), problemas, foraDaChave, fontesLidas, contagem, lidos };
 }
+// id da CBF → nome daqui: o cadastro todo (clubes.json) e, por cima, o das Séries A a C
+export const porIdCbf = () => ({ ...Object.fromEntries(Object.entries(JSON.parse(fs.readFileSync(path.join(RAIZ, 'data/2027/clubes.json'), 'utf8')).clubes).filter(([, c]) => c.cbf).map(([nome, c]) => [c.cbf, nome])), ...NOMES });
 const nomeNaCbf = () => JSON.parse(fs.readFileSync(path.join(RAIZ, 'data/2027/fontes/copa_do_brasil_2027.json'), 'utf8')).nomeNaCbf || {};
 
 const ler = rel => JSON.parse(fs.readFileSync(path.join(RAIZ, rel), 'utf8'));

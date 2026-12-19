@@ -3485,6 +3485,10 @@ Pedido do dono: ler os placares da Série A sozinho, e só perto dos dias que t�
   não relê nada se a primeira já leu.
 - **Defeito corrigido.** `juntar.mjs` descartava a data da CBF, que não estava na lista de preferência: o placar entraria
   com a data-base. Valia para a Copa do Brasil também.
+- **Copa do Brasil, nomes.** O ensaio ao vivo mostrou que 9 dos 20 jogos da 1ª fase não casavam com a chave, e os
+  placares ficariam de fora em janeiro: a CBF escreve "CAP", "União Atlético Clube", "Porto Sport Club". O leitor passa
+  a usar o id da CBF de todo o cadastro (era só o das Séries A a C) e quatro apelidos. Os 20 casam, com teste. Conferir
+  de novo a cada fase sorteada.
 - **Nomes.** Atlético-MG ("Atlético Mineiro", id 62194 depois da SAF) e Athletico-PR ganharam apelido. Os outros 18 casam
   pelo nome. O id da CBF muda quando o clube vira SAF: não confiar só nele.
 - **Ensaio** com as temporadas de 2025 e 2026, dia a dia, pelo mesmo caminho: 380 de 380 placares e datas certos em cada

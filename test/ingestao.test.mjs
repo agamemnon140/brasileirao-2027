@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { espn, fmf, fgf, fgfFases, wikipedia, normalizarFase, cbf, ge, fpfPr, fcfSc, porFases, fbf, fbfFases, fcfCe, anoPeloDia } from '../scripts/ingestao/leitores.mjs';
 import { reduzir, tradutor, tradutorPorChave } from '../scripts/ingestao/nomes.mjs';
 import { juntar } from '../scripts/ingestao/juntar.mjs';
-import { aplicar, lerCompeticao, comMemoria, rodadasSemPlacar, datasDaFonte } from '../scripts/ingerir.mjs';
+import { aplicar, lerCompeticao, comMemoria, rodadasSemPlacar, datasDaFonte, porIdCbf } from '../scripts/ingerir.mjs';
 import { NOMES } from '../scripts/compor2027.mjs';
 import { COMPETICOES, lerFonte } from '../scripts/ingestao/fontes.mjs';
 import { oQueLer, entradasDoPorteiro } from '../scripts/porteiro.mjs';
@@ -334,4 +334,11 @@ test('jogo adiado: sem dia novo na CBF fica sem data e para de cobrar; com dia n
   // a rodada inteira sem placar é problema da fonte: as datas ficam e a cobrança (e o alarme) continua
   const parada = datasDaFonte(tab, [lido('A', 'B', '2027-03-10', false), lido('C', 'D', '2027-03-11', false), velho], {}, '2027-03-20');
   assert.ok(Object.values(parada).every(x => x.data)); assert.equal(deve(parada, '2027-03-20'), 1);
+});
+
+test('Copa do Brasil de 2027: os 20 jogos da 1ª fase, como a API da CBF os escreve, casam com a chave do app', () => {
+  const tab = appDe('CB').tabela.filter(j => j.fase === 'fase1'), nomeNaCbf = JSON.parse(fs.readFileSync(`${RAIZ}/data/2027/fontes/copa_do_brasil_2027.json`, 'utf8')).nomeNaCbf, t = tradutorPorChave(tab, { porIdCbf: porIdCbf(), nomeNaCbf });
+  // num_jogo;data;hora;id;mandante;id;visitante, lido em 19/12/2026
+  const jogos = fx('cbf_cb_fase1_2027.txt').trim().split('\n').map(l => l.split(';')).map(([, , , idCasa, casa, idFora, fora]) => t({ casa, idCasa, fora, idFora }));
+  assert.deepEqual(jogos.filter(x => !x.jogo), []); assert.equal(new Set(jogos.map(x => x.jogo)).size, 20);
 });
