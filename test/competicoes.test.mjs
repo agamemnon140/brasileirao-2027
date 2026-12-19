@@ -30,7 +30,7 @@ test('Monte Carlo: as chances somam o número de vagas de cada zona e de cada ev
   // quem sobe na B: ou veio direto ou passou pelo playoff
   for (const l of R.B.linhas) assert.ok(l.ev.acesso >= l.zonas.direto - 1e-9 && l.ev.acesso <= l.zonas.direto + l.zonas.playoff + 1e-9, l.time);
   assert.deepEqual([R.A.mandoSorteado, R.B.mandoSorteado, R.C.mandoSorteado, R.A1.mandoSorteado, R.A2.mandoSorteado], [false, false, true, false, false]);
-  assert.deepEqual([R.A1.tabelaOficial, R.A2.tabelaOficial, R.A.tabelaOficial], [true, true, false]);
+  assert.deepEqual([R.A1.tabelaOficial, R.A2.tabelaOficial, R.A.tabelaOficial, R.B.tabelaOficial], [true, true, true, false]);
 });
 
 test('mesma semente, mesma projeção; outra semente, outra', () => {
@@ -132,12 +132,12 @@ test('jogo real: mexe na força dos dois clubes em todas as competições, fixa 
   // o "e se" entra depois dos jogos reais e mexe na força do mesmo jeito
   const e3 = montarEstado({ clubes, P, comps, extras: [jogo] });
   assert.deepEqual(e3.forca, e2.forca);
-  assert.throws(() => simMC(C.A, estado, { nS: 10, reais: [{ comp: 'A', casa: 'Flamengo', fora: 'Vasco', gc: 1, gf: 0 }] }), /não há tabela oficial/);
+  assert.throws(() => simMC(C.B, estado, { nS: 10, reais: [{ comp: 'B', casa: 'Botafogo', fora: 'Internacional', gc: 1, gf: 0 }] }), /não há tabela oficial/);
   assert.throws(() => simMC(C.A1, estado, { nS: 10, reais: [{ comp: 'A1', casa: 'Palmeiras', fora: 'Capivariano', gc: 1, gf: 0 }] }), /sem jogo correspondente/, 'mando trocado não casa com a tabela');
 });
 
 test('antes da tabela não há lista de jogos; com tabela, cada jogo tem as três chances somando 100%', () => {
-  assert.deepEqual(jogosComChances(C.A, estado), []);
+  assert.deepEqual(jogosComChances(C.B, estado), []);
   const js = jogosComChances(C.A1, estado);
   assert.equal(js.length, 64);
   for (const j of js) perto(j.pH + j.pD + j.pA, 1, `${j.casa} x ${j.fora}`);

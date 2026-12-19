@@ -55,13 +55,15 @@ test('evolucao.json está em dia e a linha antiga do Paulistão é lida no forma
   // e a de 05/12, com o ajuste do time sem objetivo (decisão 5), a de 11/12 (fechamento refeito)
   // a de 14/12 (G4 de quatro anos na força de partida) e a de 14/12, 12h38 (o G4 sai: bônus de
   // Flamengo e Palmeiras) e a de 15/12 (W: um ajuste com os quatro estaduais mexe pouco na Série A)
-  assert.equal(ev.A.length, 7);
+  // e a de 19/12, com a tabela básica da CBF (a ordem dos jogos mexe menos ainda)
+  assert.equal(ev.A.length, 8);
   const daA = previsoes.filter(x => x.competicao === 'A');
-  assert.deepEqual(daA.map(x => x.config.volta ?? 1), [1, 0.95, 0.95, 0.95, 0.95, 0.95, 0.95]);
-  assert.deepEqual(daA.map(x => x.config.semObjetivo?.m ?? null), [null, null, 1.23, 1.23, 1.23, 1.23, 1.23]);
-  assert.ok(daA.at(-3).config.partida.includes('G4 de quatro anos') && daA.at(-3).times.Palmeiras.zonas.titulo > daA.at(-4).times.Palmeiras.zonas.titulo * 1.5, 'com o G4, o título do Palmeiras quase dobra');
-  assert.ok(daA.at(-2).config.partida.includes('Flamengo e Palmeiras') && daA.at(-2).times.Flamengo.zonas.titulo > daA.at(-3).times.Flamengo.zonas.titulo, 'sem o G4, o Flamengo ganha o bônus inteiro');
-  assert.ok(daA.at(-1).config.partida.includes('desde 15/12/2026, W') && Math.abs(daA.at(-1).times.Flamengo.zonas.titulo - daA.at(-2).times.Flamengo.zonas.titulo) < 2, 'W: o título do Flamengo mexe menos de 2 pontos');
+  assert.deepEqual(daA.map(x => x.config.volta ?? 1), [1, 0.95, 0.95, 0.95, 0.95, 0.95, 0.95, 0.95]);
+  assert.deepEqual(daA.map(x => x.config.semObjetivo?.m ?? null), [null, null, 1.23, 1.23, 1.23, 1.23, 1.23, 1.23]);
+  assert.ok(daA.at(-4).config.partida.includes('G4 de quatro anos') && daA.at(-4).times.Palmeiras.zonas.titulo > daA.at(-5).times.Palmeiras.zonas.titulo * 1.5, 'com o G4, o título do Palmeiras quase dobra');
+  assert.ok(daA.at(-3).config.partida.includes('Flamengo e Palmeiras') && daA.at(-3).times.Flamengo.zonas.titulo > daA.at(-4).times.Flamengo.zonas.titulo, 'sem o G4, o Flamengo ganha o bônus inteiro');
+  assert.ok(daA.at(-2).config.partida.includes('desde 15/12/2026, W') && Math.abs(daA.at(-2).times.Flamengo.zonas.titulo - daA.at(-3).times.Flamengo.zonas.titulo) < 2, 'W: o título do Flamengo mexe menos de 2 pontos');
+  assert.ok(daA.at(-1).tipo === 'tabela' && daA.at(-2).tipo === 'pre-tabela' && daA.at(-1).config.partida === daA.at(-2).config.partida && Math.abs(daA.at(-1).times.Flamengo.zonas.titulo - daA.at(-2).times.Flamengo.zonas.titulo) < 2, 'a tabela da CBF: mesmo modelo, só a ordem dos jogos');
   assert.ok(daA[1].times.Palmeiras.zonas.rebaixado < daA[0].times.Palmeiras.zonas.rebaixado / 2, 'a queda do Palmeiras cai para menos da metade');
 });
 
