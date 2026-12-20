@@ -178,7 +178,7 @@ test('clube, 2028 e ajustes', () => {
     [{ aba: 'estaduais', uf: 'PA' }, ['Estadual de Pará de 2027', 'Classificação sorteada a cada temporada', 'Top 4', 'CB 28', 'D 28', 'correlação 0,63']],
     [{ aba: 'estaduais', uf: 'PE' }, ['Estadual de Pernambuco de 2027', 'O Pernambucano é simulado jogo a jogo', 'Íbis', 'Petrolina']],
     [{ aba: 'estaduais', uf: 'SP' }, ['Estadual de São Paulo de 2027', 'simulado jogo a jogo', 'Palmeiras']],
-    [{ aba: 'ranking', ranking: 'mundial' }, ['Ranking da Conmebol para o Mundial de Clubes de 2029', 'Flamengo (campeão de 2025) e Palmeiras (campeão de 2026)', 'classificado', 'Estudiantes', 'Vaga pelo ranking', 'A Libertadores de 2028, que fecha o ranking, ainda não é simulada']]]) {
+    [{ aba: 'ranking', ranking: 'mundial' }, ['Ranking da Conmebol para o Mundial de Clubes de 2029', 'Flamengo (campeão de 2025) e Palmeiras (campeão de 2026)', 'classificado', 'Estudiantes', 'Vaga pelo ranking', 'Campeão 2028', '48 clubes (hipótese)', 'Premissas da Libertadores de 2028']]]) {
     const t = tela({ area: '2028', ano2028: ini }); ver(t, '2028 ' + JSON.stringify(ini));
     for (const x of [...textos, 'Premissas de 2028', 'são sorteados a cada temporada']) assert.ok(t.includes(x), `2028 ${JSON.stringify(ini)}: ${x}`);
     assert.ok(!t.includes('ainda sem números'), 'nenhuma aba de 2028 fica vazia');

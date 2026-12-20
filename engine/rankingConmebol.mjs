@@ -53,6 +53,13 @@ export function pontosDaCampanha(copa, c) {
 // quatro campeões de 2025 a 2028 e os dois mais bem colocados no ranking que não forem campeões,
 // com no máximo dois clubes por país (a não ser que o país tenha mais de dois campeões).
 export const MUNDIAL = { fase: 3, vitoria: 3, empate: 1, vagasRanking: 2, porPais: 2 };
+// As vagas da Conmebol em cada formato do Mundial (20/12/2026): `vagas` é o total (campeões e
+// ranking; um clube que ganha duas vezes deixa a vaga a mais para o ranking) e `porPais`, o limite
+// por país. 32 é a regra em vigor. 48 é HIPÓTESE: a FIFA estuda ampliar o Mundial de 2029, sem
+// decisão nem divisão de vagas publicadas (anúncio esperado no Congresso de março de 2027); aqui a
+// Conmebol leva as seis vagas na mesma proporção dos 48 (9) e o limite por país cai, como diz a
+// proposta relatada pela imprensa.
+export const FORMATOS_MUNDIAL = { 32: { vagas: 6, porPais: 2 }, 48: { vagas: 9, porPais: Infinity } };
 export function pontosMundialDaCampanha(c) {
   if (!c.grupos) return 0;
   return MUNDIAL.fase * [c.grupos, c.oitavas, c.quartas, c.semi, c.final].filter(Boolean).length + MUNDIAL.vitoria * (c.v || 0) + MUNDIAL.empate * (c.e || 0);
