@@ -431,6 +431,14 @@ export function gerar() {
   const tabelaDe = t => t.rodadas.flatMap(r => r.jogos.map(([casa, fora]) => ({ casa, fora, rodada: r.rodada, data: r.data })));
   const tabelas = { A: tabelaDe(tabSA), A1: tabelaDe(tabA1), A2: tabelaDe(tabA2), SUPER: tabelaSuper, RECOPA: tabelaRecopa, ...tabelasEst,
     CB: jogosCB1.map(([casa, fora]) => ({ casa, fora, rodada: 1, data: fCB.fase1.data, fase: 'fase1', nome: '1ª fase' })) };
+  // Dia e hora publicados pela CBF (data/2027/datas_cbf.json, da ingestão) por cima das datas-base.
+  // data null: jogo adiado, ainda sem dia novo.
+  const arqDatas = path.join(RAIZ, 'data/2027/datas_cbf.json'), DC = fs.existsSync(arqDatas) ? JSON.parse(fs.readFileSync(arqDatas, 'utf8')).jogos : {};
+  for (const [id, datas] of Object.entries(DC)) {
+    const naTabela = new Set(tabelas[id].map(j => `${j.casa}|${j.fora}`)), sobra = Object.keys(datas).find(k => !naTabela.has(k));
+    if (sobra) throw new Error(`compor: datas_cbf.json tem ${sobra.replace('|', ' × ')}, que não está na tabela (${id})`);
+    tabelas[id] = tabelas[id].map(j => { const d = datas[`${j.casa}|${j.fora}`]; return d ? { ...j, data: d.data, ...(d.hora ? { hora: d.hora } : {}) } : j; });
+  }
   const datasDasDecisoes = { SUPER: calF.supercopa, RECOPA: calF.recopa };
   for (const id of Object.keys(datasDasDecisoes)) { const d = defs.find(x => x.id === id); if (d.fases.length !== 1 || d.fases[0].datas.join() !== datasDasDecisoes[id].join()) throw new Error(`compor: as datas da ${d.nome} na definição não batem com o calendário da CBF`); }
   // Datas-base do calendário da CBF (fontes/calendario_cbf.json), para o sorteio único da forma

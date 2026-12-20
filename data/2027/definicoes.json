@@ -14,7 +14,7 @@
       "colunas": ["titulo", "libertadores", "pre", "sula", "rebaixado"],
       "calendario": { "inicio": "2027-01-27", "fim": "2027-12-01" },
       "premissas": [
-        "Tabela básica da CBF (19/12/2026): confrontos, mandos e ordem das rodadas são os oficiais. As datas são datas-base; dia, hora e estádio de cada jogo saem na tabela detalhada.",
+        "Tabela básica da CBF (19/12/2026): confrontos, mandos e ordem das rodadas são os oficiais. Jogo sem hora está na data-base; o dia e a hora entram quando a CBF marca.",
         "Vagas continentais pelo regulamento de 2027 (REC, arts. 6º e 7º): 1º a 4º na fase de grupos da Libertadores, 5º na fase preliminar, os seis seguintes na Sul-Americana. A linha muda com os campeões das copas.",
         "Time sem objetivo: nas últimas 8 rodadas, quem já está decidido em todos os cortes (título, cada linha continental ainda possível, do 4º ao 9º e do 11º ao 15º, e a queda) tem os gols esperados divididos por 1,23 contra quem ainda briga, e o adversário tem os dele multiplicados por 1,23. Na prática é o já rebaixado e o já campeão."
       ]

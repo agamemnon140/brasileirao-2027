@@ -1,0 +1,20 @@
+1;06/01/2027;19:30;20081;Vitoria F. C.;62328;Porto Sport Club
+2;07/01/2027;21:30;20293;Ji-paraná;32816;Galvez
+3;07/01/2027;21:30;21725;Luverdense;20346;Gurupi
+4;06/01/2027;19:30;35669;Rondoniense;20258;Rio Branco
+5;06/01/2027;19:30;35949;Castanhal;20952;São Jose
+6;06/01/2027;19:30;20253;Icasa;35768;Decisão
+7;07/01/2027;19:30;21856;Cametá;21829;Oratório
+8;06/01/2027;19:30;35522;Cse;21836;Potiguar
+9;06/01/2027;19:30;63665;AGRO ESPORTE SAF;20261;Bare
+10;05/01/2027;19:30;20389;União Atlético Clube;59100;Sport Sinop
+11;06/01/2027;19:30;62727;Paraná Clube;20104;Novo Hamburgo
+12;05/01/2027;19:30;57004;Capitão Poço Esporte Clube;59737;CAP
+13;06/01/2027;19:30;35129;Jequié;34424;North Ec Saf
+14;05/01/2027;21:30;62459;Capivariano;35004;Associacao Atletica Bataguassu
+15;07/01/2027;19:30;20124;Sobradinho;63245;Anapolina S.A.F.
+16;05/01/2027;19:30;20249;Madureira;20298;Serra F. C.
+17;06/01/2027;19:30;21821;Naviraiense;54488;Sãojoseense
+18;06/01/2027;21:30;20026;Bangu;20020;União São João de Araras
+19;07/01/2027;19:30;20359;Urt;63010;Boavista SAF
+20;05/01/2027;19:30;20207;Marcílio Dias;61926;Primavera

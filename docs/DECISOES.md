@@ -3466,8 +3466,38 @@ Conselho Técnico.
   saldo, gols pró e confronto direto, este só entre dois clubes (pontos e depois saldo; art. 15); 1º a 4º nos grupos da
   Libertadores, 5º na fase preliminar e os seis seguintes na Sul-Americana (arts. 6º e 7º); caem quatro (art. 8º).
   Depois do confronto direto vêm vermelhos, amarelos e sorteio; o motor vai direto ao sorteio.
-- **Fica aberto.** Não há leitor automático dos placares da Série A: a 1ª rodada é em 27/01. Tabelas das Séries B, C
-  e D.
+- **Fica aberto.** Tabelas das Séries B, C e D.
+
+### Leitura automática da Série A e o dia real de cada jogo (19/12)
+
+Pedido do dono: ler os placares da Série A sozinho, e só perto dos dias que têm jogo.
+
+- **Fonte.** A API do site da CBF, fonte única (decisão 14), com o leitor que já servia à Copa do Brasil. Em 19/12 a
+  API ainda não lista a edição de 2027 da Série A; quando listar, o leitor acha o id sozinho.
+- **O que é lido.** Só as rodadas com jogo ainda sem placar no app. Pega também a remarcação e o jogo antecipado.
+- **Dia e hora.** A leitura guarda o que a CBF marcou em `data/2027/datas_cbf.json`, e `compor2027.mjs` põe por cima das
+  datas-base. O porteiro passa a cobrar no dia seguinte ao jogo de verdade, e a aba Jogos mostra a hora. Vale também
+  para a Copa do Brasil, cuja 1ª fase está em 06/01 no calendário e tem jogos em 05, 06 e 07/01 na API.
+- **Jogo adiado.** Sem placar mais de 2 dias depois do dia marcado, com ao menos metade da rodada encerrada, o jogo fica
+  sem data: não cobra leitura nem deixa o job vermelho, e é revisto junto com as rodadas seguintes. Rodada inteira sem
+  placar é problema da fonte: a cobrança e o alarme continuam.
+- **Horário.** Duas checagens, 01h23 e 05h17. De 16 a 19/12 o GitHub começou a das 05h17 entre 11h e 16h. A segunda
+  não relê nada se a primeira já leu.
+- **Defeito corrigido.** `juntar.mjs` descartava a data da CBF, que não estava na lista de preferência: o placar entraria
+  com a data-base. Valia para a Copa do Brasil também.
+- **Copa do Brasil, nomes.** O ensaio ao vivo mostrou que 9 dos 20 jogos da 1ª fase não casavam com a chave, e os
+  placares ficariam de fora em janeiro: a CBF escreve "CAP", "União Atlético Clube", "Porto Sport Club". O leitor passa
+  a usar o id da CBF de todo o cadastro (era só o das Séries A a C) e quatro apelidos. Os 20 casam, com teste. Conferir
+  de novo a cada fase sorteada.
+- **Nomes.** Atlético-MG ("Atlético Mineiro", id 62194 depois da SAF) e Athletico-PR ganharam apelido. Os outros 18 casam
+  pelo nome. O id da CBF muda quando o clube vira SAF: não confiar só nele.
+- **Ensaio** com as temporadas de 2025 e 2026, dia a dia, pelo mesmo caminho: 380 de 380 placares e datas certos em cada
+  uma, nenhum dia vermelho, e 114 dias de leitura para 110 com jogo em 2025, 110 para 109 em 2026. Premissa do ensaio: a
+  CBF publica o dia novo 10 dias antes do jogo remarcado. Com 3 dias também entram os 380, com até 6 dias de atraso.
+- **Na tela.** "Rodada atual" passa a ser a do próximo dia com jogo; antes, um adiado prenderia a tela na rodada dele.
+- **Fica aberto.** Ensaio ao vivo com a Série A, quando a API listar a edição. No motor, jogo antecipado desliga o drift
+  até a rodada dele (`rodadaReal` é a maior rodada com placar): em 2025 houve dois da 37ª na altura da 33ª. Medir antes
+  de mexer (decisão 21).
 
 ## Ordem do trabalho
 
@@ -3494,6 +3524,7 @@ Conselho Técnico.
    Feito em 14/12 (noite): Carioca, Mineiro e Gaúcho como competições do app, simulados jogo a
    jogo e na visão de 2028. Em 15/12: Paranaense, Catarinense, Pernambucano, Baiano, Cearense e
    Goiano, das tabelas e da leitura automática (PR #42) à simulação no app (PR #44).
+   Feito em 19/12: Série A pela API da CBF, com o dia real de cada jogo.
 7. Competições, na ordem do calendário. Com números desde 03/12: Paulistão A1 e A2, Séries
    A, B e C, e, sobre lista e sorteio projetados, Série D. Falta
    trocar a projeção pela lista e pela chave oficiais quando saírem. Série A: tabela oficial desde 19/12. Libertadores e Sul-Americana: lista e chave das

@@ -6,7 +6,7 @@ import { colunasDe, valorDe, comNumeros } from '../engine/projecao.mjs';
 import { umaTemporada, chancesDoClube } from '../engine/competicoes.mjs';
 import { HistoricoSecao, temHistorico } from './historico.jsx';
 import { vagaPeloEstadual2028, nomeDoEstadualSimulado } from './areas.jsx';
-import { pct, num1, num2, comSinal, dataBR, diaBR, hojeISO, curto, seloDoClube, paisDoClube, Nome, useOrdem, ThOrd, DICA_ORDEM, Chance, Delta, Troca, EscolherClube, Barras, FaixaPontos, eixoDePontos, Escada, MiniPosicoes, CADEIA } from './pecas.jsx';
+import { pct, num1, num2, comSinal, dataBR, diaBR, quandoBR, hojeISO, curto, seloDoClube, paisDoClube, Nome, useOrdem, ThOrd, DICA_ORDEM, Chance, Delta, Troca, EscolherClube, Barras, FaixaPontos, eixoDePontos, Escada, MiniPosicoes, CADEIA } from './pecas.jsx';
 
 const ord = n => `${n}º`;
 // A copa estadual que tem lugar na fila da Série D de 2028 do estado (Copa Rio, Copa FGF), pela visão de 2028 publicada.
@@ -192,7 +192,7 @@ function Jogo({ j, comp, eSe, rotuloComp }) {
   const mudar = (a, b) => { setGc(a); setGf(b); if (a !== '' && b !== '' && +a >= 0 && +b >= 0) eSe.definir({ comp: comp.id, casa: j.casa, fora: j.fora, gc: +a, gf: +b, rodada: j.rodada, data: j.data, ...(j.neutro ? { neutro: true } : {}), ...(j.fase ? { fase: j.fase } : {}) }); else if (digitado) eSe.remover(chave); };
   return (
     <div className={`jogo${digitado ? ' digitado' : ''}`}>
-      <div className="meta"><span>{rotuloComp ? `${rotuloComp}, ` : ''}{j.nome ? j.nome.toLowerCase() : `rodada ${j.rodada}`}{j.data ? `, ${diaBR(j.data)}` : ''}{j.neutro ? ', campo neutro' : ''}</span><span>{digitado ? 'placar digitado por você' : real ? 'encerrado' : `gols esperados ${num1(j.lC)} a ${num1(j.lF)}`}</span></div>
+      <div className="meta"><span>{rotuloComp ? `${rotuloComp}, ` : ''}{j.nome ? j.nome.toLowerCase() : `rodada ${j.rodada}`}, {quandoBR(j)}{j.neutro ? ', campo neutro' : ''}</span><span>{digitado ? 'placar digitado por você' : real ? 'encerrado' : `gols esperados ${num1(j.lC)} a ${num1(j.lF)}`}</span></div>
       <div className="times">
         <span><Nome t={j.casa} /></span>
         <span className="placar">
@@ -275,9 +275,19 @@ function Previas({ comp, proj, eSe }) {
 const agendaGeral = () => comNumeros(COMPETICOES).flatMap(c => (PUBLICADA.competicoes[c.id]?.jogos || []).filter(j => j.data).map(j => ({ ...j, comp: c })))
   .sort((a, b) => a.data.localeCompare(b.data) || a.comp.nome.localeCompare(b.comp.nome));
 
+// A rodada do próximo dia com jogo. Pela data e não pela ordem das rodadas: um jogo adiado da 5ª, marcado
+// para agosto ou ainda sem data, não prende a tela na 5ª. Se no dia há jogo de mais de uma, a que tem mais.
+export function rodadaAtual(jogos, hoje) {
+  const abertos = jogos.filter(j => !j.placar && j.data && j.data >= hoje);
+  if (!abertos.length) return jogos.find(j => !j.placar && !j.data)?.rodada;
+  const dia = abertos.reduce((m, j) => (j.data < m ? j.data : m), '9999'), n = {};
+  for (const j of abertos) if (j.data === dia) n[j.rodada] = (n[j.rodada] || 0) + 1;
+  return +Object.entries(n).sort((a, b) => b[1] - a[1] || a[0] - b[0])[0][0];
+}
+
 function Jogos({ comp, proj, estado, eSe, favorito }) {
   const rodadas = useMemo(() => [...new Set(proj.jogos.map(j => j.rodada))].sort((a, b) => a - b), [proj]);
-  const atual = useMemo(() => { const h = hojeISO(), r = proj.jogos.find(j => !j.placar && (!j.data || j.data >= h)); return r ? r.rodada : rodadas.at(-1); }, [proj, rodadas]);
+  const atual = useMemo(() => rodadaAtual(proj.jogos, hojeISO()) ?? rodadas.at(-1), [proj, rodadas]);
   const [modo, setModo] = useState('rodada'), [rodada, setRodada] = useState(atual);
   if (!comp.tabela) return <SemTabela comp={comp} proj={proj} estado={estado} favorito={favorito} />;
   const i = rodadas.indexOf(rodada), decisao = comp.formato === 'final', chaveDaCopa = comp.formato === 'copaDoBrasil';
@@ -319,7 +329,7 @@ function Jogos({ comp, proj, estado, eSe, favorito }) {
           </div>
         ))
       )}
-      <p className="estado">A barra de cada jogo: vitória do mandante, empate, vitória do visitante. Digite um placar para ver o que ele muda: as chances desta competição são refeitas no seu aparelho, como se o jogo tivesse acabado assim. {comp.calendario ? 'As datas são datas-base e podem mudar.' : ''}</p>
+      <p className="estado">A barra de cada jogo: vitória do mandante, empate, vitória do visitante. Digite um placar para ver o que ele muda: as chances desta competição são refeitas no seu aparelho, como se o jogo tivesse acabado assim. {proj.jogos.some(j => j.hora) ? 'Jogo com hora já foi marcado pela CBF; sem hora, vale a data-base, que pode mudar.' : comp.calendario ? 'As datas são datas-base e podem mudar.' : ''}</p>
     </>
   );
 }

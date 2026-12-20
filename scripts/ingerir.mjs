@@ -18,9 +18,11 @@
 //                                   estadual que ainda não é competição do app e a agenda (jogo com
 //                                   data que alguma fonte lista e a tabela não tem: o mata-mata),
 //                                   que o porteiro também cobra.
+//   data/2027/datas_cbf.json        dia e hora de cada jogo das competições lidas da CBF (Série A e
+//                                   Copa do Brasil). Quando muda, data/2027/competicoes.json é refeito.
 //   data/2027/ingestao.json         o que ficou de fora: divergências, jogos à espera da segunda
 //                                   fonte, nome que não se reconheceu, fonte que não respondeu,
-//                                   competição sem leitor.
+//                                   jogos adiados sem data nova, competição sem leitor.
 //
 // Sai com código 2 quando há divergência, jogo esperando a segunda fonte há mais de 2 dias ou jogo
 // de competição com leitor ainda sem placar 2 dias depois da data: na Action o job fica vermelho
@@ -30,14 +32,15 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { COMPETICOES, lerFonte } from './ingestao/fontes.mjs';
 import { tradutor, tradutorPorChave } from './ingestao/nomes.mjs';
-import { NOMES } from './compor2027.mjs';
+import { NOMES, gerar, serializar } from './compor2027.mjs';
 import { juntar } from './ingestao/juntar.mjs';
 import { tiposDasFases } from '../engine/competicoes.mjs';
 import { oQueLer, hojeEmSaoPaulo, entradasDoPorteiro } from './porteiro.mjs';
 
 const RAIZ = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
-const ARQ = { resultados: 'data/2027/resultados.json', estaduais: 'data/2027/estaduais_jogos.json', relatorio: 'data/2027/ingestao.json', comps: 'data/2027/competicoes.json' };
+const ARQ = { resultados: 'data/2027/resultados.json', estaduais: 'data/2027/estaduais_jogos.json', relatorio: 'data/2027/ingestao.json', datas: 'data/2027/datas_cbf.json', comps: 'data/2027/competicoes.json' };
 const OBS_RELATORIO = 'Gravado por scripts/ingerir.mjs (a Action "Ingestão diária"). O que a última leitura deixou de fora: divergências entre fontes (nada entra até resolver), jogos à espera da segunda fonte (desde quando), nomes não reconhecidos, fontes que não responderam e competições sem leitor. Não editar à mão.';
+const OBS_DATAS = 'Gravado por scripts/ingerir.mjs. Dia e hora de cada jogo como a CBF publica na API, por competição; scripts/compor2027.mjs põe por cima das datas-base. data null e adiado: jogo que não aconteceu no dia marcado e ainda não tem outro. Não editar à mão.';
 const dias = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
 const chave = g => `${g.comp}|${g.casa}|${g.fora}|${g.fase && g.fase !== 'liga' ? g.fase : 'liga'}`;
 
@@ -83,13 +86,41 @@ export function comMemoria(porFonte, lembrados = []) {
   }
   return porFonte;
 }
-export async function lerCompeticao(id, participantes, ano = 2027, buscar, tabela = [], lembrados = []) {
+// As rodadas da tabela que ainda têm jogo sem placar guardado.
+export function rodadasSemPlacar(comp, tabela, guardados) {
+  const com = new Set(guardados.filter(g => g.comp === comp && g.gc !== null && g.gf !== null).map(g => `${g.casa}|${g.fora}`));
+  return [...new Set(tabela.filter(t => !com.has(`${t.casa}|${t.fora}`)).map(t => t.rodada))].sort((a, b) => a - b);
+}
+
+// Dia e hora de cada jogo, como a CBF publica (cfg.datas). lidos: os jogos que a leitura casou com a
+// tabela; guardadas: { 'Casa|Fora': { data, hora, adiado } } da leitura anterior. Devolve o mapa
+// atualizado; jogo que a leitura não trouxe fica como estava.
+//
+// Jogo adiado: enquanto a CBF não marca outro dia, a API segue com o dia que já passou. Sem placar
+// mais de DIAS_DE_ESPERA depois, e com ao menos metade da rodada já encerrada, ele fica sem data
+// (data: null, adiado: true): para de cobrar leitura todo dia e é revisto junto com as rodadas
+// seguintes, quando a CBF marcar o novo dia. Se a rodada toda está sem placar, o problema é da fonte:
+// as datas ficam, a leitura continua e o alarme de atraso vale.
+export const DIAS_DE_ESPERA = 2;
+export function datasDaFonte(tabela, lidos, guardadas = {}, dia) {
+  const out = { ...guardadas }, daRodada = new Map();
+  for (const j of lidos) { const r = daRodada.get(j.rodada) || [0, 0]; r[0]++; if (j.encerrado) r[1]++; daRodada.set(j.rodada, r); }
+  const atual = new Map(tabela.map(t => [`${t.casa}|${t.fora}`, t.data]));
+  for (const j of lidos) {
+    const k = `${j.casa}|${j.fora}`, [n, encerrados] = daRodada.get(j.rodada), d = j.dataDaFonte || null, vale = d || atual.get(k) || null;
+    if (!j.encerrado && vale && dias(vale, dia) > DIAS_DE_ESPERA && 2 * encerrados >= n) { out[k] = { data: null, adiado: true }; continue; }
+    if (d) out[k] = { data: d, ...(j.hora && j.hora !== '00:00' ? { hora: j.hora } : {}) };
+  }
+  return Object.fromEntries(Object.entries(out).sort(([a], [b]) => a.localeCompare(b)));
+}
+
+export async function lerCompeticao(id, participantes, ano = 2027, buscar, tabela = [], lembrados = [], rodadas = null) {
   const cfg = COMPETICOES[id], porFonte = {}, problemas = [];
   let foraDaChave = 0;
   const t = cfg.chave ? null : tradutor(participantes);
-  const naChave = cfg.chave ? tradutorPorChave(tabela, { porIdCbf: NOMES, nomeNaCbf: nomeNaCbf() }) : null;
+  const naChave = cfg.chave ? tradutorPorChave(tabela, { porIdCbf: porIdCbf(), nomeNaCbf: nomeNaCbf() }) : null;
   for (const f of cfg.fontes) {
-    const r = await lerFonte(f, ano, buscar, cfg.fases);
+    const r = await lerFonte(cfg.porRodada && rodadas ? { ...f, rodadas } : f, ano, buscar, cfg.fases);
     if (r.erro) { problemas.push({ comp: id, fonte: r.fonte, erro: r.erro }); continue; }
     porFonte[r.fonte] = [];
     for (const j of r.jogos) {
@@ -97,7 +128,7 @@ export async function lerCompeticao(id, participantes, ano = 2027, buscar, tabel
         const x = naChave(j);
         if (x.foraDaChave) { foraDaChave++; continue; }
         if (x.erro) { problemas.push({ comp: id, fonte: r.fonte, erro: x.erro }); continue; }
-        porFonte[r.fonte].push({ ...j, casa: x.jogo.casa, fora: x.jogo.fora, fase: x.jogo.fase || 'liga', data: j.data || x.jogo.data });
+        porFonte[r.fonte].push({ ...j, casa: x.jogo.casa, fora: x.jogo.fora, fase: x.jogo.fase || 'liga', rodada: x.jogo.rodada, data: j.data || x.jogo.data, dataDaFonte: j.data });
         continue;
       }
       const a = t(j.casa), b = t(j.fora);
@@ -107,8 +138,12 @@ export async function lerCompeticao(id, participantes, ano = 2027, buscar, tabel
   }
   const fontesLidas = Object.keys(porFonte);
   const contagem = Object.fromEntries(Object.entries(porFonte).map(([f, js]) => [f, `${js.length} jogos, ${js.filter(j => j.encerrado).length} com placar`]));
-  return { ...juntar(comMemoria(porFonte, lembrados), { minimo: cfg.minimo }), problemas, foraDaChave, fontesLidas, contagem };
+  // os jogos da fonte que também dá as datas (a CBF, fonte única das duas que têm cfg.datas)
+  const lidos = cfg.datas ? Object.values(porFonte).flat() : [];
+  return { ...juntar(comMemoria(porFonte, lembrados), { minimo: cfg.minimo }), problemas, foraDaChave, fontesLidas, contagem, lidos };
 }
+// id da CBF → nome daqui: o cadastro todo (clubes.json) e, por cima, o das Séries A a C
+export const porIdCbf = () => ({ ...Object.fromEntries(Object.entries(JSON.parse(fs.readFileSync(path.join(RAIZ, 'data/2027/clubes.json'), 'utf8')).clubes).filter(([, c]) => c.cbf).map(([nome, c]) => [c.cbf, nome])), ...NOMES });
 const nomeNaCbf = () => JSON.parse(fs.readFileSync(path.join(RAIZ, 'data/2027/fontes/copa_do_brasil_2027.json'), 'utf8')).nomeNaCbf || {};
 
 const ler = rel => JSON.parse(fs.readFileSync(path.join(RAIZ, rel), 'utf8'));
@@ -124,14 +159,16 @@ async function principal() {
   const { competicoes, resultados } = entradasDoPorteiro(RAIZ);
   const pedidas = process.argv.includes('--tudo') ? Object.keys(COMPETICOES) : arg('comps') ? arg('comps').split(',') : oQueLer(competicoes, resultados, dia).map(x => x.comp);
   const R = ler(ARQ.resultados), E = ler(ARQ.estaduais), C = ler(ARQ.comps).competicoes, anterior = fs.existsSync(path.join(RAIZ, ARQ.relatorio)) ? ler(ARQ.relatorio) : {};
-  const rel = { _obs: OBS_RELATORIO, dia, lidas: [], gravados: 0, divergencias: [], aguardando: [], atrasados: [], problemas: [], semLeitor: [] };
+  const rel = { _obs: OBS_RELATORIO, dia, lidas: [], gravados: 0, divergencias: [], aguardando: [], atrasados: [], adiados: [], problemas: [], semLeitor: [] };
+  const D = fs.existsSync(path.join(RAIZ, ARQ.datas)) ? ler(ARQ.datas) : { _obs: OBS_DATAS, jogos: {} };
   const desdeAntes = new Map((anterior.aguardando || []).map(a => [`${a.comp}|${a.casa}|${a.fora}|${a.data}`, a.desde]));
   for (const id of pedidas) {
     if (!COMPETICOES[id]) { rel.semLeitor.push(id); continue; }
     const cfg = COMPETICOES[id], noApp = C.find(c => c.id === id);
     const participantes = noApp ? noApp.times : E.competicoes[id].participantes, tabela = noApp ? noApp.tabela || [] : E.competicoes[id].tabela;
     const lembrados = [...(anterior.aguardando || []), ...(anterior.divergencias || [])].filter(a => a.comp === id);
-    const r = await lerCompeticao(id, participantes, 2027, undefined, tabela, lembrados);
+    const r = await lerCompeticao(id, participantes, 2027, undefined, tabela, lembrados, rodadasSemPlacar(id, tabela, R.jogos));
+    if (cfg.datas && r.lidos.length) D.jogos[id] = datasDaFonte(tabela, r.lidos, D.jogos[id], dia);
     if (r.foraDaChave) rel.lidas.push({ comp: id, foraDaChave: r.foraDaChave });
     rel.lidas.push({ comp: id, fontes: r.fontesLidas, contagem: r.contagem });
     rel.problemas.push(...r.problemas);
@@ -156,6 +193,9 @@ async function principal() {
     E.agenda = [...outros, ...novos].sort((a, b) => a.data.localeCompare(b.data) || a.comp.localeCompare(b.comp));
   }
   const mudou = [gravarSeMudou(ARQ.resultados, R), gravarSeMudou(ARQ.estaduais, E)];
+  // dia ou hora novos: a tabela do app (competicoes.json) é refeita na hora, para o porteiro e a projeção
+  if (Object.keys(D.jogos).length && gravarSeMudou(ARQ.datas, D)) { fs.writeFileSync(path.join(RAIZ, ARQ.comps), serializar(gerar().competicoes)); mudou.push(true); }
+  for (const [comp, js] of Object.entries(D.jogos)) for (const [k, j] of Object.entries(js)) if (j.adiado) { const [casa, fora] = k.split('|'); rel.adiados.push({ comp, casa, fora }); }
   // Alarme geral: jogo de competição com leitor que, depois desta leitura, ainda deve placar há
   // mais de 2 dias (fonte fora do ar, fonte vazia, nome não reconhecido, segunda fonte que não
   // chega). Competição sem leitor só aparece no resumo.
@@ -172,6 +212,7 @@ async function principal() {
   if (rel.divergencias.length) linhas.push('', '**Divergências (nada entra até resolver):**', ...rel.divergencias.map(d => `- ${d.comp} ${d.data} ${d.casa} × ${d.fora} (${d.fase}): ${d.detalhe}`));
   if (rel.aguardando.length) linhas.push('', '**À espera de mais uma fonte:**', ...rel.aguardando.map(a => `- ${a.comp} ${a.data} ${a.casa} × ${a.fora}: ${a.detalhe} (desde ${a.desde})`));
   if (rel.atrasados.length) linhas.push('', '**Sem placar há mais de 2 dias:**', ...rel.atrasados.map(a => `- ${a.comp}: ${a.devendo} jogo(s), desde ${a.desde}`));
+  if (rel.adiados.length) linhas.push('', '**Adiados, sem data nova na CBF** (revistos junto com as próximas rodadas):', ...rel.adiados.map(a => `- ${a.comp} ${a.casa} × ${a.fora}`));
   if (rel.problemas.length) linhas.push('', '**Fontes e nomes:**', ...[...new Set(rel.problemas.map(p => `- ${p.comp} ${p.fonte}: ${p.erro}`))]);
   if (rel.semLeitor.length) linhas.push('', `**Sem leitor ainda:** ${rel.semLeitor.join(', ')}`);
   const resumo = linhas.join('\n');

@@ -57,9 +57,20 @@ test('jogos: com tabela, a rodada atual com as três chances e o campo de placar
   assert.ok(a1.includes('Rodada 1 de 8') && a1.includes('Capivariano') && a1.includes('mandante') && a1.includes('dom, 10/01') && a1.includes('Por data, todas as competições'));
   assert.equal((html.match(/type="number"/g) || []).length, 16, 'oito jogos, dois campos de placar cada');
   const a = tela({ comp: 'A', secao: 'jogos', favorito: 'Vasco' });
-  assert.ok(a.includes('Rodada 1 de 38') && a.includes('qua, 27/01') && a.includes('Vila Nova') && !a.includes('A tabela ainda não saiu'), 'Série A: tabela da CBF desde 19/12');
+  assert.ok(a.includes('Rodada 1 de 38') && /qua, 27\/01|qui, 28\/01/.test(a) && a.includes('Vila Nova') && !a.includes('A tabela ainda não saiu'), 'Série A: tabela da CBF desde 19/12');
   const b = tela({ comp: 'B', secao: 'jogos', favorito: 'Botafogo' });
   assert.ok(b.includes('A tabela ainda não saiu') && b.includes('Botafogo contra') && b.includes('Internacional'));
+});
+
+test('rodada atual: a do próximo dia com jogo; jogo adiado não prende a tela na rodada dele', () => {
+  const j = (rodada, data, placar = null) => ({ rodada, data, placar });
+  const jogos = [j(5, '2027-03-10', [1, 0]), j(5, null), j(6, '2027-03-13'), j(6, '2027-03-14'), j(7, '2027-03-20')];
+  assert.equal(app.rodadaAtual(jogos, '2027-03-12'), 6, 'adiado sem data');
+  assert.equal(app.rodadaAtual([...jogos.slice(0, 1), j(5, '2027-08-11'), ...jogos.slice(2)], '2027-03-12'), 6, 'adiado para agosto');
+  assert.equal(app.rodadaAtual(jogos, '2027-03-15'), 7);
+  assert.equal(app.rodadaAtual([j(5, '2027-03-20'), j(7, '2027-03-20'), j(7, '2027-03-20')], '2027-03-15'), 7, 'no mesmo dia, a rodada com mais jogos');
+  assert.equal(app.rodadaAtual([j(37, '2027-11-28', [0, 0]), j(38, '2027-12-01', [0, 0])], '2027-12-05'), undefined, 'acabou: a tela fica na última');
+  assert.deepEqual([{ data: '2027-03-14', hora: '18:30' }, { data: '2027-03-14', hora: '16:00' }, { data: '2027-03-14' }, { data: null }].map(app.quandoBR), ['dom, 14/03, 18h30', 'dom, 14/03, 16h', 'dom, 14/03', 'data a definir']);
 });
 
 test('"e se": avisa que os números não são os publicados e espera a simulação do aparelho', () => {

@@ -18,6 +18,8 @@ export const dataBR = iso => (!iso ? 'sem data' : iso.includes('T') ? new Date(i
 export const dataHoraBR = iso => new Date(iso).toLocaleString('pt-BR', { timeZone: FUSO, day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }).replace(',', ' às');
 const SEMANA = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
 export const diaBR = iso => { const [a, m, d] = iso.split('-').map(Number); return `${SEMANA[new Date(Date.UTC(a, m - 1, d)).getUTCDay()]}, ${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}`; };
+// o dia e, quando já marcada, a hora de um jogo: "dom, 14/03, 18h30"; jogo adiado ainda sem dia novo: "data a definir"
+export const quandoBR = j => (j.data ? `${diaBR(j.data)}${j.hora ? `, ${j.hora.replace(/^0/, '').replace(':', 'h').replace(/h00$/, 'h')}` : ''}` : 'data a definir');
 export const hojeISO = () => new Date().toLocaleDateString('sv-SE', { timeZone: FUSO });
 
 // Rótulos curtos das colunas, para caber no celular.

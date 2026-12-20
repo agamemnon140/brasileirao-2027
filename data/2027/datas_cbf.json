@@ -1,0 +1,4 @@
+{
+ "_obs": "Gravado por scripts/ingerir.mjs. Dia e hora de cada jogo como a CBF publica na API, por competição; scripts/compor2027.mjs põe por cima das datas-base. data null e adiado: jogo que não aconteceu no dia marcado e ainda não tem outro. Não editar à mão.",
+ "jogos": {}
+}

@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { ENTRADAS, PUBLICADA, COMPETICOES, CALENDARIO } from './dados.js';
 import { UltimasTemporadas } from './historico.jsx';
 import { colunasDe, valorDe, comNumeros, composicao2028, AJUSTES_PADRAO, mesmoModelo } from '../engine/projecao.mjs';
-import { pct, num1, num2, dataHoraBR, dataBR, diaBR, curto, Nome, Escudo, useOrdem, ThOrd, DICA_ORDEM, Troca, EscolherClubePorSerie, Barras, Chance, FaixaPontos, eixoDePontos, Escada, CADEIA, usePosicaoSob, nomeDoPais } from './pecas.jsx';
+import { pct, num1, num2, dataHoraBR, dataBR, quandoBR, curto, Nome, Escudo, useOrdem, ThOrd, DICA_ORDEM, Troca, EscolherClubePorSerie, Barras, Chance, FaixaPontos, eixoDePontos, Escada, CADEIA, usePosicaoSob, nomeDoPais } from './pecas.jsx';
 
 const ord = n => `${n}º`, ordF = n => `${n}ª`, mil = v => Math.round(v).toLocaleString('pt-BR');
 const C2028 = composicao2028(ENTRADAS, PUBLICADA);
@@ -160,7 +160,7 @@ export function Clube({ favorito, setFavorito, abrir }) {
       <h2>Próximos jogos</h2>
       {proximos.length ? proximos.map(j => (
         <div className="jogo" key={j.comp.id + j.casa + j.fora}>
-          <div className="meta"><span>{j.comp.nome}, {j.nome ? j.nome.toLowerCase() : `rodada ${j.rodada}`}{j.data ? `, ${diaBR(j.data)}` : ''}</span><span>{j.neutro ? 'campo neutro' : j.casa === favorito ? 'em casa' : 'fora'}</span></div>
+          <div className="meta"><span>{j.comp.nome}, {j.nome ? j.nome.toLowerCase() : `rodada ${j.rodada}`}, {quandoBR(j)}</span><span>{j.neutro ? 'campo neutro' : j.casa === favorito ? 'em casa' : 'fora'}</span></div>
           <div className="times"><span><Nome t={j.casa} /></span><span className="apagado">×</span><span className="fora"><Nome t={j.fora} escudoDepois /></span></div>
           <Barras linhas={[[`vitória do ${favorito}`, j.casa === favorito ? j.pH : j.pA, ''], ['empate', j.pD, 'neutro'], ['derrota', j.casa === favorito ? j.pA : j.pH, 'ruim']]} />
         </div>

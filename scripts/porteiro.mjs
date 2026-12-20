@@ -7,8 +7,10 @@
 // A regra não guarda estado: um jogo "deve placar" quando a data dele na tabela já passou (no
 // fuso de São Paulo) e ele não tem placar. Enquanto dever, a competição dele é lida todo dia —
 // é isso que torna a agenda robusta a jogo remarcado: a data antiga da tabela continua
-// cobrando a leitura até o placar chegar ou a tabela ser corrigida. Sem nenhum jogo devendo,
-// a Action termina sem abrir conexão com fonte alguma.
+// cobrando a leitura até o placar chegar ou a tabela ser corrigida. Na Série A e na Copa do Brasil a
+// própria leitura corrige a tabela (o dia que a CBF marcou), e jogo adiado sem dia novo fica sem data:
+// não cobra nada (scripts/ingerir.mjs, datasDaFonte). Sem nenhum jogo devendo, a Action termina sem
+// abrir conexão com fonte alguma.
 //
 // Desde 14/12/2026 o porteiro também cobra os estaduais que ainda não são competições do app
 // (tabela e jogos em data/2027/estaduais_jogos.json; desde 15/12/2026, nenhum) e a agenda que a

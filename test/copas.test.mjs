@@ -383,7 +383,8 @@ const FCB = ler('data/2027/fontes/copa_do_brasil_2027.json');
 
 test('Copa do Brasil 2027, 1ª fase: os 20 jogos do sorteio da CBF com o mandante dela; placar real decide, com pênaltis, e tira o drift da data', () => {
   assert.deepEqual(C.CB.tabela.map(j => [j.casa, j.fora]), FCB.fase1.jogos);
-  assert.ok(C.CB.tabela.every(j => j.data === '2027-01-06' && j.fase === 'fase1'));
+  // a data-base é 06/01; o dia que a CBF marca (data/2027/datas_cbf.json) vai de 05 a 07/01
+  assert.ok(C.CB.tabela.every(j => j.data >= '2027-01-05' && j.data <= '2027-01-07' && j.fase === 'fase1'));
   const js = jogosComChances(C.CB, estado);
   assert.equal(js.length, 20); for (const j of js) assert.ok(Math.abs(j.pH + j.pD + j.pA - 1) < 1e-3, `${j.casa} × ${j.fora}`);
   const g = (casa, fora, gc, gf, extra = {}) => ({ comp: 'CB', casa, fora, gc, gf, ...extra });
