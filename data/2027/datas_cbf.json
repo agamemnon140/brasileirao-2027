@@ -1,4 +1,87 @@
 {
  "_obs": "Gravado por scripts/ingerir.mjs. Dia e hora de cada jogo como a CBF publica na API, por competição; scripts/compor2027.mjs põe por cima das datas-base. data null e adiado: jogo que não aconteceu no dia marcado e ainda não tem outro. Não editar à mão.",
- "jogos": {}
+ "jogos": {
+  "CB": {
+   "ABECAT|Baré": {
+    "data": "2027-01-06",
+    "hora": "19:30"
+   },
+   "Bangu|União São João": {
+    "data": "2027-01-06",
+    "hora": "21:30"
+   },
+   "Cametá|Oratório": {
+    "data": "2027-01-07",
+    "hora": "19:30"
+   },
+   "Capitão Poço|Atlético Piauiense": {
+    "data": "2027-01-05",
+    "hora": "19:30"
+   },
+   "Capivariano|Bataguassu": {
+    "data": "2027-01-05",
+    "hora": "21:30"
+   },
+   "Castanhal|São José-AP": {
+    "data": "2027-01-06",
+    "hora": "19:30"
+   },
+   "CSE|Potiguar de Mossoró": {
+    "data": "2027-01-06",
+    "hora": "19:30"
+   },
+   "Icasa|Decisão": {
+    "data": "2027-01-06",
+    "hora": "19:30"
+   },
+   "Jequié|North": {
+    "data": "2027-01-06",
+    "hora": "19:30"
+   },
+   "Ji-Paraná|Galvez": {
+    "data": "2027-01-07",
+    "hora": "21:30"
+   },
+   "Luverdense|Gurupi": {
+    "data": "2027-01-07",
+    "hora": "21:30"
+   },
+   "Madureira|Serra": {
+    "data": "2027-01-05",
+    "hora": "19:30"
+   },
+   "Marcílio Dias|Primavera-SP": {
+    "data": "2027-01-05",
+    "hora": "19:30"
+   },
+   "Naviraiense|São Joseense": {
+    "data": "2027-01-06",
+    "hora": "19:30"
+   },
+   "Paraná|Novo Hamburgo": {
+    "data": "2027-01-06",
+    "hora": "19:30"
+   },
+   "Rondoniense|Rio Branco-AC": {
+    "data": "2027-01-06",
+    "hora": "19:30"
+   },
+   "Sobradinho|Anapolina": {
+    "data": "2027-01-07",
+    "hora": "19:30"
+   },
+   "União Araguainense|Sport Sinop": {
+    "data": "2027-01-05",
+    "hora": "19:30"
+   },
+   "URT|Boavista": {
+    "data": "2027-01-07",
+    "hora": "19:30"
+   },
+   "Vitória-ES|Porto-BA": {
+    "data": "2027-01-06",
+    "hora": "19:30"
+   }
+  }
+ }
 }

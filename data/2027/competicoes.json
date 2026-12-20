@@ -4022,23 +4022,26 @@
      "rodada": 1,
      "data": "2027-01-06",
      "fase": "fase1",
-     "nome": "1ª fase"
+     "nome": "1ª fase",
+     "hora": "19:30"
     },
     {
      "casa": "Ji-Paraná",
      "fora": "Galvez",
      "rodada": 1,
-     "data": "2027-01-06",
+     "data": "2027-01-07",
      "fase": "fase1",
-     "nome": "1ª fase"
+     "nome": "1ª fase",
+     "hora": "21:30"
     },
     {
      "casa": "Luverdense",
      "fora": "Gurupi",
      "rodada": 1,
-     "data": "2027-01-06",
+     "data": "2027-01-07",
      "fase": "fase1",
-     "nome": "1ª fase"
+     "nome": "1ª fase",
+     "hora": "21:30"
     },
     {
      "casa": "Rondoniense",
@@ -4046,7 +4049,8 @@
      "rodada": 1,
      "data": "2027-01-06",
      "fase": "fase1",
-     "nome": "1ª fase"
+     "nome": "1ª fase",
+     "hora": "19:30"
     },
     {
      "casa": "Castanhal",
@@ -4054,7 +4058,8 @@
      "rodada": 1,
      "data": "2027-01-06",
      "fase": "fase1",
-     "nome": "1ª fase"
+     "nome": "1ª fase",
+     "hora": "19:30"
     },
     {
      "casa": "Icasa",
@@ -4062,15 +4067,17 @@
      "rodada": 1,
      "data": "2027-01-06",
      "fase": "fase1",
-     "nome": "1ª fase"
+     "nome": "1ª fase",
+     "hora": "19:30"
     },
     {
      "casa": "Cametá",
      "fora": "Oratório",
      "rodada": 1,
-     "data": "2027-01-06",
+     "data": "2027-01-07",
      "fase": "fase1",
-     "nome": "1ª fase"
+     "nome": "1ª fase",
+     "hora": "19:30"
     },
     {
      "casa": "CSE",
@@ -4078,7 +4085,8 @@
      "rodada": 1,
      "data": "2027-01-06",
      "fase": "fase1",
-     "nome": "1ª fase"
+     "nome": "1ª fase",
+     "hora": "19:30"
     },
     {
      "casa": "ABECAT",
@@ -4086,15 +4094,17 @@
      "rodada": 1,
      "data": "2027-01-06",
      "fase": "fase1",
-     "nome": "1ª fase"
+     "nome": "1ª fase",
+     "hora": "19:30"
     },
     {
      "casa": "União Araguainense",
      "fora": "Sport Sinop",
      "rodada": 1,
-     "data": "2027-01-06",
+     "data": "2027-01-05",
      "fase": "fase1",
-     "nome": "1ª fase"
+     "nome": "1ª fase",
+     "hora": "19:30"
     },
     {
      "casa": "Paraná",
@@ -4102,15 +4112,17 @@
      "rodada": 1,
      "data": "2027-01-06",
      "fase": "fase1",
-     "nome": "1ª fase"
+     "nome": "1ª fase",
+     "hora": "19:30"
     },
     {
      "casa": "Capitão Poço",
      "fora": "Atlético Piauiense",
      "rodada": 1,
-     "data": "2027-01-06",
+     "data": "2027-01-05",
      "fase": "fase1",
-     "nome": "1ª fase"
+     "nome": "1ª fase",
+     "hora": "19:30"
     },
     {
      "casa": "Jequié",
@@ -4118,31 +4130,35 @@
      "rodada": 1,
      "data": "2027-01-06",
      "fase": "fase1",
-     "nome": "1ª fase"
+     "nome": "1ª fase",
+     "hora": "19:30"
     },
     {
      "casa": "Capivariano",
      "fora": "Bataguassu",
      "rodada": 1,
-     "data": "2027-01-06",
+     "data": "2027-01-05",
      "fase": "fase1",
-     "nome": "1ª fase"
+     "nome": "1ª fase",
+     "hora": "21:30"
     },
     {
      "casa": "Sobradinho",
      "fora": "Anapolina",
      "rodada": 1,
-     "data": "2027-01-06",
+     "data": "2027-01-07",
      "fase": "fase1",
-     "nome": "1ª fase"
+     "nome": "1ª fase",
+     "hora": "19:30"
     },
     {
      "casa": "Madureira",
      "fora": "Serra",
      "rodada": 1,
-     "data": "2027-01-06",
+     "data": "2027-01-05",
      "fase": "fase1",
-     "nome": "1ª fase"
+     "nome": "1ª fase",
+     "hora": "19:30"
     },
     {
      "casa": "Naviraiense",
@@ -4150,7 +4166,8 @@
      "rodada": 1,
      "data": "2027-01-06",
      "fase": "fase1",
-     "nome": "1ª fase"
+     "nome": "1ª fase",
+     "hora": "19:30"
     },
     {
      "casa": "Bangu",
@@ -4158,23 +4175,26 @@
      "rodada": 1,
      "data": "2027-01-06",
      "fase": "fase1",
-     "nome": "1ª fase"
+     "nome": "1ª fase",
+     "hora": "21:30"
     },
     {
      "casa": "URT",
      "fora": "Boavista",
      "rodada": 1,
-     "data": "2027-01-06",
+     "data": "2027-01-07",
      "fase": "fase1",
-     "nome": "1ª fase"
+     "nome": "1ª fase",
+     "hora": "19:30"
     },
     {
      "casa": "Marcílio Dias",
      "fora": "Primavera-SP",
      "rodada": 1,
-     "data": "2027-01-06",
+     "data": "2027-01-05",
      "fase": "fase1",
-     "nome": "1ª fase"
+     "nome": "1ª fase",
+     "hora": "19:30"
     }
    ]
   },
