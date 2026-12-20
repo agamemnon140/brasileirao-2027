@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { pontosMundialDaCampanha, faseMundial, MUNDIAL } from '../engine/rankingConmebol.mjs';
 
+const perto = (v, alvo, tol, r) => assert.ok(Math.abs(v - alvo) <= tol, `${r}: ${v} ≠ ${alvo}`);
 const ler = a => JSON.parse(fs.readFileSync(fileURLToPath(new URL(`../${a}`, import.meta.url)), 'utf8'));
 
 test('regra da FIFA: 3 por vitória, 1 por empate, 3 por fase alcançada da fase de grupos à final; o título não soma fase', () => {
@@ -24,12 +25,22 @@ test('2025 e 2026 refeitos dos jogos: batem com as tabelas publicadas para os de
   assert.equal(m('Racing Club', 'ARG').p25, 35); assert.equal(m('Cerro Porteño', 'PAR').p25 + m('Cerro Porteño', 'PAR').p26, 34);
 });
 
-test('projeção ao fim de 2027: campeões de 2025 e 2026 dentro, brasileiro sem vaga pelo ranking, duas vagas por temporada', () => {
+test('projeção fechada ao fim de 2028: campeões de 2025 e 2026 dentro, regra de 32 com limite por país, hipótese de 48 sem ele', () => {
   const W = ler('data/2027/projecao.json').ano2028.mundial;
   assert.deepEqual(W.classificados, [{ time: 'Flamengo', pais: 'BRA', ano: 2025 }, { time: 'Palmeiras', pais: 'BRA', ano: 2026 }]);
-  for (const x of W.clubes.filter(c => c.pais === 'BRA')) assert.equal(x.vaga, 0, `${x.time}: o Brasil já tem dois campeões`);
-  // cada vaga vem arredondada a duas casas: a soma pode passar de 200 em até meio centésimo por clube
-  const soma = W.clubes.reduce((s, x) => s + x.vaga, 0); assert.ok(soma > 195 && soma <= 200 + 0.005 * W.clubes.length, `duas vagas por temporada: ${soma}`);
-  const est = W.clubes.find(x => x.time === 'Estudiantes'); assert.ok(est.vaga > 80 && !est.joga2027 && est.p27 === 0);
-  assert.ok(Math.abs(Object.values(W.campeaoDe).reduce((s, v) => s + v, 0) - 100) < 0.1);
+  assert.deepEqual(W.formatos, { 32: { vagas: 6, porPais: 2 }, 48: { vagas: 9, porPais: null } });
+  for (const x of W.clubes.filter(c => c.pais === 'BRA')) {
+    assert.equal(x.vaga['32'], 0, `${x.time}: com 32, o Brasil já tem dois campeões`);
+    if (!x.classificado) assert.ok(x.dentro['32'] <= x.campeao27 + x.campeao28 + 0.01 && x.dentro['32'] >= Math.max(x.campeao27, x.campeao28) - 0.01, `${x.time}: com 32, brasileiro só entra campeão (de 2027, de 2028 ou dos dois)`);
+  }
+  for (const f of ['32', '48']) {
+    perto(W.brasileiros[f].reduce((s, v) => s + v, 0), 100, 0.1, `brasileiros (${f})`);
+    assert.equal(W.brasileiros[f][0] + W.brasileiros[f][1], 0, `${f}: Flamengo e Palmeiras sempre dentro`);
+  }
+  assert.equal(W.brasileiros['32'].slice(5).reduce((s, v) => s + v, 0), 0, 'com 32, no máximo quatro brasileiros (os quatro campeões)');
+  assert.ok(W.clubes.some(x => x.pais === 'BRA' && x.vaga['48'] > 10), 'com 48, um brasileiro entra pelo ranking');
+  for (const x of W.clubes) { assert.ok(x.vaga['48'] + 0.01 >= x.vaga['32'] - 0.5, `${x.time}: mais vagas, não menos chance`); assert.ok(x.dentro['32'] <= 100.001 && x.dentro['48'] <= 100.001); }
+  const est = W.clubes.find(x => x.time === 'Estudiantes'); assert.ok(!est.joga2027 && est.p27 === 0 && est.joga28 > 0 && est.joga28 < 50, 'Estudiantes: fora da Libertadores de 2027, às vezes na de 2028');
+  const idv = W.clubes.find(x => x.time === 'Independiente del Valle'); assert.ok(idv.joga2027 && idv.joga28 === 100 && idv.p28 > 0);
+  for (const k of ['campeaoDe', 'campeaoDe28']) perto(Object.values(W[k]).reduce((s, v) => s + v, 0), 100, 0.1, k);
 });

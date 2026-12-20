@@ -776,35 +776,47 @@ function Ranking28({ favorito, abertoInicial, uf = '', qualInicial = 'cbf' }) {
   );
 }
 
-// O ranking da FIFA para o Mundial de Clubes de 2029, ao fim de 2027 (engine/ano2028.mjs, `mundial`):
-// 2025 e 2026 refeitos dos jogos, 2027 das temporadas sorteadas; a Libertadores de 2028 ainda falta.
+// O ranking da FIFA para o Mundial de Clubes de 2029, fechado ao fim de 2028 (engine/ano2028.mjs, `mundial`):
+// 2025 e 2026 refeitos dos jogos, 2027 e 2028 das temporadas sorteadas. Dois formatos: 32 clubes (a
+// regra em vigor) e 48 (hipótese, sem decisão da FIFA).
 const PAIS_EXT = { BRA: 'brasileiro', ARG: 'argentino', COL: 'colombiano', ECU: 'equatoriano', PAR: 'paraguaio', CHI: 'chileno', URU: 'uruguaio', BOL: 'boliviano', PER: 'peruano', VEN: 'venezuelano' };
 function Mundial29({ favorito }) {
-  const W = Y.mundial, [quais, setQuais] = useState('todos');
+  const W = Y.mundial, [quais, setQuais] = useState('todos'), [formato, setFormato] = useState('32');
   if (!W) return <p className="estado">Ranking do Mundial de Clubes ainda sem números.</p>;
-  const itens = W.clubes.filter(x => (quais === 'br' ? x.pais === 'BRA' : x.n <= 30)), um = v => num1(v).replace(',0', '');
+  if (!W.formatos) return <p className="estado">Ranking do Mundial de Clubes em atualização.</p>;
+  const F = W.formatos[formato], itens = W.clubes.filter(x => (quais === 'br' ? x.pais === 'BRA' : x.n <= 30)), um = v => num1(v).replace(',0', '');
   const faixa = x => (x.p10 === x.p90 ? `${x.p10}º` : `${x.p10}º a ${x.p90}º`), qPts = x => (x.q[0] === x.q[2] ? `${x.q[0]}` : `${x.q[0]} a ${x.q[2]}`);
-  const campeao = Object.entries(W.campeaoDe).sort((a, b) => b[1] - a[1]).filter(([, v]) => v >= 0.5).map(([k, v]) => `${PAIS_EXT[k] || k} ${pct(v)}%`).join(', ');
+  const chance = (v, joga = true) => (v >= 0.5 ? `${pct(v)}%` : joga ? '<1%' : '—');
+  const campeao = o => Object.entries(o).sort((a, b) => b[1] - a[1]).filter(([, v]) => v >= 0.5).map(([k, v]) => `${PAIS_EXT[k] || k} ${pct(v)}%`).join(', ');
+  const br = W.brasileiros[formato].map((v, k) => [k, v]).filter(([, v]) => v >= 0.5).map(([k, v]) => `${k} em ${pct(v)}%`).join(', ');
   return (
     <>
       <h2>Ranking da Conmebol para o Mundial de Clubes de 2029</h2>
-      <p>O próximo Mundial de Clubes da FIFA é em junho e julho de 2029. No formato de 32 clubes, o de 2025, a Conmebol tem seis vagas: os campeões da Libertadores de 2025 a 2028 e os dois mais bem colocados neste ranking que não forem campeões, com no máximo dois clubes por país (a não ser que o país tenha mais de dois campeões). Já classificados: {W.classificados.map(c => `${c.time} (campeão de ${c.ano})`).join(' e ')}. Com dois brasileiros dentro, outro brasileiro só entra ganhando a Libertadores de 2027 ou de 2028.</p>
-      <p>O ranking conta só a Libertadores de 2025 a 2028, da fase de grupos em diante: 3 pontos por vitória, 1 por empate (pênaltis contam como empate) e 3 por fase alcançada (grupos, oitavas, quartas, semifinal e final). Aqui está como ele fica ao fim de 2027: 2025 e 2026 são os jogos, 2027 sai das temporadas sorteadas. A Libertadores de 2028, que fecha o ranking, ainda não é simulada.</p>
-      <div className="ferramentas"><Troca rotulo="Clubes do ranking" valor={quais} onChange={setQuais} opcoes={[['todos', 'Os 30 primeiros'], ['br', 'Só brasileiros']]} /></div>
+      <p>O próximo Mundial de Clubes da FIFA é em junho e julho de 2029. Na regra em vigor, a do Mundial de 2025, com 32 clubes, a Conmebol tem seis vagas: os campeões da Libertadores de 2025 a 2028 e os dois mais bem colocados neste ranking que não forem campeões, com no máximo dois clubes por país (a não ser que o país tenha mais de dois campeões). Se um clube ganha duas vezes, a vaga que sobra vai ao ranking. Já classificados: {W.classificados.map(c => `${c.time} (campeão de ${c.ano})`).join(' e ')}.</p>
+      <p>A FIFA estuda ampliar o Mundial de 2029 para 48 clubes, sem decisão nem divisão de vagas publicada (o anúncio é esperado para março de 2027). Na hipótese de 48 daqui, a Conmebol fica com {W.formatos['48'].vagas} vagas (as seis na mesma proporção), os campeões continuam dentro e o limite por país cai, como diz a proposta relatada pela imprensa. Sem o limite, outro brasileiro pode entrar pelo ranking.</p>
+      <p>O ranking conta só a Libertadores de 2025 a 2028, da fase de grupos em diante: 3 pontos por vitória, 1 por empate (pênaltis contam como empate) e 3 por fase alcançada (grupos, oitavas, quartas, semifinal e final). 2025 e 2026 são os jogos; 2027 e 2028 saem das temporadas sorteadas. A Libertadores de 2028 tem os brasileiros que cada temporada classifica, os campeões de 2027 e, nos outros países, os mesmos clubes de 2027.</p>
+      <div className="ferramentas">
+        <Troca rotulo="Formato do Mundial" valor={formato} onChange={setFormato} opcoes={[['32', '32 clubes (em vigor)'], ['48', '48 clubes (hipótese)']]} />
+        <Troca rotulo="Clubes do ranking" valor={quais} onChange={setQuais} opcoes={[['todos', 'Os 30 primeiros'], ['br', 'Só brasileiros']]} />
+      </div>
       <div className="rolagem"><table>
-        <thead><tr><th className="pos" /><th className="clube">Clube</th><th>2025</th><th>2026</th><th title="Média das temporadas sorteadas">2027</th><th title="Em 8 de cada 10 temporadas sorteadas">Total</th><th title="Em 8 de cada 10 temporadas sorteadas">Posição</th><th title="Ganha a Libertadores de 2027: vaga direta">Campeão 2027</th><th title="Entre as duas vagas do ranking, se ele fechasse ao fim de 2027">Vaga pelo ranking</th></tr></thead>
+        <thead><tr><th className="pos" /><th className="clube">Clube</th><th>2025</th><th>2026</th><th title="Média das temporadas sorteadas">2027</th><th title="Média das temporadas em que o clube joga a Libertadores de 2028">2028</th><th title="Em 8 de cada 10 temporadas sorteadas">Total</th><th title="Em 8 de cada 10 temporadas sorteadas">Posição</th><th title="Ganha a Libertadores de 2027: vaga direta">Campeão 2027</th><th title="Ganha a Libertadores de 2028: vaga direta">Campeão 2028</th><th title="Entra por uma das vagas do ranking">Vaga pelo ranking</th><th title="Vai ao Mundial, como campeão ou pelo ranking">No Mundial</th></tr></thead>
         <tbody>{itens.map(x => (
           <tr key={`${x.time}|${x.pais}`} className={x.time === favorito ? 'favorito' : ''}>
             <td className="pos">{x.n}</td>
             <th scope="row" className="clube"><Nome t={x.time} uf={x.pais === 'BRA' ? undefined : x.pais} />{x.classificado && <span className="selo">classificado</span>}</th>
-            <td>{x.p25}</td><td>{x.p26}</td><td>{x.joga2027 ? um(x.p27) : '—'}</td><td>{qPts(x)}</td><td>{faixa(x)}</td>
-            <td>{x.classificado ? '—' : x.campeao27 >= 0.5 ? `${pct(x.campeao27)}%` : x.joga2027 ? '<1%' : '—'}</td>
-            <td>{x.classificado || x.pais === 'BRA' ? '—' : x.vaga >= 0.5 ? `${pct(x.vaga)}%` : '<1%'}</td>
+            <td>{x.p25}</td><td>{x.p26}</td><td>{x.joga2027 ? um(x.p27) : '—'}</td>
+            <td title={x.joga28 ? `Joga a Libertadores de 2028 em ${pct(x.joga28)}% das temporadas` : undefined}>{x.joga28 >= 0.5 ? um(x.p28) : '—'}</td>
+            <td>{qPts(x)}</td><td>{faixa(x)}</td>
+            <td>{x.classificado ? '—' : chance(x.campeao27, x.joga2027)}</td>
+            <td>{chance(x.campeao28, x.joga28 > 0)}</td>
+            <td>{x.classificado ? '—' : chance(x.vaga[formato], !(formato === '32' && x.pais === 'BRA'))}</td>
+            <td>{x.classificado ? 'classificado' : chance(x.dentro[formato])}</td>
           </tr>
         ))}</tbody>
       </table></div>
-      <p className="estado">Campeão da Libertadores de 2027 nas temporadas sorteadas: {campeao}. "—" em 2027: o clube não joga a Libertadores de 2027 (pode ir à de 2028). A vaga pelo ranking é a chance de o clube estar entre os dois se o ranking fechasse ao fim de 2027, com o campeão de 2027 sorteado e o limite de dois por país; em 2028 os pontos de quem jogar a Libertadores ainda mudam a ordem. Desempate: a melhor fase no período e, nela, a mais recente.</p>
-      <p className="estado">Os pontos de 2025 e 2026 foram refeitos dos jogos de cada edição. Batem com as tabelas publicadas para a maioria dos clubes; para Fluminense, Peñarol, Platense, Rosario Central e Boca Juniors, ficam 3 pontos abaixo das que a imprensa publicou, e a diferença não foi achada. A FIFA ainda pode mudar o formato: estuda ampliar o Mundial para 48 clubes, o que daria mais vagas à Conmebol.</p>
+      <p className="estado">Campeão da Libertadores de 2027 nas temporadas sorteadas: {campeao(W.campeaoDe)}. De 2028: {campeao(W.campeaoDe28)}. Brasileiros no Mundial ({formato === '32' ? 'regra em vigor' : 'hipótese de 48'}): {br}. "—" em 2027 ou 2028: o clube não joga aquela Libertadores (em 2028, a coluna mostra a média só das temporadas em que joga). {formato === '32' ? 'Com Flamengo e Palmeiras dentro, outro brasileiro só entra ganhando a Libertadores de 2027 ou de 2028.' : `Na hipótese de 48, ${F.vagas} vagas e sem limite por país.`} Desempate: a melhor fase no período e, nela, a mais recente.</p>
+      <p className="estado">Premissas da Libertadores de 2028: os clubes de fora do Brasil repetem os de 2027 (quando um campeão de 2027 estrangeiro já tinha lugar pelo país, o lugar passa ao clube do mesmo país mais bem colocado no ranking da Conmebol entre os da Sul-Americana de 2027); potes e cabeças pelo ranking da Conmebol de 2028 da própria temporada; força de partida de 2027, com drift próprio. Os pontos de 2025 e 2026 foram refeitos dos jogos de cada edição e batem com as tabelas publicadas para a maioria dos clubes; para Fluminense, Peñarol, Platense, Rosario Central e Boca Juniors, ficam 3 pontos abaixo das que a imprensa publicou, e a diferença não foi achada.</p>
     </>
   );
 }

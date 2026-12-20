@@ -2315,6 +2315,39 @@ fechasse ao fim de 2027, com o limite por país. A Libertadores de 2028 ainda n�
 tela, a aba Ranking ganha "Mundial 2029". Ao fim de 2027: Estudiantes 93% numa das duas vagas, LDU
 54%, Independiente del Valle 34%, River 10%; campeão de 2027 brasileiro 65%, argentino 27%.
 
+### Mundial de 2029: a Libertadores de 2028 simulada e a hipótese de 48 clubes (20/12)
+
+Pedido do dono: "no ranking para o mundial 2029 seria possível simular também a próxima temporada
+de competições internacionais? e levar em consideração que serão mais que 32 times".
+
+**Libertadores de 2028** (`engine/ano2028.mjs`, `L28`). A cada temporada sorteada, depois do
+ranking da Conmebol de 2028, a Libertadores de 2028 é jogada com os mesmos lugares da de 2027
+(fase de entrada de cada um) e sem a chave sorteada:
+- os dois lugares de campeão (Palmeiras e Boca em 2027) vão aos campeões da Libertadores e da
+  Sul-Americana de 2027 sorteados;
+- os sete do Brasil (5 nos grupos, 2 na Fase 2) saem de `vagasContinentais` da temporada;
+- os de fora do Brasil repetem os clubes de 2027 (não há como sortear as ligas dos outros países);
+  se um campeão estrangeiro já tinha lugar pelo país, o lugar passa ao clube do mesmo país mais
+  bem colocado no ranking de 2028 entre os da Sul-Americana de 2027;
+- potes e cabeças das Fases 1 e 2 pelo ranking da Conmebol de 2028 da própria temporada;
+- força de partida de 2027, drift próprio (fora do sorteio único: a forma de 2027 não passa a
+  2028), geradores próprios (os outros números da visão de 2028 não mudam).
+
+**Ranking fechado ao fim de 2028.** 2025 e 2026 dos jogos, 2027 e 2028 sorteados; desempate pela
+melhor fase no período e, nela, a mais recente. Um clube que ganha duas vezes deixa a vaga a mais
+para o ranking.
+
+**Formatos** (`engine/rankingConmebol.mjs`, `FORMATOS_MUNDIAL`). 32: seis vagas, no máximo dois por
+país (regra em vigor). 48: **hipótese** — em 20/12/2026 a FIFA não decidiu a ampliação nem publicou a
+divisão de vagas (anúncio esperado no Congresso de março de 2027; Trivela, 15/12/2026). Fica com
+nove vagas para a Conmebol (as seis na proporção de 48/32) e sem limite por país, como a proposta
+relatada pela imprensa. Outras versões circulam (uma da imprensa colombiana com 6 + 1 na
+repescagem; a do Lanús com os campeões da Sul-Americana, 10 vagas) e não foram simuladas.
+
+**Números** (20.000 temporadas): com 32, Independiente del Valle 85% no Mundial, River 64%, LDU
+33%, Estudiantes 27%; o Brasil leva 2 clubes em 56%, 3 em 38%, 4 em 6%. Com 48, Estudiantes 90%,
+IDV 92%, River 81%, LDU 67%, Fluminense 44%, Cruzeiro 33%; o Brasil leva 3 ou mais em 85%.
+
 ### Copas de 2027: Equador fechado, campeões do Peru e da Bolívia, potes pelo ranking refeito (14/12, 13h13)
 
 Pedido do dono: "pode atualizar os times que jogam a libertadores e sula? Creio que houve
